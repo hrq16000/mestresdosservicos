@@ -1,0 +1,41 @@
+import { Helmet } from "react-helmet-async";
+import { Wrench } from "lucide-react";
+import ServicePageTemplate from "@/components/ServicePageTemplate";
+
+const MaridoDeAluguel = () => {
+  const services = [
+    "Montagem de móveis",
+    "Fixação de suportes de TV",
+    "Fixação de quadros e espelhos",
+    "Instalação de prateleiras",
+    "Pequenos consertos",
+    "Troca de fechaduras",
+    "Ajustes em portas e janelas",
+    "Instalação de varais",
+    "Instalação de cortinas e persianas",
+    "Reparos em móveis",
+    "Instalação de acessórios de banheiro",
+    "Soluções rápidas e práticas",
+  ];
+
+  return (
+    <>
+      <Helmet>
+        <title>Marido de Aluguel em Curitiba | Mestre dos Serviços</title>
+        <meta
+          name="description"
+          content="Marido de aluguel em Curitiba e região. Montagem de móveis, fixação de TVs, pequenos consertos. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+        />
+      </Helmet>
+      <ServicePageTemplate
+        title="Marido de Aluguel"
+        subtitle="Soluções rápidas e práticas para sua casa"
+        description="Montagem de móveis, fixação de suportes, TVs, quadros, prateleiras, pequenos consertos e muito mais."
+        icon={Wrench}
+        services={services}
+      />
+    </>
+  );
+};
+
+export default MaridoDeAluguel;
