@@ -1,0 +1,184 @@
+import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import Header from "./Header";
+import Footer from "./Footer";
+import WhatsAppFloat from "./WhatsAppFloat";
+
+interface NeighborhoodPageTemplateProps {
+  neighborhood: string;
+  city: string;
+  citySlug: string;
+}
+
+const NeighborhoodPageTemplate = ({
+  neighborhood,
+  city,
+  citySlug,
+}: NeighborhoodPageTemplateProps) => {
+  const services = [
+    { icon: Zap, title: "Eletricista", href: "/eletrica" },
+    { icon: Droplets, title: "Encanador", href: "/hidraulica" },
+    { icon: PaintBucket, title: "Pintor", href: "/pintura" },
+    { icon: Wrench, title: "Marido de Aluguel", href: "/marido-de-aluguel" },
+    { icon: Monitor, title: "Informática", href: "/informatica" },
+    { icon: Camera, title: "CFTV", href: "/cftv" },
+  ];
+
+  const whatsappMessage = encodeURIComponent(`Olá! Preciso de um serviço no bairro ${neighborhood}, ${city}.`);
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="bg-hero py-16 md:py-24">
+          <div className="container">
+            <div className="max-w-3xl mx-auto text-center">
+              <div className="w-16 h-16 mx-auto mb-6 bg-secondary/20 rounded-2xl flex items-center justify-center">
+                <MapPin className="h-8 w-8 text-secondary" />
+              </div>
+              <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">
+                Marido de Aluguel no {neighborhood}
+              </h1>
+              <p className="text-secondary text-xl font-semibold mb-2">
+                {city} - Mestre dos Serviços
+              </p>
+              <p className="text-primary-foreground/80 text-lg mb-8">
+                Serviços profissionais de elétrica, hidráulica, pintura, montagem, 
+                informática e segurança no bairro {neighborhood} em {city}.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                  href={`https://wa.me/5541997452053?text=${whatsappMessage}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button variant="hero" size="lg" className="w-full sm:w-auto gap-2">
+                    <MessageCircle className="h-5 w-5" />
+                    Solicitar Orçamento
+                  </Button>
+                </a>
+                <a href="tel:+5541997452053">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                    <Phone className="h-5 w-5" />
+                    (41) 99745-2053
+                  </Button>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Breadcrumb SEO */}
+        <nav className="bg-muted/30 py-3 border-b border-border/50">
+          <div className="container">
+            <ol className="flex items-center gap-2 text-sm text-muted-foreground" itemScope itemType="https://schema.org/BreadcrumbList">
+              <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+                <Link to="/" itemProp="item" className="hover:text-primary">
+                  <span itemProp="name">Início</span>
+                </Link>
+                <meta itemProp="position" content="1" />
+              </li>
+              <span>/</span>
+              <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+                <Link to="/locais" itemProp="item" className="hover:text-primary">
+                  <span itemProp="name">Locais</span>
+                </Link>
+                <meta itemProp="position" content="2" />
+              </li>
+              <span>/</span>
+              <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+                <Link to={`/${citySlug}`} itemProp="item" className="hover:text-primary">
+                  <span itemProp="name">{city}</span>
+                </Link>
+                <meta itemProp="position" content="3" />
+              </li>
+              <span>/</span>
+              <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+                <span itemProp="name">{neighborhood}</span>
+                <meta itemProp="position" content="4" />
+              </li>
+            </ol>
+          </div>
+        </nav>
+
+        {/* Services */}
+        <section className="py-16 bg-background">
+          <div className="container">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+              Serviços no {neighborhood}
+            </h2>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+              {services.map((service) => (
+                <Link
+                  key={service.href}
+                  to={service.href}
+                  className="flex flex-col items-center gap-3 bg-muted/50 rounded-xl p-6 border border-border/50 hover:border-secondary/50 hover:shadow-card transition-all"
+                >
+                  <service.icon className="h-8 w-8 text-primary" />
+                  <span className="font-medium text-foreground text-center">{service.title}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Info Section */}
+        <section className="py-16 bg-muted/50">
+          <div className="container">
+            <div className="max-w-3xl mx-auto text-center">
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
+                Por que contratar no {neighborhood}?
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  "Atendimento rápido na região",
+                  "Profissionais que conhecem o bairro",
+                  "Sem taxa de deslocamento",
+                  "Orçamento gratuito",
+                  "Garantia no serviço",
+                  "Pagamento facilitado",
+                ].map((benefit, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-3 bg-card rounded-xl p-4 border border-border/50"
+                  >
+                    <Check className="h-5 w-5 text-secondary flex-shrink-0" />
+                    <span className="text-foreground">{benefit}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-16 bg-secondary">
+          <div className="container text-center">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">
+              Precisa de um serviço no {neighborhood}?
+            </h2>
+            <p className="text-secondary-foreground/80 mb-6">
+              Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+            </p>
+            <a
+              href={`https://wa.me/5541997452053?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button variant="default" size="xl" className="gap-2">
+                <MessageCircle className="h-5 w-5" />
+                Chamar no WhatsApp
+              </Button>
+            </a>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <WhatsAppFloat />
+    </div>
+  );
+};
+
+export default NeighborhoodPageTemplate;
