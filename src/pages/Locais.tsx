@@ -90,7 +90,7 @@ const Locais = () => {
                 Entre em contato conosco. Podemos atender outras regiões!
               </p>
               <a
-                href="https://wa.me/5541974752053?text=Olá! Gostaria de saber se vocês atendem minha região."
+                href="https://wa.me/5541997452053?text=Olá! Gostaria de saber se vocês atendem minha região."
                 target="_blank"
                 rel="noopener noreferrer"
               >

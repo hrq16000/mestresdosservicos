@@ -74,7 +74,7 @@ const Servicos = () => {
 
                 <div className="text-center">
                   <a
-                    href="https://wa.me/5541974752053?text=Olá! Preciso de adaptações de acessibilidade."
+                    href="https://wa.me/5541997452053?text=Olá! Preciso de adaptações de acessibilidade."
                     target="_blank"
                     rel="noopener noreferrer"
                   >

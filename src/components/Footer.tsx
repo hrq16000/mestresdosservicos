@@ -10,6 +10,7 @@ const Footer = () => {
     { href: "/marido-de-aluguel", label: "Marido de Aluguel" },
     { href: "/informatica", label: "TI & Informática" },
     { href: "/cftv", label: "CFTV & Segurança" },
+    { href: "/contato", label: "Agendar Serviço" },
   ];
 
   const locations = [
@@ -32,13 +33,13 @@ const Footer = () => {
             Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
           </p>
           <a
-            href="https://wa.me/5541974752053?text=Olá! Gostaria de um orçamento para serviços."
+            href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento para serviços."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-8 py-4 rounded-xl font-display font-bold text-lg shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
           >
             <MessageCircle className="h-6 w-6" />
-            WhatsApp: (41) 9745-2053
+            WhatsApp: (41) 99745-2053
           </a>
         </div>
       </div>
@@ -106,14 +107,14 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-sm">
                 <Phone className="h-4 w-4 text-secondary" />
-                <a href="tel:+5541974752053" className="hover:text-secondary transition-colors">
-                  (41) 9745-2053
+                <a href="tel:+5541997452053" className="hover:text-secondary transition-colors">
+                  (41) 99745-2053
                 </a>
               </li>
               <li className="flex items-center gap-3 text-sm">
                 <MessageCircle className="h-4 w-4 text-secondary" />
                 <a
-                  href="https://wa.me/5541974752053"
+                  href="https://wa.me/5541997452053"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-secondary transition-colors"

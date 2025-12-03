@@ -21,6 +21,7 @@ import Pinhais from "./pages/Pinhais";
 import Colombo from "./pages/Colombo";
 import Araucaria from "./pages/Araucaria";
 import CampoLargo from "./pages/CampoLargo";
+import Contato from "./pages/Contato";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -48,6 +49,7 @@ const App = () => (
             <Route path="/colombo" element={<Colombo />} />
             <Route path="/araucaria" element={<Araucaria />} />
             <Route path="/campo-largo" element={<CampoLargo />} />
+            <Route path="/contato" element={<Contato />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
