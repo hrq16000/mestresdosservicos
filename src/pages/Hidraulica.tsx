@@ -18,6 +18,15 @@ const Hidraulica = () => {
     "Reparo de caixas d'água",
   ];
 
+  const relatedLinks = [
+    { label: "FAQ - Encanador", href: "/faq-hidraulica" },
+    { label: "Sobre Encanador", href: "/sobre-hidraulica" },
+    { label: "Encanador Curitiba", href: "/encanador-curitiba" },
+    { label: "Encanador São José dos Pinhais", href: "/encanador-sao-jose-dos-pinhais" },
+    { label: "Encanador Pinhais", href: "/encanador-pinhais" },
+    { label: "Encanador Colombo", href: "/encanador-colombo" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -33,6 +42,7 @@ const Hidraulica = () => {
         description="Conserto de vazamentos, instalação de louças e metais, chuveiros, pias, torneiras e reparos emergenciais."
         icon={Droplets}
         services={services}
+        relatedLinks={relatedLinks}
         schemaData={{
           serviceName: "Encanador / Hidráulica",
           serviceDescription: "Serviços de hidráulica em Curitiba e região. Vazamentos, instalação de louças, chuveiros, torneiras.",

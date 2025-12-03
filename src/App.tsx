@@ -28,10 +28,20 @@ import NotFound from "./pages/NotFound";
 // FAQ Pages
 import FAQInformatica from "./pages/faq/FAQInformatica";
 import FAQAssistenciaTecnica from "./pages/faq/FAQAssistenciaTecnica";
+import FAQEletrica from "./pages/faq/FAQEletrica";
+import FAQHidraulica from "./pages/faq/FAQHidraulica";
+import FAQPintura from "./pages/faq/FAQPintura";
+import FAQMaridoAluguel from "./pages/faq/FAQMaridoAluguel";
+import FAQCFTV from "./pages/faq/FAQCFTV";
 
 // About Service Pages
 import SobreInformatica from "./pages/sobre/SobreInformatica";
 import SobreAssistenciaTecnica from "./pages/sobre/SobreAssistenciaTecnica";
+import SobreEletrica from "./pages/sobre/SobreEletrica";
+import SobreHidraulica from "./pages/sobre/SobreHidraulica";
+import SobrePintura from "./pages/sobre/SobrePintura";
+import SobreMaridoAluguel from "./pages/sobre/SobreMaridoAluguel";
+import SobreCFTV from "./pages/sobre/SobreCFTV";
 
 // Specific Service Pages
 import FormatacaoComputador from "./pages/servicos/FormatacaoComputador";
@@ -109,10 +119,20 @@ const App = () => (
             {/* FAQ Pages */}
             <Route path="/faq-informatica" element={<FAQInformatica />} />
             <Route path="/faq-assistencia-tecnica" element={<FAQAssistenciaTecnica />} />
+            <Route path="/faq-eletrica" element={<FAQEletrica />} />
+            <Route path="/faq-hidraulica" element={<FAQHidraulica />} />
+            <Route path="/faq-pintura" element={<FAQPintura />} />
+            <Route path="/faq-marido-de-aluguel" element={<FAQMaridoAluguel />} />
+            <Route path="/faq-cftv" element={<FAQCFTV />} />
             
             {/* About Service Pages */}
             <Route path="/sobre-informatica" element={<SobreInformatica />} />
             <Route path="/sobre-assistencia-tecnica" element={<SobreAssistenciaTecnica />} />
+            <Route path="/sobre-eletrica" element={<SobreEletrica />} />
+            <Route path="/sobre-hidraulica" element={<SobreHidraulica />} />
+            <Route path="/sobre-pintura" element={<SobrePintura />} />
+            <Route path="/sobre-marido-de-aluguel" element={<SobreMaridoAluguel />} />
+            <Route path="/sobre-cftv" element={<SobreCFTV />} />
             
             {/* Specific Service Pages */}
             <Route path="/formatacao-computador" element={<FormatacaoComputador />} />

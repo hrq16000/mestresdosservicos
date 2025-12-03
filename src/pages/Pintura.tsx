@@ -18,6 +18,15 @@ const Pintura = () => {
     "Aplicação de massa corrida",
   ];
 
+  const relatedLinks = [
+    { label: "FAQ - Pintor", href: "/faq-pintura" },
+    { label: "Sobre Pintor", href: "/sobre-pintura" },
+    { label: "Pintor Curitiba", href: "/pintor-curitiba" },
+    { label: "Pintor São José dos Pinhais", href: "/pintor-sao-jose-dos-pinhais" },
+    { label: "Pintor Pinhais", href: "/pintor-pinhais" },
+    { label: "Pintor Colombo", href: "/pintor-colombo" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -33,6 +42,7 @@ const Pintura = () => {
         description="Pintura decorativa, pós-obra, ambientes internos e externos com profissionais especializados."
         icon={PaintBucket}
         services={services}
+        relatedLinks={relatedLinks}
         schemaData={{
           serviceName: "Pintura Residencial e Comercial",
           serviceDescription: "Serviços de pintura residencial e comercial em Curitiba e região. Acabamento de alto padrão.",

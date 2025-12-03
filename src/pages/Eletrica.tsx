@@ -18,6 +18,15 @@ const Eletrica = () => {
     "Manutenção preventiva",
   ];
 
+  const relatedLinks = [
+    { label: "FAQ - Eletricista", href: "/faq-eletrica" },
+    { label: "Sobre Eletricista", href: "/sobre-eletrica" },
+    { label: "Eletricista Curitiba", href: "/eletricista-curitiba" },
+    { label: "Eletricista São José dos Pinhais", href: "/eletricista-sao-jose-dos-pinhais" },
+    { label: "Eletricista Pinhais", href: "/eletricista-pinhais" },
+    { label: "Eletricista Colombo", href: "/eletricista-colombo" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -33,6 +42,7 @@ const Eletrica = () => {
         description="Instalações completas, reparos, manutenção e laudos elétricos com profissionais qualificados e equipamentos adequados."
         icon={Zap}
         services={services}
+        relatedLinks={relatedLinks}
         schemaData={{
           serviceName: "Eletricista Profissional",
           serviceDescription: "Serviços de elétrica profissional em Curitiba e região. Instalações, reparos, quadros elétricos e laudos.",

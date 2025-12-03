@@ -18,6 +18,15 @@ const CFTV = () => {
     "Cercas elétricas",
   ];
 
+  const relatedLinks = [
+    { label: "FAQ - CFTV", href: "/faq-cftv" },
+    { label: "Sobre CFTV", href: "/sobre-cftv" },
+    { label: "CFTV Curitiba", href: "/cftv-curitiba" },
+    { label: "CFTV São José dos Pinhais", href: "/cftv-sao-jose-dos-pinhais" },
+    { label: "CFTV Pinhais", href: "/cftv-pinhais" },
+    { label: "CFTV Colombo", href: "/cftv-colombo" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -33,6 +42,7 @@ const CFTV = () => {
         description="Instalação de câmeras de segurança, DVR/NVR, acesso remoto, alarmes, fechaduras digitais e projetos completos."
         icon={Camera}
         services={services}
+        relatedLinks={relatedLinks}
         schemaData={{
           serviceName: "CFTV e Segurança Eletrônica",
           serviceDescription: "Instalação de câmeras de segurança e CFTV em Curitiba e região. DVR, NVR, alarmes, fechaduras digitais.",
