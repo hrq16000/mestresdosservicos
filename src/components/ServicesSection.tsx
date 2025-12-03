@@ -1,4 +1,4 @@
-import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera } from "lucide-react";
+import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Settings } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 
 const ServicesSection = () => {
@@ -44,6 +44,13 @@ const ServicesSection = () => {
       icon: Camera,
       href: "/cftv",
       items: ["Câmeras de segurança", "DVR/NVR e acesso remoto", "Alarmes", "Fechaduras digitais"],
+    },
+    {
+      title: "Assistência Técnica",
+      description: "Conserto de eletrodomésticos, eletrônicos, linha branca, linha marrom e ferramentas.",
+      icon: Settings,
+      href: "/assistencia-tecnica",
+      items: ["Linha branca (geladeira, máquina de lavar)", "Linha marrom (TV, som)", "Eletrônicos", "Ferramentas"],
     },
   ];
 
