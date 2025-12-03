@@ -18,6 +18,15 @@ const MaridoDeAluguel = () => {
     "Soluções rápidas e práticas",
   ];
 
+  const relatedLinks = [
+    { label: "FAQ - Marido de Aluguel", href: "/faq-marido-de-aluguel" },
+    { label: "Sobre Marido de Aluguel", href: "/sobre-marido-de-aluguel" },
+    { label: "Marido de Aluguel Curitiba", href: "/marido-aluguel-curitiba" },
+    { label: "Marido de Aluguel São José dos Pinhais", href: "/marido-aluguel-sao-jose-dos-pinhais" },
+    { label: "Marido de Aluguel Pinhais", href: "/marido-aluguel-pinhais" },
+    { label: "Marido de Aluguel Colombo", href: "/marido-aluguel-colombo" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -33,6 +42,7 @@ const MaridoDeAluguel = () => {
         description="Montagem de móveis, fixação de suportes, TVs, quadros, prateleiras, pequenos consertos e muito mais."
         icon={Wrench}
         services={services}
+        relatedLinks={relatedLinks}
         schemaData={{
           serviceName: "Marido de Aluguel",
           serviceDescription: "Marido de aluguel em Curitiba e região. Montagem de móveis, fixação de TVs, pequenos consertos.",
