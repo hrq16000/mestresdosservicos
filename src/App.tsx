@@ -53,6 +53,20 @@ import RecuperacaoDados from "./pages/servicos/RecuperacaoDados";
 import LimpezaVirus from "./pages/servicos/LimpezaVirus";
 import UpgradeHardware from "./pages/servicos/UpgradeHardware";
 import MontagemMoveis from "./pages/servicos/MontagemMoveis";
+import MontagemMoveisCuritiba from "./pages/servicos/MontagemMoveisCuritiba";
+import MontagemMoveisSaoJose from "./pages/servicos/MontagemMoveisSaoJose";
+import MontagemMoveisPinhais from "./pages/servicos/MontagemMoveisPinhais";
+import MontagemMoveisColombo from "./pages/servicos/MontagemMoveisColombo";
+import MontagemMoveisAraucaria from "./pages/servicos/MontagemMoveisAraucaria";
+import MontagemMoveisCampoLargo from "./pages/servicos/MontagemMoveisCampoLargo";
+
+// Montagem de Móveis - Bairros
+import MontagemMoveisBatel from "./pages/bairros/MontagemMoveisBatel";
+import MontagemMoveisAguaVerde from "./pages/bairros/MontagemMoveisAguaVerde";
+import MontagemMoveisCentroCuritiba from "./pages/bairros/MontagemMoveisCentroCuritiba";
+import MontagemMoveisPortao from "./pages/bairros/MontagemMoveisPortao";
+import MontagemMoveisBoqueiraoCtba from "./pages/bairros/MontagemMoveisBoqueiraoCtba";
+import MontagemMoveisSantaFelicidade from "./pages/bairros/MontagemMoveisSantaFelicidade";
 
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
@@ -145,6 +159,22 @@ const App = () => (
             <Route path="/limpeza-virus" element={<LimpezaVirus />} />
             <Route path="/upgrade-hardware" element={<UpgradeHardware />} />
             <Route path="/montagem-moveis" element={<MontagemMoveis />} />
+            
+            {/* Montagem de Móveis por cidade */}
+            <Route path="/montagem-moveis-curitiba" element={<MontagemMoveisCuritiba />} />
+            <Route path="/montagem-moveis-sao-jose-dos-pinhais" element={<MontagemMoveisSaoJose />} />
+            <Route path="/montagem-moveis-pinhais" element={<MontagemMoveisPinhais />} />
+            <Route path="/montagem-moveis-colombo" element={<MontagemMoveisColombo />} />
+            <Route path="/montagem-moveis-araucaria" element={<MontagemMoveisAraucaria />} />
+            <Route path="/montagem-moveis-campo-largo" element={<MontagemMoveisCampoLargo />} />
+            
+            {/* Montagem de Móveis por bairro */}
+            <Route path="/montagem-moveis-batel-curitiba" element={<MontagemMoveisBatel />} />
+            <Route path="/montagem-moveis-agua-verde-curitiba" element={<MontagemMoveisAguaVerde />} />
+            <Route path="/montagem-moveis-centro-curitiba" element={<MontagemMoveisCentroCuritiba />} />
+            <Route path="/montagem-moveis-portao-curitiba" element={<MontagemMoveisPortao />} />
+            <Route path="/montagem-moveis-boqueirao-curitiba" element={<MontagemMoveisBoqueiraoCtba />} />
+            <Route path="/montagem-moveis-santa-felicidade-curitiba" element={<MontagemMoveisSantaFelicidade />} />
             
             {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />

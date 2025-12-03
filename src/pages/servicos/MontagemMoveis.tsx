@@ -313,11 +313,37 @@ const MontagemMoveis = () => {
           {/* Related Links */}
           <section className="py-16 bg-muted/50">
             <div className="container">
-              <div className="max-w-4xl mx-auto">
+              <div className="max-w-5xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
-                  Serviços Relacionados
+                  Atendemos em Curitiba e Região
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                  <a href="/montagem-moveis-curitiba" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Curitiba</span>
+                  </a>
+                  <a href="/montagem-moveis-sao-jose-dos-pinhais" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">São José dos Pinhais</span>
+                  </a>
+                  <a href="/montagem-moveis-pinhais" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Pinhais</span>
+                  </a>
+                  <a href="/montagem-moveis-colombo" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Colombo</span>
+                  </a>
+                  <a href="/montagem-moveis-araucaria" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Araucária</span>
+                  </a>
+                  <a href="/montagem-moveis-campo-largo" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Campo Largo</span>
+                  </a>
+                  <a href="/montagem-moveis-batel-curitiba" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Batel</span>
+                  </a>
+                  <a href="/montagem-moveis-agua-verde-curitiba" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Água Verde</span>
+                  </a>
+                </div>
+                <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <a href="/marido-de-aluguel" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
                     <span className="text-foreground font-medium">Marido de Aluguel</span>
                   </a>

@@ -14,6 +14,7 @@ const Header = () => {
     { href: "/eletrica", label: "Elétrica" },
     { href: "/hidraulica", label: "Hidráulica" },
     { href: "/marido-de-aluguel", label: "Marido de Aluguel" },
+    { href: "/montagem-moveis", label: "Montagem de Móveis" },
     { href: "/informatica", label: "TI & Informática" },
     { href: "/locais", label: "Regiões" },
     { href: "/contato", label: "Contato" },
