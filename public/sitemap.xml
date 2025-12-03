@@ -395,4 +395,129 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+
+  <!-- Conserto de Equipamentos - Páginas Principais -->
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-geladeira</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-maquina-de-lavar</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-micro-ondas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-tv</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-ar-condicionado</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-fogao</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-ferramentas</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Conserto de Geladeira por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-geladeira-curitiba</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-geladeira-sao-jose-dos-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-geladeira-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-geladeira-colombo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Conserto de Máquina de Lavar por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-maquina-de-lavar-curitiba</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-maquina-de-lavar-sao-jose-dos-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-maquina-de-lavar-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-maquina-de-lavar-colombo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Conserto de TV por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-tv-curitiba</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-tv-sao-jose-dos-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-tv-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-tv-colombo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Conserto de Ar-Condicionado por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-ar-condicionado-curitiba</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-ar-condicionado-sao-jose-dos-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-ar-condicionado-pinhais</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/conserto-ar-condicionado-colombo</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

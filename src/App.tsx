@@ -33,6 +33,33 @@ import AssistenciaTecnicaColombo from "./pages/servicos/AssistenciaTecnicaColomb
 import AssistenciaTecnicaAraucaria from "./pages/servicos/AssistenciaTecnicaAraucaria";
 import AssistenciaTecnicaCampoLargo from "./pages/servicos/AssistenciaTecnicaCampoLargo";
 
+// Equipment Pages - Main
+import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
+import ConsertoMaquinaLavar from "./pages/equipamentos/ConsertoMaquinaLavar";
+import ConsertoMicroondas from "./pages/equipamentos/ConsertoMicroondas";
+import ConsertoTV from "./pages/equipamentos/ConsertoTV";
+import ConsertoArCondicionado from "./pages/equipamentos/ConsertoArCondicionado";
+import ConsertoFogao from "./pages/equipamentos/ConsertoFogao";
+import ConsertoFerramentas from "./pages/equipamentos/ConsertoFerramentas";
+
+// Equipment Pages - By City
+import ConsertoGeladeiraCuritiba from "./pages/equipamentos/ConsertoGeladeiraCuritiba";
+import ConsertoGeladeiraSaoJose from "./pages/equipamentos/ConsertoGeladeiraSaoJose";
+import ConsertoGeladeiraPinhais from "./pages/equipamentos/ConsertoGeladeiraPinhais";
+import ConsertoGeladeiraColombo from "./pages/equipamentos/ConsertoGeladeiraColombo";
+import ConsertoMaquinaLavarCuritiba from "./pages/equipamentos/ConsertoMaquinaLavarCuritiba";
+import ConsertoMaquinaLavarSaoJose from "./pages/equipamentos/ConsertoMaquinaLavarSaoJose";
+import ConsertoMaquinaLavarPinhais from "./pages/equipamentos/ConsertoMaquinaLavarPinhais";
+import ConsertoMaquinaLavarColombo from "./pages/equipamentos/ConsertoMaquinaLavarColombo";
+import ConsertoTVCuritiba from "./pages/equipamentos/ConsertoTVCuritiba";
+import ConsertoTVSaoJose from "./pages/equipamentos/ConsertoTVSaoJose";
+import ConsertoTVPinhais from "./pages/equipamentos/ConsertoTVPinhais";
+import ConsertoTVColombo from "./pages/equipamentos/ConsertoTVColombo";
+import ConsertoArCondicionadoCuritiba from "./pages/equipamentos/ConsertoArCondicionadoCuritiba";
+import ConsertoArCondicionadoSaoJose from "./pages/equipamentos/ConsertoArCondicionadoSaoJose";
+import ConsertoArCondicionadoPinhais from "./pages/equipamentos/ConsertoArCondicionadoPinhais";
+import ConsertoArCondicionadoColombo from "./pages/equipamentos/ConsertoArCondicionadoColombo";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -58,6 +85,34 @@ const App = () => (
             <Route path="/assistencia-tecnica-colombo" element={<AssistenciaTecnicaColombo />} />
             <Route path="/assistencia-tecnica-araucaria" element={<AssistenciaTecnicaAraucaria />} />
             <Route path="/assistencia-tecnica-campo-largo" element={<AssistenciaTecnicaCampoLargo />} />
+            
+            {/* Equipment Routes - Main */}
+            <Route path="/conserto-geladeira" element={<ConsertoGeladeira />} />
+            <Route path="/conserto-maquina-de-lavar" element={<ConsertoMaquinaLavar />} />
+            <Route path="/conserto-micro-ondas" element={<ConsertoMicroondas />} />
+            <Route path="/conserto-tv" element={<ConsertoTV />} />
+            <Route path="/conserto-ar-condicionado" element={<ConsertoArCondicionado />} />
+            <Route path="/conserto-fogao" element={<ConsertoFogao />} />
+            <Route path="/conserto-ferramentas" element={<ConsertoFerramentas />} />
+            
+            {/* Equipment Routes - By City */}
+            <Route path="/conserto-geladeira-curitiba" element={<ConsertoGeladeiraCuritiba />} />
+            <Route path="/conserto-geladeira-sao-jose-dos-pinhais" element={<ConsertoGeladeiraSaoJose />} />
+            <Route path="/conserto-geladeira-pinhais" element={<ConsertoGeladeiraPinhais />} />
+            <Route path="/conserto-geladeira-colombo" element={<ConsertoGeladeiraColombo />} />
+            <Route path="/conserto-maquina-de-lavar-curitiba" element={<ConsertoMaquinaLavarCuritiba />} />
+            <Route path="/conserto-maquina-de-lavar-sao-jose-dos-pinhais" element={<ConsertoMaquinaLavarSaoJose />} />
+            <Route path="/conserto-maquina-de-lavar-pinhais" element={<ConsertoMaquinaLavarPinhais />} />
+            <Route path="/conserto-maquina-de-lavar-colombo" element={<ConsertoMaquinaLavarColombo />} />
+            <Route path="/conserto-tv-curitiba" element={<ConsertoTVCuritiba />} />
+            <Route path="/conserto-tv-sao-jose-dos-pinhais" element={<ConsertoTVSaoJose />} />
+            <Route path="/conserto-tv-pinhais" element={<ConsertoTVPinhais />} />
+            <Route path="/conserto-tv-colombo" element={<ConsertoTVColombo />} />
+            <Route path="/conserto-ar-condicionado-curitiba" element={<ConsertoArCondicionadoCuritiba />} />
+            <Route path="/conserto-ar-condicionado-sao-jose-dos-pinhais" element={<ConsertoArCondicionadoSaoJose />} />
+            <Route path="/conserto-ar-condicionado-pinhais" element={<ConsertoArCondicionadoPinhais />} />
+            <Route path="/conserto-ar-condicionado-colombo" element={<ConsertoArCondicionadoColombo />} />
+            
             <Route path="/locais" element={<Locais />} />
             <Route path="/curitiba" element={<Curitiba />} />
             <Route path="/sao-jose-dos-pinhais" element={<SaoJoseDosPinhais />} />
