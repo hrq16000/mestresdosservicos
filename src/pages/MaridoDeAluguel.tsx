@@ -21,6 +21,7 @@ const MaridoDeAluguel = () => {
   const relatedLinks = [
     { label: "FAQ - Marido de Aluguel", href: "/faq-marido-de-aluguel" },
     { label: "Sobre Marido de Aluguel", href: "/sobre-marido-de-aluguel" },
+    { label: "Montagem de Móveis", href: "/montagem-moveis" },
     { label: "Marido de Aluguel Curitiba", href: "/marido-aluguel-curitiba" },
     { label: "Marido de Aluguel São José dos Pinhais", href: "/marido-aluguel-sao-jose-dos-pinhais" },
     { label: "Marido de Aluguel Pinhais", href: "/marido-aluguel-pinhais" },

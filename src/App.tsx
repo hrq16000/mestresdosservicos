@@ -52,6 +52,7 @@ import BackupDados from "./pages/servicos/BackupDados";
 import RecuperacaoDados from "./pages/servicos/RecuperacaoDados";
 import LimpezaVirus from "./pages/servicos/LimpezaVirus";
 import UpgradeHardware from "./pages/servicos/UpgradeHardware";
+import MontagemMoveis from "./pages/servicos/MontagemMoveis";
 
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
@@ -143,6 +144,7 @@ const App = () => (
             <Route path="/recuperacao-dados" element={<RecuperacaoDados />} />
             <Route path="/limpeza-virus" element={<LimpezaVirus />} />
             <Route path="/upgrade-hardware" element={<UpgradeHardware />} />
+            <Route path="/montagem-moveis" element={<MontagemMoveis />} />
             
             {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />
