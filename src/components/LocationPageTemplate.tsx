@@ -1,9 +1,14 @@
-import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
+
+interface NeighborhoodLink {
+  name: string;
+  href: string;
+}
 
 interface LocationPageTemplateProps {
   city: string;
@@ -24,6 +29,36 @@ const LocationPageTemplate = ({
     { icon: Monitor, title: "TI & Informática", href: "/informatica" },
     { icon: Camera, title: "CFTV & Segurança", href: "/cftv" },
   ];
+
+  // Links de montagem de móveis por cidade
+  const montagemMoveisLinks: Record<string, NeighborhoodLink[]> = {
+    "Curitiba": [
+      { name: "Centro", href: "/bairro/montagem-moveis-centro-curitiba" },
+      { name: "Batel", href: "/bairro/montagem-moveis-batel" },
+      { name: "Água Verde", href: "/bairro/montagem-moveis-agua-verde" },
+      { name: "Portão", href: "/bairro/montagem-moveis-portao" },
+      { name: "Santa Felicidade", href: "/bairro/montagem-moveis-santa-felicidade" },
+      { name: "Boqueirão", href: "/bairro/montagem-moveis-boqueirao-curitiba" },
+    ],
+    "São José dos Pinhais": [
+      { name: "Centro", href: "/bairro/montagem-moveis-centro-sao-jose" },
+      { name: "Afonso Pena", href: "/bairro/montagem-moveis-afonso-pena" },
+      { name: "Guatupê", href: "/bairro/montagem-moveis-guatupe" },
+      { name: "Cidade Jardim", href: "/bairro/montagem-moveis-cidade-jardim" },
+    ],
+    "Colombo": [
+      { name: "Centro", href: "/bairro/montagem-moveis-centro-colombo" },
+      { name: "Maracanã", href: "/bairro/montagem-moveis-maracana" },
+      { name: "Atuba", href: "/bairro/montagem-moveis-atuba-colombo" },
+    ],
+    "Pinhais": [
+      { name: "Centro", href: "/bairro/montagem-moveis-centro-pinhais" },
+      { name: "Vargem Grande", href: "/bairro/montagem-moveis-vargem-grande" },
+      { name: "Weissópolis", href: "/bairro/montagem-moveis-weissopolis" },
+    ],
+  };
+
+  const cityMontagemLinks = montagemMoveisLinks[city] || [];
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -108,6 +143,45 @@ const LocationPageTemplate = ({
             </div>
           </div>
         </section>
+
+        {/* Montagem de Móveis por Bairro */}
+        {cityMontagemLinks.length > 0 && (
+          <section className="py-16 bg-background">
+            <div className="container">
+              <div className="max-w-4xl mx-auto">
+                <div className="flex items-center justify-center gap-3 mb-8">
+                  <Armchair className="h-8 w-8 text-primary" />
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-center">
+                    Montagem de Móveis em {city}
+                  </h2>
+                </div>
+                <p className="text-muted-foreground text-center mb-8">
+                  Montador de móveis profissional nos principais bairros de {city}
+                </p>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {cityMontagemLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      className="flex items-center gap-2 bg-muted/50 rounded-lg px-4 py-3 border border-border/50 hover:border-secondary/50 hover:shadow-card transition-all"
+                    >
+                      <Armchair className="h-5 w-5 text-secondary" />
+                      <span className="text-sm font-medium text-foreground">{link.name}</span>
+                    </Link>
+                  ))}
+                </div>
+                <div className="text-center mt-6">
+                  <Link
+                    to="/montagem-moveis"
+                    className="text-primary hover:text-primary/80 font-medium underline underline-offset-4"
+                  >
+                    Ver todos os serviços de montagem de móveis →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* CTA */}
         <section className="py-16 bg-secondary">
