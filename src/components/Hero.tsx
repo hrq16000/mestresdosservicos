@@ -28,8 +28,9 @@ const Hero = () => {
 
           {/* Subtitle */}
           <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            Quando você precisa de reparo, instalação, manutenção ou assistência técnica, 
-            entregamos <strong className="text-secondary">qualidade, segurança e atendimento rápido</strong>.
+            Reparos, instalações, manutenção e <strong className="text-secondary">assistência técnica</strong> de toda linha: 
+            branca, marrom, eletrônicos, eletrodomésticos e conserto de ferramentas. 
+            <strong className="text-secondary"> Qualidade, segurança e atendimento rápido</strong>.
           </p>
 
           {/* Features */}
