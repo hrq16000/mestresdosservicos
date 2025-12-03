@@ -875,4 +875,70 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+
+  <!-- Montagem de Móveis - Bairros São José dos Pinhais -->
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-centro-sao-jose-dos-pinhais</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-afonso-pena-sao-jose</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-guatupe-sao-jose</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-cidade-jardim-sao-jose</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Montagem de Móveis - Bairros Colombo -->
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-centro-colombo</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-maracana-colombo</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-atuba-colombo</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Montagem de Móveis - Bairros Pinhais -->
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-centro-pinhais</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-vargem-grande-pinhais</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-weissopolis-pinhais</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
