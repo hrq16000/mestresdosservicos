@@ -52,7 +52,7 @@ const PriceSection = () => {
           </div>
 
           <a
-            href="https://wa.me/5541974752053?text=Olá! Gostaria de agendar um serviço. Vi que o preço começa em R$ 99,99."
+            href="https://wa.me/5541997452053?text=Olá! Gostaria de agendar um serviço. Vi que o preço começa em R$ 99,99."
             target="_blank"
             rel="noopener noreferrer"
           >

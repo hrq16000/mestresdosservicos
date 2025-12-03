@@ -51,7 +51,7 @@ const Hero = () => {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{ animationDelay: "0.4s" }}>
             <a
-              href="https://wa.me/5541974752053?text=Olá! Gostaria de um orçamento."
+              href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento."
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -61,7 +61,7 @@ const Hero = () => {
                 <ArrowRight className="h-5 w-5" />
               </Button>
             </a>
-            <a href="tel:+5541974752053">
+            <a href="tel:+5541997452053">
               <Button variant="outline" size="xl" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                 <Phone className="h-5 w-5" />
                 (41) 9745-2053

@@ -16,6 +16,7 @@ const Header = () => {
     { href: "/marido-de-aluguel", label: "Marido de Aluguel" },
     { href: "/informatica", label: "TI & Informática" },
     { href: "/locais", label: "Regiões" },
+    { href: "/contato", label: "Contato" },
   ];
 
   const isActive = (href: string) => location.pathname === href;
@@ -50,14 +51,14 @@ const Header = () => {
 
         {/* CTA Buttons */}
         <div className="hidden md:flex items-center gap-3">
-          <a href="tel:+5541974752053">
+          <a href="tel:+5541997452053">
             <Button variant="outline" size="sm" className="gap-2">
               <Phone className="h-4 w-4" />
-              <span className="hidden xl:inline">(41) 9745-2053</span>
+              <span className="hidden xl:inline">(41) 99745-2053</span>
             </Button>
           </a>
           <a
-            href="https://wa.me/5541974752053?text=Olá! Gostaria de um orçamento."
+            href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento."
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -97,14 +98,14 @@ const Header = () => {
               </Link>
             ))}
             <div className="flex gap-2 mt-4">
-              <a href="tel:+5541974752053" className="flex-1">
+              <a href="tel:+5541997452053" className="flex-1">
                 <Button variant="outline" className="w-full gap-2">
                   <Phone className="h-4 w-4" />
                   Ligar
                 </Button>
               </a>
               <a
-                href="https://wa.me/5541974752053?text=Olá! Gostaria de um orçamento."
+                href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1"

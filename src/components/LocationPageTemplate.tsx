@@ -48,7 +48,7 @@ const LocationPageTemplate = ({
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href={`https://wa.me/5541974752053?text=Olá! Preciso de um serviço em ${city}.`}
+                  href={`https://wa.me/5541997452053?text=Olá! Preciso de um serviço em ${city}.`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -57,10 +57,10 @@ const LocationPageTemplate = ({
                     Solicitar Orçamento
                   </Button>
                 </a>
-                <a href="tel:+5541974752053">
+                <a href="tel:+5541997452053">
                   <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                     <Phone className="h-5 w-5" />
-                    (41) 9745-2053
+                    (41) 99745-2053
                   </Button>
                 </a>
               </div>
@@ -119,7 +119,7 @@ const LocationPageTemplate = ({
               Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
             </p>
             <a
-              href={`https://wa.me/5541974752053?text=Olá! Preciso de um serviço em ${city}.`}
+              href={`https://wa.me/5541997452053?text=Olá! Preciso de um serviço em ${city}.`}
               target="_blank"
               rel="noopener noreferrer"
             >
