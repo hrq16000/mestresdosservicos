@@ -23,16 +23,16 @@ const Hero = () => {
           animationDelay: "0.1s"
         }}>
             Mestre dos Serviços
-            <span className="block text-secondary mt-2">Sua Casa em Boas Mãos</span>
+            <span className="block text-secondary mt-2">Solução Completa para Você</span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto animate-fade-in" style={{
           animationDelay: "0.2s"
         }}>
-            Reparos, instalações, manutenção e <strong className="text-secondary">assistência técnica</strong> de toda linha: 
-            branca, marrom, eletrônicos, eletrodomésticos e conserto de ferramentas. 
-            <strong className="text-secondary"> Qualidade, segurança e atendimento rápido</strong>.
+            Do <strong className="text-secondary">reparo rápido</strong> ao <strong className="text-secondary">projeto completo</strong>. 
+            Assistência técnica de linha branca, marrom, eletrônicos e ferramentas. 
+            Elétrica, hidráulica, pintura, TI e segurança. <strong className="text-secondary">Para residências, empresas e condomínios</strong>.
           </p>
 
           {/* Features */}

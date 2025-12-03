@@ -13,12 +13,12 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Mestre dos Serviços | Marido de Aluguel em Curitiba e Região</title>
+        <title>Mestre dos Serviços | Soluções Completas para Residências, Empresas e Condomínios</title>
         <meta
           name="description"
-          content="Serviços profissionais de elétrica, hidráulica, pintura, marido de aluguel, TI e segurança em Curitiba, São José dos Pinhais e região. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+          content="Assistência técnica, reparos rápidos e projetos completos. Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região. A partir de R$ 99,99. WhatsApp: (41) 99745-2053"
         />
-        <meta name="keywords" content="marido de aluguel, eletricista, encanador, pintor, curitiba, são josé dos pinhais, pinhais" />
+        <meta name="keywords" content="marido de aluguel, assistência técnica, eletricista, encanador, pintor, conserto geladeira, curitiba, são josé dos pinhais" />
         <link rel="canonical" href="https://mestredosservicos.com.br" />
       </Helmet>
       
