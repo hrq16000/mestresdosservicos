@@ -317,12 +317,15 @@ const MontagemMoveis = () => {
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
                   Atendemos em Curitiba e Região
                 </h2>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                
+                {/* Cidades */}
+                <h3 className="font-display text-lg font-semibold text-center mb-4 text-primary">Por Cidade</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
                   <a href="/montagem-moveis-curitiba" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
                     <span className="text-foreground font-medium">Curitiba</span>
                   </a>
                   <a href="/montagem-moveis-sao-jose-dos-pinhais" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
-                    <span className="text-foreground font-medium">São José dos Pinhais</span>
+                    <span className="text-foreground font-medium">São José</span>
                   </a>
                   <a href="/montagem-moveis-pinhais" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
                     <span className="text-foreground font-medium">Pinhais</span>
@@ -336,22 +339,66 @@ const MontagemMoveis = () => {
                   <a href="/montagem-moveis-campo-largo" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
                     <span className="text-foreground font-medium">Campo Largo</span>
                   </a>
-                  <a href="/montagem-moveis-batel-curitiba" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
-                    <span className="text-foreground font-medium">Batel</span>
+                </div>
+                
+                {/* Bairros de Curitiba */}
+                <h3 className="font-display text-lg font-semibold text-center mb-4 text-primary">Bairros de Curitiba</h3>
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 mb-8">
+                  <a href="/montagem-moveis-centro-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Centro</span>
                   </a>
-                  <a href="/montagem-moveis-agua-verde-curitiba" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
-                    <span className="text-foreground font-medium">Água Verde</span>
+                  <a href="/montagem-moveis-batel-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Batel</span>
+                  </a>
+                  <a href="/montagem-moveis-agua-verde-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Água Verde</span>
+                  </a>
+                  <a href="/montagem-moveis-portao-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Portão</span>
+                  </a>
+                  <a href="/montagem-moveis-santa-felicidade-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Santa Felicidade</span>
+                  </a>
+                  <a href="/montagem-moveis-boqueirao-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Boqueirão</span>
+                  </a>
+                  <a href="/montagem-moveis-xaxim-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Xaxim</span>
+                  </a>
+                  <a href="/montagem-moveis-cajuru-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Cajuru</span>
+                  </a>
+                  <a href="/montagem-moveis-boa-vista-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Boa Vista</span>
+                  </a>
+                  <a href="/montagem-moveis-bacacheri-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Bacacheri</span>
+                  </a>
+                  <a href="/montagem-moveis-novo-mundo-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Novo Mundo</span>
+                  </a>
+                  <a href="/montagem-moveis-pinheirinho-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Pinheirinho</span>
+                  </a>
+                  <a href="/montagem-moveis-capao-raso-curitiba" className="bg-card rounded-lg p-3 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground text-sm">Capão Raso</span>
                   </a>
                 </div>
-                <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <a href="/marido-de-aluguel" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
-                    <span className="text-foreground font-medium">Marido de Aluguel</span>
+
+                {/* Outros Serviços */}
+                <h3 className="font-display text-lg font-semibold text-center mb-4 text-primary">Outros Serviços</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                  <a href="/assistencia-tecnica" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Assistência Técnica</span>
                   </a>
-                  <a href="/faq-marido-de-aluguel" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
-                    <span className="text-foreground font-medium">FAQ - Marido de Aluguel</span>
+                  <a href="/informatica" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Informática</span>
                   </a>
-                  <a href="/sobre-marido-de-aluguel" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
-                    <span className="text-foreground font-medium">Sobre Marido de Aluguel</span>
+                  <a href="/eletrica" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Elétrica</span>
+                  </a>
+                  <a href="/hidraulica" className="bg-card rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center">
+                    <span className="text-foreground font-medium">Hidráulica</span>
                   </a>
                 </div>
               </div>

@@ -1,4 +1,4 @@
-import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Settings } from "lucide-react";
+import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Settings, Armchair } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 
 import eletricaImg from "@/assets/services/eletrica.jpg";
@@ -8,6 +8,7 @@ import maridoAluguelImg from "@/assets/services/marido-aluguel.jpg";
 import informaticaImg from "@/assets/services/informatica.jpg";
 import cftvImg from "@/assets/services/cftv.jpg";
 import assistenciaTecnicaImg from "@/assets/services/assistencia-tecnica.jpg";
+import montagemMoveisImg from "@/assets/services/montagem-moveis.jpg";
 
 const ServicesSection = () => {
   const services = [
@@ -66,6 +67,14 @@ const ServicesSection = () => {
       href: "/assistencia-tecnica",
       image: assistenciaTecnicaImg,
       items: ["Linha branca (geladeira, máquina de lavar)", "Linha marrom (TV, som)", "Eletrônicos", "Ferramentas"],
+    },
+    {
+      title: "Montagem de Móveis",
+      description: "Montagem e desmontagem de móveis de todas as lojas. Guarda-roupas, camas, estantes e planejados.",
+      icon: Armchair,
+      href: "/montagem-moveis",
+      image: montagemMoveisImg,
+      items: ["Guarda-roupas e armários", "Camas e beliches", "Móveis planejados", "Desmontagem para mudança"],
     },
   ];
 
