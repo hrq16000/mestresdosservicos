@@ -12,6 +12,11 @@ interface ServiceSchemaData {
   serviceType?: string;
 }
 
+interface RelatedLink {
+  label: string;
+  href: string;
+}
+
 interface ServicePageTemplateProps {
   title: string;
   subtitle: string;
@@ -22,6 +27,7 @@ interface ServicePageTemplateProps {
   metaTitle?: string;
   metaDescription?: string;
   schemaData?: ServiceSchemaData;
+  relatedLinks?: RelatedLink[];
 }
 
 const ServicePageTemplate = ({
@@ -34,6 +40,7 @@ const ServicePageTemplate = ({
   metaTitle,
   metaDescription,
   schemaData,
+  relatedLinks,
 }: ServicePageTemplateProps) => {
   const defaultBenefits = [
     "Profissionais qualificados",
@@ -213,6 +220,30 @@ const ServicePageTemplate = ({
               </div>
             </div>
           </section>
+
+          {/* Related Links */}
+          {relatedLinks && relatedLinks.length > 0 && (
+            <section className="py-16 bg-background">
+              <div className="container">
+                <div className="max-w-4xl mx-auto">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+                    Saiba Mais
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {relatedLinks.map((link, index) => (
+                      <a
+                        key={index}
+                        href={link.href}
+                        className="bg-muted/50 rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:bg-muted transition-colors text-center"
+                      >
+                        <span className="text-foreground font-medium">{link.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* CTA */}
           <section className="py-16 bg-secondary">

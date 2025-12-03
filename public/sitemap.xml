@@ -620,13 +620,13 @@
 
   <!-- Páginas de FAQ -->
   <url>
-    <loc>https://mestredosservicos.com.br/faq/informatica</loc>
+    <loc>https://mestredosservicos.com.br/faq-informatica</loc>
     <lastmod>2025-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mestredosservicos.com.br/faq/assistencia-tecnica</loc>
+    <loc>https://mestredosservicos.com.br/faq-assistencia-tecnica</loc>
     <lastmod>2025-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -634,13 +634,13 @@
 
   <!-- Páginas Sobre -->
   <url>
-    <loc>https://mestredosservicos.com.br/sobre/informatica</loc>
+    <loc>https://mestredosservicos.com.br/sobre-informatica</loc>
     <lastmod>2025-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mestredosservicos.com.br/sobre/assistencia-tecnica</loc>
+    <loc>https://mestredosservicos.com.br/sobre-assistencia-tecnica</loc>
     <lastmod>2025-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -667,6 +667,68 @@
   </url>
   <url>
     <loc>https://mestredosservicos.com.br/rede-wifi</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/backup-dados</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/recuperacao-dados</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/limpeza-virus</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/upgrade-hardware</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Informática por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/informatica-curitiba</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/informatica-sao-jose-dos-pinhais</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/informatica-pinhais</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/informatica-colombo</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/informatica-araucaria</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/informatica-campo-largo</loc>
     <lastmod>2025-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
