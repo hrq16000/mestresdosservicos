@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+import { Armchair } from "lucide-react";
 import LocationCard from "./LocationCard";
 
 const LocationsSection = () => {
@@ -34,6 +36,15 @@ const LocationsSection = () => {
     },
   ];
 
+  const montagemMoveisLinks = [
+    { city: "Curitiba", href: "/montagem-moveis-curitiba" },
+    { city: "São José dos Pinhais", href: "/montagem-moveis-sao-jose-dos-pinhais" },
+    { city: "Pinhais", href: "/montagem-moveis-pinhais" },
+    { city: "Colombo", href: "/montagem-moveis-colombo" },
+    { city: "Araucária", href: "/montagem-moveis-araucaria" },
+    { city: "Campo Largo", href: "/montagem-moveis-campo-largo" },
+  ];
+
   return (
     <section className="py-16 md:py-24 bg-muted/50">
       <div className="container">
@@ -53,6 +64,36 @@ const LocationsSection = () => {
           {locations.map((location) => (
             <LocationCard key={location.href} {...location} />
           ))}
+        </div>
+
+        {/* Montagem de Móveis */}
+        <div className="mt-12 pt-12 border-t border-border/50">
+          <div className="flex items-center justify-center gap-3 mb-6">
+            <Armchair className="h-7 w-7 text-primary" />
+            <h3 className="font-display text-xl md:text-2xl font-bold text-foreground">
+              Montagem de Móveis por Cidade
+            </h3>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3">
+            {montagemMoveisLinks.map((link) => (
+              <Link
+                key={link.href}
+                to={link.href}
+                className="flex items-center gap-2 bg-card rounded-lg px-4 py-2 border border-border/50 hover:border-secondary/50 hover:shadow-card transition-all"
+              >
+                <Armchair className="h-4 w-4 text-secondary" />
+                <span className="text-sm font-medium text-foreground">{link.city}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-4">
+            <Link
+              to="/montagem-moveis"
+              className="text-primary hover:text-primary/80 font-medium text-sm underline underline-offset-4"
+            >
+              Ver todos os serviços de montagem →
+            </Link>
+          </div>
         </div>
       </div>
     </section>
