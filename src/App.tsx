@@ -68,6 +68,13 @@ import MontagemMoveisCentroCuritiba from "./pages/bairros/MontagemMoveisCentroCu
 import MontagemMoveisPortao from "./pages/bairros/MontagemMoveisPortao";
 import MontagemMoveisBoqueiraoCtba from "./pages/bairros/MontagemMoveisBoqueiraoCtba";
 import MontagemMoveisSantaFelicidade from "./pages/bairros/MontagemMoveisSantaFelicidade";
+import MontagemMoveisXaxim from "./pages/bairros/MontagemMoveisXaxim";
+import MontagemMoveisCajuru from "./pages/bairros/MontagemMoveisCajuru";
+import MontagemMoveisBoaVista from "./pages/bairros/MontagemMoveisBoaVista";
+import MontagemMoveisBacacheri from "./pages/bairros/MontagemMoveisBacacheri";
+import MontagemMoveisNovoMundo from "./pages/bairros/MontagemMoveisNovoMundo";
+import MontagemMoveisPinheirinho from "./pages/bairros/MontagemMoveisPinheirinho";
+import MontagemMoveisCapaoRaso from "./pages/bairros/MontagemMoveisCapaoRaso";
 
 // Montagem de Móveis - Bairros São José dos Pinhais
 import MontagemMoveisCentroSaoJose from "./pages/bairros/MontagemMoveisCentroSaoJose";
@@ -193,6 +200,13 @@ const App = () => (
             <Route path="/montagem-moveis-portao-curitiba" element={<MontagemMoveisPortao />} />
             <Route path="/montagem-moveis-boqueirao-curitiba" element={<MontagemMoveisBoqueiraoCtba />} />
             <Route path="/montagem-moveis-santa-felicidade-curitiba" element={<MontagemMoveisSantaFelicidade />} />
+            <Route path="/montagem-moveis-xaxim-curitiba" element={<MontagemMoveisXaxim />} />
+            <Route path="/montagem-moveis-cajuru-curitiba" element={<MontagemMoveisCajuru />} />
+            <Route path="/montagem-moveis-boa-vista-curitiba" element={<MontagemMoveisBoaVista />} />
+            <Route path="/montagem-moveis-bacacheri-curitiba" element={<MontagemMoveisBacacheri />} />
+            <Route path="/montagem-moveis-novo-mundo-curitiba" element={<MontagemMoveisNovoMundo />} />
+            <Route path="/montagem-moveis-pinheirinho-curitiba" element={<MontagemMoveisPinheirinho />} />
+            <Route path="/montagem-moveis-capao-raso-curitiba" element={<MontagemMoveisCapaoRaso />} />
             
             {/* Montagem de Móveis por bairro - São José dos Pinhais */}
             <Route path="/montagem-moveis-centro-sao-jose-dos-pinhais" element={<MontagemMoveisCentroSaoJose />} />
