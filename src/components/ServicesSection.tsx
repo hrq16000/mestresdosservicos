@@ -1,6 +1,14 @@
 import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Settings } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 
+import eletricaImg from "@/assets/services/eletrica.jpg";
+import hidraulicaImg from "@/assets/services/hidraulica.jpg";
+import pinturaImg from "@/assets/services/pintura.jpg";
+import maridoAluguelImg from "@/assets/services/marido-aluguel.jpg";
+import informaticaImg from "@/assets/services/informatica.jpg";
+import cftvImg from "@/assets/services/cftv.jpg";
+import assistenciaTecnicaImg from "@/assets/services/assistencia-tecnica.jpg";
+
 const ServicesSection = () => {
   const services = [
     {
@@ -8,6 +16,7 @@ const ServicesSection = () => {
       description: "Instalações completas, troca de disjuntores, iluminação, quadros elétricos e laudos.",
       icon: Zap,
       href: "/eletrica",
+      image: eletricaImg,
       items: ["Instalações completas", "Troca de disjuntores", "Iluminação interna e externa", "Quadros elétricos"],
     },
     {
@@ -15,6 +24,7 @@ const ServicesSection = () => {
       description: "Vazamentos, instalação de louças e metais, chuveiros, pias e reparos emergenciais.",
       icon: Droplets,
       href: "/hidraulica",
+      image: hidraulicaImg,
       items: ["Vazamentos", "Instalação de louças", "Chuveiros e torneiras", "Reparos emergenciais"],
     },
     {
@@ -22,6 +32,7 @@ const ServicesSection = () => {
       description: "Acabamento de alto padrão, pintura decorativa, pós-obra e ambientes internos/externos.",
       icon: PaintBucket,
       href: "/pintura",
+      image: pinturaImg,
       items: ["Acabamento premium", "Pintura decorativa", "Pintura pós-obra", "Ambientes internos e externos"],
     },
     {
@@ -29,6 +40,7 @@ const ServicesSection = () => {
       description: "Montagem de móveis, fixação de TVs e prateleiras, pequenos consertos e soluções rápidas.",
       icon: Wrench,
       href: "/marido-de-aluguel",
+      image: maridoAluguelImg,
       items: ["Montagem de móveis", "Fixação de TVs e quadros", "Pequenos consertos", "Soluções rápidas"],
     },
     {
@@ -36,6 +48,7 @@ const ServicesSection = () => {
       description: "Formatação, upgrades, manutenção de computadores, redes Wi-Fi e suporte técnico.",
       icon: Monitor,
       href: "/informatica",
+      image: informaticaImg,
       items: ["Formatação e otimização", "Upgrades (RAM, SSD)", "Redes Wi-Fi", "Suporte remoto e presencial"],
     },
     {
@@ -43,6 +56,7 @@ const ServicesSection = () => {
       description: "Instalação de câmeras, DVR/NVR, monitoramento via smartphone e projetos completos.",
       icon: Camera,
       href: "/cftv",
+      image: cftvImg,
       items: ["Câmeras de segurança", "DVR/NVR e acesso remoto", "Alarmes", "Fechaduras digitais"],
     },
     {
@@ -50,6 +64,7 @@ const ServicesSection = () => {
       description: "Conserto de eletrodomésticos, eletrônicos, linha branca, linha marrom e ferramentas.",
       icon: Settings,
       href: "/assistencia-tecnica",
+      image: assistenciaTecnicaImg,
       items: ["Linha branca (geladeira, máquina de lavar)", "Linha marrom (TV, som)", "Eletrônicos", "Ferramentas"],
     },
   ];
