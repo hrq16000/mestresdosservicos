@@ -33,6 +33,12 @@ const MaridoDeAluguel = () => {
         description="Montagem de móveis, fixação de suportes, TVs, quadros, prateleiras, pequenos consertos e muito mais."
         icon={Wrench}
         services={services}
+        schemaData={{
+          serviceName: "Marido de Aluguel",
+          serviceDescription: "Marido de aluguel em Curitiba e região. Montagem de móveis, fixação de TVs, pequenos consertos.",
+          serviceUrl: "https://mestredosservicos.com.br/marido-de-aluguel",
+          serviceType: "Handyman"
+        }}
       />
     </>
   );

@@ -33,6 +33,12 @@ const CFTV = () => {
         description="Instalação de câmeras de segurança, DVR/NVR, acesso remoto, alarmes, fechaduras digitais e projetos completos."
         icon={Camera}
         services={services}
+        schemaData={{
+          serviceName: "CFTV e Segurança Eletrônica",
+          serviceDescription: "Instalação de câmeras de segurança e CFTV em Curitiba e região. DVR, NVR, alarmes, fechaduras digitais.",
+          serviceUrl: "https://mestredosservicos.com.br/cftv",
+          serviceType: "SecuritySystemInstallation"
+        }}
       />
     </>
   );

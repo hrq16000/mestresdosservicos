@@ -33,6 +33,12 @@ const Pintura = () => {
         description="Pintura decorativa, pós-obra, ambientes internos e externos com profissionais especializados."
         icon={PaintBucket}
         services={services}
+        schemaData={{
+          serviceName: "Pintura Residencial e Comercial",
+          serviceDescription: "Serviços de pintura residencial e comercial em Curitiba e região. Acabamento de alto padrão.",
+          serviceUrl: "https://mestredosservicos.com.br/pintura",
+          serviceType: "HousePainter"
+        }}
       />
     </>
   );

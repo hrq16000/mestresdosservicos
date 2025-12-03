@@ -33,6 +33,12 @@ const Informatica = () => {
         description="Formatação, otimização, upgrades, manutenção de computadores e notebooks, redes Wi-Fi e suporte técnico."
         icon={Monitor}
         services={services}
+        schemaData={{
+          serviceName: "TI e Informática",
+          serviceDescription: "Assistência técnica em informática em Curitiba e região. Formatação, upgrades, redes Wi-Fi, suporte técnico.",
+          serviceUrl: "https://mestredosservicos.com.br/informatica",
+          serviceType: "ComputerRepair"
+        }}
       />
     </>
   );

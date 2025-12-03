@@ -33,6 +33,12 @@ const Hidraulica = () => {
         description="Conserto de vazamentos, instalação de louças e metais, chuveiros, pias, torneiras e reparos emergenciais."
         icon={Droplets}
         services={services}
+        schemaData={{
+          serviceName: "Encanador / Hidráulica",
+          serviceDescription: "Serviços de hidráulica em Curitiba e região. Vazamentos, instalação de louças, chuveiros, torneiras.",
+          serviceUrl: "https://mestredosservicos.com.br/hidraulica",
+          serviceType: "Plumber"
+        }}
       />
     </>
   );

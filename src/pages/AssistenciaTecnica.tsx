@@ -48,6 +48,12 @@ const AssistenciaTecnica = () => {
         icon={Settings}
         services={services}
         benefits={benefits}
+        schemaData={{
+          serviceName: "Assistência Técnica",
+          serviceDescription: "Assistência técnica em Curitiba e região. Conserto de eletrodomésticos, linha branca, linha marrom, eletrônicos e ferramentas.",
+          serviceUrl: "https://mestredosservicos.com.br/assistencia-tecnica",
+          serviceType: "ApplianceRepair"
+        }}
       />
     </>
   );

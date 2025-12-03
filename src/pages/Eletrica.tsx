@@ -33,6 +33,12 @@ const Eletrica = () => {
         description="Instalações completas, reparos, manutenção e laudos elétricos com profissionais qualificados e equipamentos adequados."
         icon={Zap}
         services={services}
+        schemaData={{
+          serviceName: "Eletricista Profissional",
+          serviceDescription: "Serviços de elétrica profissional em Curitiba e região. Instalações, reparos, quadros elétricos e laudos.",
+          serviceUrl: "https://mestredosservicos.com.br/eletrica",
+          serviceType: "Electrician"
+        }}
       />
     </>
   );
