@@ -60,13 +60,29 @@ import MontagemMoveisColombo from "./pages/servicos/MontagemMoveisColombo";
 import MontagemMoveisAraucaria from "./pages/servicos/MontagemMoveisAraucaria";
 import MontagemMoveisCampoLargo from "./pages/servicos/MontagemMoveisCampoLargo";
 
-// Montagem de Móveis - Bairros
+// Montagem de Móveis - Bairros Curitiba
 import MontagemMoveisBatel from "./pages/bairros/MontagemMoveisBatel";
 import MontagemMoveisAguaVerde from "./pages/bairros/MontagemMoveisAguaVerde";
 import MontagemMoveisCentroCuritiba from "./pages/bairros/MontagemMoveisCentroCuritiba";
 import MontagemMoveisPortao from "./pages/bairros/MontagemMoveisPortao";
 import MontagemMoveisBoqueiraoCtba from "./pages/bairros/MontagemMoveisBoqueiraoCtba";
 import MontagemMoveisSantaFelicidade from "./pages/bairros/MontagemMoveisSantaFelicidade";
+
+// Montagem de Móveis - Bairros São José dos Pinhais
+import MontagemMoveisCentroSaoJose from "./pages/bairros/MontagemMoveisCentroSaoJose";
+import MontagemMoveisAfonsoPena from "./pages/bairros/MontagemMoveisAfonsoPena";
+import MontagemMoveisGuatupe from "./pages/bairros/MontagemMoveisGuatupe";
+import MontagemMoveisCidadeJardim from "./pages/bairros/MontagemMoveisCidadeJardim";
+
+// Montagem de Móveis - Bairros Colombo
+import MontagemMoveisCentroColombo from "./pages/bairros/MontagemMoveisCentroColombo";
+import MontagemMoveisMaracana from "./pages/bairros/MontagemMoveisMaracana";
+import MontagemMoveisAtubaColombo from "./pages/bairros/MontagemMoveisAtubaColombo";
+
+// Montagem de Móveis - Bairros Pinhais
+import MontagemMoveisCentroPinhais from "./pages/bairros/MontagemMoveisCentroPinhais";
+import MontagemMoveisVargemGrande from "./pages/bairros/MontagemMoveisVargemGrande";
+import MontagemMoveisWeissopolis from "./pages/bairros/MontagemMoveisWeissopolis";
 
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
@@ -168,13 +184,29 @@ const App = () => (
             <Route path="/montagem-moveis-araucaria" element={<MontagemMoveisAraucaria />} />
             <Route path="/montagem-moveis-campo-largo" element={<MontagemMoveisCampoLargo />} />
             
-            {/* Montagem de Móveis por bairro */}
+            {/* Montagem de Móveis por bairro - Curitiba */}
             <Route path="/montagem-moveis-batel-curitiba" element={<MontagemMoveisBatel />} />
             <Route path="/montagem-moveis-agua-verde-curitiba" element={<MontagemMoveisAguaVerde />} />
             <Route path="/montagem-moveis-centro-curitiba" element={<MontagemMoveisCentroCuritiba />} />
             <Route path="/montagem-moveis-portao-curitiba" element={<MontagemMoveisPortao />} />
             <Route path="/montagem-moveis-boqueirao-curitiba" element={<MontagemMoveisBoqueiraoCtba />} />
             <Route path="/montagem-moveis-santa-felicidade-curitiba" element={<MontagemMoveisSantaFelicidade />} />
+            
+            {/* Montagem de Móveis por bairro - São José dos Pinhais */}
+            <Route path="/montagem-moveis-centro-sao-jose-dos-pinhais" element={<MontagemMoveisCentroSaoJose />} />
+            <Route path="/montagem-moveis-afonso-pena-sao-jose" element={<MontagemMoveisAfonsoPena />} />
+            <Route path="/montagem-moveis-guatupe-sao-jose" element={<MontagemMoveisGuatupe />} />
+            <Route path="/montagem-moveis-cidade-jardim-sao-jose" element={<MontagemMoveisCidadeJardim />} />
+            
+            {/* Montagem de Móveis por bairro - Colombo */}
+            <Route path="/montagem-moveis-centro-colombo" element={<MontagemMoveisCentroColombo />} />
+            <Route path="/montagem-moveis-maracana-colombo" element={<MontagemMoveisMaracana />} />
+            <Route path="/montagem-moveis-atuba-colombo" element={<MontagemMoveisAtubaColombo />} />
+            
+            {/* Montagem de Móveis por bairro - Pinhais */}
+            <Route path="/montagem-moveis-centro-pinhais" element={<MontagemMoveisCentroPinhais />} />
+            <Route path="/montagem-moveis-vargem-grande-pinhais" element={<MontagemMoveisVargemGrande />} />
+            <Route path="/montagem-moveis-weissopolis-pinhais" element={<MontagemMoveisWeissopolis />} />
             
             {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />
