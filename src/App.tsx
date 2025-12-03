@@ -25,6 +25,20 @@ import CampoLargo from "./pages/CampoLargo";
 import Contato from "./pages/Contato";
 import NotFound from "./pages/NotFound";
 
+// FAQ Pages
+import FAQInformatica from "./pages/faq/FAQInformatica";
+import FAQAssistenciaTecnica from "./pages/faq/FAQAssistenciaTecnica";
+
+// About Service Pages
+import SobreInformatica from "./pages/sobre/SobreInformatica";
+import SobreAssistenciaTecnica from "./pages/sobre/SobreAssistenciaTecnica";
+
+// Specific Service Pages
+import FormatacaoComputador from "./pages/servicos/FormatacaoComputador";
+import ManutencaoNotebook from "./pages/servicos/ManutencaoNotebook";
+import SuporteTecnico from "./pages/servicos/SuporteTecnico";
+import RedeWifi from "./pages/servicos/RedeWifi";
+
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
 import AssistenciaTecnicaSaoJose from "./pages/servicos/AssistenciaTecnicaSaoJose";
@@ -32,6 +46,10 @@ import AssistenciaTecnicaPinhais from "./pages/servicos/AssistenciaTecnicaPinhai
 import AssistenciaTecnicaColombo from "./pages/servicos/AssistenciaTecnicaColombo";
 import AssistenciaTecnicaAraucaria from "./pages/servicos/AssistenciaTecnicaAraucaria";
 import AssistenciaTecnicaCampoLargo from "./pages/servicos/AssistenciaTecnicaCampoLargo";
+
+// Service + Location Pages - Informática
+import InformaticaColombo from "./pages/servicos/InformaticaColombo";
+import InformaticaPinhais from "./pages/servicos/InformaticaPinhais";
 
 // Equipment Pages - Main
 import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
@@ -79,12 +97,32 @@ const App = () => (
             <Route path="/informatica" element={<Informatica />} />
             <Route path="/cftv" element={<CFTV />} />
             <Route path="/assistencia-tecnica" element={<AssistenciaTecnica />} />
+            
+            {/* FAQ Pages */}
+            <Route path="/faq-informatica" element={<FAQInformatica />} />
+            <Route path="/faq-assistencia-tecnica" element={<FAQAssistenciaTecnica />} />
+            
+            {/* About Service Pages */}
+            <Route path="/sobre-informatica" element={<SobreInformatica />} />
+            <Route path="/sobre-assistencia-tecnica" element={<SobreAssistenciaTecnica />} />
+            
+            {/* Specific Service Pages */}
+            <Route path="/formatacao-computador" element={<FormatacaoComputador />} />
+            <Route path="/manutencao-notebook" element={<ManutencaoNotebook />} />
+            <Route path="/suporte-tecnico" element={<SuporteTecnico />} />
+            <Route path="/rede-wifi" element={<RedeWifi />} />
+            
+            {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />
             <Route path="/assistencia-tecnica-sao-jose-dos-pinhais" element={<AssistenciaTecnicaSaoJose />} />
             <Route path="/assistencia-tecnica-pinhais" element={<AssistenciaTecnicaPinhais />} />
             <Route path="/assistencia-tecnica-colombo" element={<AssistenciaTecnicaColombo />} />
             <Route path="/assistencia-tecnica-araucaria" element={<AssistenciaTecnicaAraucaria />} />
             <Route path="/assistencia-tecnica-campo-largo" element={<AssistenciaTecnicaCampoLargo />} />
+            
+            {/* Informática por cidade */}
+            <Route path="/informatica-colombo" element={<InformaticaColombo />} />
+            <Route path="/informatica-pinhais" element={<InformaticaPinhais />} />
             
             {/* Equipment Routes - Main */}
             <Route path="/conserto-geladeira" element={<ConsertoGeladeira />} />
