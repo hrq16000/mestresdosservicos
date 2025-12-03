@@ -31,6 +31,21 @@ const AssistenciaTecnica = () => {
     "Atendimento residencial e comercial",
   ];
 
+  const relatedLinks = [
+    { label: "FAQ - Assistência Técnica", href: "/faq-assistencia-tecnica" },
+    { label: "Sobre Assistência Técnica", href: "/sobre-assistencia-tecnica" },
+    { label: "Conserto de Geladeira", href: "/conserto-geladeira" },
+    { label: "Conserto de Máquina de Lavar", href: "/conserto-maquina-de-lavar" },
+    { label: "Conserto de TV", href: "/conserto-tv" },
+    { label: "Conserto de Ar-Condicionado", href: "/conserto-ar-condicionado" },
+    { label: "Assistência Técnica Curitiba", href: "/assistencia-tecnica-curitiba" },
+    { label: "Assistência Técnica São José dos Pinhais", href: "/assistencia-tecnica-sao-jose-dos-pinhais" },
+    { label: "Assistência Técnica Pinhais", href: "/assistencia-tecnica-pinhais" },
+    { label: "Assistência Técnica Colombo", href: "/assistencia-tecnica-colombo" },
+    { label: "Assistência Técnica Araucária", href: "/assistencia-tecnica-araucaria" },
+    { label: "Assistência Técnica Campo Largo", href: "/assistencia-tecnica-campo-largo" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -48,6 +63,7 @@ const AssistenciaTecnica = () => {
         icon={Settings}
         services={services}
         benefits={benefits}
+        relatedLinks={relatedLinks}
         schemaData={{
           serviceName: "Assistência Técnica",
           serviceDescription: "Assistência técnica em Curitiba e região. Conserto de eletrodomésticos, linha branca, linha marrom, eletrônicos e ferramentas.",

@@ -18,6 +18,25 @@ const Informatica = () => {
     "Backup de dados",
   ];
 
+  const relatedLinks = [
+    { label: "FAQ - Informática", href: "/faq-informatica" },
+    { label: "Sobre Informática", href: "/sobre-informatica" },
+    { label: "Formatação de Computador", href: "/formatacao-computador" },
+    { label: "Manutenção de Notebook", href: "/manutencao-notebook" },
+    { label: "Suporte Técnico", href: "/suporte-tecnico" },
+    { label: "Configuração de Rede Wi-Fi", href: "/rede-wifi" },
+    { label: "Backup de Dados", href: "/backup-dados" },
+    { label: "Recuperação de Dados", href: "/recuperacao-dados" },
+    { label: "Limpeza de Vírus", href: "/limpeza-virus" },
+    { label: "Upgrade de Hardware", href: "/upgrade-hardware" },
+    { label: "Informática Curitiba", href: "/informatica-curitiba" },
+    { label: "Informática São José dos Pinhais", href: "/informatica-sao-jose-dos-pinhais" },
+    { label: "Informática Pinhais", href: "/informatica-pinhais" },
+    { label: "Informática Colombo", href: "/informatica-colombo" },
+    { label: "Informática Araucária", href: "/informatica-araucaria" },
+    { label: "Informática Campo Largo", href: "/informatica-campo-largo" },
+  ];
+
   return (
     <>
       <Helmet>
@@ -33,6 +52,7 @@ const Informatica = () => {
         description="Formatação, otimização, upgrades, manutenção de computadores e notebooks, redes Wi-Fi e suporte técnico."
         icon={Monitor}
         services={services}
+        relatedLinks={relatedLinks}
         schemaData={{
           serviceName: "TI e Informática",
           serviceDescription: "Assistência técnica em informática em Curitiba e região. Formatação, upgrades, redes Wi-Fi, suporte técnico.",

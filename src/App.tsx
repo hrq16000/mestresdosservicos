@@ -38,6 +38,10 @@ import FormatacaoComputador from "./pages/servicos/FormatacaoComputador";
 import ManutencaoNotebook from "./pages/servicos/ManutencaoNotebook";
 import SuporteTecnico from "./pages/servicos/SuporteTecnico";
 import RedeWifi from "./pages/servicos/RedeWifi";
+import BackupDados from "./pages/servicos/BackupDados";
+import RecuperacaoDados from "./pages/servicos/RecuperacaoDados";
+import LimpezaVirus from "./pages/servicos/LimpezaVirus";
+import UpgradeHardware from "./pages/servicos/UpgradeHardware";
 
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
@@ -48,8 +52,12 @@ import AssistenciaTecnicaAraucaria from "./pages/servicos/AssistenciaTecnicaArau
 import AssistenciaTecnicaCampoLargo from "./pages/servicos/AssistenciaTecnicaCampoLargo";
 
 // Service + Location Pages - Informática
+import InformaticaCuritiba from "./pages/servicos/InformaticaCuritiba";
+import InformaticaSaoJose from "./pages/servicos/InformaticaSaoJose";
 import InformaticaColombo from "./pages/servicos/InformaticaColombo";
 import InformaticaPinhais from "./pages/servicos/InformaticaPinhais";
+import InformaticaAraucaria from "./pages/servicos/InformaticaAraucaria";
+import InformaticaCampoLargo from "./pages/servicos/InformaticaCampoLargo";
 
 // Equipment Pages - Main
 import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
@@ -111,6 +119,10 @@ const App = () => (
             <Route path="/manutencao-notebook" element={<ManutencaoNotebook />} />
             <Route path="/suporte-tecnico" element={<SuporteTecnico />} />
             <Route path="/rede-wifi" element={<RedeWifi />} />
+            <Route path="/backup-dados" element={<BackupDados />} />
+            <Route path="/recuperacao-dados" element={<RecuperacaoDados />} />
+            <Route path="/limpeza-virus" element={<LimpezaVirus />} />
+            <Route path="/upgrade-hardware" element={<UpgradeHardware />} />
             
             {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />
@@ -121,8 +133,12 @@ const App = () => (
             <Route path="/assistencia-tecnica-campo-largo" element={<AssistenciaTecnicaCampoLargo />} />
             
             {/* Informática por cidade */}
+            <Route path="/informatica-curitiba" element={<InformaticaCuritiba />} />
+            <Route path="/informatica-sao-jose-dos-pinhais" element={<InformaticaSaoJose />} />
             <Route path="/informatica-colombo" element={<InformaticaColombo />} />
             <Route path="/informatica-pinhais" element={<InformaticaPinhais />} />
+            <Route path="/informatica-araucaria" element={<InformaticaAraucaria />} />
+            <Route path="/informatica-campo-largo" element={<InformaticaCampoLargo />} />
             
             {/* Equipment Routes - Main */}
             <Route path="/conserto-geladeira" element={<ConsertoGeladeira />} />
