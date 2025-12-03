@@ -793,4 +793,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+
+  <!-- Montagem de Móveis -->
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis</loc>
+    <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
