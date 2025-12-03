@@ -1,9 +1,7 @@
 import { MessageCircle, Phone, ArrowRight, Zap, Wrench, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
 const Hero = () => {
-  return (
-    <section className="relative bg-hero overflow-hidden">
+  return <section className="relative bg-hero overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-secondary rounded-full blur-3xl" />
@@ -21,20 +19,26 @@ const Hero = () => {
           </div>
 
           {/* Title */}
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in" style={{
+          animationDelay: "0.1s"
+        }}>
             Mestre dos Serviços
             <span className="block text-secondary mt-2">Sua Casa em Boas Mãos</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
+          <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto animate-fade-in" style={{
+          animationDelay: "0.2s"
+        }}>
             Reparos, instalações, manutenção e <strong className="text-secondary">assistência técnica</strong> de toda linha: 
             branca, marrom, eletrônicos, eletrodomésticos e conserto de ferramentas. 
             <strong className="text-secondary"> Qualidade, segurança e atendimento rápido</strong>.
           </p>
 
           {/* Features */}
-          <div className="flex flex-wrap justify-center gap-4 mb-10 animate-fade-in" style={{ animationDelay: "0.3s" }}>
+          <div className="flex flex-wrap justify-center gap-4 mb-10 animate-fade-in" style={{
+          animationDelay: "0.3s"
+        }}>
             <div className="flex items-center gap-2 bg-primary-foreground/10 rounded-lg px-4 py-2">
               <Wrench className="h-5 w-5 text-secondary" />
               <span className="text-sm text-primary-foreground">Profissionais Qualificados</span>
@@ -50,12 +54,10 @@ const Hero = () => {
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <a
-              href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{
+          animationDelay: "0.4s"
+        }}>
+            <a href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento." target="_blank" rel="noopener noreferrer">
               <Button variant="hero" size="xl" className="w-full sm:w-auto gap-2">
                 <MessageCircle className="h-5 w-5" />
                 Chamar no WhatsApp
@@ -65,13 +67,15 @@ const Hero = () => {
             <a href="tel:+5541997452053">
               <Button variant="outline" size="xl" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                 <Phone className="h-5 w-5" />
-                (41) 9745-2053
+                (41) 9 9745-2053
               </Button>
             </a>
           </div>
 
           {/* Trust Indicators */}
-          <div className="mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in" style={{ animationDelay: "0.5s" }}>
+          <div className="mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in" style={{
+          animationDelay: "0.5s"
+        }}>
             <p className="text-primary-foreground/60 text-sm mb-4">Atendemos toda Curitiba e Região Metropolitana</p>
             <div className="flex flex-wrap justify-center gap-6 text-primary-foreground/70 text-sm">
               <span>📍 Curitiba</span>
@@ -83,8 +87,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
