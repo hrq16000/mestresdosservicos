@@ -1,4 +1,4 @@
-import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Settings, Armchair } from "lucide-react";
+import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Settings, Armchair, Laptop } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 
 import eletricaImg from "@/assets/services/eletrica.jpg";
@@ -75,6 +75,14 @@ const ServicesSection = () => {
       href: "/montagem-moveis",
       image: montagemMoveisImg,
       items: ["Guarda-roupas e armários", "Camas e beliches", "Móveis planejados", "Desmontagem para mudança"],
+    },
+    {
+      title: "🔥 Assistência Premium",
+      description: "Reparo avançado em placa para MacBook, iPhone e placas de vídeo. Microsolda profissional.",
+      icon: Laptop,
+      href: "/assistencia-premium",
+      image: assistenciaTecnicaImg,
+      items: ["MacBook (placa lógica)", "iPhone (microsolda)", "Placa de vídeo (reballing)", "Coleta em domicílio"],
     },
   ];
 
