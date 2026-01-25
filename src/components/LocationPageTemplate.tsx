@@ -52,16 +52,35 @@ const LocationPageTemplate = ({
       { name: "Afonso Pena", href: "/montagem-moveis-afonso-pena-sao-jose" },
       { name: "Guatupê", href: "/montagem-moveis-guatupe-sao-jose" },
       { name: "Cidade Jardim", href: "/montagem-moveis-cidade-jardim-sao-jose" },
+      { name: "Boqueirão", href: "/montagem-moveis-boqueirao-sao-jose" },
+      { name: "Cruzeiro", href: "/montagem-moveis-cruzeiro-sao-jose" },
+      { name: "Pedro Moro", href: "/montagem-moveis-pedro-moro-sao-jose" },
     ],
     "Colombo": [
       { name: "Centro", href: "/montagem-moveis-centro-colombo" },
       { name: "Maracanã", href: "/montagem-moveis-maracana-colombo" },
       { name: "Atuba", href: "/montagem-moveis-atuba-colombo" },
+      { name: "Roça Grande", href: "/montagem-moveis-roca-grande-colombo" },
+      { name: "Osasco", href: "/montagem-moveis-osasco-colombo" },
+      { name: "Palmital", href: "/montagem-moveis-palmital-colombo" },
     ],
     "Pinhais": [
       { name: "Centro", href: "/montagem-moveis-centro-pinhais" },
       { name: "Vargem Grande", href: "/montagem-moveis-vargem-grande-pinhais" },
       { name: "Weissópolis", href: "/montagem-moveis-weissopolis-pinhais" },
+      { name: "Emiliano Perneta", href: "/montagem-moveis-emiliano-perneta-pinhais" },
+      { name: "Estância Pinhais", href: "/montagem-moveis-estancia-pinhais" },
+    ],
+    "Araucária": [
+      { name: "Centro", href: "/montagem-moveis-centro-araucaria" },
+      { name: "Chapada", href: "/montagem-moveis-chapada-araucaria" },
+      { name: "Iguaçu", href: "/montagem-moveis-iguacu-araucaria" },
+      { name: "Costeira", href: "/montagem-moveis-costeira-araucaria" },
+    ],
+    "Campo Largo": [
+      { name: "Centro", href: "/montagem-moveis-centro-campo-largo" },
+      { name: "Ferraria", href: "/montagem-moveis-ferraria-campo-largo" },
+      { name: "Rondinha", href: "/montagem-moveis-rondinha-campo-largo" },
     ],
   };
 

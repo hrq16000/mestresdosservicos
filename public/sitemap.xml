@@ -963,6 +963,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-roca-grande-colombo</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-osasco-colombo</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-palmital-colombo</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 
   <!-- Montagem de Móveis - Bairros Pinhais -->
   <url>
@@ -980,6 +998,84 @@
   <url>
     <loc>https://mestredosservicos.com.br/montagem-moveis-weissopolis-pinhais</loc>
     <lastmod>2025-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-emiliano-perneta-pinhais</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-estancia-pinhais</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Montagem de Móveis - Bairros São José dos Pinhais (adicionais) -->
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-boqueirao-sao-jose</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-cruzeiro-sao-jose</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-pedro-moro-sao-jose</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Montagem de Móveis - Bairros Araucária -->
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-centro-araucaria</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-chapada-araucaria</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-iguacu-araucaria</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-costeira-araucaria</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Montagem de Móveis - Bairros Campo Largo -->
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-centro-campo-largo</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-ferraria-campo-largo</loc>
+    <lastmod>2025-01-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/montagem-moveis-rondinha-campo-largo</loc>
+    <lastmod>2025-01-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
