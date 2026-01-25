@@ -86,11 +86,32 @@ import MontagemMoveisCidadeJardim from "./pages/bairros/MontagemMoveisCidadeJard
 import MontagemMoveisCentroColombo from "./pages/bairros/MontagemMoveisCentroColombo";
 import MontagemMoveisMaracana from "./pages/bairros/MontagemMoveisMaracana";
 import MontagemMoveisAtubaColombo from "./pages/bairros/MontagemMoveisAtubaColombo";
+import MontagemMoveisRocaGrande from "./pages/bairros/MontagemMoveisRocaGrande";
+import MontagemMoveisOsasco from "./pages/bairros/MontagemMoveisOsasco";
+import MontagemMoveisPalmital from "./pages/bairros/MontagemMoveisPalmital";
 
 // Montagem de Móveis - Bairros Pinhais
 import MontagemMoveisCentroPinhais from "./pages/bairros/MontagemMoveisCentroPinhais";
 import MontagemMoveisVargemGrande from "./pages/bairros/MontagemMoveisVargemGrande";
 import MontagemMoveisWeissopolis from "./pages/bairros/MontagemMoveisWeissopolis";
+import MontagemMoveisEmilianoPerneta from "./pages/bairros/MontagemMoveisEmilianoPerneta";
+import MontagemMoveisEstanciaPinhais from "./pages/bairros/MontagemMoveisEstanciaPinhais";
+
+// Montagem de Móveis - Bairros São José dos Pinhais (adicionais)
+import MontagemMoveisBoqueiraoSaoJose from "./pages/bairros/MontagemMoveisBoqueiraoSaoJose";
+import MontagemMoveisCruzeiro from "./pages/bairros/MontagemMoveisCruzeiro";
+import MontagemMoveisPedroMoro from "./pages/bairros/MontagemMoveisPedroMoro";
+
+// Montagem de Móveis - Bairros Araucária
+import MontagemMoveisCentroAraucaria from "./pages/bairros/MontagemMoveisCentroAraucaria";
+import MontagemMoveisChapada from "./pages/bairros/MontagemMoveisChapada";
+import MontagemMoveisIguacu from "./pages/bairros/MontagemMoveisIguacu";
+import MontagemMoveisCosteira from "./pages/bairros/MontagemMoveisCosteira";
+
+// Montagem de Móveis - Bairros Campo Largo
+import MontagemMoveisCentroCampoLargo from "./pages/bairros/MontagemMoveisCentroCampoLargo";
+import MontagemMoveisFerraria from "./pages/bairros/MontagemMoveisFerraria";
+import MontagemMoveisRondinha from "./pages/bairros/MontagemMoveisRondinha";
 
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
@@ -218,11 +239,32 @@ const App = () => (
             <Route path="/montagem-moveis-centro-colombo" element={<MontagemMoveisCentroColombo />} />
             <Route path="/montagem-moveis-maracana-colombo" element={<MontagemMoveisMaracana />} />
             <Route path="/montagem-moveis-atuba-colombo" element={<MontagemMoveisAtubaColombo />} />
+            <Route path="/montagem-moveis-roca-grande-colombo" element={<MontagemMoveisRocaGrande />} />
+            <Route path="/montagem-moveis-osasco-colombo" element={<MontagemMoveisOsasco />} />
+            <Route path="/montagem-moveis-palmital-colombo" element={<MontagemMoveisPalmital />} />
             
             {/* Montagem de Móveis por bairro - Pinhais */}
             <Route path="/montagem-moveis-centro-pinhais" element={<MontagemMoveisCentroPinhais />} />
             <Route path="/montagem-moveis-vargem-grande-pinhais" element={<MontagemMoveisVargemGrande />} />
             <Route path="/montagem-moveis-weissopolis-pinhais" element={<MontagemMoveisWeissopolis />} />
+            <Route path="/montagem-moveis-emiliano-perneta-pinhais" element={<MontagemMoveisEmilianoPerneta />} />
+            <Route path="/montagem-moveis-estancia-pinhais" element={<MontagemMoveisEstanciaPinhais />} />
+            
+            {/* Montagem de Móveis por bairro - São José dos Pinhais (adicionais) */}
+            <Route path="/montagem-moveis-boqueirao-sao-jose" element={<MontagemMoveisBoqueiraoSaoJose />} />
+            <Route path="/montagem-moveis-cruzeiro-sao-jose" element={<MontagemMoveisCruzeiro />} />
+            <Route path="/montagem-moveis-pedro-moro-sao-jose" element={<MontagemMoveisPedroMoro />} />
+            
+            {/* Montagem de Móveis por bairro - Araucária */}
+            <Route path="/montagem-moveis-centro-araucaria" element={<MontagemMoveisCentroAraucaria />} />
+            <Route path="/montagem-moveis-chapada-araucaria" element={<MontagemMoveisChapada />} />
+            <Route path="/montagem-moveis-iguacu-araucaria" element={<MontagemMoveisIguacu />} />
+            <Route path="/montagem-moveis-costeira-araucaria" element={<MontagemMoveisCosteira />} />
+            
+            {/* Montagem de Móveis por bairro - Campo Largo */}
+            <Route path="/montagem-moveis-centro-campo-largo" element={<MontagemMoveisCentroCampoLargo />} />
+            <Route path="/montagem-moveis-ferraria-campo-largo" element={<MontagemMoveisFerraria />} />
+            <Route path="/montagem-moveis-rondinha-campo-largo" element={<MontagemMoveisRondinha />} />
             
             {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />
