@@ -1,12 +1,29 @@
 import { useState, useEffect } from "react";
-import { AlertTriangle, Clock, Users } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Clock, Info } from "lucide-react";
 
 const ScarcityBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [techniciansCount, setTechniciansCount] = useState(3);
-  const [waitTime, setWaitTime] = useState(15);
+  const [messageIndex, setMessageIndex] = useState(0);
   const [isBusinessHours, setIsBusinessHours] = useState(true);
+
+  // Mensagens informativas e juridicamente seguras
+  const informativeMessages = [
+    {
+      icon: Clock,
+      text: "A disponibilidade de profissionais pode variar conforme a região",
+      subtext: "Consulte-nos para verificar horários disponíveis"
+    },
+    {
+      icon: Info,
+      text: "Em horários de pico, o tempo de resposta pode aumentar",
+      subtext: "Recomendamos agendamento prévio para maior conveniência"
+    },
+    {
+      icon: Clock,
+      text: "Atendimento de segunda a sábado, das 8h às 18h",
+      subtext: "Sábados até 12h • Plantão emergencial disponível"
+    }
+  ];
 
   useEffect(() => {
     // Verificar horário comercial
@@ -15,7 +32,6 @@ const ScarcityBanner = () => {
       const hour = now.getHours();
       const dayOfWeek = now.getDay();
       
-      // Segunda a Sexta: 8h-18h, Sábado: 8h-12h
       if (dayOfWeek === 0) {
         setIsBusinessHours(false);
         return false;
@@ -28,70 +44,55 @@ const ScarcityBanner = () => {
       return hour >= 8 && hour < 18;
     };
 
-    // Calcular escassez baseado no horário
-    const calculateScarcity = () => {
-      const now = new Date();
-      const hour = now.getHours();
-      
-      // Horários de pico: 9-11h e 14-16h
-      const isPeakHour = (hour >= 9 && hour <= 11) || (hour >= 14 && hour <= 16);
-      
-      if (isPeakHour) {
-        setTechniciansCount(Math.floor(Math.random() * 2) + 1); // 1-2 técnicos
-        setWaitTime(Math.floor(Math.random() * 20) + 25); // 25-45 min
-      } else {
-        setTechniciansCount(Math.floor(Math.random() * 3) + 2); // 2-4 técnicos
-        setWaitTime(Math.floor(Math.random() * 15) + 10); // 10-25 min
-      }
-    };
-
-    // Verificar se é visitante novo ou está há mais de 20 segundos
+    // Mostrar após 25 segundos para visitantes
     const checkVisitorStatus = () => {
-      const hasVisited = sessionStorage.getItem("hasSeenScarcity");
+      const hasVisited = sessionStorage.getItem("hasSeenInfoBanner");
       
       if (!hasVisited) {
-        // Mostrar após 20 segundos para visitantes novos
         const timeout = setTimeout(() => {
-          if (checkBusinessHours()) {
-            calculateScarcity();
-            setIsVisible(true);
-            sessionStorage.setItem("hasSeenScarcity", "true");
-          }
-        }, 20000);
+          checkBusinessHours();
+          setIsVisible(true);
+          sessionStorage.setItem("hasSeenInfoBanner", "true");
+        }, 25000);
         
         return () => clearTimeout(timeout);
+      } else {
+        checkBusinessHours();
+        setIsVisible(true);
       }
     };
 
     checkVisitorStatus();
 
-    // Atualizar escassez periodicamente
-    const interval = setInterval(calculateScarcity, 60000);
+    // Rotacionar mensagens a cada 10 segundos
+    const interval = setInterval(() => {
+      setMessageIndex(prev => (prev + 1) % informativeMessages.length);
+    }, 10000);
     
     return () => clearInterval(interval);
   }, []);
 
-  if (!isVisible || !isBusinessHours) return null;
+  if (!isVisible) return null;
+
+  const currentMessage = informativeMessages[messageIndex];
+  const IconComponent = currentMessage.icon;
 
   return (
-    <div className="bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-red-500/10 border-y border-amber-500/20">
+    <div className="bg-muted/50 border-y border-border/50">
       <div className="container py-3">
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-center sm:text-left">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center">
           <div className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-amber-600 animate-pulse" />
-            <span className="text-sm font-medium text-foreground">
-              Somente <span className="text-amber-600 font-bold">{techniciansCount}</span> técnico{techniciansCount > 1 ? "s" : ""} disponíve{techniciansCount > 1 ? "is" : "l"} na sua região
+            <IconComponent className="h-4 w-4 text-muted-foreground" />
+            <span className="text-sm text-foreground">
+              {currentMessage.text}
             </span>
           </div>
           
-          <div className="hidden sm:block w-px h-6 bg-border" />
+          <span className="hidden sm:inline text-muted-foreground">•</span>
           
-          <div className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-orange-500" />
-            <span className="text-sm text-muted-foreground">
-              Alta demanda – tempo médio de espera: <span className="font-semibold text-foreground">{waitTime} min</span>
-            </span>
-          </div>
+          <span className="text-xs text-muted-foreground">
+            {currentMessage.subtext}
+          </span>
         </div>
       </div>
     </div>

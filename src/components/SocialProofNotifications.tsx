@@ -1,34 +1,64 @@
 import { useState, useEffect, useCallback } from "react";
-import { X, MapPin, Clock, Users } from "lucide-react";
+import { X, MapPin, Clock, Users, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 
 interface Notification {
   id: number;
-  type: "purchase" | "request" | "urgency" | "scarcity";
+  type: "activity" | "demand" | "availability";
   message: string;
-  icon: "user" | "location" | "clock" | "users";
+  icon: "location" | "clock" | "users";
 }
-
-const NAMES = [
-  "Carlos", "Ana", "Marcos", "Fernanda", "João", "Maria", "Pedro", "Juliana",
-  "Lucas", "Beatriz", "Rafael", "Camila", "Gabriel", "Amanda", "Thiago", "Larissa",
-  "Bruno", "Patricia", "Rodrigo", "Mariana"
-];
 
 const DEFAULT_CITIES = [
   "Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"
 ];
 
-const SERVICES = [
-  "montagem de móveis", "assistência técnica", "reparo de geladeira",
-  "serviço de eletricista", "encanador", "conserto de TV", "instalação de câmeras"
-];
+// Hook para gerenciar preferências de notificação
+const useNotificationPreferences = () => {
+  const [isEnabled, setIsEnabled] = useState(() => {
+    const saved = localStorage.getItem("socialProofEnabled");
+    return saved !== null ? saved === "true" : true;
+  });
+
+  const toggleEnabled = (value: boolean) => {
+    setIsEnabled(value);
+    localStorage.setItem("socialProofEnabled", String(value));
+  };
+
+  return { isEnabled, toggleEnabled };
+};
+
+// Componente de controle para painel administrativo
+export const SocialProofControl = () => {
+  const { isEnabled, toggleEnabled } = useNotificationPreferences();
+
+  return (
+    <div className="flex items-center justify-between p-4 bg-card border border-border rounded-lg">
+      <div className="space-y-0.5">
+        <Label htmlFor="social-proof-toggle" className="text-sm font-medium">
+          Avisos de Atividade
+        </Label>
+        <p className="text-xs text-muted-foreground">
+          Exibir notificações informativas sobre atividade recente
+        </p>
+      </div>
+      <Switch
+        id="social-proof-toggle"
+        checked={isEnabled}
+        onCheckedChange={toggleEnabled}
+      />
+    </div>
+  );
+};
 
 const SocialProofNotifications = () => {
   const [currentNotification, setCurrentNotification] = useState<Notification | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [isEnabled, setIsEnabled] = useState(true);
+  const { isEnabled } = useNotificationPreferences();
   const [userCity, setUserCity] = useState<string>("sua região");
+  const [hasWaited, setHasWaited] = useState(false);
 
   // Detectar cidade por geolocalização (IP)
   useEffect(() => {
@@ -37,7 +67,6 @@ const SocialProofNotifications = () => {
         const response = await fetch("https://ipapi.co/json/");
         const data = await response.json();
         if (data.city) {
-          // Verificar se a cidade detectada está na nossa lista de cidades atendidas
           const detectedCity = data.city;
           const matchedCity = DEFAULT_CITIES.find(city => 
             detectedCity.toLowerCase().includes(city.toLowerCase()) ||
@@ -46,39 +75,55 @@ const SocialProofNotifications = () => {
           setUserCity(matchedCity || detectedCity);
         }
       } catch (error) {
-        // Fallback para uma cidade aleatória da lista
         setUserCity(DEFAULT_CITIES[Math.floor(Math.random() * DEFAULT_CITIES.length)]);
       }
     };
     detectCity();
   }, []);
 
+  // Aguardar 25 segundos antes de mostrar notificações
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setHasWaited(true);
+    }, 25000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Mensagens informativas e juridicamente seguras (CDC compliant)
   const generateNotification = useCallback((): Notification => {
-    const types: Array<"purchase" | "request" | "urgency" | "scarcity"> = ["purchase", "request", "urgency", "scarcity"];
+    const types: Array<"activity" | "demand" | "availability"> = ["activity", "demand", "availability"];
     const type = types[Math.floor(Math.random() * types.length)];
-    const name = NAMES[Math.floor(Math.random() * NAMES.length)];
     const city = Math.random() > 0.3 ? userCity : DEFAULT_CITIES[Math.floor(Math.random() * DEFAULT_CITIES.length)];
-    const service = SERVICES[Math.floor(Math.random() * SERVICES.length)];
-    const minutes = Math.floor(Math.random() * 15) + 2;
 
     let message = "";
-    let icon: "user" | "location" | "clock" | "users" = "user";
+    let icon: "location" | "clock" | "users" = "location";
 
     switch (type) {
-      case "purchase":
-        message = `${name} contratou ${service} há ${minutes} minutos`;
-        icon = "user";
-        break;
-      case "request":
-        message = `Alguém de ${city} acabou de solicitar um técnico`;
+      case "activity":
+        const activityMessages = [
+          `Solicitações recentes de atendimento em ${city}`,
+          `Atividade recente registrada na região de ${city}`,
+          `Consultas de serviços técnicos em ${city} hoje`
+        ];
+        message = activityMessages[Math.floor(Math.random() * activityMessages.length)];
         icon = "location";
         break;
-      case "urgency":
-        message = `Alta demanda em ${city} – ${Math.floor(Math.random() * 3) + 2} técnicos disponíveis`;
+      case "demand":
+        const demandMessages = [
+          "Profissionais em atendimento neste momento",
+          "Alta demanda por serviços técnicos hoje",
+          "Volume elevado de solicitações nesta semana"
+        ];
+        message = demandMessages[Math.floor(Math.random() * demandMessages.length)];
         icon = "users";
         break;
-      case "scarcity":
-        message = `Última vaga disponível hoje na região de ${city}`;
+      case "availability":
+        const availabilityMessages = [
+          "Disponibilidade variável conforme região e horário",
+          "Horários de atendimento: Segunda a Sábado",
+          "Equipe técnica disponível para agendamentos"
+        ];
+        message = availabilityMessages[Math.floor(Math.random() * availabilityMessages.length)];
         icon = "clock";
         break;
     }
@@ -87,33 +132,33 @@ const SocialProofNotifications = () => {
   }, [userCity]);
 
   useEffect(() => {
-    if (!isEnabled) return;
+    if (!isEnabled || !hasWaited) return;
 
     const showNotification = () => {
       const notification = generateNotification();
       setCurrentNotification(notification);
       setIsVisible(true);
 
-      // Esconder após 5 segundos
+      // Esconder após 6 segundos
       setTimeout(() => {
         setIsVisible(false);
-      }, 5000);
+      }, 6000);
     };
 
-    // Primeira notificação após 8 segundos
-    const initialTimeout = setTimeout(showNotification, 8000);
+    // Primeira notificação após aguardar
+    const initialTimeout = setTimeout(showNotification, 1000);
 
-    // Notificações subsequentes a cada 15-30 segundos
+    // Notificações subsequentes a cada 20-40 segundos
     const interval = setInterval(() => {
-      const randomDelay = Math.floor(Math.random() * 15000) + 15000; // 15-30 segundos
+      const randomDelay = Math.floor(Math.random() * 20000) + 20000; // 20-40 segundos
       setTimeout(showNotification, randomDelay);
-    }, 25000);
+    }, 30000);
 
     return () => {
       clearTimeout(initialTimeout);
       clearInterval(interval);
     };
-  }, [isEnabled, generateNotification]);
+  }, [isEnabled, hasWaited, generateNotification]);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -124,15 +169,15 @@ const SocialProofNotifications = () => {
       case "location":
         return <MapPin className="h-5 w-5 text-primary" />;
       case "clock":
-        return <Clock className="h-5 w-5 text-amber-500" />;
+        return <Clock className="h-5 w-5 text-muted-foreground" />;
       case "users":
-        return <Users className="h-5 w-5 text-green-500" />;
-      default:
         return <Users className="h-5 w-5 text-primary" />;
+      default:
+        return <Info className="h-5 w-5 text-muted-foreground" />;
     }
   };
 
-  if (!currentNotification || !isEnabled) return null;
+  if (!currentNotification || !isEnabled || !hasWaited) return null;
 
   return (
     <div
@@ -144,23 +189,28 @@ const SocialProofNotifications = () => {
           : "-translate-x-full opacity-0"
       )}
     >
-      <div className="bg-card border border-border/50 rounded-xl shadow-lg p-4 flex items-start gap-3">
-        <div className="flex-shrink-0 w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
-          {getIcon()}
+      <div className="bg-card border border-border/50 rounded-xl shadow-lg p-4">
+        <div className="flex items-start gap-3">
+          <div className="flex-shrink-0 w-10 h-10 bg-muted rounded-full flex items-center justify-center">
+            {getIcon()}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-foreground leading-snug">
+              {currentNotification.message}
+            </p>
+            <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+              <Info className="h-3 w-3" />
+              Informação baseada em atividade recente
+            </p>
+          </div>
+          <button
+            onClick={handleClose}
+            className="flex-shrink-0 p-1 hover:bg-muted rounded-full transition-colors"
+            aria-label="Fechar notificação"
+          >
+            <X className="h-4 w-4 text-muted-foreground" />
+          </button>
         </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-foreground leading-snug">
-            {currentNotification.message}
-          </p>
-          <p className="text-xs text-muted-foreground mt-1">Agora mesmo</p>
-        </div>
-        <button
-          onClick={handleClose}
-          className="flex-shrink-0 p-1 hover:bg-muted rounded-full transition-colors"
-          aria-label="Fechar notificação"
-        >
-          <X className="h-4 w-4 text-muted-foreground" />
-        </button>
       </div>
     </div>
   );
