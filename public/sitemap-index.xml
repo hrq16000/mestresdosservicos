@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Sitemap Principal -->
+  <sitemap>
+    <loc>https://mestredosservicos.com.br/sitemap.xml</loc>
+    <lastmod>2025-02-09</lastmod>
+  </sitemap>
+  
+  <!-- Sitemap de Serviços -->
+  <sitemap>
+    <loc>https://mestredosservicos.com.br/sitemap-services.xml</loc>
+    <lastmod>2025-02-09</lastmod>
+  </sitemap>
+  
+  <!-- Sitemap de Localizações -->
+  <sitemap>
+    <loc>https://mestredosservicos.com.br/sitemap-locations.xml</loc>
+    <lastmod>2025-02-09</lastmod>
+  </sitemap>
+  
+  <!-- Sitemap de Bairros -->
+  <sitemap>
+    <loc>https://mestredosservicos.com.br/sitemap-neighborhoods.xml</loc>
+    <lastmod>2025-02-09</lastmod>
+  </sitemap>
+  
+  <!-- Sitemap Premium -->
+  <sitemap>
+    <loc>https://mestredosservicos.com.br/sitemap-premium.xml</loc>
+    <lastmod>2025-02-09</lastmod>
+  </sitemap>
+</sitemapindex>

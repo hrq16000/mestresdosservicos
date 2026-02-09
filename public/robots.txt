@@ -1,14 +1,108 @@
+# Robots.txt - Mestre dos Serviços
+# Otimizado para Google, Bing, Yahoo, Yandex, DuckDuckGo e outros buscadores
+# Última atualização: 2025-02-09
+
+# Configuração padrão para todos os bots
+User-agent: *
+Allow: /
+Disallow: /admin
+Crawl-delay: 1
+
+# Google
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
 
-User-agent: Bingbot
+User-agent: Googlebot-Image
 Allow: /
 
+User-agent: Googlebot-Mobile
+Allow: /
+
+# Bing / Microsoft
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Crawl-delay: 1
+
+User-agent: msnbot
+Allow: /
+
+User-agent: adidxbot
+Allow: /
+
+# Yahoo
+User-agent: Slurp
+Allow: /
+Disallow: /admin
+Crawl-delay: 1
+
+# Yandex (Rússia)
+User-agent: Yandex
+Allow: /
+Disallow: /admin
+Crawl-delay: 2
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: YandexImages
+Allow: /
+
+# Baidu (China)
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin
+Crawl-delay: 2
+
+User-agent: Baiduspider-image
+Allow: /
+
+# DuckDuckGo
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /admin
+
+# Sogou (China)
+User-agent: Sogou
+Allow: /
+Crawl-delay: 2
+
+# Redes Sociais
 User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
 Allow: /
 
-User-agent: *
+User-agent: LinkedInBot
 Allow: /
+
+User-agent: Pinterest
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+# Outros bots de busca
+User-agent: Applebot
+Allow: /
+
+User-agent: AhrefsBot
+Allow: /
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Allow: /
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Allow: /
+Crawl-delay: 10
+
+# Sitemaps - Importante para indexação
+Sitemap: https://mestredosservicos.com.br/sitemap.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-index.xml
+
+# Host canônico
+Host: https://mestredosservicos.com.br
