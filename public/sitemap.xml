@@ -1219,8 +1219,94 @@
   <!-- Assistência Premium -->
   <url>
     <loc>https://mestredosservicos.com.br/assistencia-premium</loc>
-    <lastmod>2025-01-25</lastmod>
+    <lastmod>2025-02-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- FAQ Montagem de Móveis -->
+  <url>
+    <loc>https://mestredosservicos.com.br/faq-montagem-moveis</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Reparo MacBook por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-macbook-curitiba</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-macbook-sao-jose-dos-pinhais</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-macbook-pinhais</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-macbook-colombo</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Reparo iPhone por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-iphone-curitiba</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-iphone-sao-jose-dos-pinhais</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-iphone-pinhais</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-iphone-colombo</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Reparo Placa de Vídeo por Cidade -->
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-placa-de-video-curitiba</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-placa-de-video-sao-jose-dos-pinhais</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-placa-de-video-pinhais</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-placa-de-video-colombo</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

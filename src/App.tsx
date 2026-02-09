@@ -34,6 +34,7 @@ import FAQHidraulica from "./pages/faq/FAQHidraulica";
 import FAQPintura from "./pages/faq/FAQPintura";
 import FAQMaridoAluguel from "./pages/faq/FAQMaridoAluguel";
 import FAQCFTV from "./pages/faq/FAQCFTV";
+import FAQMontagemMoveis from "./pages/faq/FAQMontagemMoveis";
 
 // About Service Pages
 import SobreInformatica from "./pages/sobre/SobreInformatica";
@@ -135,6 +136,23 @@ import MontagemMoveisJardimBomPastor from "./pages/bairros/MontagemMoveisJardimB
 // Assistência Premium
 import AssistenciaPremium from "./pages/AssistenciaPremium";
 
+// Premium Repair Pages - MacBook
+import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
+import ReparoMacBookSaoJose from "./pages/premium/ReparoMacBookSaoJose";
+import ReparoMacBookPinhais from "./pages/premium/ReparoMacBookPinhais";
+import ReparoMacBookColombo from "./pages/premium/ReparoMacBookColombo";
+
+// Premium Repair Pages - iPhone
+import ReparoiPhoneCuritiba from "./pages/premium/ReparoiPhoneCuritiba";
+import ReparoiPhoneSaoJose from "./pages/premium/ReparoiPhoneSaoJose";
+import ReparoiPhonePinhais from "./pages/premium/ReparoiPhonePinhais";
+import ReparoiPhoneColombo from "./pages/premium/ReparoiPhoneColombo";
+
+// Premium Repair Pages - Placa de Vídeo
+import ReparoPlacaVideoCuritiba from "./pages/premium/ReparoPlacaVideoCuritiba";
+import ReparoPlacaVideoSaoJose from "./pages/premium/ReparoPlacaVideoSaoJose";
+import ReparoPlacaVideoPinhais from "./pages/premium/ReparoPlacaVideoPinhais";
+import ReparoPlacaVideoColombo from "./pages/premium/ReparoPlacaVideoColombo";
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
 import AssistenciaTecnicaSaoJose from "./pages/servicos/AssistenciaTecnicaSaoJose";
@@ -207,6 +225,7 @@ const App = () => (
             <Route path="/faq-pintura" element={<FAQPintura />} />
             <Route path="/faq-marido-de-aluguel" element={<FAQMaridoAluguel />} />
             <Route path="/faq-cftv" element={<FAQCFTV />} />
+            <Route path="/faq-montagem-moveis" element={<FAQMontagemMoveis />} />
             
             {/* About Service Pages */}
             <Route path="/sobre-informatica" element={<SobreInformatica />} />
@@ -310,6 +329,23 @@ const App = () => (
             {/* Assistência Premium */}
             <Route path="/assistencia-premium" element={<AssistenciaPremium />} />
             
+            {/* Premium Repair - MacBook */}
+            <Route path="/reparo-macbook-curitiba" element={<ReparoMacBookCuritiba />} />
+            <Route path="/reparo-macbook-sao-jose-dos-pinhais" element={<ReparoMacBookSaoJose />} />
+            <Route path="/reparo-macbook-pinhais" element={<ReparoMacBookPinhais />} />
+            <Route path="/reparo-macbook-colombo" element={<ReparoMacBookColombo />} />
+            
+            {/* Premium Repair - iPhone */}
+            <Route path="/reparo-iphone-curitiba" element={<ReparoiPhoneCuritiba />} />
+            <Route path="/reparo-iphone-sao-jose-dos-pinhais" element={<ReparoiPhoneSaoJose />} />
+            <Route path="/reparo-iphone-pinhais" element={<ReparoiPhonePinhais />} />
+            <Route path="/reparo-iphone-colombo" element={<ReparoiPhoneColombo />} />
+            
+            {/* Premium Repair - Placa de Vídeo */}
+            <Route path="/reparo-placa-de-video-curitiba" element={<ReparoPlacaVideoCuritiba />} />
+            <Route path="/reparo-placa-de-video-sao-jose-dos-pinhais" element={<ReparoPlacaVideoSaoJose />} />
+            <Route path="/reparo-placa-de-video-pinhais" element={<ReparoPlacaVideoPinhais />} />
+            <Route path="/reparo-placa-de-video-colombo" element={<ReparoPlacaVideoColombo />} />
             {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />
             <Route path="/assistencia-tecnica-sao-jose-dos-pinhais" element={<AssistenciaTecnicaSaoJose />} />

@@ -8,6 +8,11 @@ import LocationsSection from "@/components/LocationsSection";
 import ClientTypes from "@/components/ClientTypes";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import SocialProofNotifications from "@/components/SocialProofNotifications";
+import ScarcityBanner from "@/components/ScarcityBanner";
+import TrustBadges from "@/components/TrustBadges";
+import ExitIntentPopup from "@/components/ExitIntentPopup";
+import Testimonials from "@/components/Testimonials";
 
 const Index = () => {
   const localBusinessSchema = {
@@ -55,7 +60,12 @@ const Index = () => {
     ],
     "sameAs": [
       "https://wa.me/5541997452053"
-    ]
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "500"
+    }
   };
 
   const servicesSchema = {
@@ -152,6 +162,18 @@ const Index = () => {
           "areaServed": "Curitiba e Região Metropolitana",
           "url": "https://mestredosservicos.com.br/cftv"
         }
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "item": {
+          "@type": "Service",
+          "name": "Montagem de Móveis",
+          "description": "Montagem e desmontagem de móveis residenciais e comerciais",
+          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "areaServed": "Curitiba e Região Metropolitana",
+          "url": "https://mestredosservicos.com.br/montagem-moveis"
+        }
       }
     ]
   };
@@ -195,14 +217,19 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           <Hero />
+          <ScarcityBanner />
+          <TrustBadges />
           <ServicesSection />
           <ClientTypes />
+          <Testimonials />
           <WhyChooseUs />
           <PriceSection />
           <LocationsSection />
         </main>
         <Footer />
         <WhatsAppFloat />
+        <SocialProofNotifications />
+        <ExitIntentPopup />
       </div>
     </>
   );
