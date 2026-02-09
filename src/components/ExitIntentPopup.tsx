@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { AlertTriangle, MessageCircle, X } from "lucide-react";
+import { MessageCircle, X, Clock, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -8,7 +8,6 @@ const ExitIntentPopup = () => {
   const [hasShown, setHasShown] = useState(false);
 
   useEffect(() => {
-    // Verificar se já foi mostrado nesta sessão
     const alreadyShown = sessionStorage.getItem("exitIntentShown");
     if (alreadyShown) {
       setHasShown(true);
@@ -16,7 +15,6 @@ const ExitIntentPopup = () => {
     }
 
     const handleMouseLeave = (e: MouseEvent) => {
-      // Detectar quando o mouse sai pela parte superior da página
       if (e.clientY <= 0 && !hasShown) {
         setIsVisible(true);
         setHasShown(true);
@@ -24,20 +22,10 @@ const ExitIntentPopup = () => {
       }
     };
 
-    // Também detectar no mobile com o evento beforeunload
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (!hasShown) {
-        setIsVisible(true);
-        setHasShown(true);
-      }
-    };
-
-    document.addEventListener("mouseleave", handleMouseLeave);
-    
     // Adicionar delay para não aparecer imediatamente
     const timeout = setTimeout(() => {
       document.addEventListener("mouseleave", handleMouseLeave);
-    }, 10000); // Esperar 10 segundos antes de ativar
+    }, 15000);
 
     return () => {
       document.removeEventListener("mouseleave", handleMouseLeave);
@@ -52,7 +40,7 @@ const ExitIntentPopup = () => {
   const handleCTA = () => {
     setIsVisible(false);
     window.open(
-      "https://wa.me/5541997452053?text=Olá! Gostaria de garantir meu atendimento. Estou interessado nos serviços!",
+      "https://wa.me/5541997452053?text=Olá! Gostaria de mais informações sobre os serviços disponíveis.",
       "_blank"
     );
   };
@@ -60,15 +48,15 @@ const ExitIntentPopup = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
       <div
         className={cn(
           "relative w-full max-w-md bg-card rounded-2xl shadow-2xl overflow-hidden",
           "animate-scale-in"
         )}
       >
-        {/* Header com gradiente */}
-        <div className="bg-gradient-to-r from-amber-500 to-orange-500 p-6 text-white">
+        {/* Header institucional */}
+        <div className="bg-primary p-6 text-primary-foreground">
           <button
             onClick={handleClose}
             className="absolute top-4 right-4 p-1 hover:bg-white/20 rounded-full transition-colors"
@@ -78,45 +66,50 @@ const ExitIntentPopup = () => {
           </button>
           
           <div className="flex items-center gap-3 mb-3">
-            <AlertTriangle className="h-8 w-8" />
-            <span className="text-lg font-bold">Atenção!</span>
+            <Clock className="h-7 w-7" />
+            <span className="text-lg font-semibold">Antes de sair...</span>
           </div>
           
           <h2 className="text-xl font-bold leading-tight">
-            Técnicos na sua região estão sendo contratados agora!
+            Precisa de um serviço técnico?
           </h2>
         </div>
 
-        {/* Conteúdo */}
+        {/* Conteúdo informativo */}
         <div className="p-6">
-          <p className="text-muted-foreground mb-6">
-            Se sair agora, pode não haver disponibilidade imediata. 
-            Garanta seu atendimento antes que outros clientes reservem os técnicos disponíveis.
+          <p className="text-muted-foreground mb-4">
+            Nossa equipe está disponível para esclarecer dúvidas e agendar atendimentos 
+            conforme sua necessidade e disponibilidade.
           </p>
+          
+          <div className="bg-muted/50 rounded-lg p-3 mb-6">
+            <div className="flex items-start gap-2">
+              <Info className="h-4 w-4 text-muted-foreground mt-0.5" />
+              <p className="text-xs text-muted-foreground">
+                Atendimento de segunda a sábado. A disponibilidade pode variar 
+                conforme a região e demanda do dia.
+              </p>
+            </div>
+          </div>
 
           <div className="space-y-3">
             <Button
               onClick={handleCTA}
-              variant="hero"
-              size="xl"
+              variant="default"
+              size="lg"
               className="w-full gap-2"
             >
               <MessageCircle className="h-5 w-5" />
-              Quero garantir meu atendimento agora
+              Falar com um atendente
             </Button>
             
             <button
               onClick={handleClose}
               className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors py-2"
             >
-              Não, obrigado. Vou arriscar.
+              Continuar navegando
             </button>
           </div>
-        </div>
-
-        {/* Badge de urgência */}
-        <div className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">
-          URGENTE
         </div>
       </div>
     </div>

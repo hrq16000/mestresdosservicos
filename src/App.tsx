@@ -136,23 +136,32 @@ import MontagemMoveisJardimBomPastor from "./pages/bairros/MontagemMoveisJardimB
 // Assistência Premium
 import AssistenciaPremium from "./pages/AssistenciaPremium";
 
+// Admin Panel
+import AdminPanel from "./pages/AdminPanel";
+
 // Premium Repair Pages - MacBook
 import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
 import ReparoMacBookSaoJose from "./pages/premium/ReparoMacBookSaoJose";
 import ReparoMacBookPinhais from "./pages/premium/ReparoMacBookPinhais";
 import ReparoMacBookColombo from "./pages/premium/ReparoMacBookColombo";
+import ReparoMacBookAraucaria from "./pages/premium/ReparoMacBookAraucaria";
+import ReparoMacBookCampoLargo from "./pages/premium/ReparoMacBookCampoLargo";
 
 // Premium Repair Pages - iPhone
 import ReparoiPhoneCuritiba from "./pages/premium/ReparoiPhoneCuritiba";
 import ReparoiPhoneSaoJose from "./pages/premium/ReparoiPhoneSaoJose";
 import ReparoiPhonePinhais from "./pages/premium/ReparoiPhonePinhais";
 import ReparoiPhoneColombo from "./pages/premium/ReparoiPhoneColombo";
+import ReparoiPhoneAraucaria from "./pages/premium/ReparoiPhoneAraucaria";
+import ReparoiPhoneCampoLargo from "./pages/premium/ReparoiPhoneCampoLargo";
 
 // Premium Repair Pages - Placa de Vídeo
 import ReparoPlacaVideoCuritiba from "./pages/premium/ReparoPlacaVideoCuritiba";
 import ReparoPlacaVideoSaoJose from "./pages/premium/ReparoPlacaVideoSaoJose";
 import ReparoPlacaVideoPinhais from "./pages/premium/ReparoPlacaVideoPinhais";
 import ReparoPlacaVideoColombo from "./pages/premium/ReparoPlacaVideoColombo";
+import ReparoPlacaVideoAraucaria from "./pages/premium/ReparoPlacaVideoAraucaria";
+import ReparoPlacaVideoCampoLargo from "./pages/premium/ReparoPlacaVideoCampoLargo";
 // Service + Location Pages - Assistência Técnica
 import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
 import AssistenciaTecnicaSaoJose from "./pages/servicos/AssistenciaTecnicaSaoJose";
@@ -329,23 +338,32 @@ const App = () => (
             {/* Assistência Premium */}
             <Route path="/assistencia-premium" element={<AssistenciaPremium />} />
             
+            {/* Admin Panel */}
+            <Route path="/admin" element={<AdminPanel />} />
+            
             {/* Premium Repair - MacBook */}
             <Route path="/reparo-macbook-curitiba" element={<ReparoMacBookCuritiba />} />
             <Route path="/reparo-macbook-sao-jose-dos-pinhais" element={<ReparoMacBookSaoJose />} />
             <Route path="/reparo-macbook-pinhais" element={<ReparoMacBookPinhais />} />
             <Route path="/reparo-macbook-colombo" element={<ReparoMacBookColombo />} />
+            <Route path="/reparo-macbook-araucaria" element={<ReparoMacBookAraucaria />} />
+            <Route path="/reparo-macbook-campo-largo" element={<ReparoMacBookCampoLargo />} />
             
             {/* Premium Repair - iPhone */}
             <Route path="/reparo-iphone-curitiba" element={<ReparoiPhoneCuritiba />} />
             <Route path="/reparo-iphone-sao-jose-dos-pinhais" element={<ReparoiPhoneSaoJose />} />
             <Route path="/reparo-iphone-pinhais" element={<ReparoiPhonePinhais />} />
             <Route path="/reparo-iphone-colombo" element={<ReparoiPhoneColombo />} />
+            <Route path="/reparo-iphone-araucaria" element={<ReparoiPhoneAraucaria />} />
+            <Route path="/reparo-iphone-campo-largo" element={<ReparoiPhoneCampoLargo />} />
             
             {/* Premium Repair - Placa de Vídeo */}
             <Route path="/reparo-placa-de-video-curitiba" element={<ReparoPlacaVideoCuritiba />} />
             <Route path="/reparo-placa-de-video-sao-jose-dos-pinhais" element={<ReparoPlacaVideoSaoJose />} />
             <Route path="/reparo-placa-de-video-pinhais" element={<ReparoPlacaVideoPinhais />} />
             <Route path="/reparo-placa-de-video-colombo" element={<ReparoPlacaVideoColombo />} />
+            <Route path="/reparo-placa-de-video-araucaria" element={<ReparoPlacaVideoAraucaria />} />
+            <Route path="/reparo-placa-de-video-campo-largo" element={<ReparoPlacaVideoCampoLargo />} />
             {/* Assistência Técnica por cidade */}
             <Route path="/assistencia-tecnica-curitiba" element={<AssistenciaTecnicaCuritiba />} />
             <Route path="/assistencia-tecnica-sao-jose-dos-pinhais" element={<AssistenciaTecnicaSaoJose />} />

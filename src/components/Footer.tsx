@@ -146,6 +146,12 @@ const Footer = () => {
           <p className="text-primary-foreground/40 text-xs mt-2">
             www.mestredosservicos.com.br
           </p>
+          {/* Disclaimer CDC */}
+          <p className="text-primary-foreground/30 text-xs mt-4 max-w-2xl mx-auto leading-relaxed">
+            Avisos de atividade exibidos com base em volume médio de solicitações e dados agregados. 
+            Disponibilidade de profissionais sujeita a confirmação. Preços e prazos variam conforme 
+            o serviço solicitado e podem ser consultados previamente sem compromisso.
+          </p>
         </div>
       </div>
     </footer>

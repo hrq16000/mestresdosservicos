@@ -1309,4 +1309,44 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-placa-de-video-araucaria</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-placa-de-video-campo-largo</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Reparo MacBook - Araucária e Campo Largo -->
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-macbook-araucaria</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-macbook-campo-largo</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Reparo iPhone - Araucária e Campo Largo -->
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-iphone-araucaria</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mestredosservicos.com.br/reparo-iphone-campo-largo</loc>
+    <lastmod>2025-02-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
