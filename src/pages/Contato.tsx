@@ -190,6 +190,21 @@ const Contato = () => {
                       />
                     </div>
 
+                    <div className="flex items-start gap-2">
+                      <input
+                        type="checkbox"
+                        id="aceite-termos"
+                        required
+                        className="mt-1 h-4 w-4 rounded border-border accent-primary"
+                      />
+                      <label htmlFor="aceite-termos" className="text-sm text-muted-foreground">
+                        Li e concordo com os{" "}
+                        <Link to="/termos-orcamento-pre-aprovado" className="text-primary underline hover:text-primary/80" target="_blank">
+                          Termos de Orçamento Pré-Aprovado
+                        </Link>
+                      </label>
+                    </div>
+
                     <Button type="submit" size="lg" className="w-full gap-2">
                       <Send className="h-5 w-5" />
                       Enviar para WhatsApp

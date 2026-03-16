@@ -418,6 +418,7 @@ const App = () => (
             <Route path="/araucaria" element={<Araucaria />} />
             <Route path="/campo-largo" element={<CampoLargo />} />
             <Route path="/contato" element={<Contato />} />
+            <Route path="/termos-orcamento-pre-aprovado" element={<TermosOrcamento />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
