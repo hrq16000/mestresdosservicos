@@ -139,6 +139,9 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 // Admin Panel
 import AdminPanel from "./pages/AdminPanel";
 
+// Termos
+import TermosOrcamento from "./pages/TermosOrcamento";
+
 // Premium Repair Pages - MacBook
 import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
 import ReparoMacBookSaoJose from "./pages/premium/ReparoMacBookSaoJose";
