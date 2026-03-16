@@ -37,10 +37,22 @@ const Contato = () => {
     "08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00"
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     const servicoLabel = servicos.find(s => s.value === formData.servico)?.label || formData.servico;
+
+    // Registrar aceite dos termos no banco de dados
+    try {
+      await supabase.from("terms_acceptance").insert({
+        nome: formData.nome.trim().slice(0, 100),
+        telefone: formData.telefone.trim().slice(0, 20),
+        servico: servicoLabel,
+      });
+    } catch (err) {
+      // Não bloquear o envio caso o registro falhe
+      console.error("Erro ao registrar aceite:", err);
+    }
     
     const message = encodeURIComponent(
       `Olá! Gostaria de agendar um serviço.\n\n` +
