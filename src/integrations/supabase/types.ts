@@ -14,7 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      terms_acceptance: {
+        Row: {
+          accepted_at: string
+          email: string | null
+          id: string
+          ip_address: string | null
+          nome: string
+          servico: string | null
+          telefone: string
+          terms_version: string
+        }
+        Insert: {
+          accepted_at?: string
+          email?: string | null
+          id?: string
+          ip_address?: string | null
+          nome: string
+          servico?: string | null
+          telefone: string
+          terms_version?: string
+        }
+        Update: {
+          accepted_at?: string
+          email?: string | null
+          id?: string
+          ip_address?: string | null
+          nome?: string
+          servico?: string | null
+          telefone?: string
+          terms_version?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
