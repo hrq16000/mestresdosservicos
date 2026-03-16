@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Phone, MessageCircle, MapPin, Clock, Send, Calendar, Monitor, Zap, Droplets, PaintBucket, Wrench, Camera } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -187,6 +188,21 @@ const Contato = () => {
                         rows={4}
                         maxLength={500}
                       />
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <input
+                        type="checkbox"
+                        id="aceite-termos"
+                        required
+                        className="mt-1 h-4 w-4 rounded border-border accent-primary"
+                      />
+                      <label htmlFor="aceite-termos" className="text-sm text-muted-foreground">
+                        Li e concordo com os{" "}
+                        <Link to="/termos-orcamento-pre-aprovado" className="text-primary underline hover:text-primary/80" target="_blank">
+                          Termos de Orçamento Pré-Aprovado
+                        </Link>
+                      </label>
                     </div>
 
                     <Button type="submit" size="lg" className="w-full gap-2">

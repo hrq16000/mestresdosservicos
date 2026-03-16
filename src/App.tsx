@@ -139,6 +139,9 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 // Admin Panel
 import AdminPanel from "./pages/AdminPanel";
 
+// Termos
+import TermosOrcamento from "./pages/TermosOrcamento";
+
 // Premium Repair Pages - MacBook
 import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
 import ReparoMacBookSaoJose from "./pages/premium/ReparoMacBookSaoJose";
@@ -415,6 +418,7 @@ const App = () => (
             <Route path="/araucaria" element={<Araucaria />} />
             <Route path="/campo-largo" element={<CampoLargo />} />
             <Route path="/contato" element={<Contato />} />
+            <Route path="/termos-orcamento-pre-aprovado" element={<TermosOrcamento />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

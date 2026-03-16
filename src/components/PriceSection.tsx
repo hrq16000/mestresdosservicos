@@ -1,4 +1,5 @@
 import { MessageCircle, Check, Clock } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const PriceSection = () => {
@@ -64,6 +65,11 @@ const PriceSection = () => {
 
           <p className="text-primary-foreground/50 text-xs mt-6">
             *Taxa de deslocamento pode variar conforme a região. Consulte condições.
+          </p>
+          <p className="text-primary-foreground/40 text-xs mt-2">
+            <Link to="/termos-orcamento-pre-aprovado" className="underline hover:text-primary-foreground/60 transition-colors">
+              *Consulte os termos de orçamento pré-aprovado
+            </Link>
           </p>
         </div>
       </div>
