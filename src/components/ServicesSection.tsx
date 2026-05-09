@@ -89,20 +89,19 @@ const ServicesSection = () => {
   return (
     <section id="servicos" className="py-10 md:py-16 bg-muted/50 scroll-mt-20">
       <div className="container">
-        <div className="text-center mb-12">
-          <span className="inline-block bg-secondary/20 text-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
+        <div className="text-center mb-6 md:mb-10">
+          <span className="inline-block bg-secondary/20 text-primary px-3 py-1 rounded-full text-xs md:text-sm font-semibold mb-2">
             Nossos Serviços
           </span>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-2">
             Tudo em Um Só Lugar
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Especialistas em serviços residenciais, comerciais e corporativos, 
-            com equipes qualificadas em diversas áreas.
+          <p className="text-muted-foreground text-sm md:text-base max-w-2xl mx-auto">
+            Residencial, comercial e corporativo — equipes qualificadas em diversas áreas.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
           {services.map((service) => (
             <ServiceCard key={service.href} {...service} />
           ))}

@@ -12,22 +12,52 @@ const escape = (s: string) =>
  * - `SEO_PRERENDER_STRICT=1` (ou CI=true) → falha a build em qualquer erro.
  * - Caso contrário, registra warning detalhado e segue em modo offline.
  */
-async function fetchOverrides(): Promise<Map<string, SeoOverride>> {
+async function fetchOverrides(outDir: string): Promise<Map<string, SeoOverride>> {
   const strict =
     process.env.SEO_PRERENDER_STRICT === "1" ||
     process.env.SEO_PRERENDER_STRICT === "true";
-  const result = await fetchSeoOverrides({ strict });
+  const cachePath = path.resolve(outDir, ".seo-overrides-cache.json");
+  const endpoint =
+    (process.env.VITE_SUPABASE_URL || "https://vylpjfshosvsyntqwbmc.supabase.co") +
+    "/rest/v1/seo_overrides";
 
-  if (result.source === "api") {
-    console.info(
-      `[seo-prerender] ${result.overrides.length} overrides carregados da API.`,
-    );
+  const result = await fetchSeoOverrides({ strict, cachePath });
+
+  const badge =
+    result.source === "api"
+      ? "✓ API"
+      : result.source === "cache"
+        ? "⟳ CACHE"
+        : result.source === "offline"
+          ? "✗ OFFLINE"
+          : "∅ EMPTY";
+
+  const lines = [
+    "──────────────────────────────────────────",
+    `[seo-prerender] overrides ${badge}`,
+    `  endpoint  : ${endpoint}`,
+    `  cache     : ${cachePath}`,
+    `  loaded    : ${result.overrides.length} override(s)`,
+    `  strict    : ${strict ? "yes (build falha em erro)" : "no (warning)"}`,
+  ];
+  if (result.warning) lines.push(`  warning   : ${result.warning.replace(/\n/g, "\n              ")}`);
+  if (result.overrides.length) {
+    const preview = result.overrides
+      .slice(0, 5)
+      .map((o) => `    · ${o.path}`)
+      .join("\n");
+    const more =
+      result.overrides.length > 5
+        ? `\n    … (+${result.overrides.length - 5} mais)`
+        : "";
+    lines.push(`  rotas afetadas:\n${preview}${more}`);
+  }
+  lines.push("──────────────────────────────────────────");
+
+  if (result.source === "api" || result.source === "cache") {
+    console.info(lines.join("\n"));
   } else {
-    console.warn(
-      `[seo-prerender] Modo ${result.source} — nenhum override aplicado. ${
-        result.warning ?? ""
-      }`.trim(),
-    );
+    console.warn(lines.join("\n"));
   }
 
   const map = new Map<string, SeoOverride>();
@@ -197,8 +227,7 @@ export function seoPrerender(): Plugin {
         return;
       }
 
-      const overrides = await fetchOverrides();
-      console.log(`[seo-prerender] loaded ${overrides.size} SEO override(s) from database`);
+      const overrides = await fetchOverrides(outDir);
 
       let count = 0;
       for (const route of PRERENDER_ROUTES) {
