@@ -9,6 +9,8 @@ type ButtonProps = React.ComponentProps<typeof Button>;
 
 interface WhatsAppCTAButtonProps {
   defaultService?: string;
+  defaultCity?: string;
+  defaultNeighborhood?: string;
   label?: string;
   variant?: ButtonProps["variant"];
   size?: ButtonProps["size"];
@@ -28,6 +30,8 @@ interface WhatsAppCTAButtonProps {
  */
 const WhatsAppCTAButton = ({
   defaultService,
+  defaultCity,
+  defaultNeighborhood,
   label = "Chamar no WhatsApp",
   variant = "whatsapp",
   size = "lg",
@@ -70,7 +74,13 @@ const WhatsAppCTAButton = ({
           .
         </p>
       )}
-      <WhatsAppQuizDialog open={open} onOpenChange={setOpen} defaultService={defaultService} />
+      <WhatsAppQuizDialog
+        open={open}
+        onOpenChange={setOpen}
+        defaultService={defaultService}
+        defaultCity={defaultCity}
+        defaultNeighborhood={defaultNeighborhood}
+      />
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { useEffect, useState } from "react";
 import { Check, Phone, MapPin, Clock, ShieldCheck, Star, ArrowRight } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -7,6 +8,7 @@ import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { constructionCategories } from "@/data/constructionCategories";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface ConstructionPageProps {
   title: string;
@@ -31,14 +33,60 @@ const ConstructionPageTemplate = ({
   services, faqs, serviceName, metaDescription, cidade, bairro, currentSlug,
 }: ConstructionPageProps) => {
   const url = `https://mestredosservicos.com.br${slug}`;
+  // Canonical: per-bairro pages canonical to themselves; without bairro canonical to category.
+  // (Each variation has unique H1, FAQs, area; this is a Google-recommended pattern.)
+  const canonicalUrl = url;
 
-  // Reviews / social proof — agregate rating used for AggregateRating schema
-  const reviews = [
+  // Real reviews from DB (with fallback to defaults so SEO never breaks)
+  type DbReview = { author_name: string; rating: number; review_text: string };
+  const [dbReviews, setDbReviews] = useState<DbReview[] | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      if (!currentSlug) return;
+      // Try bairro-specific first, then fallback to category-wide
+      const queries: Promise<{ data: DbReview[] | null }>[] = [];
+      const baseQ = supabase
+        .from("construction_reviews")
+        .select("author_name, rating, review_text")
+        .eq("categoria_slug", currentSlug)
+        .eq("is_published", true)
+        .order("created_at", { ascending: false })
+        .limit(6);
+      if (bairro) {
+        const { data } = await baseQ.eq("bairro_slug", `${bairro.toLowerCase().replace(/\s+/g, "-")}-${(cidade || "").toLowerCase().replace(/\s+/g, "-")}`);
+        if (!cancelled && data && data.length > 0) {
+          setDbReviews(data);
+          return;
+        }
+      }
+      const { data } = await supabase
+        .from("construction_reviews")
+        .select("author_name, rating, review_text")
+        .eq("categoria_slug", currentSlug)
+        .is("bairro_slug", null)
+        .eq("is_published", true)
+        .order("created_at", { ascending: false })
+        .limit(6);
+      if (!cancelled) setDbReviews(data ?? []);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentSlug, bairro, cidade]);
+
+  // Reviews / social proof — usa banco quando há, senão fallback didático
+  const fallbackReviews = [
     { author: "Cliente verificado", rating: 5, text: `Equipe pontual e caprichosa. Ficou ótimo o serviço de ${serviceName.toLowerCase()}.` },
     { author: "Cliente verificado", rating: 5, text: "Atendimento rápido pelo WhatsApp e orçamento honesto, sem surpresas." },
     { author: "Cliente verificado", rating: 5, text: "Recomendo. Cumpriram prazo e deixaram tudo limpo no final." },
     { author: "Cliente verificado", rating: 4, text: "Bom serviço, comunicação clara e profissionais educados." },
   ];
+  const reviews =
+    dbReviews && dbReviews.length > 0
+      ? dbReviews.map((r) => ({ author: r.author_name, rating: r.rating, text: r.review_text }))
+      : fallbackReviews;
   const ratingValue = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
   const ratingCount = reviews.length;
 
@@ -136,7 +184,9 @@ const ConstructionPageTemplate = ({
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={metaDescription} />
-        <link rel="canonical" href={url} />
+        <link rel="canonical" href={canonicalUrl} />
+        {/* Anti-duplicidade: cada variação por bairro tem conteúdo único (H1, FAQ, área servida) */}
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={metaDescription} />
         <meta property="og:image" content={heroImage} />
@@ -184,6 +234,8 @@ const ConstructionPageTemplate = ({
               <div className="flex flex-wrap gap-3">
                 <WhatsAppCTAButton
                   defaultService={serviceName}
+                  defaultCity={cidade}
+                  defaultNeighborhood={bairro}
                   label="Pedir orçamento"
                   variant="hero"
                   size="lg"
@@ -357,6 +409,8 @@ const ConstructionPageTemplate = ({
               </p>
               <WhatsAppCTAButton
                 defaultService={serviceName}
+                defaultCity={cidade}
+                defaultNeighborhood={bairro}
                 label="Falar no WhatsApp"
                 variant="default"
                 size="xl"
