@@ -9,6 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { constructionCategories } from "@/data/constructionCategories";
 import { supabase } from "@/integrations/supabase/client";
+import RelatedHubsSection from "./RelatedHubsSection";
+import { constructionBairros } from "@/data/constructionBairros";
+import { Flag } from "lucide-react";
+import { toast } from "sonner";
 
 export interface HubConfig {
   name: string;          // e.g. "Construção" or "Eletrônicos"
@@ -53,7 +57,7 @@ const ConstructionPageTemplate = ({
   const canonicalUrl = url;
 
   // Real reviews from DB (with fallback to defaults so SEO never breaks)
-  type DbReview = { author_name: string; rating: number; review_text: string };
+  type DbReview = { id: string; author_name: string; rating: number; review_text: string };
   const [dbReviews, setDbReviews] = useState<DbReview[] | null>(null);
 
   useEffect(() => {
@@ -64,7 +68,7 @@ const ConstructionPageTemplate = ({
       const queries: Promise<{ data: DbReview[] | null }>[] = [];
       const baseQ = supabase
         .from("construction_reviews")
-        .select("author_name, rating, review_text")
+        .select("id, author_name, rating, review_text")
         .eq("categoria_slug", currentSlug)
         .eq("is_published", true)
         .order("created_at", { ascending: false })
@@ -78,7 +82,7 @@ const ConstructionPageTemplate = ({
       }
       const { data } = await supabase
         .from("construction_reviews")
-        .select("author_name, rating, review_text")
+        .select("id, author_name, rating, review_text")
         .eq("categoria_slug", currentSlug)
         .is("bairro_slug", null)
         .eq("is_published", true)
@@ -100,8 +104,17 @@ const ConstructionPageTemplate = ({
   ];
   const reviews =
     dbReviews && dbReviews.length > 0
-      ? dbReviews.map((r) => ({ author: r.author_name, rating: r.rating, text: r.review_text }))
+      ? dbReviews.map((r) => ({ id: r.id, author: r.author_name, rating: r.rating, text: r.review_text }))
       : fallbackReviews;
+  const reportReview = async (id?: string) => {
+    if (!id) return;
+    const reason = window.prompt("Por que esta avaliação deve ser revisada?");
+    if (!reason || reason.trim().length < 3) return;
+    const { error } = await supabase.from("review_reports").insert({ review_id: id, reason });
+    if (error) return toast.error("Não foi possível enviar a denúncia.");
+    toast.success("Denúncia enviada. Nossa equipe vai analisar.");
+  };
+
   const ratingValue = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
   const ratingCount = reviews.length;
 
