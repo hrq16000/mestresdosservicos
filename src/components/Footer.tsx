@@ -13,6 +13,33 @@ const Footer = () => {
     setWaOpen(true);
   };
 
+  /**
+   * Move o foco visivelmente para a seção alvo após o smooth scroll,
+   * sem sobrepor o sticky header no mobile.
+   */
+  const handleAnchorClick =
+    (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      el.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+      // foco acessível: torna a seção focável temporariamente
+      const prevTabIndex = el.getAttribute("tabindex");
+      el.setAttribute("tabindex", "-1");
+      window.setTimeout(() => {
+        el.focus({ preventScroll: true });
+        if (prevTabIndex === null) el.removeAttribute("tabindex");
+      }, reduceMotion ? 0 : 450);
+      // atualiza hash sem disparar novo scroll
+      history.replaceState(null, "", `#${id}`);
+    };
+
   const quickServices = [
     "Elétrica",
     "Hidráulica",
@@ -78,13 +105,13 @@ const Footer = () => {
           </p>
           {/* Atalhos do site */}
           <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-secondary-foreground/80">
-            <a href="#servicos" className="hover:underline">Serviços</a>
+            <a href="#servicos" onClick={handleAnchorClick("servicos")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Serviços</a>
             <span aria-hidden>·</span>
-            <a href="#regioes" className="hover:underline">Áreas de atuação</a>
+            <a href="#regioes" onClick={handleAnchorClick("regioes")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Áreas de atuação</a>
             <span aria-hidden>·</span>
-            <a href="#faq" className="hover:underline">Dúvidas</a>
+            <a href="#faq" onClick={handleAnchorClick("faq")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Dúvidas</a>
             <span aria-hidden>·</span>
-            <a href="#chame-agora" className="hover:underline">Chame agora</a>
+            <a href="#chame-agora" onClick={handleAnchorClick("chame-agora")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Chame agora</a>
           </nav>
         </div>
       </div>
