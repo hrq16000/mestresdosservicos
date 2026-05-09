@@ -191,6 +191,12 @@ const AdminPanel = () => {
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/seo"><Search className="h-4 w-4" /> SEO</a>
                 </Button>
+                <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a href="/admin/parceiros"><FileText className="h-4 w-4" /> Parceiros</a>
+                </Button>
+                <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a href="/admin/conversoes"><FileText className="h-4 w-4" /> Conversões</a>
+                </Button>
                 <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2">
                   <LogOut className="h-4 w-4" /> Sair
                 </Button>

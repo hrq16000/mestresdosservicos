@@ -93,6 +93,33 @@ const WhatsAppQuizDialog = ({
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
   const [failedUploads, setFailedUploads] = useState<{ file: File; error: string }[]>([]);
+  type UploadLogEntry = {
+    file: string;
+    size: number;
+    attempt: number;
+    status: "ok" | "fail";
+    error?: string;
+    at: string;
+  };
+  const UPLOAD_LOG_KEY = "mds_quiz_upload_log_v1";
+  const [uploadLog, setUploadLog] = useState<UploadLogEntry[]>(() => {
+    try {
+      const raw = localStorage.getItem(UPLOAD_LOG_KEY);
+      return raw ? (JSON.parse(raw) as UploadLogEntry[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [showLog, setShowLog] = useState(false);
+  const pushLog = (entry: UploadLogEntry) => {
+    setUploadLog((prev) => {
+      const next = [entry, ...prev].slice(0, 100);
+      try {
+        localStorage.setItem(UPLOAD_LOG_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
   const [customCity, setCustomCity] = useState("");
   const [address, setAddress] = useState("");
@@ -240,7 +267,7 @@ const WhatsAppQuizDialog = ({
   // Upload de UMA foto, com 1 retry automático.
   type UploadResult = { ok: true; url: string } | { ok: false; error: string };
   const uploadOne = async (file: File): Promise<UploadResult> => {
-    const attempt = async () => {
+    const doAttempt = async () => {
       const fd = new FormData();
       fd.append("file", file);
       const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
@@ -249,18 +276,22 @@ const WhatsAppQuizDialog = ({
       return data.url as string;
     };
     try {
-      const url = await attempt();
+      const url = await doAttempt();
+      pushLog({ file: file.name, size: file.size, attempt: 1, status: "ok", at: new Date().toISOString() });
       const r: UploadResult = { ok: true, url };
       return r;
     } catch (e1: any) {
+      pushLog({ file: file.name, size: file.size, attempt: 1, status: "fail", error: e1?.message || "erro", at: new Date().toISOString() });
       // retry 1x
       try {
         await new Promise((r) => setTimeout(r, 600));
-        const url = await attempt();
+        const url = await doAttempt();
+        pushLog({ file: file.name, size: file.size, attempt: 2, status: "ok", at: new Date().toISOString() });
         const r: UploadResult = { ok: true, url };
         return r;
       } catch (e2: any) {
         const msg = e2?.message || e1?.message || "Erro desconhecido";
+        pushLog({ file: file.name, size: file.size, attempt: 2, status: "fail", error: msg, at: new Date().toISOString() });
         const r: UploadResult = { ok: false, error: msg };
         return r;
       }
@@ -757,6 +788,73 @@ const WhatsAppQuizDialog = ({
                     O envio fica bloqueado enquanto houver falhas — assim a prévia das fotos
                     permanece consistente.
                   </p>
+                </div>
+              )}
+              {uploadLog.length > 0 && (
+                <div className="mt-2 rounded-lg border border-border bg-muted/30 p-2 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setShowLog((v) => !v)}
+                    className="w-full text-left flex items-center justify-between font-medium text-foreground"
+                  >
+                    <span>
+                      Log de uploads ({uploadLog.length}) — {uploadLog.filter((l) => l.status === "ok").length} ok / {uploadLog.filter((l) => l.status === "fail").length} falhas
+                    </span>
+                    <span className="text-muted-foreground">{showLog ? "ocultar" : "ver"}</span>
+                  </button>
+                  {showLog && (
+                    <div className="mt-2 max-h-40 overflow-auto space-y-1 font-mono">
+                      {uploadLog.map((l, i) => (
+                        <div
+                          key={i}
+                          className={`flex flex-wrap gap-x-2 ${l.status === "fail" ? "text-red-700" : "text-emerald-700"}`}
+                        >
+                          <span>{new Date(l.at).toLocaleTimeString("pt-BR")}</span>
+                          <span>#{l.attempt}</span>
+                          <span className="uppercase">{l.status}</span>
+                          <span className="break-all">{l.file}</span>
+                          <span className="text-muted-foreground">{Math.round(l.size / 1024)}kb</span>
+                          {l.error && <span className="break-all">— {l.error}</span>}
+                        </div>
+                      ))}
+                      <div className="pt-1 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUploadLog([]);
+                            try { localStorage.removeItem(UPLOAD_LOG_KEY); } catch {}
+                          }}
+                          className="text-muted-foreground underline"
+                        >
+                          limpar log
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const csv =
+                              "timestamp,attempt,status,file,size_bytes,error\n" +
+                              uploadLog
+                                .map((l) =>
+                                  [l.at, l.attempt, l.status, l.file, l.size, l.error || ""]
+                                    .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+                                    .join(",")
+                                )
+                                .join("\n");
+                            const blob = new Blob([csv], { type: "text/csv" });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement("a");
+                            a.href = url;
+                            a.download = `mds-upload-log-${new Date().toISOString().slice(0, 10)}.csv`;
+                            a.click();
+                            URL.revokeObjectURL(url);
+                          }}
+                          className="text-primary underline"
+                        >
+                          exportar CSV
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
