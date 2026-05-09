@@ -481,6 +481,85 @@ const WhatsAppQuizDialog = ({
               </div>
             </div>
             <div>
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <Label htmlFor="endereco">Endereço (rua, número, complemento)</Label>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 gap-1.5 text-xs"
+                  disabled={geoLoading}
+                  onClick={async () => {
+                    if (!navigator.geolocation) {
+                      toast.error("Seu navegador não suporta geolocalização. Preencha manualmente.");
+                      return;
+                    }
+                    setGeoLoading(true);
+                    try {
+                      const pos = await new Promise<GeolocationPosition>((res, rej) =>
+                        navigator.geolocation.getCurrentPosition(res, rej, {
+                          enableHighAccuracy: true,
+                          timeout: 10000,
+                          maximumAge: 60000,
+                        })
+                      );
+                      const { latitude, longitude } = pos.coords;
+                      const r = await fetch(
+                        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=pt-BR&zoom=18`,
+                        { headers: { Accept: "application/json" } }
+                      );
+                      const data = await r.json();
+                      const a = data?.address || {};
+                      const detectedCity =
+                        a.city || a.town || a.village || a.municipality || a.county || "";
+                      const detectedNeighborhood =
+                        a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
+                      const street = a.road || a.pedestrian || a.cycleway || "";
+                      const houseNumber = a.house_number || "";
+                      const fullAddr = [street, houseNumber].filter(Boolean).join(", ");
+                      if (detectedCity) {
+                        if (CITIES.includes(detectedCity)) {
+                          setCity(detectedCity);
+                        } else {
+                          setCity("Outra");
+                          setCustomCity(detectedCity);
+                        }
+                      }
+                      if (detectedNeighborhood) setNeighborhood(detectedNeighborhood);
+                      if (fullAddr) setAddress(fullAddr);
+                      setUserLocation({
+                        city: detectedCity || city,
+                        neighborhood: detectedNeighborhood || neighborhood,
+                        source: "gps",
+                      });
+                      toast.success("Endereço detectado — confira e ajuste se precisar.");
+                    } catch {
+                      toast.error("Não foi possível obter sua localização. Preencha manualmente.");
+                    } finally {
+                      setGeoLoading(false);
+                    }
+                  }}
+                >
+                  {geoLoading ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <MapPin className="h-3.5 w-3.5" />
+                  )}
+                  Usar minha localização
+                </Button>
+              </div>
+              <Input
+                id="endereco"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="Ex: Rua das Flores, 123 — apto 402"
+              />
+              <p className="text-[11px] text-muted-foreground mt-1">
+                Detectamos por GPS quando você permite. Confirme antes de enviar — assim
+                acionamos o prestador mais próximo.
+              </p>
+            </div>
+            <div>
               <Label className="mb-2 block flex items-center gap-2">
                 <Camera className="h-4 w-4" /> Fotos do problema (opcional, até 5)
               </Label>
