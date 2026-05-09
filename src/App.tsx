@@ -221,6 +221,38 @@ import InformaticaPinhais from "./pages/servicos/InformaticaPinhais";
 import InformaticaAraucaria from "./pages/servicos/InformaticaAraucaria";
 import InformaticaCampoLargo from "./pages/servicos/InformaticaCampoLargo";
 
+// Service + Location Pages - Eletricista, Encanador, Pintor, Marido, CFTV
+import EletricistaCuritiba from "./pages/servicos/EletricistaCuritiba";
+import EletricistaSaoJose from "./pages/servicos/EletricistaSaoJose";
+import EletricistaPinhais from "./pages/servicos/EletricistaPinhais";
+import EletricistaColombo from "./pages/servicos/EletricistaColombo";
+import EletricistaAraucaria from "./pages/servicos/EletricsistaAraucaria";
+import EletricistaCampoLargo from "./pages/servicos/EletricistaCampoLargo";
+import EncanadorCuritiba from "./pages/servicos/EncanadorCuritiba";
+import EncanadorSaoJose from "./pages/servicos/EncanadorSaoJose";
+import EncanadorPinhais from "./pages/servicos/EncanadorPinhais";
+import EncanadorColombo from "./pages/servicos/EncanadorColombo";
+import EncanadorAraucaria from "./pages/servicos/EncanadorAraucaria";
+import EncanadorCampoLargo from "./pages/servicos/EncanadorCampoLargo";
+import PintorCuritiba from "./pages/servicos/PintorCuritiba";
+import PintorSaoJose from "./pages/servicos/PintorSaoJose";
+import PintorPinhais from "./pages/servicos/PintorPinhais";
+import PintorColombo from "./pages/servicos/PintorColombo";
+import PintorAraucaria from "./pages/servicos/PintorAraucaria";
+import PintorCampoLargo from "./pages/servicos/PintorCampoLargo";
+import MaridoAluguelCuritiba from "./pages/servicos/MaridoAluguelCuritiba";
+import MaridoAluguelSaoJose from "./pages/servicos/MaridoAluguelSaoJose";
+import MaridoAluguelPinhais from "./pages/servicos/MaridoAluguelPinhais";
+import MaridoAluguelColombo from "./pages/servicos/MaridoAluguelColombo";
+import MaridoAluguelAraucaria from "./pages/servicos/MaridoAluguelAraucaria";
+import MaridoAluguelCampoLargo from "./pages/servicos/MaridoAluguelCampoLargo";
+import CFTVCuritibaPage from "./pages/servicos/CFTVCuritiba";
+import CFTVSaoJose from "./pages/servicos/CFTVSaoJose";
+import CFTVPinhais from "./pages/servicos/CFTVPinhais";
+import CFTVColombo from "./pages/servicos/CFTVColombo";
+import CFTVAraucariaPage from "./pages/servicos/CFTVAraucaria";
+import CFTVCampoLargoPage from "./pages/servicos/CFTVCampoLargo";
+
 // Equipment Pages - Main
 import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
 import ConsertoMaquinaLavar from "./pages/equipamentos/ConsertoMaquinaLavar";
