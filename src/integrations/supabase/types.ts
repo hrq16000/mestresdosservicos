@@ -161,6 +161,69 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_submissions: {
+        Row: {
+          bairro: string | null
+          cidade: string | null
+          created_at: string
+          custom_city: string | null
+          descricao: string | null
+          detected_source: string | null
+          endereco: string | null
+          id: string
+          ip_address: string | null
+          nome: string
+          notes: string | null
+          photos: Json
+          servico: string | null
+          status: string
+          telefone: string
+          updated_at: string
+          urgencia: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          bairro?: string | null
+          cidade?: string | null
+          created_at?: string
+          custom_city?: string | null
+          descricao?: string | null
+          detected_source?: string | null
+          endereco?: string | null
+          id?: string
+          ip_address?: string | null
+          nome: string
+          notes?: string | null
+          photos?: Json
+          servico?: string | null
+          status?: string
+          telefone: string
+          updated_at?: string
+          urgencia?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          bairro?: string | null
+          cidade?: string | null
+          created_at?: string
+          custom_city?: string | null
+          descricao?: string | null
+          detected_source?: string | null
+          endereco?: string | null
+          id?: string
+          ip_address?: string | null
+          nome?: string
+          notes?: string | null
+          photos?: Json
+          servico?: string | null
+          status?: string
+          telefone?: string
+          updated_at?: string
+          urgencia?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       review_reports: {
         Row: {
           created_at: string
