@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
+import LocalBusinessSchema from "./LocalBusinessSchema";
 
 interface FurnitureAssemblyPageTemplateProps {
   neighborhood: string;
