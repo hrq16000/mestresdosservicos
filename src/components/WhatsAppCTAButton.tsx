@@ -4,6 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 import { cn } from "@/lib/utils";
+import { trackWhatsApp } from "@/lib/track";
 
 type ButtonProps = React.ComponentProps<typeof Button>;
 
@@ -50,7 +51,16 @@ const WhatsAppCTAButton = ({
         variant={variant}
         size={size}
         className={cn("gap-2 cta-shine", fullWidth && "w-full", className)}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          trackWhatsApp({
+            surface: "cta_button",
+            label,
+            service: defaultService,
+            city: defaultCity,
+            neighborhood: defaultNeighborhood,
+          });
+          setOpen(true);
+        }}
       >
         {icon ?? <MessageCircle className="h-5 w-5" />}
         {label}
