@@ -25,7 +25,7 @@ async function fetchOverrides(): Promise<Map<string, SeoOverride>> {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
     });
     if (!r.ok) return map;
-    const rows: SeoOverride[] = await r.json();
+    const rows = (await r.json()) as SeoOverride[];
     for (const row of rows) map.set(row.path, row);
   } catch {
     /* offline build, ignore */
