@@ -444,6 +444,46 @@ const App = () => (
             <Route path="/informatica-pinhais" element={<InformaticaPinhais />} />
             <Route path="/informatica-araucaria" element={<InformaticaAraucaria />} />
             <Route path="/informatica-campo-largo" element={<InformaticaCampoLargo />} />
+
+            {/* Eletricista por cidade */}
+            <Route path="/eletricista-curitiba" element={<EletricistaCuritiba />} />
+            <Route path="/eletricista-sao-jose-dos-pinhais" element={<EletricistaSaoJose />} />
+            <Route path="/eletricista-pinhais" element={<EletricistaPinhais />} />
+            <Route path="/eletricista-colombo" element={<EletricistaColombo />} />
+            <Route path="/eletricista-araucaria" element={<EletricistaAraucaria />} />
+            <Route path="/eletricista-campo-largo" element={<EletricistaCampoLargo />} />
+
+            {/* Encanador por cidade */}
+            <Route path="/encanador-curitiba" element={<EncanadorCuritiba />} />
+            <Route path="/encanador-sao-jose-dos-pinhais" element={<EncanadorSaoJose />} />
+            <Route path="/encanador-pinhais" element={<EncanadorPinhais />} />
+            <Route path="/encanador-colombo" element={<EncanadorColombo />} />
+            <Route path="/encanador-araucaria" element={<EncanadorAraucaria />} />
+            <Route path="/encanador-campo-largo" element={<EncanadorCampoLargo />} />
+
+            {/* Pintor por cidade */}
+            <Route path="/pintor-curitiba" element={<PintorCuritiba />} />
+            <Route path="/pintor-sao-jose-dos-pinhais" element={<PintorSaoJose />} />
+            <Route path="/pintor-pinhais" element={<PintorPinhais />} />
+            <Route path="/pintor-colombo" element={<PintorColombo />} />
+            <Route path="/pintor-araucaria" element={<PintorAraucaria />} />
+            <Route path="/pintor-campo-largo" element={<PintorCampoLargo />} />
+
+            {/* Marido de Aluguel por cidade */}
+            <Route path="/marido-de-aluguel-curitiba" element={<MaridoAluguelCuritiba />} />
+            <Route path="/marido-de-aluguel-sao-jose-dos-pinhais" element={<MaridoAluguelSaoJose />} />
+            <Route path="/marido-de-aluguel-pinhais" element={<MaridoAluguelPinhais />} />
+            <Route path="/marido-de-aluguel-colombo" element={<MaridoAluguelColombo />} />
+            <Route path="/marido-de-aluguel-araucaria" element={<MaridoAluguelAraucaria />} />
+            <Route path="/marido-de-aluguel-campo-largo" element={<MaridoAluguelCampoLargo />} />
+
+            {/* CFTV por cidade */}
+            <Route path="/cftv-curitiba" element={<CFTVCuritiba />} />
+            <Route path="/cftv-sao-jose-dos-pinhais" element={<CFTVSaoJose />} />
+            <Route path="/cftv-pinhais" element={<CFTVPinhais />} />
+            <Route path="/cftv-colombo" element={<CFTVColombo />} />
+            <Route path="/cftv-araucaria" element={<CFTVAraucaria />} />
+            <Route path="/cftv-campo-largo" element={<CFTVCampoLargo />} />
             
             {/* Equipment Routes - Main */}
             <Route path="/conserto-geladeira" element={<ConsertoGeladeira />} />
