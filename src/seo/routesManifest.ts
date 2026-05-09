@@ -1,4 +1,5 @@
 import { ARTICLES, TODAY_ISO, type BlogFAQ } from "../data/blogArticles";
+import { BAIRRO_SERVICOS } from "../data/bairroServicos";
 
 const SITE = "https://mestredosservicos.com.br";
 const DEFAULT_OG = `${SITE}/og-image.jpg`;
