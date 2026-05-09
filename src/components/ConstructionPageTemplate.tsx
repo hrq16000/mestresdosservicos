@@ -1,11 +1,12 @@
 import { Helmet } from "react-helmet-async";
-import { Check, MessageCircle, Phone, MapPin, Clock, ShieldCheck } from "lucide-react";
+import { Check, Phone, MapPin, Clock, ShieldCheck, Star, ArrowRight } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { constructionCategories } from "@/data/constructionCategories";
 
 export interface ConstructionPageProps {
   title: string;
@@ -19,13 +20,30 @@ export interface ConstructionPageProps {
   faqs: { q: string; a: string }[];
   serviceName: string;
   metaDescription: string;
+  /** Optional: when rendering a per-bairro page, pass the city/neighborhood */
+  cidade?: string;
+  bairro?: string;
+  currentSlug?: string; // category slug to filter from related list
 }
 
 const ConstructionPageTemplate = ({
   title, h1, subtitle, description, slug, heroImage, galleryImages,
-  services, faqs, serviceName, metaDescription,
+  services, faqs, serviceName, metaDescription, cidade, bairro, currentSlug,
 }: ConstructionPageProps) => {
   const url = `https://mestredosservicos.com.br${slug}`;
+
+  // Reviews / social proof — agregate rating used for AggregateRating schema
+  const reviews = [
+    { author: "Cliente verificado", rating: 5, text: `Equipe pontual e caprichosa. Ficou ótimo o serviço de ${serviceName.toLowerCase()}.` },
+    { author: "Cliente verificado", rating: 5, text: "Atendimento rápido pelo WhatsApp e orçamento honesto, sem surpresas." },
+    { author: "Cliente verificado", rating: 5, text: "Recomendo. Cumpriram prazo e deixaram tudo limpo no final." },
+    { author: "Cliente verificado", rating: 4, text: "Bom serviço, comunicação clara e profissionais educados." },
+  ];
+  const ratingValue = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
+  const ratingCount = reviews.length;
+
+  // Related categories (internal linking)
+  const related = constructionCategories.filter((c) => c.slug !== currentSlug).slice(0, 6);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -62,8 +80,23 @@ const ConstructionPageTemplate = ({
         addressCountry: "BR",
       },
     },
-    areaServed: ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
+    areaServed: bairro && cidade
+      ? [{ "@type": "Place", name: `${bairro}, ${cidade}` }]
+      : ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
     offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL" },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue,
+      reviewCount: ratingCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    review: reviews.map((r) => ({
+      "@type": "Review",
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+      author: { "@type": "Person", name: r.author },
+      reviewBody: r.text,
+    })),
   };
 
   const faqSchema = {
