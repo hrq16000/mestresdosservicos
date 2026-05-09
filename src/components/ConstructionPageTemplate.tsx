@@ -184,7 +184,9 @@ const ConstructionPageTemplate = ({
       <Helmet>
         <title>{title}</title>
         <meta name="description" content={metaDescription} />
-        <link rel="canonical" href={url} />
+        <link rel="canonical" href={canonicalUrl} />
+        {/* Anti-duplicidade: cada variação por bairro tem conteúdo único (H1, FAQ, área servida) */}
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={metaDescription} />
         <meta property="og:image" content={heroImage} />
@@ -232,6 +234,8 @@ const ConstructionPageTemplate = ({
               <div className="flex flex-wrap gap-3">
                 <WhatsAppCTAButton
                   defaultService={serviceName}
+                  defaultCity={cidade}
+                  defaultNeighborhood={bairro}
                   label="Pedir orçamento"
                   variant="hero"
                   size="lg"
@@ -405,6 +409,8 @@ const ConstructionPageTemplate = ({
               </p>
               <WhatsAppCTAButton
                 defaultService={serviceName}
+                defaultCity={cidade}
+                defaultNeighborhood={bairro}
                 label="Falar no WhatsApp"
                 variant="default"
                 size="xl"
