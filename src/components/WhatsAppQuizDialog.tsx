@@ -418,6 +418,25 @@ const WhatsAppQuizDialog = ({
     } catch (e) {
       // não bloqueia o envio
     }
+    // Persiste a solicitação completa para o painel admin
+    try {
+      await supabase.from("quiz_submissions").insert({
+        nome: name,
+        telefone: phone,
+        servico: service,
+        urgencia: urgency,
+        descricao: problem,
+        cidade: finalCity,
+        bairro: neighborhood,
+        endereco: address,
+        custom_city: city === "Outra" ? customCity.trim() : null,
+        photos: photos as any,
+        user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 300) : null,
+        status: "novo",
+      } as any);
+    } catch (e) {
+      // não bloqueia o envio do WhatsApp
+    }
     // UTM tracking — registra origem (serviço, cidade, bairro, página)
     const path = typeof window !== "undefined" ? window.location.pathname : "";
     const utm = new URLSearchParams({
