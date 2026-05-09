@@ -1,7 +1,7 @@
 import { corsHeaders } from "https://esm.sh/@supabase/supabase-js@2.95.0/cors";
 
 interface Payload {
-  type: "quiz" | "partner";
+  type: "quiz" | "partner" | "partner_status" | "quiz_status";
   data: Record<string, unknown>;
 }
 
@@ -17,6 +17,21 @@ function buildMessage(p: Payload): string {
       `⏱️ ${d.urgencia || "-"}`,
       d.descricao ? `📝 ${String(d.descricao).slice(0, 180)}` : "",
     ].filter(Boolean).join("\n");
+  }
+  if (p.type === "partner_status") {
+    const emoji = d.status === "approved" ? "✅" : d.status === "rejected" ? "❌" : "🔄";
+    return [
+      `${emoji} *Parceiro ${d.status}*`,
+      `👤 ${d.nome || "-"}  (${d.telefone || "-"})`,
+      `🧰 ${d.especialidade || "-"} — ${d.cidade || ""}/${d.uf || ""}`,
+    ].join("\n");
+  }
+  if (p.type === "quiz_status") {
+    return [
+      `🔄 *Solicitação atualizada → ${d.status}*`,
+      `👤 ${d.nome || "-"} (${d.telefone || "-"})`,
+      `🛠️ ${d.servico || "-"} — ${d.bairro || ""} ${d.cidade || ""}`.trim(),
+    ].join("\n");
   }
   return [
     "🤝 *Novo cadastro de parceiro*",

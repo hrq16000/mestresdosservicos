@@ -93,11 +93,29 @@ const ParceirosPanel = () => {
   }, [isAdmin, uf, esp, status, confirmed]);
 
   const updateStatus = async (id: string, next: string) => {
+    const row = rows.find((r) => r.id === id);
     const { error } = await (supabase.from("partner_registrations") as any)
       .update({ status: next })
       .eq("id", id);
     if (error) return alert(`Erro: ${error.message}`);
     setRows((rs) => rs.map((r) => (r.id === id ? { ...r, status: next } : r)));
+    if (row && (next === "approved" || next === "rejected")) {
+      supabase.functions.invoke("notify-admin", {
+        body: {
+          type: "partner_status",
+          data: {
+            status: next, nome: row.nome, telefone: row.telefone,
+            cidade: row.cidade, uf: row.uf, especialidade: row.especialidade,
+          },
+        },
+      }).catch(() => {});
+      // Abre WhatsApp para o parceiro com mensagem pronta
+      const msg = next === "approved"
+        ? `Olá ${row.nome}! Seu cadastro como parceiro Mestre dos Serviços foi *APROVADO* ✅. Em breve enviaremos as próximas instruções.`
+        : `Olá ${row.nome}, agradecemos seu interesse. No momento não pudemos aprovar seu cadastro como parceiro. Você pode tentar novamente em breve.`;
+      const phone = row.telefone.replace(/\D/g, "");
+      window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
   };
 
   const ufs = useMemo(() => Array.from(new Set(rows.map((r) => r.uf))).sort(), [rows]);

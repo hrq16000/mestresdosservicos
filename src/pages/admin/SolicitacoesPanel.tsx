@@ -130,11 +130,23 @@ const SolicitacoesPanel = () => {
   }, [rows]);
 
   const updateStatus = async (id: string, status: string) => {
+    const row = rows.find((x) => x.id === id);
     const { error } = await supabase
       .from("quiz_submissions").update({ status }).eq("id", id);
     if (error) return toast.error(error.message);
     setRows((r) => r.map((x) => (x.id === id ? { ...x, status } : x)));
     toast.success("Status atualizado");
+    if (row) {
+      supabase.functions.invoke("notify-admin", {
+        body: {
+          type: "quiz_status",
+          data: {
+            status, nome: row.nome, telefone: row.telefone,
+            servico: (row as any).servico, cidade: (row as any).cidade, bairro: (row as any).bairro,
+          },
+        },
+      }).catch(() => {});
+    }
   };
 
   const saveNotes = async () => {
