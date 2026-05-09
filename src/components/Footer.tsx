@@ -205,7 +205,12 @@ const Footer = () => {
           </p>
         </div>
       </div>
-      <WhatsAppQuizDialog open={waOpen} onOpenChange={setWaOpen} />
+      <WhatsAppQuizDialog
+        key={waService || "geral"}
+        open={waOpen}
+        onOpenChange={setWaOpen}
+        defaultService={waService}
+      />
     </footer>
   );
 };
