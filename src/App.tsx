@@ -151,6 +151,10 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 import AdminPanel from "./pages/AdminPanel";
 import SeoPanel from "./pages/admin/SeoPanel";
 
+// Bairro x Serviço (72 páginas locais geradas dinamicamente)
+import BairroServicoPage from "./components/BairroServicoPage";
+import { BAIRRO_SERVICOS } from "./data/bairroServicos";
+
 // Bairros principais (Marido de Aluguel)
 import CentroCuritibaB from "./pages/bairros/CentroCuritiba";
 import BatelCuritibaB from "./pages/bairros/BatelCuritiba";
