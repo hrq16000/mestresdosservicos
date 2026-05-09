@@ -1,11 +1,5 @@
 import { Shield, Clock, BadgeCheck, Users, Wrench, ThumbsUp, Star } from "lucide-react";
 
-const miniReviews = [
-  { name: "M.S. — Batel", text: "Atendimento rápido, montou o guarda-roupa em poucas horas." },
-  { name: "C.S. — São José dos Pinhais", text: "Consertaram a geladeira no mesmo dia. Recomendo!" },
-  { name: "A.O. — Pinhais", text: "Eletricista profissional e cuidadoso. Preço justo." },
-];
-
 const WhyChooseUs = () => {
   const features = [
     {
@@ -60,7 +54,7 @@ const WhyChooseUs = () => {
               className="flex items-center gap-3 px-4 py-3 hover:bg-muted/40 transition-colors"
             >
               <div className="shrink-0 w-9 h-9 bg-secondary/10 rounded-lg flex items-center justify-center">
-                <feature.icon className="h-4.5 w-4.5 text-primary" />
+                <feature.icon className="h-5 w-5 text-primary" />
               </div>
               <div className="min-w-0">
                 <h3 className="font-display font-semibold text-sm md:text-base text-foreground leading-tight">
