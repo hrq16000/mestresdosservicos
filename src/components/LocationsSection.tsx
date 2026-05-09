@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Armchair } from "lucide-react";
+import { Armchair, Users, MapPin } from "lucide-react";
 import LocationCard from "./LocationCard";
 
 const LocationsSection = () => {
@@ -53,10 +53,12 @@ const LocationsSection = () => {
             Cobertura
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Atendemos Toda a Região Metropolitana
+            Atendemos Curitiba, RM e Todo o Brasil
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Serviços profissionais em Curitiba e cidades vizinhas. Encontre atendimento especializado no seu bairro.
+            Atendimento próprio em Curitiba e Região Metropolitana e, agora,{" "}
+            <strong>prestadores parceiros em todo o Brasil</strong>. Valores em outras cidades
+            podem variar conforme o parceiro local.
           </p>
         </div>
 
@@ -64,6 +66,29 @@ const LocationsSection = () => {
           {locations.map((location) => (
             <LocationCard key={location.href} {...location} />
           ))}
+        </div>
+
+        {/* Cobertura nacional via parceiros + Comunidade */}
+        <div className="mt-8 rounded-2xl border border-border/60 bg-card p-5 md:p-6 flex flex-col md:flex-row items-center gap-4 md:gap-6">
+          <div className="flex items-center gap-3 md:flex-1">
+            <div className="bg-secondary/20 rounded-xl p-3">
+              <MapPin className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <h3 className="font-display font-bold text-foreground">
+                Fora de Curitiba? Temos parceiros no Brasil todo
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                Conectamos você a profissionais parceiros em qualquer cidade. Valores podem variar.
+              </p>
+            </div>
+          </div>
+          <Link
+            to="/comunidade"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors w-full md:w-auto justify-center"
+          >
+            <Users className="h-4 w-4" /> Faça parte da comunidade
+          </Link>
         </div>
 
         {/* Montagem de Móveis */}
