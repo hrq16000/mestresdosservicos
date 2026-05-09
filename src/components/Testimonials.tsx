@@ -109,7 +109,7 @@ const Testimonials = () => {
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? testimonials : testimonials.slice(0, 3);
   return (
-    <section className="py-10 md:py-14 bg-muted/20">
+    <section id="avaliacoes" className="py-10 md:py-14 bg-muted/20 scroll-mt-20">
       <div className="container">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-2">

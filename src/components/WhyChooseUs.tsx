@@ -1,4 +1,4 @@
-import { Shield, Clock, BadgeCheck, Users, Wrench, ThumbsUp, Star } from "lucide-react";
+import { Shield, Clock, BadgeCheck, Users, Wrench, ThumbsUp, Star, ArrowRight } from "lucide-react";
 
 const WhyChooseUs = () => {
   const features = [
@@ -76,6 +76,16 @@ const WhyChooseUs = () => {
             ))}
           </div>
           <span><strong className="text-foreground">4.9</strong> · 500+ avaliações verificadas</span>
+        </div>
+
+        {/* CTA para avaliações */}
+        <div className="mt-3 flex justify-center">
+          <a
+            href="#avaliacoes"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary/80 bg-primary/5 hover:bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 transition-colors"
+          >
+            Ver mais avaliações <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>

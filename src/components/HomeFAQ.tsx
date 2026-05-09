@@ -8,24 +8,20 @@ import { Helmet } from "react-helmet-async";
 
 const faqs = [
   {
-    q: "Por que os serviços começam em R$ 99,99?",
-    a: "Esse é o valor mínimo para visitas técnicas e pequenos reparos de até 30 minutos (mão de obra). Inclui deslocamento dentro de Curitiba e região, diagnóstico e execução do serviço quando possível no tempo. Peças, materiais e serviços adicionais são orçados separadamente, sempre com aprovação prévia conforme o CDC.",
+    q: "Quanto custa o serviço a partir de R$ 99,99?",
+    a: "R$ 99,99 cobre a visita técnica + até 30 minutos de mão de obra em Curitiba e Região Metropolitana. Peças e tempo extra são orçados antes, com aprovação por escrito (CDC).",
   },
   {
-    q: "O que está incluso nos 30 minutos?",
-    a: "Atendimento técnico para tarefas rápidas como troca de tomada/interruptor, conserto de torneira, fixação de prateleira, montagem simples ou diagnóstico. Se o serviço exigir mais tempo, apresentamos um orçamento pré-aprovado antes de continuar.",
+    q: "O que cabe nos 30 minutos?",
+    a: "Tomada/interruptor, torneira, prateleira, montagem simples, diagnóstico rápido. Se passar dos 30 min, paramos e enviamos orçamento antes de continuar.",
   },
   {
-    q: "Em quanto tempo vocês atendem?",
-    a: "Para Curitiba e região metropolitana (SJP, Pinhais, Colombo, Araucária e Campo Largo), o atendimento normalmente é agendado para o mesmo dia ou no dia seguinte, conforme a disponibilidade do profissional especializado.",
+    q: "Atendem meu bairro?",
+    a: "Sim — Curitiba (Batel, Portão, Água Verde, Santa Felicidade, Boqueirão, CIC e demais), São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. Atendimento no mesmo dia conforme agenda.",
   },
   {
-    q: "Como funciona o orçamento?",
-    a: "O orçamento é gratuito e sem compromisso pelo WhatsApp. Para serviços que precisam de visita, cobramos a taxa de R$ 99,99 (até 30 min) que pode ser abatida do serviço final caso a execução seja aprovada no mesmo atendimento.",
-  },
-  {
-    q: "Os serviços têm garantia?",
-    a: "Sim. Todos os serviços executados possuem garantia de mão de obra conforme o tipo de serviço, em conformidade com o Código de Defesa do Consumidor.",
+    q: "Tem garantia?",
+    a: "Sim, garantia de mão de obra em todo serviço executado, conforme o Código de Defesa do Consumidor.",
   },
 ];
 
