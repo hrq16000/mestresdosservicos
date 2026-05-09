@@ -116,8 +116,25 @@ const WhatsAppQuizDialog = ({
     } catch (e) {
       // não bloqueia o envio
     }
+    // UTM tracking — registra origem (serviço, cidade, bairro, página)
+    const path = typeof window !== "undefined" ? window.location.pathname : "";
+    const utm = new URLSearchParams({
+      utm_source: "site",
+      utm_medium: "whatsapp_cta",
+      utm_campaign: (defaultService || service || "geral").toLowerCase().replace(/\s+/g, "-"),
+      utm_content: (defaultNeighborhood || neighborhood || defaultCity || city || "").toLowerCase().replace(/\s+/g, "-"),
+      utm_term: path,
+    }).toString();
+    try {
+      // dispara evento p/ GA4/GTM se existir
+      // @ts-ignore
+      window.dataLayer && window.dataLayer.push({
+        event: "whatsapp_click",
+        service, city, neighborhood, page: path,
+      });
+    } catch {}
     const text = encodeURIComponent(buildMessage());
-    window.open(`https://wa.me/5541997452053?text=${text}`, "_blank", "noopener,noreferrer");
+    window.open(`https://wa.me/5541997452053?text=${text}&${utm}`, "_blank", "noopener,noreferrer");
     onOpenChange(false);
     setTimeout(reset, 400);
   };

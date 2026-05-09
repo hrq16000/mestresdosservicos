@@ -19,6 +19,9 @@ interface Review {
   bairro_slug: string | null;
   cidade: string | null;
   is_published: boolean;
+  is_approved: boolean;
+  is_blocked: boolean;
+  report_count: number;
   created_at: string;
 }
 
@@ -31,6 +34,7 @@ const ReviewsAdmin = () => {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(false);
   const [filterCat, setFilterCat] = useState<string>("all");
+  const [tab, setTab] = useState<"all" | "pending" | "reported" | "blocked">("all");
   const [form, setForm] = useState({
     author_name: "", rating: 5, review_text: "", categoria_slug: "", bairro_slug: "none",
   });
@@ -40,13 +44,16 @@ const ReviewsAdmin = () => {
     setLoading(true);
     let q = supabase.from("construction_reviews").select("*").order("created_at", { ascending: false }).limit(200);
     if (filterCat !== "all") q = q.eq("categoria_slug", filterCat);
+    if (tab === "pending") q = q.eq("is_approved", false).eq("is_blocked", false);
+    if (tab === "reported") q = q.gt("report_count", 0);
+    if (tab === "blocked") q = q.eq("is_blocked", true);
     const { data, error } = await q;
     setLoading(false);
     if (error) return toast.error("Erro ao carregar avaliações");
     setReviews((data ?? []) as Review[]);
   };
 
-  useEffect(() => { load(); /* eslint-disable-next-line */ }, [filterCat]);
+  useEffect(() => { load(); /* eslint-disable-next-line */ }, [filterCat, tab]);
 
   const handleSave = async () => {
     if (!form.author_name || !form.review_text || !form.categoria_slug) {
@@ -62,6 +69,7 @@ const ReviewsAdmin = () => {
       bairro_slug: bairro?.slug ?? null,
       cidade: bairro?.cidade ?? null,
       is_published: true,
+      is_approved: true, // criada pelo admin → já aprovada
     });
     setSaving(false);
     if (error) return toast.error(`Erro ao salvar: ${error.message}`);
@@ -73,6 +81,22 @@ const ReviewsAdmin = () => {
   const togglePublish = async (r: Review) => {
     const { error } = await supabase.from("construction_reviews").update({ is_published: !r.is_published }).eq("id", r.id);
     if (error) return toast.error(error.message);
+    load();
+  };
+
+  const approve = async (r: Review) => {
+    const { error } = await supabase.from("construction_reviews")
+      .update({ is_approved: !r.is_approved, is_blocked: false }).eq("id", r.id);
+    if (error) return toast.error(error.message);
+    toast.success(r.is_approved ? "Aprovação removida" : "Avaliação aprovada");
+    load();
+  };
+
+  const block = async (r: Review) => {
+    const { error } = await supabase.from("construction_reviews")
+      .update({ is_blocked: !r.is_blocked, is_approved: false }).eq("id", r.id);
+    if (error) return toast.error(error.message);
+    toast.success(r.is_blocked ? "Avaliação desbloqueada" : "Avaliação bloqueada");
     load();
   };
 
@@ -126,6 +150,13 @@ const ReviewsAdmin = () => {
       </div>
 
       <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div className="flex gap-1 flex-wrap">
+          {(["all","pending","reported","blocked"] as const).map((t) => (
+            <Button key={t} size="sm" variant={tab === t ? "default" : "outline"} onClick={() => setTab(t)}>
+              {t === "all" ? "Todas" : t === "pending" ? "Pendentes" : t === "reported" ? "Denunciadas" : "Bloqueadas"}
+            </Button>
+          ))}
+        </div>
         <Select value={filterCat} onValueChange={setFilterCat}>
           <SelectTrigger className="w-72"><SelectValue /></SelectTrigger>
           <SelectContent className="max-h-64">
@@ -155,6 +186,9 @@ const ReviewsAdmin = () => {
                 </div>
                 <span className="text-sm font-semibold">{r.author_name}</span>
                 {!r.is_published && (<span className="text-[10px] uppercase bg-muted px-2 py-0.5 rounded">oculto</span>)}
+                {!r.is_approved && (<span className="text-[10px] uppercase bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded">pendente</span>)}
+                {r.is_blocked && (<span className="text-[10px] uppercase bg-destructive/15 text-destructive px-2 py-0.5 rounded">bloqueada</span>)}
+                {r.report_count > 0 && (<span className="text-[10px] uppercase bg-orange-500/15 text-orange-700 dark:text-orange-300 px-2 py-0.5 rounded">{r.report_count} denúncia{r.report_count > 1 ? "s" : ""}</span>)}
               </div>
               <p className="text-sm text-foreground mb-1">"{r.review_text}"</p>
               <p className="text-xs text-muted-foreground">
@@ -162,6 +196,12 @@ const ReviewsAdmin = () => {
               </p>
             </div>
             <div className="flex flex-col gap-1">
+              <Button size="sm" variant={r.is_approved ? "outline" : "default"} onClick={() => approve(r)}>
+                {r.is_approved ? "Despublicar" : "Aprovar"}
+              </Button>
+              <Button size="sm" variant="outline" onClick={() => block(r)} className={r.is_blocked ? "" : "text-destructive"}>
+                {r.is_blocked ? "Desbloquear" : "Bloquear"}
+              </Button>
               <Button size="sm" variant="outline" onClick={() => togglePublish(r)}>
                 {r.is_published ? "Ocultar" : "Publicar"}
               </Button>
