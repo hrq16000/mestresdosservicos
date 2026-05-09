@@ -155,7 +155,17 @@ const ConstructionPageTemplate = ({
           {/* Hero with real image */}
           <section className="relative">
             <div className="absolute inset-0">
-              <img src={heroImage} alt={h1} className="w-full h-full object-cover" loading="eager" />
+              <img
+                {...optimize(heroImage)}
+                alt={`${serviceName}${bairro ? ` em ${bairro}, ${cidade}` : " em Curitiba e Região"} — Mestre dos Serviços`}
+                sizes="100vw"
+                width={1600}
+                height={900}
+                decoding="async"
+                fetchPriority="high"
+                className="w-full h-full object-cover"
+                loading="eager"
+              />
               <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/70 to-primary/40" />
             </div>
             <div className="relative container py-20 md:py-28">
@@ -186,9 +196,14 @@ const ConstructionPageTemplate = ({
                 </a>
               </div>
               <div className="flex flex-wrap gap-4 mt-6 text-primary-foreground/90 text-sm">
-                <span className="flex items-center gap-1"><MapPin className="h-4 w-4" /> Curitiba e Região</span>
+                <span className="flex items-center gap-1">
+                  <MapPin className="h-4 w-4" /> {bairro && cidade ? `${bairro}, ${cidade}` : "Curitiba e Região"}
+                </span>
                 <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> Atendimento rápido</span>
                 <span className="flex items-center gap-1"><ShieldCheck className="h-4 w-4" /> Serviço com garantia</span>
+                <span className="flex items-center gap-1">
+                  <Star className="h-4 w-4 fill-current text-secondary" /> {ratingValue}/5 ({ratingCount} avaliações)
+                </span>
               </div>
             </div>
           </section>
@@ -218,8 +233,12 @@ const ConstructionPageTemplate = ({
                 {galleryImages.map((img, i) => (
                   <figure key={i} className="overflow-hidden rounded-xl border border-border/50 bg-card aspect-[4/3]">
                     <img
-                      src={img.src}
-                      alt={img.alt}
+                      {...optimize(img.src, [300, 600, 900])}
+                      alt={`${img.alt} — ${serviceName}${bairro ? ` em ${bairro}, ${cidade}` : ""}`}
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                      width={900}
+                      height={675}
+                      decoding="async"
                       loading="lazy"
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                     />
@@ -228,6 +247,89 @@ const ConstructionPageTemplate = ({
               </div>
             </div>
           </section>
+
+          {/* Reviews */}
+          <section className="py-14 bg-background">
+            <div className="container max-w-5xl">
+              <div className="text-center mb-8">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
+                  Avaliações de clientes
+                </h2>
+                <div className="flex items-center justify-center gap-2 text-muted-foreground">
+                  <div className="flex">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Star
+                        key={n}
+                        className={`h-5 w-5 ${
+                          n <= Math.round(parseFloat(ratingValue)) ? "fill-secondary text-secondary" : "text-muted"
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm">
+                    <strong>{ratingValue}</strong> de 5 • {ratingCount} avaliações
+                  </span>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {reviews.map((r, i) => (
+                  <div key={i} className="bg-card border border-border/60 rounded-xl p-5 shadow-card">
+                    <div className="flex items-center gap-1 mb-2">
+                      {Array.from({ length: r.rating }).map((_, n) => (
+                        <Star key={n} className="h-4 w-4 fill-secondary text-secondary" />
+                      ))}
+                    </div>
+                    <p className="text-foreground text-sm leading-relaxed mb-3">"{r.text}"</p>
+                    <p className="text-xs text-muted-foreground">— {r.author}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Related categories - internal linking */}
+          {related.length > 0 && (
+            <section className="py-14 bg-muted/30">
+              <div className="container max-w-6xl">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 text-center">
+                  Outras categorias de Construção
+                </h2>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                  {related.map((c) => (
+                    <Link
+                      key={c.slug}
+                      to={`/construcao/${c.slug}`}
+                      className="group flex flex-col bg-card border border-border/50 rounded-xl overflow-hidden hover:border-primary/40 hover:shadow-md transition-all"
+                    >
+                      <div className="aspect-[16/10] overflow-hidden bg-muted">
+                        <img
+                          {...optimize(c.heroImage, [300, 600])}
+                          alt={`${c.serviceName} em Curitiba`}
+                          sizes="(max-width: 768px) 50vw, 33vw"
+                          width={600}
+                          height={375}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-3">
+                        <h3 className="font-semibold text-sm md:text-base text-foreground mb-1">{c.serviceName}</h3>
+                        <span className="inline-flex items-center gap-1 text-primary text-xs font-medium">
+                          Ver detalhes <ArrowRight className="h-3 w-3" />
+                        </span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+                <div className="text-center mt-6">
+                  <Link to="/construcao" className="text-sm text-primary font-medium hover:underline inline-flex items-center gap-1">
+                    Ver todas as categorias de Construção <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* FAQ */}
           <section className="py-14 bg-background">
