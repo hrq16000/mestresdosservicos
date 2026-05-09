@@ -281,7 +281,7 @@ const WhatsAppQuizDialog = ({
           continue;
         }
         const r = await uploadOne(file);
-        if (r.ok) {
+        if (r.ok === true) {
           uploaded.push({ url: r.url, name: file.name });
         } else {
           failed.push({ file, error: r.error });
@@ -305,8 +305,9 @@ const WhatsAppQuizDialog = ({
     const ok: { url: string; name: string }[] = [];
     for (const item of failedUploads) {
       const r = await uploadOne(item.file);
-      if (r.ok) ok.push({ url: r.url, name: item.file.name });
-      else {
+      if (r.ok === true) {
+        ok.push({ url: r.url, name: item.file.name });
+      } else {
         stillFailed.push({ file: item.file, error: r.error });
         toast.error(`${item.file.name}: ${r.error}`);
       }
