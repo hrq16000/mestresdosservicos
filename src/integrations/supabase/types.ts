@@ -113,6 +113,7 @@ export type Database = {
       partner_registrations: {
         Row: {
           cidade: string
+          confirmed_location: boolean
           created_at: string
           detected_source: string | null
           especialidade: string
@@ -121,12 +122,14 @@ export type Database = {
           ip_address: string | null
           nome: string
           observacoes: string | null
+          status: string
           telefone: string
           terms_version: string
           uf: string
         }
         Insert: {
           cidade: string
+          confirmed_location?: boolean
           created_at?: string
           detected_source?: string | null
           especialidade: string
@@ -135,12 +138,14 @@ export type Database = {
           ip_address?: string | null
           nome: string
           observacoes?: string | null
+          status?: string
           telefone: string
           terms_version?: string
           uf: string
         }
         Update: {
           cidade?: string
+          confirmed_location?: boolean
           created_at?: string
           detected_source?: string | null
           especialidade?: string
@@ -149,6 +154,7 @@ export type Database = {
           ip_address?: string | null
           nome?: string
           observacoes?: string | null
+          status?: string
           telefone?: string
           terms_version?: string
           uf?: string
@@ -357,6 +363,15 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      partner_coverage_stats: {
+        Args: never
+        Returns: {
+          cidade: string
+          especialidade: string
+          total: number
+          uf: string
+        }[]
       }
     }
     Enums: {
