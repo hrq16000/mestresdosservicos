@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award } from "lucide-react";
 import logo from "@/assets/logo.jpg";
+import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 
 const Footer = () => {
+  const [waOpen, setWaOpen] = useState(false);
   const services = [
     { href: "/eletrica", label: "Elétrica" },
     { href: "/hidraulica", label: "Hidráulica" },
@@ -32,15 +35,19 @@ const Footer = () => {
           <p className="text-secondary-foreground/80 mb-6">
             Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
           </p>
-          <a
-            href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento para serviços."
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => setWaOpen(true)}
             className="inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-8 py-4 rounded-xl font-display font-bold text-lg shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
           >
             <MessageCircle className="h-6 w-6" />
             WhatsApp: (41) 99745-2053
-          </a>
+          </button>
+          <p className="text-secondary-foreground/70 text-xs mt-3">
+            Ao prosseguir você aceita os{" "}
+            <Link to="/termos-orcamento-pre-aprovado" className="underline font-semibold">
+              Termos e Condições
+            </Link>.
+          </p>
         </div>
       </div>
 
@@ -143,8 +150,14 @@ const Footer = () => {
           <p className="text-primary-foreground/60 text-sm">
             © {new Date().getFullYear()} Mestre dos Serviços. Todos os direitos reservados.
           </p>
+          <p className="text-primary-foreground/70 text-sm mt-1 font-semibold">
+            CNPJ: 41.723.708/0001-58
+          </p>
           <p className="text-primary-foreground/40 text-xs mt-2">
             www.mestredosservicos.com.br
+          </p>
+          <p className="text-primary-foreground/40 text-xs mt-1">
+            Última atualização: 09/05/2026
           </p>
           {/* Disclaimer CDC */}
           <p className="text-primary-foreground/30 text-xs mt-4 max-w-2xl mx-auto leading-relaxed">
@@ -154,6 +167,7 @@ const Footer = () => {
           </p>
         </div>
       </div>
+      <WhatsAppQuizDialog open={waOpen} onOpenChange={setWaOpen} />
     </footer>
   );
 };
