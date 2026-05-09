@@ -30,14 +30,19 @@ const CITIES = [
 interface Props {
   variant?: "compact" | "full";
   className?: string;
+  autoOpen?: boolean;
 }
 
-const LocationSelector = ({ variant = "compact", className = "" }: Props) => {
+const LocationSelector = ({ variant = "compact", className = "", autoOpen = false }: Props) => {
   const [loc, setLoc] = useState<UserLocation | null>(null);
   const [city, setCity] = useState("");
   const [neighborhood, setNeighborhood] = useState("");
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (autoOpen) setOpen(true);
+  }, [autoOpen]);
 
   useEffect(() => {
     const cur = getUserLocation();
