@@ -374,6 +374,198 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Vocês ajudam a configurar notebook novo em Curitiba?", a: "Sim — instalação de Office, antivírus, transferência de dados do PC antigo, upgrade de SSD/RAM e backup em nuvem. Atendimento em domicílio em Curitiba e região." },
     ],
   },
+  {
+    slug: "conserto-placa-mae-notebook-curitiba",
+    title: "Conserto de placa-mãe de notebook em Curitiba: vale a pena ou trocar?",
+    excerpt:
+      "Quando o reparo BGA, reflow ou troca de chip compensa, quanto custa em Curitiba e como evitar perder dados durante o processo.",
+    keywords: "conserto placa mae notebook curitiba, reparo bga, conserto notebook nao liga",
+    category: "Assistência Técnica",
+    readTime: "7 min",
+    cover: "https://images.unsplash.com/photo-1591488320449-011701bb6704",
+    contentHtml: `
+      <p>Quando um <strong>notebook não liga</strong>, mostra tela preta ou desliga sozinho, em 6 de cada 10 casos o problema está na placa-mãe. Em Curitiba, o conserto especializado custa muito menos que um aparelho novo — desde que o diagnóstico seja feito por quem entende de eletrônica em nível de componente.</p>
+      <h2>1. Sintomas típicos de placa-mãe</h2>
+      <ul>
+        <li>Não liga e não acende LED de carga.</li>
+        <li>Liga e desliga em 2-5 segundos.</li>
+        <li>Tela preta com cooler girando.</li>
+        <li>Bateria nova mas indica "conectada, não carregando".</li>
+        <li>Travamentos em jogos ou softwares pesados (chip de vídeo).</li>
+      </ul>
+      <h2>2. Reparos possíveis</h2>
+      <p><strong>Reflow / Reballing BGA:</strong> reaquece ou refaz as soldas do chip de vídeo / chipset. Indicado para Acer Nitro, Dell G15, Asus ROG e MacBooks com chip dedicado.</p>
+      <p><strong>Troca de mosfet, capacitor, EC/IO:</strong> reparo em nível de componente — substituímos só a peça defeituosa, sem trocar a placa inteira.</p>
+      <p><strong>Troca de placa-mãe completa:</strong> última opção. Custa de 60% a 90% de um notebook novo equivalente.</p>
+      <h2>3. Quando vale trocar o notebook</h2>
+      <p>Se a soma do reparo + custo de oportunidade passa de 50% do valor de um modelo novo equivalente e a máquina já tem 5+ anos, geralmente compensa trocar. Avaliamos isso de forma honesta no diagnóstico.</p>
+      <h2>4. Como protegemos seus dados</h2>
+      <p>Antes de qualquer reparo, fazemos backup do SSD/HD do cliente em mídia separada — sem custo adicional. Se a placa não der vida, recuperamos os dados retirando o disco em bancada.</p>
+      <p>Veja a <a href="/precos">tabela de preços</a> e os <a href="/termos-orcamento-pre-aprovado">Termos completos</a> antes de enviar seu equipamento.</p>
+    `,
+    faq: [
+      { q: "Quanto custa consertar a placa-mãe em Curitiba?", a: "Reparos em nível de componente partem de R$ 300. Reflow/Reballing de chip BGA varia de R$ 450 a R$ 900 dependendo do modelo. Diagnóstico R$ 90, cobrado apenas se desistir." },
+      { q: "Vocês recuperam meus dados se a placa não der vida?", a: "Sim. Removemos o SSD/HD em bancada e clonamos para mídia segura — orçamento separado a partir de R$ 250." },
+      { q: "Tem garantia em reparo de placa-mãe?", a: "Sim, 90 dias em peça e mão de obra, conforme CDC. Falhas correlatas no mesmo módulo são revisadas sem custo." },
+    ],
+  },
+  {
+    slug: "tv-com-tela-quebrada-vale-a-pena-consertar",
+    title: "TV com tela quebrada: vale a pena consertar em 2026?",
+    excerpt:
+      "Quando o conserto de display LCD/OLED compensa, qual a diferença entre tela trincada por dentro e por fora, e o que evitar.",
+    keywords: "conserto tv tela quebrada curitiba, tela tv trincada, reparo display tv",
+    category: "Assistência Técnica",
+    readTime: "5 min",
+    cover: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1",
+    contentHtml: `
+      <p>A maior dúvida de quem tem uma <strong>TV com tela quebrada</strong> é se o reparo compensa. A resposta direta: <strong>quase nunca compensa trocar o painel</strong> — mas existem casos em que o conserto faz total sentido.</p>
+      <h2>1. Quebra externa vs. interna</h2>
+      <p>Trinco externo no vidro frontal (em TVs com proteção) pode ser substituído. Trinco no painel LCD/OLED interno geralmente custa 70-90% de uma TV nova.</p>
+      <h2>2. O que NÃO é tela quebrada (e tem conserto barato)</h2>
+      <ul>
+        <li>Manchas roxas / barras coloridas — placa T-Con.</li>
+        <li>Imagem só metade — flat cable solto.</li>
+        <li>Tela escura com som — backlight (LEDs internos).</li>
+        <li>Não liga — fonte ou main board.</li>
+      </ul>
+      <p>Esses reparos partem de R$ 300 e devolvem a TV como nova.</p>
+      <h2>3. Quando trocar</h2>
+      <p>Painel OLED trincado em TV de 65" Samsung/LG/Sony custa R$ 4.500 a R$ 9.000 só de peça. Nesse caso, trocar por uma 4K nova de 55" entrada (R$ 2.500) costuma ser mais inteligente.</p>
+      <p>No diagnóstico explicamos cenário a cenário — você decide com clareza.</p>
+    `,
+    faq: [
+      { q: "Quanto custa trocar tela de TV em Curitiba?", a: "Painel original de TV 50\"+ raramente sai por menos de R$ 2.000. Por isso recomendamos diagnóstico antes — muitos casos são T-Con, backlight ou fonte, com reparo de R$ 300 a R$ 700." },
+      { q: "Backlight queimado tem conserto?", a: "Sim. Trocamos as fitas de LED ou unidades individuais conforme o modelo. Reparo de R$ 350 a R$ 650." },
+      { q: "Vocês fazem coleta de TV em casa?", a: "Sim, em Curitiba e Região. Logística + reparo em laboratório a partir de R$ 360, prazo 7 a 15 dias úteis." },
+    ],
+  },
+  {
+    slug: "ar-condicionado-nao-gela-causas-conserto",
+    title: "Ar-condicionado não gela: 7 causas e quando chamar o técnico",
+    excerpt:
+      "Vazamento de gás, sensor, capacitor, evaporadora suja — entenda os sintomas e o que pode ser resolvido com manutenção simples.",
+    keywords: "ar condicionado nao gela, conserto ar condicionado curitiba, recarga gas split",
+    category: "Assistência Técnica",
+    readTime: "6 min",
+    cover: "https://images.unsplash.com/photo-1631545806609-6b29bef0a09a",
+    contentHtml: `
+      <p>Quando o <strong>ar-condicionado split não gela</strong>, o reflexo é pensar "acabou o gás". Em 4 de 10 casos, é outra coisa — e tem solução barata.</p>
+      <h2>1. Filtro e evaporadora sujos (40% dos casos)</h2>
+      <p>Falta de manutenção bloqueia o fluxo de ar e o aparelho parece fraco. Higienização completa parte de R$ 180 e devolve 100% da capacidade.</p>
+      <h2>2. Vazamento de gás R-410A ou R-32</h2>
+      <p>Sintomas: gelo na tubulação, ruído baixo, evaporadora gelando só de um lado. Reparo: localizar vazamento, soldar e recarregar. R$ 350 a R$ 750.</p>
+      <h2>3. Capacitor da condensadora</h2>
+      <p>Quando o ventilador externo não gira ou o compressor zumbe, geralmente é o capacitor. Troca rápida em domicílio.</p>
+      <h2>4. Sensor de temperatura</h2>
+      <p>O ar liga e desliga sozinho ou ignora o setpoint. Reparo simples, peça baixa.</p>
+      <h2>5. Placa eletrônica</h2>
+      <p>Display piscando, códigos de erro (E1, E5, F1). Reparamos em bancada quando possível.</p>
+      <h2>6. Compressor</h2>
+      <p>Reparo caro. Avaliamos se compensa diante da idade do equipamento.</p>
+      <h2>7. Instalação subdimensionada</h2>
+      <p>Split de 9.000 BTUs em sala de 30m² nunca vai gelar. Calculamos o BTU correto antes de qualquer instalação.</p>
+    `,
+    faq: [
+      { q: "Quanto custa recarga de gás em Curitiba?", a: "Recarga simples R-410A a partir de R$ 350. Localização de vazamento + reparo + recarga: R$ 550 a R$ 850 dependendo da unidade." },
+      { q: "Vocês instalam ar condicionado também?", a: "Sim, instalação de split residencial parte de R$ 450 (até 5m de tubulação, sem obra). Damos garantia escrita." },
+      { q: "Atendem para empresa com PMOC?", a: "Sim, contratos PMOC mensais para escritórios e comércios em Curitiba e Região Metropolitana." },
+    ],
+  },
+  {
+    slug: "geladeira-fazendo-barulho-quando-preocupar",
+    title: "Geladeira fazendo barulho: quando se preocupar e quando é normal",
+    excerpt:
+      "Estalos, zumbidos, gotejamento, vibração — entenda cada som e identifique se é só ajuste, troca de peça ou compressor com defeito.",
+    keywords: "geladeira fazendo barulho, conserto geladeira curitiba, compressor geladeira",
+    category: "Assistência Técnica",
+    readTime: "5 min",
+    cover: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5",
+    contentHtml: `
+      <p>Geladeira faz barulho — é normal. O problema é quando o som muda de padrão ou aumenta. Aqui está o guia rápido para identificar e agir cedo (antes de virar troca de compressor).</p>
+      <h2>Estalos curtos (normal)</h2>
+      <p>Dilatação térmica do plástico interno. Inofensivo.</p>
+      <h2>Gotejamento ou borbulha (normal)</h2>
+      <p>Gás circulando pelas serpentinas. Inofensivo.</p>
+      <h2>Zumbido contínuo alto (atenção)</h2>
+      <p>Compressor trabalhando demais — pode ser sujeira na serpentina traseira, vedação da porta gasta ou termostato. Manutenção preventiva resolve na maioria dos casos.</p>
+      <h2>Clique seguido de silêncio (alerta)</h2>
+      <p>Relé / PTC do compressor com falha. Reparo simples mas urgente — se o compressor não dispara, alimentos estragam.</p>
+      <h2>Estalos metálicos altos (urgente)</h2>
+      <p>Pode ser ventilador da no-frost com problema ou compressor no fim. Não use até diagnosticar.</p>
+      <h2>Vibração que faz a geladeira "andar"</h2>
+      <p>Pés desnivelados ou amortecedor gasto. 15 minutos de serviço resolvem.</p>
+    `,
+    faq: [
+      { q: "Quanto custa consertar geladeira em Curitiba?", a: "Visita + diagnóstico R$ 90, cobrado só se desistir. Reparos comuns (relé, termostato, sensor) de R$ 250 a R$ 450. Compressor com mão de obra de R$ 800 a R$ 1.500." },
+      { q: "Atendem geladeira frost free e side by side?", a: "Sim, todas as marcas (Brastemp, Consul, Electrolux, LG, Samsung, Midea) e tipos." },
+      { q: "Vale a pena consertar geladeira antiga?", a: "Se passar de 12-15 anos e o reparo for mais que 40% do valor de uma nova equivalente, geralmente não compensa. Indicamos com honestidade no diagnóstico." },
+    ],
+  },
+  {
+    slug: "maquina-de-lavar-nao-centrifuga-causas",
+    title: "Máquina de lavar não centrifuga: 6 causas e como o técnico resolve",
+    excerpt:
+      "Sensor de tampa, bomba de drenagem, correia, motor, placa eletrônica — diagnóstico passo a passo para máquinas Brastemp, Consul, LG e Electrolux.",
+    keywords: "maquina de lavar nao centrifuga, conserto maquina lavar curitiba, lavadora",
+    category: "Assistência Técnica",
+    readTime: "5 min",
+    cover: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1",
+    contentHtml: `
+      <p>Máquina lava bem, mas <strong>não centrifuga</strong> e a roupa sai encharcada? Antes de chamar o técnico, faça três checagens — e se não resolver, sabe exatamente o que pedir no orçamento.</p>
+      <h2>Antes do técnico (5 minutos)</h2>
+      <ul>
+        <li>Tire metade da carga — desbalanceamento trava a centrifugação.</li>
+        <li>Confira se o filtro da bomba está limpo (modelos com tampa frontal).</li>
+        <li>Verifique se a tampa fecha corretamente (sensor magnético).</li>
+      </ul>
+      <h2>Causas que exigem técnico</h2>
+      <p><strong>1. Sensor da tampa</strong> — A máquina recusa centrifugar como segurança. Peça barata, troca rápida.</p>
+      <p><strong>2. Bomba de drenagem</strong> — Se a água não escoa, a centrifugação não inicia. Reparo R$ 280 a R$ 450.</p>
+      <p><strong>3. Correia (modelos com motor lateral)</strong> — Frouxa ou rompida. Comum em Brastemp e Consul antigas.</p>
+      <p><strong>4. Capacitor do motor</strong> — Motor zumbe mas não gira. Troca rápida.</p>
+      <p><strong>5. Placa eletrônica</strong> — Travamentos, ciclo incompleto, LED piscando. Reparo em bancada.</p>
+      <p><strong>6. Motor / escovas</strong> — Em máquinas com escova, desgaste comum após 7-10 anos.</p>
+    `,
+    faq: [
+      { q: "Vocês atendem máquina LG e Samsung?", a: "Sim. Brastemp, Consul, Electrolux, LG, Samsung, Midea, Philco e Mueller — todas as marcas e tipos (top load, front load, lava e seca)." },
+      { q: "Conserto em domicílio ou só em laboratório?", a: "A maioria é resolvida em domicílio. Se exigir bancada (placa eletrônica complexa), retiramos com logística a partir de R$ 360." },
+      { q: "Tem garantia?", a: "Sim, 90 dias em peça e mão de obra, com nota fiscal." },
+    ],
+  },
+  {
+    slug: "iphone-bateria-viciada-quando-trocar",
+    title: "iPhone com bateria viciada: quando trocar e como saber a saúde",
+    excerpt:
+      "Como ler a saúde da bateria, o que significa 'manutenção necessária' e diferença entre bateria original Apple, certificada e paralela.",
+    keywords: "troca bateria iphone curitiba, saude bateria iphone, bateria viciada apple",
+    category: "Assistência Técnica",
+    readTime: "5 min",
+    cover: "https://images.unsplash.com/photo-1556656793-08538906a9f8",
+    contentHtml: `
+      <p>Notou que o iPhone descarrega rápido, desliga com 30% ou esquenta? Provavelmente é a bateria. Veja como confirmar e o que pesar antes da troca.</p>
+      <h2>1. Onde ver a saúde</h2>
+      <p>Ajustes → Bateria → Saúde da Bateria. Apple recomenda troca abaixo de 80%.</p>
+      <h2>2. O que cada estado significa</h2>
+      <ul>
+        <li><strong>Capacidade Máxima 100-90%:</strong> bateria nova / quase nova.</li>
+        <li><strong>89-80%:</strong> uso normal, autonomia reduzida.</li>
+        <li><strong>Abaixo de 80%:</strong> Apple sugere troca.</li>
+        <li><strong>"Manutenção necessária":</strong> degradação severa, troca recomendada.</li>
+      </ul>
+      <h2>3. Tipos de bateria no mercado</h2>
+      <p><strong>Original Apple (com selo):</strong> única que mantém 100% das funções e ciclos. Mais cara.</p>
+      <p><strong>Certificada (Tier 1):</strong> qualidade equivalente, sem selo Apple. Boa relação custo-benefício.</p>
+      <p><strong>Paralela / genérica:</strong> evite. Risco de inchaço, falha em ciclos e até dano à placa.</p>
+      <h2>4. Atenção ao "alerta de bateria não original"</h2>
+      <p>iPhone XR em diante exige autenticação de bateria. Sem isso, aparece aviso permanente. Trabalhamos com baterias autenticáveis.</p>
+    `,
+    faq: [
+      { q: "Quanto custa troca de bateria de iPhone em Curitiba?", a: "iPhone 11 a 14: R$ 350 a R$ 650 (certificada) ou R$ 550 a R$ 950 (original Apple). iPhone 15 e 16: orçamento sob consulta." },
+      { q: "A troca apaga meus dados?", a: "Não. A bateria é peça mecânica, não afeta o armazenamento. Mesmo assim, recomendamos backup no iCloud antes." },
+      { q: "Quanto tempo demora?", a: "Em loja parceira em Curitiba, 40 a 90 minutos. Modelos mais novos podem precisar de 1 dia útil." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
