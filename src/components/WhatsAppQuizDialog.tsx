@@ -686,6 +686,51 @@ const WhatsAppQuizDialog = ({
               <p className="text-xs text-muted-foreground">
                 Acelera o orçamento. As fotos viram links na mensagem do WhatsApp.
               </p>
+              {failedUploads.length > 0 && (
+                <div className="mt-2 rounded-lg border border-red-500/50 bg-red-500/5 p-3 space-y-2">
+                  <div className="flex items-start gap-2 text-xs">
+                    <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 shrink-0" />
+                    <div className="flex-1">
+                      <p className="font-semibold text-red-700">
+                        {failedUploads.length} foto(s) falharam no upload
+                      </p>
+                      <ul className="text-red-700/80 list-disc pl-4 mt-1 space-y-0.5">
+                        {failedUploads.map((f, i) => (
+                          <li key={i} className="break-all">
+                            {f.file.name}: {f.error}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={retryFailed}
+                      disabled={uploading}
+                      className="gap-1.5 h-8"
+                    >
+                      {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCw className="h-3.5 w-3.5" />}
+                      Tentar novamente
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setFailedUploads([])}
+                      className="h-8"
+                    >
+                      Descartar
+                    </Button>
+                  </div>
+                  <p className="text-[11px] text-red-700/80">
+                    O envio fica bloqueado enquanto houver falhas — assim a prévia das fotos
+                    permanece consistente.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         )}
