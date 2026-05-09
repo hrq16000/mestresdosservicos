@@ -510,12 +510,12 @@ const App = () => (
             <Route path="/marido-de-aluguel-campo-largo" element={<MaridoAluguelCampoLargo />} />
 
             {/* CFTV por cidade */}
-            <Route path="/cftv-curitiba" element={<CFTVCuritiba />} />
+            <Route path="/cftv-curitiba" element={<CFTVCuritibaPage />} />
             <Route path="/cftv-sao-jose-dos-pinhais" element={<CFTVSaoJose />} />
             <Route path="/cftv-pinhais" element={<CFTVPinhais />} />
             <Route path="/cftv-colombo" element={<CFTVColombo />} />
-            <Route path="/cftv-araucaria" element={<CFTVAraucaria />} />
-            <Route path="/cftv-campo-largo" element={<CFTVCampoLargo />} />
+            <Route path="/cftv-araucaria" element={<CFTVAraucariaPage />} />
+            <Route path="/cftv-campo-largo" element={<CFTVCampoLargoPage />} />
             
             {/* Equipment Routes - Main */}
             <Route path="/conserto-geladeira" element={<ConsertoGeladeira />} />
