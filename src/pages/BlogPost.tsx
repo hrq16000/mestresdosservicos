@@ -18,6 +18,13 @@ const BlogPost = () => {
   if (!article) return <Navigate to="/blog" replace />;
 
   const url = `${SITE}/blog/${article.slug}`;
+  const coverRaw = article.cover || `${SITE}/og-image.jpg`;
+  const cover1200 = coverRaw.includes("unsplash.com")
+    ? `${coverRaw.split("?")[0]}?auto=format&fit=crop&w=1200&h=800&q=80`
+    : coverRaw;
+  const cover800 = coverRaw.includes("unsplash.com")
+    ? `${coverRaw.split("?")[0]}?auto=format&fit=crop&w=800&q=75`
+    : coverRaw;
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -36,7 +43,9 @@ const BlogPost = () => {
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
-    image: `${SITE}/og-image.jpg`,
+    image: [
+      { "@type": "ImageObject", url: cover1200, width: 1200, height: 800 },
+    ],
   };
 
   const faqSchema = {
@@ -72,6 +81,12 @@ const BlogPost = () => {
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.excerpt} />
         <meta property="og:url" content={url} />
+        <meta property="og:image" content={cover1200} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="800" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={cover1200} />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta property="article:published_time" content={TODAY_ISO} />
         <meta property="article:modified_time" content={TODAY_ISO} />
         <meta property="article:section" content={article.category} />
@@ -93,6 +108,22 @@ const BlogPost = () => {
           </nav>
 
           <article className="max-w-3xl mx-auto">
+            {article.cover && (
+              <figure className="mb-8 overflow-hidden rounded-2xl border border-border/50 bg-muted aspect-[3/2]">
+                <img
+                  src={cover1200}
+                  srcSet={`${cover800} 800w, ${cover1200} 1200w`}
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  alt={article.title}
+                  width={1200}
+                  height={800}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </figure>
+            )}
             <header className="mb-8">
               <span className="inline-block bg-secondary/20 text-secondary text-xs font-semibold px-3 py-1 rounded-full mb-3">
                 {article.category}
