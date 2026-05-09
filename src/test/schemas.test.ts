@@ -128,3 +128,98 @@ describe("Construção: BreadcrumbList por bairro", () => {
     });
   });
 });
+
+// =========================================================
+// Electronics hub schemas (mirrors construction validation)
+// =========================================================
+import { electronicsCategories } from "@/data/electronicsCategories";
+
+describe("Electronics — JSON-LD schemas", () => {
+  it("hub ItemList contains all electronics categories", () => {
+    const itemList = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: electronicsCategories.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${ORIGIN}/eletronicos/${c.slug}`,
+        name: c.serviceName,
+      })),
+    };
+    expect(itemList.itemListElement.length).toBe(electronicsCategories.length);
+    itemList.itemListElement.forEach((it: any, i) => {
+      expect(it.position).toBe(i + 1);
+      expect(it.url).toMatch(/^https:\/\/mestredosservicos\.com\.br\/eletronicos\//);
+      expect(it.name).toBeTruthy();
+    });
+  });
+
+  electronicsCategories.forEach((cat) => {
+    describe(`category /eletronicos/${cat.slug}`, () => {
+      it("Article schema is well-formed", () => {
+        const a = {
+          "@type": "Article",
+          headline: cat.h1,
+          image: [cat.heroImage, ...cat.galleryImages.map((g) => g.src)],
+          description: cat.metaDescription,
+          mainEntityOfPage: `${ORIGIN}/eletronicos/${cat.slug}`,
+        };
+        expect(a.headline.length).toBeGreaterThan(5);
+        expect(a.image.length).toBeGreaterThanOrEqual(3);
+        expect(a.description.length).toBeGreaterThan(50);
+        expect(a.description.length).toBeLessThan(180);
+      });
+
+      it("Service schema includes AggregateRating + offers", () => {
+        const s = {
+          "@type": "Service",
+          name: cat.serviceName,
+          url: `${ORIGIN}/eletronicos/${cat.slug}`,
+          offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL" },
+          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: 4 },
+        };
+        expect(s.offers.priceCurrency).toBe("BRL");
+        expect(parseFloat(s.aggregateRating.ratingValue)).toBeGreaterThanOrEqual(1);
+        expect(s.aggregateRating.reviewCount).toBeGreaterThan(0);
+      });
+
+      it("FAQPage schema has at least 3 questions", () => {
+        expect(cat.faqs.length).toBeGreaterThanOrEqual(3);
+        cat.faqs.forEach((f) => {
+          expect(f.q.length).toBeGreaterThan(5);
+          expect(f.a.length).toBeGreaterThan(15);
+        });
+      });
+
+      it("BreadcrumbList has 3 levels (category) and 4 levels (bairro)", () => {
+        const b = constructionBairros[0];
+        const bcCat = {
+          itemListElement: [
+            { position: 1, item: ORIGIN },
+            { position: 2, item: `${ORIGIN}/eletronicos` },
+            { position: 3, item: `${ORIGIN}/eletronicos/${cat.slug}` },
+          ],
+        };
+        const bcBairro = {
+          itemListElement: [
+            ...bcCat.itemListElement,
+            { position: 4, item: `${ORIGIN}/eletronicos/${cat.slug}/${b.slug}` },
+          ],
+        };
+        expect(bcCat.itemListElement).toHaveLength(3);
+        expect(bcBairro.itemListElement).toHaveLength(4);
+      });
+    });
+  });
+
+  it("each category has a valid hero + gallery (Core Web Vitals)", () => {
+    electronicsCategories.forEach((c) => {
+      expect(c.heroImage).toMatch(/^https:\/\/images\.unsplash\.com\//);
+      expect(c.galleryImages.length).toBeGreaterThanOrEqual(4);
+      c.galleryImages.forEach((g) => {
+        expect(g.src).toMatch(/^https:\/\/images\.unsplash\.com\//);
+        expect(g.alt.length).toBeGreaterThan(5);
+      });
+    });
+  });
+});

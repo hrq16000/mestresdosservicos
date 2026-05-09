@@ -34,11 +34,13 @@ export interface ConstructionPageProps {
   currentSlug?: string; // category slug to filter from related list
   /** Optional hub override; defaults to Construção */
   hub?: HubConfig;
+  /** Optional extra section rendered before the FAQ */
+  extraSection?: React.ReactNode;
 }
 
 const ConstructionPageTemplate = ({
   title, h1, subtitle, description, slug, heroImage, galleryImages,
-  services, faqs, serviceName, metaDescription, cidade, bairro, currentSlug, hub,
+  services, faqs, serviceName, metaDescription, cidade, bairro, currentSlug, hub, extraSection,
 }: ConstructionPageProps) => {
   const hubCfg: HubConfig = hub ?? {
     name: "Construção",
@@ -395,6 +397,8 @@ const ConstructionPageTemplate = ({
               </div>
             </section>
           )}
+
+          {extraSection}
 
           {/* FAQ */}
           <section className="py-14 bg-background">
