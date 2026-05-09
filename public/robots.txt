@@ -1,17 +1,19 @@
 # Robots.txt - Mestre dos Serviços
 # Otimizado para Google, Bing, Yahoo, Yandex, DuckDuckGo e outros buscadores
-# Última atualização: 2025-02-09
+# Última atualização: 2026-05-09
 
 # Configuração padrão para todos os bots
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /auth
 Crawl-delay: 1
 
 # Google
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
+Disallow: /auth
 
 User-agent: Googlebot-Image
 Allow: /
@@ -23,6 +25,7 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
+Disallow: /auth
 Crawl-delay: 1
 
 User-agent: msnbot
@@ -35,12 +38,14 @@ Allow: /
 User-agent: Slurp
 Allow: /
 Disallow: /admin
+Disallow: /auth
 Crawl-delay: 1
 
 # Yandex (Rússia)
 User-agent: Yandex
 Allow: /
 Disallow: /admin
+Disallow: /auth
 Crawl-delay: 2
 
 User-agent: YandexBot
@@ -53,6 +58,7 @@ Allow: /
 User-agent: Baiduspider
 Allow: /
 Disallow: /admin
+Disallow: /auth
 Crawl-delay: 2
 
 User-agent: Baiduspider-image
@@ -62,6 +68,7 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 Disallow: /admin
+Disallow: /auth
 
 # Sogou (China)
 User-agent: Sogou
