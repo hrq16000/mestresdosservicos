@@ -26,6 +26,7 @@ import CampoLargo from "./pages/CampoLargo";
 import Contato from "./pages/Contato";
 import NotFound from "./pages/NotFound";
 import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 
 // FAQ Pages
 import FAQInformatica from "./pages/faq/FAQInformatica";
