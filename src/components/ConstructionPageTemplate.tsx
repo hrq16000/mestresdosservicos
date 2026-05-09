@@ -10,6 +10,12 @@ import { Link } from "react-router-dom";
 import { constructionCategories } from "@/data/constructionCategories";
 import { supabase } from "@/integrations/supabase/client";
 
+export interface HubConfig {
+  name: string;          // e.g. "Construção" or "Eletrônicos"
+  basePath: string;      // e.g. "/construcao" or "/eletronicos"
+  related: { slug: string; serviceName: string; heroImage: string }[];
+}
+
 export interface ConstructionPageProps {
   title: string;
   h1: string;
@@ -26,12 +32,19 @@ export interface ConstructionPageProps {
   cidade?: string;
   bairro?: string;
   currentSlug?: string; // category slug to filter from related list
+  /** Optional hub override; defaults to Construção */
+  hub?: HubConfig;
 }
 
 const ConstructionPageTemplate = ({
   title, h1, subtitle, description, slug, heroImage, galleryImages,
-  services, faqs, serviceName, metaDescription, cidade, bairro, currentSlug,
+  services, faqs, serviceName, metaDescription, cidade, bairro, currentSlug, hub,
 }: ConstructionPageProps) => {
+  const hubCfg: HubConfig = hub ?? {
+    name: "Construção",
+    basePath: "/construcao",
+    related: constructionCategories.map((c) => ({ slug: c.slug, serviceName: c.serviceName, heroImage: c.heroImage })),
+  };
   const url = `https://mestredosservicos.com.br${slug}`;
   // Canonical: per-bairro pages canonical to themselves; without bairro canonical to category.
   // (Each variation has unique H1, FAQs, area; this is a Google-recommended pattern.)
@@ -91,7 +104,7 @@ const ConstructionPageTemplate = ({
   const ratingCount = reviews.length;
 
   // Related categories (internal linking)
-  const related = constructionCategories.filter((c) => c.slug !== currentSlug).slice(0, 6);
+  const related = hubCfg.related.filter((c) => c.slug !== currentSlug).slice(0, 6);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -162,7 +175,7 @@ const ConstructionPageTemplate = ({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br" },
-      { "@type": "ListItem", position: 2, name: "Construção", item: "https://mestredosservicos.com.br/construcao" },
+      { "@type": "ListItem", position: 2, name: hubCfg.name, item: `https://mestredosservicos.com.br${hubCfg.basePath}` },
       { "@type": "ListItem", position: 3, name: serviceName, item: url },
       ...(bairro && cidade
         ? [{ "@type": "ListItem", position: 4, name: `${bairro} - ${cidade}`, item: url }]
@@ -222,7 +235,7 @@ const ConstructionPageTemplate = ({
               <nav className="text-xs text-primary-foreground/80 mb-4">
                 <Link to="/" className="hover:underline">Início</Link>
                 <span className="mx-2">/</span>
-                <Link to="/construcao" className="hover:underline">Construção</Link>
+                <Link to={hubCfg.basePath} className="hover:underline">{hubCfg.name}</Link>
                 <span className="mx-2">/</span>
                 <span>{serviceName}</span>
               </nav>
@@ -344,13 +357,13 @@ const ConstructionPageTemplate = ({
             <section className="py-14 bg-muted/30">
               <div className="container max-w-6xl">
                 <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 text-center">
-                  Outras categorias de Construção
+                  Outras categorias de {hubCfg.name}
                 </h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   {related.map((c) => (
                     <Link
                       key={c.slug}
-                      to={`/construcao/${c.slug}`}
+                      to={`${hubCfg.basePath}/${c.slug}`}
                       className="group flex flex-col bg-card border border-border/50 rounded-xl overflow-hidden hover:border-primary/40 hover:shadow-md transition-all"
                     >
                       <div className="aspect-[16/10] overflow-hidden bg-muted">
@@ -375,8 +388,8 @@ const ConstructionPageTemplate = ({
                   ))}
                 </div>
                 <div className="text-center mt-6">
-                  <Link to="/construcao" className="text-sm text-primary font-medium hover:underline inline-flex items-center gap-1">
-                    Ver todas as categorias de Construção <ArrowRight className="h-4 w-4" />
+                  <Link to={hubCfg.basePath} className="text-sm text-primary font-medium hover:underline inline-flex items-center gap-1">
+                    Ver todas as categorias de {hubCfg.name} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
