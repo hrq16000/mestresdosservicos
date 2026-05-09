@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2 } from "lucide-react";
 import {
@@ -77,6 +77,74 @@ const WhatsAppQuizDialog = ({
   const [accepted, setAccepted] = useState(false);
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
+
+  // refs para focar no primeiro campo pendente
+  const refs = {
+    service: useRef<HTMLDivElement>(null),
+    problem: useRef<HTMLTextAreaElement>(null),
+    urgency: useRef<HTMLDivElement>(null),
+    propertyType: useRef<HTMLDivElement>(null),
+    city: useRef<HTMLSelectElement>(null),
+    name: useRef<HTMLInputElement>(null),
+    phone: useRef<HTMLInputElement>(null),
+    accepted: useRef<HTMLDivElement>(null),
+  };
+
+  // helpers de validação por campo
+  const valid = {
+    service: !!service,
+    problem: problem.trim().length >= 5,
+    urgency: !!urgency,
+    propertyType: !!propertyType,
+    city: !!city,
+    name: name.trim().length >= 2,
+    phone: phone.trim().length >= 8,
+    accepted: accepted,
+  };
+
+  // classe de borda baseada no estado (só mostra após tentar avançar)
+  const fieldClass = (k: keyof typeof valid, base = "") => {
+    const showState = attempted[step];
+    if (!showState) return base;
+    return `${base} ${valid[k] ? "border-green-500 ring-1 ring-green-500/30" : "border-red-500 ring-1 ring-red-500/30"}`.trim();
+  };
+
+  const focusFirstInvalid = (fields: (keyof typeof refs)[]) => {
+    for (const f of fields) {
+      if (!valid[f as keyof typeof valid]) {
+        const el = refs[f].current;
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          (el as HTMLElement).focus?.();
+        }
+        toast.error(`Preencha: ${labelMap[f]}`);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const labelMap: Record<keyof typeof refs, string> = {
+    service: "Qual serviço você precisa",
+    problem: "Descrição do problema (mín. 5 caracteres)",
+    urgency: "Urgência",
+    propertyType: "Tipo de imóvel",
+    city: "Cidade",
+    name: "Seu nome",
+    phone: "Telefone / WhatsApp",
+    accepted: "Aceitar os Termos e Condições",
+  };
+
+  const handleNext = () => {
+    setAttempted((a) => ({ ...a, [step]: true }));
+    if (step === 1) {
+      if (focusFirstInvalid(["service", "problem"])) return;
+    } else if (step === 2) {
+      if (focusFirstInvalid(["urgency", "propertyType", "city"])) return;
+    }
+    setStep(step + 1);
+  };
 
   const reset = () => {
     setStep(1);
@@ -90,6 +158,7 @@ const WhatsAppQuizDialog = ({
     setPhone("");
     setAccepted(false);
     setPhotos([]);
+    setAttempted({});
   };
 
   const handlePhotos = async (files: FileList | null) => {
@@ -145,6 +214,8 @@ const WhatsAppQuizDialog = ({
   };
 
   const handleSubmit = async () => {
+    setAttempted((a) => ({ ...a, 3: true }));
+    if (focusFirstInvalid(["name", "phone", "accepted"])) return;
     try {
       await supabase.from("terms_acceptance").insert({
         nome: name,
@@ -177,9 +248,10 @@ const WhatsAppQuizDialog = ({
     setTimeout(reset, 400);
   };
 
-  const canNext1 = service && problem.trim().length >= 5;
-  const canNext2 = urgency && propertyType && city;
-  const canSubmit = name.trim().length >= 2 && phone.trim().length >= 8 && accepted;
+  // botões ficam sempre clicáveis para acionar mensagens de validação
+  const allValid1 = valid.service && valid.problem;
+  const allValid2 = valid.urgency && valid.propertyType && valid.city;
+  const allValid3 = valid.name && valid.phone && valid.accepted;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -195,9 +267,9 @@ const WhatsAppQuizDialog = ({
 
         {step === 1 && (
           <div className="space-y-4">
-            <div>
+            <div ref={refs.service}>
               <Label className="mb-2 block">Qual serviço você precisa?</Label>
-              <RadioGroup value={service} onValueChange={setService} className="grid grid-cols-2 gap-2">
+              <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-2 rounded-lg p-1")}>
                 {SERVICES.map((s) => (
                   <Label
                     key={s}
@@ -208,25 +280,33 @@ const WhatsAppQuizDialog = ({
                   </Label>
                 ))}
               </RadioGroup>
+              {attempted[1] && !valid.service && (
+                <p className="text-xs text-red-600 mt-1">Selecione um serviço.</p>
+              )}
             </div>
             <div>
               <Label htmlFor="problem">Descreva o problema ou o que precisa</Label>
               <Textarea
                 id="problem"
+                ref={refs.problem}
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
                 placeholder="Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas..."
                 rows={3}
+                className={fieldClass("problem")}
               />
+              {attempted[1] && !valid.problem && (
+                <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
+              )}
             </div>
           </div>
         )}
 
         {step === 2 && (
           <div className="space-y-4">
-            <div>
+            <div ref={refs.urgency}>
               <Label className="mb-2 block">Qual a urgência?</Label>
-              <RadioGroup value={urgency} onValueChange={setUrgency} className="space-y-1">
+              <RadioGroup value={urgency} onValueChange={setUrgency} className={fieldClass("urgency", "space-y-1 rounded-lg p-1")}>
                 {URGENCIES.map((u) => (
                   <Label key={u} className="flex items-center gap-2 cursor-pointer text-sm">
                     <RadioGroupItem value={u} />
@@ -234,10 +314,13 @@ const WhatsAppQuizDialog = ({
                   </Label>
                 ))}
               </RadioGroup>
+              {attempted[2] && !valid.urgency && (
+                <p className="text-xs text-red-600 mt-1">Selecione a urgência.</p>
+              )}
             </div>
-            <div>
+            <div ref={refs.propertyType}>
               <Label className="mb-2 block">Tipo de imóvel</Label>
-              <RadioGroup value={propertyType} onValueChange={setPropertyType} className="flex flex-wrap gap-2">
+              <RadioGroup value={propertyType} onValueChange={setPropertyType} className={fieldClass("propertyType", "flex flex-wrap gap-2 rounded-lg p-1")}>
                 {PROPERTY_TYPES.map((p) => (
                   <Label key={p} className="flex items-center gap-2 border border-border rounded-lg px-3 py-1.5 cursor-pointer hover:bg-muted text-sm">
                     <RadioGroupItem value={p} />
@@ -245,18 +328,25 @@ const WhatsAppQuizDialog = ({
                   </Label>
                 ))}
               </RadioGroup>
+              {attempted[2] && !valid.propertyType && (
+                <p className="text-xs text-red-600 mt-1">Escolha o tipo de imóvel.</p>
+              )}
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="mb-2 block">Cidade</Label>
                 <select
-                  className="w-full border border-input rounded-md h-10 px-3 bg-background text-sm"
+                  ref={refs.city}
+                  className={fieldClass("city", "w-full border border-input rounded-md h-10 px-3 bg-background text-sm")}
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                 >
                   <option value="">Selecione...</option>
                   {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
                 </select>
+                {attempted[2] && !valid.city && (
+                  <p className="text-xs text-red-600 mt-1">Selecione a cidade.</p>
+                )}
               </div>
               <div>
                 <Label htmlFor="bairro">Bairro</Label>
@@ -306,14 +396,20 @@ const WhatsAppQuizDialog = ({
           <div className="space-y-4">
             <div>
               <Label htmlFor="nome">Seu nome</Label>
-              <Input id="nome" value={name} onChange={(e) => setName(e.target.value)} />
+              <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name")} />
+              {attempted[3] && !valid.name && (
+                <p className="text-xs text-red-600 mt-1">Informe seu nome (mín. 2 caracteres).</p>
+              )}
             </div>
             <div>
               <Label htmlFor="tel">Telefone / WhatsApp</Label>
-              <Input id="tel" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(41) 9 9999-9999" />
+              <Input id="tel" ref={refs.phone} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(41) 9 9999-9999" className={fieldClass("phone")} />
+              {attempted[3] && !valid.phone && (
+                <p className="text-xs text-red-600 mt-1">Informe um telefone válido.</p>
+              )}
             </div>
 
-            <div className="bg-muted/50 border border-border rounded-lg p-3 space-y-2">
+            <div ref={refs.accepted} className={`bg-muted/50 border rounded-lg p-3 space-y-2 ${attempted[3] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
               <div className="flex items-start gap-2 text-sm">
                 <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
@@ -331,6 +427,9 @@ const WhatsAppQuizDialog = ({
                 <Checkbox checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} />
                 Li e aceito os Termos e Condições
               </Label>
+              {attempted[3] && !valid.accepted && (
+                <p className="text-xs text-red-600">Você precisa aceitar os termos.</p>
+              )}
             </div>
           </div>
         )}
@@ -343,8 +442,7 @@ const WhatsAppQuizDialog = ({
           )}
           {step < 3 && (
             <Button
-              onClick={() => setStep(step + 1)}
-              disabled={(step === 1 && !canNext1) || (step === 2 && !canNext2)}
+              onClick={handleNext}
               className="gap-2"
             >
               Continuar <ArrowRight className="h-4 w-4" />
@@ -353,7 +451,6 @@ const WhatsAppQuizDialog = ({
           {step === 3 && (
             <Button
               onClick={handleSubmit}
-              disabled={!canSubmit}
               className="gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white"
             >
               <MessageCircle className="h-4 w-4" /> Enviar pelo WhatsApp
