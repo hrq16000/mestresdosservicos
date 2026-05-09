@@ -108,7 +108,7 @@ const NearYouBanner = () => {
                 <strong>Defina seu bairro</strong> para personalizarmos o atendimento.
               </span>
             </p>
-            <LocationSelector />
+            <LocationSelector autoOpen={status === "fail"} />
           </>
         )}
       </div>
