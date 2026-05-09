@@ -19,6 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { getUserLocation } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
+import { trackWhatsApp } from "@/lib/track";
 
 interface WhatsAppQuizDialogProps {
   open: boolean;
@@ -92,6 +93,7 @@ const WhatsAppQuizDialog = ({
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
+  const [customCity, setCustomCity] = useState("");
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -139,6 +141,7 @@ const WhatsAppQuizDialog = ({
     urgency: useRef<HTMLDivElement>(null),
     propertyType: useRef<HTMLDivElement>(null),
     city: useRef<HTMLSelectElement>(null),
+    neighborhood: useRef<HTMLInputElement>(null),
     name: useRef<HTMLInputElement>(null),
     phone: useRef<HTMLInputElement>(null),
     accepted: useRef<HTMLDivElement>(null),
@@ -150,7 +153,8 @@ const WhatsAppQuizDialog = ({
     problem: problem.trim().length >= 5,
     urgency: !!urgency,
     propertyType: !!propertyType,
-    city: !!city,
+    city: !!city && (city !== "Outra" || customCity.trim().length >= 2),
+    neighborhood: neighborhood.trim().length >= 2,
     name: name.trim().length >= 2,
     phone: phone.trim().length >= 8,
     accepted: accepted,
@@ -183,7 +187,8 @@ const WhatsAppQuizDialog = ({
     problem: "Descrição do problema (mín. 5 caracteres)",
     urgency: "Urgência",
     propertyType: "Tipo de imóvel",
-    city: "Cidade",
+    city: 'Cidade (se "Outra", informe o nome)',
+    neighborhood: "Bairro",
     name: "Seu nome",
     phone: "Telefone / WhatsApp",
     accepted: "Aceitar os Termos e Condições",
@@ -194,7 +199,7 @@ const WhatsAppQuizDialog = ({
     if (step === 1) {
       if (focusFirstInvalid(["service", "problem"])) return;
     } else if (step === 2) {
-      if (focusFirstInvalid(["urgency", "propertyType", "city"])) return;
+      if (focusFirstInvalid(["urgency", "propertyType", "city", "neighborhood"])) return;
     }
     setStep(step + 1);
   };
@@ -212,6 +217,7 @@ const WhatsAppQuizDialog = ({
     setAccepted(false);
     setPhotos([]);
     setAttempted({});
+    setCustomCity("");
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
@@ -243,6 +249,7 @@ const WhatsAppQuizDialog = ({
   };
 
   const buildMessage = () => {
+    const finalCity = city === "Outra" ? customCity.trim() : city;
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
@@ -252,7 +259,7 @@ const WhatsAppQuizDialog = ({
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
-      locationLine(city, neighborhood),
+      locationLine(finalCity, neighborhood),
       "",
       `*Nome:* ${name}`,
       `*Telefone:* ${phone}`,
@@ -272,6 +279,14 @@ const WhatsAppQuizDialog = ({
   const handleSubmit = async () => {
     setAttempted((a) => ({ ...a, 3: true }));
     if (focusFirstInvalid(["name", "phone", "accepted"])) return;
+    const finalCity = city === "Outra" ? customCity.trim() : city;
+    trackWhatsApp({
+      surface: "quiz_submit",
+      service,
+      city: finalCity,
+      neighborhood,
+      label: `quiz_${(service || "geral").toLowerCase().replace(/\s+/g, "_")}`,
+    });
     try {
       await supabase.from("terms_acceptance").insert({
         nome: name,
@@ -287,7 +302,7 @@ const WhatsAppQuizDialog = ({
       utm_source: "site",
       utm_medium: "whatsapp_cta",
       utm_campaign: (defaultService || service || "geral").toLowerCase().replace(/\s+/g, "-"),
-      utm_content: (defaultNeighborhood || neighborhood || defaultCity || city || "").toLowerCase().replace(/\s+/g, "-"),
+      utm_content: (defaultNeighborhood || neighborhood || defaultCity || finalCity || "").toLowerCase().replace(/\s+/g, "-"),
       utm_term: path,
     }).toString();
     try {
@@ -306,7 +321,7 @@ const WhatsAppQuizDialog = ({
 
   // botões ficam sempre clicáveis para acionar mensagens de validação
   const allValid1 = valid.service && valid.problem;
-  const allValid2 = valid.urgency && valid.propertyType && valid.city;
+  const allValid2 = valid.urgency && valid.propertyType && valid.city && valid.neighborhood;
   const allValid3 = valid.name && valid.phone && valid.accepted;
 
   const TOTAL_STEPS = 3;
@@ -419,10 +434,33 @@ const WhatsAppQuizDialog = ({
                 {attempted[2] && !valid.city && (
                   <p className="text-xs text-red-600 mt-1">Selecione a cidade.</p>
                 )}
+                {city === "Outra" && (
+                  <div className="mt-2">
+                    <Input
+                      value={customCity}
+                      onChange={(e) => setCustomCity(e.target.value)}
+                      placeholder="Digite sua cidade"
+                      className={fieldClass("city")}
+                    />
+                    <p className="text-[11px] text-muted-foreground mt-1">
+                      Fora de Curitiba/RM atendemos via parceiros locais — valores podem variar.
+                    </p>
+                  </div>
+                )}
               </div>
               <div>
-                <Label htmlFor="bairro">Bairro</Label>
-                <Input id="bairro" value={neighborhood} onChange={(e) => setNeighborhood(e.target.value)} placeholder="Opcional" />
+                <Label htmlFor="bairro">Bairro *</Label>
+                <Input
+                  id="bairro"
+                  ref={refs.neighborhood}
+                  value={neighborhood}
+                  onChange={(e) => setNeighborhood(e.target.value)}
+                  placeholder="Ex: Batel, Centro…"
+                  className={fieldClass("neighborhood")}
+                />
+                {attempted[2] && !valid.neighborhood && (
+                  <p className="text-xs text-red-600 mt-1">Informe seu bairro.</p>
+                )}
               </div>
             </div>
             <div>
