@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SocialProofControl } from "@/components/SocialProofNotifications";
-import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight } from "lucide-react";
+import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight, ArrowDownWideNarrow, ArrowUpWideNarrow } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,6 +38,7 @@ const AdminPanel = () => {
   const [search, setSearch] = useState("");
   const [serviceFilter, setServiceFilter] = useState<string>("all");
   const [periodFilter, setPeriodFilter] = useState<string>("all");
+  const [sortDir, setSortDir] = useState<"desc" | "asc">("desc");
   const [page, setPage] = useState(0);
   const navigate = useNavigate();
 
@@ -74,7 +75,7 @@ const AdminPanel = () => {
     let q = supabase
       .from("terms_acceptance")
       .select("*", { count: "exact" })
-      .order("accepted_at", { ascending: false });
+      .order("accepted_at", { ascending: sortDir === "asc" });
 
     if (serviceFilter !== "all") {
       q = q.ilike("servico", `%${serviceFilter}%`);
@@ -105,7 +106,7 @@ const AdminPanel = () => {
   useEffect(() => {
     if (isAdmin) loadRecords();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAdmin, serviceFilter, periodFilter, page]);
+  }, [isAdmin, serviceFilter, periodFilter, page, sortDir]);
 
   const handleSearch = () => {
     setPage(0);
@@ -205,6 +206,24 @@ const AdminPanel = () => {
                 </div>
 
                 {/* Filtros */}
+                {/* Quick filter chips */}
+                <div className="flex flex-wrap gap-2 mb-3">
+                  {["all", ...SERVICE_OPTIONS].map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => { setPage(0); setServiceFilter(s); }}
+                      className={`px-3 py-1 text-xs rounded-full border transition-colors ${
+                        serviceFilter === s
+                          ? "bg-primary text-primary-foreground border-primary"
+                          : "bg-muted/40 text-foreground border-border hover:bg-muted"
+                      }`}
+                    >
+                      {s === "all" ? "Todos" : s}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
                   <div className="md:col-span-1">
                     <Select value={serviceFilter} onValueChange={(v) => { setPage(0); setServiceFilter(v); }}>
@@ -241,6 +260,27 @@ const AdminPanel = () => {
                     </div>
                     <Button onClick={handleSearch} variant="default">Buscar</Button>
                   </div>
+                </div>
+
+                {/* Ordenação */}
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="text-xs text-muted-foreground">Ordenar:</span>
+                  <Button
+                    variant={sortDir === "desc" ? "default" : "outline"}
+                    size="sm"
+                    className="gap-1 h-8 text-xs"
+                    onClick={() => { setPage(0); setSortDir("desc"); }}
+                  >
+                    <ArrowDownWideNarrow className="h-3.5 w-3.5" /> Mais recentes
+                  </Button>
+                  <Button
+                    variant={sortDir === "asc" ? "default" : "outline"}
+                    size="sm"
+                    className="gap-1 h-8 text-xs"
+                    onClick={() => { setPage(0); setSortDir("asc"); }}
+                  >
+                    <ArrowUpWideNarrow className="h-3.5 w-3.5" /> Mais antigos
+                  </Button>
                 </div>
 
                 <div className="overflow-x-auto rounded-lg border border-border">
