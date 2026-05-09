@@ -22,8 +22,11 @@ export type Database = {
           cidade: string | null
           created_at: string
           id: string
+          is_approved: boolean
+          is_blocked: boolean
           is_published: boolean
           rating: number
+          report_count: number
           review_text: string
         }
         Insert: {
@@ -33,8 +36,11 @@ export type Database = {
           cidade?: string | null
           created_at?: string
           id?: string
+          is_approved?: boolean
+          is_blocked?: boolean
           is_published?: boolean
           rating: number
+          report_count?: number
           review_text: string
         }
         Update: {
@@ -44,11 +50,46 @@ export type Database = {
           cidade?: string | null
           created_at?: string
           id?: string
+          is_approved?: boolean
+          is_blocked?: boolean
           is_published?: boolean
           rating?: number
+          report_count?: number
           review_text?: string
         }
         Relationships: []
+      }
+      review_reports: {
+        Row: {
+          created_at: string
+          id: string
+          reason: string
+          reporter_ip: string | null
+          review_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          reason: string
+          reporter_ip?: string | null
+          review_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          reason?: string
+          reporter_ip?: string | null
+          review_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_reports_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "construction_reviews"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       terms_acceptance: {
         Row: {
