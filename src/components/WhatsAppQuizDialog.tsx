@@ -93,6 +93,33 @@ const WhatsAppQuizDialog = ({
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
   const [failedUploads, setFailedUploads] = useState<{ file: File; error: string }[]>([]);
+  type UploadLogEntry = {
+    file: string;
+    size: number;
+    attempt: number;
+    status: "ok" | "fail";
+    error?: string;
+    at: string;
+  };
+  const UPLOAD_LOG_KEY = "mds_quiz_upload_log_v1";
+  const [uploadLog, setUploadLog] = useState<UploadLogEntry[]>(() => {
+    try {
+      const raw = localStorage.getItem(UPLOAD_LOG_KEY);
+      return raw ? (JSON.parse(raw) as UploadLogEntry[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [showLog, setShowLog] = useState(false);
+  const pushLog = (entry: UploadLogEntry) => {
+    setUploadLog((prev) => {
+      const next = [entry, ...prev].slice(0, 100);
+      try {
+        localStorage.setItem(UPLOAD_LOG_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
   const [customCity, setCustomCity] = useState("");
   const [address, setAddress] = useState("");
@@ -240,7 +267,7 @@ const WhatsAppQuizDialog = ({
   // Upload de UMA foto, com 1 retry automático.
   type UploadResult = { ok: true; url: string } | { ok: false; error: string };
   const uploadOne = async (file: File): Promise<UploadResult> => {
-    const attempt = async () => {
+    const doAttempt = async () => {
       const fd = new FormData();
       fd.append("file", file);
       const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
@@ -249,18 +276,22 @@ const WhatsAppQuizDialog = ({
       return data.url as string;
     };
     try {
-      const url = await attempt();
+      const url = await doAttempt();
+      pushLog({ file: file.name, size: file.size, attempt: 1, status: "ok", at: new Date().toISOString() });
       const r: UploadResult = { ok: true, url };
       return r;
     } catch (e1: any) {
+      pushLog({ file: file.name, size: file.size, attempt: 1, status: "fail", error: e1?.message || "erro", at: new Date().toISOString() });
       // retry 1x
       try {
         await new Promise((r) => setTimeout(r, 600));
-        const url = await attempt();
+        const url = await doAttempt();
+        pushLog({ file: file.name, size: file.size, attempt: 2, status: "ok", at: new Date().toISOString() });
         const r: UploadResult = { ok: true, url };
         return r;
       } catch (e2: any) {
         const msg = e2?.message || e1?.message || "Erro desconhecido";
+        pushLog({ file: file.name, size: file.size, attempt: 2, status: "fail", error: msg, at: new Date().toISOString() });
         const r: UploadResult = { ok: false, error: msg };
         return r;
       }
