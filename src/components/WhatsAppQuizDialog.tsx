@@ -625,13 +625,31 @@ const WhatsAppQuizDialog = ({
               <Input
                 id="endereco"
                 value={address}
-                onChange={(e) => setAddress(e.target.value)}
+                onChange={(e) => {
+                  setAddress(e.target.value);
+                  setAddressConfirmed(false);
+                }}
                 placeholder="Ex: Rua das Flores, 123 — apto 402"
               />
               <p className="text-[11px] text-muted-foreground mt-1">
                 Detectamos por GPS quando você permite. Confirme antes de enviar — assim
                 acionamos o prestador mais próximo.
               </p>
+              {address.trim().length > 0 && (
+                <div className={`mt-2 rounded-lg border p-2.5 flex items-start gap-2 text-xs ${addressConfirmed ? "border-green-500/50 bg-green-500/5" : "border-amber-500/50 bg-amber-500/5"}`}>
+                  <CheckCircle2 className={`h-4 w-4 mt-0.5 ${addressConfirmed ? "text-green-600" : "text-amber-600"}`} />
+                  <Label className="flex-1 cursor-pointer leading-snug">
+                    <input
+                      type="checkbox"
+                      checked={addressConfirmed}
+                      onChange={(e) => setAddressConfirmed(e.target.checked)}
+                      className="mr-2 align-middle accent-primary h-3.5 w-3.5"
+                    />
+                    Confirmo que o endereço acima está completo e correto
+                    (rua, número e complemento se houver). Sem isso o envio fica bloqueado.
+                  </Label>
+                </div>
+              )}
             </div>
             <div>
               <Label className="mb-2 block flex items-center gap-2">
