@@ -1,20 +1,23 @@
 import { Helmet } from "react-helmet-async";
+import { lazy, Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import ServicesSection from "@/components/ServicesSection";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import PriceSection from "@/components/PriceSection";
-import LocationsSection from "@/components/LocationsSection";
-import ClientTypes from "@/components/ClientTypes";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
-import SocialProofNotifications from "@/components/SocialProofNotifications";
 import ScarcityBanner from "@/components/ScarcityBanner";
 import TrustBadges from "@/components/TrustBadges";
-import ExitIntentPopup from "@/components/ExitIntentPopup";
-import Testimonials from "@/components/Testimonials";
-import HomeFAQ from "@/components/HomeFAQ";
 import NearYouBanner from "@/components/NearYouBanner";
+
+// Below-the-fold: lazy-loaded to improve LCP/INP
+const ClientTypes = lazy(() => import("@/components/ClientTypes"));
+const Testimonials = lazy(() => import("@/components/Testimonials"));
+const WhyChooseUs = lazy(() => import("@/components/WhyChooseUs"));
+const HomeFAQ = lazy(() => import("@/components/HomeFAQ"));
+const PriceSection = lazy(() => import("@/components/PriceSection"));
+const LocationsSection = lazy(() => import("@/components/LocationsSection"));
+const SocialProofNotifications = lazy(() => import("@/components/SocialProofNotifications"));
+const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup"));
 
 const Index = () => {
   const localBusinessSchema = {
@@ -223,17 +226,21 @@ const Index = () => {
           <ScarcityBanner />
           <TrustBadges />
           <ServicesSection />
-          <ClientTypes />
-          <Testimonials />
-          <WhyChooseUs />
-          <HomeFAQ />
-          <PriceSection />
-          <LocationsSection />
+          <Suspense fallback={<div className="h-32" aria-hidden />}>
+            <ClientTypes />
+            <Testimonials />
+            <WhyChooseUs />
+            <HomeFAQ />
+            <PriceSection />
+            <LocationsSection />
+          </Suspense>
         </main>
         <Footer />
         <WhatsAppFloat />
-        <SocialProofNotifications />
-        <ExitIntentPopup />
+        <Suspense fallback={null}>
+          <SocialProofNotifications />
+          <ExitIntentPopup />
+        </Suspense>
       </div>
     </>
   );
