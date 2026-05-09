@@ -59,6 +59,57 @@ export type Database = {
         }
         Relationships: []
       }
+      lighthouse_runs: {
+        Row: {
+          accessibility_score: number | null
+          best_practices_score: number | null
+          cls: number | null
+          created_at: string
+          fcp_ms: number | null
+          id: string
+          inp_ms: number | null
+          lcp_ms: number | null
+          performance_score: number | null
+          raw: Json | null
+          seo_score: number | null
+          strategy: string
+          ttfb_ms: number | null
+          url: string
+        }
+        Insert: {
+          accessibility_score?: number | null
+          best_practices_score?: number | null
+          cls?: number | null
+          created_at?: string
+          fcp_ms?: number | null
+          id?: string
+          inp_ms?: number | null
+          lcp_ms?: number | null
+          performance_score?: number | null
+          raw?: Json | null
+          seo_score?: number | null
+          strategy?: string
+          ttfb_ms?: number | null
+          url: string
+        }
+        Update: {
+          accessibility_score?: number | null
+          best_practices_score?: number | null
+          cls?: number | null
+          created_at?: string
+          fcp_ms?: number | null
+          id?: string
+          inp_ms?: number | null
+          lcp_ms?: number | null
+          performance_score?: number | null
+          raw?: Json | null
+          seo_score?: number | null
+          strategy?: string
+          ttfb_ms?: number | null
+          url?: string
+        }
+        Relationships: []
+      }
       review_reports: {
         Row: {
           created_at: string
@@ -90,6 +141,42 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      seo_overrides: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          keywords: string | null
+          notes: string | null
+          og_image: string | null
+          path: string
+          title: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          keywords?: string | null
+          notes?: string | null
+          og_image?: string | null
+          path: string
+          title?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          keywords?: string | null
+          notes?: string | null
+          og_image?: string | null
+          path?: string
+          title?: string | null
+          updated_at?: string
+        }
+        Relationships: []
       }
       terms_acceptance: {
         Row: {
