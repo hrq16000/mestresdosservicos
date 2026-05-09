@@ -570,3 +570,50 @@ for (const a of ARTICLES) {
 }
 
 export { SITE, DEFAULT_OG };
+// ---- 72 páginas locais bairro × serviço (manifesto SSG) ----
+for (const bs of BAIRRO_SERVICOS) {
+  const desc = `${bs.servicoLabel} no bairro ${bs.bairro}, ${bs.cidade}: atendimento rápido, orçamento sem compromisso e garantia escrita. WhatsApp (41) 99745-2053. A partir de R$ 99,99.`;
+  PRERENDER_ROUTES.push({
+    path: bs.path,
+    title: `${bs.servicoLabel} no ${bs.bairro} - ${bs.cidade} | Mestre dos Serviços`,
+    description: desc.slice(0, 160),
+    keywords: `${bs.servicoLabel.toLowerCase()} ${bs.bairro.toLowerCase()}, ${bs.servicoLabel.toLowerCase()} ${bs.cidade.toLowerCase()}, ${bs.servicoNome.toLowerCase()}`,
+    ogType: "website",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+        "@id": `${SITE}${bs.path}#business`,
+        name: `Mestre dos Serviços - ${bs.servicoLabel} ${bs.bairro}`,
+        url: `${SITE}${bs.path}`,
+        telephone: "+5541997452053",
+        priceRange: "R$ 99,99 - R$ 5.000",
+        image: `${SITE}/og-image.jpg`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: bs.cidade,
+          addressRegion: "PR",
+          addressCountry: "BR",
+          streetAddress: `Atendimento em domicílio - ${bs.bairro}`,
+        },
+        geo: { "@type": "GeoCoordinates", latitude: bs.cityLat, longitude: bs.cityLng },
+        areaServed: { "@type": "Place", name: `${bs.bairro}, ${bs.cidade}` },
+        openingHoursSpecification: [{
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          opens: "07:00", closes: "22:00",
+        }],
+        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "127" },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+          { "@type": "ListItem", position: 2, name: bs.cidade, item: `${SITE}/${bs.citySlug}` },
+          { "@type": "ListItem", position: 3, name: `${bs.servicoLabel} - ${bs.bairro}`, item: `${SITE}${bs.path}` },
+        ],
+      },
+    ],
+  });
+}
