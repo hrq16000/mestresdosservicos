@@ -11,6 +11,7 @@ import {
   Locate,
   Handshake,
   AlertTriangle,
+  BarChart3,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -60,6 +61,11 @@ const CadastroPrestador = () => {
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [detecting, setDetecting] = useState(false);
+  const [acceptedFinal, setAcceptedFinal] = useState(false);
+  const [coverage, setCoverage] = useState<
+    { cidade: string; uf: string; especialidade: string; total: number }[]
+  >([]);
+  const [coverageLoading, setCoverageLoading] = useState(false);
 
   // form
   const [nome, setNome] = useState("");
@@ -77,8 +83,19 @@ const CadastroPrestador = () => {
     const saved = getUserLocation();
     if (saved?.city) setCidade(saved.city);
     autoDetect();
+    loadCoverage();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const loadCoverage = async () => {
+    setCoverageLoading(true);
+    try {
+      const { data, error } = await (supabase as any).rpc("partner_coverage_stats");
+      if (!error && Array.isArray(data)) setCoverage(data as any);
+    } finally {
+      setCoverageLoading(false);
+    }
+  };
 
   const autoDetect = async () => {
     setDetecting(true);
@@ -134,7 +151,9 @@ const CadastroPrestador = () => {
         experiencia,
         observacoes: observacoes.trim() || null,
         detected_source: detectedSource,
-      });
+        confirmed_location: confirmedLoc,
+        status: "pending",
+      } as any);
       if (error) throw error;
       trackPartner({
         city: cidade,
