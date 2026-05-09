@@ -398,6 +398,8 @@ const ConstructionPageTemplate = ({
             </section>
           )}
 
+          {extraSection}
+
           {/* FAQ */}
           <section className="py-14 bg-background">
             <div className="container max-w-3xl">
