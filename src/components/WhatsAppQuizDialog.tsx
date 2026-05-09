@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2, MapPin } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -92,10 +92,12 @@ const WhatsAppQuizDialog = ({
   const [accepted, setAccepted] = useState(false);
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [failedUploads, setFailedUploads] = useState<{ file: File; error: string }[]>([]);
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
   const [customCity, setCustomCity] = useState("");
   const [address, setAddress] = useState("");
   const [geoLoading, setGeoLoading] = useState(false);
+  const [addressConfirmed, setAddressConfirmed] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -167,6 +169,8 @@ const WhatsAppQuizDialog = ({
     name: name.trim().length >= 2,
     phone: phone.trim().length >= 8,
     accepted: accepted,
+    addressConfirmed: !address.trim() || addressConfirmed,
+    photosOk: failedUploads.length === 0 && !uploading,
   };
 
   // classe de borda baseada no estado (só mostra após tentar avançar)
@@ -225,10 +229,40 @@ const WhatsAppQuizDialog = ({
     setPhone("");
     setAccepted(false);
     setPhotos([]);
+    setFailedUploads([]);
     setAttempted({});
     setCustomCity("");
     setAddress("");
+    setAddressConfirmed(false);
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  };
+
+  // Upload de UMA foto, com 1 retry automático.
+  const uploadOne = async (
+    file: File
+  ): Promise<{ ok: true; url: string } | { ok: false; error: string }> => {
+    const attempt = async () => {
+      const fd = new FormData();
+      fd.append("file", file);
+      const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
+      if (error) throw new Error(error.message || "Falha na função quiz-upload");
+      if (!data?.url) throw new Error("Resposta sem URL pública");
+      return data.url as string;
+    };
+    try {
+      const url = await attempt();
+      return { ok: true, url };
+    } catch (e1: any) {
+      // retry 1x
+      try {
+        await new Promise((r) => setTimeout(r, 600));
+        const url = await attempt();
+        return { ok: true, url };
+      } catch (e2: any) {
+        const msg = e2?.message || e1?.message || "Erro desconhecido";
+        return { ok: false, error: msg };
+      }
+    }
   };
 
   const handlePhotos = async (files: FileList | null) => {
@@ -237,25 +271,50 @@ const WhatsAppQuizDialog = ({
     try {
       const list = Array.from(files).slice(0, 5 - photos.length);
       const uploaded: { url: string; name: string }[] = [];
+      const failed: { file: File; error: string }[] = [];
       for (const file of list) {
         if (file.size > 10 * 1024 * 1024) {
+          failed.push({ file, error: "Arquivo maior que 10MB" });
           toast.error(`${file.name}: arquivo maior que 10MB`);
           continue;
         }
-        const fd = new FormData();
-        fd.append("file", file);
-        const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
-        if (error || !data?.url) {
-          toast.error(`Falha no upload: ${file.name}`);
-          continue;
+        const r = await uploadOne(file);
+        if (r.ok) {
+          uploaded.push({ url: r.url, name: file.name });
+        } else {
+          failed.push({ file, error: r.error });
+          toast.error(`Falha no upload de ${file.name}: ${r.error}`);
         }
-        uploaded.push({ url: data.url as string, name: file.name });
       }
-      setPhotos((p) => [...p, ...uploaded]);
-      if (uploaded.length > 0) toast.success(`${uploaded.length} foto(s) anexadas`);
+      if (uploaded.length > 0) {
+        setPhotos((p) => [...p, ...uploaded]);
+        toast.success(`${uploaded.length} foto(s) anexadas`);
+      }
+      if (failed.length > 0) setFailedUploads((f) => [...f, ...failed]);
     } finally {
       setUploading(false);
     }
+  };
+
+  const retryFailed = async () => {
+    if (failedUploads.length === 0) return;
+    setUploading(true);
+    const stillFailed: { file: File; error: string }[] = [];
+    const ok: { url: string; name: string }[] = [];
+    for (const item of failedUploads) {
+      const r = await uploadOne(item.file);
+      if (r.ok) ok.push({ url: r.url, name: item.file.name });
+      else {
+        stillFailed.push({ file: item.file, error: r.error });
+        toast.error(`${item.file.name}: ${r.error}`);
+      }
+    }
+    if (ok.length > 0) {
+      setPhotos((p) => [...p, ...ok]);
+      toast.success(`${ok.length} foto(s) reenviadas com sucesso`);
+    }
+    setFailedUploads(stillFailed);
+    setUploading(false);
   };
 
   const buildMessage = () => {
@@ -289,6 +348,17 @@ const WhatsAppQuizDialog = ({
 
   const handleSubmit = async () => {
     setAttempted((a) => ({ ...a, 3: true }));
+    if (!valid.photosOk) {
+      toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
+      return;
+    }
+    if (!valid.addressConfirmed) {
+      toast.error("Confirme o endereço completo antes de enviar.");
+      const el = document.getElementById("endereco");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus();
+      return;
+    }
     if (focusFirstInvalid(["name", "phone", "accepted"])) return;
     const finalCity = city === "Outra" ? customCity.trim() : city;
     trackWhatsApp({
@@ -340,7 +410,7 @@ const WhatsAppQuizDialog = ({
   // botões ficam sempre clicáveis para acionar mensagens de validação
   const allValid1 = valid.service && valid.problem;
   const allValid2 = valid.urgency && valid.propertyType && valid.city && valid.neighborhood;
-  const allValid3 = valid.name && valid.phone && valid.accepted;
+  const allValid3 = valid.name && valid.phone && valid.accepted && valid.addressConfirmed && valid.photosOk;
 
   const TOTAL_STEPS = 3;
   const stepCompletion = step === 1 ? (allValid1 ? 1 : 0) : step === 2 ? (allValid2 ? 1 : 0) : (allValid3 ? 1 : 0);
