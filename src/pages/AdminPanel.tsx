@@ -1,12 +1,14 @@
 import { Helmet } from "react-helmet-async";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SocialProofControl } from "@/components/SocialProofNotifications";
-import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw } from "lucide-react";
+import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Session } from "@supabase/supabase-js";
 
@@ -20,11 +22,23 @@ interface TermRecord {
   terms_version: string;
 }
 
+const PAGE_SIZE = 25;
+const SERVICE_OPTIONS = [
+  "Elétrica", "Hidráulica", "Marido de Aluguel", "Pintura", "Reparos",
+  "Assistência Premium", "Refrigeração", "Marcenaria", "Pedreiro", "Jardinagem"
+];
+
 const AdminPanel = () => {
   const [session, setSession] = useState<Session | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
   const [records, setRecords] = useState<TermRecord[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
   const [loadingRecords, setLoadingRecords] = useState(false);
+  const [search, setSearch] = useState("");
+  const [serviceFilter, setServiceFilter] = useState<string>("all");
+  const [periodFilter, setPeriodFilter] = useState<string>("all");
+  const [page, setPage] = useState(0);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -40,25 +54,70 @@ const AdminPanel = () => {
     return () => sub.subscription.unsubscribe();
   }, [navigate]);
 
+  // Check admin role
+  useEffect(() => {
+    if (!session) return;
+    (async () => {
+      const { data, error } = await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", session.user.id)
+        .eq("role", "admin")
+        .maybeSingle();
+      setIsAdmin(!error && !!data);
+    })();
+  }, [session]);
+
   const loadRecords = async () => {
+    if (!isAdmin) return;
     setLoadingRecords(true);
-    const { data, error } = await supabase
+    let q = supabase
       .from("terms_acceptance")
-      .select("*")
-      .order("accepted_at", { ascending: false })
-      .limit(200);
-    if (!error && data) setRecords(data as TermRecord[]);
+      .select("*", { count: "exact" })
+      .order("accepted_at", { ascending: false });
+
+    if (serviceFilter !== "all") {
+      q = q.ilike("servico", `%${serviceFilter}%`);
+    }
+    if (periodFilter !== "all") {
+      const days = parseInt(periodFilter, 10);
+      const since = new Date(Date.now() - days * 86400000).toISOString();
+      q = q.gte("accepted_at", since);
+    }
+    const term = search.trim();
+    if (term) {
+      const like = `%${term}%`;
+      q = q.or(`nome.ilike.${like},telefone.ilike.${like},email.ilike.${like}`);
+    }
+
+    const from = page * PAGE_SIZE;
+    const to = from + PAGE_SIZE - 1;
+    q = q.range(from, to);
+
+    const { data, error, count } = await q;
+    if (!error && data) {
+      setRecords(data as TermRecord[]);
+      setTotalCount(count ?? 0);
+    }
     setLoadingRecords(false);
   };
 
   useEffect(() => {
-    if (session) loadRecords();
-  }, [session]);
+    if (isAdmin) loadRecords();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAdmin, serviceFilter, periodFilter, page]);
+
+  const handleSearch = () => {
+    setPage(0);
+    loadRecords();
+  };
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate("/auth", { replace: true });
   };
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   if (!authChecked) {
     return (
@@ -70,17 +129,51 @@ const AdminPanel = () => {
 
   if (!session) return null;
 
+  if (isAdmin === null) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <>
+        <Helmet><title>Acesso Restrito</title><meta name="robots" content="noindex" /></Helmet>
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-1 flex items-center justify-center p-6">
+            <div className="max-w-md w-full bg-card border border-border rounded-xl p-8 text-center">
+              <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-destructive/10 flex items-center justify-center">
+                <ShieldAlert className="h-7 w-7 text-destructive" />
+              </div>
+              <h1 className="text-xl font-bold text-foreground mb-2">Acesso negado</h1>
+              <p className="text-sm text-muted-foreground mb-6">
+                Esta área é restrita a administradores. Sua conta ({session.user.email}) não possui permissão.
+              </p>
+              <Button variant="outline" onClick={handleLogout} className="gap-2">
+                <LogOut className="h-4 w-4" /> Sair
+              </Button>
+            </div>
+          </main>
+          <Footer />
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <Helmet>
-        <title>Painel de Configurações | Mestre dos Serviços</title>
+        <title>Painel Administrativo | Mestre dos Serviços</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1 py-12 bg-muted/20">
-          <div className="container max-w-5xl">
+          <div className="container max-w-6xl">
             <div className="flex items-center justify-between gap-3 mb-8 flex-wrap">
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
@@ -103,12 +196,51 @@ const AdminPanel = () => {
                   <div className="flex items-center gap-2">
                     <FileText className="h-5 w-5 text-primary" />
                     <h2 className="text-lg font-semibold text-foreground">
-                      Aceites de Termos ({records.length})
+                      Aceites de Termos ({totalCount})
                     </h2>
                   </div>
                   <Button variant="outline" size="sm" onClick={loadRecords} disabled={loadingRecords} className="gap-2">
                     <RefreshCw className={`h-4 w-4 ${loadingRecords ? "animate-spin" : ""}`} /> Atualizar
                   </Button>
+                </div>
+
+                {/* Filtros */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                  <div className="md:col-span-1">
+                    <Select value={serviceFilter} onValueChange={(v) => { setPage(0); setServiceFilter(v); }}>
+                      <SelectTrigger><SelectValue placeholder="Serviço" /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">Todos os serviços</SelectItem>
+                        {SERVICE_OPTIONS.map(s => (
+                          <SelectItem key={s} value={s}>{s}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="md:col-span-1">
+                    <Select value={periodFilter} onValueChange={(v) => { setPage(0); setPeriodFilter(v); }}>
+                      <SelectTrigger><SelectValue placeholder="Período" /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="all">Todo o período</SelectItem>
+                        <SelectItem value="7">Últimos 7 dias</SelectItem>
+                        <SelectItem value="30">Últimos 30 dias</SelectItem>
+                        <SelectItem value="90">Últimos 90 dias</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="md:col-span-1 flex gap-2">
+                    <div className="relative flex-1">
+                      <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                      <Input
+                        placeholder="Nome, telefone ou e-mail"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+                        className="pl-9"
+                      />
+                    </div>
+                    <Button onClick={handleSearch} variant="default">Buscar</Button>
+                  </div>
                 </div>
 
                 <div className="overflow-x-auto rounded-lg border border-border">
@@ -118,15 +250,15 @@ const AdminPanel = () => {
                         <TableHead>Data/Hora</TableHead>
                         <TableHead>Nome</TableHead>
                         <TableHead>Telefone</TableHead>
+                        <TableHead>E-mail</TableHead>
                         <TableHead>Serviço</TableHead>
-                        <TableHead>Versão</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {records.length === 0 && !loadingRecords && (
                         <TableRow>
                           <TableCell colSpan={5} className="text-center text-muted-foreground py-6 text-sm">
-                            Nenhum aceite registrado ainda.
+                            Nenhum aceite encontrado.
                           </TableCell>
                         </TableRow>
                       )}
@@ -137,12 +269,29 @@ const AdminPanel = () => {
                           </TableCell>
                           <TableCell className="font-medium">{r.nome}</TableCell>
                           <TableCell className="text-xs">{r.telefone}</TableCell>
+                          <TableCell className="text-xs">{r.email || "—"}</TableCell>
                           <TableCell className="text-xs">{r.servico || "—"}</TableCell>
-                          <TableCell className="text-xs">{r.terms_version}</TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
                   </Table>
+                </div>
+
+                {/* Paginação */}
+                <div className="flex items-center justify-between mt-4 flex-wrap gap-2">
+                  <p className="text-xs text-muted-foreground">
+                    Página {page + 1} de {totalPages} • {totalCount} registros
+                  </p>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" disabled={page === 0 || loadingRecords}
+                      onClick={() => setPage(p => Math.max(0, p - 1))} className="gap-1">
+                      <ChevronLeft className="h-4 w-4" /> Anterior
+                    </Button>
+                    <Button variant="outline" size="sm" disabled={page + 1 >= totalPages || loadingRecords}
+                      onClick={() => setPage(p => p + 1)} className="gap-1">
+                      Próxima <ChevronRight className="h-4 w-4" />
+                    </Button>
+                  </div>
                 </div>
               </div>
 
@@ -152,51 +301,22 @@ const AdminPanel = () => {
                   <Bell className="h-5 w-5 text-primary" />
                   <h2 className="text-lg font-semibold text-foreground">Notificações</h2>
                 </div>
-                
                 <div className="space-y-4">
                   <SocialProofControl />
-                  
                   <div className="bg-muted/50 rounded-lg p-4">
                     <div className="flex items-start gap-2">
                       <Info className="h-4 w-4 text-muted-foreground mt-0.5" />
                       <div className="text-sm text-muted-foreground">
                         <p className="font-medium text-foreground mb-1">Sobre os avisos de atividade</p>
                         <p>
-                          Os avisos são exibidos de forma informativa, baseados em dados agregados 
-                          de atividade recente. Não utilizam nomes reais de clientes e não fazem 
+                          Os avisos são exibidos de forma informativa, baseados em dados agregados
+                          de atividade recente. Não utilizam nomes reais de clientes e não fazem
                           afirmações específicas sobre contratações, em conformidade com o CDC.
                         </p>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Informações sobre conformidade */}
-              <div className="bg-card border border-border rounded-xl p-6">
-                <h2 className="text-lg font-semibold text-foreground mb-4">Conformidade Legal</h2>
-                <ul className="space-y-3 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500 mt-0.5">✓</span>
-                    <span>Linguagem informativa e não enganosa</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500 mt-0.5">✓</span>
-                    <span>Sem menção a nomes reais de clientes</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500 mt-0.5">✓</span>
-                    <span>Sem afirmações de compras ou contratações específicas</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500 mt-0.5">✓</span>
-                    <span>Dados baseados em volume médio de solicitações</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500 mt-0.5">✓</span>
-                    <span>Disclaimer visível no rodapé do site</span>
-                  </li>
-                </ul>
               </div>
             </div>
           </div>
