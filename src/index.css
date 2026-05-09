@@ -104,6 +104,18 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  /* Foco visível ao navegar via âncora (acessibilidade) */
+  :target {
+    scroll-margin-top: 90px;
+    animation: anchor-pulse 1.4s ease-out 1;
+  }
+
+  @keyframes anchor-pulse {
+    0% { box-shadow: 0 0 0 0 hsl(var(--secondary) / 0.45); }
+    100% { box-shadow: 0 0 0 12px hsl(var(--secondary) / 0); }
   }
 
   body {

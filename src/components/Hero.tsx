@@ -74,16 +74,35 @@ const Hero = () => {
           </div>
 
           {/* Trust Indicators */}
-          <div className="mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in" style={{
-          animationDelay: "0.5s"
-        }}>
-            <p className="text-primary-foreground/60 text-sm mb-4">Atendemos toda Curitiba e Região Metropolitana</p>
-            <div className="flex flex-wrap justify-center gap-6 text-primary-foreground/70 text-sm">
-              <span>📍 Curitiba</span>
-              <span>📍 São José dos Pinhais</span>
-              <span>📍 Pinhais</span>
-              <span>📍 Colombo</span>
-              <span>📍 Araucária</span>
+          <div
+            className="mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in"
+            style={{ animationDelay: "0.5s" }}
+          >
+            <p className="text-primary-foreground/70 text-sm md:text-base font-medium mb-1">
+              Atendimento presencial em Curitiba e Região Metropolitana
+            </p>
+            <p className="text-primary-foreground/50 text-xs md:text-sm mb-4">
+              Suporte remoto de TI, informática e consultoria técnica para{" "}
+              <strong className="text-secondary">todo o Brasil</strong> 🇧🇷
+            </p>
+
+            {/* Cidades — grade compacta e alinhada */}
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-2xl mx-auto">
+              {[
+                "Curitiba",
+                "São José dos Pinhais",
+                "Pinhais",
+                "Colombo",
+                "Araucária",
+                "Campo Largo",
+              ].map((city) => (
+                <span
+                  key={city}
+                  className="inline-flex items-center justify-center gap-1 bg-primary-foreground/10 hover:bg-primary-foreground/15 transition-colors rounded-lg px-2 py-1.5 text-[11px] md:text-xs text-primary-foreground/85 text-center leading-tight"
+                >
+                  📍 {city}
+                </span>
+              ))}
             </div>
           </div>
         </div>
