@@ -116,7 +116,19 @@ const ConstructionPageTemplate = ({
       { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br" },
       { "@type": "ListItem", position: 2, name: "Construção", item: "https://mestredosservicos.com.br/construcao" },
       { "@type": "ListItem", position: 3, name: serviceName, item: url },
+      ...(bairro && cidade
+        ? [{ "@type": "ListItem", position: 4, name: `${bairro} - ${cidade}`, item: url }]
+        : []),
     ],
+  };
+
+  // Build optimized srcset variants for Unsplash URLs (strips query, regenerates widths)
+  const optimize = (rawUrl: string, widths: number[] = [400, 800, 1200, 1600]) => {
+    const base = rawUrl.split("?")[0];
+    const srcset = widths
+      .map((w) => `${base}?auto=format&fit=crop&w=${w}&q=70 ${w}w`)
+      .join(", ");
+    return { src: `${base}?auto=format&fit=crop&w=1200&q=75`, srcset };
   };
 
   return (
