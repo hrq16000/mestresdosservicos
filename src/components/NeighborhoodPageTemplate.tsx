@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
+import LocalBusinessSchema from "./LocalBusinessSchema";
 
 interface NeighborhoodPageTemplateProps {
   neighborhood: string;
@@ -29,6 +30,14 @@ const NeighborhoodPageTemplate = ({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <LocalBusinessSchema
+        name={`Mestre dos Serviços - ${neighborhood}, ${city}`}
+        description={`Marido de aluguel, elétrica, hidráulica, pintura, montagem e informática no ${neighborhood} em ${city}. A partir de R$ 99,99.`}
+        city={city}
+        neighborhood={neighborhood}
+        url={`https://mestredosservicos.com.br/bairro/${citySlug}`}
+        service="Marido de Aluguel"
+      />
       <Header />
       <main className="flex-1">
         {/* Hero */}
