@@ -353,6 +353,62 @@ const CadastroPrestador = () => {
                   Confirmo que cidade e UF acima estão corretas.
                 </Label>
 
+                {/* Análise de cobertura */}
+                <div className="rounded-lg border border-border bg-muted/30 p-3">
+                  <div className="flex items-center gap-2 mb-2">
+                    <BarChart3 className="h-4 w-4 text-primary" />
+                    <p className="text-sm font-semibold">Análise de cobertura</p>
+                    {coverageLoading && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground mb-2">
+                    Ranking de parceiros já cadastrados por cidade/UF e especialidade.
+                    Veja a disponibilidade antes de enviar.
+                  </p>
+                  {(() => {
+                    const ufFilter = uf.trim().toUpperCase();
+                    const cityFilter = cidade.trim().toLowerCase();
+                    const filtered = coverage
+                      .filter((c) => (ufFilter ? c.uf === ufFilter : true))
+                      .filter((c) => (cityFilter ? c.cidade.toLowerCase().includes(cityFilter) : true))
+                      .slice(0, 8);
+                    if (coverage.length === 0 && !coverageLoading) {
+                      return (
+                        <p className="text-xs text-muted-foreground">
+                          Ainda sem parceiros cadastrados — você pode ser o primeiro na sua região!
+                        </p>
+                      );
+                    }
+                    if (filtered.length === 0) {
+                      return (
+                        <p className="text-xs text-amber-700">
+                          Nenhum parceiro na sua cidade/UF ainda. Excelente oportunidade de cobertura!
+                        </p>
+                      );
+                    }
+                    const max = filtered[0]?.total || 1;
+                    return (
+                      <div className="space-y-1.5">
+                        {filtered.map((c, i) => (
+                          <div key={i} className="space-y-0.5">
+                            <div className="flex justify-between text-[11px]">
+                              <span className="font-medium">
+                                {c.cidade}/{c.uf} — {c.especialidade}
+                              </span>
+                              <span className="tabular-nums text-muted-foreground">{c.total}</span>
+                            </div>
+                            <div className="h-1.5 bg-muted rounded overflow-hidden">
+                              <div
+                                className="h-full bg-primary"
+                                style={{ width: `${(c.total / max) * 100}%` }}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
+                </div>
+
                 <div className="rounded-lg bg-muted/50 border border-border p-3">
                   <div className="flex items-start gap-2 text-sm mb-2">
                     <ShieldCheck className="h-5 w-5 text-primary shrink-0 mt-0.5" />
@@ -405,16 +461,42 @@ const CadastroPrestador = () => {
               comunidade no WhatsApp. <strong>Lembre-se:</strong> sair do grupo encerra
               automaticamente a parceria.
             </p>
+            <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-left">
+              <Label className="flex items-start gap-2 cursor-pointer text-xs leading-relaxed">
+                <Checkbox
+                  checked={acceptedFinal}
+                  onCheckedChange={(v) => setAcceptedFinal(v === true)}
+                  className="mt-0.5"
+                />
+                <span>
+                  Confirmo que li e aceito as <strong>Regras da Comunidade</strong> e{" "}
+                  <Link to="/termos-orcamento-pre-aprovado" target="_blank" className="underline text-primary">
+                    Termos de Parceria
+                  </Link>
+                  . Entendo que sair do grupo encerra automaticamente minha parceria.
+                </span>
+              </Label>
+            </div>
             <Button
               asChild
               size="lg"
+              disabled={!acceptedFinal}
               className="gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white cta-shine"
             >
               <a
                 href={COMMUNITY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackCommunity({ surface: "cadastro_prestador_done", label: "partner_join" })}
+                onClick={(e) => {
+                  if (!acceptedFinal) {
+                    e.preventDefault();
+                    toast.error("Marque o aceite das regras antes de entrar na comunidade.");
+                    return;
+                  }
+                  trackCommunity({ surface: "cadastro_prestador_done", label: "partner_join" });
+                }}
+                aria-disabled={!acceptedFinal}
+                className={!acceptedFinal ? "pointer-events-none opacity-60" : ""}
               >
                 <MessageCircle className="h-5 w-5" /> Entrar na comunidade
               </a>
