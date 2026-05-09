@@ -17,6 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { getUserLocation } from "@/lib/userLocation";
 
 interface WhatsAppQuizDialogProps {
   open: boolean;
@@ -94,6 +95,14 @@ const WhatsAppQuizDialog = ({
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
     if (!open) return;
+    // 1) Carrega localização global salva (selector / GPS / IP) como fallback
+    const saved = getUserLocation();
+    if (saved) {
+      if (!defaultCity && saved.city) setCity((c) => c || saved.city);
+      if (!defaultNeighborhood && saved.neighborhood)
+        setNeighborhood((n) => n || saved.neighborhood || "");
+    }
+    // 2) Restaura progresso anterior do quiz (sobrepõe se houver)
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
