@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { FileText, Truck, Clock, Wrench, XCircle, CheckCircle, AlertTriangle, Shield } from "lucide-react";
+import { FileText, Truck, Clock, Wrench, XCircle, CheckCircle, AlertTriangle, Shield, MessageCircle, Car, FlaskConical, Search } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -61,8 +61,87 @@ const TermosOrcamento = () => {
           <section className="py-12 md:py-16 bg-muted/50">
             <div className="container max-w-4xl space-y-8">
 
-              {/* 1 - Orçamento Pré-Aprovado */}
-              <Section icon={Shield} number="1" title="Política de Orçamento Pré-Aprovado">
+              {/* Resumo de preços */}
+              <div className="bg-card rounded-2xl p-6 md:p-8 shadow-card border border-border/50">
+                <h2 className="font-display text-xl md:text-2xl font-bold text-foreground mb-4">Resumo rápido de valores</h2>
+                <div className="overflow-hidden rounded-xl border border-border/50">
+                  <table className="w-full text-sm">
+                    <thead className="bg-primary/5">
+                      <tr>
+                        <th className="text-left p-3 font-semibold text-foreground">Serviço</th>
+                        <th className="text-left p-3 font-semibold text-foreground">Valor</th>
+                        <th className="text-left p-3 font-semibold text-foreground">Observação</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-muted-foreground">
+                      <tr className="border-t border-border/50">
+                        <td className="p-3 text-foreground font-medium">Orçamento via WhatsApp</td>
+                        <td className="p-3">Gratuito</td>
+                        <td className="p-3">Valor estimado, sujeito a diagnóstico</td>
+                      </tr>
+                      <tr className="border-t border-border/50 bg-muted/30">
+                        <td className="p-3 text-foreground font-medium">Diagnóstico técnico (placas, TV, notebook, som, vídeo)</td>
+                        <td className="p-3">R$ 90,00</td>
+                        <td className="p-3">Cobrado apenas em caso de desistência ou não aprovação do orçamento</td>
+                      </tr>
+                      <tr className="border-t border-border/50">
+                        <td className="p-3 text-foreground font-medium">Reparo pré-aprovado (mínimo)</td>
+                        <td className="p-3">R$ 300,00</td>
+                        <td className="p-3">Acima disso, informado previamente para aprovação</td>
+                      </tr>
+                      <tr className="border-t border-border/50 bg-muted/30">
+                        <td className="p-3 text-foreground font-medium">Visita técnica de inspeção – São José dos Pinhais</td>
+                        <td className="p-3">A partir de R$ 69,99</td>
+                        <td className="p-3">Até 15 minutos, sem compromisso</td>
+                      </tr>
+                      <tr className="border-t border-border/50">
+                        <td className="p-3 text-foreground font-medium">Atendimento avulso de informática</td>
+                        <td className="p-3">R$ 100,00 / 30 min</td>
+                        <td className="p-3">Até 2 horas: R$ 299,00 (peças não inclusas)</td>
+                      </tr>
+                      <tr className="border-t border-border/50 bg-muted/30">
+                        <td className="p-3 text-foreground font-medium">Logística + reparo em laboratório</td>
+                        <td className="p-3">A partir de R$ 360,00</td>
+                        <td className="p-3">Prazo de 7 a 15 dias úteis</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p className="text-xs text-muted-foreground italic mt-3">
+                  Valores podem variar conforme equipamento, complexidade e necessidade de peças. Sempre confirmados antes da execução.
+                </p>
+              </div>
+
+              {/* 1 - Orçamento via WhatsApp */}
+              <Section icon={MessageCircle} number="1" title="Orçamento via WhatsApp (sem custo)">
+                <p>
+                  O orçamento solicitado pelo WhatsApp é <strong className="text-foreground">gratuito e sem compromisso</strong>.
+                  O valor informado nessa etapa é uma <strong className="text-foreground">estimativa preliminar</strong>, baseada na descrição
+                  e nas fotos enviadas pelo cliente.
+                </p>
+                <p>
+                  Para serviços que envolvem reparo de placas — som, TV, notebook, computador, placa de vídeo, eletrônicos em geral —
+                  o valor final <strong className="text-foreground">só pode ser confirmado após o diagnóstico técnico em bancada</strong>,
+                  pois depende dos componentes envolvidos e da extensão do problema.
+                </p>
+              </Section>
+
+              {/* 2 - Diagnóstico */}
+              <Section icon={Search} number="2" title="Diagnóstico técnico">
+                <p>
+                  Reparos eletrônicos (placas, TV, notebook, som, vídeo, periféricos, eletrodomésticos com placa) passam por
+                  diagnóstico em bancada antes de qualquer orçamento definitivo.
+                </p>
+                <HighlightValue value="R$ 90,00" label="taxa de diagnóstico" />
+                <ul className="list-disc list-inside space-y-1 ml-2">
+                  <li>Cobrado <strong className="text-foreground">somente</strong> se o cliente desistir ou não aprovar o orçamento.</li>
+                  <li>Se o reparo for aprovado, o valor do diagnóstico é <strong className="text-foreground">absorvido</strong> no serviço.</li>
+                  <li>Inclui análise técnica, testes, desmontagem parcial e avaliação de componentes.</li>
+                </ul>
+              </Section>
+
+              {/* 3 - Reparo pré-aprovado */}
+              <Section icon={Shield} number="3" title="Reparo com Orçamento Pré-Aprovado">
                 <p>
                   Para agilizar o atendimento e evitar atrasos no processo de diagnóstico técnico, os equipamentos
                   enviados para análise são cadastrados com orçamento pré-aprovado mínimo no valor de:
@@ -83,8 +162,48 @@ const TermosOrcamento = () => {
                 </div>
               </Section>
 
-              {/* 2 - Logística */}
-              <Section icon={Truck} number="2" title="Logística de Coleta e Entrega">
+              {/* 4 - Informática avulsa / visita técnica */}
+              <Section icon={Wrench} number="4" title="Serviços de Informática – Visita Técnica e Avulso">
+                <h3 className="font-semibold text-foreground">Visita técnica de inspeção (São José dos Pinhais)</h3>
+                <ul className="list-disc list-inside space-y-1 ml-2">
+                  <li>Valor a partir de <strong className="text-foreground">R$ 69,99</strong>, até <strong className="text-foreground">15 minutos</strong>.</li>
+                  <li>Sem compromisso – ideal para inspeção rápida e indicação do melhor caminho.</li>
+                  <li>Disponível somente para <strong className="text-foreground">São José dos Pinhais</strong>.</li>
+                </ul>
+
+                <h3 className="font-semibold text-foreground mt-4">Atendimento avulso (em domicílio)</h3>
+                <ul className="list-disc list-inside space-y-1 ml-2">
+                  <li><strong className="text-foreground">R$ 100,00</strong> a cada <strong className="text-foreground">30 minutos</strong> (ou fração).</li>
+                  <li>Até <strong className="text-foreground">2 horas</strong>: pacote fechado de <strong className="text-foreground">R$ 299,00</strong>.</li>
+                  <li><strong className="text-foreground">Peças não inclusas</strong> – orçadas separadamente, com aprovação prévia.</li>
+                </ul>
+
+                <div className="flex items-start gap-3 bg-primary/5 rounded-lg p-4 border border-primary/10 mt-2">
+                  <Car className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">
+                    <p>
+                      <strong className="text-foreground">Estacionamento:</strong> é de responsabilidade do cliente.
+                      O cliente deve fornecer espaço de garagem, vaga reservada ou arcar com o pagamento de
+                      estacionamento próximo, sem ônus para o prestador.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 bg-secondary/10 rounded-lg p-4 border border-secondary/30 mt-2">
+                  <FlaskConical className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                  <div className="text-sm">
+                    <p>
+                      <strong className="text-foreground">Atendimentos acima de 2 horas:</strong> recomendamos o serviço de
+                      <strong className="text-foreground"> logística + reparo em laboratório</strong> e devolução posterior.
+                      Valor a partir de <strong className="text-foreground">R$ 360,00</strong>, com prazo de
+                      <strong className="text-foreground"> 7 a 15 dias úteis</strong>.
+                    </p>
+                  </div>
+                </div>
+              </Section>
+
+              {/* 5 - Logística */}
+              <Section icon={Truck} number="5" title="Logística de Coleta e Entrega">
                 <p>
                   Para garantir organização e eficiência operacional, os atendimentos seguem um sistema de logística programada.
                 </p>
@@ -106,8 +225,8 @@ const TermosOrcamento = () => {
                 </ul>
               </Section>
 
-              {/* 3 - Prazos */}
-              <Section icon={Clock} number="3" title="Prazos de Serviço">
+              {/* 6 - Prazos */}
+              <Section icon={Clock} number="6" title="Prazos de Serviço">
                 <p>Os prazos podem variar conforme:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2 mb-4">
                   <li>Complexidade do equipamento</li>
@@ -146,8 +265,8 @@ const TermosOrcamento = () => {
                 </p>
               </Section>
 
-              {/* 4 - Compromisso */}
-              <Section icon={Wrench} number="4" title="Compromisso com o Serviço">
+              {/* 7 - Compromisso */}
+              <Section icon={Wrench} number="7" title="Compromisso com o Serviço">
                 <p>
                   Os equipamentos enviados para análise devem ser encaminhados com <strong className="text-foreground">real intenção de reparo</strong>.
                 </p>
@@ -163,8 +282,8 @@ const TermosOrcamento = () => {
                 </p>
               </Section>
 
-              {/* 5 - Cancelamento */}
-              <Section icon={XCircle} number="5" title="Cancelamento ou Desistência">
+              {/* 8 - Cancelamento */}
+              <Section icon={XCircle} number="8" title="Cancelamento ou Desistência">
                 <p>
                   Caso o cliente opte por cancelar o serviço ou desistir do reparo após a realização do diagnóstico, será cobrada uma taxa de diagnóstico no valor de:
                 </p>
@@ -178,8 +297,8 @@ const TermosOrcamento = () => {
                 </ul>
               </Section>
 
-              {/* 6 - Aceitação */}
-              <Section icon={CheckCircle} number="6" title="Aceitação dos Termos">
+              {/* 9 - Aceitação */}
+              <Section icon={CheckCircle} number="9" title="Aceitação dos Termos">
                 <p>Ao solicitar:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2 mb-4">
                   <li>Coleta de equipamento</li>
