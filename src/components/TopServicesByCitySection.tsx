@@ -5,7 +5,7 @@ const SERVICES = [
   { key: "eletricista", label: "Eletricista", icon: Zap },
   { key: "encanador", label: "Encanador", icon: Wrench },
   { key: "pintor", label: "Pintor", icon: PaintBucket },
-  { key: "marido-aluguel", label: "Marido de Aluguel", icon: Hammer },
+  { key: "marido-de-aluguel", label: "Marido de Aluguel", icon: Hammer },
   { key: "informatica", label: "Informática", icon: Monitor },
   { key: "cftv", label: "CFTV", icon: Camera },
   { key: "montagem-moveis", label: "Montagem de Móveis", icon: Armchair },
