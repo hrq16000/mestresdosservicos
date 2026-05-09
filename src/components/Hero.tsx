@@ -1,5 +1,6 @@
-import { MessageCircle, Phone, ArrowRight, Zap, Wrench, Shield } from "lucide-react";
+import { Phone, Zap, Wrench, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
 const Hero = () => {
   return <section className="relative bg-hero overflow-hidden">
       {/* Background Pattern */}
@@ -57,13 +58,13 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{
           animationDelay: "0.4s"
         }}>
-            <a href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento." target="_blank" rel="noopener noreferrer">
-              <Button variant="hero" size="xl" className="w-full sm:w-auto gap-2">
-                <MessageCircle className="h-5 w-5" />
-                Chamar no WhatsApp
-                <ArrowRight className="h-5 w-5" />
-              </Button>
-            </a>
+            <WhatsAppCTAButton
+              label="Chamar no WhatsApp"
+              variant="hero"
+              size="xl"
+              className="w-full sm:w-auto"
+              noticeClassName="text-primary-foreground/70"
+            />
             <a href="tel:+5541997452053">
               <Button variant="outline" size="xl" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                 <Phone className="h-5 w-5" />
