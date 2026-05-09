@@ -21,6 +21,8 @@ interface WhatsAppQuizDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   defaultService?: string;
+  defaultCity?: string;
+  defaultNeighborhood?: string;
 }
 
 const SERVICES = [
@@ -55,14 +57,20 @@ const CITIES = [
   "Outra",
 ];
 
-const WhatsAppQuizDialog = ({ open, onOpenChange, defaultService }: WhatsAppQuizDialogProps) => {
+const WhatsAppQuizDialog = ({
+  open,
+  onOpenChange,
+  defaultService,
+  defaultCity,
+  defaultNeighborhood,
+}: WhatsAppQuizDialogProps) => {
   const [step, setStep] = useState(1);
   const [service, setService] = useState(defaultService || "");
   const [problem, setProblem] = useState("");
   const [urgency, setUrgency] = useState("");
   const [propertyType, setPropertyType] = useState("");
-  const [city, setCity] = useState("");
-  const [neighborhood, setNeighborhood] = useState("");
+  const [city, setCity] = useState(defaultCity || "");
+  const [neighborhood, setNeighborhood] = useState(defaultNeighborhood || "");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [accepted, setAccepted] = useState(false);
@@ -73,8 +81,8 @@ const WhatsAppQuizDialog = ({ open, onOpenChange, defaultService }: WhatsAppQuiz
     setProblem("");
     setUrgency("");
     setPropertyType("");
-    setCity("");
-    setNeighborhood("");
+    setCity(defaultCity || "");
+    setNeighborhood(defaultNeighborhood || "");
     setName("");
     setPhone("");
     setAccepted(false);
