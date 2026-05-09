@@ -480,6 +480,7 @@ const App = () => (
             <Route path="/contato" element={<Contato />} />
             <Route path="/termos-orcamento-pre-aprovado" element={<TermosOrcamento />} />
             <Route path="/precos" element={<Precos />} />
+            <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/auth" element={<Auth />} />
