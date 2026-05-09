@@ -11,6 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Session } from "@supabase/supabase-js";
+import ReviewsAdmin from "@/components/admin/ReviewsAdmin";
+import { Star } from "lucide-react";
 
 interface TermRecord {
   id: string;
@@ -357,6 +359,19 @@ const AdminPanel = () => {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Avaliações reais (Reviews / AggregateRating) */}
+              <div className="bg-card border border-border rounded-xl p-6">
+                <div className="flex items-center gap-2 mb-4">
+                  <Star className="h-5 w-5 text-primary" />
+                  <h2 className="text-lg font-semibold text-foreground">Avaliações de clientes</h2>
+                </div>
+                <p className="text-xs text-muted-foreground mb-4">
+                  Cadastre avaliações reais por categoria e (opcionalmente) por bairro. Elas alimentam
+                  automaticamente o AggregateRating/Review JSON-LD nas páginas de Eletrônicos e Construção.
+                </p>
+                <ReviewsAdmin />
               </div>
             </div>
           </div>

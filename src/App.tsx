@@ -33,6 +33,9 @@ import ConstrucaoCategoria from "./pages/ConstrucaoCategoria";
 import Eletronicos from "./pages/Eletronicos";
 import EletronicosCategoria from "./pages/EletronicosCategoria";
 import EletronicosCategoriaBairro from "./pages/EletronicosCategoriaBairro";
+import Tecnicos from "./pages/Tecnicos";
+import TecnicosCategoria from "./pages/TecnicosCategoria";
+import TecnicosCategoriaBairro from "./pages/TecnicosCategoriaBairro";
 
 // FAQ Pages
 import FAQInformatica from "./pages/faq/FAQInformatica";
@@ -435,6 +438,9 @@ const App = () => (
             <Route path="/eletronicos" element={<Eletronicos />} />
             <Route path="/eletronicos/:slug" element={<EletronicosCategoria />} />
             <Route path="/eletronicos/:slug/:bairroSlug" element={<EletronicosCategoriaBairro />} />
+            <Route path="/tecnicos" element={<Tecnicos />} />
+            <Route path="/tecnicos/:slug" element={<TecnicosCategoria />} />
+            <Route path="/tecnicos/:slug/:bairroSlug" element={<TecnicosCategoriaBairro />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
