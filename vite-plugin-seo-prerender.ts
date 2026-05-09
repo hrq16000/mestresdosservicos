@@ -103,6 +103,74 @@ async function pingSearchEngines(paths: string[]) {
   }
 }
 
+interface ValidationIssue { path: string; type: string; level: "error" | "warn"; message: string }
+
+function runValidation(): { totalRoutes: number; totalSchemas: number; issues: ValidationIssue[] } {
+  const REQUIRED: Record<string, string[]> = {
+    Article: ["headline", "image", "datePublished", "author"],
+    NewsArticle: ["headline", "image", "datePublished", "author"],
+    BlogPosting: ["headline", "image", "datePublished", "author"],
+    FAQPage: ["mainEntity"],
+    BreadcrumbList: ["itemListElement"],
+    LocalBusiness: ["name", "address", "telephone"],
+    Service: ["name", "provider"],
+  };
+  const issues: ValidationIssue[] = [];
+  let totalSchemas = 0;
+  for (const route of PRERENDER_ROUTES) {
+    if (!route.title || route.title.length < 10)
+      issues.push({ path: route.path, type: "meta", level: "error", message: "title curto/ausente" });
+    if (route.title && route.title.length > 70)
+      issues.push({ path: route.path, type: "meta", level: "warn", message: `title ${route.title.length} chars` });
+    if (!route.description || route.description.length < 50)
+      issues.push({ path: route.path, type: "meta", level: "error", message: "description curta/ausente" });
+    if (route.description && route.description.length > 165)
+      issues.push({ path: route.path, type: "meta", level: "warn", message: `description ${route.description.length} chars` });
+    for (const schema of route.schemas ?? []) {
+      totalSchemas += 1;
+      const ts = (schema as Record<string, unknown>)["@type"];
+      const types = Array.isArray(ts) ? (ts as string[]) : ts ? [ts as string] : [];
+      for (const t of types) {
+        for (const f of REQUIRED[t] ?? []) {
+          const v = (schema as Record<string, unknown>)[f];
+          if (v == null || (Array.isArray(v) && v.length === 0))
+            issues.push({ path: route.path, type: t, level: "error", message: `falta "${f}"` });
+        }
+      }
+    }
+  }
+  return { totalRoutes: PRERENDER_ROUTES.length, totalSchemas, issues };
+}
+
+async function postValidationToSupabase(report: ReturnType<typeof runValidation>) {
+  const url = process.env.VITE_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) return;
+  try {
+    const errors = report.issues.filter((i) => i.level === "error").length;
+    const warnings = report.issues.filter((i) => i.level === "warn").length;
+    await fetch(`${url}/rest/v1/seo_validation_reports`, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        total_routes: report.totalRoutes,
+        total_schemas: report.totalSchemas,
+        errors_count: errors,
+        warnings_count: warnings,
+        issues: report.issues,
+        source: "build",
+      }),
+    });
+  } catch (e) {
+    console.warn("[seo-prerender] failed to post validation report", e);
+  }
+}
+
 /**
  * Vite plugin: after build, generate per-route index.html files with
  * fully-resolved <title>, meta tags, canonical, OG/Twitter and JSON-LD,
@@ -212,6 +280,22 @@ export function seoPrerender(): Plugin {
         await pingSearchEngines(PRERENDER_ROUTES.map((r) => r.path));
       } catch (e) {
         console.warn("[seo-prerender] sitemap rebuild failed", e);
+      }
+
+      // Build-time JSON-LD / metadata validation report
+      try {
+        const report = runValidation();
+        const errors = report.issues.filter((i) => i.level === "error").length;
+        const warnings = report.issues.filter((i) => i.level === "warn").length;
+        await fs.writeFile(
+          path.resolve(outDir, "seo-validation-report.json"),
+          JSON.stringify({ generatedAt: new Date().toISOString(), ...report }, null, 2),
+          "utf8",
+        );
+        console.log(`[seo-prerender] validation: ${errors} error(s), ${warnings} warning(s)`);
+        await postValidationToSupabase(report);
+      } catch (e) {
+        console.warn("[seo-prerender] validation failed", e);
       }
     },
   };
