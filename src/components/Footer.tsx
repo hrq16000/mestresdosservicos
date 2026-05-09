@@ -55,6 +55,7 @@ const Footer = () => {
     { href: "/marido-de-aluguel", label: "Marido de Aluguel" },
     { href: "/informatica", label: "TI & Informática" },
     { href: "/cftv", label: "CFTV & Segurança" },
+    { href: "/comunidade", label: "Faça parte da comunidade" },
     { href: "/contato", label: "Agendar Serviço" },
   ];
 
@@ -200,7 +201,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3 text-sm">
                 <MapPin className="h-4 w-4 text-secondary mt-0.5" />
-                <span>Curitiba e Região Metropolitana</span>
+                <span>Curitiba, RM e parceiros em todo o Brasil</span>
               </li>
               <li className="flex items-center gap-3 text-sm">
                 <Clock className="h-4 w-4 text-secondary" />
