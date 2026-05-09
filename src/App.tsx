@@ -221,6 +221,38 @@ import InformaticaPinhais from "./pages/servicos/InformaticaPinhais";
 import InformaticaAraucaria from "./pages/servicos/InformaticaAraucaria";
 import InformaticaCampoLargo from "./pages/servicos/InformaticaCampoLargo";
 
+// Service + Location Pages - Eletricista, Encanador, Pintor, Marido, CFTV
+import EletricistaCuritiba from "./pages/servicos/EletricistaCuritiba";
+import EletricistaSaoJose from "./pages/servicos/EletricistaSaoJose";
+import EletricistaPinhais from "./pages/servicos/EletricistaPinhais";
+import EletricistaColombo from "./pages/servicos/EletricistaColombo";
+import EletricistaAraucaria from "./pages/servicos/EletricsistaAraucaria";
+import EletricistaCampoLargo from "./pages/servicos/EletricistaCampoLargo";
+import EncanadorCuritiba from "./pages/servicos/EncanadorCuritiba";
+import EncanadorSaoJose from "./pages/servicos/EncanadorSaoJose";
+import EncanadorPinhais from "./pages/servicos/EncanadorPinhais";
+import EncanadorColombo from "./pages/servicos/EncanadorColombo";
+import EncanadorAraucaria from "./pages/servicos/EncanadorAraucaria";
+import EncanadorCampoLargo from "./pages/servicos/EncanadorCampoLargo";
+import PintorCuritiba from "./pages/servicos/PintorCuritiba";
+import PintorSaoJose from "./pages/servicos/PintorSaoJose";
+import PintorPinhais from "./pages/servicos/PintorPinhais";
+import PintorColombo from "./pages/servicos/PintorColombo";
+import PintorAraucaria from "./pages/servicos/PintorAraucaria";
+import PintorCampoLargo from "./pages/servicos/PintorCampoLargo";
+import MaridoAluguelCuritiba from "./pages/servicos/MaridoAluguelCuritiba";
+import MaridoAluguelSaoJose from "./pages/servicos/MaridoAluguelSaoJose";
+import MaridoAluguelPinhais from "./pages/servicos/MaridoAluguelPinhais";
+import MaridoAluguelColombo from "./pages/servicos/MaridoAluguelColombo";
+import MaridoAluguelAraucaria from "./pages/servicos/MaridoAluguelAraucaria";
+import MaridoAluguelCampoLargo from "./pages/servicos/MaridoAluguelCampoLargo";
+import CFTVCuritibaPage from "./pages/servicos/CFTVCuritiba";
+import CFTVSaoJose from "./pages/servicos/CFTVSaoJose";
+import CFTVPinhais from "./pages/servicos/CFTVPinhais";
+import CFTVColombo from "./pages/servicos/CFTVColombo";
+import CFTVAraucariaPage from "./pages/servicos/CFTVAraucaria";
+import CFTVCampoLargoPage from "./pages/servicos/CFTVCampoLargo";
+
 // Equipment Pages - Main
 import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
 import ConsertoMaquinaLavar from "./pages/equipamentos/ConsertoMaquinaLavar";
@@ -444,6 +476,46 @@ const App = () => (
             <Route path="/informatica-pinhais" element={<InformaticaPinhais />} />
             <Route path="/informatica-araucaria" element={<InformaticaAraucaria />} />
             <Route path="/informatica-campo-largo" element={<InformaticaCampoLargo />} />
+
+            {/* Eletricista por cidade */}
+            <Route path="/eletricista-curitiba" element={<EletricistaCuritiba />} />
+            <Route path="/eletricista-sao-jose-dos-pinhais" element={<EletricistaSaoJose />} />
+            <Route path="/eletricista-pinhais" element={<EletricistaPinhais />} />
+            <Route path="/eletricista-colombo" element={<EletricistaColombo />} />
+            <Route path="/eletricista-araucaria" element={<EletricistaAraucaria />} />
+            <Route path="/eletricista-campo-largo" element={<EletricistaCampoLargo />} />
+
+            {/* Encanador por cidade */}
+            <Route path="/encanador-curitiba" element={<EncanadorCuritiba />} />
+            <Route path="/encanador-sao-jose-dos-pinhais" element={<EncanadorSaoJose />} />
+            <Route path="/encanador-pinhais" element={<EncanadorPinhais />} />
+            <Route path="/encanador-colombo" element={<EncanadorColombo />} />
+            <Route path="/encanador-araucaria" element={<EncanadorAraucaria />} />
+            <Route path="/encanador-campo-largo" element={<EncanadorCampoLargo />} />
+
+            {/* Pintor por cidade */}
+            <Route path="/pintor-curitiba" element={<PintorCuritiba />} />
+            <Route path="/pintor-sao-jose-dos-pinhais" element={<PintorSaoJose />} />
+            <Route path="/pintor-pinhais" element={<PintorPinhais />} />
+            <Route path="/pintor-colombo" element={<PintorColombo />} />
+            <Route path="/pintor-araucaria" element={<PintorAraucaria />} />
+            <Route path="/pintor-campo-largo" element={<PintorCampoLargo />} />
+
+            {/* Marido de Aluguel por cidade */}
+            <Route path="/marido-de-aluguel-curitiba" element={<MaridoAluguelCuritiba />} />
+            <Route path="/marido-de-aluguel-sao-jose-dos-pinhais" element={<MaridoAluguelSaoJose />} />
+            <Route path="/marido-de-aluguel-pinhais" element={<MaridoAluguelPinhais />} />
+            <Route path="/marido-de-aluguel-colombo" element={<MaridoAluguelColombo />} />
+            <Route path="/marido-de-aluguel-araucaria" element={<MaridoAluguelAraucaria />} />
+            <Route path="/marido-de-aluguel-campo-largo" element={<MaridoAluguelCampoLargo />} />
+
+            {/* CFTV por cidade */}
+            <Route path="/cftv-curitiba" element={<CFTVCuritibaPage />} />
+            <Route path="/cftv-sao-jose-dos-pinhais" element={<CFTVSaoJose />} />
+            <Route path="/cftv-pinhais" element={<CFTVPinhais />} />
+            <Route path="/cftv-colombo" element={<CFTVColombo />} />
+            <Route path="/cftv-araucaria" element={<CFTVAraucariaPage />} />
+            <Route path="/cftv-campo-largo" element={<CFTVCampoLargoPage />} />
             
             {/* Equipment Routes - Main */}
             <Route path="/conserto-geladeira" element={<ConsertoGeladeira />} />

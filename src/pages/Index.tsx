@@ -16,6 +16,7 @@ const WhyChooseUs = lazy(() => import("@/components/WhyChooseUs"));
 const HomeFAQ = lazy(() => import("@/components/HomeFAQ"));
 const PriceSection = lazy(() => import("@/components/PriceSection"));
 const LocationsSection = lazy(() => import("@/components/LocationsSection"));
+const TopServicesByCitySection = lazy(() => import("@/components/TopServicesByCitySection"));
 const SocialProofNotifications = lazy(() => import("@/components/SocialProofNotifications"));
 const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup"));
 
@@ -233,6 +234,7 @@ const Index = () => {
             <HomeFAQ />
             <PriceSection />
             <LocationsSection />
+            <TopServicesByCitySection />
           </Suspense>
         </main>
         <Footer />
