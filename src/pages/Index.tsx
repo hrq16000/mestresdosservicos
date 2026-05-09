@@ -14,6 +14,7 @@ import TrustBadges from "@/components/TrustBadges";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import Testimonials from "@/components/Testimonials";
 import HomeFAQ from "@/components/HomeFAQ";
+import NearYouBanner from "@/components/NearYouBanner";
 
 const Index = () => {
   const localBusinessSchema = {
@@ -218,6 +219,7 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           <Hero />
+          <NearYouBanner />
           <ScarcityBanner />
           <TrustBadges />
           <ServicesSection />
