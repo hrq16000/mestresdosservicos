@@ -3,7 +3,7 @@ import { tecnicosCategories } from "@/data/tecnicosCategories";
 import ConstructionPageTemplate, { HubConfig } from "@/components/ConstructionPageTemplate";
 import NotFound from "./NotFound";
 import { constructionBairros } from "@/data/constructionBairros";
-import { MapPin } from "lucide-react";
+import { MapPin, Award, ShieldCheck, GraduationCap } from "lucide-react";
 
 const hub: HubConfig = {
   name: "Técnicos",
@@ -19,6 +19,33 @@ const TecnicosCategoria = () => {
   if (!cat) return <NotFound />;
   const cwb = constructionBairros.filter((b) => b.cidade === "Curitiba");
   const sjp = constructionBairros.filter((b) => b.cidade === "São José dos Pinhais");
+
+  const certs = [
+    { icon: ShieldCheck, label: "NR-10 / NR-35 quando aplicável" },
+    { icon: GraduationCap, label: "Profissionais com formação técnica (SENAI / cursos livres)" },
+    { icon: Award, label: "Garantia escrita de 90 dias em peça e mão de obra" },
+  ];
+
+  const especialidadesSection = (
+    <section className="py-12 bg-background border-t border-border/40">
+      <div className="container max-w-5xl">
+        <h2 className="font-display text-xl md:text-2xl font-bold mb-6 text-center">
+          Especialidades e certificações de {cat.serviceName}
+        </h2>
+        <div className="grid md:grid-cols-3 gap-4">
+          {certs.map((c, i) => {
+            const Icon = c.icon;
+            return (
+              <div key={i} className="bg-muted/40 border border-border/50 rounded-2xl p-4 flex items-start gap-3">
+                <Icon className="h-5 w-5 text-primary mt-0.5" />
+                <span className="text-sm text-foreground">{c.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 
   const bairrosSection = (
     <section className="py-12 bg-muted/40 border-t border-border/40">
@@ -58,7 +85,8 @@ const TecnicosCategoria = () => {
       heroImage={cat.heroImage} galleryImages={cat.galleryImages}
       services={cat.services} faqs={cat.faqs}
       serviceName={cat.serviceName} metaDescription={cat.metaDescription}
-      currentSlug={cat.slug} hub={hub} extraSection={bairrosSection}
+      currentSlug={cat.slug} hub={hub}
+      extraSection={<>{especialidadesSection}{bairrosSection}</>}
     />
   );
 };
