@@ -7,7 +7,7 @@ import {
   MapPin,
   ShieldCheck,
   Sparkles,
-  HandshakeIcon as Handshake,
+  Handshake,
   Loader2,
   Locate,
   CheckCircle2,
