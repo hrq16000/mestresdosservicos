@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2 } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2, MapPin } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -17,7 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { getUserLocation } from "@/lib/userLocation";
+import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
 import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 
@@ -94,6 +94,8 @@ const WhatsAppQuizDialog = ({
   const [uploading, setUploading] = useState(false);
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
   const [customCity, setCustomCity] = useState("");
+  const [address, setAddress] = useState("");
+  const [geoLoading, setGeoLoading] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -118,8 +120,15 @@ const WhatsAppQuizDialog = ({
       if (s.neighborhood && !defaultNeighborhood) setNeighborhood(s.neighborhood);
       if (s.name) setName(s.name);
       if (s.phone) setPhone(s.phone);
+      if (s.address) setAddress(s.address);
       if (typeof s.step === "number") setStep(s.step);
     } catch {}
+    // 3) Tenta IP em background se ainda não temos cidade
+    if (!saved && !defaultCity) {
+      detectByIP().then((r) => {
+        if (r?.city) setCity((c) => c || r.city);
+      }).catch(() => {});
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -129,10 +138,10 @@ const WhatsAppQuizDialog = ({
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, name, phone, step })
+        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step })
       );
     } catch {}
-  }, [open, service, problem, urgency, propertyType, city, neighborhood, name, phone, step]);
+  }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step]);
 
   // refs para focar no primeiro campo pendente
   const refs = {
@@ -260,10 +269,11 @@ const WhatsAppQuizDialog = ({
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
       locationLine(finalCity, neighborhood),
+      address ? `*Endereço:* ${address}` : "",
       "",
       `*Nome:* ${name}`,
       `*Telefone:* ${phone}`,
-    ];
+    ].filter(Boolean) as string[];
     if (photos.length > 0) {
       lines.push("", `*Fotos anexadas (${photos.length}):*`);
       photos.forEach((p, i) => lines.push(`${i + 1}. ${p.url}`));
