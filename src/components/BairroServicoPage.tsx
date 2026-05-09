@@ -166,7 +166,7 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">O que fazemos no {data.bairro}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {c.itens.map((item) => (
-                <div key={item} className="flex items-start gap-3 p-4 bg-muted/50 rounded-xl border">
+                <div key={item} className="flex items-start gap-3 p-4 bg-muted/50 rounded-xl border card-lift">
                   <Check className="h-5 w-5 text-secondary shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </div>
@@ -178,17 +178,17 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
         <section className="py-12 bg-muted/30">
           <div className="container max-w-4xl">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-card p-5 rounded-xl border text-center">
+              <div className="bg-card p-5 rounded-xl border text-center card-lift">
                 <Clock className="h-8 w-8 text-secondary mx-auto mb-2" />
                 <h3 className="font-semibold">Atendimento rápido</h3>
                 <p className="text-sm text-muted-foreground">Profissional no {data.bairro} em até 90 minutos</p>
               </div>
-              <div className="bg-card p-5 rounded-xl border text-center">
+              <div className="bg-card p-5 rounded-xl border text-center card-lift">
                 <Shield className="h-8 w-8 text-secondary mx-auto mb-2" />
                 <h3 className="font-semibold">Garantia escrita</h3>
                 <p className="text-sm text-muted-foreground">90 dias em mão de obra, conforme CDC</p>
               </div>
-              <div className="bg-card p-5 rounded-xl border text-center">
+              <div className="bg-card p-5 rounded-xl border text-center card-lift">
                 <Star className="h-8 w-8 text-secondary mx-auto mb-2" />
                 <h3 className="font-semibold">4,9/5 estrelas</h3>
                 <p className="text-sm text-muted-foreground">+500 avaliações em Curitiba e região</p>
