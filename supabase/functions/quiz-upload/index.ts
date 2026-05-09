@@ -60,17 +60,9 @@ Deno.serve(async (req) => {
       })
     }
 
-    const { data: signed, error: signErr } = await admin.storage
-      .from('quiz-photos')
-      .createSignedUrl(path, SIGNED_URL_TTL)
-    if (signErr || !signed) {
-      return new Response(JSON.stringify({ error: signErr?.message || 'Sign failed' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
-    }
-
-    return new Response(JSON.stringify({ url: signed.signedUrl, path, expires_in: SIGNED_URL_TTL }), {
+    // URL pública permanente (bucket é público; path tem UUID aleatório).
+    const { data: pub } = admin.storage.from('quiz-photos').getPublicUrl(path)
+    return new Response(JSON.stringify({ url: pub.publicUrl, path }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
