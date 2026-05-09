@@ -14,6 +14,42 @@ export type Database = {
   }
   public: {
     Tables: {
+      construction_reviews: {
+        Row: {
+          author_name: string
+          bairro_slug: string | null
+          categoria_slug: string
+          cidade: string | null
+          created_at: string
+          id: string
+          is_published: boolean
+          rating: number
+          review_text: string
+        }
+        Insert: {
+          author_name: string
+          bairro_slug?: string | null
+          categoria_slug: string
+          cidade?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating: number
+          review_text: string
+        }
+        Update: {
+          author_name?: string
+          bairro_slug?: string | null
+          categoria_slug?: string
+          cidade?: string | null
+          created_at?: string
+          id?: string
+          is_published?: boolean
+          rating?: number
+          review_text?: string
+        }
+        Relationships: []
+      }
       terms_acceptance: {
         Row: {
           accepted_at: string
