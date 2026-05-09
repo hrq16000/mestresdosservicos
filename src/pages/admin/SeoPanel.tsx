@@ -894,6 +894,24 @@ const SeoPanel = () => {
                         Comparado com {new Date(prev.created_at).toLocaleString("pt-BR")}
                       </div>
                     )}
+                    {latest && (
+                      <div className="space-y-1 mt-2">
+                        <div className="text-xs font-semibold uppercase text-muted-foreground">Sugestões automáticas</div>
+                        {lhSuggestions(latest).map((s, i) => (
+                          <div
+                            key={i}
+                            className={`text-xs flex items-start gap-2 border rounded p-2 ${
+                              s.level === "ok" ? "border-green-200 bg-green-50/50" :
+                              s.level === "warn" ? "border-amber-200 bg-amber-50/50" :
+                              "border-destructive/40 bg-destructive/5"
+                            }`}
+                          >
+                            <Badge variant={s.level === "bad" ? "destructive" : s.level === "warn" ? "outline" : "secondary"} className="shrink-0">{s.metric}</Badge>
+                            <span>{s.tip}</span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="border rounded-md p-3 space-y-2">
@@ -908,7 +926,36 @@ const SeoPanel = () => {
                     ))}
                   </div>
 
+                  <div className="border rounded-md p-3 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs font-semibold uppercase text-muted-foreground">Links e recursos</div>
+                      <Button size="sm" variant="outline" onClick={() => checkResources(inspectPath)} disabled={resourceCheck.busy}>
+                        <Play className="h-3 w-3 mr-1" />{resourceCheck.busy ? "Verificando..." : "Verificar agora"}
+                      </Button>
+                    </div>
+                    {resourceCheck.results.length === 0 && (
+                      <p className="text-xs text-muted-foreground">Verifica a página e as imagens (OG + schema) e mostra falhas/quebras.</p>
+                    )}
+                    {resourceCheck.results.map((r, i) => (
+                      <div key={i} className="text-xs flex items-center gap-2 border-b py-1">
+                        {r.ok === true ? <CheckCircle2 className="h-3 w-3 text-green-600 shrink-0" /> :
+                          r.ok === false ? <FileWarning className="h-3 w-3 text-destructive shrink-0" /> :
+                          <AlertCircle className="h-3 w-3 text-amber-500 shrink-0" />}
+                        <span className="text-muted-foreground">{r.type}</span>
+                        <code className="truncate flex-1">{r.url}</code>
+                        {r.status && <span className="text-muted-foreground">{r.status}</span>}
+                        {r.error && <span className="text-destructive">{r.error}</span>}
+                      </div>
+                    ))}
+                  </div>
+
                   <div className="flex flex-wrap gap-2">
+                    <Button size="sm" variant="outline" onClick={() => exportInspectorCsv(inspectPath)}>
+                      <Download className="h-3 w-3 mr-1" />Exportar CSV
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={() => exportInspectorPdf(inspectPath)}>
+                      <Download className="h-3 w-3 mr-1" />Exportar PDF
+                    </Button>
                     <Button asChild size="sm" variant="outline">
                       <a href={`https://search.google.com/test/rich-results?url=${encodeURIComponent(fullUrl)}`} target="_blank" rel="noreferrer">
                         Rich Results Test <ExternalLink className="h-3 w-3 ml-1" />
