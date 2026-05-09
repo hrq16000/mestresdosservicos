@@ -1,0 +1,289 @@
+import { useEffect, useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Download, Trash2, RefreshCw } from "lucide-react";
+
+type Ev = {
+  event: string;
+  event_category?: string;
+  event_label?: string;
+  city?: string;
+  neighborhood?: string;
+  service?: string;
+  surface?: string;
+  page_path?: string;
+  timestamp: number;
+};
+
+const COVERED = new Set([
+  "curitiba",
+  "são josé dos pinhais",
+  "sao jose dos pinhais",
+  "pinhais",
+  "colombo",
+  "araucária",
+  "araucaria",
+  "campo largo",
+]);
+
+const norm = (s?: string) => (s || "").trim().toLowerCase();
+const isCovered = (city?: string) => COVERED.has(norm(city));
+
+const loadEvents = (): Ev[] => {
+  try {
+    const raw = localStorage.getItem("mds_events");
+    if (!raw) return [];
+    return JSON.parse(raw) as Ev[];
+  } catch {
+    return [];
+  }
+};
+
+const groupBy = (events: Ev[], key: (e: Ev) => string) => {
+  const map = new Map<string, number>();
+  for (const e of events) {
+    const k = key(e) || "(não informado)";
+    map.set(k, (map.get(k) || 0) + 1);
+  }
+  return [...map.entries()].sort((a, b) => b[1] - a[1]);
+};
+
+const Bar = ({ value, max }: { value: number; max: number }) => (
+  <div className="h-2 bg-muted rounded overflow-hidden">
+    <div
+      className="h-full bg-primary"
+      style={{ width: `${max ? (value / max) * 100 : 0}%` }}
+    />
+  </div>
+);
+
+const Table = ({
+  rows,
+  headLabel,
+}: {
+  rows: [string, number][];
+  headLabel: string;
+}) => {
+  const max = rows[0]?.[1] || 0;
+  const total = rows.reduce((s, [, v]) => s + v, 0);
+  return (
+    <div className="space-y-2">
+      <div className="flex justify-between text-xs text-muted-foreground">
+        <span>{headLabel}</span>
+        <span>Total: {total}</span>
+      </div>
+      {rows.length === 0 && (
+        <p className="text-sm text-muted-foreground py-4 text-center">
+          Sem dados ainda. Eventos aparecerão conforme os usuários interagirem.
+        </p>
+      )}
+      {rows.map(([label, value]) => (
+        <div key={label} className="space-y-1">
+          <div className="flex justify-between text-sm">
+            <span className="font-medium">{label}</span>
+            <span className="tabular-nums text-muted-foreground">{value}</span>
+          </div>
+          <Bar value={value} max={max} />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const ConversoesPanel = () => {
+  const [events, setEvents] = useState<Ev[]>([]);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    setEvents(loadEvents());
+  }, [tick]);
+
+  const wa = useMemo(
+    () =>
+      events.filter((e) =>
+        ["whatsapp_click", "whatsapp_quiz_open", "whatsapp_quiz_submit"].includes(
+          e.event
+        )
+      ),
+    [events]
+  );
+
+  const opens = wa.filter((e) => e.event === "whatsapp_quiz_open");
+  const submits = wa.filter((e) => e.event === "whatsapp_quiz_submit");
+
+  const byService = groupBy(wa, (e) => e.service || "");
+  const opensByService = groupBy(opens, (e) => e.service || "");
+  const submitsByService = groupBy(submits, (e) => e.service || "");
+  const byCity = groupBy(wa, (e) => e.city || "");
+  const byNeighborhood = groupBy(
+    wa.filter((e) => e.neighborhood),
+    (e) => `${e.neighborhood} — ${e.city || "?"}`
+  );
+
+  const coveredCount = wa.filter((e) => isCovered(e.city)).length;
+  const partnerCount = wa.filter((e) => e.city && !isCovered(e.city)).length;
+
+  const exportCSV = () => {
+    const head = "timestamp,event,service,city,neighborhood,surface,label,page\n";
+    const rows = events
+      .map((e) =>
+        [
+          new Date(e.timestamp).toISOString(),
+          e.event,
+          e.service || "",
+          e.city || "",
+          e.neighborhood || "",
+          e.surface || "",
+          e.event_label || "",
+          e.page_path || "",
+        ]
+          .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+          .join(",")
+      )
+      .join("\n");
+    const blob = new Blob([head + rows], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `mds-eventos-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const clearAll = () => {
+    if (!confirm("Limpar todos os eventos locais?")) return;
+    localStorage.removeItem("mds_events");
+    setTick((t) => t + 1);
+  };
+
+  return (
+    <div className="container py-8 space-y-6">
+      <Helmet>
+        <title>Conversões | Admin — Mestre dos Serviços</title>
+        <meta name="robots" content="noindex,nofollow" />
+      </Helmet>
+
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold">Conversões</h1>
+          <p className="text-sm text-muted-foreground">
+            Eventos GA4/GTM rastreados localmente neste dispositivo. Para
+            relatórios consolidados, consulte o GA4.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={() => setTick((t) => t + 1)}>
+            <RefreshCw className="h-4 w-4 mr-1" /> Atualizar
+          </Button>
+          <Button variant="outline" size="sm" onClick={exportCSV}>
+            <Download className="h-4 w-4 mr-1" /> Exportar CSV
+          </Button>
+          <Button variant="destructive" size="sm" onClick={clearAll}>
+            <Trash2 className="h-4 w-4 mr-1" /> Limpar
+          </Button>
+        </div>
+      </header>
+
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        {[
+          ["Cliques WhatsApp", wa.length],
+          ["Quiz aberto", opens.length],
+          ["Quiz enviado", submits.length],
+          [
+            "Conversão (envio/abertura)",
+            opens.length ? `${Math.round((submits.length / opens.length) * 100)}%` : "—",
+          ],
+        ].map(([label, value]) => (
+          <Card key={String(label)}>
+            <CardContent className="p-4">
+              <p className="text-xs text-muted-foreground">{label}</p>
+              <p className="text-2xl font-bold tabular-nums">{value}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-2 md:grid-cols-2 gap-3">
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground">Curitiba & RM (cobertura direta)</p>
+            <p className="text-2xl font-bold tabular-nums">{coveredCount}</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="p-4">
+            <p className="text-xs text-muted-foreground">Outras cidades (parceiros)</p>
+            <p className="text-2xl font-bold tabular-nums">{partnerCount}</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Tabs defaultValue="service">
+        <TabsList>
+          <TabsTrigger value="service">Por serviço</TabsTrigger>
+          <TabsTrigger value="city">Por cidade</TabsTrigger>
+          <TabsTrigger value="neighborhood">Por bairro</TabsTrigger>
+          <TabsTrigger value="funnel">Funil</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="service">
+          <Card>
+            <CardHeader>
+              <CardTitle>Conversões por serviço</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table rows={byService} headLabel="Serviço" />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="city">
+          <Card>
+            <CardHeader>
+              <CardTitle>Conversões por cidade</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table rows={byCity} headLabel="Cidade" />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="neighborhood">
+          <Card>
+            <CardHeader>
+              <CardTitle>Conversões por bairro</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Table rows={byNeighborhood} headLabel="Bairro" />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="funnel">
+          <div className="grid md:grid-cols-2 gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>Quiz aberto por serviço</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table rows={opensByService} headLabel="Serviço" />
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Quiz enviado por serviço</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table rows={submitsByService} headLabel="Serviço" />
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+};
+
+export default ConversoesPanel;
