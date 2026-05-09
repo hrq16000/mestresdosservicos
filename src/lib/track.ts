@@ -69,3 +69,9 @@ export const trackQuizOpen = (extra: Omit<TrackParams, "event"> = {}) =>
 
 export const trackQuizSubmit = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "whatsapp_quiz_submit", category: "conversion", ...extra });
+
+export const trackCommunity = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "community_join_click", category: "conversion", ...extra });
+
+export const trackPartner = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "partner_apply_submit", category: "conversion", ...extra });

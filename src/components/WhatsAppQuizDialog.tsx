@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2, MapPin } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -92,10 +92,12 @@ const WhatsAppQuizDialog = ({
   const [accepted, setAccepted] = useState(false);
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [failedUploads, setFailedUploads] = useState<{ file: File; error: string }[]>([]);
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
   const [customCity, setCustomCity] = useState("");
   const [address, setAddress] = useState("");
   const [geoLoading, setGeoLoading] = useState(false);
+  const [addressConfirmed, setAddressConfirmed] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -167,6 +169,8 @@ const WhatsAppQuizDialog = ({
     name: name.trim().length >= 2,
     phone: phone.trim().length >= 8,
     accepted: accepted,
+    addressConfirmed: !address.trim() || addressConfirmed,
+    photosOk: failedUploads.length === 0 && !uploading,
   };
 
   // classe de borda baseada no estado (só mostra após tentar avançar)
@@ -225,10 +229,42 @@ const WhatsAppQuizDialog = ({
     setPhone("");
     setAccepted(false);
     setPhotos([]);
+    setFailedUploads([]);
     setAttempted({});
     setCustomCity("");
     setAddress("");
+    setAddressConfirmed(false);
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  };
+
+  // Upload de UMA foto, com 1 retry automático.
+  type UploadResult = { ok: true; url: string } | { ok: false; error: string };
+  const uploadOne = async (file: File): Promise<UploadResult> => {
+    const attempt = async () => {
+      const fd = new FormData();
+      fd.append("file", file);
+      const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
+      if (error) throw new Error(error.message || "Falha na função quiz-upload");
+      if (!data?.url) throw new Error("Resposta sem URL pública");
+      return data.url as string;
+    };
+    try {
+      const url = await attempt();
+      const r: UploadResult = { ok: true, url };
+      return r;
+    } catch (e1: any) {
+      // retry 1x
+      try {
+        await new Promise((r) => setTimeout(r, 600));
+        const url = await attempt();
+        const r: UploadResult = { ok: true, url };
+        return r;
+      } catch (e2: any) {
+        const msg = e2?.message || e1?.message || "Erro desconhecido";
+        const r: UploadResult = { ok: false, error: msg };
+        return r;
+      }
+    }
   };
 
   const handlePhotos = async (files: FileList | null) => {
@@ -237,25 +273,51 @@ const WhatsAppQuizDialog = ({
     try {
       const list = Array.from(files).slice(0, 5 - photos.length);
       const uploaded: { url: string; name: string }[] = [];
+      const failed: { file: File; error: string }[] = [];
       for (const file of list) {
         if (file.size > 10 * 1024 * 1024) {
+          failed.push({ file, error: "Arquivo maior que 10MB" });
           toast.error(`${file.name}: arquivo maior que 10MB`);
           continue;
         }
-        const fd = new FormData();
-        fd.append("file", file);
-        const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
-        if (error || !data?.url) {
-          toast.error(`Falha no upload: ${file.name}`);
-          continue;
+        const r = await uploadOne(file);
+        if (r.ok === true) {
+          uploaded.push({ url: r.url, name: file.name });
+        } else {
+          failed.push({ file, error: r.error });
+          toast.error(`Falha no upload de ${file.name}: ${r.error}`);
         }
-        uploaded.push({ url: data.url as string, name: file.name });
       }
-      setPhotos((p) => [...p, ...uploaded]);
-      if (uploaded.length > 0) toast.success(`${uploaded.length} foto(s) anexadas`);
+      if (uploaded.length > 0) {
+        setPhotos((p) => [...p, ...uploaded]);
+        toast.success(`${uploaded.length} foto(s) anexadas`);
+      }
+      if (failed.length > 0) setFailedUploads((f) => [...f, ...failed]);
     } finally {
       setUploading(false);
     }
+  };
+
+  const retryFailed = async () => {
+    if (failedUploads.length === 0) return;
+    setUploading(true);
+    const stillFailed: { file: File; error: string }[] = [];
+    const ok: { url: string; name: string }[] = [];
+    for (const item of failedUploads) {
+      const r = await uploadOne(item.file);
+      if (r.ok === true) {
+        ok.push({ url: r.url, name: item.file.name });
+      } else {
+        stillFailed.push({ file: item.file, error: r.error });
+        toast.error(`${item.file.name}: ${r.error}`);
+      }
+    }
+    if (ok.length > 0) {
+      setPhotos((p) => [...p, ...ok]);
+      toast.success(`${ok.length} foto(s) reenviadas com sucesso`);
+    }
+    setFailedUploads(stillFailed);
+    setUploading(false);
   };
 
   const buildMessage = () => {
@@ -289,6 +351,17 @@ const WhatsAppQuizDialog = ({
 
   const handleSubmit = async () => {
     setAttempted((a) => ({ ...a, 3: true }));
+    if (!valid.photosOk) {
+      toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
+      return;
+    }
+    if (!valid.addressConfirmed) {
+      toast.error("Confirme o endereço completo antes de enviar.");
+      const el = document.getElementById("endereco");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus();
+      return;
+    }
     if (focusFirstInvalid(["name", "phone", "accepted"])) return;
     const finalCity = city === "Outra" ? customCity.trim() : city;
     trackWhatsApp({
@@ -340,7 +413,7 @@ const WhatsAppQuizDialog = ({
   // botões ficam sempre clicáveis para acionar mensagens de validação
   const allValid1 = valid.service && valid.problem;
   const allValid2 = valid.urgency && valid.propertyType && valid.city && valid.neighborhood;
-  const allValid3 = valid.name && valid.phone && valid.accepted;
+  const allValid3 = valid.name && valid.phone && valid.accepted && valid.addressConfirmed && valid.photosOk;
 
   const TOTAL_STEPS = 3;
   const stepCompletion = step === 1 ? (allValid1 ? 1 : 0) : step === 2 ? (allValid2 ? 1 : 0) : (allValid3 ? 1 : 0);
@@ -491,11 +564,30 @@ const WhatsAppQuizDialog = ({
                   className="h-8 gap-1.5 text-xs"
                   disabled={geoLoading}
                   onClick={async () => {
+                    setGeoLoading(true);
+                    // Fallback IP/operadora — usado se GPS falhar ou indisponível.
+                    const ipFallback = async () => {
+                      try {
+                        const r = await fetch("https://ipapi.co/json/", { cache: "no-store" });
+                        if (!r.ok) return false;
+                        const d = await r.json();
+                        if (!d?.city) return false;
+                        if (CITIES.includes(d.city)) setCity(d.city);
+                        else { setCity("Outra"); setCustomCity(d.city); }
+                        toast.message(
+                          `Cidade aproximada por IP: ${d.city}. Escolha o endereço exato abaixo.`
+                        );
+                        return true;
+                      } catch {
+                        return false;
+                      }
+                    };
                     if (!navigator.geolocation) {
-                      toast.error("Seu navegador não suporta geolocalização. Preencha manualmente.");
+                      const ok = await ipFallback();
+                      if (!ok) toast.error("Sem GPS e sem IP — preencha manualmente.");
+                      setGeoLoading(false);
                       return;
                     }
-                    setGeoLoading(true);
                     try {
                       const pos = await new Promise<GeolocationPosition>((res, rej) =>
                         navigator.geolocation.getCurrentPosition(res, rej, {
@@ -505,6 +597,7 @@ const WhatsAppQuizDialog = ({
                         })
                       );
                       const { latitude, longitude } = pos.coords;
+                      const accuracy = pos.coords.accuracy || 0;
                       const r = await fetch(
                         `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=pt-BR&zoom=18`,
                         { headers: { Accept: "application/json" } }
@@ -528,14 +621,22 @@ const WhatsAppQuizDialog = ({
                       }
                       if (detectedNeighborhood) setNeighborhood(detectedNeighborhood);
                       if (fullAddr) setAddress(fullAddr);
+                      setAddressConfirmed(false);
                       setUserLocation({
                         city: detectedCity || city,
                         neighborhood: detectedNeighborhood || neighborhood,
                         source: "gps",
                       });
-                      toast.success("Endereço detectado — confira e ajuste se precisar.");
+                      if (accuracy > 200) {
+                        toast.warning(
+                          `Precisão baixa (~${Math.round(accuracy)}m). Escolha o endereço exato abaixo.`
+                        );
+                      } else {
+                        toast.success("Endereço detectado — confira e confirme abaixo.");
+                      }
                     } catch {
-                      toast.error("Não foi possível obter sua localização. Preencha manualmente.");
+                      const ok = await ipFallback();
+                      if (!ok) toast.error("GPS e IP falharam — preencha manualmente.");
                     } finally {
                       setGeoLoading(false);
                     }
@@ -552,13 +653,31 @@ const WhatsAppQuizDialog = ({
               <Input
                 id="endereco"
                 value={address}
-                onChange={(e) => setAddress(e.target.value)}
+                onChange={(e) => {
+                  setAddress(e.target.value);
+                  setAddressConfirmed(false);
+                }}
                 placeholder="Ex: Rua das Flores, 123 — apto 402"
               />
               <p className="text-[11px] text-muted-foreground mt-1">
                 Detectamos por GPS quando você permite. Confirme antes de enviar — assim
                 acionamos o prestador mais próximo.
               </p>
+              {address.trim().length > 0 && (
+                <div className={`mt-2 rounded-lg border p-2.5 flex items-start gap-2 text-xs ${addressConfirmed ? "border-green-500/50 bg-green-500/5" : "border-amber-500/50 bg-amber-500/5"}`}>
+                  <CheckCircle2 className={`h-4 w-4 mt-0.5 ${addressConfirmed ? "text-green-600" : "text-amber-600"}`} />
+                  <Label className="flex-1 cursor-pointer leading-snug">
+                    <input
+                      type="checkbox"
+                      checked={addressConfirmed}
+                      onChange={(e) => setAddressConfirmed(e.target.checked)}
+                      className="mr-2 align-middle accent-primary h-3.5 w-3.5"
+                    />
+                    Confirmo que o endereço acima está completo e correto
+                    (rua, número e complemento se houver). Sem isso o envio fica bloqueado.
+                  </Label>
+                </div>
+              )}
             </div>
             <div>
               <Label className="mb-2 block flex items-center gap-2">
@@ -595,6 +714,51 @@ const WhatsAppQuizDialog = ({
               <p className="text-xs text-muted-foreground">
                 Acelera o orçamento. As fotos viram links na mensagem do WhatsApp.
               </p>
+              {failedUploads.length > 0 && (
+                <div className="mt-2 rounded-lg border border-red-500/50 bg-red-500/5 p-3 space-y-2">
+                  <div className="flex items-start gap-2 text-xs">
+                    <AlertTriangle className="h-4 w-4 text-red-600 mt-0.5 shrink-0" />
+                    <div className="flex-1">
+                      <p className="font-semibold text-red-700">
+                        {failedUploads.length} foto(s) falharam no upload
+                      </p>
+                      <ul className="text-red-700/80 list-disc pl-4 mt-1 space-y-0.5">
+                        {failedUploads.map((f, i) => (
+                          <li key={i} className="break-all">
+                            {f.file.name}: {f.error}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={retryFailed}
+                      disabled={uploading}
+                      className="gap-1.5 h-8"
+                    >
+                      {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCw className="h-3.5 w-3.5" />}
+                      Tentar novamente
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setFailedUploads([])}
+                      className="h-8"
+                    >
+                      Descartar
+                    </Button>
+                  </div>
+                  <p className="text-[11px] text-red-700/80">
+                    O envio fica bloqueado enquanto houver falhas — assim a prévia das fotos
+                    permanece consistente.
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         )}

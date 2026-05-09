@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Armchair, Users, MapPin } from "lucide-react";
 import LocationCard from "./LocationCard";
+import { trackCommunity } from "@/lib/track";
 
 const LocationsSection = () => {
   const locations = [
@@ -85,6 +86,7 @@ const LocationsSection = () => {
           </div>
           <Link
             to="/comunidade"
+            onClick={() => trackCommunity({ surface: "locations_section", label: "regions_cta" })}
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors w-full md:w-auto justify-center"
           >
             <Users className="h-4 w-4" /> Faça parte da comunidade
