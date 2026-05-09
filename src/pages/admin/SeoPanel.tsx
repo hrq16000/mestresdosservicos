@@ -355,6 +355,145 @@ const SeoPanel = () => {
     return m;
   }, [lhRuns]);
 
+  const lhSuggestions = (lh: LhRow): { metric: string; level: "ok" | "warn" | "bad"; tip: string }[] => {
+    const out: { metric: string; level: "ok" | "warn" | "bad"; tip: string }[] = [];
+    const lcp = Number(lh.lcp_ms ?? 0);
+    if (lcp) {
+      if (lcp <= 2500) out.push({ metric: "LCP", level: "ok", tip: `Bom (${Math.round(lcp)}ms ≤ 2500ms).` });
+      else if (lcp <= 4000) out.push({ metric: "LCP", level: "warn", tip: `Atenção (${Math.round(lcp)}ms). Pré-carregue a imagem do hero (rel=preload), use WebP/AVIF e width/height explícitos.` });
+      else out.push({ metric: "LCP", level: "bad", tip: `Crítico (${Math.round(lcp)}ms). Reduza tamanho da imagem hero, use fetchpriority="high", remova fontes web bloqueantes.` });
+    }
+    const inp = Number(lh.inp_ms ?? 0);
+    if (inp) {
+      if (inp <= 200) out.push({ metric: "INP", level: "ok", tip: `Bom (${Math.round(inp)}ms ≤ 200ms).` });
+      else if (inp <= 500) out.push({ metric: "INP", level: "warn", tip: `Atenção (${Math.round(inp)}ms). Quebre tarefas longas em setTimeout/requestIdleCallback, evite re-renders globais.` });
+      else out.push({ metric: "INP", level: "bad", tip: `Crítico (${Math.round(inp)}ms). Reduza JS de terceiros, use code-splitting e React.memo nos componentes pesados.` });
+    }
+    const cls = Number(lh.cls ?? 0);
+    if (cls != null) {
+      if (cls <= 0.1) out.push({ metric: "CLS", level: "ok", tip: `Bom (${cls.toFixed(3)} ≤ 0.1).` });
+      else if (cls <= 0.25) out.push({ metric: "CLS", level: "warn", tip: `Atenção (${cls.toFixed(3)}). Defina width/height em <img> e reserve espaço para anúncios/embeds.` });
+      else out.push({ metric: "CLS", level: "bad", tip: `Crítico (${cls.toFixed(3)}). Fontes web sem font-display:swap e imagens sem dimensão são as causas mais comuns.` });
+    }
+    const perf = Number(lh.performance_score ?? 0);
+    if (perf) {
+      if (perf >= 90) out.push({ metric: "Performance", level: "ok", tip: `Excelente (${Math.round(perf)}).` });
+      else if (perf >= 50) out.push({ metric: "Performance", level: "warn", tip: `Pode melhorar (${Math.round(perf)}). Comprima imagens, faça tree-shaking e ative HTTP/2.` });
+      else out.push({ metric: "Performance", level: "bad", tip: `Baixo (${Math.round(perf)}). Audite bundle, JS de terceiros e cache de imagens.` });
+    }
+    const seo = Number(lh.seo_score ?? 0);
+    if (seo) {
+      if (seo >= 95) out.push({ metric: "SEO", level: "ok", tip: `Excelente (${Math.round(seo)}).` });
+      else if (seo >= 80) out.push({ metric: "SEO", level: "warn", tip: `Verifique meta description, canonical e títulos.` });
+      else out.push({ metric: "SEO", level: "bad", tip: `Baixo. Confira robots, links internos, headings e descrições.` });
+    }
+    return out;
+  };
+
+  const exportInspectorCsv = (path: string) => {
+    const route = PRERENDER_ROUTES.find((r) => r.path === path);
+    if (!route) return;
+    const o = overrides[path];
+    const fullUrl = `${SITE}${path === "/" ? "" : path}`;
+    const lh = lhRuns.find((r) => r.url === fullUrl);
+    const rows: string[][] = [
+      ["campo", "valor"],
+      ["path", path],
+      ["url", fullUrl],
+      ["title", o?.title || route.title],
+      ["description", o?.description || route.description],
+      ["og_image", o?.og_image || route.ogImage || ""],
+      ["schemas", String(route.schemas?.length ?? 0)],
+      ["lh_performance", String(lh?.performance_score ?? "")],
+      ["lh_seo", String(lh?.seo_score ?? "")],
+      ["lh_lcp_ms", String(lh?.lcp_ms ?? "")],
+      ["lh_inp_ms", String(lh?.inp_ms ?? "")],
+      ["lh_cls", String(lh?.cls ?? "")],
+    ];
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const csv = rows.map((r) => r.map(esc).join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `seo-${path.replace(/\//g, "_") || "root"}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportInspectorPdf = (path: string) => {
+    const route = PRERENDER_ROUTES.find((r) => r.path === path);
+    if (!route) return;
+    const o = overrides[path];
+    const fullUrl = `${SITE}${path === "/" ? "" : path}`;
+    const lh = lhRuns.find((r) => r.url === fullUrl);
+    const html = `<!doctype html><html><head><meta charset="utf-8"><title>SEO ${path}</title>
+      <style>body{font-family:system-ui;padding:24px;color:#111}h1{margin:0 0 4px}h2{margin-top:24px;border-bottom:1px solid #ddd;padding-bottom:4px}pre{background:#f5f5f5;padding:12px;border-radius:6px;overflow:auto;font-size:11px}.k{color:#666;font-size:12px}.row{margin:4px 0}.bad{color:#b00020}.warn{color:#b45309}.ok{color:#15803d}</style></head>
+      <body>
+        <h1>Inspetor SEO</h1><div class="k">${fullUrl}</div>
+        <h2>Metadados</h2>
+        <div class="row"><b>Title:</b> ${(o?.title || route.title).replace(/</g, "&lt;")}</div>
+        <div class="row"><b>Description:</b> ${(o?.description || route.description).replace(/</g, "&lt;")}</div>
+        <div class="row"><b>OG image:</b> ${(o?.og_image || route.ogImage || "—")}</div>
+        <h2>Lighthouse</h2>
+        ${lh ? `
+          <div class="row">Performance: ${lh.performance_score} | SEO: ${lh.seo_score}</div>
+          <div class="row">LCP: ${lh.lcp_ms}ms | INP: ${lh.inp_ms}ms | CLS: ${lh.cls}</div>
+          ${lhSuggestions(lh).map((s) => `<div class="row ${s.level}"><b>${s.metric}:</b> ${s.tip}</div>`).join("")}
+        ` : "<div>Sem execução de Lighthouse.</div>"}
+        <h2>JSON-LD (${route.schemas?.length ?? 0})</h2>
+        ${(route.schemas ?? []).map((s) => `<pre>${JSON.stringify(s, null, 2).replace(/</g, "&lt;")}</pre>`).join("")}
+      </body></html>`;
+    const w = window.open("", "_blank");
+    if (!w) return toast.error("Pop-up bloqueado");
+    w.document.write(html);
+    w.document.close();
+    setTimeout(() => w.print(), 400);
+  };
+
+  const checkResources = async (path: string) => {
+    setResourceCheck({ busy: true, results: [] });
+    const route = PRERENDER_ROUTES.find((r) => r.path === path);
+    const fullUrl = `${SITE}${path === "/" ? "" : path}`;
+    const o = overrides[path];
+    const ogImage = o?.og_image || route?.ogImage || `${SITE}/og-image.jpg`;
+
+    // Coleta URLs de imagens dos schemas
+    const schemaImages: string[] = [];
+    for (const s of route?.schemas ?? []) {
+      const flat = JSON.stringify(s);
+      const matches = flat.match(/https?:\/\/[^"\s]+\.(?:jpg|jpeg|png|webp|avif|svg)/gi) ?? [];
+      schemaImages.push(...matches);
+    }
+
+    const results: typeof resourceCheck.results = [];
+    // Página (HEAD)
+    try {
+      const r = await fetch(fullUrl, { method: "HEAD", mode: "cors" });
+      results.push({ url: fullUrl, type: "page", ok: r.ok, status: r.status });
+    } catch (e) {
+      results.push({ url: fullUrl, type: "page", ok: null, error: "CORS/offline" });
+    }
+    // Imagens (Image preload, sem CORS)
+    const imageUrls = Array.from(new Set([ogImage, ...schemaImages]));
+    await Promise.all(
+      imageUrls.map(
+        (u) =>
+          new Promise<void>((resolve) => {
+            const img = new Image();
+            const t = setTimeout(() => { results.push({ url: u, type: "image", ok: false, error: "timeout" }); resolve(); }, 8000);
+            img.onload = () => { clearTimeout(t); results.push({ url: u, type: "image", ok: true }); resolve(); };
+            img.onerror = () => { clearTimeout(t); results.push({ url: u, type: "image", ok: false, error: "load error" }); resolve(); };
+            img.src = u;
+          }),
+      ),
+    );
+    setResourceCheck({ busy: false, results });
+    const broken = results.filter((r) => r.ok === false).length;
+    if (broken === 0) toast.success("Recursos OK");
+    else toast.error(`${broken} recurso(s) com problema`);
+  };
+
   return (
     <>
       <Helmet>
