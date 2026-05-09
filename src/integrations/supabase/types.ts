@@ -110,6 +110,51 @@ export type Database = {
         }
         Relationships: []
       }
+      partner_registrations: {
+        Row: {
+          cidade: string
+          created_at: string
+          detected_source: string | null
+          especialidade: string
+          experiencia: string | null
+          id: string
+          ip_address: string | null
+          nome: string
+          observacoes: string | null
+          telefone: string
+          terms_version: string
+          uf: string
+        }
+        Insert: {
+          cidade: string
+          created_at?: string
+          detected_source?: string | null
+          especialidade: string
+          experiencia?: string | null
+          id?: string
+          ip_address?: string | null
+          nome: string
+          observacoes?: string | null
+          telefone: string
+          terms_version?: string
+          uf: string
+        }
+        Update: {
+          cidade?: string
+          created_at?: string
+          detected_source?: string | null
+          especialidade?: string
+          experiencia?: string | null
+          id?: string
+          ip_address?: string | null
+          nome?: string
+          observacoes?: string | null
+          telefone?: string
+          terms_version?: string
+          uf?: string
+        }
+        Relationships: []
+      }
       review_reports: {
         Row: {
           created_at: string
