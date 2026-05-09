@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2 } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2, MapPin } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -17,7 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { getUserLocation } from "@/lib/userLocation";
+import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
 import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 
@@ -94,6 +94,8 @@ const WhatsAppQuizDialog = ({
   const [uploading, setUploading] = useState(false);
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
   const [customCity, setCustomCity] = useState("");
+  const [address, setAddress] = useState("");
+  const [geoLoading, setGeoLoading] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -118,8 +120,15 @@ const WhatsAppQuizDialog = ({
       if (s.neighborhood && !defaultNeighborhood) setNeighborhood(s.neighborhood);
       if (s.name) setName(s.name);
       if (s.phone) setPhone(s.phone);
+      if (s.address) setAddress(s.address);
       if (typeof s.step === "number") setStep(s.step);
     } catch {}
+    // 3) Tenta IP em background se ainda não temos cidade
+    if (!saved && !defaultCity) {
+      detectByIP().then((r) => {
+        if (r?.city) setCity((c) => c || r.city);
+      }).catch(() => {});
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -129,10 +138,10 @@ const WhatsAppQuizDialog = ({
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, name, phone, step })
+        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step })
       );
     } catch {}
-  }, [open, service, problem, urgency, propertyType, city, neighborhood, name, phone, step]);
+  }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step]);
 
   // refs para focar no primeiro campo pendente
   const refs = {
@@ -218,6 +227,7 @@ const WhatsAppQuizDialog = ({
     setPhotos([]);
     setAttempted({});
     setCustomCity("");
+    setAddress("");
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
@@ -260,10 +270,11 @@ const WhatsAppQuizDialog = ({
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
       locationLine(finalCity, neighborhood),
+      address ? `*Endereço:* ${address}` : "",
       "",
       `*Nome:* ${name}`,
       `*Telefone:* ${phone}`,
-    ];
+    ].filter(Boolean) as string[];
     if (photos.length > 0) {
       lines.push("", `*Fotos anexadas (${photos.length}):*`);
       photos.forEach((p, i) => lines.push(`${i + 1}. ${p.url}`));
@@ -469,6 +480,85 @@ const WhatsAppQuizDialog = ({
                   <p className="text-xs text-red-600 mt-1">Informe seu bairro.</p>
                 )}
               </div>
+            </div>
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <Label htmlFor="endereco">Endereço (rua, número, complemento)</Label>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 gap-1.5 text-xs"
+                  disabled={geoLoading}
+                  onClick={async () => {
+                    if (!navigator.geolocation) {
+                      toast.error("Seu navegador não suporta geolocalização. Preencha manualmente.");
+                      return;
+                    }
+                    setGeoLoading(true);
+                    try {
+                      const pos = await new Promise<GeolocationPosition>((res, rej) =>
+                        navigator.geolocation.getCurrentPosition(res, rej, {
+                          enableHighAccuracy: true,
+                          timeout: 10000,
+                          maximumAge: 60000,
+                        })
+                      );
+                      const { latitude, longitude } = pos.coords;
+                      const r = await fetch(
+                        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=pt-BR&zoom=18`,
+                        { headers: { Accept: "application/json" } }
+                      );
+                      const data = await r.json();
+                      const a = data?.address || {};
+                      const detectedCity =
+                        a.city || a.town || a.village || a.municipality || a.county || "";
+                      const detectedNeighborhood =
+                        a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
+                      const street = a.road || a.pedestrian || a.cycleway || "";
+                      const houseNumber = a.house_number || "";
+                      const fullAddr = [street, houseNumber].filter(Boolean).join(", ");
+                      if (detectedCity) {
+                        if (CITIES.includes(detectedCity)) {
+                          setCity(detectedCity);
+                        } else {
+                          setCity("Outra");
+                          setCustomCity(detectedCity);
+                        }
+                      }
+                      if (detectedNeighborhood) setNeighborhood(detectedNeighborhood);
+                      if (fullAddr) setAddress(fullAddr);
+                      setUserLocation({
+                        city: detectedCity || city,
+                        neighborhood: detectedNeighborhood || neighborhood,
+                        source: "gps",
+                      });
+                      toast.success("Endereço detectado — confira e ajuste se precisar.");
+                    } catch {
+                      toast.error("Não foi possível obter sua localização. Preencha manualmente.");
+                    } finally {
+                      setGeoLoading(false);
+                    }
+                  }}
+                >
+                  {geoLoading ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <MapPin className="h-3.5 w-3.5" />
+                  )}
+                  Usar minha localização
+                </Button>
+              </div>
+              <Input
+                id="endereco"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="Ex: Rua das Flores, 123 — apto 402"
+              />
+              <p className="text-[11px] text-muted-foreground mt-1">
+                Detectamos por GPS quando você permite. Confirme antes de enviar — assim
+                acionamos o prestador mais próximo.
+              </p>
             </div>
             <div>
               <Label className="mb-2 block flex items-center gap-2">
