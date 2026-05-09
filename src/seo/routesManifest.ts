@@ -1,4 +1,4 @@
-import { ARTICLES, TODAY_ISO } from "@/data/blogArticles";
+import { ARTICLES, TODAY_ISO, type BlogFAQ } from "../data/blogArticles";
 
 const SITE = "https://mestredosservicos.com.br";
 const DEFAULT_OG = `${SITE}/og-image.jpg`;
@@ -196,7 +196,7 @@ for (const a of ARTICLES) {
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: a.faq.map((f) => ({
+        mainEntity: a.faq.map((f: BlogFAQ) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
