@@ -105,7 +105,8 @@ const NearYouBanner = () => {
               <AlertCircle className="h-4 w-4 text-secondary shrink-0" />
               <span className="leading-tight">
                 Não detectamos sua região automaticamente.{" "}
-                <strong>Defina seu bairro</strong> para personalizarmos o atendimento.
+                <strong>Informe seu bairro, cidade e endereço</strong> para
+                acionarmos o prestador mais próximo de você.
               </span>
             </p>
             <LocationSelector autoOpen={status === "fail"} />

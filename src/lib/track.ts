@@ -41,6 +41,18 @@ export function trackClick(params: TrackParams) {
     if (typeof window.gtag === "function") {
       window.gtag("event", params.event, payload);
     }
+    // Persistência local (para painel admin /admin/conversoes)
+    try {
+      const KEY = "mds_events";
+      const raw = localStorage.getItem(KEY);
+      const arr: typeof payload[] = raw ? JSON.parse(raw) : [];
+      arr.push(payload);
+      // limita a 1000 eventos
+      const trimmed = arr.length > 1000 ? arr.slice(arr.length - 1000) : arr;
+      localStorage.setItem(KEY, JSON.stringify(trimmed));
+    } catch {
+      /* noop */
+    }
   } catch {
     /* noop — never let tracking break the UI */
   }
@@ -51,3 +63,9 @@ export const trackWhatsApp = (extra: Omit<TrackParams, "event"> = {}) =>
 
 export const trackPhone = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "phone_click", category: "conversion", ...extra });
+
+export const trackQuizOpen = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "whatsapp_quiz_open", category: "conversion", ...extra });
+
+export const trackQuizSubmit = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "whatsapp_quiz_submit", category: "conversion", ...extra });

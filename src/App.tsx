@@ -150,6 +150,7 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 // Admin Panel
 import AdminPanel from "./pages/AdminPanel";
 import SeoPanel from "./pages/admin/SeoPanel";
+import ConversoesPanel from "./pages/admin/ConversoesPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
@@ -378,6 +379,7 @@ const App = () => (
             {/* Admin Panel */}
             <Route path="/admin" element={<AdminPanel />} />
             <Route path="/admin/seo" element={<SeoPanel />} />
+            <Route path="/admin/conversoes" element={<ConversoesPanel />} />
 
             {/* Bairros - Marido de Aluguel */}
             <Route path="/bairro/centro-curitiba" element={<CentroCuritibaB />} />
