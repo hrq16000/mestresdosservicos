@@ -142,3 +142,55 @@
     box-shadow: var(--shadow-gold);
   }
 }
+
+@layer utilities {
+  /* Scroll-reveal global — fade-in suave + leve translate */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+    will-change: opacity, transform;
+  }
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Card lift sutil */
+  .card-lift {
+    transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+  }
+  .card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* CTA shine sutil */
+  .cta-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, hsl(0 0% 100% / 0.18) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 700ms ease;
+    pointer-events: none;
+  }
+  .cta-shine:hover::after {
+    transform: translateX(100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal].is-revealed,
+    .card-lift,
+    .cta-shine::after {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+}
