@@ -238,9 +238,8 @@ const WhatsAppQuizDialog = ({
   };
 
   // Upload de UMA foto, com 1 retry automático.
-  const uploadOne = async (
-    file: File
-  ): Promise<{ ok: true; url: string } | { ok: false; error: string }> => {
+  type UploadResult = { ok: true; url: string } | { ok: false; error: string };
+  const uploadOne = async (file: File): Promise<UploadResult> => {
     const attempt = async () => {
       const fd = new FormData();
       fd.append("file", file);
@@ -251,16 +250,19 @@ const WhatsAppQuizDialog = ({
     };
     try {
       const url = await attempt();
-      return { ok: true, url };
+      const r: UploadResult = { ok: true, url };
+      return r;
     } catch (e1: any) {
       // retry 1x
       try {
         await new Promise((r) => setTimeout(r, 600));
         const url = await attempt();
-        return { ok: true, url };
+        const r: UploadResult = { ok: true, url };
+        return r;
       } catch (e2: any) {
         const msg = e2?.message || e1?.message || "Erro desconhecido";
-        return { ok: false, error: msg };
+        const r: UploadResult = { ok: false, error: msg };
+        return r;
       }
     }
   };
