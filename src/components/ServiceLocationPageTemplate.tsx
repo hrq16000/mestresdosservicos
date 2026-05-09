@@ -1,5 +1,6 @@
-import { LucideIcon, MessageCircle, Check, Phone, MapPin } from "lucide-react";
+import { LucideIcon, MessageCircle, Check, Phone, MapPin, Clock, BadgeDollarSign, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -29,8 +30,40 @@ const ServiceLocationPageTemplate = ({
 }: ServiceLocationPageTemplateProps) => {
   const whatsappMessage = encodeURIComponent(`Olá! Preciso de ${service} em ${city}.`);
 
+  const faqs = [
+    {
+      q: `Quanto custa ${service.toLowerCase()} em ${city}?`,
+      a: `Os serviços de ${service.toLowerCase()} em ${city} começam a partir de R$ 99,99 para atendimentos de até 30 minutos. Para serviços mais complexos, fazemos um orçamento prévio sem compromisso pelo WhatsApp.`,
+    },
+    {
+      q: `Em quanto tempo o profissional chega em ${city}?`,
+      a: `Em ${city} e região, na maioria dos bairros conseguimos enviar um profissional em até 30 minutos para emergências, sujeito à disponibilidade da agenda.`,
+    },
+    {
+      q: `Vocês atendem qual região de ${city}?`,
+      a: `Atendemos ${service.toLowerCase()} em todos os bairros de ${city}, além de toda a Região Metropolitana de Curitiba (São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo).`,
+    },
+    {
+      q: `O serviço tem garantia?`,
+      a: `Sim. Todos os serviços de ${service.toLowerCase()} executados em ${city} possuem garantia escrita conforme o Código de Defesa do Consumidor (CDC), com prazo mínimo de 90 dias para serviços duráveis.`,
+    },
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </Helmet>
       <LocalBusinessSchema
         name={`${service} em ${city} | Mestre dos Serviços`}
         description={description}
@@ -111,6 +144,33 @@ const ServiceLocationPageTemplate = ({
           </div>
         </nav>
 
+        {/* Benefits Strip */}
+        <section aria-label="Benefícios" className="py-6 bg-background border-b border-border/50">
+          <div className="container grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-4">
+              <BadgeDollarSign className="h-6 w-6 text-primary" />
+              <div>
+                <p className="font-semibold text-foreground">A partir de R$ 99,99</p>
+                <p className="text-xs text-muted-foreground">Até 30 minutos de serviço</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-4">
+              <Clock className="h-6 w-6 text-primary" />
+              <div>
+                <p className="font-semibold text-foreground">Atendimento em até 30 min</p>
+                <p className="text-xs text-muted-foreground">{city} e região, conforme agenda</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-4">
+              <ShieldCheck className="h-6 w-6 text-primary" />
+              <div>
+                <p className="font-semibold text-foreground">Garantia conforme CDC</p>
+                <p className="text-xs text-muted-foreground">Profissionais verificados</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Services List */}
         <section className="py-16 bg-background">
           <div className="container">
@@ -153,6 +213,29 @@ const ServiceLocationPageTemplate = ({
                   <Check className="h-4 w-4 text-secondary" />
                   <span className="text-sm text-foreground">{neighborhood}</span>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="py-16 bg-background" aria-labelledby="faq-heading">
+          <div className="container max-w-3xl">
+            <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+              Perguntas frequentes — {service} em {city}
+            </h2>
+            <div className="space-y-4">
+              {faqs.map((f, i) => (
+                <details
+                  key={i}
+                  className="group rounded-xl border border-border/60 bg-card p-4"
+                >
+                  <summary className="cursor-pointer font-semibold text-foreground flex justify-between items-center">
+                    {f.q}
+                    <span className="text-primary transition-transform group-open:rotate-180">⌄</span>
+                  </summary>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                </details>
               ))}
             </div>
           </div>
