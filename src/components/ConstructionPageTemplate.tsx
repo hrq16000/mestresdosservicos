@@ -127,9 +127,13 @@ const ConstructionPageTemplate = ({
               <p className="text-secondary text-lg font-semibold mb-3">{subtitle}</p>
               <p className="text-primary-foreground/90 text-base md:text-lg max-w-2xl mb-6">{description}</p>
               <div className="flex flex-wrap gap-3">
-                <WhatsAppCTAButton serviceContext={serviceName} variant="hero" size="lg">
-                  <MessageCircle className="h-5 w-5" /> Pedir orçamento
-                </WhatsAppCTAButton>
+                <WhatsAppCTAButton
+                  defaultService={serviceName}
+                  label="Pedir orçamento"
+                  variant="hero"
+                  size="lg"
+                  noticeClassName="text-primary-foreground/80"
+                />
                 <a href="tel:+5541997452053">
                   <Button variant="outline" size="lg" className="gap-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10">
                     <Phone className="h-5 w-5" /> (41) 99745-2053
@@ -204,9 +208,13 @@ const ConstructionPageTemplate = ({
               <p className="text-secondary-foreground/80 mb-6">
                 Orçamento sem compromisso • Atendimento em Curitiba e região
               </p>
-              <WhatsAppCTAButton serviceContext={serviceName} variant="default" size="xl">
-                <MessageCircle className="h-5 w-5" /> Falar no WhatsApp
-              </WhatsAppCTAButton>
+              <WhatsAppCTAButton
+                defaultService={serviceName}
+                label="Falar no WhatsApp"
+                variant="default"
+                size="xl"
+                noticeClassName="text-secondary-foreground/80"
+              />
             </div>
           </section>
         </main>
