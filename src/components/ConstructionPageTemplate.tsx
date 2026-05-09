@@ -9,6 +9,10 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { constructionCategories } from "@/data/constructionCategories";
 import { supabase } from "@/integrations/supabase/client";
+import RelatedHubsSection from "./RelatedHubsSection";
+import { constructionBairros } from "@/data/constructionBairros";
+import { Flag } from "lucide-react";
+import { toast } from "sonner";
 
 export interface HubConfig {
   name: string;          // e.g. "Construção" or "Eletrônicos"
@@ -53,7 +57,7 @@ const ConstructionPageTemplate = ({
   const canonicalUrl = url;
 
   // Real reviews from DB (with fallback to defaults so SEO never breaks)
-  type DbReview = { author_name: string; rating: number; review_text: string };
+  type DbReview = { id: string; author_name: string; rating: number; review_text: string };
   const [dbReviews, setDbReviews] = useState<DbReview[] | null>(null);
 
   useEffect(() => {
@@ -64,7 +68,7 @@ const ConstructionPageTemplate = ({
       const queries: Promise<{ data: DbReview[] | null }>[] = [];
       const baseQ = supabase
         .from("construction_reviews")
-        .select("author_name, rating, review_text")
+        .select("id, author_name, rating, review_text")
         .eq("categoria_slug", currentSlug)
         .eq("is_published", true)
         .order("created_at", { ascending: false })
@@ -78,7 +82,7 @@ const ConstructionPageTemplate = ({
       }
       const { data } = await supabase
         .from("construction_reviews")
-        .select("author_name, rating, review_text")
+        .select("id, author_name, rating, review_text")
         .eq("categoria_slug", currentSlug)
         .is("bairro_slug", null)
         .eq("is_published", true)
@@ -93,15 +97,24 @@ const ConstructionPageTemplate = ({
 
   // Reviews / social proof — usa banco quando há, senão fallback didático
   const fallbackReviews = [
-    { author: "Cliente verificado", rating: 5, text: `Equipe pontual e caprichosa. Ficou ótimo o serviço de ${serviceName.toLowerCase()}.` },
-    { author: "Cliente verificado", rating: 5, text: "Atendimento rápido pelo WhatsApp e orçamento honesto, sem surpresas." },
-    { author: "Cliente verificado", rating: 5, text: "Recomendo. Cumpriram prazo e deixaram tudo limpo no final." },
-    { author: "Cliente verificado", rating: 4, text: "Bom serviço, comunicação clara e profissionais educados." },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 5, text: `Equipe pontual e caprichosa. Ficou ótimo o serviço de ${serviceName.toLowerCase()}.` },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 5, text: "Atendimento rápido pelo WhatsApp e orçamento honesto, sem surpresas." },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 5, text: "Recomendo. Cumpriram prazo e deixaram tudo limpo no final." },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 4, text: "Bom serviço, comunicação clara e profissionais educados." },
   ];
   const reviews =
     dbReviews && dbReviews.length > 0
-      ? dbReviews.map((r) => ({ author: r.author_name, rating: r.rating, text: r.review_text }))
+      ? dbReviews.map((r) => ({ id: r.id, author: r.author_name, rating: r.rating, text: r.review_text }))
       : fallbackReviews;
+  const reportReview = async (id?: string) => {
+    if (!id) return;
+    const reason = window.prompt("Por que esta avaliação deve ser revisada?");
+    if (!reason || reason.trim().length < 3) return;
+    const { error } = await supabase.from("review_reports").insert({ review_id: id, reason });
+    if (error) return toast.error("Não foi possível enviar a denúncia.");
+    toast.success("Denúncia enviada. Nossa equipe vai analisar.");
+  };
+
   const ratingValue = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
   const ratingCount = reviews.length;
 
@@ -347,7 +360,15 @@ const ConstructionPageTemplate = ({
                       ))}
                     </div>
                     <p className="text-foreground text-sm leading-relaxed mb-3">"{r.text}"</p>
-                    <p className="text-xs text-muted-foreground">— {r.author}</p>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs text-muted-foreground">— {r.author}</p>
+                      {r.id && (
+                        <button onClick={() => reportReview(r.id)}
+                          className="text-[10px] uppercase text-muted-foreground hover:text-destructive inline-flex items-center gap-1">
+                          <Flag className="h-3 w-3" /> Denunciar
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -399,6 +420,21 @@ const ConstructionPageTemplate = ({
           )}
 
           {extraSection}
+
+          {/* Cross-hub linking + bairros relacionados */}
+          {currentSlug && (
+            <RelatedHubsSection
+              currentHub={
+                hubCfg.basePath === "/eletronicos" ? "eletronicos"
+                : hubCfg.basePath === "/tecnicos" ? "tecnicos"
+                : "construcao"
+              }
+              currentSlug={currentSlug}
+              bairro={bairro}
+              cidade={cidade}
+              bairros={constructionBairros}
+            />
+          )}
 
           {/* FAQ */}
           <section className="py-14 bg-background">
