@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
+import LocalBusinessSchema from "./LocalBusinessSchema";
 
 interface FurnitureAssemblyPageTemplateProps {
   neighborhood: string;
@@ -46,6 +47,14 @@ const FurnitureAssemblyPageTemplate = ({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <LocalBusinessSchema
+        name={`Montagem de Móveis - ${neighborhood}, ${city}`}
+        description={`Montador profissional de móveis no ${neighborhood} em ${city}. Guarda-roupas, camas, estantes e mais.`}
+        city={city}
+        neighborhood={neighborhood}
+        url={`https://mestredosservicos.com.br${cityUrl}`}
+        service="Montagem de Móveis"
+      />
       <Header />
       <main className="flex-1">
         {/* Hero */}
