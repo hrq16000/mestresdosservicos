@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 interface WhatsAppQuizDialogProps {
   open: boolean;
@@ -74,6 +75,8 @@ const WhatsAppQuizDialog = ({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [accepted, setAccepted] = useState(false);
+  const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
+  const [uploading, setUploading] = useState(false);
 
   const reset = () => {
     setStep(1);
@@ -86,10 +89,42 @@ const WhatsAppQuizDialog = ({
     setName("");
     setPhone("");
     setAccepted(false);
+    setPhotos([]);
+  };
+
+  const handlePhotos = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    try {
+      const list = Array.from(files).slice(0, 5 - photos.length);
+      const uploaded: { url: string; name: string }[] = [];
+      for (const file of list) {
+        if (file.size > 10 * 1024 * 1024) {
+          toast.error(`${file.name}: arquivo maior que 10MB`);
+          continue;
+        }
+        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+        const id = crypto.randomUUID();
+        const path = `${new Date().toISOString().slice(0, 10)}/${id}.${ext}`;
+        const { error } = await supabase.storage
+          .from("quiz-photos")
+          .upload(path, file, { contentType: file.type, upsert: false });
+        if (error) {
+          toast.error(`Falha no upload: ${file.name}`);
+          continue;
+        }
+        const { data } = supabase.storage.from("quiz-photos").getPublicUrl(path);
+        uploaded.push({ url: data.publicUrl, name: file.name });
+      }
+      setPhotos((p) => [...p, ...uploaded]);
+      if (uploaded.length > 0) toast.success(`${uploaded.length} foto(s) anexadas`);
+    } finally {
+      setUploading(false);
+    }
   };
 
   const buildMessage = () => {
-    return [
+    const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
       `*Serviço:* ${service}`,
@@ -100,10 +135,17 @@ const WhatsAppQuizDialog = ({
       "",
       `*Nome:* ${name}`,
       `*Telefone:* ${phone}`,
+    ];
+    if (photos.length > 0) {
+      lines.push("", `*Fotos anexadas (${photos.length}):*`);
+      photos.forEach((p, i) => lines.push(`${i + 1}. ${p.url}`));
+    }
+    lines.push(
       "",
       "_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado (R$ 300,00 diagnóstico / R$ 90,00 desistência) — /termos-orcamento-pre-aprovado_",
-      `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`,
-    ].join("\n");
+      `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
+    );
+    return lines.join("\n");
   };
 
   const handleSubmit = async () => {
@@ -224,6 +266,42 @@ const WhatsAppQuizDialog = ({
                 <Label htmlFor="bairro">Bairro</Label>
                 <Input id="bairro" value={neighborhood} onChange={(e) => setNeighborhood(e.target.value)} placeholder="Opcional" />
               </div>
+            </div>
+            <div>
+              <Label className="mb-2 block flex items-center gap-2">
+                <Camera className="h-4 w-4" /> Fotos do problema (opcional, até 5)
+              </Label>
+              <div className="flex flex-wrap gap-2 mb-2">
+                {photos.map((p, i) => (
+                  <div key={i} className="relative w-16 h-16 rounded-lg overflow-hidden border border-border bg-muted">
+                    <img src={p.url} alt={p.name} className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() => setPhotos((arr) => arr.filter((_, idx) => idx !== i))}
+                      className="absolute -top-1 -right-1 bg-destructive text-destructive-foreground rounded-full p-0.5"
+                      aria-label="Remover"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                ))}
+                {photos.length < 5 && (
+                  <label className="w-16 h-16 rounded-lg border-2 border-dashed border-border flex items-center justify-center cursor-pointer hover:border-primary text-muted-foreground hover:text-primary">
+                    {uploading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Camera className="h-5 w-5" />}
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/heic"
+                      multiple
+                      hidden
+                      onChange={(e) => handlePhotos(e.target.files)}
+                      disabled={uploading}
+                    />
+                  </label>
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Acelera o orçamento. As fotos viram links na mensagem do WhatsApp.
+              </p>
             </div>
           </div>
         )}
