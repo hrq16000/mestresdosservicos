@@ -30,6 +30,8 @@ import BlogPost from "./pages/BlogPost";
 import Auth from "./pages/Auth";
 import Construcao from "./pages/Construcao";
 import ConstrucaoCategoria from "./pages/ConstrucaoCategoria";
+import Eletronicos from "./pages/Eletronicos";
+import EletronicosCategoria from "./pages/EletronicosCategoria";
 
 // FAQ Pages
 import FAQInformatica from "./pages/faq/FAQInformatica";
@@ -429,6 +431,8 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/construcao" element={<Construcao />} />
             <Route path="/construcao/:slug" element={<ConstrucaoCategoria />} />
+            <Route path="/eletronicos" element={<Eletronicos />} />
+            <Route path="/eletronicos/:slug" element={<EletronicosCategoria />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
