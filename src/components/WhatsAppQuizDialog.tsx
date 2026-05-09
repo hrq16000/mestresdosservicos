@@ -434,6 +434,17 @@ const WhatsAppQuizDialog = ({
         user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 300) : null,
         status: "novo",
       } as any);
+      // Alerta imediato no WhatsApp do admin (CallMeBot)
+      supabase.functions.invoke("notify-admin", {
+        body: {
+          type: "quiz",
+          data: {
+            nome: name, telefone: phone, servico: service,
+            urgencia: urgency, descricao: problem,
+            cidade: finalCity, bairro: neighborhood,
+          },
+        },
+      }).catch(() => {});
     } catch (e) {
       // não bloqueia o envio do WhatsApp
     }
