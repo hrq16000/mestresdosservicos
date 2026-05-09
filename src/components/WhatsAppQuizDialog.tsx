@@ -103,18 +103,14 @@ const WhatsAppQuizDialog = ({
           toast.error(`${file.name}: arquivo maior que 10MB`);
           continue;
         }
-        const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-        const id = crypto.randomUUID();
-        const path = `${new Date().toISOString().slice(0, 10)}/${id}.${ext}`;
-        const { error } = await supabase.storage
-          .from("quiz-photos")
-          .upload(path, file, { contentType: file.type, upsert: false });
-        if (error) {
+        const fd = new FormData();
+        fd.append("file", file);
+        const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
+        if (error || !data?.url) {
           toast.error(`Falha no upload: ${file.name}`);
           continue;
         }
-        const { data } = supabase.storage.from("quiz-photos").getPublicUrl(path);
-        uploaded.push({ url: data.publicUrl, name: file.name });
+        uploaded.push({ url: data.url as string, name: file.name });
       }
       setPhotos((p) => [...p, ...uploaded]);
       if (uploaded.length > 0) toast.success(`${uploaded.length} foto(s) anexadas`);
