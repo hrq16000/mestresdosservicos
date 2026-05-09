@@ -187,9 +187,14 @@ const AdminPanel = () => {
                   <p className="text-muted-foreground text-sm">Logado como {session.user.email}</p>
                 </div>
               </div>
-              <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2">
-                <LogOut className="h-4 w-4" /> Sair
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a href="/admin/seo"><Search className="h-4 w-4" /> SEO</a>
+                </Button>
+                <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2">
+                  <LogOut className="h-4 w-4" /> Sair
+                </Button>
+              </div>
             </div>
 
             <div className="space-y-6">

@@ -14,31 +14,58 @@ export interface PrerenderRoute {
   schemas?: Array<Record<string, unknown>>;
 }
 
+/** Cidades atendidas com geo coords aproximadas. */
+const CITIES: { name: string; slug: string; lat: number; lng: number }[] = [
+  { name: "Curitiba", slug: "curitiba", lat: -25.4284, lng: -49.2733 },
+  { name: "São José dos Pinhais", slug: "sao-jose-dos-pinhais", lat: -25.5347, lng: -49.2061 },
+  { name: "Pinhais", slug: "pinhais", lat: -25.4451, lng: -49.1923 },
+  { name: "Colombo", slug: "colombo", lat: -25.2917, lng: -49.2236 },
+  { name: "Araucária", slug: "araucaria", lat: -25.5933, lng: -49.4106 },
+  { name: "Campo Largo", slug: "campo-largo", lat: -25.4584, lng: -49.5286 },
+];
+
+const POSTAL_ADDRESS = {
+  "@type": "PostalAddress",
+  streetAddress: "Atendimento em domicílio (sem endereço fixo ao público)",
+  addressLocality: "Curitiba",
+  addressRegion: "PR",
+  postalCode: "80000-000",
+  addressCountry: "BR",
+};
+
 const localBusiness: Record<string, unknown> = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
   "@id": `${SITE}/#organization`,
   name: "Mestre dos Serviços",
+  alternateName: "Mestre dos Serviços Curitiba",
   url: SITE,
   telephone: "+5541997452053",
   image: `${SITE}/og-image.jpg`,
   logo: `${SITE}/logo.jpg`,
   priceRange: "R$ 99,99 - R$ 5.000",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Curitiba",
-    addressRegion: "PR",
-    addressCountry: "BR",
-  },
+  address: POSTAL_ADDRESS,
   geo: { "@type": "GeoCoordinates", latitude: -25.4284, longitude: -49.2733 },
-  areaServed: [
-    "Curitiba",
-    "São José dos Pinhais",
-    "Pinhais",
-    "Colombo",
-    "Araucária",
-    "Campo Largo",
-  ].map((name) => ({ "@type": "City", name })),
+  hasMap: "https://maps.google.com/?q=Curitiba,PR",
+  areaServed: CITIES.map((c) => ({
+    "@type": "City",
+    name: c.name,
+    "@id": `${SITE}/${c.slug}#city`,
+    geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lng },
+  })),
+  sameAs: [
+    "https://www.instagram.com/mestredosservicos/",
+    "https://wa.me/5541997452053",
+  ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+5541997452053",
+      contactType: "customer service",
+      areaServed: "BR",
+      availableLanguage: ["Portuguese"],
+    },
+  ],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -50,22 +77,78 @@ const localBusiness: Record<string, unknown> = {
   aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "523" },
 };
 
-function service(name: string, path: string, description: string): PrerenderRoute {
+function serviceSchema(name: string, path: string, description: string, cityName?: string) {
+  const areaServed = cityName
+    ? [{ "@type": "City", name: cityName }]
+    : CITIES.map((c) => ({ "@type": "City", name: c.name }));
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    provider: { "@id": `${SITE}/#organization` },
+    areaServed,
+    url: `${SITE}${path}`,
+    serviceType: name,
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${SITE}${path}`,
+      servicePhone: "+5541997452053",
+    },
+  };
+}
+
+function service(name: string, path: string, description: string, cityName?: string): PrerenderRoute {
+  const titleSuffix = cityName ? `em ${cityName}` : "em Curitiba e Região";
   return {
     path,
-    title: `${name} em Curitiba e Região | Mestre dos Serviços`,
+    title: `${name} ${titleSuffix} | Mestre dos Serviços`,
     description,
-    keywords: `${name.toLowerCase()}, curitiba, são josé dos pinhais, pinhais, colombo, araucária, campo largo`,
+    keywords: cityName
+      ? `${name.toLowerCase()}, ${cityName.toLowerCase()}, paraná`
+      : `${name.toLowerCase()}, curitiba, são josé dos pinhais, pinhais, colombo, araucária, campo largo`,
+    ogType: "website",
+    schemas: [serviceSchema(name, path, description, cityName), localBusiness],
+  };
+}
+
+/** Página de bairro: gera Service+Place schema com geo da cidade. */
+function bairroRoute(opts: {
+  serviceName: string; // ex: "Marido de aluguel" / "Montagem de móveis"
+  bairro: string;
+  cityName: string;
+  citySlug: string;
+  path: string;
+}): PrerenderRoute {
+  const { serviceName, bairro, cityName, citySlug, path } = opts;
+  const city = CITIES.find((c) => c.slug === citySlug);
+  const desc = `${serviceName} no bairro ${bairro}, ${cityName}: atendimento rápido, orçamento sem compromisso e garantia escrita. WhatsApp (41) 99745-2053.`;
+  return {
+    path,
+    title: `${serviceName} no ${bairro} - ${cityName} | Mestre dos Serviços`,
+    description: desc,
+    keywords: `${serviceName.toLowerCase()} ${bairro.toLowerCase()}, ${cityName.toLowerCase()}, ${serviceName.toLowerCase()} ${cityName.toLowerCase()}`,
     ogType: "website",
     schemas: [
       {
+        ...serviceSchema(serviceName, path, desc, cityName),
+        areaServed: [
+          {
+            "@type": "Place",
+            name: `${bairro}, ${cityName}`,
+            address: { ...POSTAL_ADDRESS, addressLocality: cityName },
+            ...(city ? { geo: { "@type": "GeoCoordinates", latitude: city.lat, longitude: city.lng } } : {}),
+          },
+        ],
+      },
+      {
         "@context": "https://schema.org",
-        "@type": "Service",
-        name,
-        description,
-        provider: { "@id": `${SITE}/#organization` },
-        areaServed: "Curitiba e Região Metropolitana",
-        url: `${SITE}${path}`,
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+          { "@type": "ListItem", position: 2, name: cityName, item: `${SITE}/${citySlug}` },
+          { "@type": "ListItem", position: 3, name: `${serviceName} - ${bairro}`, item: `${SITE}${path}` },
+        ],
       },
       localBusiness,
     ],
@@ -158,6 +241,276 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     schemas: [localBusiness],
   },
 ];
+
+// ---- Páginas por cidade (hubs principais) ----
+for (const c of CITIES) {
+  PRERENDER_ROUTES.push({
+    path: `/${c.slug}`,
+    title: `Serviços técnicos em ${c.name} | Mestre dos Serviços`,
+    description: `Eletricista, encanador, pintor, marido de aluguel, informática, CFTV e assistência técnica em ${c.name}. Orçamento rápido pelo WhatsApp (41) 99745-2053.`,
+    keywords: `serviços ${c.name.toLowerCase()}, eletricista ${c.name.toLowerCase()}, encanador ${c.name.toLowerCase()}`,
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Place",
+        name: c.name,
+        geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lng },
+        address: { ...POSTAL_ADDRESS, addressLocality: c.name },
+      },
+      localBusiness,
+    ],
+  });
+}
+
+// ---- Service + city (assistência técnica, informática) ----
+const SERVICE_CITY_HUBS: { base: string; name: string; desc: (city: string) => string }[] = [
+  {
+    base: "/assistencia-tecnica",
+    name: "Assistência técnica de eletrodomésticos",
+    desc: (city) =>
+      `Assistência técnica em ${city}: conserto de geladeira, máquina de lavar, TV, ar-condicionado, micro-ondas e fogão. Orçamento pré-aprovado e garantia escrita.`,
+  },
+  {
+    base: "/informatica",
+    name: "Informática e suporte de TI",
+    desc: (city) =>
+      `Manutenção de computadores, formatação, redes Wi-Fi e suporte técnico em ${city}. Atendimento residencial e empresarial com garantia.`,
+  },
+  {
+    base: "/montagem-moveis",
+    name: "Montagem de móveis",
+    desc: (city) =>
+      `Montagem e desmontagem de móveis em ${city}: Tok&Stok, Mobly, Madesa, Madeira Madeira e planejados. Orçamento na hora pelo WhatsApp.`,
+  },
+];
+for (const hub of SERVICE_CITY_HUBS) {
+  for (const c of CITIES) {
+    PRERENDER_ROUTES.push(
+      service(hub.name, `${hub.base}-${c.slug}`, hub.desc(c.name), c.name)
+    );
+  }
+}
+
+// ---- Premium repair (MacBook / iPhone / GPU) por cidade ----
+const PREMIUM_HUBS: { base: string; name: string; desc: (city: string) => string }[] = [
+  {
+    base: "/reparo-macbook",
+    name: "Reparo de MacBook",
+    desc: (c) => `Reparo profissional de MacBook em ${c}: troca de tela, bateria, teclado, micro-soldagem em placa-mãe e recuperação de dados.`,
+  },
+  {
+    base: "/reparo-iphone",
+    name: "Reparo de iPhone",
+    desc: (c) => `Conserto de iPhone em ${c}: troca de tela original, bateria, conector de carga e reparo em placa lógica com diagnóstico técnico.`,
+  },
+  {
+    base: "/reparo-placa-de-video",
+    name: "Reparo de placa de vídeo (GPU)",
+    desc: (c) => `Reparo de placa de vídeo em ${c}: BGA reflow, troca de capacitores e diagnóstico técnico para Nvidia e AMD com garantia.`,
+  },
+];
+for (const hub of PREMIUM_HUBS) {
+  for (const c of CITIES) {
+    PRERENDER_ROUTES.push(
+      service(hub.name, `${hub.base}-${c.slug}`, hub.desc(c.name), c.name)
+    );
+  }
+}
+
+// ---- Conserto de eletrodomésticos (hubs principais + cidades) ----
+const EQUIPMENT_HUBS: { base: string; name: string; desc: string }[] = [
+  { base: "/conserto-geladeira", name: "Conserto de geladeira", desc: "Conserto de geladeira em Curitiba e região: gás, compressor, termostato, vazamento e barulho." },
+  { base: "/conserto-maquina-de-lavar", name: "Conserto de máquina de lavar", desc: "Conserto de máquina de lavar: motor, rolamento, placa eletrônica e bomba de água." },
+  { base: "/conserto-micro-ondas", name: "Conserto de micro-ondas", desc: "Conserto de micro-ondas: magnetron, prato giratório, placa e fusível." },
+  { base: "/conserto-tv", name: "Conserto de TV", desc: "Conserto de TV LED, OLED e Smart TV: tela, fonte, placa T-Con e backlight." },
+  { base: "/conserto-ar-condicionado", name: "Conserto de ar-condicionado", desc: "Instalação e conserto de ar-condicionado split: gás, capacitor, placa e limpeza." },
+  { base: "/conserto-fogao", name: "Conserto de fogão", desc: "Conserto de fogão a gás e indução: acendedor, válvula, forno e regulagem." },
+  { base: "/conserto-ferramentas", name: "Conserto de ferramentas elétricas", desc: "Conserto de furadeira, parafusadeira, serra elétrica, lixadeira e esmerilhadeira." },
+];
+const EQUIPMENT_CITY_SLUGS = ["curitiba", "sao-jose-dos-pinhais", "pinhais", "colombo"];
+for (const e of EQUIPMENT_HUBS) {
+  PRERENDER_ROUTES.push(service(e.name, e.base, e.desc));
+  for (const slug of EQUIPMENT_CITY_SLUGS) {
+    const city = CITIES.find((x) => x.slug === slug)!;
+    PRERENDER_ROUTES.push(
+      service(e.name, `${e.base}-${slug}`, `${e.name} em ${city.name}: atendimento rápido com peças originais, orçamento sem compromisso e garantia escrita.`, city.name)
+    );
+  }
+}
+
+// ---- FAQ pages ----
+const FAQ_HUBS: { path: string; service: string }[] = [
+  { path: "/faq-eletrica", service: "Eletricista" },
+  { path: "/faq-hidraulica", service: "Encanador" },
+  { path: "/faq-pintura", service: "Pintura" },
+  { path: "/faq-marido-de-aluguel", service: "Marido de aluguel" },
+  { path: "/faq-informatica", service: "Informática" },
+  { path: "/faq-cftv", service: "CFTV" },
+  { path: "/faq-assistencia-tecnica", service: "Assistência técnica" },
+  { path: "/faq-montagem-moveis", service: "Montagem de móveis" },
+];
+for (const f of FAQ_HUBS) {
+  PRERENDER_ROUTES.push({
+    path: f.path,
+    title: `Perguntas frequentes - ${f.service} em Curitiba | Mestre dos Serviços`,
+    description: `Tire dúvidas sobre ${f.service.toLowerCase()} em Curitiba e região: preços, prazo, garantia, atendimento e formas de pagamento.`,
+    keywords: `dúvidas ${f.service.toLowerCase()}, faq ${f.service.toLowerCase()} curitiba`,
+    schemas: [localBusiness],
+  });
+}
+
+// ---- Bairros principais (Marido de aluguel) ----
+const BAIRROS_PRINCIPAIS: { bairro: string; cityName: string; citySlug: string; path: string }[] = [
+  { bairro: "Centro", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/centro-curitiba" },
+  { bairro: "Batel", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/batel-curitiba" },
+  { bairro: "Água Verde", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/agua-verde-curitiba" },
+  { bairro: "Boa Vista", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/boa-vista-curitiba" },
+  { bairro: "Boqueirão", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/boqueirao-curitiba" },
+  { bairro: "Cajuru", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/cajuru-curitiba" },
+  { bairro: "Portão", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/portao-curitiba" },
+  { bairro: "Santa Felicidade", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/santa-felicidade-curitiba" },
+  { bairro: "Xaxim", cityName: "Curitiba", citySlug: "curitiba", path: "/bairro/xaxim-curitiba" },
+  { bairro: "Centro", cityName: "São José dos Pinhais", citySlug: "sao-jose-dos-pinhais", path: "/bairro/centro-sao-jose" },
+  { bairro: "Afonso Pena", cityName: "São José dos Pinhais", citySlug: "sao-jose-dos-pinhais", path: "/bairro/afonso-pena-sao-jose" },
+  { bairro: "Centro", cityName: "Pinhais", citySlug: "pinhais", path: "/bairro/centro-pinhais" },
+  { bairro: "Centro", cityName: "Colombo", citySlug: "colombo", path: "/bairro/centro-colombo" },
+  { bairro: "Centro", cityName: "Araucária", citySlug: "araucaria", path: "/bairro/centro-araucaria" },
+  { bairro: "Centro", cityName: "Campo Largo", citySlug: "campo-largo", path: "/bairro/centro-campo-largo" },
+];
+for (const b of BAIRROS_PRINCIPAIS) {
+  PRERENDER_ROUTES.push(
+    bairroRoute({ serviceName: "Marido de aluguel", ...b })
+  );
+}
+
+// ---- Bairros de Montagem de Móveis (rotas /montagem-moveis-<bairro>-<cidade>) ----
+const MONTAGEM_BAIRROS: { bairro: string; cityName: string; citySlug: string; slug: string }[] = [
+  // Curitiba
+  ...["Batel","Água Verde","Centro","Portão","Boqueirão","Santa Felicidade","Xaxim","Cajuru","Boa Vista","Bacacheri","Novo Mundo","Pinheirinho","Capão Raso","Sítio Cercado","CIC","Tatuquara","Uberaba","Bigorrilho","Cristo Rei","Mercês","Jardim Botânico","Cabral","Juvevê"].map((b) => ({
+    bairro: b, cityName: "Curitiba", citySlug: "curitiba",
+    slug: b.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+  })).map((x) => ({ ...x, slug: x.slug === "cic" ? "cic" : x.slug })),
+  // São José dos Pinhais
+  ...[
+    { bairro: "Centro", slug: "centro-sao-jose-dos-pinhais" },
+    { bairro: "Afonso Pena", slug: "afonso-pena-sao-jose" },
+    { bairro: "Guatupê", slug: "guatupe-sao-jose" },
+    { bairro: "Cidade Jardim", slug: "cidade-jardim-sao-jose" },
+    { bairro: "Boqueirão", slug: "boqueirao-sao-jose" },
+    { bairro: "Cruzeiro", slug: "cruzeiro-sao-jose" },
+    { bairro: "Pedro Moro", slug: "pedro-moro-sao-jose" },
+    { bairro: "Ipê", slug: "ipe-sao-jose" },
+    { bairro: "Colônia Rio Grande", slug: "colonia-rio-grande-sao-jose" },
+    { bairro: "Aristocrata", slug: "aristocrata-sao-jose" },
+  ].map((x) => ({ ...x, cityName: "São José dos Pinhais", citySlug: "sao-jose-dos-pinhais" })),
+  // Colombo
+  ...[
+    { bairro: "Centro", slug: "centro-colombo" },
+    { bairro: "Maracanã", slug: "maracana-colombo" },
+    { bairro: "Atuba", slug: "atuba-colombo" },
+    { bairro: "Roça Grande", slug: "roca-grande-colombo" },
+    { bairro: "Osasco", slug: "osasco-colombo" },
+    { bairro: "Palmital", slug: "palmital-colombo" },
+    { bairro: "Guaraituba", slug: "guaraituba-colombo" },
+    { bairro: "Alto Maracanã", slug: "alto-maracana-colombo" },
+  ].map((x) => ({ ...x, cityName: "Colombo", citySlug: "colombo" })),
+  // Pinhais
+  ...[
+    { bairro: "Centro", slug: "centro-pinhais" },
+    { bairro: "Vargem Grande", slug: "vargem-grande-pinhais" },
+    { bairro: "Weissópolis", slug: "weissopolis-pinhais" },
+    { bairro: "Emiliano Perneta", slug: "emiliano-perneta-pinhais" },
+    { bairro: "Estância Pinhais", slug: "estancia-pinhais" },
+    { bairro: "Maria Antonieta", slug: "maria-antonieta-pinhais" },
+    { bairro: "Vila Tarumã", slug: "vila-taruma-pinhais" },
+  ].map((x) => ({ ...x, cityName: "Pinhais", citySlug: "pinhais" })),
+  // Araucária
+  ...[
+    { bairro: "Centro", slug: "centro-araucaria" },
+    { bairro: "Chapada", slug: "chapada-araucaria" },
+    { bairro: "Iguaçu", slug: "iguacu-araucaria" },
+    { bairro: "Costeira", slug: "costeira-araucaria" },
+    { bairro: "Thomaz Coelho", slug: "thomaz-coelho-araucaria" },
+    { bairro: "Cachoeira", slug: "cachoeira-araucaria" },
+  ].map((x) => ({ ...x, cityName: "Araucária", citySlug: "araucaria" })),
+  // Campo Largo
+  ...[
+    { bairro: "Centro", slug: "centro-campo-largo" },
+    { bairro: "Ferraria", slug: "ferraria-campo-largo" },
+    { bairro: "Rondinha", slug: "rondinha-campo-largo" },
+    { bairro: "São Silvestre", slug: "sao-silvestre-campo-largo" },
+    { bairro: "Jardim Bom Pastor", slug: "jardim-bom-pastor-campo-largo" },
+  ].map((x) => ({ ...x, cityName: "Campo Largo", citySlug: "campo-largo" })),
+];
+for (const m of MONTAGEM_BAIRROS) {
+  // Curitiba bairros: rota é /montagem-moveis-<slug>-curitiba; outros já incluem cidade no slug
+  const fullPath =
+    m.citySlug === "curitiba"
+      ? `/montagem-moveis-${m.slug}-curitiba`
+      : `/montagem-moveis-${m.slug}`;
+  PRERENDER_ROUTES.push(
+    bairroRoute({
+      serviceName: "Montagem de móveis",
+      bairro: m.bairro,
+      cityName: m.cityName,
+      citySlug: m.citySlug,
+      path: fullPath,
+    })
+  );
+}
+
+// ---- Sobre serviços ----
+const SOBRE_HUBS: { path: string; service: string }[] = [
+  { path: "/sobre-eletrica", service: "Elétrica" },
+  { path: "/sobre-hidraulica", service: "Hidráulica" },
+  { path: "/sobre-pintura", service: "Pintura" },
+  { path: "/sobre-marido-de-aluguel", service: "Marido de aluguel" },
+  { path: "/sobre-informatica", service: "Informática" },
+  { path: "/sobre-cftv", service: "CFTV" },
+  { path: "/sobre-assistencia-tecnica", service: "Assistência técnica" },
+];
+for (const s of SOBRE_HUBS) {
+  PRERENDER_ROUTES.push({
+    path: s.path,
+    title: `Sobre nosso serviço de ${s.service} em Curitiba | Mestre dos Serviços`,
+    description: `Como funciona o serviço de ${s.service.toLowerCase()} da Mestre dos Serviços em Curitiba e região: equipe, garantia, prazos e diferenciais.`,
+    schemas: [localBusiness],
+  });
+}
+
+// ---- Hubs adicionais ----
+PRERENDER_ROUTES.push(
+  {
+    path: "/locais",
+    title: "Cidades e regiões atendidas | Mestre dos Serviços",
+    description: "Veja todas as cidades e bairros atendidos por Mestre dos Serviços em Curitiba e região metropolitana.",
+    schemas: [localBusiness],
+  },
+  {
+    path: "/servicos",
+    title: "Todos os serviços disponíveis | Mestre dos Serviços",
+    description: "Lista completa de serviços técnicos: elétrica, hidráulica, pintura, informática, CFTV, montagem de móveis, assistência técnica e marido de aluguel.",
+    schemas: [localBusiness],
+  },
+  {
+    path: "/construcao",
+    title: "Pequenas obras e reformas em Curitiba | Mestre dos Serviços",
+    description: "Pedreiro, drywall, gesso, telhado e pequenas reformas em Curitiba e região metropolitana com orçamento sem compromisso.",
+    schemas: [localBusiness],
+  },
+  {
+    path: "/eletronicos",
+    title: "Conserto de eletrônicos em Curitiba | Mestre dos Serviços",
+    description: "Conserto de eletrônicos em Curitiba: TV, som, home theater, micro-ondas, cafeteira, aspirador, ferramentas e equipamentos diversos.",
+    schemas: [localBusiness],
+  },
+  {
+    path: "/termos-orcamento-pre-aprovado",
+    title: "Termos de orçamento pré-aprovado | Mestre dos Serviços",
+    description: "Termos da política de orçamento pré-aprovado, taxa de visita técnica e diagnóstico de eletrodomésticos. Conformidade com o CDC.",
+    schemas: [localBusiness],
+  },
+);
 
 // Append blog articles automatically
 for (const a of ARTICLES) {
