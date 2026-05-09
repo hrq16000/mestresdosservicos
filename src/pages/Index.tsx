@@ -13,6 +13,7 @@ import ScarcityBanner from "@/components/ScarcityBanner";
 import TrustBadges from "@/components/TrustBadges";
 import ExitIntentPopup from "@/components/ExitIntentPopup";
 import Testimonials from "@/components/Testimonials";
+import HomeFAQ from "@/components/HomeFAQ";
 
 const Index = () => {
   const localBusinessSchema = {
@@ -223,6 +224,7 @@ const Index = () => {
           <ClientTypes />
           <Testimonials />
           <WhyChooseUs />
+          <HomeFAQ />
           <PriceSection />
           <LocationsSection />
         </main>
