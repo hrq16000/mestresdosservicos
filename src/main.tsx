@@ -10,6 +10,28 @@ createRoot(document.getElementById("root")!).render(<App />);
  * de rota (MutationObserver no body). Respeita prefers-reduced-motion.
  */
 if (typeof window !== "undefined") {
+  // Aplica classes de rota no <body> para CSS global (reduced-motion + home flatten)
+  const applyRouteClass = () => {
+    const p = window.location.pathname;
+    const b = document.body;
+    b.classList.toggle("route-admin", p.startsWith("/admin"));
+    b.classList.toggle("route-local", p.startsWith("/local"));
+    b.classList.toggle("route-home", p === "/" || p === "/index");
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyRouteClass, { once: true });
+  } else {
+    applyRouteClass();
+  }
+  // Reaplica em mudanças de rota (SPA via pushState/popstate)
+  const _push = history.pushState;
+  history.pushState = function (...args) {
+    const r = _push.apply(this, args as Parameters<typeof history.pushState>);
+    queueMicrotask(applyRouteClass);
+    return r;
+  };
+  window.addEventListener("popstate", applyRouteClass);
+
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (!reduced) {
     const io = new IntersectionObserver(
