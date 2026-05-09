@@ -20,6 +20,8 @@ const TecnicosCategoria = () => {
   const cwb = constructionBairros.filter((b) => b.cidade === "Curitiba");
   const sjp = constructionBairros.filter((b) => b.cidade === "São José dos Pinhais");
 
+  const outrosTecnicos = tecnicosCategories.filter((c) => c.slug !== cat.slug);
+
   const certs = [
     { icon: ShieldCheck, label: "NR-10 / NR-35 quando aplicável" },
     { icon: GraduationCap, label: "Profissionais com formação técnica (SENAI / cursos livres)" },
@@ -77,6 +79,36 @@ const TecnicosCategoria = () => {
     </section>
   );
 
+  const atendemosTambemSection = (
+    <section className="py-12 bg-background border-t border-border/40">
+      <div className="container max-w-5xl">
+        <h2 className="font-display text-xl md:text-2xl font-bold mb-2 text-center">
+          Atendemos também em
+        </h2>
+        <p className="text-center text-sm text-muted-foreground mb-6">
+          Outras especialidades técnicas em Curitiba e Região
+        </p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Link
+            to="/tecnicos"
+            className="text-xs md:text-sm bg-primary/10 text-primary border border-primary/30 hover:bg-primary/15 rounded-full px-3 py-1 transition"
+          >
+            Todos os técnicos
+          </Link>
+          {outrosTecnicos.map((o) => (
+            <Link
+              key={o.slug}
+              to={`/tecnicos/${o.slug}`}
+              className="text-xs md:text-sm bg-card border border-border/60 hover:border-primary/40 hover:bg-primary/5 rounded-full px-3 py-1 transition"
+            >
+              {o.serviceName}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <ConstructionPageTemplate
       title={cat.title} h1={cat.h1} subtitle={cat.subtitle}
@@ -86,7 +118,7 @@ const TecnicosCategoria = () => {
       services={cat.services} faqs={cat.faqs}
       serviceName={cat.serviceName} metaDescription={cat.metaDescription}
       currentSlug={cat.slug} hub={hub}
-      extraSection={<>{especialidadesSection}{bairrosSection}</>}
+      extraSection={<>{especialidadesSection}{bairrosSection}{atendemosTambemSection}</>}
     />
   );
 };
