@@ -227,6 +227,7 @@ const WhatsAppQuizDialog = ({
     setPhotos([]);
     setAttempted({});
     setCustomCity("");
+    setAddress("");
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
