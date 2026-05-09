@@ -462,6 +462,11 @@ const App = () => (
             <Route path="/conserto-ar-condicionado-pinhais" element={<ConsertoArCondicionadoPinhais />} />
             <Route path="/conserto-ar-condicionado-colombo" element={<ConsertoArCondicionadoColombo />} />
             
+            {/* Páginas locais bairro × serviço (72) */}
+            {BAIRRO_SERVICOS.map((b) => (
+              <Route key={b.path} path={b.path} element={<BairroServicoPage data={b} />} />
+            ))}
+
             <Route path="/locais" element={<Locais />} />
             <Route path="/curitiba" element={<Curitiba />} />
             <Route path="/sao-jose-dos-pinhais" element={<SaoJoseDosPinhais />} />
