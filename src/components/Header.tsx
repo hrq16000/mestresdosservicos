@@ -4,6 +4,7 @@ import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.jpg";
 import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
+import LocationSelector from "./LocationSelector";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -54,6 +55,7 @@ const Header = () => {
 
         {/* CTA Buttons */}
         <div className="hidden md:flex items-center gap-3">
+          <LocationSelector />
           <a href="tel:+5541997452053">
             <Button variant="outline" size="sm" className="gap-2">
               <Phone className="h-4 w-4" />
@@ -101,6 +103,11 @@ const Header = () => {
               </Link>
             ))}
             <div className="flex gap-2 mt-4">
+              <div className="w-full">
+                <LocationSelector className="w-full justify-center" />
+              </div>
+            </div>
+            <div className="flex gap-2 mt-2">
               <a href="tel:+5541997452053" className="flex-1">
                 <Button variant="outline" className="w-full gap-2">
                   <Phone className="h-4 w-4" />
