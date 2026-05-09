@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2 } from "lucide-react";
 import {
@@ -58,6 +58,18 @@ const CITIES = [
   "Outra",
 ];
 
+const STORAGE_KEY = "mds_quiz_progress_v1";
+
+// Máscara BR: (41) 9 9999-9999 / (41) 9999-9999
+const formatPhoneBR = (raw: string) => {
+  const d = raw.replace(/\D/g, "").slice(0, 11);
+  if (d.length === 0) return "";
+  if (d.length <= 2) return `(${d}`;
+  if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+  if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 3)} ${d.slice(3, 7)}-${d.slice(7)}`;
+};
+
 const WhatsAppQuizDialog = ({
   open,
   onOpenChange,
@@ -78,6 +90,37 @@ const WhatsAppQuizDialog = ({
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
   const [attempted, setAttempted] = useState<{ [k: number]: boolean }>({});
+
+  // Carrega progresso salvo do localStorage ao abrir
+  useEffect(() => {
+    if (!open) return;
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (s.service && !defaultService) setService(s.service);
+      if (s.problem) setProblem(s.problem);
+      if (s.urgency) setUrgency(s.urgency);
+      if (s.propertyType) setPropertyType(s.propertyType);
+      if (s.city && !defaultCity) setCity(s.city);
+      if (s.neighborhood && !defaultNeighborhood) setNeighborhood(s.neighborhood);
+      if (s.name) setName(s.name);
+      if (s.phone) setPhone(s.phone);
+      if (typeof s.step === "number") setStep(s.step);
+    } catch {}
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Salva progresso a cada mudança relevante
+  useEffect(() => {
+    if (!open) return;
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, name, phone, step })
+      );
+    } catch {}
+  }, [open, service, problem, urgency, propertyType, city, neighborhood, name, phone, step]);
 
   // refs para focar no primeiro campo pendente
   const refs = {
@@ -159,6 +202,7 @@ const WhatsAppQuizDialog = ({
     setAccepted(false);
     setPhotos([]);
     setAttempted({});
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
   const handlePhotos = async (files: FileList | null) => {
@@ -253,16 +297,32 @@ const WhatsAppQuizDialog = ({
   const allValid2 = valid.urgency && valid.propertyType && valid.city;
   const allValid3 = valid.name && valid.phone && valid.accepted;
 
+  const TOTAL_STEPS = 3;
+  const stepCompletion = step === 1 ? (allValid1 ? 1 : 0) : step === 2 ? (allValid2 ? 1 : 0) : (allValid3 ? 1 : 0);
+  const progressPct = Math.round(((step - 1 + stepCompletion) / TOTAL_STEPS) * 100);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="font-display text-xl">
-            Atendimento via WhatsApp — Etapa {step} de 3
+            Atendimento via WhatsApp — Etapa {step} de {TOTAL_STEPS}
           </DialogTitle>
           <DialogDescription>
             Responda 30 segundos para que o técnico já chegue com o contexto certo.
           </DialogDescription>
+          <div className="mt-2">
+            <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
+              <span>Progresso</span>
+              <span className="font-semibold">{progressPct}%</span>
+            </div>
+            <div className="h-2 w-full bg-muted rounded-full overflow-hidden" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
+              <div
+                className="h-full bg-primary transition-all duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+          </div>
         </DialogHeader>
 
         {step === 1 && (
@@ -403,7 +463,18 @@ const WhatsAppQuizDialog = ({
             </div>
             <div>
               <Label htmlFor="tel">Telefone / WhatsApp</Label>
-              <Input id="tel" ref={refs.phone} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(41) 9 9999-9999" className={fieldClass("phone")} />
+              <Input
+                id="tel"
+                ref={refs.phone}
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                maxLength={16}
+                value={phone}
+                onChange={(e) => setPhone(formatPhoneBR(e.target.value))}
+                placeholder="(41) 9 9999-9999"
+                className={fieldClass("phone")}
+              />
               {attempted[3] && !valid.phone && (
                 <p className="text-xs text-red-600 mt-1">Informe um telefone válido.</p>
               )}
