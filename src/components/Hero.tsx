@@ -2,7 +2,7 @@ import { Phone, Zap, Wrench, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 const Hero = () => {
-  return <section className="relative bg-hero overflow-hidden">
+  return <section className="relative bg-hero overflow-hidden hero-reveal">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-secondary rounded-full blur-3xl" />
