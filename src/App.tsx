@@ -153,6 +153,7 @@ import SeoPanel from "./pages/admin/SeoPanel";
 import ConversoesPanel from "./pages/admin/ConversoesPanel";
 import ParceirosPanel from "./pages/admin/ParceirosPanel";
 import SolicitacoesPanel from "./pages/admin/SolicitacoesPanel";
+import MetricasPanel from "./pages/admin/MetricasPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
