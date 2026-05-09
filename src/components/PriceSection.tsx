@@ -16,7 +16,7 @@ const PriceSection = () => {
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-primary relative overflow-hidden">
+    <section className="py-10 md:py-16 bg-primary relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-0 right-0 w-96 h-96 bg-secondary rounded-full blur-3xl" />
