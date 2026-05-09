@@ -27,22 +27,22 @@ const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground">
       {/* CTA Section */}
-      <div className="bg-secondary py-8">
+      <div className="bg-secondary py-5">
         <div className="container text-center">
-          <h3 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">
+          <h3 className="font-display text-xl md:text-2xl font-bold text-secondary-foreground mb-2">
             Precisa de um serviço? Chame agora!
           </h3>
-          <p className="text-secondary-foreground/80 mb-6">
+          <p className="text-secondary-foreground/80 mb-4 text-sm">
             Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
           </p>
           <button
             onClick={() => setWaOpen(true)}
-            className="inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-8 py-4 rounded-xl font-display font-bold text-lg shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
+            className="inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-base shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
           >
-            <MessageCircle className="h-6 w-6" />
+            <MessageCircle className="h-5 w-5" />
             WhatsApp: (41) 99745-2053
           </button>
-          <p className="text-secondary-foreground/70 text-xs mt-3">
+          <p className="text-secondary-foreground/70 text-xs mt-2">
             Ao prosseguir você aceita os{" "}
             <Link to="/termos-orcamento-pre-aprovado" className="underline font-semibold">
               Termos e Condições
@@ -52,14 +52,14 @@ const Footer = () => {
       </div>
 
       {/* Main Footer */}
-      <div className="container py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="container py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Brand */}
           <div>
-            <Link to="/" className="flex items-center gap-3 mb-4">
-              <img src={logo} alt="Mestre dos Serviços" className="h-16 w-16 rounded-lg" />
+            <Link to="/" className="flex items-center gap-3 mb-3">
+              <img src={logo} alt="Mestre dos Serviços" className="h-12 w-12 rounded-lg" />
             </Link>
-            <p className="text-primary-foreground/80 text-sm mb-4">
+            <p className="text-primary-foreground/80 text-sm mb-3">
               Sua casa e sua empresa nas mãos dos melhores profissionais. Qualidade, segurança e atendimento rápido.
             </p>
             <div className="flex gap-4">
@@ -146,7 +146,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom */}
-        <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center">
+        <div className="border-t border-primary-foreground/20 mt-6 pt-5 text-center">
           <p className="text-primary-foreground/60 text-sm">
             © {new Date().getFullYear()} Mestre dos Serviços. Todos os direitos reservados.
           </p>
