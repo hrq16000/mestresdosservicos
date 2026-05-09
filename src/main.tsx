@@ -25,7 +25,11 @@ if (typeof window !== "undefined") {
     );
 
     const tag = (root: ParentNode) => {
+      // Não aplica scroll-reveal em rotas administrativas (UX/operacional)
+      if (window.location.pathname.startsWith("/admin")) return;
       root.querySelectorAll<HTMLElement>("section:not([data-reveal])").forEach((el) => {
+        // Skip se estiver dentro de áreas críticas/admin marcadas com data-no-reveal
+        if (el.closest("[data-no-reveal]")) return;
         el.setAttribute("data-reveal", "");
         io.observe(el);
       });

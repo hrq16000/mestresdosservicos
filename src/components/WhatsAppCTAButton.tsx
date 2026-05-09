@@ -49,7 +49,7 @@ const WhatsAppCTAButton = ({
       <Button
         variant={variant}
         size={size}
-        className={cn("gap-2", fullWidth && "w-full", className)}
+        className={cn("gap-2 cta-shine", fullWidth && "w-full", className)}
         onClick={() => setOpen(true)}
       >
         {icon ?? <MessageCircle className="h-5 w-5" />}

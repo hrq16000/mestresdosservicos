@@ -2,7 +2,7 @@ import { Phone, Zap, Wrench, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 const Hero = () => {
-  return <section className="relative bg-hero overflow-hidden">
+  return <section className="relative bg-hero overflow-hidden hero-reveal">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-20 left-10 w-72 h-72 bg-secondary rounded-full blur-3xl" />
@@ -66,7 +66,7 @@ const Hero = () => {
               noticeClassName="text-primary-foreground/70"
             />
             <a href="tel:+5541997452053">
-              <Button variant="outline" size="xl" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+              <Button variant="outline" size="xl" className="cta-shine w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                 <Phone className="h-5 w-5" />
                 (41) 9 9745-2053
               </Button>

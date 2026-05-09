@@ -47,7 +47,7 @@ const PriceSection = () => {
             {benefits.map((benefit, index) => (
               <div
                 key={index}
-                className="flex items-center gap-2 bg-primary-foreground/10 rounded-lg px-3 py-2"
+                className="card-lift flex items-center gap-2 bg-primary-foreground/10 rounded-lg px-3 py-2"
               >
                 <Check className="h-4 w-4 text-secondary flex-shrink-0" />
                 <span className="text-sm text-primary-foreground">{benefit}</span>
@@ -55,7 +55,7 @@ const PriceSection = () => {
             ))}
           </div>
 
-          <Button variant="hero" size="xl" className="gap-2" onClick={() => setWaOpen(true)}>
+          <Button variant="hero" size="xl" className="cta-shine gap-2" onClick={() => setWaOpen(true)}>
             <MessageCircle className="h-5 w-5" />
             Agendar Serviço Agora
           </Button>
