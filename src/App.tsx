@@ -149,6 +149,24 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 
 // Admin Panel
 import AdminPanel from "./pages/AdminPanel";
+import SeoPanel from "./pages/admin/SeoPanel";
+
+// Bairros principais (Marido de Aluguel)
+import CentroCuritibaB from "./pages/bairros/CentroCuritiba";
+import BatelCuritibaB from "./pages/bairros/BatelCuritiba";
+import AguaVerdeCuritibaB from "./pages/bairros/AguaVerdeCuritiba";
+import BoaVistaCuritibaB from "./pages/bairros/BoaVistaCuritiba";
+import BoqueiraoCuritibaB from "./pages/bairros/BoqueirãoCuritiba";
+import CajuruCuritibaB from "./pages/bairros/CajuruCuritiba";
+import PortaoCuritibaB from "./pages/bairros/PortaoCuritiba";
+import SantaFelicidadeCuritibaB from "./pages/bairros/SantaFelicidadeCuritiba";
+import XaximCuritibaB from "./pages/bairros/XaximCuritiba";
+import CentroSaoJoseB from "./pages/bairros/BoqueiraoSaoJose";
+import AfonsoPenaSaoJoseB from "./pages/bairros/AfonsoPenaSaoJose";
+import CentroPinhaisB from "./pages/bairros/CentroPinhais";
+import CentroColomboB from "./pages/bairros/CentroColombo";
+import CentroAraucariaB from "./pages/bairros/CentroAraucaria";
+import CentroCampoLargoB from "./pages/bairros/CentroCampoLargo";
 
 // Termos
 import TermosOrcamento from "./pages/TermosOrcamento";
@@ -355,6 +373,24 @@ const App = () => (
             
             {/* Admin Panel */}
             <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/admin/seo" element={<SeoPanel />} />
+
+            {/* Bairros - Marido de Aluguel */}
+            <Route path="/bairro/centro-curitiba" element={<CentroCuritibaB />} />
+            <Route path="/bairro/batel-curitiba" element={<BatelCuritibaB />} />
+            <Route path="/bairro/agua-verde-curitiba" element={<AguaVerdeCuritibaB />} />
+            <Route path="/bairro/boa-vista-curitiba" element={<BoaVistaCuritibaB />} />
+            <Route path="/bairro/boqueirao-curitiba" element={<BoqueiraoCuritibaB />} />
+            <Route path="/bairro/cajuru-curitiba" element={<CajuruCuritibaB />} />
+            <Route path="/bairro/portao-curitiba" element={<PortaoCuritibaB />} />
+            <Route path="/bairro/santa-felicidade-curitiba" element={<SantaFelicidadeCuritibaB />} />
+            <Route path="/bairro/xaxim-curitiba" element={<XaximCuritibaB />} />
+            <Route path="/bairro/centro-sao-jose" element={<CentroSaoJoseB />} />
+            <Route path="/bairro/afonso-pena-sao-jose" element={<AfonsoPenaSaoJoseB />} />
+            <Route path="/bairro/centro-pinhais" element={<CentroPinhaisB />} />
+            <Route path="/bairro/centro-colombo" element={<CentroColomboB />} />
+            <Route path="/bairro/centro-araucaria" element={<CentroAraucariaB />} />
+            <Route path="/bairro/centro-campo-largo" element={<CentroCampoLargoB />} />
             
             {/* Premium Repair - MacBook */}
             <Route path="/reparo-macbook-curitiba" element={<ReparoMacBookCuritiba />} />
