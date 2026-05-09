@@ -3,9 +3,11 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.jpg";
+import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [waOpen, setWaOpen] = useState(false);
   const location = useLocation();
 
   const navLinks = [
@@ -58,16 +60,10 @@ const Header = () => {
               <span className="hidden xl:inline">(41) 99745-2053</span>
             </Button>
           </a>
-          <a
-            href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="whatsapp" size="sm" className="gap-2">
-              <MessageCircle className="h-4 w-4" />
-              WhatsApp
-            </Button>
-          </a>
+          <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
+            <MessageCircle className="h-4 w-4" />
+            WhatsApp
+          </Button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -105,21 +101,22 @@ const Header = () => {
                   Ligar
                 </Button>
               </a>
-              <a
-                href="https://wa.me/5541997452053?text=Olá! Gostaria de um orçamento."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1"
+              <Button
+                variant="whatsapp"
+                className="flex-1 w-full gap-2"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  setWaOpen(true);
+                }}
               >
-                <Button variant="whatsapp" className="w-full gap-2">
-                  <MessageCircle className="h-4 w-4" />
-                  WhatsApp
-                </Button>
-              </a>
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </Button>
             </div>
           </nav>
         </div>
       )}
+      <WhatsAppQuizDialog open={waOpen} onOpenChange={setWaOpen} />
     </header>
   );
 };

@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { MessageCircle, Check, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 
 const PriceSection = () => {
+  const [waOpen, setWaOpen] = useState(false);
   const benefits = [
     "Diagnóstico inicial incluso",
     "Profissional qualificado",
@@ -52,16 +55,16 @@ const PriceSection = () => {
             ))}
           </div>
 
-          <a
-            href="https://wa.me/5541997452053?text=Olá! Gostaria de agendar um serviço. Vi que o preço começa em R$ 99,99."
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="hero" size="xl" className="gap-2">
-              <MessageCircle className="h-5 w-5" />
-              Agendar Serviço Agora
-            </Button>
-          </a>
+          <Button variant="hero" size="xl" className="gap-2" onClick={() => setWaOpen(true)}>
+            <MessageCircle className="h-5 w-5" />
+            Agendar Serviço Agora
+          </Button>
+          <p className="text-primary-foreground/60 text-xs mt-3">
+            Ao prosseguir você aceita os{" "}
+            <Link to="/termos-orcamento-pre-aprovado" className="underline">
+              Termos e Condições
+            </Link>.
+          </p>
 
           <p className="text-primary-foreground/50 text-xs mt-6">
             *Taxa de deslocamento pode variar conforme a região. Consulte condições.
@@ -73,6 +76,7 @@ const PriceSection = () => {
           </p>
         </div>
       </div>
+      <WhatsAppQuizDialog open={waOpen} onOpenChange={setWaOpen} />
     </section>
   );
 };

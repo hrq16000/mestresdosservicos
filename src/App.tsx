@@ -25,6 +25,7 @@ import Araucaria from "./pages/Araucaria";
 import CampoLargo from "./pages/CampoLargo";
 import Contato from "./pages/Contato";
 import NotFound from "./pages/NotFound";
+import Blog from "./pages/Blog";
 
 // FAQ Pages
 import FAQInformatica from "./pages/faq/FAQInformatica";
@@ -419,6 +420,7 @@ const App = () => (
             <Route path="/campo-largo" element={<CampoLargo />} />
             <Route path="/contato" element={<Contato />} />
             <Route path="/termos-orcamento-pre-aprovado" element={<TermosOrcamento />} />
+            <Route path="/blog" element={<Blog />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
