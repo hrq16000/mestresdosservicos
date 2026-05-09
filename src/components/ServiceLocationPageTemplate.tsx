@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
+import LocalBusinessSchema from "./LocalBusinessSchema";
 
 interface ServiceLocationPageTemplateProps {
   service: string;
@@ -30,6 +31,13 @@ const ServiceLocationPageTemplate = ({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <LocalBusinessSchema
+        name={`${service} em ${city} | Mestre dos Serviços`}
+        description={description}
+        city={city}
+        url={`https://mestredosservicos.com.br/${serviceSlug}-${citySlug}`}
+        service={service}
+      />
       <Header />
       <main className="flex-1">
         {/* Hero */}
