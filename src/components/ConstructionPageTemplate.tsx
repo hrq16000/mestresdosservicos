@@ -97,10 +97,10 @@ const ConstructionPageTemplate = ({
 
   // Reviews / social proof — usa banco quando há, senão fallback didático
   const fallbackReviews = [
-    { author: "Cliente verificado", rating: 5, text: `Equipe pontual e caprichosa. Ficou ótimo o serviço de ${serviceName.toLowerCase()}.` },
-    { author: "Cliente verificado", rating: 5, text: "Atendimento rápido pelo WhatsApp e orçamento honesto, sem surpresas." },
-    { author: "Cliente verificado", rating: 5, text: "Recomendo. Cumpriram prazo e deixaram tudo limpo no final." },
-    { author: "Cliente verificado", rating: 4, text: "Bom serviço, comunicação clara e profissionais educados." },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 5, text: `Equipe pontual e caprichosa. Ficou ótimo o serviço de ${serviceName.toLowerCase()}.` },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 5, text: "Atendimento rápido pelo WhatsApp e orçamento honesto, sem surpresas." },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 5, text: "Recomendo. Cumpriram prazo e deixaram tudo limpo no final." },
+    { id: undefined as string | undefined, author: "Cliente verificado", rating: 4, text: "Bom serviço, comunicação clara e profissionais educados." },
   ];
   const reviews =
     dbReviews && dbReviews.length > 0
@@ -360,7 +360,15 @@ const ConstructionPageTemplate = ({
                       ))}
                     </div>
                     <p className="text-foreground text-sm leading-relaxed mb-3">"{r.text}"</p>
-                    <p className="text-xs text-muted-foreground">— {r.author}</p>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs text-muted-foreground">— {r.author}</p>
+                      {r.id && (
+                        <button onClick={() => reportReview(r.id)}
+                          className="text-[10px] uppercase text-muted-foreground hover:text-destructive inline-flex items-center gap-1">
+                          <Flag className="h-3 w-3" /> Denunciar
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -412,6 +420,21 @@ const ConstructionPageTemplate = ({
           )}
 
           {extraSection}
+
+          {/* Cross-hub linking + bairros relacionados */}
+          {currentSlug && (
+            <RelatedHubsSection
+              currentHub={
+                hubCfg.basePath === "/eletronicos" ? "eletronicos"
+                : hubCfg.basePath === "/tecnicos" ? "tecnicos"
+                : "construcao"
+              }
+              currentSlug={currentSlug}
+              bairro={bairro}
+              cidade={cidade}
+              bairros={constructionBairros}
+            />
+          )}
 
           {/* FAQ */}
           <section className="py-14 bg-background">
