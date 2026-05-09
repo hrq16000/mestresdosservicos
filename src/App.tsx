@@ -387,6 +387,7 @@ const App = () => (
             <Route path="/admin/conversoes" element={<ConversoesPanel />} />
             <Route path="/admin/parceiros" element={<ParceirosPanel />} />
             <Route path="/admin/solicitacoes" element={<SolicitacoesPanel />} />
+            <Route path="/admin/metricas" element={<MetricasPanel />} />
 
             {/* Bairros - Marido de Aluguel */}
             <Route path="/bairro/centro-curitiba" element={<CentroCuritibaB />} />
