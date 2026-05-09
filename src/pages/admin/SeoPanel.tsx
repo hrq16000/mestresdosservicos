@@ -9,7 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning, Download, Upload, History, RotateCcw } from "lucide-react";
 import { PRERENDER_ROUTES } from "@/seo/routesManifest";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -48,6 +49,9 @@ const SeoPanel = () => {
   const [validating, setValidating] = useState(false);
   const [lhRuns, setLhRuns] = useState<LhRow[]>([]);
   const [lhBusy, setLhBusy] = useState(false);
+  const [versions, setVersions] = useState<VersionRow[]>([]);
+  const [historyPath, setHistoryPath] = useState<string | null>(null);
+  const [buildReport, setBuildReport] = useState<BuildReport | null>(null);
 
   useEffect(() => {
     SITEMAPS.forEach((p) => {
@@ -76,10 +80,75 @@ const SeoPanel = () => {
     if (data) setLhRuns(data as LhRow[]);
   }, []);
 
+  const loadBuildReport = useCallback(async () => {
+    // Try DB first (posted by build), fall back to static JSON in /public
+    const { data } = await supabase
+      .from("seo_validation_reports")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(1);
+    if (data && data.length) {
+      const r = data[0] as unknown as { created_at: string; total_routes: number; total_schemas: number; errors_count: number; warnings_count: number; issues: ValidationIssue[] };
+      setBuildReport({ createdAt: r.created_at, totalRoutes: r.total_routes, totalSchemas: r.total_schemas, errors: r.errors_count, warnings: r.warnings_count, issues: r.issues, source: "db" });
+      return;
+    }
+    try {
+      const r = await fetch("/seo-validation-report.json", { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        setBuildReport({
+          createdAt: j.generatedAt,
+          totalRoutes: j.totalRoutes,
+          totalSchemas: j.totalSchemas,
+          errors: j.issues.filter((i: ValidationIssue) => i.level === "error").length,
+          warnings: j.issues.filter((i: ValidationIssue) => i.level === "warn").length,
+          issues: j.issues,
+          source: "build-json",
+        });
+      }
+    } catch { /* none */ }
+  }, []);
+
   useEffect(() => {
     loadOverrides();
     loadLighthouse();
-  }, [loadOverrides, loadLighthouse]);
+    loadBuildReport();
+  }, [loadOverrides, loadLighthouse, loadBuildReport]);
+
+  const pingIndexNow = async (paths: string[]) => {
+    try {
+      await supabase.functions.invoke("indexnow-ping", { body: { paths } });
+    } catch (e) {
+      console.warn("IndexNow ping failed", e);
+    }
+  };
+
+  const openHistory = async (path: string) => {
+    setHistoryPath(path);
+    const { data } = await supabase
+      .from("seo_override_versions")
+      .select("*")
+      .eq("path", path)
+      .order("changed_at", { ascending: false })
+      .limit(20);
+    setVersions((data ?? []) as VersionRow[]);
+  };
+
+  const revertTo = async (v: VersionRow) => {
+    const payload = {
+      path: v.path,
+      title: v.title,
+      description: v.description,
+      keywords: v.keywords,
+      og_image: v.og_image,
+    };
+    const { error } = await supabase.from("seo_overrides").upsert(payload, { onConflict: "path" });
+    if (error) return toast.error(error.message);
+    toast.success("Versão restaurada.");
+    pingIndexNow([v.path]);
+    loadOverrides();
+    openHistory(v.path);
+  };
 
   const startEdit = (path: string) => {
     setEditing(path);
@@ -107,6 +176,7 @@ const SeoPanel = () => {
     if (error) toast.error("Falha ao salvar: " + error.message);
     else {
       toast.success("Override salvo. Aplicado no próximo build.");
+      pingIndexNow([editing]);
       setEditing(null);
       loadOverrides();
     }
@@ -117,8 +187,77 @@ const SeoPanel = () => {
     if (error) toast.error(error.message);
     else {
       toast.success("Override removido.");
+      pingIndexNow([path]);
       loadOverrides();
     }
+  };
+
+  const exportCsv = () => {
+    const header = "path,title,description,keywords,og_image";
+    const esc = (v: string | null | undefined) =>
+      v == null ? "" : `"${String(v).replace(/"/g, '""')}"`;
+    const rows = PRERENDER_ROUTES.map((r) => {
+      const o = overrides[r.path];
+      return [r.path, o?.title ?? "", o?.description ?? "", o?.keywords ?? "", o?.og_image ?? ""]
+        .map(esc)
+        .join(",");
+    });
+    const csv = [header, ...rows].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `seo-overrides-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const importCsv = async (file: File) => {
+    const text = await file.text();
+    const lines = text.split(/\r?\n/).filter(Boolean);
+    if (!lines.length) return toast.error("CSV vazio");
+    // Parse header
+    const parseRow = (line: string): string[] => {
+      const out: string[] = [];
+      let cur = "";
+      let inQ = false;
+      for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (inQ) {
+          if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (c === '"') inQ = false;
+          else cur += c;
+        } else {
+          if (c === ",") { out.push(cur); cur = ""; }
+          else if (c === '"') inQ = true;
+          else cur += c;
+        }
+      }
+      out.push(cur);
+      return out;
+    };
+    const header = parseRow(lines[0]).map((h) => h.trim().toLowerCase());
+    const idx = (k: string) => header.indexOf(k);
+    const iPath = idx("path");
+    if (iPath < 0) return toast.error("CSV precisa de coluna 'path'");
+    const iTitle = idx("title"), iDesc = idx("description"), iKw = idx("keywords"), iOg = idx("og_image");
+    const rows = lines.slice(1).map(parseRow);
+    const payload = rows
+      .filter((r) => r[iPath]?.trim())
+      .map((r) => ({
+        path: r[iPath].trim(),
+        title: iTitle >= 0 ? (r[iTitle]?.trim() || null) : null,
+        description: iDesc >= 0 ? (r[iDesc]?.trim() || null) : null,
+        keywords: iKw >= 0 ? (r[iKw]?.trim() || null) : null,
+        og_image: iOg >= 0 ? (r[iOg]?.trim() || null) : null,
+      }))
+      .filter((p) => p.title || p.description || p.keywords || p.og_image);
+    if (!payload.length) return toast.error("Nenhuma linha com conteúdo para importar");
+    const { error } = await supabase.from("seo_overrides").upsert(payload, { onConflict: "path" });
+    if (error) return toast.error(error.message);
+    toast.success(`${payload.length} override(s) importado(s)`);
+    pingIndexNow(payload.map((p) => p.path));
+    loadOverrides();
   };
 
   const runValidation = () => {
@@ -214,9 +353,10 @@ const SeoPanel = () => {
         </div>
 
         <Tabs defaultValue="editor" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="editor">Editor</TabsTrigger>
             <TabsTrigger value="validation">Validação</TabsTrigger>
+            <TabsTrigger value="build-report">Relatório Build</TabsTrigger>
             <TabsTrigger value="lighthouse">CWV / Lighthouse</TabsTrigger>
             <TabsTrigger value="sitemaps">Sitemaps</TabsTrigger>
           </TabsList>
@@ -228,6 +368,21 @@ const SeoPanel = () => {
                 <p className="text-sm text-muted-foreground">Personalize SEO de qualquer rota. Aplicado na próxima build (pré-render).</p>
               </CardHeader>
               <CardContent className="space-y-4">
+                <div className="flex flex-wrap gap-2">
+                  <Button size="sm" variant="outline" onClick={exportCsv}>
+                    <Download className="h-4 w-4 mr-1" />Exportar CSV
+                  </Button>
+                  <Button size="sm" variant="outline" asChild>
+                    <label className="cursor-pointer">
+                      <Upload className="h-4 w-4 mr-1" />Importar CSV
+                      <input type="file" accept=".csv,text/csv" className="hidden"
+                        onChange={(e) => { const f = e.target.files?.[0]; if (f) importCsv(f); e.currentTarget.value = ""; }} />
+                    </label>
+                  </Button>
+                  <span className="text-xs text-muted-foreground self-center">
+                    Edite em massa no Excel/Sheets. Linhas com path existente sobrescrevem; campos vazios mantêm o anterior do manifesto.
+                  </span>
+                </div>
                 <Input placeholder="Filtrar por path ou título..." value={filter} onChange={(e) => setFilter(e.target.value)} />
                 <div className="max-h-[500px] overflow-y-auto space-y-1 border rounded-md">
                   {filteredRoutes.map((r) => {
@@ -240,6 +395,9 @@ const SeoPanel = () => {
                         </div>
                         {has && <Badge variant="secondary">custom</Badge>}
                         <Button size="sm" variant="outline" onClick={() => startEdit(r.path)}>Editar</Button>
+                        <Button size="sm" variant="ghost" onClick={() => openHistory(r.path)} title="Histórico">
+                          <History className="h-4 w-4" />
+                        </Button>
                         {has && (
                           <Button size="sm" variant="ghost" onClick={() => removeOverride(r.path)}>
                             <Trash2 className="h-4 w-4" />
@@ -314,6 +472,45 @@ const SeoPanel = () => {
                 <div className="mt-4 text-xs text-muted-foreground">
                   Para validação oficial, use o <a className="underline" target="_blank" rel="noreferrer" href="https://search.google.com/test/rich-results">Rich Results Test</a> com a URL de uma rota pré-renderizada.
                 </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="build-report" className="space-y-4 pt-4">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between">
+                <div>
+                  <CardTitle>Relatório de validação do último build</CardTitle>
+                  <p className="text-sm text-muted-foreground">Gerado automaticamente pelo plugin de prerender. Corrija erros antes de publicar.</p>
+                </div>
+                <Button variant="outline" size="sm" onClick={loadBuildReport}>Atualizar</Button>
+              </CardHeader>
+              <CardContent>
+                {!buildReport && <p className="text-sm text-muted-foreground">Nenhum relatório encontrado. Faça um deploy/build para gerá-lo.</p>}
+                {buildReport && (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
+                      <div className="border rounded p-2"><div className="text-xs text-muted-foreground">Rotas</div><div className="text-2xl font-bold">{buildReport.totalRoutes}</div></div>
+                      <div className="border rounded p-2"><div className="text-xs text-muted-foreground">Schemas</div><div className="text-2xl font-bold">{buildReport.totalSchemas}</div></div>
+                      <div className="border rounded p-2"><div className="text-xs text-muted-foreground">Erros</div><div className={`text-2xl font-bold ${buildReport.errors > 0 ? "text-destructive" : "text-green-600"}`}>{buildReport.errors}</div></div>
+                      <div className="border rounded p-2"><div className="text-xs text-muted-foreground">Avisos</div><div className="text-2xl font-bold text-amber-600">{buildReport.warnings}</div></div>
+                    </div>
+                    <div className="text-xs text-muted-foreground">
+                      Gerado em {new Date(buildReport.createdAt).toLocaleString("pt-BR")} ({buildReport.source})
+                    </div>
+                    <div className="max-h-[480px] overflow-y-auto space-y-1">
+                      {buildReport.issues.length === 0 && <div className="text-green-600 text-sm flex items-center gap-2"><CheckCircle2 className="h-4 w-4" />Sem problemas detectados.</div>}
+                      {buildReport.issues.map((i, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs border-b py-1">
+                          <FileWarning className={`h-4 w-4 mt-0.5 shrink-0 ${i.level === "error" ? "text-destructive" : "text-amber-500"}`} />
+                          <code className="font-mono">{i.path}</code>
+                          <span className="text-muted-foreground">{i.type}</span>
+                          <span>{i.message}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
@@ -400,6 +597,33 @@ const SeoPanel = () => {
         </Card>
           </TabsContent>
         </Tabs>
+
+        <Dialog open={!!historyPath} onOpenChange={(o) => !o && setHistoryPath(null)}>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Histórico de versões — <code className="text-sm">{historyPath}</code></DialogTitle>
+            </DialogHeader>
+            <div className="space-y-2 max-h-[60vh] overflow-y-auto">
+              {versions.length === 0 && <p className="text-sm text-muted-foreground">Sem versões registradas.</p>}
+              {versions.map((v) => (
+                <div key={v.id} className="border rounded-md p-3 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <Badge variant={v.action === "DELETE" || v.action === "delete" ? "destructive" : "secondary"}>{v.action}</Badge>
+                      <span className="text-xs text-muted-foreground">{new Date(v.changed_at).toLocaleString("pt-BR")}</span>
+                    </div>
+                    <Button size="sm" variant="outline" onClick={() => revertTo(v)}>
+                      <RotateCcw className="h-4 w-4 mr-1" />Reverter
+                    </Button>
+                  </div>
+                  <div className="text-xs"><strong>title:</strong> {v.title || <em>(vazio)</em>}</div>
+                  <div className="text-xs"><strong>description:</strong> {v.description || <em>(vazio)</em>}</div>
+                  {v.og_image && <div className="text-xs truncate"><strong>og_image:</strong> {v.og_image}</div>}
+                </div>
+              ))}
+            </div>
+          </DialogContent>
+        </Dialog>
       </main>
       <Footer />
     </>
@@ -429,6 +653,27 @@ interface LhRow {
   inp_ms: number | null;
   cls: number | null;
   created_at: string;
+}
+
+interface VersionRow {
+  id: string;
+  path: string;
+  title: string | null;
+  description: string | null;
+  keywords: string | null;
+  og_image: string | null;
+  action: string;
+  changed_at: string;
+}
+
+interface BuildReport {
+  createdAt: string;
+  totalRoutes: number;
+  totalSchemas: number;
+  errors: number;
+  warnings: number;
+  issues: ValidationIssue[];
+  source: string;
 }
 
 function Metric({ label, value, delta, positiveIsGood }: { label: string; value: string; delta: number | null; positiveIsGood: boolean }) {
