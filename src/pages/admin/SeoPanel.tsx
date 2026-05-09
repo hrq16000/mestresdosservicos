@@ -54,6 +54,10 @@ const SeoPanel = () => {
   const [buildReport, setBuildReport] = useState<BuildReport | null>(null);
   const [inspectPath, setInspectPath] = useState<string | null>(null);
   const [inspectLhBusy, setInspectLhBusy] = useState(false);
+  const [resourceCheck, setResourceCheck] = useState<{
+    busy: boolean;
+    results: { url: string; type: "page" | "image" | "script"; ok: boolean | null; status?: number; error?: string }[];
+  }>({ busy: false, results: [] });
 
   useEffect(() => {
     SITEMAPS.forEach((p) => {
