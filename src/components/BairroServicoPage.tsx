@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import { Button } from "./ui/button";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
+import { trackWhatsApp, trackPhone, trackClick } from "@/lib/track";
 
 const SITE = "https://mestredosservicos.com.br";
 
@@ -91,12 +92,50 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
   const title = `${data.servicoLabel} no ${data.bairro} - ${data.cidade} | Mestre dos Serviços`;
   const description = `${data.servicoLabel} no bairro ${data.bairro}, ${data.cidade}: ${c.intro.slice(0, 100)} A partir de R$ 99,99.`;
   const url = `${SITE}${data.path}`;
-  const wpp = encodeURIComponent(`Olá! Preciso de ${data.servicoLabel} no ${data.bairro}, ${data.cidade}.`);
+
+  // Mensagens variantes por cidade (otimizadas para conversão)
+  const cityMsg: Record<string, string> = {
+    "São José dos Pinhais": `Olá! Quero um orçamento rápido de ${data.servicoLabel} no ${data.bairro} (São José dos Pinhais). Pode atender hoje?`,
+    "Curitiba": `Olá! Preciso de ${data.servicoLabel} no ${data.bairro}, Curitiba. Quanto fica e qual o prazo de atendimento?`,
+    "Pinhais": `Olá! Preciso de ${data.servicoLabel} no ${data.bairro} (Pinhais). Conseguem ir hoje?`,
+    "Colombo": `Olá! Quero orçamento de ${data.servicoLabel} no ${data.bairro}, Colombo. Atende rápido?`,
+  };
+  const wppText = cityMsg[data.cidade] ?? `Olá! Preciso de ${data.servicoLabel} no ${data.bairro}, ${data.cidade}. Pode me passar um orçamento?`;
+  const wpp = encodeURIComponent(wppText);
+  const wppUrl = `https://wa.me/5541997452053?text=${wpp}`;
+
+  // CTA label otimizado por cidade
+  const ctaLabel = data.cidade === "São José dos Pinhais"
+    ? `Orçamento agora no WhatsApp — ${data.bairro} / SJP`
+    : data.cidade === "Curitiba"
+      ? `Falar agora — ${data.servicoLabel} no ${data.bairro}`
+      : `Orçamento rápido no WhatsApp — ${data.bairro}`;
+
+  // FAQ extra com perguntas locais (bairro × cidade)
+  const faqLocal = [
+    {
+      q: `Vocês atendem ${data.servicoLabel.toLowerCase()} em todo o bairro ${data.bairro}?`,
+      a: `Sim. Cobrimos todo o bairro ${data.bairro} em ${data.cidade} e ruas vizinhas, sem custo extra de deslocamento dentro da região.`,
+    },
+    {
+      q: `Qual o prazo de atendimento de ${data.servicoLabel.toLowerCase()} no ${data.bairro}?`,
+      a: `Para emergências no ${data.bairro} (${data.cidade}), conseguimos enviar profissional em até 90 minutos. Para serviços agendados, normalmente no mesmo dia ou no dia seguinte.`,
+    },
+    {
+      q: `Aceitam pagamento no Pix e cartão no ${data.bairro}?`,
+      a: `Sim. Aceitamos Pix, dinheiro e cartão de débito/crédito (até 3x sem juros) direto com o profissional no ${data.bairro}, ${data.cidade}.`,
+    },
+    {
+      q: `Vocês emitem nota fiscal e dão garantia em ${data.cidade}?`,
+      a: `Sim. Emitimos nota fiscal eletrônica e oferecemos garantia escrita de 90 dias em mão de obra, conforme o Código de Defesa do Consumidor.`,
+    },
+  ];
+  const faqAll = [...c.faq, ...faqLocal];
 
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: c.faq.map((f) => ({
+    mainEntity: faqAll.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -139,12 +178,35 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
             </h1>
             <p className="text-primary-foreground/90 text-lg mb-6 max-w-2xl mx-auto">{c.intro}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href={`https://wa.me/5541997452053?text=${wpp}`} target="_blank" rel="noopener noreferrer">
+              <a
+                href={wppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsApp({
+                    surface: "bairro_hero",
+                    label: ctaLabel,
+                    service: data.servicoLabel,
+                    city: data.cidade,
+                    neighborhood: data.bairro,
+                  })
+                }
+              >
                 <Button variant="hero" size="lg" className="cta-shine gap-2 w-full sm:w-auto">
-                  <MessageCircle className="h-5 w-5" />Orçamento no WhatsApp
+                  <MessageCircle className="h-5 w-5" />{ctaLabel}
                 </Button>
               </a>
-              <a href="tel:+5541997452053">
+              <a
+                href="tel:+5541997452053"
+                onClick={() =>
+                  trackPhone({
+                    surface: "bairro_hero",
+                    service: data.servicoLabel,
+                    city: data.cidade,
+                    neighborhood: data.bairro,
+                  })
+                }
+              >
                 <Button variant="outline" size="lg" className="cta-shine gap-2 w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                   <Phone className="h-5 w-5" />(41) 99745-2053
                 </Button>
@@ -161,7 +223,34 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           </div>
         </nav>
 
-        <section className="py-12 bg-background">
+        {/* Âncoras de navegação rápida dentro da página */}
+        <nav
+          aria-label={`Navegação ${data.servicoLabel} ${data.bairro}`}
+          className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b"
+        >
+          <div className="container overflow-x-auto">
+            <ul className="flex gap-2 py-2 text-sm whitespace-nowrap">
+              {[
+                { href: "#servicos", label: `O que fazemos no ${data.bairro}` },
+                { href: "#beneficios", label: "Por que nos contratar" },
+                { href: "#faq", label: "Perguntas frequentes" },
+                { href: "#contato", label: "Falar agora" },
+              ].map((a) => (
+                <li key={a.href}>
+                  <a
+                    href={a.href}
+                    onClick={() => trackClick({ event: "anchor_click", surface: "bairro_anchor_nav", label: a.label, neighborhood: data.bairro, city: data.cidade })}
+                    className="inline-block px-3 py-1.5 rounded-full bg-muted hover:bg-secondary/30 transition-colors"
+                  >
+                    {a.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
+        <section id="servicos" className="py-12 bg-background scroll-mt-20">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">O que fazemos no {data.bairro}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -175,7 +264,7 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           </div>
         </section>
 
-        <section className="py-12 bg-muted/30">
+        <section id="beneficios" className="py-12 bg-muted/30 scroll-mt-20">
           <div className="container max-w-4xl">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-card p-5 rounded-xl border text-center card-lift">
@@ -197,11 +286,11 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           </div>
         </section>
 
-        <section className="py-12 bg-background">
+        <section id="faq" className="py-12 bg-background scroll-mt-20">
           <div className="container max-w-3xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">Perguntas frequentes — {data.bairro}</h2>
             <div className="space-y-3">
-              {c.faq.map((f) => (
+              {faqAll.map((f) => (
                 <details key={f.q} className="border rounded-xl p-4 bg-card">
                   <summary className="font-semibold cursor-pointer">{f.q}</summary>
                   <p className="mt-2 text-muted-foreground text-sm">{f.a}</p>
@@ -211,15 +300,28 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           </div>
         </section>
 
-        <section className="py-12 bg-secondary">
+        <section id="contato" className="py-12 bg-secondary scroll-mt-20">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-3">
               Precisa de {data.servicoLabel.toLowerCase()} no {data.bairro} agora?
             </h2>
             <p className="text-secondary-foreground/80 mb-5">A partir de R$ 99,99 (até 30 minutos)</p>
-            <a href={`https://wa.me/5541997452053?text=${wpp}`} target="_blank" rel="noopener noreferrer">
+            <a
+              href={wppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsApp({
+                  surface: "bairro_footer_cta",
+                  label: ctaLabel,
+                  service: data.servicoLabel,
+                  city: data.cidade,
+                  neighborhood: data.bairro,
+                })
+              }
+            >
               <Button variant="default" size="xl" className="cta-shine gap-2">
-                <MessageCircle className="h-5 w-5" />Chamar no WhatsApp
+                <MessageCircle className="h-5 w-5" />{ctaLabel}
               </Button>
             </a>
           </div>

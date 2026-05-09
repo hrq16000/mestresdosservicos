@@ -221,3 +221,47 @@
     }
   }
 }
+
+@layer utilities {
+  /* Hardening global: zero animação/transição em rotas /admin e /local
+     quando o usuário pediu reduced motion, e zero pulse/scale no float. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    body.route-admin *,
+    body.route-admin *::before,
+    body.route-admin *::after,
+    body.route-local *,
+    body.route-local *::before,
+    body.route-local *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      transform: none !important;
+      scroll-behavior: auto !important;
+    }
+    /* WhatsApp float: nada de pulse/scale */
+    .animate-pulse-glow {
+      animation: none !important;
+    }
+    button[aria-label*="WhatsApp" i] {
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Home: leve achatamento entre seções do corpo (mais coesão visual) */
+  body.route-home main > section + section {
+    margin-top: -1px; /* remove gap fantasma entre seções de cores diferentes */
+  }
+  body.route-home main > section {
+    padding-top: clamp(2rem, 4vw, 3rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  /* Hero mantém respiro original */
+  body.route-home main > section:first-child {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
