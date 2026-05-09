@@ -19,7 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { getUserLocation } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
-import { trackWhatsApp } from "@/lib/track";
+import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 
 interface WhatsAppQuizDialogProps {
   open: boolean;
@@ -281,6 +281,13 @@ const WhatsAppQuizDialog = ({
     if (focusFirstInvalid(["name", "phone", "accepted"])) return;
     const finalCity = city === "Outra" ? customCity.trim() : city;
     trackWhatsApp({
+      surface: "quiz_submit",
+      service,
+      city: finalCity,
+      neighborhood,
+      label: `quiz_${(service || "geral").toLowerCase().replace(/\s+/g, "_")}`,
+    });
+    trackQuizSubmit({
       surface: "quiz_submit",
       service,
       city: finalCity,
