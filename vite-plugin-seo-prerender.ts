@@ -6,6 +6,103 @@ import { PRERENDER_ROUTES, SITE, DEFAULT_OG } from "./src/seo/routesManifest";
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+interface SeoOverride {
+  path: string;
+  title?: string | null;
+  description?: string | null;
+  keywords?: string | null;
+  og_image?: string | null;
+}
+
+async function fetchOverrides(): Promise<Map<string, SeoOverride>> {
+  const url = process.env.VITE_SUPABASE_URL || "https://vylpjfshosvsyntqwbmc.supabase.co";
+  const key =
+    process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ5bHBqZnNob3N2c3ludHF3Ym1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2OTI5MDAsImV4cCI6MjA4OTI2ODkwMH0.BK0-gAUASlVukbJTH0VzlzwZUDFvcic7r_4Ig99Pk9k";
+  const map = new Map<string, SeoOverride>();
+  try {
+    const r = await fetch(`${url}/rest/v1/seo_overrides?select=path,title,description,keywords,og_image`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!r.ok) return map;
+    const rows: SeoOverride[] = await r.json();
+    for (const row of rows) map.set(row.path, row);
+  } catch {
+    /* offline build, ignore */
+  }
+  return map;
+}
+
+async function regenerateSitemaps(outDir: string, paths: string[]) {
+  const today = new Date().toISOString().slice(0, 10);
+  const groups: Record<string, string[]> = {
+    "sitemap-services.xml": [],
+    "sitemap-locations.xml": [],
+    "sitemap-neighborhoods.xml": [],
+    "sitemap-blog.xml": [],
+    "sitemap-premium.xml": [],
+    "sitemap-tecnicos.xml": [],
+    "sitemap-eletronicos.xml": [],
+    "sitemap-construcao.xml": [],
+  };
+  for (const p of paths) {
+    if (p.startsWith("/blog")) groups["sitemap-blog.xml"].push(p);
+    else if (p.startsWith("/bairro")) groups["sitemap-neighborhoods.xml"].push(p);
+    else if (/macbook|iphone|placa-video|premium/i.test(p)) groups["sitemap-premium.xml"].push(p);
+    else if (p.startsWith("/tecnicos")) groups["sitemap-tecnicos.xml"].push(p);
+    else if (p.startsWith("/eletronicos")) groups["sitemap-eletronicos.xml"].push(p);
+    else if (p.startsWith("/construcao")) groups["sitemap-construcao.xml"].push(p);
+    else if (/curitiba|sao-jose|pinhais|colombo|araucaria|campo-largo/.test(p))
+      groups["sitemap-locations.xml"].push(p);
+    else groups["sitemap-services.xml"].push(p);
+  }
+  const wrap = (urls: string[]) =>
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map(
+        (u) =>
+          `  <url><loc>${SITE}${u === "/" ? "" : u}</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
+      )
+      .join("\n")}\n</urlset>\n`;
+  for (const [file, urls] of Object.entries(groups)) {
+    if (!urls.length) continue;
+    await fs.writeFile(path.resolve(outDir, file), wrap(urls), "utf8");
+  }
+  // Update sitemap-index lastmod
+  const indexFiles = [
+    "sitemap.xml",
+    ...Object.keys(groups).filter((f) => groups[f].length > 0),
+  ];
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexFiles
+    .map((f) => `  <sitemap><loc>${SITE}/${f}</loc><lastmod>${today}</lastmod></sitemap>`)
+    .join("\n")}\n</sitemapindex>\n`;
+  await fs.writeFile(path.resolve(outDir, "sitemap-index.xml"), indexXml, "utf8");
+}
+
+async function pingSearchEngines(paths: string[]) {
+  // Google's ping endpoint was deprecated in 2023. Use IndexNow (Bing/Yandex/Seznam).
+  const key = process.env.INDEXNOW_KEY;
+  if (!key) {
+    console.log("[seo-prerender] INDEXNOW_KEY not set, skipping search-engine ping");
+    return;
+  }
+  try {
+    const body = {
+      host: "mestredosservicos.com.br",
+      key,
+      keyLocation: `${SITE}/${key}.txt`,
+      urlList: paths.slice(0, 50).map((p) => `${SITE}${p === "/" ? "" : p}`),
+    };
+    const r = await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    console.log(`[seo-prerender] IndexNow ping: ${r.status}`);
+  } catch (e) {
+    console.warn("[seo-prerender] IndexNow ping failed", e);
+  }
+}
+
 /**
  * Vite plugin: after build, generate per-route index.html files with
  * fully-resolved <title>, meta tags, canonical, OG/Twitter and JSON-LD,
@@ -30,17 +127,25 @@ export function seoPrerender(): Plugin {
         return;
       }
 
+      const overrides = await fetchOverrides();
+      console.log(`[seo-prerender] loaded ${overrides.size} SEO override(s) from database`);
+
       let count = 0;
       for (const route of PRERENDER_ROUTES) {
+        const o = overrides.get(route.path);
+        const title = o?.title || route.title;
+        const description = o?.description || route.description;
+        const keywords = o?.keywords || route.keywords;
+        const ogImageOverride = o?.og_image || route.ogImage;
         const url = `${SITE}${route.path === "/" ? "" : route.path}`;
-        const ogImage = route.ogImage || `${SITE}/og-image.jpg`;
+        const ogImage = ogImageOverride || `${SITE}/og-image.jpg`;
         const ogType = route.ogType || "website";
 
         const head: string[] = [];
-        head.push(`<title>${escape(route.title)}</title>`);
-        head.push(`<meta name="description" content="${escape(route.description)}" />`);
-        if (route.keywords) {
-          head.push(`<meta name="keywords" content="${escape(route.keywords)}" />`);
+        head.push(`<title>${escape(title)}</title>`);
+        head.push(`<meta name="description" content="${escape(description)}" />`);
+        if (keywords) {
+          head.push(`<meta name="keywords" content="${escape(keywords)}" />`);
         }
         head.push(`<link rel="canonical" href="${url}" />`);
         head.push(
@@ -48,16 +153,16 @@ export function seoPrerender(): Plugin {
         );
         head.push(`<meta property="og:type" content="${ogType}" />`);
         head.push(`<meta property="og:url" content="${url}" />`);
-        head.push(`<meta property="og:title" content="${escape(route.title)}" />`);
-        head.push(`<meta property="og:description" content="${escape(route.description)}" />`);
+        head.push(`<meta property="og:title" content="${escape(title)}" />`);
+        head.push(`<meta property="og:description" content="${escape(description)}" />`);
         head.push(`<meta property="og:image" content="${ogImage}" />`);
         head.push(`<meta property="og:image:width" content="1200" />`);
         head.push(`<meta property="og:image:height" content="${ogType === "article" ? 800 : 630}" />`);
         head.push(`<meta property="og:locale" content="pt_BR" />`);
         head.push(`<meta property="og:site_name" content="Mestre dos Serviços" />`);
         head.push(`<meta name="twitter:card" content="summary_large_image" />`);
-        head.push(`<meta name="twitter:title" content="${escape(route.title)}" />`);
-        head.push(`<meta name="twitter:description" content="${escape(route.description)}" />`);
+        head.push(`<meta name="twitter:title" content="${escape(title)}" />`);
+        head.push(`<meta name="twitter:description" content="${escape(description)}" />`);
         head.push(`<meta name="twitter:image" content="${ogImage}" />`);
 
         if (route.schemas?.length) {
@@ -95,8 +200,19 @@ export function seoPrerender(): Plugin {
         }
         count += 1;
       }
-      // eslint-disable-next-line no-console
       console.log(`[seo-prerender] wrote ${count} route(s) with default OG ${DEFAULT_OG}`);
+
+      // Auto-rebuild sitemaps from the manifest, then ping search engines.
+      try {
+        await regenerateSitemaps(
+          outDir,
+          PRERENDER_ROUTES.map((r) => r.path),
+        );
+        console.log(`[seo-prerender] regenerated sitemaps for ${PRERENDER_ROUTES.length} route(s)`);
+        await pingSearchEngines(PRERENDER_ROUTES.map((r) => r.path));
+      } catch (e) {
+        console.warn("[seo-prerender] sitemap rebuild failed", e);
+      }
     },
   };
 }
