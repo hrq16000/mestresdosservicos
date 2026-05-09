@@ -142,6 +142,42 @@ export type Database = {
           },
         ]
       }
+      seo_override_versions: {
+        Row: {
+          action: string
+          changed_at: string
+          description: string | null
+          id: string
+          keywords: string | null
+          notes: string | null
+          og_image: string | null
+          path: string
+          title: string | null
+        }
+        Insert: {
+          action: string
+          changed_at?: string
+          description?: string | null
+          id?: string
+          keywords?: string | null
+          notes?: string | null
+          og_image?: string | null
+          path: string
+          title?: string | null
+        }
+        Update: {
+          action?: string
+          changed_at?: string
+          description?: string | null
+          id?: string
+          keywords?: string | null
+          notes?: string | null
+          og_image?: string | null
+          path?: string
+          title?: string | null
+        }
+        Relationships: []
+      }
       seo_overrides: {
         Row: {
           created_at: string
@@ -175,6 +211,39 @@ export type Database = {
           path?: string
           title?: string | null
           updated_at?: string
+        }
+        Relationships: []
+      }
+      seo_validation_reports: {
+        Row: {
+          created_at: string
+          errors_count: number
+          id: string
+          issues: Json
+          source: string
+          total_routes: number
+          total_schemas: number
+          warnings_count: number
+        }
+        Insert: {
+          created_at?: string
+          errors_count?: number
+          id?: string
+          issues?: Json
+          source?: string
+          total_routes?: number
+          total_schemas?: number
+          warnings_count?: number
+        }
+        Update: {
+          created_at?: string
+          errors_count?: number
+          id?: string
+          issues?: Json
+          source?: string
+          total_routes?: number
+          total_schemas?: number
+          warnings_count?: number
         }
         Relationships: []
       }
