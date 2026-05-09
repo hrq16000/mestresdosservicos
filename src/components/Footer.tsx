@@ -6,6 +6,21 @@ import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 
 const Footer = () => {
   const [waOpen, setWaOpen] = useState(false);
+  const [waService, setWaService] = useState<string | undefined>(undefined);
+
+  const openWa = (service?: string) => {
+    setWaService(service);
+    setWaOpen(true);
+  };
+
+  const quickServices = [
+    "Elétrica",
+    "Hidráulica",
+    "Pintura",
+    "Marido de Aluguel",
+    "Assistência Técnica",
+    "TI & Informática",
+  ];
   const services = [
     { href: "/eletrica", label: "Elétrica" },
     { href: "/hidraulica", label: "Hidráulica" },
@@ -27,27 +42,50 @@ const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground">
       {/* CTA Section */}
-      <div className="bg-secondary py-5">
+      <div id="chame-agora" className="bg-secondary py-5 scroll-mt-20">
         <div className="container text-center">
-          <h3 className="font-display text-xl md:text-2xl font-bold text-secondary-foreground mb-2">
+          <h3 className="font-display text-lg md:text-2xl font-bold text-secondary-foreground mb-2">
             Precisa de um serviço? Chame agora!
           </h3>
-          <p className="text-secondary-foreground/80 mb-4 text-sm">
+          <p className="text-secondary-foreground/80 mb-3 text-xs md:text-sm">
             Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
           </p>
           <button
-            onClick={() => setWaOpen(true)}
-            className="inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-base shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
+            onClick={() => openWa()}
+            className="cta-shine inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-sm md:text-base shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
           >
             <MessageCircle className="h-5 w-5" />
-            WhatsApp: (41) 99745-2053
+            <span>WhatsApp: (41) 99745-2053</span>
           </button>
+          {/* Chips de serviço — pré-seleciona o serviço no quiz */}
+          <div className="mt-3 flex flex-wrap justify-center gap-2">
+            {quickServices.map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => openWa(s)}
+                className="text-[11px] md:text-xs bg-secondary-foreground/10 hover:bg-secondary-foreground/20 text-secondary-foreground px-3 py-1.5 rounded-full transition-colors border border-secondary-foreground/15"
+              >
+                {s}
+              </button>
+            ))}
+          </div>
           <p className="text-secondary-foreground/70 text-xs mt-2">
             Ao prosseguir você aceita os{" "}
             <Link to="/termos-orcamento-pre-aprovado" className="underline font-semibold">
               Termos e Condições
             </Link>.
           </p>
+          {/* Atalhos do site */}
+          <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-secondary-foreground/80">
+            <a href="#servicos" className="hover:underline">Serviços</a>
+            <span aria-hidden>·</span>
+            <a href="#regioes" className="hover:underline">Áreas de atuação</a>
+            <span aria-hidden>·</span>
+            <a href="#faq" className="hover:underline">Dúvidas</a>
+            <span aria-hidden>·</span>
+            <a href="#chame-agora" className="hover:underline">Chame agora</a>
+          </nav>
         </div>
       </div>
 
