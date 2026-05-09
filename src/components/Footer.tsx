@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award } from "lucide-react";
 import logo from "@/assets/logo.jpg";
 import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
+import { trackCommunity } from "@/lib/track";
 
 const Footer = () => {
   const [waOpen, setWaOpen] = useState(false);
@@ -148,6 +149,11 @@ const Footer = () => {
                 <li key={service.href}>
                   <Link
                     to={service.href}
+                    onClick={
+                      service.href === "/comunidade"
+                        ? () => trackCommunity({ surface: "footer", label: "footer_link" })
+                        : undefined
+                    }
                     className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm"
                   >
                     {service.label}
