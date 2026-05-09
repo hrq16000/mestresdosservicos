@@ -2,34 +2,36 @@ import type { Plugin } from "vite";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { PRERENDER_ROUTES, SITE, DEFAULT_OG } from "./src/seo/routesManifest";
+import { fetchSeoOverrides, type SeoOverride } from "./src/seo/seoOverrides";
 
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-interface SeoOverride {
-  path: string;
-  title?: string | null;
-  description?: string | null;
-  keywords?: string | null;
-  og_image?: string | null;
-}
-
+/**
+ * Busca overrides com validação Zod.
+ * - `SEO_PRERENDER_STRICT=1` (ou CI=true) → falha a build em qualquer erro.
+ * - Caso contrário, registra warning detalhado e segue em modo offline.
+ */
 async function fetchOverrides(): Promise<Map<string, SeoOverride>> {
-  const url = process.env.VITE_SUPABASE_URL || "https://vylpjfshosvsyntqwbmc.supabase.co";
-  const key =
-    process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ5bHBqZnNob3N2c3ludHF3Ym1jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2OTI5MDAsImV4cCI6MjA4OTI2ODkwMH0.BK0-gAUASlVukbJTH0VzlzwZUDFvcic7r_4Ig99Pk9k";
-  const map = new Map<string, SeoOverride>();
-  try {
-    const r = await fetch(`${url}/rest/v1/seo_overrides?select=path,title,description,keywords,og_image`, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
-    });
-    if (!r.ok) return map;
-    const rows = (await r.json()) as SeoOverride[];
-    for (const row of rows) map.set(row.path, row);
-  } catch {
-    /* offline build, ignore */
+  const strict =
+    process.env.SEO_PRERENDER_STRICT === "1" ||
+    process.env.SEO_PRERENDER_STRICT === "true";
+  const result = await fetchSeoOverrides({ strict });
+
+  if (result.source === "api") {
+    console.info(
+      `[seo-prerender] ${result.overrides.length} overrides carregados da API.`,
+    );
+  } else {
+    console.warn(
+      `[seo-prerender] Modo ${result.source} — nenhum override aplicado. ${
+        result.warning ?? ""
+      }`.trim(),
+    );
   }
+
+  const map = new Map<string, SeoOverride>();
+  for (const o of result.overrides) map.set(o.path, o);
   return map;
 }
 

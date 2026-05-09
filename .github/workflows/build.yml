@@ -1,0 +1,38 @@
+name: Build & Prerender
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Falha a build se a API de SEO overrides retornar formato inválido.
+      SEO_PRERENDER_STRICT: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: TypeScript check
+        run: bunx tsc --noEmit
+
+      - name: Vite build (inclui plugin de prerender SEO)
+        run: bun run build
+
+      - name: Validar artefatos de prerender
+        run: |
+          test -f dist/index.html
+          test -f dist/sitemap-index.xml
+          echo "Prerender OK"

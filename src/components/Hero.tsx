@@ -9,53 +9,53 @@ const Hero = () => {
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary rounded-full blur-3xl" />
       </div>
 
-      <div className="container relative py-16 md:py-24 lg:py-32">
+      <div className="container relative py-8 md:py-20 lg:py-28">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-4 py-2 mb-6 animate-fade-in">
-            <Zap className="h-4 w-4 text-secondary" />
-            <span className="text-sm font-medium text-primary-foreground">
+          <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-3 py-1.5 md:px-4 md:py-2 mb-3 md:mb-6 animate-fade-in">
+            <Zap className="h-3.5 w-3.5 md:h-4 md:w-4 text-secondary" />
+            <span className="text-xs md:text-sm font-medium text-primary-foreground">
               Serviços a partir de R$ 99,99
             </span>
           </div>
 
           {/* Title */}
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-6 animate-fade-in" style={{
+          <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-3 md:mb-6 animate-fade-in leading-tight" style={{
           animationDelay: "0.1s"
         }}>
             Mestre dos Serviços
-            <span className="block text-secondary mt-2">Solução Completa para Você</span>
+            <span className="block text-secondary mt-1 md:mt-2 text-2xl md:text-5xl lg:text-6xl">Solução Completa para Você</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto animate-fade-in" style={{
+          <p className="text-sm md:text-xl text-primary-foreground/80 mb-5 md:mb-8 max-w-2xl mx-auto animate-fade-in leading-relaxed" style={{
           animationDelay: "0.2s"
         }}>
-            Do <strong className="text-secondary">reparo rápido</strong> ao <strong className="text-secondary">projeto completo</strong>. 
-            Assistência técnica de linha branca, marrom, eletrônicos e ferramentas. 
-            Elétrica, hidráulica, pintura, TI e segurança. <strong className="text-secondary">Para residências, empresas e condomínios</strong>.
+            Do <strong className="text-secondary">reparo rápido</strong> ao <strong className="text-secondary">projeto completo</strong>.
+            Elétrica, hidráulica, pintura, TI, CFTV e assistência técnica.{" "}
+            <strong className="text-secondary">Residências, empresas e condomínios</strong>.
           </p>
 
           {/* Features */}
-          <div className="flex flex-wrap justify-center gap-4 mb-10 animate-fade-in" style={{
+          <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-5 md:mb-10 animate-fade-in" style={{
           animationDelay: "0.3s"
         }}>
-            <div className="flex items-center gap-2 bg-primary-foreground/10 rounded-lg px-4 py-2">
-              <Wrench className="h-5 w-5 text-secondary" />
-              <span className="text-sm text-primary-foreground">Profissionais Qualificados</span>
+            <div className="flex items-center gap-1.5 md:gap-2 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5 md:px-4 md:py-2">
+              <Wrench className="h-3.5 w-3.5 md:h-5 md:w-5 text-secondary" />
+              <span className="text-[11px] md:text-sm text-primary-foreground">Profissionais Qualificados</span>
             </div>
-            <div className="flex items-center gap-2 bg-primary-foreground/10 rounded-lg px-4 py-2">
-              <Shield className="h-5 w-5 text-secondary" />
-              <span className="text-sm text-primary-foreground">Garantia no Serviço</span>
+            <div className="flex items-center gap-1.5 md:gap-2 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5 md:px-4 md:py-2">
+              <Shield className="h-3.5 w-3.5 md:h-5 md:w-5 text-secondary" />
+              <span className="text-[11px] md:text-sm text-primary-foreground">Garantia no Serviço</span>
             </div>
-            <div className="flex items-center gap-2 bg-primary-foreground/10 rounded-lg px-4 py-2">
-              <Zap className="h-5 w-5 text-secondary" />
-              <span className="text-sm text-primary-foreground">Atendimento Rápido</span>
+            <div className="flex items-center gap-1.5 md:gap-2 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5 md:px-4 md:py-2">
+              <Zap className="h-3.5 w-3.5 md:h-5 md:w-5 text-secondary" />
+              <span className="text-[11px] md:text-sm text-primary-foreground">Atendimento Rápido</span>
             </div>
           </div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center animate-fade-in" style={{
           animationDelay: "0.4s"
         }}>
             <WhatsAppCTAButton
@@ -75,7 +75,7 @@ const Hero = () => {
 
           {/* Trust Indicators */}
           <div
-            className="mt-12 pt-8 border-t border-primary-foreground/10 animate-fade-in"
+            className="mt-6 md:mt-12 pt-5 md:pt-8 border-t border-primary-foreground/10 animate-fade-in"
             style={{ animationDelay: "0.5s" }}
           >
             <p className="text-primary-foreground/70 text-sm md:text-base font-medium mb-1">
