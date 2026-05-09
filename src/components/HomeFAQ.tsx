@@ -9,19 +9,19 @@ import { Helmet } from "react-helmet-async";
 const faqs = [
   {
     q: "Quanto custa o serviço a partir de R$ 99,99?",
-    a: "R$ 99,99 cobre a visita técnica + até 30 minutos de mão de obra em Curitiba e Região Metropolitana. Peças e tempo extra são orçados antes, com aprovação por escrito (CDC).",
+    a: "R$ 99,99 cobre a visita + até 30 minutos de mão de obra em Curitiba e Região Metropolitana. Peças e tempo extra são orçados antes, com aprovação por escrito (CDC). Em outras cidades do Brasil, atendemos via parceiros locais — valores podem variar conforme a região.",
   },
   {
     q: "O que cabe nos 30 minutos?",
-    a: "Tomada/interruptor, torneira, prateleira, montagem simples, diagnóstico rápido. Se passar dos 30 min, paramos e enviamos orçamento antes de continuar.",
+    a: "Tomada/interruptor, torneira pingando, prateleira, montagem simples ou diagnóstico rápido. Se passar dos 30 min, paramos e enviamos orçamento antes de continuar.",
   },
   {
     q: "Atendem meu bairro?",
-    a: "Sim — Curitiba (Batel, Portão, Água Verde, Santa Felicidade, Boqueirão, CIC e demais), São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. Atendimento no mesmo dia conforme agenda.",
+    a: "Atendimento presencial em todos os bairros de Curitiba (Batel, Portão, Água Verde, Santa Felicidade, Boqueirão, CIC, Cajuru…), São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo — normalmente no mesmo dia. Demais cidades do Brasil: rede de parceiros e suporte remoto (TI, eletrônicos), com preços ajustados à região.",
   },
   {
-    q: "Tem garantia?",
-    a: "Sim, garantia de mão de obra em todo serviço executado, conforme o Código de Defesa do Consumidor.",
+    q: "Tem garantia? E posso desistir?",
+    a: "Sim — garantia de mão de obra em todo serviço executado, conforme o CDC. A taxa de diagnóstico só é cobrada quando aplicável e está descrita nos Termos de Orçamento Pré-Aprovado, sempre informada antes do atendimento.",
   },
 ];
 

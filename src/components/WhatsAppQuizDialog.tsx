@@ -18,6 +18,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { getUserLocation } from "@/lib/userLocation";
+import { introForService, locationLine } from "@/lib/whatsappTemplates";
 
 interface WhatsAppQuizDialogProps {
   open: boolean;
@@ -245,11 +246,13 @@ const WhatsAppQuizDialog = ({
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
+      introForService(service),
+      "",
       `*Serviço:* ${service}`,
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
-      `*Cidade:* ${city}${neighborhood ? ` — Bairro: ${neighborhood}` : ""}`,
+      locationLine(city, neighborhood),
       "",
       `*Nome:* ${name}`,
       `*Telefone:* ${phone}`,
