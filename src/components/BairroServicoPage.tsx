@@ -140,12 +140,12 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
             <p className="text-primary-foreground/90 text-lg mb-6 max-w-2xl mx-auto">{c.intro}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href={`https://wa.me/5541997452053?text=${wpp}`} target="_blank" rel="noopener noreferrer">
-                <Button variant="hero" size="lg" className="gap-2 w-full sm:w-auto">
+                <Button variant="hero" size="lg" className="cta-shine gap-2 w-full sm:w-auto">
                   <MessageCircle className="h-5 w-5" />Orçamento no WhatsApp
                 </Button>
               </a>
               <a href="tel:+5541997452053">
-                <Button variant="outline" size="lg" className="gap-2 w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <Button variant="outline" size="lg" className="cta-shine gap-2 w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                   <Phone className="h-5 w-5" />(41) 99745-2053
                 </Button>
               </a>
@@ -218,7 +218,7 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
             </h2>
             <p className="text-secondary-foreground/80 mb-5">A partir de R$ 99,99 (até 30 minutos)</p>
             <a href={`https://wa.me/5541997452053?text=${wpp}`} target="_blank" rel="noopener noreferrer">
-              <Button variant="default" size="xl" className="gap-2">
+              <Button variant="default" size="xl" className="cta-shine gap-2">
                 <MessageCircle className="h-5 w-5" />Chamar no WhatsApp
               </Button>
             </a>
