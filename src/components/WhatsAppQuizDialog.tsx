@@ -790,6 +790,73 @@ const WhatsAppQuizDialog = ({
                   </p>
                 </div>
               )}
+              {uploadLog.length > 0 && (
+                <div className="mt-2 rounded-lg border border-border bg-muted/30 p-2 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={() => setShowLog((v) => !v)}
+                    className="w-full text-left flex items-center justify-between font-medium text-foreground"
+                  >
+                    <span>
+                      Log de uploads ({uploadLog.length}) — {uploadLog.filter((l) => l.status === "ok").length} ok / {uploadLog.filter((l) => l.status === "fail").length} falhas
+                    </span>
+                    <span className="text-muted-foreground">{showLog ? "ocultar" : "ver"}</span>
+                  </button>
+                  {showLog && (
+                    <div className="mt-2 max-h-40 overflow-auto space-y-1 font-mono">
+                      {uploadLog.map((l, i) => (
+                        <div
+                          key={i}
+                          className={`flex flex-wrap gap-x-2 ${l.status === "fail" ? "text-red-700" : "text-emerald-700"}`}
+                        >
+                          <span>{new Date(l.at).toLocaleTimeString("pt-BR")}</span>
+                          <span>#{l.attempt}</span>
+                          <span className="uppercase">{l.status}</span>
+                          <span className="break-all">{l.file}</span>
+                          <span className="text-muted-foreground">{Math.round(l.size / 1024)}kb</span>
+                          {l.error && <span className="break-all">— {l.error}</span>}
+                        </div>
+                      ))}
+                      <div className="pt-1 flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setUploadLog([]);
+                            try { localStorage.removeItem(UPLOAD_LOG_KEY); } catch {}
+                          }}
+                          className="text-muted-foreground underline"
+                        >
+                          limpar log
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const csv =
+                              "timestamp,attempt,status,file,size_bytes,error\n" +
+                              uploadLog
+                                .map((l) =>
+                                  [l.at, l.attempt, l.status, l.file, l.size, l.error || ""]
+                                    .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+                                    .join(",")
+                                )
+                                .join("\n");
+                            const blob = new Blob([csv], { type: "text/csv" });
+                            const url = URL.createObjectURL(blob);
+                            const a = document.createElement("a");
+                            a.href = url;
+                            a.download = `mds-upload-log-${new Date().toISOString().slice(0, 10)}.csv`;
+                            a.click();
+                            URL.revokeObjectURL(url);
+                          }}
+                          className="text-primary underline"
+                        >
+                          exportar CSV
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         )}
