@@ -434,10 +434,33 @@ const WhatsAppQuizDialog = ({
                 {attempted[2] && !valid.city && (
                   <p className="text-xs text-red-600 mt-1">Selecione a cidade.</p>
                 )}
+                {city === "Outra" && (
+                  <div className="mt-2">
+                    <Input
+                      value={customCity}
+                      onChange={(e) => setCustomCity(e.target.value)}
+                      placeholder="Digite sua cidade"
+                      className={fieldClass("city")}
+                    />
+                    <p className="text-[11px] text-muted-foreground mt-1">
+                      Fora de Curitiba/RM atendemos via parceiros locais — valores podem variar.
+                    </p>
+                  </div>
+                )}
               </div>
               <div>
-                <Label htmlFor="bairro">Bairro</Label>
-                <Input id="bairro" value={neighborhood} onChange={(e) => setNeighborhood(e.target.value)} placeholder="Opcional" />
+                <Label htmlFor="bairro">Bairro *</Label>
+                <Input
+                  id="bairro"
+                  ref={refs.neighborhood}
+                  value={neighborhood}
+                  onChange={(e) => setNeighborhood(e.target.value)}
+                  placeholder="Ex: Batel, Centro…"
+                  className={fieldClass("neighborhood")}
+                />
+                {attempted[2] && !valid.neighborhood && (
+                  <p className="text-xs text-red-600 mt-1">Informe seu bairro.</p>
+                )}
               </div>
             </div>
             <div>
