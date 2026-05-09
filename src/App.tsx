@@ -176,6 +176,7 @@ import CentroCampoLargoB from "./pages/bairros/CentroCampoLargo";
 // Termos
 import TermosOrcamento from "./pages/TermosOrcamento";
 import Precos from "./pages/Precos";
+import Comunidade from "./pages/Comunidade";
 
 // Premium Repair Pages - MacBook
 import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
