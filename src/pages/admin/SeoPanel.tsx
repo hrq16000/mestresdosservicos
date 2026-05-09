@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning, Download, Upload, History, RotateCcw } from "lucide-react";
+import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning, Download, Upload, History, RotateCcw, Eye, Gauge } from "lucide-react";
 import { PRERENDER_ROUTES } from "@/seo/routesManifest";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -52,6 +52,8 @@ const SeoPanel = () => {
   const [versions, setVersions] = useState<VersionRow[]>([]);
   const [historyPath, setHistoryPath] = useState<string | null>(null);
   const [buildReport, setBuildReport] = useState<BuildReport | null>(null);
+  const [inspectPath, setInspectPath] = useState<string | null>(null);
+  const [inspectLhBusy, setInspectLhBusy] = useState(false);
 
   useEffect(() => {
     SITEMAPS.forEach((p) => {
@@ -189,6 +191,23 @@ const SeoPanel = () => {
       toast.success("Override removido.");
       pingIndexNow([path]);
       loadOverrides();
+    }
+  };
+
+  const runLighthouseFor = async (path: string) => {
+    setInspectLhBusy(true);
+    try {
+      const url = `${SITE}${path === "/" ? "" : path}`;
+      const { error } = await supabase.functions.invoke("lighthouse-run", {
+        body: { urls: [url], strategy: "mobile" },
+      });
+      if (error) throw error;
+      toast.success("Lighthouse executado para esta rota.");
+      await loadLighthouse();
+    } catch (e) {
+      toast.error("Falha: " + (e as Error).message);
+    } finally {
+      setInspectLhBusy(false);
     }
   };
 
@@ -395,6 +414,9 @@ const SeoPanel = () => {
                         </div>
                         {has && <Badge variant="secondary">custom</Badge>}
                         <Button size="sm" variant="outline" onClick={() => startEdit(r.path)}>Editar</Button>
+                        <Button size="sm" variant="ghost" onClick={() => setInspectPath(r.path)} title="Inspecionar SEO">
+                          <Eye className="h-4 w-4" />
+                        </Button>
                         <Button size="sm" variant="ghost" onClick={() => openHistory(r.path)} title="Histórico">
                           <History className="h-4 w-4" />
                         </Button>
@@ -622,6 +644,145 @@ const SeoPanel = () => {
                 </div>
               ))}
             </div>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={!!inspectPath} onOpenChange={(o) => !o && setInspectPath(null)}>
+          <DialogContent className="max-w-3xl max-h-[85vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Inspetor SEO — <code className="text-sm">{inspectPath}</code></DialogTitle>
+            </DialogHeader>
+            {inspectPath && (() => {
+              const route = PRERENDER_ROUTES.find((r) => r.path === inspectPath);
+              if (!route) return <p className="text-sm text-muted-foreground">Rota não encontrada no manifesto.</p>;
+              const o = overrides[inspectPath];
+              const title = o?.title || route.title;
+              const description = o?.description || route.description;
+              const ogImage = o?.og_image || route.ogImage || `${SITE}/og-image.jpg`;
+              const fullUrl = `${SITE}${inspectPath === "/" ? "" : inspectPath}`;
+              const REQUIRED: Record<string, string[]> = {
+                Article: ["headline", "image", "datePublished", "author"],
+                FAQPage: ["mainEntity"],
+                BreadcrumbList: ["itemListElement"],
+                LocalBusiness: ["name", "address", "telephone"],
+                Service: ["name", "provider"],
+              };
+              const issues: ValidationIssue[] = [];
+              if (!title || title.length < 10) issues.push({ path: inspectPath, type: "meta", level: "error", message: "title curto/ausente" });
+              if (title && title.length > 70) issues.push({ path: inspectPath, type: "meta", level: "warn", message: `title ${title.length} chars` });
+              if (!description || description.length < 50) issues.push({ path: inspectPath, type: "meta", level: "error", message: "description curta/ausente" });
+              if (description && description.length > 165) issues.push({ path: inspectPath, type: "meta", level: "warn", message: `description ${description.length} chars` });
+              for (const schema of route.schemas ?? []) {
+                const ts = (schema as Record<string, unknown>)["@type"];
+                const types = Array.isArray(ts) ? (ts as string[]) : ts ? [ts as string] : [];
+                for (const t of types) {
+                  for (const f of REQUIRED[t] ?? []) {
+                    const v = (schema as Record<string, unknown>)[f];
+                    if (v == null || (Array.isArray(v) && (v as unknown[]).length === 0))
+                      issues.push({ path: inspectPath, type: t, level: "error", message: `falta "${f}"` });
+                  }
+                }
+              }
+              const errs = issues.filter((i) => i.level === "error").length;
+              const lhForUrl = lhRuns.filter((r) => r.url === fullUrl).slice(0, 2);
+              const latest = lhForUrl[0];
+              const prev = lhForUrl[1];
+              const delta = (k: keyof LhRow) => prev && latest && latest[k] != null && prev[k] != null ? Number(latest[k]) - Number(prev[k]) : null;
+              const fmt = (v: number | null | undefined, suffix = "") => (v == null ? "—" : Math.round(Number(v)) + suffix);
+              return (
+                <div className="space-y-4 text-sm">
+                  <div className="flex items-center gap-2">
+                    {errs === 0 ? (
+                      <Badge className="bg-green-600"><CheckCircle2 className="h-3 w-3 mr-1" />Schemas válidos</Badge>
+                    ) : (
+                      <Badge variant="destructive">{errs} erro(s)</Badge>
+                    )}
+                    {issues.filter((i) => i.level === "warn").length > 0 && (
+                      <Badge variant="outline">{issues.filter((i) => i.level === "warn").length} aviso(s)</Badge>
+                    )}
+                    {o && <Badge variant="secondary">override ativo</Badge>}
+                  </div>
+
+                  <div className="border rounded-md p-3 space-y-2">
+                    <div className="text-xs font-semibold uppercase text-muted-foreground">Preview Google</div>
+                    <div className="text-xs text-green-700">{fullUrl}</div>
+                    <div className="text-base text-blue-700 font-medium leading-tight">{title}</div>
+                    <div className="text-xs text-muted-foreground">{description}</div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div><strong>Title:</strong> {title.length} chars</div>
+                    <div><strong>Description:</strong> {description.length} chars</div>
+                    <div className="col-span-2 truncate"><strong>OG image:</strong> <a href={ogImage} target="_blank" rel="noreferrer" className="underline">{ogImage}</a></div>
+                  </div>
+
+                  {issues.length > 0 && (
+                    <div className="border rounded p-2 space-y-1">
+                      <div className="text-xs font-semibold">Problemas</div>
+                      {issues.map((i, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-xs">
+                          <FileWarning className={`h-3 w-3 mt-0.5 ${i.level === "error" ? "text-destructive" : "text-amber-500"}`} />
+                          <span className="text-muted-foreground">{i.type}</span>
+                          <span>{i.message}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="border rounded-md p-3 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div className="text-xs font-semibold uppercase text-muted-foreground flex items-center gap-1"><Gauge className="h-3 w-3" />Core Web Vitals</div>
+                      <Button size="sm" onClick={() => runLighthouseFor(inspectPath)} disabled={inspectLhBusy}>
+                        <Play className="h-3 w-3 mr-1" />{inspectLhBusy ? "Rodando..." : "Rodar Lighthouse agora"}
+                      </Button>
+                    </div>
+                    {!latest && <p className="text-xs text-muted-foreground">Sem execuções para esta URL ainda.</p>}
+                    {latest && (
+                      <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
+                        <Metric label="Performance" value={fmt(latest.performance_score)} delta={delta("performance_score")} positiveIsGood />
+                        <Metric label="SEO" value={fmt(latest.seo_score)} delta={delta("seo_score")} positiveIsGood />
+                        <Metric label="LCP" value={fmt(latest.lcp_ms, "ms")} delta={delta("lcp_ms")} positiveIsGood={false} />
+                        <Metric label="INP" value={fmt(latest.inp_ms, "ms")} delta={delta("inp_ms")} positiveIsGood={false} />
+                        <Metric label="CLS" value={latest.cls != null ? Number(latest.cls).toFixed(3) : "—"} delta={delta("cls")} positiveIsGood={false} />
+                      </div>
+                    )}
+                    {prev && latest && (
+                      <div className="text-[10px] text-muted-foreground">
+                        Comparado com {new Date(prev.created_at).toLocaleString("pt-BR")}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="border rounded-md p-3 space-y-2">
+                    <div className="text-xs font-semibold uppercase text-muted-foreground">JSON-LD ({route.schemas?.length ?? 0})</div>
+                    {(route.schemas ?? []).map((s, i) => (
+                      <details key={i} className="border rounded p-2 text-xs">
+                        <summary className="cursor-pointer font-mono">
+                          {Array.isArray(s["@type"]) ? (s["@type"] as string[]).join(", ") : String(s["@type"] ?? "schema")}
+                        </summary>
+                        <pre className="mt-2 overflow-x-auto text-[10px] bg-muted p-2 rounded">{JSON.stringify(s, null, 2)}</pre>
+                      </details>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    <Button asChild size="sm" variant="outline">
+                      <a href={`https://search.google.com/test/rich-results?url=${encodeURIComponent(fullUrl)}`} target="_blank" rel="noreferrer">
+                        Rich Results Test <ExternalLink className="h-3 w-3 ml-1" />
+                      </a>
+                    </Button>
+                    <Button asChild size="sm" variant="outline">
+                      <a href={`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(fullUrl)}`} target="_blank" rel="noreferrer">
+                        PageSpeed Insights <ExternalLink className="h-3 w-3 ml-1" />
+                      </a>
+                    </Button>
+                    <Button asChild size="sm" variant="outline">
+                      <a href={fullUrl} target="_blank" rel="noreferrer">Abrir página <ExternalLink className="h-3 w-3 ml-1" /></a>
+                    </Button>
+                  </div>
+                </div>
+              );
+            })()}
           </DialogContent>
         </Dialog>
       </main>
