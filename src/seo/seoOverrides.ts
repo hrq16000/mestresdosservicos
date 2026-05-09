@@ -23,11 +23,18 @@ export interface FetchOverridesOptions {
   strict?: boolean;
   /** Logger injetável para testes. Default: console. */
   logger?: Pick<Console, "warn" | "error" | "info">;
+  /** Caminho do arquivo de cache (Node only). Se setado, lê do cache em fallback e grava após sucesso. */
+  cachePath?: string;
+  /** Implementação de fs (injetável p/ testes). Default: node:fs/promises. */
+  fs?: {
+    readFile: (p: string, enc: "utf8") => Promise<string>;
+    writeFile: (p: string, data: string, enc: "utf8") => Promise<void>;
+  };
 }
 
 export interface FetchOverridesResult {
   overrides: SeoOverride[];
-  source: "api" | "offline" | "empty";
+  source: "api" | "offline" | "empty" | "cache";
   warning?: string;
 }
 
@@ -53,6 +60,22 @@ export async function fetchSeoOverrides(
 
   const endpoint = `${url}/rest/v1/seo_overrides?select=path,title,description,keywords,og_image`;
 
+  const tryCache = async (warning: string): Promise<FetchOverridesResult | null> => {
+    if (!opts.cachePath) return null;
+    try {
+      const fsImpl = opts.fs ?? (await import("node:fs/promises"));
+      const text = await fsImpl.readFile(opts.cachePath, "utf8");
+      const cached = SeoOverridesArraySchema.safeParse(JSON.parse(text));
+      if (cached.success) {
+        log.warn(`${warning} — usando cache local (${opts.cachePath}).`);
+        return { overrides: cached.data, source: "cache", warning };
+      }
+    } catch {
+      /* sem cache disponível */
+    }
+    return null;
+  };
+
   let raw: unknown;
   try {
     const r = await fetch(endpoint, {
@@ -61,6 +84,8 @@ export async function fetchSeoOverrides(
     if (!r.ok) {
       const msg = `[seo-overrides] API respondeu ${r.status} ${r.statusText} em ${endpoint}`;
       if (strict) throw new Error(msg);
+      const cached = await tryCache(msg);
+      if (cached) return cached;
       log.warn(`${msg} — usando lista vazia (offline mode).`);
       return { overrides: [], source: "empty", warning: msg };
     }
@@ -70,6 +95,8 @@ export async function fetchSeoOverrides(
       err instanceof Error ? err.message : String(err)
     }`;
     if (strict) throw new Error(msg);
+    const cached = await tryCache(msg);
+    if (cached) return cached;
     log.warn(`${msg} — seguindo em modo offline.`);
     return { overrides: [], source: "offline", warning: msg };
   }
@@ -85,7 +112,27 @@ export async function fetchSeoOverrides(
       `Endpoint: ${endpoint}\nProblemas:\n${issues}`;
     if (strict) throw new Error(msg);
     log.error(msg);
+    const cached = await tryCache(msg);
+    if (cached) return cached;
     return { overrides: [], source: "empty", warning: msg };
+  }
+
+  // Sucesso — grava cache se configurado
+  if (opts.cachePath) {
+    try {
+      const fsImpl = opts.fs ?? (await import("node:fs/promises"));
+      await fsImpl.writeFile(
+        opts.cachePath,
+        JSON.stringify(parsed.data, null, 2),
+        "utf8",
+      );
+    } catch (e) {
+      log.warn(
+        `[seo-overrides] Não foi possível gravar cache em ${opts.cachePath}: ${
+          e instanceof Error ? e.message : String(e)
+        }`,
+      );
+    }
   }
 
   return { overrides: parsed.data, source: "api" };
