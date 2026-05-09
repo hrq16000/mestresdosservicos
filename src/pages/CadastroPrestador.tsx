@@ -155,6 +155,17 @@ const CadastroPrestador = () => {
         status: "pending",
       } as any);
       if (error) throw error;
+      // Alerta imediato para o admin via WhatsApp
+      supabase.functions.invoke("notify-admin", {
+        body: {
+          type: "partner",
+          data: {
+            nome: nome.trim(), telefone: telefone.trim(),
+            cidade: cidade.trim(), uf: uf.trim().toUpperCase(),
+            especialidade, experiencia,
+          },
+        },
+      }).catch(() => {});
       trackPartner({
         city: cidade,
         neighborhood: uf,
