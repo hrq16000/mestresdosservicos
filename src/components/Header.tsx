@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import { Link as LinkIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.jpg";
 import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
@@ -60,10 +61,16 @@ const Header = () => {
               <span className="hidden xl:inline">(41) 99745-2053</span>
             </Button>
           </a>
-          <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
-            <MessageCircle className="h-4 w-4" />
-            WhatsApp
-          </Button>
+          <div className="flex flex-col items-center gap-0.5">
+            <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp
+            </Button>
+            <p className="text-[9px] leading-tight text-muted-foreground text-center max-w-[150px]">
+              Ao prosseguir você aceita os{" "}
+              <Link to="/termos-orcamento-pre-aprovado" className="underline">Termos</Link>.
+            </p>
+          </div>
         </div>
 
         {/* Mobile Menu Button */}
@@ -101,17 +108,23 @@ const Header = () => {
                   Ligar
                 </Button>
               </a>
-              <Button
-                variant="whatsapp"
-                className="flex-1 w-full gap-2"
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  setWaOpen(true);
-                }}
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
-              </Button>
+              <div className="flex-1 flex flex-col items-center gap-1">
+                <Button
+                  variant="whatsapp"
+                  className="w-full gap-2"
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    setWaOpen(true);
+                  }}
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp
+                </Button>
+                <p className="text-[10px] leading-tight text-muted-foreground text-center">
+                  Ao prosseguir você aceita os{" "}
+                  <Link to="/termos-orcamento-pre-aprovado" className="underline" onClick={() => setIsMenuOpen(false)}>Termos</Link>.
+                </p>
+              </div>
             </div>
           </nav>
         </div>
