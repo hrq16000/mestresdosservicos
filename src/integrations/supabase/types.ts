@@ -59,6 +59,45 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          best_time: string
+          created_at: string
+          id: string
+          message: string | null
+          name: string
+          page_url: string | null
+          phone: string
+          source: string | null
+          status: string
+          user_agent: string | null
+        }
+        Insert: {
+          best_time: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          name: string
+          page_url?: string | null
+          phone: string
+          source?: string | null
+          status?: string
+          user_agent?: string | null
+        }
+        Update: {
+          best_time?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          name?: string
+          page_url?: string | null
+          phone?: string
+          source?: string | null
+          status?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       lighthouse_runs: {
         Row: {
           accessibility_score: number | null
