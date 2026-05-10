@@ -5,12 +5,17 @@ const corsHeaders = {
 
 const SITE = "https://www.mestredosservicos.com.br";
 const HOST = "www.mestredosservicos.com.br";
+// IndexNow keys are public by design (served at /{key}.txt for verification).
+// Fallback to the known key file if the secret is missing or malformed.
+const FALLBACK_KEY = "3230f397867a870af9beb5f596be2737";
+const KEY_RE = /^[A-Za-z0-9-]{8,128}$/;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
     const { paths } = (await req.json().catch(() => ({}))) as { paths?: string[] };
-    const key = (Deno.env.get("INDEXNOW_KEY") || "").trim();
+    let key = (Deno.env.get("INDEXNOW_KEY") || "").trim();
+    if (!KEY_RE.test(key)) key = FALLBACK_KEY;
     if (!key) {
       return new Response(
         JSON.stringify({ ok: false, skipped: true, reason: "INDEXNOW_KEY not configured" }),
