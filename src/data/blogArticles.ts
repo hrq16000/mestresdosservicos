@@ -876,3 +876,32 @@ export const ARTICLES: BlogArticle[] = [
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
+
+/**
+ * Capas reais (Unsplash) por categoria — usadas como fallback quando o artigo
+ * não define `cover`. Garante que TODA matéria tenha imagem real (sem IA).
+ */
+const CATEGORY_COVERS: Record<string, string> = {
+  "Elétrica": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64",
+  "Hidráulica": "https://images.unsplash.com/photo-1585704032915-c3400ca199e7",
+  "Marido de Aluguel": "https://images.unsplash.com/photo-1581578731548-c64695cc6952",
+  "Montagem": "https://images.unsplash.com/photo-1611117775350-ac3950990985",
+  "Assistência Técnica": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789",
+  "Premium": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+  "CFTV": "https://images.unsplash.com/photo-1557597774-9d273605dfa9",
+  "Pintura": "https://images.unsplash.com/photo-1562259949-e8e7689d7828",
+  "Informática": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+  "Internet e Redes": "https://images.unsplash.com/photo-1606765962248-7ff407b51667",
+  "Eletrônicos": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1",
+};
+
+const DEFAULT_COVER = "https://images.unsplash.com/photo-1581578731548-c64695cc6952";
+
+export const getArticleCover = (article: BlogArticle): string =>
+  article.cover || CATEGORY_COVERS[article.category] || DEFAULT_COVER;
+
+export const buildCoverSrc = (raw: string, w = 1200, h?: number) => {
+  if (!raw.includes("unsplash.com")) return raw;
+  const base = raw.split("?")[0];
+  return `${base}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ""}&q=80`;
+};

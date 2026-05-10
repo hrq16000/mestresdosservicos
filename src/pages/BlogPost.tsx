@@ -1,15 +1,64 @@
 import { Helmet } from "react-helmet-async";
 import { Link, useParams, Navigate } from "react-router-dom";
-import { Calendar, Clock, ChevronRight, ArrowLeft } from "lucide-react";
+import { Clock, ChevronRight, ArrowLeft } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ARTICLES, getArticle, TODAY_BR, TODAY_ISO } from "@/data/blogArticles";
+import {
+  ARTICLES,
+  getArticle,
+  TODAY_ISO,
+  getArticleCover,
+  buildCoverSrc,
+} from "@/data/blogArticles";
 
 const SITE = "https://mestredosservicos.com.br";
+
+// Mapeia categoria do post → páginas de serviço internas para interligar conteúdo.
+const CATEGORY_LINKS: Record<string, { to: string; label: string }[]> = {
+  "Elétrica": [
+    { to: "/eletrica", label: "Serviços de Elétrica" },
+    { to: "/locais", label: "Bairros atendidos" },
+  ],
+  "Hidráulica": [
+    { to: "/hidraulica", label: "Serviços de Hidráulica" },
+    { to: "/locais", label: "Bairros atendidos" },
+  ],
+  "Marido de Aluguel": [
+    { to: "/marido-de-aluguel", label: "Marido de Aluguel" },
+    { to: "/servicos", label: "Todos os serviços" },
+  ],
+  "Montagem": [
+    { to: "/montagem-moveis", label: "Montagem de Móveis" },
+    { to: "/marido-de-aluguel", label: "Marido de Aluguel" },
+  ],
+  "Assistência Técnica": [
+    { to: "/eletronicos", label: "Conserto de Eletrônicos" },
+    { to: "/assistencia-tecnica", label: "Assistência Técnica" },
+  ],
+  "Premium": [
+    { to: "/assistencia-premium", label: "Assistência Premium (Apple/GPU)" },
+  ],
+  "CFTV": [
+    { to: "/cftv", label: "Instalação de CFTV" },
+  ],
+  "Pintura": [{ to: "/pintura", label: "Serviços de Pintura" }],
+  "Informática": [
+    { to: "/informatica", label: "TI & Informática" },
+    { to: "/assistencia-tecnica", label: "Assistência Técnica" },
+  ],
+  "Internet e Redes": [
+    { to: "/informatica", label: "TI & Redes" },
+    { to: "/contato", label: "Falar com consultor" },
+  ],
+  "Eletrônicos": [
+    { to: "/eletronicos", label: "Conserto de Eletrônicos" },
+    { to: "/conserto-tv-tcl-roku", label: "Conserto de TV TCL/Roku" },
+  ],
+};
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -18,13 +67,9 @@ const BlogPost = () => {
   if (!article) return <Navigate to="/blog" replace />;
 
   const url = `${SITE}/blog/${article.slug}`;
-  const coverRaw = article.cover || `${SITE}/og-image.jpg`;
-  const cover1200 = coverRaw.includes("unsplash.com")
-    ? `${coverRaw.split("?")[0]}?auto=format&fit=crop&w=1200&h=800&q=80`
-    : coverRaw;
-  const cover800 = coverRaw.includes("unsplash.com")
-    ? `${coverRaw.split("?")[0]}?auto=format&fit=crop&w=800&q=75`
-    : coverRaw;
+  const coverRaw = getArticleCover(article);
+  const cover1200 = buildCoverSrc(coverRaw, 1200, 800);
+  const cover800 = buildCoverSrc(coverRaw, 800);
 
   const articleSchema = {
     "@context": "https://schema.org",
@@ -69,6 +114,7 @@ const BlogPost = () => {
   };
 
   const related = ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 3);
+  const internalLinks = CATEGORY_LINKS[article.category] || [];
 
   return (
     <>
@@ -108,22 +154,20 @@ const BlogPost = () => {
           </nav>
 
           <article className="max-w-3xl mx-auto">
-            {article.cover && (
-              <figure className="mb-8 overflow-hidden rounded-2xl border border-border/50 bg-muted aspect-[3/2]">
-                <img
-                  src={cover1200}
-                  srcSet={`${cover800} 800w, ${cover1200} 1200w`}
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  alt={article.title}
-                  width={1200}
-                  height={800}
-                  loading="eager"
-                  fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-full object-cover"
-                />
-              </figure>
-            )}
+            <figure className="mb-8 overflow-hidden rounded-2xl border border-border/50 bg-muted aspect-[3/2]">
+              <img
+                src={cover1200}
+                srcSet={`${cover800} 800w, ${cover1200} 1200w`}
+                sizes="(max-width: 768px) 100vw, 768px"
+                alt={article.title}
+                width={1200}
+                height={800}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </figure>
             <header className="mb-8">
               <span className="inline-block bg-secondary/20 text-secondary text-xs font-semibold px-3 py-1 rounded-full mb-3">
                 {article.category}
@@ -133,7 +177,6 @@ const BlogPost = () => {
               </h1>
               <p className="text-lg text-muted-foreground mb-4">{article.excerpt}</p>
               <div className="text-xs text-muted-foreground flex items-center gap-4 flex-wrap">
-                <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {TODAY_BR}</span>
                 <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {article.readTime} de leitura</span>
                 <span>Por Mestre dos Serviços</span>
               </div>
@@ -182,17 +225,51 @@ const BlogPost = () => {
             <section className="mt-14">
               <h2 className="font-display text-2xl font-bold text-primary mb-4">Continue lendo</h2>
               <div className="grid md:grid-cols-3 gap-4">
-                {related.map((a) => (
-                  <Link
-                    to={`/blog/${a.slug}`}
-                    key={a.slug}
-                    className="block border border-border rounded-lg p-4 hover:border-primary transition-colors"
-                  >
-                    <span className="text-[10px] font-semibold text-secondary uppercase">{a.category}</span>
-                    <h3 className="font-display text-base font-bold text-primary mt-1 line-clamp-3">{a.title}</h3>
-                  </Link>
-                ))}
+                {related.map((a) => {
+                  const c = getArticleCover(a);
+                  return (
+                    <Link
+                      to={`/blog/${a.slug}`}
+                      key={a.slug}
+                      className="block border border-border rounded-lg overflow-hidden hover:border-primary transition-colors group"
+                    >
+                      <div className="aspect-[3/2] bg-muted overflow-hidden">
+                        <img
+                          src={buildCoverSrc(c, 600, 400)}
+                          alt={a.title}
+                          width={600}
+                          height={400}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <span className="text-[10px] font-semibold text-secondary uppercase">{a.category}</span>
+                        <h3 className="font-display text-base font-bold text-primary mt-1 line-clamp-3">{a.title}</h3>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
+              {internalLinks.length > 0 && (
+                <div className="mt-8 p-5 rounded-xl border border-border bg-muted/40">
+                  <h3 className="font-display text-base font-bold text-primary mb-3">
+                    Veja também serviços relacionados
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {internalLinks.map((l) => (
+                      <Link
+                        key={l.to}
+                        to={l.to}
+                        className="inline-flex items-center gap-1 text-sm bg-background border border-border px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors"
+                      >
+                        {l.label} <ChevronRight className="h-3 w-3" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="mt-6">
                 <Link to="/blog" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
                   <ArrowLeft className="h-4 w-4" /> Voltar para o Blog
