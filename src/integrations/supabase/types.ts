@@ -408,6 +408,8 @@ export type Database = {
       }
       seo_overrides: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           created_at: string
           description: string | null
           id: string
@@ -419,6 +421,8 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           description?: string | null
           id?: string
@@ -430,6 +434,8 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           description?: string | null
           id?: string
