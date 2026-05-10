@@ -274,6 +274,16 @@ const AdminPanel = () => {
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/solicitacoes"><FileText className="h-4 w-4" /> Solicitações</a>
                 </Button>
+                <Button asChild variant={newLeads > 0 ? "default" : "outline"} size="sm" className="gap-2 relative">
+                  <a href="/admin/leads">
+                    <Inbox className="h-4 w-4" /> Leads
+                    {newLeads > 0 && (
+                      <span className="ml-1 inline-flex items-center justify-center text-[10px] font-bold bg-destructive text-destructive-foreground rounded-full min-w-[1.25rem] h-5 px-1.5">
+                        {newLeads}
+                      </span>
+                    )}
+                  </a>
+                </Button>
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/metricas"><FileText className="h-4 w-4" /> Métricas</a>
                 </Button>
@@ -284,6 +294,28 @@ const AdminPanel = () => {
             </div>
 
             <div className="space-y-6">
+              {(pendingReviews > 0 || newLeads > 0) && (
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex items-start gap-3 animate-fade-in">
+                  <Bell className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <p className="font-semibold text-foreground text-sm">Pendências de moderação</p>
+                    <ul className="text-sm text-muted-foreground mt-1 space-y-0.5">
+                      {pendingReviews > 0 && (
+                        <li>
+                          • <strong className="text-foreground">{pendingReviews}</strong> avaliação(ões) aguardando aprovação —{" "}
+                          <a href="#avaliacoes" className="underline">moderar agora</a>
+                        </li>
+                      )}
+                      {newLeads > 0 && (
+                        <li>
+                          • <strong className="text-foreground">{newLeads}</strong> lead(s) novo(s) sem contato —{" "}
+                          <a href="/admin/leads" className="underline">ver leads</a>
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
+              )}
               {/* Resumo com gráficos */}
               <TermsStats />
 
