@@ -10,7 +10,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   try {
     const { paths } = (await req.json().catch(() => ({}))) as { paths?: string[] };
-    const key = Deno.env.get("INDEXNOW_KEY");
+    const key = (Deno.env.get("INDEXNOW_KEY") || "").trim();
     if (!key) {
       return new Response(
         JSON.stringify({ ok: false, skipped: true, reason: "INDEXNOW_KEY not configured" }),
