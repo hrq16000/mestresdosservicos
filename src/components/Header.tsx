@@ -20,6 +20,7 @@ const Header = () => {
     { href: "/montagem-moveis", label: "Montagem de Móveis" },
     { href: "/informatica", label: "TI & Informática" },
     { href: "/locais", label: "Regiões" },
+    { href: "/blog", label: "Blog" },
     { href: "/contato", label: "Contato" },
   ];
 
