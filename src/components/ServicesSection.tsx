@@ -9,6 +9,7 @@ import informaticaImg from "@/assets/services/informatica.jpg";
 import cftvImg from "@/assets/services/cftv.jpg";
 import assistenciaTecnicaImg from "@/assets/services/assistencia-tecnica.jpg";
 import montagemMoveisImg from "@/assets/services/montagem-moveis.jpg";
+import assistenciaPremiumImg from "@/assets/services/assistencia-premium.jpg";
 
 const ServicesSection = () => {
   const services = [
@@ -81,7 +82,7 @@ const ServicesSection = () => {
       description: "Reparo avançado em placa para MacBook, iPhone e placas de vídeo. Microsolda profissional.",
       icon: Laptop,
       href: "/assistencia-premium",
-      image: assistenciaTecnicaImg,
+      image: assistenciaPremiumImg,
       items: ["MacBook (placa lógica)", "iPhone (microsolda)", "Placa de vídeo (reballing)", "Coleta em domicílio"],
     },
   ];
