@@ -56,6 +56,43 @@ const ConstructionPageTemplate = ({
   // (Each variation has unique H1, FAQs, area; this is a Google-recommended pattern.)
   const canonicalUrl = url;
 
+  // Bairro-specific FAQs (prepended to the page-level FAQs to enrich SEO per neighborhood)
+  const bairroFaqs = bairro && cidade ? [
+    {
+      q: `Vocês atendem ${serviceName.toLowerCase()} em ${bairro}, ${cidade}?`,
+      a: `Sim. Atendemos ${bairro} e toda a região de ${cidade} com equipe local. Solicite um orçamento pelo WhatsApp (41) 99745-2053 informando seu endereço para recebermos o profissional certo no menor prazo.`,
+    },
+    {
+      q: `Qual o prazo médio para chegar em ${bairro}?`,
+      a: `Em ${bairro} (${cidade}) conseguimos visita técnica geralmente no mesmo dia ou em até 24-48h, conforme a agenda. Para emergências, priorizamos o atendimento.`,
+    },
+    {
+      q: `Como é cobrado o serviço de ${serviceName.toLowerCase()} em ${bairro}?`,
+      a: `Trabalhamos com orçamento prévio sem compromisso. Diagnósticos custam a partir de R$ 99,99 (até 30 min). O valor final é apresentado e pré-aprovado por você antes de qualquer execução, conforme o CDC.`,
+    },
+    {
+      q: `Vocês emitem garantia para serviços feitos em ${bairro}?`,
+      a: `Sim. Todo serviço de ${serviceName.toLowerCase()} executado em ${bairro}, ${cidade} sai com garantia formal. O prazo varia conforme o tipo de serviço e é informado no orçamento.`,
+    },
+  ] : [];
+  const allFaqs = [...bairroFaqs, ...faqs];
+
+  // "Serviços mais pedidos" — ranking by hand-picked popularity within the same hub.
+  const popularityOrder = [
+    "eletrica", "hidraulica", "marido-de-aluguel", "pintura", "pedreiro",
+    "refrigeracao", "marcenaria", "reparos", "jardinagem",
+    "conserto-tela-tv", "conserto-video-game", "troca-hd-ssd",
+  ];
+  const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/\s+/g, "-");
+  const bairroSlugForLink = bairro && cidade ? `${slugify(bairro)}-${slugify(cidade)}` : null;
+  const topServices = (hub?.related ?? constructionCategories.map((c) => ({ slug: c.slug, serviceName: c.serviceName, heroImage: c.heroImage })))
+    .filter((c) => c.slug !== currentSlug)
+    .sort((a, b) => {
+      const ai = popularityOrder.indexOf(a.slug); const bi = popularityOrder.indexOf(b.slug);
+      return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+    })
+    .slice(0, 6);
+
   // Real reviews from DB (with fallback to defaults so SEO never breaks)
   type DbReview = { id: string; author_name: string; rating: number; review_text: string };
   const [dbReviews, setDbReviews] = useState<DbReview[] | null>(null);
@@ -182,7 +219,7 @@ const ConstructionPageTemplate = ({
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faqs.map(f => ({
+    mainEntity: allFaqs.map(f => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -200,6 +237,32 @@ const ConstructionPageTemplate = ({
         ? [{ "@type": "ListItem", position: 4, name: `${bairro} - ${cidade}`, item: url }]
         : []),
     ],
+  };
+
+  const localBusinessSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: `Mestre dos Serviços${bairro && cidade ? ` — ${bairro}, ${cidade}` : ""}`,
+    image: heroImage,
+    telephone: "+5541997452053",
+    url,
+    priceRange: "R$",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: cidade ?? "Curitiba",
+      addressRegion: "PR",
+      addressCountry: "BR",
+    },
+    areaServed: bairro && cidade
+      ? [{ "@type": "Place", name: `${bairro}, ${cidade}` }]
+      : ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue,
+      reviewCount: ratingCount,
+      bestRating: 5,
+      worstRating: 1,
+    },
   };
 
   // Build optimized srcset variants for Unsplash URLs (strips query, regenerates widths)
@@ -230,6 +293,7 @@ const ConstructionPageTemplate = ({
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+        <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
@@ -308,6 +372,39 @@ const ConstructionPageTemplate = ({
               </div>
             </div>
           </section>
+
+          {/* Top serviços mais pedidos (com link para a versão por bairro quando aplicável) */}
+          {topServices.length > 0 && (
+            <section className="py-14 bg-background border-t border-border/40">
+              <div className="container max-w-5xl">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-2 text-center">
+                  Serviços mais pedidos{bairro ? ` em ${bairro}` : ""}
+                </h2>
+                <p className="text-center text-muted-foreground text-sm mb-6">
+                  Ordenados por procura — toque para ver detalhes e pedir orçamento.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                  {topServices.map((c, i) => (
+                    <Link
+                      key={c.slug}
+                      to={bairroSlugForLink
+                        ? `${hubCfg.basePath}/${c.slug}/${bairroSlugForLink}`
+                        : `${hubCfg.basePath}/${c.slug}`}
+                      className="group flex items-center justify-between bg-card border border-border/60 rounded-xl p-4 hover:border-primary/50 hover:shadow-md transition-all"
+                    >
+                      <span className="flex items-center gap-3">
+                        <span className="w-7 h-7 rounded-full bg-secondary/20 text-primary text-xs font-bold flex items-center justify-center">
+                          {i + 1}
+                        </span>
+                        <span className="font-semibold text-foreground">{c.serviceName}</span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* Gallery */}
           <section className="py-14 bg-muted/30">
@@ -445,7 +542,7 @@ const ConstructionPageTemplate = ({
             <div className="container max-w-3xl">
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 text-center">Perguntas frequentes</h2>
               <div className="space-y-3">
-                {faqs.map((f, i) => (
+                {allFaqs.map((f, i) => (
                   <details key={i} className="bg-muted/40 border border-border/50 rounded-xl p-4 group">
                     <summary className="font-semibold cursor-pointer text-foreground">{f.q}</summary>
                     <p className="mt-2 text-muted-foreground text-sm leading-relaxed">{f.a}</p>
