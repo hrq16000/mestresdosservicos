@@ -263,6 +263,17 @@ const ConsertoTVTCLRoku = () => {
 
       <Header />
       <main>
+        {/* Breadcrumb visível */}
+        <nav
+          aria-label="Breadcrumb"
+          className="container py-3 text-xs text-muted-foreground flex items-center gap-1 flex-wrap"
+        >
+          <Link to="/" className="hover:text-primary">Início</Link>
+          <ChevronRight className="h-3 w-3" />
+          <Link to="/eletronicos" className="hover:text-primary">Eletrônicos</Link>
+          <ChevronRight className="h-3 w-3" />
+          <span className="text-foreground/80">Conserto de TV TCL e Roku</span>
+        </nav>
         {/* Hero */}
         <section className="relative bg-hero overflow-hidden">
           <img
