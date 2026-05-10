@@ -158,6 +158,7 @@ import MetricasPanel from "./pages/admin/MetricasPanel";
 import WebVitalsPanel from "./pages/admin/WebVitalsPanel";
 import AgendarDiagnostico from "./pages/AgendarDiagnostico";
 import OrcamentoQuiz from "./pages/OrcamentoQuiz";
+import PastaTermica from "./pages/PastaTermica";
 import DiagnosticosPanel from "./pages/admin/DiagnosticosPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
@@ -436,6 +437,7 @@ const App = () => (
             <Route path="/admin/diagnosticos" element={<DiagnosticosPanel />} />
             <Route path="/agendar-diagnostico" element={<AgendarDiagnostico />} />
             <Route path="/orcamento-quiz" element={<OrcamentoQuiz />} />
+            <Route path="/pasta-termica" element={<PastaTermica />} />
 
             {/* Bairros - Marido de Aluguel */}
             <Route path="/bairro/centro-curitiba" element={<CentroCuritibaB />} />
