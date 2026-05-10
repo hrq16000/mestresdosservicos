@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import {
   Tv,
   AlertTriangle,
@@ -20,6 +21,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Button } from "@/components/ui/button";
 import TVCostEstimator from "@/components/TVCostEstimator";
+import type { TVEstimatorContext } from "@/components/TVCostEstimator";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -231,6 +233,7 @@ const wpp = `https://wa.me/5541997452053?text=${encodeURIComponent(
 )}`;
 
 const ConsertoTVTCLRoku = () => {
+  const [estimate, setEstimate] = useState<TVEstimatorContext | null>(null);
   return (
     <>
       <Helmet>
@@ -351,7 +354,7 @@ const ConsertoTVTCLRoku = () => {
         {/* Estimador */}
         <section className="py-12 bg-background">
           <div className="container max-w-3xl">
-            <TVCostEstimator context="TV TCL/Roku" />
+            <TVCostEstimator context="TV TCL/Roku" onResult={setEstimate} />
           </div>
         </section>
 
@@ -532,8 +535,13 @@ const ConsertoTVTCLRoku = () => {
             <LeadCaptureForm
               source="tv-tcl-roku"
               title="Prefere que a gente te ligue?"
-              description="Deixe seu nome, telefone e o melhor horário. Confirmamos coleta e prazo sem compromisso."
+              description={
+                estimate
+                  ? "Já anotamos o sintoma e o tamanho que você marcou no estimador acima. Confirme nome, telefone e horário."
+                  : "Deixe seu nome, telefone e o melhor horário. Confirmamos coleta e prazo sem compromisso."
+              }
               defaultMessage="Quero orçamento de TV TCL/Roku."
+              contextLines={estimate?.contextLines ?? []}
             />
           </div>
         </section>
