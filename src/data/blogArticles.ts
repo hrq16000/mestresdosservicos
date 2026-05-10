@@ -448,7 +448,7 @@ export const ARTICLES: BlogArticle[] = [
     keywords: "ar condicionado nao gela, conserto ar condicionado curitiba, recarga gas split",
     category: "Assistência Técnica",
     readTime: "6 min",
-    cover: "https://images.unsplash.com/photo-1631545806609-6b29bef0a09a",
+    cover: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789",
     contentHtml: `
       <p>Quando o <strong>ar-condicionado split não gela</strong>, o reflexo é pensar "acabou o gás". Em 4 de 10 casos, é outra coisa — e tem solução barata.</p>
       <h2>1. Filtro e evaporadora sujos (40% dos casos)</h2>
@@ -1173,7 +1173,7 @@ const CATEGORY_COVERS: Record<string, string> = {
 const SLUG_COVERS: Record<string, string> = {
   "como-escolher-eletricista-curitiba": "https://images.unsplash.com/photo-1621905251918-48416bd8575a",
   "desentupimento-emergencia-quando-chamar": "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39",
-  "marido-de-aluguel-o-que-faz": "https://images.unsplash.com/photo-1572297442673-fe6da8e6b9da",
+  "marido-de-aluguel-o-que-faz": "https://images.unsplash.com/photo-1581578731548-c64695cc6952",
   "montagem-moveis-planejados-tok-stok-mobly": "https://images.unsplash.com/photo-1567016526105-22da7c13161a",
   "manutencao-preventiva-eletrica-residencial": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e",
   "como-funciona-orcamento-pre-aprovado": "https://images.unsplash.com/photo-1554224155-6726b3ff858f",
@@ -1183,10 +1183,10 @@ const SLUG_COVERS: Record<string, string> = {
   "formatacao-notebook-com-backup-seguro": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
   "acer-vs-lenovo-melhor-notebook-2026": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853",
   "altura-do-modem-faz-diferenca-internet-lenta": "https://images.unsplash.com/photo-1606765962248-7ff407b51667",
-  "internet-lenta-modem-ou-operadora-como-descobrir": "https://images.unsplash.com/photo-1592664474505-da3a16d5d8a2",
+  "internet-lenta-modem-ou-operadora-como-descobrir": "https://images.unsplash.com/photo-1606765962248-7ff407b51667",
   "tv-nao-liga-led-vermelho-piscando-conserto-curitiba": "https://images.unsplash.com/photo-1593784991095-a205069470b6",
   "tv-tela-preta-com-som-backlight-tcon-conserto": "https://images.unsplash.com/photo-1601944179066-29786cb9d32a",
-  "tv-loop-reboot-reinicia-sozinha-firmware-emmc": "https://images.unsplash.com/photo-1585488763216-23d20c5dba3f",
+  "tv-loop-reboot-reinicia-sozinha-firmware-emmc": "https://images.unsplash.com/photo-1593784991095-a205069470b6",
 };
 
 const DEFAULT_COVER = "https://images.unsplash.com/photo-1581578731548-c64695cc6952";
