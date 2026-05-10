@@ -155,6 +155,7 @@ import ConversoesPanel from "./pages/admin/ConversoesPanel";
 import ParceirosPanel from "./pages/admin/ParceirosPanel";
 import SolicitacoesPanel from "./pages/admin/SolicitacoesPanel";
 import MetricasPanel from "./pages/admin/MetricasPanel";
+import WebVitalsPanel from "./pages/admin/WebVitalsPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
@@ -428,6 +429,7 @@ const App = () => (
             <Route path="/admin/parceiros" element={<ParceirosPanel />} />
             <Route path="/admin/solicitacoes" element={<SolicitacoesPanel />} />
             <Route path="/admin/metricas" element={<MetricasPanel />} />
+            <Route path="/admin/web-vitals" element={<WebVitalsPanel />} />
 
             {/* Bairros - Marido de Aluguel */}
             <Route path="/bairro/centro-curitiba" element={<CentroCuritibaB />} />
