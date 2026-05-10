@@ -418,8 +418,41 @@ const TrocaHDSSDConsole = () => {
           </div>
         </section>
 
-        {/* Erros que isso resolve */}
+        {/* Comparativo HD x SSD */}
         <section className="py-12 bg-background">
+          <div className="container max-w-4xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
+              HD mecânico × SSD: ganhos reais comparados
+            </h2>
+            <p className="text-muted-foreground mb-6 text-sm">
+              Números medidos em bancada com PS4 Slim e Xbox One S — variam por jogo, mas a tendência
+              é consistente em todos os modelos compatíveis.
+            </p>
+            <div className="bg-card rounded-xl border overflow-hidden">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/60">
+                  <tr>
+                    <th className="text-left p-3">Métrica</th>
+                    <th className="text-left p-3">HD mecânico (original)</th>
+                    <th className="text-left p-3">SSD (após upgrade)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARATIVO.map((c) => (
+                    <tr key={c.metric} className="border-t">
+                      <td className="p-3 font-medium">{c.metric}</td>
+                      <td className="p-3 text-muted-foreground">{c.hd}</td>
+                      <td className="p-3 text-secondary font-semibold">{c.ssd}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Erros que isso resolve */}
+        <section className="py-12 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
               Erros que o upgrade para SSD resolve
