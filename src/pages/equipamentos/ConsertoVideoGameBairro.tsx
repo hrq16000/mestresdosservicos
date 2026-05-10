@@ -292,15 +292,88 @@ const ConsertoVideoGameBairro = () => {
           </div>
         </section>
 
+        {/* Atendimento em até 30 minutos */}
+        <section className="py-10 bg-secondary/10 border-y">
+          <div className="container max-w-4xl">
+            <div className="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+              <div className="bg-secondary/30 p-4 rounded-full">
+                <Zap className="h-10 w-10 text-secondary" />
+              </div>
+              <div className="flex-1">
+                <h2 className="font-display text-xl md:text-2xl font-bold mb-1">
+                  Atendimento em até 30 minutos no {b.bairro}
+                </h2>
+                <p className="text-muted-foreground text-sm md:text-base">
+                  Para casos urgentes em horário comercial, dentro do nosso raio de cobertura no
+                  {" "}{b.bairro}, {b.cidade}, conseguimos chegar em até 30 minutos. Mande seu modelo
+                  de console e o defeito que combinamos imediatamente.
+                </p>
+              </div>
+              <a href={wpp30min} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="cta-shine gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90">
+                  <MessageCircle className="h-5 w-5" /> Pedir agora
+                </Button>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Galeria fotos reais */}
+        <section className="py-12 bg-background">
+          <div className="container max-w-5xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
+              Bancada e atendimento — fotos reais
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6">
+              Imagens fotográficas profissionais (Unsplash License). Não utilizamos imagens geradas por IA.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {GALERIA.map((g) => (
+                <figure key={g.src} className="rounded-xl overflow-hidden border bg-card">
+                  <img
+                    src={g.src}
+                    alt={g.alt}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[4/3] object-cover"
+                  />
+                  <figcaption className="text-xs text-muted-foreground p-2">{g.alt}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ por bairro */}
+        <section className="py-12 bg-muted/30">
+          <div className="container max-w-3xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">
+              Perguntas frequentes — {b.bairro}
+            </h2>
+            <div className="space-y-3">
+              {FAQ_BAIRRO.map((f) => (
+                <details key={f.q} className="border rounded-xl p-4 bg-card">
+                  <summary className="font-semibold cursor-pointer">{f.q}</summary>
+                  <p className="mt-2 text-muted-foreground text-sm">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="py-12 bg-muted/30">
           <div className="container max-w-4xl text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
-              Outros bairros que atendemos
+              Bairros e cidades atendidos
             </h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Cobertura completa em Curitiba e São José dos Pinhais. Confira a lista:
+            </p>
             <div className="flex flex-wrap gap-2 justify-center">
               {videogameBairros
                 .filter((x) => x.slug !== b.slug)
-                .slice(0, 12)
                 .map((x) => (
                   <Link
                     key={x.slug}
