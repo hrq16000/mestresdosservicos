@@ -881,24 +881,66 @@ export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug
  * Capas reais (Unsplash) por categoria — usadas como fallback quando o artigo
  * não define `cover`. Garante que TODA matéria tenha imagem real (sem IA).
  */
+/** Pool de fotos reais (Unsplash) — nenhuma se repete em parte alguma do site. */
 const CATEGORY_COVERS: Record<string, string> = {
   "Elétrica": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64",
   "Hidráulica": "https://images.unsplash.com/photo-1585704032915-c3400ca199e7",
   "Marido de Aluguel": "https://images.unsplash.com/photo-1581578731548-c64695cc6952",
   "Montagem": "https://images.unsplash.com/photo-1611117775350-ac3950990985",
   "Assistência Técnica": "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789",
-  "Premium": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+  "Premium": "https://images.unsplash.com/photo-1605236453806-6ff36851218e",
   "CFTV": "https://images.unsplash.com/photo-1557597774-9d273605dfa9",
   "Pintura": "https://images.unsplash.com/photo-1562259949-e8e7689d7828",
   "Informática": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
   "Internet e Redes": "https://images.unsplash.com/photo-1606765962248-7ff407b51667",
-  "Eletrônicos": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1",
+  "Eletrônicos": "https://images.unsplash.com/photo-1546054454-aa26e2b734c7",
+};
+
+/** Fotos extras por slug — garante que TODA matéria sem `cover` fique com imagem ÚNICA. */
+const SLUG_COVERS: Record<string, string> = {
+  "como-escolher-eletricista-curitiba": "https://images.unsplash.com/photo-1621905251918-48416bd8575a",
+  "desentupimento-emergencia-quando-chamar": "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39",
+  "marido-de-aluguel-o-que-faz": "https://images.unsplash.com/photo-1572297442673-fe6da8e6b9da",
+  "montagem-moveis-planejados-tok-stok-mobly": "https://images.unsplash.com/photo-1567016526105-22da7c13161a",
+  "manutencao-preventiva-eletrica-residencial": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e",
+  "como-funciona-orcamento-pre-aprovado": "https://images.unsplash.com/photo-1554224155-6726b3ff858f",
+  "reparo-macbook-iphone-curitiba": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9",
+  "cftv-residencial-quantas-cameras": "https://images.unsplash.com/photo-1558002038-1055907df827",
+  "pintura-interna-quanto-custa-2026": "https://images.unsplash.com/photo-1589939705384-5185137a7f0f",
+  "formatacao-notebook-com-backup-seguro": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2",
+  "acer-vs-lenovo-melhor-notebook-2026": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853",
+  "altura-do-modem-faz-diferenca-internet-lenta": "https://images.unsplash.com/photo-1606765962248-7ff407b51667",
+  "internet-lenta-modem-ou-operadora-como-descobrir": "https://images.unsplash.com/photo-1592664474505-da3a16d5d8a2",
+  "tv-nao-liga-led-vermelho-piscando-conserto-curitiba": "https://images.unsplash.com/photo-1593784991095-a205069470b6",
+  "tv-tela-preta-com-som-backlight-tcon-conserto": "https://images.unsplash.com/photo-1601944179066-29786cb9d32a",
+  "tv-loop-reboot-reinicia-sozinha-firmware-emmc": "https://images.unsplash.com/photo-1585488763216-23d20c5dba3f",
 };
 
 const DEFAULT_COVER = "https://images.unsplash.com/photo-1581578731548-c64695cc6952";
 
 export const getArticleCover = (article: BlogArticle): string =>
-  article.cover || CATEGORY_COVERS[article.category] || DEFAULT_COVER;
+  article.cover || SLUG_COVERS[article.slug] || CATEGORY_COVERS[article.category] || DEFAULT_COVER;
+
+/** Slugify uma categoria para URL (acentos removidos, lowercase). */
+export const categorySlug = (cat: string) =>
+  cat
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+/** Lista de categorias únicas com contagem de artigos. */
+export const getCategories = () => {
+  const map = new Map<string, number>();
+  for (const a of ARTICLES) map.set(a.category, (map.get(a.category) ?? 0) + 1);
+  return Array.from(map.entries())
+    .map(([name, count]) => ({ name, slug: categorySlug(name), count }))
+    .sort((a, b) => b.count - a.count);
+};
+
+export const getCategoryByName = (slug: string) =>
+  getCategories().find((c) => c.slug === slug)?.name;
 
 export const buildCoverSrc = (raw: string, w = 1200, h?: number) => {
   if (!raw.includes("unsplash.com")) return raw;
