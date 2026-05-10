@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
 import logo from "@/assets/logo.jpg";
 import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 import { trackCommunity } from "@/lib/track";
@@ -138,6 +138,28 @@ const Footer = () => {
                 <Award className="h-4 w-4" />
                 <span>Qualidade</span>
               </div>
+            </div>
+            {/* Redes sociais */}
+            <div className="mt-4 flex items-center gap-3">
+              <a
+                href="https://www.instagram.com/mestresDosServicos"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram @mestresDosServicos"
+                className="inline-flex items-center justify-center h-10 w-10 rounded-full bg-primary-foreground/10 hover:bg-secondary hover:text-secondary-foreground transition-colors"
+              >
+                <Instagram className="h-5 w-5" />
+              </a>
+              <a
+                href="https://www.facebook.com/mestresDosServicos"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook @mestresDosServicos"
+                className="inline-flex items-center justify-center h-10 w-10 rounded-full bg-primary-foreground/10 hover:bg-secondary hover:text-secondary-foreground transition-colors"
+              >
+                <Facebook className="h-5 w-5" />
+              </a>
+              <span className="text-xs text-primary-foreground/60">@mestresDosServicos</span>
             </div>
           </div>
 
