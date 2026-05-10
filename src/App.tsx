@@ -433,7 +433,9 @@ const App = () => (
             <Route path="/admin/solicitacoes" element={<SolicitacoesPanel />} />
             <Route path="/admin/metricas" element={<MetricasPanel />} />
             <Route path="/admin/web-vitals" element={<WebVitalsPanel />} />
+            <Route path="/admin/diagnosticos" element={<DiagnosticosPanel />} />
             <Route path="/agendar-diagnostico" element={<AgendarDiagnostico />} />
+            <Route path="/orcamento-quiz" element={<OrcamentoQuiz />} />
 
             {/* Bairros - Marido de Aluguel */}
             <Route path="/bairro/centro-curitiba" element={<CentroCuritibaB />} />
