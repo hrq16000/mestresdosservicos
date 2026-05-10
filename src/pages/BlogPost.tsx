@@ -70,27 +70,40 @@ const BlogPost = () => {
   const coverRaw = getArticleCover(article);
   const cover1200 = buildCoverSrc(coverRaw, 1200, 800);
   const cover800 = buildCoverSrc(coverRaw, 800);
+  // Para JSON-LD, usar URL absoluta (Discovery exige).
+  const absCover = cover1200.startsWith("http")
+    ? cover1200
+    : `${SITE}${cover1200.startsWith("/") ? "" : "/"}${cover1200}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "NewsArticle",
     headline: article.title,
     description: article.excerpt,
     keywords: article.keywords,
     inLanguage: "pt-BR",
     datePublished: TODAY_ISO,
     dateModified: TODAY_ISO,
-    author: { "@type": "Organization", name: "Mestre dos Serviços", url: SITE },
+    author: [{ "@type": "Organization", name: "Mestre dos Serviços", url: SITE }],
     publisher: {
       "@type": "Organization",
       name: "Mestre dos Serviços",
-      logo: { "@type": "ImageObject", url: `${SITE}/logo.jpg` },
+      logo: { "@type": "ImageObject", url: `${SITE}/logo.jpg`, width: 600, height: 60 },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
     image: [
-      { "@type": "ImageObject", url: cover1200, width: 1200, height: 800 },
+      {
+        "@type": "ImageObject",
+        url: absCover,
+        width: 1200,
+        height: 800,
+        caption: article.title,
+        representativeOfPage: true,
+      },
     ],
+    thumbnailUrl: absCover,
+    isAccessibleForFree: true,
   };
 
   const faqSchema = {
