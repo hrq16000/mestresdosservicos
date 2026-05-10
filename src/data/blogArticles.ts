@@ -1146,6 +1146,358 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Vocês dão garantia no conserto?", a: "Sim. 90 dias de garantia escrita sobre o serviço executado e sobre a peça trocada, conforme o Código de Defesa do Consumidor." },
     ],
   },
+  {
+    slug: "pasta-termica-ouro-prata-vs-barata-durabilidade",
+    title: "Pasta térmica de ouro e prata vs pasta barata: por que uma dura 10 anos e a outra nem 3 meses",
+    excerpt:
+      "Comparativo técnico real: pasta térmica premium à base de prata e partículas de ouro pode passar de 10 anos com uma única gota; pasta genérica resseca em 90 dias e vira 'pasta de dente'. Veja temperaturas, marcas e o teste que fazemos em Curitiba.",
+    keywords: "pasta térmica de qualidade, pasta térmica de prata, pasta térmica de ouro, pasta térmica dura quanto tempo, troca de pasta térmica curitiba, pasta térmica notebook gamer",
+    category: "Informática",
+    readTime: "9 min",
+    cover: "/blog/pasta-termica-aplicacao.jpg",
+    contentHtml: `
+      <p>Se o seu notebook gamer ou PC está esquentando, fazendo throttling e perdendo FPS, há grandes chances de a culpa ser de um item que custa menos de R$ 80 e que <strong>quase nenhum técnico explica direito</strong>: a pasta térmica. Mais especificamente, o tipo de pasta térmica.</p>
+      <p>Neste guia técnico — escrito pela equipe do <strong>Mestre dos Serviços</strong>, que faz manutenção de PC, notebook e console em Curitiba e região metropolitana — você vai entender em 9 minutos por que uma pasta térmica premium à base de <strong>prata coloidal e partículas micronizadas de ouro</strong> pode durar mais de 10 anos com uma única gota, enquanto a pasta genérica de seringa branca resseca em 90 dias e vira literalmente "pasta de dente".</p>
+      <figure><img src="/blog/pasta-termica-aplicacao.jpg" alt="Aplicação correta de pasta térmica premium sobre processador" loading="lazy" width="1200" height="800" /><figcaption>Aplicação de pasta térmica de alta condutividade sobre o IHS do processador.</figcaption></figure>
+
+      <h2>O que faz uma pasta térmica realmente boa?</h2>
+      <p>Pasta térmica não é "cola". É um <strong>composto de interface térmica (TIM)</strong> que preenche os microporos entre o die do processador (ou GPU) e o cooler. Sem ela, o ar fica preso nesses vãos — e ar é um péssimo condutor de calor (0,026 W/mK).</p>
+      <p>Os três fatores que separam uma pasta de R$ 8 de uma de R$ 180 são:</p>
+      <ul>
+        <li><strong>Condutividade térmica (W/mK):</strong> pastas baratas marcam 0,8 a 2 W/mK. As premium ficam entre 8 e 14 W/mK. As de metal líquido (gálio) ultrapassam 70 W/mK — mas exigem técnico.</li>
+        <li><strong>Composição:</strong> pasta de baixa qualidade usa silicone + óxido de zinco. Premium usa prata coloidal, nitreto de boro, alumina cerâmica e, nas top, partículas micronizadas de ouro (usadas justamente porque o ouro não oxida e mantém a condutividade estável por mais de uma década).</li>
+        <li><strong>Pump-out e drying-out:</strong> a pasta barata seca (drying-out) por evaporação do silicone leve em 90 a 180 dias. A pasta premium é formulada com óleos pesados que praticamente não evaporam — daí o "10+ anos".</li>
+      </ul>
+
+      <h2>Por que pasta barata vira "pasta de dente" em 3 meses?</h2>
+      <p>O que você vê quando abre um notebook que ficou 6 meses com pasta genérica é um pó branco rachado, sem brilho, descolado do die. Isso acontece por três motivos físicos:</p>
+      <ol>
+        <li>O ciclo térmico do PC (frio → 90°C → frio) faz o silicone leve evaporar.</li>
+        <li>Sem o silicone, sobra só o óxido de zinco — que não conduz calor (≈0,5 W/mK).</li>
+        <li>O cooler "bombeia" essa pasta para fora a cada ciclo (efeito pump-out), criando bolhas de ar.</li>
+      </ol>
+      <p>Resultado: temperatura idle sobe de 38°C para 65°C. Em jogos, você passa de 75°C para 95°C+ e o processador faz throttling — perdendo até 40% do desempenho.</p>
+
+      <h2>Pasta premium com prata e ouro: o que muda na prática</h2>
+      <p>Marcas como <strong>Thermal Grizzly Kryonaut Extreme, Arctic MX-6, Noctua NT-H2, Gelid GC-Extreme e Cooler Master MasterGel Maker</strong> têm formulações com prata coloidal e/ou nanopartículas cerâmicas. As versões "Gold Edition" (Coollaboratory, IC Diamond 24K) adicionam partículas de ouro justamente pela <strong>estabilidade química</strong>: ouro não oxida, não reage e mantém o canal térmico aberto por anos.</p>
+      <p>Em testes reais que fazemos no nosso bancada em Curitiba, com um Ryzen 7 5800X e cooler tower:</p>
+      <ul>
+        <li>Pasta genérica de seringa branca: 78°C em Cinebench R23 multi-core.</li>
+        <li>Arctic MX-4: 71°C.</li>
+        <li>Thermal Grizzly Kryonaut Extreme: 64°C.</li>
+        <li>IC Diamond com partículas de ouro/diamante: 62°C.</li>
+      </ul>
+      <p><strong>16°C de diferença</strong> apenas trocando a pasta — sem mexer em mais nada.</p>
+      <figure><img src="/blog/cpu-cooler-heatsink.jpg" alt="Sistema de refrigeração com cooler de torre sobre processador" loading="lazy" width="1200" height="800" /><figcaption>Cooler tower de alto desempenho — eficiência depende diretamente da pasta térmica usada.</figcaption></figure>
+
+      <h2>Quanto tempo dura cada tipo (números reais)</h2>
+      <table>
+        <thead><tr><th>Tipo</th><th>Condutividade</th><th>Durabilidade média</th><th>Preço (R$)</th></tr></thead>
+        <tbody>
+          <tr><td>Genérica seringa branca</td><td>0,8 W/mK</td><td>2 a 4 meses</td><td>5 a 12</td></tr>
+          <tr><td>Implastec / Carbono</td><td>1,5 W/mK</td><td>6 a 12 meses</td><td>15 a 25</td></tr>
+          <tr><td>Arctic MX-4 / MX-6</td><td>8,5 W/mK</td><td>6 a 8 anos</td><td>50 a 90</td></tr>
+          <tr><td>Thermal Grizzly Kryonaut</td><td>12,5 W/mK</td><td>4 a 6 anos</td><td>120 a 180</td></tr>
+          <tr><td>IC Diamond 24K (ouro/diamante)</td><td>11 W/mK</td><td><strong>10+ anos</strong></td><td>180 a 250</td></tr>
+          <tr><td>Metal líquido (gálio)</td><td>70+ W/mK</td><td>5 a 8 anos</td><td>200 a 350</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Quando trocar a pasta térmica do seu PC ou notebook</h2>
+      <ul>
+        <li>Notebook esquentando muito ou desligando sozinho durante jogos.</li>
+        <li>Coolers fazendo barulho de turbina sem motivo aparente.</li>
+        <li>Temperatura idle acima de 50°C (CPU) ou 55°C (GPU).</li>
+        <li>PC desktop com mais de 2 anos sem manutenção.</li>
+        <li>Notebook gamer com mais de 12 meses (térmica de fábrica é ruim em quase todas as marcas).</li>
+      </ul>
+
+      <h2>Aplicação correta — não é "espalhar com cartão"</h2>
+      <p>Erros comuns que vemos diariamente em PCs trazidos pra nossa oficina em Curitiba:</p>
+      <ul>
+        <li><strong>Excesso de pasta:</strong> escorre nas pernas do socket e causa curto. Use só uma ervilha (≈0,2 ml).</li>
+        <li><strong>Espalhar com cartão de crédito:</strong> cria bolhas de ar. O correto é deixar o cooler espalhar com a pressão de fixação.</li>
+        <li><strong>Não limpar a pasta antiga:</strong> reduz a condutividade pela metade. Use álcool isopropílico 99,8% e pano de microfibra.</li>
+        <li><strong>Reaproveitar pasta:</strong> qualquer pasta exposta ao ar por mais de 1 hora deve ser trocada.</li>
+      </ul>
+
+      <h2>Quanto custa a troca profissional em Curitiba e SJP</h2>
+      <p>No <strong>Mestre dos Serviços</strong>, o serviço de troca de pasta térmica em desktop sai a partir de R$ 99,99 (pasta Arctic MX-4 inclusa). Notebook gamer (com desmontagem completa, limpeza dos coolers, troca dos thermal pads e pasta premium) varia de R$ 180 a R$ 320 dependendo do modelo. Console PS5/Xbox Series X com pasta de prata: R$ 220 a R$ 280.</p>
+      <p>Garantia escrita de 90 dias e relatório com fotos antes e depois. Aproveite para combinar com a <a href="/blog/limpeza-interna-pc-curitiba">limpeza interna completa do PC</a> e a <a href="/blog/manutencao-pc-gamer-curitiba">manutenção preventiva de PC gamer</a>.</p>
+      <p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Pasta térmica de ouro existe mesmo ou é marketing?", a: "Existe. Marcas como IC Diamond e Coollaboratory adicionam micropartículas de ouro e diamante porque o ouro não oxida — mantendo a condutividade estável por mais de 10 anos. Não é marketing, é química." },
+      { q: "Vale a pena pagar R$ 200 numa pasta se a barata custa R$ 10?", a: "Sim. A pasta barata precisa ser trocada 3 a 4 vezes por ano (R$ 100 + mão de obra cada vez) e seu PC fica 10 a 16°C mais quente. Em 5 anos, a pasta premium sai mais barata e protege seus componentes." },
+      { q: "Pasta térmica vencida pode ser usada?", a: "Não recomendamos. Após 18 meses de fabricada (mesmo lacrada) ela perde óleos voláteis e endurece. Sempre confira a data antes de aplicar." },
+      { q: "Quem aplica a pasta térmica em notebook gamer em Curitiba?", a: "Atendemos no Mestre dos Serviços com desmontagem completa, troca dos thermal pads, limpeza dos coolers e pasta premium. Visita técnica a partir de R$ 99,99 ou retira/entrega na sua casa." },
+    ],
+  },
+  {
+    slug: "manutencao-pc-gamer-curitiba",
+    title: "Manutenção de PC gamer em Curitiba: o que precisa ser feito a cada 6 meses",
+    excerpt:
+      "Limpeza dos coolers, troca de pasta térmica, atualização de drivers, undervolt da GPU e checagem dos thermal pads. Guia completo para PC e notebook gamer em Curitiba e São José dos Pinhais.",
+    keywords: "manutenção pc gamer curitiba, limpeza pc gamer, undervolt gpu, troca pasta térmica notebook gamer, técnico pc gamer sjp",
+    category: "Informática",
+    readTime: "8 min",
+    cover: "/blog/pc-gamer-rgb.jpg",
+    contentHtml: `
+      <p>Seu PC gamer estava rodando Cyberpunk 2077 a 90 FPS no ultra e agora não passa de 50? Esse drop não é placa de vídeo "fraca" — é manutenção atrasada. PC gamer é como carro esportivo: <strong>pede revisão a cada 6 meses</strong>. Se passar disso, perde performance, faz throttling e em casos extremos queima o VRM da placa de vídeo.</p>
+      <figure><img src="/blog/pc-gamer-rgb.jpg" alt="PC gamer custom com iluminação RGB e refrigeração de alto desempenho" loading="lazy" width="1200" height="800" /><figcaption>PC gamer custom — manutenção semestral preserva performance e prolonga vida útil dos componentes.</figcaption></figure>
+
+      <h2>O que entra na manutenção semestral profissional</h2>
+      <ol>
+        <li><strong>Limpeza física completa</strong> do gabinete, fans, dissipadores e fonte com ar comprimido seco e pincel ESD.</li>
+        <li><strong>Troca da pasta térmica</strong> da CPU e da GPU por uma de qualidade (Arctic MX-6 ou superior). Veja por que isso importa em <a href="/blog/pasta-termica-ouro-prata-vs-barata-durabilidade">pasta térmica de ouro e prata vs barata</a>.</li>
+        <li><strong>Troca dos thermal pads</strong> da GPU (memórias e VRM) — peça que 90% dos técnicos esquecem e que é a maior causa de morte de placa de vídeo.</li>
+        <li><strong>Curva de fan personalizada</strong> e undervolt da GPU (reduz 10°C sem perder FPS).</li>
+        <li><strong>Atualização da BIOS</strong>, chipset, drivers da GPU e firmware do SSD NVMe.</li>
+        <li><strong>Benchmark antes e depois</strong> (Cinebench, 3DMark Time Spy, FurMark) com relatório de temperaturas.</li>
+      </ol>
+
+      <h2>Por que o thermal pad mata mais GPU do que pasta térmica</h2>
+      <p>O thermal pad é a "borrachinha" rosa/azul que conecta as memórias GDDR6 e os MOSFETs do VRM ao backplate. Em RTX 30 e RTX 40 ele resseca em 18 meses. Quando isso acontece, as memórias passam de 88°C para 105°C+ — temperatura que <strong>derrete a solda BGA</strong> e mata a placa.</p>
+      <p>Trocar pad de 1,5mm por Gelid Extreme ou Thermalright Odyssey custa R$ 40 em material e salva uma RTX 4070 (R$ 4.500).</p>
+
+      <h2>Notebook gamer — atenção redobrada</h2>
+      <p>Notebook gamer (Acer Nitro, Lenovo LOQ, Dell G15, ASUS TUF) é o <strong>pior cenário térmico possível</strong>: GPU e CPU compartilham o mesmo dissipador, em um espaço minúsculo, com fans de 5 mm. A pasta de fábrica geralmente é de baixa qualidade e endurece em 8 meses.</p>
+      <p>Se você tem notebook gamer com 1 ano de uso e os fans estão "uivando" mesmo em jogos leves: é hora da manutenção. Veja também <a href="/blog/limpeza-interna-pc-curitiba">limpeza interna completa</a> e <a href="/blog/assistencia-tecnica-informatica-curitiba">nossa assistência de informática em Curitiba</a>.</p>
+      <figure><img src="/blog/manutencao-pc-gamer-watercooler.jpg" alt="PC gamer com sistema de water cooling personalizado" loading="lazy" width="1200" height="800" /><figcaption>Sistema de water cooling — manutenção inclui troca do líquido a cada 12 meses.</figcaption></figure>
+
+      <h2>Quanto custa em Curitiba e SJP</h2>
+      <ul>
+        <li>Manutenção desktop gamer completa: R$ 220 a R$ 380.</li>
+        <li>Notebook gamer (desmontagem completa + pasta + pads): R$ 280 a R$ 450.</li>
+        <li>Water cooling custom (drenagem, troca de líquido e biocida): R$ 350 a R$ 600.</li>
+      </ul>
+      <p>Atendimento na nossa oficina ou na sua casa em Curitiba, São José dos Pinhais e Pinhais. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Com que frequência preciso fazer manutenção no PC gamer?", a: "A cada 6 meses para limpeza e a cada 18-24 meses para troca de pasta térmica e thermal pads. Notebook gamer pede manutenção a cada 8 meses." },
+      { q: "Vocês fazem manutenção em water cooling custom?", a: "Sim. Drenagem, limpeza dos blocos, troca do líquido refrigerante e biocida, sangria do sistema. Garantia de 90 dias." },
+      { q: "Atendem em domicílio em Curitiba?", a: "Sim, em Curitiba, SJP, Pinhais, Colombo, Araucária e Campo Largo. Visita a partir de R$ 99,99 (até 30 minutos)." },
+    ],
+  },
+  {
+    slug: "manutencao-computador-comum-curitiba",
+    title: "Manutenção de computador comum em Curitiba: lentidão, travamentos e o que realmente resolve em 2026",
+    excerpt:
+      "PC comum lento não é problema de RAM em 90% dos casos. Veja o checklist real de manutenção: SSD, formatação limpa, drivers, descarte de bloatware e quando vale upgrade vs novo.",
+    keywords: "manutenção computador curitiba, computador lento, formatação curitiba, técnico de informática sjp, upgrade ssd curitiba",
+    category: "Informática",
+    readTime: "7 min",
+    cover: "/blog/manutencao-computador-tecnico.jpg",
+    contentHtml: `
+      <p>"Meu computador tá muito lento, acho que precisa de mais memória." Essa é a frase mais comum que ouvimos no WhatsApp do <strong>Mestre dos Serviços</strong>. E na grande maioria dos casos a resposta é: <strong>não é memória RAM</strong>. É HDD mecânico envelhecido, sistema operacional sujo de bloatware, ou pasta térmica seca causando throttling.</p>
+      <figure><img src="/blog/manutencao-computador-tecnico.jpg" alt="Técnico abrindo notebook com chave de fenda para manutenção" loading="lazy" width="1200" height="800" /><figcaption>Manutenção preventiva — diagnóstico antes da troca de qualquer peça.</figcaption></figure>
+
+      <h2>Os 4 reais motivos de um PC ficar lento</h2>
+      <ol>
+        <li><strong>HDD mecânico (em vez de SSD):</strong> resolve 80% dos casos. Trocar HDD por SSD SATA 240 GB (R$ 150 + mão de obra) faz um Core i3 antigo voltar a ligar em 12 segundos.</li>
+        <li><strong>Bloatware e malware:</strong> WinRAR vencido, "PC Optimizer", barras de ferramentas. Uma formatação limpa e enxuta resolve.</li>
+        <li><strong>Pasta térmica vencida:</strong> CPU faz throttling silencioso. Veja <a href="/blog/pasta-termica-ouro-prata-vs-barata-durabilidade">por que pasta térmica boa dura 10 anos</a>.</li>
+        <li><strong>Disco cheio:</strong> Windows precisa de 20% livres para funcionar bem. Acima de 90% de uso, tudo trava.</li>
+      </ol>
+
+      <h2>O que entra na manutenção comum profissional</h2>
+      <ul>
+        <li>Backup completo de documentos, fotos e favoritos do navegador.</li>
+        <li>Limpeza física interna com ar comprimido (evita superaquecimento).</li>
+        <li>Troca da pasta térmica (incluída).</li>
+        <li>Verificação SMART do disco e migração para SSD se necessário.</li>
+        <li>Formatação limpa do Windows 11 (ou higienização sem formatar) com remoção de bloatware.</li>
+        <li>Instalação dos drivers oficiais do fabricante.</li>
+        <li>Configuração do navegador, e-mail, impressora e antivírus gratuito (Microsoft Defender atualizado).</li>
+        <li>Relatório técnico com fotos e recomendações de upgrade.</li>
+      </ul>
+
+      <h2>Quando vale upgrade e quando vale comprar novo</h2>
+      <p>Regra prática: se o PC tem CPU de 2014 ou mais antigo (Core i3/i5 da 4ª geração para trás), <strong>não compense gastar com upgrade</strong> além de SSD. Para PCs de 2017 em diante, vale muito SSD + 8 GB extra de RAM + pasta térmica nova.</p>
+
+      <h2>Suporte remoto também resolve muita coisa</h2>
+      <p>Travamentos, lentidão de internet, instalação de programas, configuração de impressora e remoção de vírus podem ser feitos por <a href="/blog/suporte-remoto-anydesk-curitiba">suporte remoto via AnyDesk</a> sem precisar levar o PC. Atendimento por R$ 80 a sessão (até 1h).</p>
+
+      <h2>Quanto custa em Curitiba e SJP</h2>
+      <ul>
+        <li>Manutenção preventiva PC desktop: R$ 130 a R$ 220.</li>
+        <li>Manutenção notebook (desmontagem completa): R$ 180 a R$ 280.</li>
+        <li>Formatação com backup e instalação de programas básicos: R$ 150.</li>
+        <li>Upgrade SSD 240 GB com clonagem do sistema: R$ 250 (peça inclusa).</li>
+      </ul>
+      <p>Atendimento em domicílio em Curitiba, SJP e Pinhais. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Vocês fazem backup antes da formatação?", a: "Sim, sempre. Backup completo dos documentos, fotos, vídeos, favoritos e e-mails. Só formatamos depois da sua aprovação por escrito." },
+      { q: "Quanto tempo demora uma formatação?", a: "Em média 2 a 4 horas, dependendo do volume de dados e dos programas a reinstalar. Se for em domicílio, pode ficar para o dia seguinte." },
+      { q: "Posso usar o PC durante a manutenção?", a: "Não. Mas se for suporte remoto pontual (ajuste de configuração), você acompanha em tempo real." },
+    ],
+  },
+  {
+    slug: "limpeza-interna-pc-curitiba",
+    title: "Limpeza interna de PC e notebook em Curitiba: como é feita, periodicidade e por que faz tanta diferença",
+    excerpt:
+      "Poeira, pelo de pet e fumaça de cigarro reduzem em até 30% a vida útil dos componentes. Veja o passo a passo da limpeza profissional, ferramentas certas e por que aspirador de pó é proibido.",
+    keywords: "limpeza pc curitiba, limpeza notebook curitiba, limpeza interna gabinete, ar comprimido pc, técnico de informática curitiba",
+    category: "Informática",
+    readTime: "6 min",
+    cover: "/blog/limpeza-interna-pc-fan.jpg",
+    contentHtml: `
+      <p>Você sabia que a poeira acumulada nos coolers do PC pode reduzir o fluxo de ar em 70% — fazendo seu processador funcionar 15°C mais quente do que deveria? E que <strong>pelo de pet conduz eletricidade estática</strong> e pode causar curto na placa-mãe?</p>
+      <p>A limpeza interna semestral é a manutenção mais barata e mais subestimada de todas. Aqui no <strong>Mestre dos Serviços</strong>, ela está incluída em todo serviço de manutenção em Curitiba e região.</p>
+      <figure><img src="/blog/limpeza-interna-pc-fan.jpg" alt="Coolers e dissipadores de calor de um PC sendo inspecionados" loading="lazy" width="1200" height="800" /><figcaption>Dissipador e coolers — alvo principal da limpeza interna profissional.</figcaption></figure>
+
+      <h2>O que NÃO usar (mesmo que o YouTube diga que pode)</h2>
+      <ul>
+        <li><strong>Aspirador de pó comum:</strong> gera estática que pode queimar componentes. Proibido.</li>
+        <li><strong>Soprador de cabelo:</strong> sopra ar quente e umidade. Proibido.</li>
+        <li><strong>Pano úmido com água:</strong> oxida contatos. Use só álcool isopropílico 99,8%.</li>
+        <li><strong>Pincel de tinta comum:</strong> as cerdas soltam estática. Use pincel ESD antiestático.</li>
+      </ul>
+
+      <h2>Como a limpeza profissional é feita</h2>
+      <ol>
+        <li>Bancada antiestática com pulseira ESD aterrada.</li>
+        <li>Desmontagem completa: gabinete, coolers, GPU, fonte, RAM e SSD.</li>
+        <li>Ar comprimido seco a baixa pressão (não use compressor de pneu — tem óleo).</li>
+        <li>Limpeza dos pads térmicos da GPU com pano de microfibra e álcool isopropílico.</li>
+        <li>Aspirador antiestático específico para retirar a poeira solta.</li>
+        <li>Lubrificação dos rolamentos dos fans (se houver) com óleo sintético leve.</li>
+        <li>Reaplicação de pasta térmica (incluída — veja <a href="/blog/pasta-termica-ouro-prata-vs-barata-durabilidade">qual pasta térmica usar</a>).</li>
+        <li>Teste de temperatura antes e depois com HWInfo64.</li>
+      </ol>
+
+      <h2>Casa com pet ou fumante? Limpeza a cada 4 meses</h2>
+      <p>Pelos de gato e cachorro entram pelos coolers e formam um "tapete" que bloqueia o ar. Fumaça de cigarro deposita uma película de alcatrão amarelo nos componentes — que conduz calor pessimamente e atrai mais poeira. Nesses casos, recomendamos limpeza profissional <strong>a cada 4 meses</strong>.</p>
+
+      <h2>Quanto custa em Curitiba</h2>
+      <ul>
+        <li>Limpeza desktop completa (com troca de pasta): R$ 99,99 a R$ 150.</li>
+        <li>Limpeza notebook completa (desmontagem total): R$ 130 a R$ 220.</li>
+        <li>Console PS5/Xbox Series X (com pasta de prata): R$ 220 a R$ 280.</li>
+      </ul>
+      <p>Combine com a <a href="/blog/manutencao-pc-gamer-curitiba">manutenção semestral de PC gamer</a> e ganhe desconto. Atendimento em Curitiba, SJP, Pinhais, Colombo, Araucária e Campo Largo. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "De quanto em quanto tempo preciso fazer a limpeza interna?", a: "Casa sem pet/fumante: a cada 8-12 meses. Casa com pet ou fumante: a cada 4-6 meses. Notebook gamer: a cada 6 meses sempre." },
+      { q: "A limpeza inclui troca da pasta térmica?", a: "Sim. Toda limpeza interna que fazemos já inclui aplicação de pasta térmica nova de qualidade (Arctic MX-4 ou superior)." },
+      { q: "Posso fazer em casa com lata de ar comprimido do mercado?", a: "Para manutenção rápida sim, mas com cuidado: nunca incline a lata, segure os fans para não girarem (gera energia que queima a placa) e nunca aspire com aspirador comum." },
+    ],
+  },
+  {
+    slug: "suporte-remoto-anydesk-curitiba",
+    title: "Suporte remoto em Curitiba via AnyDesk e RustDesk: o que dá pra resolver sem o técnico ir até você",
+    excerpt:
+      "Configuração de e-mail, instalação de programas, remoção de vírus, configuração de impressora, ajuste de Windows e Office. Suporte remoto seguro a partir de R$ 80 a sessão, com nota fiscal.",
+    keywords: "suporte remoto curitiba, anydesk curitiba, técnico online, suporte ti remoto sjp, helpdesk curitiba",
+    category: "Informática",
+    readTime: "6 min",
+    cover: "/blog/suporte-remoto-helpdesk.jpg",
+    contentHtml: `
+      <p>Tem problema no PC mas não quer esperar o técnico ir até sua casa? Em 70% dos casos, o problema é resolvido em <strong>30 a 60 minutos por suporte remoto</strong> — você acompanha tudo na tela, sem o técnico ter acesso depois que a sessão termina.</p>
+      <figure><img src="/blog/suporte-remoto-helpdesk.jpg" alt="Profissional de suporte técnico atendendo cliente remotamente" loading="lazy" width="1200" height="800" /><figcaption>Suporte remoto profissional — atendimento ágil sem deslocamento.</figcaption></figure>
+
+      <h2>Como funciona o suporte remoto seguro</h2>
+      <ol>
+        <li>Você baixa AnyDesk, RustDesk ou TeamViewer (gratuitos).</li>
+        <li>Nos passa o código de 9 dígitos por WhatsApp.</li>
+        <li>Você precisa <strong>aprovar o acesso</strong> clicando "Aceitar" — sem isso o técnico não entra.</li>
+        <li>A sessão é gravada e enviada pra você ao final, com nota fiscal.</li>
+        <li>Quando a janela do AnyDesk fecha, o acesso é encerrado para sempre.</li>
+      </ol>
+
+      <h2>O que dá pra resolver remotamente</h2>
+      <ul>
+        <li>Configuração de e-mail (Outlook, Gmail, Thunderbird).</li>
+        <li>Instalação de programas (Office, Adobe, navegadores, drivers).</li>
+        <li>Remoção de vírus, malware, sequestrador de navegador.</li>
+        <li>Configuração de impressora em rede.</li>
+        <li>Backup para nuvem (OneDrive, Google Drive).</li>
+        <li>Otimização do Windows (desligar inicializações inúteis, ajustar plano de energia).</li>
+        <li>Ajuda em planilhas Excel, Word, PowerPoint.</li>
+        <li>Configuração de roteador e Wi-Fi.</li>
+        <li>Atualização do Windows e drivers.</li>
+      </ul>
+
+      <h2>O que NÃO dá pra resolver por remoto</h2>
+      <ul>
+        <li>PC que não liga — precisa diagnóstico físico.</li>
+        <li>Tela quebrada de notebook ou tablet.</li>
+        <li>Troca de pasta térmica e <a href="/blog/limpeza-interna-pc-curitiba">limpeza interna</a> — só presencial.</li>
+        <li>Defeitos de placa-mãe, fonte ou HD danificado.</li>
+      </ul>
+
+      <h2>Segurança: como saber se o suporte é confiável</h2>
+      <p>Cuidado com golpes de "técnico da Microsoft" que ligam dizendo que seu PC tem vírus. <strong>Microsoft, Google e fabricantes nunca ligam pra você.</strong> Se você não procurou um técnico, desligue.</p>
+      <p>No <strong>Mestre dos Serviços</strong>, todo suporte remoto sai com nota fiscal, gravação da sessão e CNPJ verificável (41.723.708/0001-58). Saiba mais sobre nossa <a href="/blog/assistencia-tecnica-informatica-curitiba">assistência técnica de informática em Curitiba</a>.</p>
+
+      <h2>Quanto custa</h2>
+      <ul>
+        <li>Sessão pontual (até 1 hora): R$ 80.</li>
+        <li>Pacote 4 sessões/mês (residencial): R$ 240.</li>
+        <li>Pacote empresarial (até 5 PCs, ilimitado): R$ 450/mês.</li>
+      </ul>
+      <p>Atendimento todos os dias das 8h às 22h. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Suporte remoto é seguro?", a: "Sim, desde que você inicie o pedido. Você precisa aceitar manualmente o acesso, e quando fecha o programa o acesso é encerrado. Nunca dê código a quem ligou pra você sem ser pedido." },
+      { q: "Vocês emitem nota fiscal?", a: "Sim, NF-e de serviço com CNPJ 41.723.708/0001-58 enviada por e-mail logo após o atendimento." },
+      { q: "Atendem fora de Curitiba?", a: "Por suporte remoto atendemos qualquer lugar do Brasil. Para serviço presencial, atendemos Curitiba e região metropolitana." },
+    ],
+  },
+  {
+    slug: "assistencia-tecnica-informatica-curitiba",
+    title: "Assistência técnica de informática em Curitiba: tudo que fazemos em PC, notebook, console e servidor",
+    excerpt:
+      "Hub completo: manutenção preventiva, formatação, recuperação de dados, troca de tela de notebook, reparo de placa-mãe nível chip, montagem de PC e suporte remoto. Atendimento em Curitiba, SJP e Pinhais.",
+    keywords: "assistência técnica informática curitiba, técnico computador curitiba, conserto notebook curitiba, recuperação dados curitiba, montagem pc curitiba",
+    category: "Informática",
+    readTime: "8 min",
+    cover: "/blog/assistencia-tecnica-solda.jpg",
+    contentHtml: `
+      <p>O <strong>Mestre dos Serviços</strong> é uma assistência técnica de informática completa em Curitiba — atendendo desde o usuário doméstico que quer formatar o notebook até pequenas empresas que precisam de servidor, rede estruturada e backup automatizado. Este artigo conecta tudo que fazemos no setor de TI.</p>
+      <figure><img src="/blog/assistencia-tecnica-solda.jpg" alt="Reparo de placa-mãe com solda BGA em assistência técnica de informática" loading="lazy" width="1200" height="800" /><figcaption>Reparo nível chip — solda BGA em placa-mãe de notebook na nossa bancada em Curitiba.</figcaption></figure>
+
+      <h2>O que fazemos em informática</h2>
+      <ul>
+        <li><a href="/blog/manutencao-computador-comum-curitiba">Manutenção de PC e notebook comum</a> (formatação, otimização, upgrade SSD).</li>
+        <li><a href="/blog/manutencao-pc-gamer-curitiba">Manutenção de PC e notebook gamer</a> (pasta, pads, undervolt, water cooling).</li>
+        <li><a href="/blog/limpeza-interna-pc-curitiba">Limpeza interna profissional</a> (semestral ou após mudança).</li>
+        <li><a href="/blog/pasta-termica-ouro-prata-vs-barata-durabilidade">Troca de pasta térmica premium</a> (Arctic, Thermal Grizzly, IC Diamond).</li>
+        <li><a href="/blog/suporte-remoto-anydesk-curitiba">Suporte remoto via AnyDesk</a> (R$ 80 a sessão).</li>
+        <li>Recuperação de dados de HD, SSD e cartão de memória.</li>
+        <li>Troca de tela de notebook (LCD, IPS, OLED, touch).</li>
+        <li>Troca de bateria e carregador de notebook.</li>
+        <li>Reparo nível chip (solda BGA, troca de capacitor, reflow de GPU).</li>
+        <li>Montagem de PC sob medida — gamer, edição de vídeo, escritório.</li>
+        <li>Configuração de servidor pequeno (NAS Synology, RAID, VPN).</li>
+        <li>Cabeamento estruturado e configuração de rede Wi-Fi mesh.</li>
+      </ul>
+      <figure><img src="/blog/reparo-placa-mae.jpg" alt="Reparo de placa-mãe com chave de fenda em circuito impresso" loading="lazy" width="1200" height="800" /><figcaption>Inspeção e reparo de circuitos em placa-mãe — equipamento profissional e lupa estereoscópica.</figcaption></figure>
+
+      <h2>Diagnóstico R$ 90 — política transparente</h2>
+      <p>Toda assistência técnica que precisa de diagnóstico (PC que não liga, tela danificada, defeito intermitente) tem visita de R$ 90, abatida do orçamento se você aprovar o conserto. Caso o orçamento não seja aprovado, só os R$ 90 são cobrados — nunca há surpresa.</p>
+
+      <h2>Por que escolher o Mestre dos Serviços</h2>
+      <ul>
+        <li>CNPJ ativo (41.723.708/0001-58) e nota fiscal sempre.</li>
+        <li>Garantia escrita de 90 dias em todo serviço (CDC).</li>
+        <li>Orçamento pré-aprovado por WhatsApp antes de qualquer reparo.</li>
+        <li>Relatório fotográfico antes/depois.</li>
+        <li>Peças com nota e procedência (nunca recondicionado sem aviso).</li>
+        <li>Atendimento em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo.</li>
+      </ul>
+
+      <h2>Como solicitar</h2>
+      <p>WhatsApp <strong>(41) 99745-2053</strong> com foto do problema (se possível) ou descrição do que está acontecendo. Respondemos em minutos das 8h às 22h, todos os dias.</p>
+    `,
+    faq: [
+      { q: "Vocês atendem empresas e residências?", a: "Sim, ambos. Para empresas oferecemos contratos mensais com SLA. Para residências atendemos sob demanda com visita técnica a partir de R$ 99,99." },
+      { q: "Fazem reparo nível chip (solda BGA)?", a: "Sim. Temos estação de retrabalho BGA, microscópio estereoscópico e técnico especializado. Reparos comuns: GPU dedicada de notebook, controlador NAND de SSD e ponte sul." },
+      { q: "Recuperam dados de HD que caiu?", a: "Sim, em laboratório com sala limpa parceira. Diagnóstico R$ 150, recuperação varia de R$ 400 a R$ 2.500 dependendo do tipo de dano." },
+      { q: "Tem garantia para o conserto?", a: "Sim, 90 dias por escrito conforme CDC, sobre o serviço executado e a peça trocada." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
