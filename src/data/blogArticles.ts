@@ -566,6 +566,76 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Quanto tempo demora?", a: "Em loja parceira em Curitiba, 40 a 90 minutos. Modelos mais novos podem precisar de 1 dia útil." },
     ],
   },
+  {
+    slug: "altura-do-modem-faz-diferenca-internet-lenta",
+    title: "A altura do modem faz diferença? Como o local do roteador acelera a internet",
+    excerpt:
+      "Onde colocar o modem/roteador para melhorar Wi-Fi, distância de paredes, altura ideal e por que ele NÃO deve ficar no chão atrás do sofá.",
+    keywords: "altura do modem, melhorar wifi casa, posição roteador, internet lenta curitiba",
+    category: "Internet e Redes",
+    readTime: "6 min",
+    contentHtml: `
+      <p>Sim — a <strong>altura e o local do modem/roteador fazem MUITA diferença</strong> no sinal de Wi-Fi que chega ao seu celular, TV e notebook. A maioria das pessoas em Curitiba esconde o modem atrás do rack de TV, encostado no chão, ou dentro de um armário fechado: e depois reclama da operadora.</p>
+      <h2>Por que a altura importa?</h2>
+      <p>O sinal Wi-Fi se propaga em formato de "donut" achatado, irradiando para os lados e ligeiramente para baixo. Quanto mais alto o roteador, menos obstáculos (sofá, mesa, geladeira, parede de alvenaria) entre ele e seus dispositivos.</p>
+      <ul>
+        <li><strong>Ideal:</strong> 1,5 m a 2 m do chão, em prateleira aberta ou fixado na parede.</li>
+        <li><strong>Ruim:</strong> no chão, atrás do rack, dentro de armário fechado, em cima da geladeira (metal bloqueia sinal).</li>
+      </ul>
+      <h2>Distância de paredes e metais</h2>
+      <p>Mantenha o roteador a pelo menos 30 cm de paredes grossas, espelhos, eletrodomésticos grandes (forno micro-ondas, geladeira) e fontes de interferência (babá eletrônica, telefone sem fio 2.4 GHz).</p>
+      <h2>Centralizar é essencial</h2>
+      <p>O roteador deve ficar no <strong>centro geométrico da casa</strong>, não em uma ponta. Apartamentos longos (corredor + 3 quartos) muitas vezes precisam de um repetidor ou rede mesh — não adianta gritar com a operadora.</p>
+      <h2>Por que a operadora "não resolve"</h2>
+      <p>O suporte da operadora (Vivo, Claro, Sercomtel, Copel Telecom) é gratuito, mas se limita a: testar o link de fibra na rua, reiniciar o modem remotamente e trocar o aparelho. Eles <strong>não fazem</strong> análise do layout da sua casa, posicionamento, configuração de canais 5 GHz/6 GHz, segregação de redes IoT, configuração de QoS para games e streaming.</p>
+      <h2>Nossa consultoria de redes domésticas</h2>
+      <p>O Mestre dos Serviços faz a consultoria técnica de redes que a operadora não faz: medição de sinal por cômodo, sugestão do ponto ideal do roteador, instalação de mesh, configuração de canais e QoS, segregação SSID 2.4/5 GHz e separação de IoT (câmera, TV box).</p>
+      <p><strong>Política de cobrança transparente:</strong> o suporte oficial da sua operadora é gratuito — sempre tente eles primeiro. Se você quiser que entremos em contato com a operadora <em>em seu nome</em> para resolver o problema (apresentar protocolos, exigir troca de equipamento, escalar para o jurídico), o serviço é cobrado a <strong>R$ 100,00 por minuto de chamada com a operadora</strong>, conforme o tempo real de ligação. Esse modelo evita surpresa na sua conta e é informado por escrito antes da ligação. Visitas técnicas e configurações na sua casa são orçadas separadamente, a partir de R$ 99,99 (até 30 min) — conforme nossos <a href="/termos-orcamento-pre-aprovado">Termos de Orçamento</a>.</p>
+    `,
+    faq: [
+      { q: "Qual é a altura ideal do modem para melhorar o Wi-Fi?", a: "Entre 1,5 m e 2 m do chão, em prateleira aberta ou fixado na parede, no centro geométrico da casa, longe de espelhos, geladeira e micro-ondas." },
+      { q: "O suporte da operadora cobra alguma coisa?", a: "Não. O suporte oficial da sua operadora (Vivo, Claro, Sercomtel, Copel Telecom etc.) é totalmente gratuito. Sempre tente eles antes de chamar um técnico particular." },
+      { q: "Por que vocês cobram R$ 100 por minuto de chamada com a operadora?", a: "Esse valor remunera o tempo do nosso técnico negociando em seu nome com o suporte da operadora — apresentando protocolos, exigindo troca de equipamento e escalando para o jurídico quando necessário. O custo é informado por escrito ANTES da ligação e contabilizado pelo tempo real de chamada. Você não é obrigado a contratar; o suporte da operadora continua disponível gratuitamente." },
+      { q: "Vocês instalam mesh e repetidor em Curitiba?", a: "Sim, atendemos Curitiba e região metropolitana com instalação de redes mesh (Deco, Mercusys, Asus, Huawei), repetidores, configuração de canais e segregação de redes IoT." },
+    ],
+  },
+  {
+    slug: "internet-lenta-modem-ou-operadora-como-descobrir",
+    title: "Internet lenta: é o modem, o cabo de fibra ou a operadora? Como descobrir",
+    excerpt:
+      "Diagnóstico passo a passo para descobrir se o problema é no roteador, no cabo de fibra, no plano contratado ou na operadora — sem cair em conversa de vendedor.",
+    keywords: "internet lenta, problema modem operadora, diagnóstico wifi, fibra optica curitiba",
+    category: "Internet e Redes",
+    readTime: "7 min",
+    contentHtml: `
+      <p>Antes de brigar com a operadora ou comprar um roteador novo de R$ 800, faça este diagnóstico simples para descobrir <strong>onde está o problema da sua internet</strong>.</p>
+      <h2>Passo 1: teste cabeado</h2>
+      <p>Conecte um notebook direto no modem com cabo de rede e rode o teste em <em>fast.com</em> ou <em>nperf.com</em>. Se vier <strong>menos de 70%</strong> da velocidade contratada, o problema é da operadora ou do cabo de fibra. Se vier ≥ 70%, o problema é do seu Wi-Fi.</p>
+      <h2>Passo 2: confira o sinal de fibra (PON)</h2>
+      <p>Acesse o painel admin do modem (geralmente 192.168.1.1) e veja a "potência óptica de recepção". Valores saudáveis: <strong>-8 dBm a -25 dBm</strong>. Acima de -27 dBm já causa quedas — chame a operadora para verificar conector ou caixa hermética.</p>
+      <h2>Passo 3: teste em vários cômodos</h2>
+      <p>Use o app "WiFi Analyzer" (Android) ou "AirPort Utility" (iOS) e meça o sinal em cada cômodo. Abaixo de -70 dBm a internet vai engasgar — você precisa de mesh, repetidor ou reposicionar o modem.</p>
+      <h2>Passo 4: verifique a banda 2.4 GHz vs 5 GHz</h2>
+      <p>2.4 GHz alcança longe mas é lenta e cheia de interferência. 5 GHz é rápida mas alcança menos. Modems modernos têm as duas — separe os SSIDs (ex.: "Casa-2.4" e "Casa-5G") para escolher manualmente conforme o cômodo.</p>
+      <h2>Quando o problema é mesmo da operadora</h2>
+      <ul>
+        <li>Velocidade cabeada bem abaixo do contratado por mais de 48h.</li>
+        <li>Quedas frequentes em horário de pico (19h–22h).</li>
+        <li>Potência óptica pior que -27 dBm.</li>
+        <li>Latência (ping) acima de 80 ms para servidores no Brasil.</li>
+      </ul>
+      <h2>Como cobrar a operadora corretamente</h2>
+      <p>Sempre abra protocolo por escrito (chat ou e-mail). Se em 72h não resolver, registre reclamação na <a href="https://www.anatel.gov.br" target="_blank" rel="noopener">Anatel</a> — a operadora tem 5 dias para responder.</p>
+      <h2>Nossa consultoria (opcional, paga)</h2>
+      <p><strong>O suporte da operadora é GRATUITO</strong> e você sempre deve tentá-lo primeiro. Se preferir delegar a negociação, o Mestre dos Serviços oferece o serviço de <strong>contato com a operadora em seu nome a R$ 100,00 por minuto efetivo de chamada</strong> (cronometrado), com transcrição do protocolo e plano de ação — informado e aceito por escrito antes de iniciar. Visitas técnicas, instalação de mesh e configuração avançada do roteador são orçadas separadamente. Veja os <a href="/termos-orcamento-pre-aprovado">Termos de Orçamento Pré-Aprovado</a>.</p>
+    `,
+    faq: [
+      { q: "Como saber se o problema é do meu roteador ou da operadora?", a: "Faça o teste cabeado conectando um notebook direto no modem. Se vier menos de 70% da velocidade contratada, o problema é da operadora. Se vier 70% ou mais, o problema é no seu Wi-Fi (posição, banda, alcance)." },
+      { q: "Qual potência óptica de fibra é considerada boa?", a: "Entre -8 dBm e -25 dBm é saudável. Acima de -27 dBm já causa quedas — solicite à operadora a verificação de conector e caixa hermética." },
+      { q: "Vocês cobram para falar com a operadora pra mim?", a: "Sim. O suporte da operadora é gratuito e sempre deve ser tentado primeiro. Se você preferir delegar, cobramos R$ 100,00 por minuto efetivo de chamada (cronometrado), com plano de ação por escrito antes de iniciar. Você só aceita se quiser." },
+      { q: "Quanto custa a visita técnica de redes do Mestre dos Serviços?", a: "A visita técnica para diagnóstico, configuração do roteador e medição de sinal começa em R$ 99,99 (até 30 min). Instalação de mesh ou repetidor é orçada após visita, conforme o número de pontos." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
