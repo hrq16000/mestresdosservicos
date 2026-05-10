@@ -1,9 +1,10 @@
-import { LucideIcon, MessageCircle, Check, Phone } from "lucide-react";
+import { LucideIcon, Check, Phone } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
 
 interface ServiceSchemaData {
   serviceName: string;
@@ -154,16 +155,13 @@ const ServicePageTemplate = ({
                 <p className="text-xl text-secondary font-semibold mb-4">{subtitle}</p>
                 <p className="text-primary-foreground/80 text-lg mb-8">{description}</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="https://wa.me/5541997452053?text=Olá! Preciso de serviços de {title}."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="hero" size="lg" className="w-full sm:w-auto gap-2">
-                      <MessageCircle className="h-5 w-5" />
-                      Solicitar Orçamento
-                    </Button>
-                  </a>
+                  <WhatsAppCTAButton
+                    defaultService={title}
+                    label="Solicitar Orçamento"
+                    variant="hero"
+                    size="lg"
+                    noticeClassName="text-primary-foreground/70"
+                  />
                   <a href="tel:+5541997452053">
                     <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                       <Phone className="h-5 w-5" />
@@ -254,16 +252,15 @@ const ServicePageTemplate = ({
               <p className="text-secondary-foreground/80 mb-6">
                 Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
               </p>
-              <a
-                href="https://wa.me/5541997452053?text=Olá! Preciso de um orçamento."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="default" size="xl" className="gap-2">
-                  <MessageCircle className="h-5 w-5" />
-                  Chamar no WhatsApp
-                </Button>
-              </a>
+              <div className="flex justify-center">
+                <WhatsAppCTAButton
+                  defaultService={title}
+                  label="Chamar no WhatsApp"
+                  variant="default"
+                  size="xl"
+                  noticeClassName="text-secondary-foreground/80"
+                />
+              </div>
             </div>
           </section>
         </main>
