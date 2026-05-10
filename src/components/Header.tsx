@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import LocationSelector from "./LocationSelector";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [waOpen, setWaOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   const navLinks = [
@@ -26,14 +27,48 @@ const Header = () => {
 
   const isActive = (href: string) => location.pathname === href;
 
+  // Encolhe a logo após rolar a página (com fade in/out suave).
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center justify-between">
-        <Link to="/" className="flex items-center gap-3 transition-transform hover:scale-105">
-          <img src={logo} alt="Mestre dos Serviços" className="h-14 w-14 rounded-lg object-cover" />
-          <div className="hidden sm:block">
-            <h1 className="font-display text-lg font-bold text-primary leading-tight">Mestre</h1>
-            <p className="font-display text-sm text-primary/80">dos Serviços</p>
+    <header
+      className={`sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-all duration-500 ease-out ${
+        scrolled ? "h-16" : "h-24 md:h-28"
+      }`}
+    >
+      <div
+        className={`container flex items-center justify-between transition-all duration-500 ease-out ${
+          scrolled ? "h-16" : "h-24 md:h-28"
+        }`}
+      >
+        <Link
+          to="/"
+          className="flex items-center gap-3 transition-transform hover:scale-105"
+          aria-label="Mestre dos Serviços — início"
+        >
+          <img
+            src={logo}
+            alt="Mestre dos Serviços"
+            className={`rounded-lg object-cover transition-all duration-500 ease-out ${
+              scrolled ? "h-10 w-10 opacity-90" : "h-20 w-20 md:h-24 md:w-24 opacity-100"
+            }`}
+            width={96}
+            height={96}
+          />
+          <div
+            className={`hidden sm:block transition-all duration-500 ease-out ${
+              scrolled ? "opacity-0 -translate-x-2 max-w-0 overflow-hidden" : "opacity-100 translate-x-0 max-w-[160px]"
+            }`}
+          >
+            <h1 className="font-display text-lg md:text-xl font-bold text-primary leading-tight">
+              Mestre
+            </h1>
+            <p className="font-display text-sm md:text-base text-primary/80">dos Serviços</p>
           </div>
         </Link>
 
