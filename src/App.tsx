@@ -422,6 +422,7 @@ const App = () => (
             
             {/* Admin Panel */}
             <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/admin/leads" element={<AdminLeads />} />
             <Route path="/admin/seo" element={<SeoPanel />} />
             <Route path="/admin/conversoes" element={<ConversoesPanel />} />
             <Route path="/admin/parceiros" element={<ParceirosPanel />} />
