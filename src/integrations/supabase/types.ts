@@ -59,6 +59,72 @@ export type Database = {
         }
         Relationships: []
       }
+      diagnostic_appointments: {
+        Row: {
+          bairro: string | null
+          cidade: string
+          created_at: string
+          diagnostic_fee: number
+          endereco: string | null
+          id: string
+          ip_address: string | null
+          nome: string
+          observacoes: string | null
+          parking_info: string | null
+          preferred_date: string
+          preferred_period: string
+          servico: string
+          source: string | null
+          status: string
+          telefone: string
+          terms_accepted: boolean
+          updated_at: string
+          user_agent: string | null
+        }
+        Insert: {
+          bairro?: string | null
+          cidade: string
+          created_at?: string
+          diagnostic_fee?: number
+          endereco?: string | null
+          id?: string
+          ip_address?: string | null
+          nome: string
+          observacoes?: string | null
+          parking_info?: string | null
+          preferred_date: string
+          preferred_period: string
+          servico: string
+          source?: string | null
+          status?: string
+          telefone: string
+          terms_accepted?: boolean
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          bairro?: string | null
+          cidade?: string
+          created_at?: string
+          diagnostic_fee?: number
+          endereco?: string | null
+          id?: string
+          ip_address?: string | null
+          nome?: string
+          observacoes?: string | null
+          parking_info?: string | null
+          preferred_date?: string
+          preferred_period?: string
+          servico?: string
+          source?: string | null
+          status?: string
+          telefone?: string
+          terms_accepted?: boolean
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           best_time: string
@@ -451,6 +517,39 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      web_vitals: {
+        Row: {
+          created_at: string
+          id: string
+          metric: string
+          rating: string
+          route: string
+          session_id: string | null
+          user_agent: string | null
+          value: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          metric: string
+          rating: string
+          route: string
+          session_id?: string | null
+          user_agent?: string | null
+          value: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          metric?: string
+          rating?: string
+          route?: string
+          session_id?: string | null
+          user_agent?: string | null
+          value?: number
         }
         Relationships: []
       }
