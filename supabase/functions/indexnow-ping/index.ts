@@ -3,8 +3,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const SITE = "https://mestredosservicos.com.br";
-const HOST = "mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
+const HOST = "www.mestredosservicos.com.br";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
