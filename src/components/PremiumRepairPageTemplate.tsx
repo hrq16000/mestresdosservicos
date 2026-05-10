@@ -5,6 +5,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import { Button } from "./ui/button";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
 
 interface PremiumRepairPageTemplateProps {
   city: string;
@@ -163,16 +164,14 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-4">
-                    <a
-                      href={`https://wa.me/5541997452053?text=Olá! Preciso de ${config.title.toLowerCase()} em ${city}.`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Button variant="hero" size="xl" className="w-full sm:w-auto gap-2">
-                        <MessageCircle className="h-5 w-5" />
-                        Orçamento Grátis
-                      </Button>
-                    </a>
+                    <WhatsAppCTAButton
+                      defaultService={config.title}
+                      defaultCity={city}
+                      label="Orçamento Grátis"
+                      variant="hero"
+                      size="xl"
+                      noticeClassName="text-primary-foreground/70"
+                    />
                     <a href="tel:+5541997452053">
                       <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
                         <Phone className="h-5 w-5" />
@@ -253,16 +252,16 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
               <p className="text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
                 Entre em contato agora e receba um orçamento gratuito. Atendemos em toda {city} e região.
               </p>
-              <a
-                href={`https://wa.me/5541997452053?text=Olá! Preciso de ${config.title.toLowerCase()} em ${city}. Podem me ajudar?`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="hero" size="xl" className="gap-2">
-                  <MessageCircle className="h-5 w-5" />
-                  Solicitar Orçamento Grátis
-                </Button>
-              </a>
+              <div className="flex justify-center">
+                <WhatsAppCTAButton
+                  defaultService={config.title}
+                  defaultCity={city}
+                  label="Solicitar Orçamento Grátis"
+                  variant="hero"
+                  size="xl"
+                  noticeClassName="text-primary-foreground/70"
+                />
+              </div>
             </div>
           </section>
         </main>
