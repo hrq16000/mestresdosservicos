@@ -258,6 +258,7 @@ import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
 import ConsertoMaquinaLavar from "./pages/equipamentos/ConsertoMaquinaLavar";
 import ConsertoMicroondas from "./pages/equipamentos/ConsertoMicroondas";
 import ConsertoTV from "./pages/equipamentos/ConsertoTV";
+import ConsertoTelaTV from "./pages/equipamentos/ConsertoTelaTV";
 import ConsertoArCondicionado from "./pages/equipamentos/ConsertoArCondicionado";
 import ConsertoFogao from "./pages/equipamentos/ConsertoFogao";
 import ConsertoFerramentas from "./pages/equipamentos/ConsertoFerramentas";
@@ -522,6 +523,8 @@ const App = () => (
             <Route path="/conserto-maquina-de-lavar" element={<ConsertoMaquinaLavar />} />
             <Route path="/conserto-micro-ondas" element={<ConsertoMicroondas />} />
             <Route path="/conserto-tv" element={<ConsertoTV />} />
+            <Route path="/conserto-tela-tv" element={<ConsertoTelaTV />} />
+            <Route path="/conserto-display-tv" element={<ConsertoTelaTV />} />
             <Route path="/conserto-ar-condicionado" element={<ConsertoArCondicionado />} />
             <Route path="/conserto-fogao" element={<ConsertoFogao />} />
             <Route path="/conserto-ferramentas" element={<ConsertoFerramentas />} />
