@@ -140,11 +140,11 @@ const BlogPost = () => {
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.excerpt} />
         <meta property="og:url" content={url} />
-        <meta property="og:image" content={cover1200} />
+        <meta property="og:image" content={absCover} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="800" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={cover1200} />
+        <meta name="twitter:image" content={absCover} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta property="article:published_time" content={TODAY_ISO} />
         <meta property="article:modified_time" content={TODAY_ISO} />
