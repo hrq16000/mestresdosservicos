@@ -258,6 +258,7 @@ import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
 import ConsertoMaquinaLavar from "./pages/equipamentos/ConsertoMaquinaLavar";
 import ConsertoMicroondas from "./pages/equipamentos/ConsertoMicroondas";
 import ConsertoTV from "./pages/equipamentos/ConsertoTV";
+import ConsertoTelaTV from "./pages/equipamentos/ConsertoTelaTV";
 import ConsertoArCondicionado from "./pages/equipamentos/ConsertoArCondicionado";
 import ConsertoFogao from "./pages/equipamentos/ConsertoFogao";
 import ConsertoFerramentas from "./pages/equipamentos/ConsertoFerramentas";
