@@ -206,11 +206,11 @@ const BlogPost = () => {
                 Precisa de ajuda profissional em Curitiba e região?
               </h2>
               <p className="text-primary-foreground/80 text-sm mb-4">
-                Atendimento ágil via WhatsApp com orçamento pré-aprovado e garantia escrita.
+                Atendimento ágil via WhatsApp — informe seu serviço, problema e horário preferido. Orçamento pré-aprovado e garantia escrita.
               </p>
               <div className="flex justify-center">
                 <WhatsAppCTAButton
-                  defaultService={article.category}
+                  defaultService={`${article.category} — ${article.title}`}
                   label="Falar com especialista no WhatsApp"
                   variant="hero"
                   size="lg"
