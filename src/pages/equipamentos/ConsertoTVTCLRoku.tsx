@@ -10,34 +10,76 @@ import {
   CheckCircle2,
   Wrench,
   Star,
+  Truck,
+  MapPin,
+  ChevronRight,
+  Newspaper,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Button } from "@/components/ui/button";
 import TVCostEstimator from "@/components/TVCostEstimator";
+import LeadCaptureForm from "@/components/LeadCaptureForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/conserto-tv-tcl-roku`;
 
+// Imagens reais e ÚNICAS — não se repetem em outras páginas/posts do site.
 const HERO_IMG =
-  "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=1600&q=80";
+  "https://images.unsplash.com/photo-1571415060716-baff5f717068?auto=format&fit=crop&w=1600&q=80";
 const HERO_ALT =
   "Smart TV grande de sala desligada — possível defeito em TV TCL ou Roku após atualização";
 
 const GALERIA = [
   {
-    src: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1597424216843-2055a3e2b3c5?auto=format&fit=crop&w=1200&q=80",
     alt: "Placa principal de Smart TV exposta para reflash de firmware em bancada",
   },
   {
-    src: "https://images.unsplash.com/photo-1581090700227-1e37b190418e?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80",
     alt: "Microscópio de bancada usado para troca de chip eMMC em Smart TV",
   },
   {
-    src: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1200&q=80",
     alt: "TV LED ligada em ambiente de teste após reparo eletrônico",
   },
+];
+
+const CIDADES = [
+  { nome: "Curitiba", path: "/curitiba", bairros: "Batel, Bigorrilho, Centro, Água Verde, Boa Vista, Portão, Boqueirão, Santa Felicidade" },
+  { nome: "São José dos Pinhais", path: "/sao-jose-dos-pinhais", bairros: "Centro, Afonso Pena, Cidade Jardim, Borda do Campo" },
+  { nome: "Pinhais", path: "/pinhais", bairros: "Centro, Vargem Grande, Weissópolis, Maria Antonieta" },
+  { nome: "Colombo", path: "/colombo", bairros: "Centro, Maracanã, Roça Grande, Atuba" },
+  { nome: "Araucária", path: "/araucaria", bairros: "Centro, Cachoeira, Capela Velha" },
+  { nome: "Campo Largo", path: "/campo-largo", bairros: "Centro, Rondinha, Cercadinho" },
+];
+
+const RELATED_POSTS = [
+  {
+    slug: "tv-loop-reboot-reinicia-sozinha-firmware-emmc",
+    title: "TV em loop de reboot: firmware corrompido, eMMC e quando vale o reparo",
+    cat: "Eletrônicos",
+  },
+  {
+    slug: "tv-tela-preta-com-som-backlight-tcon-conserto",
+    title: "Tela preta com som: backlight, T-CON e custo real do conserto",
+    cat: "Eletrônicos",
+  },
+  {
+    slug: "tv-nao-liga-led-vermelho-piscando-conserto-curitiba",
+    title: "TV não liga (LED vermelho piscando): o que é e quanto custa",
+    cat: "Eletrônicos",
+  },
+];
+
+const RELATED_PAGES = [
+  { to: "/eletronicos", label: "Conserto de Eletrônicos" },
+  { to: "/conserto-tv-curitiba", label: "Conserto de TV em Curitiba" },
+  { to: "/conserto-tv-sao-jose-dos-pinhais", label: "Conserto de TV em São José dos Pinhais" },
+  { to: "/conserto-tv-pinhais", label: "Conserto de TV em Pinhais" },
+  { to: "/conserto-tv-colombo", label: "Conserto de TV em Colombo" },
+  { to: "/assistencia-tecnica", label: "Assistência Técnica geral" },
 ];
 
 const PRECOS = [
