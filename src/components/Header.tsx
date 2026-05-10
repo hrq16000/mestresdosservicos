@@ -22,6 +22,7 @@ const Header = () => {
     { href: "/informatica", label: "TI & Informática" },
     { href: "/locais", label: "Regiões" },
     { href: "/blog", label: "Blog" },
+    { href: "/orcamento-quiz", label: "Orçamento" },
     { href: "/contato", label: "Contato" },
   ];
 

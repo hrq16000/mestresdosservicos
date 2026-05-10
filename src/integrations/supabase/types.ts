@@ -61,11 +61,13 @@ export type Database = {
       }
       diagnostic_appointments: {
         Row: {
+          admin_notes: string | null
           bairro: string | null
           cidade: string
           created_at: string
           diagnostic_fee: number
           endereco: string | null
+          fee_charged: boolean
           id: string
           ip_address: string | null
           nome: string
@@ -73,6 +75,7 @@ export type Database = {
           parking_info: string | null
           preferred_date: string
           preferred_period: string
+          quote_decision: string | null
           servico: string
           source: string | null
           status: string
@@ -82,11 +85,13 @@ export type Database = {
           user_agent: string | null
         }
         Insert: {
+          admin_notes?: string | null
           bairro?: string | null
           cidade: string
           created_at?: string
           diagnostic_fee?: number
           endereco?: string | null
+          fee_charged?: boolean
           id?: string
           ip_address?: string | null
           nome: string
@@ -94,6 +99,7 @@ export type Database = {
           parking_info?: string | null
           preferred_date: string
           preferred_period: string
+          quote_decision?: string | null
           servico: string
           source?: string | null
           status?: string
@@ -103,11 +109,13 @@ export type Database = {
           user_agent?: string | null
         }
         Update: {
+          admin_notes?: string | null
           bairro?: string | null
           cidade?: string
           created_at?: string
           diagnostic_fee?: number
           endereco?: string | null
+          fee_charged?: boolean
           id?: string
           ip_address?: string | null
           nome?: string
@@ -115,6 +123,7 @@ export type Database = {
           parking_info?: string | null
           preferred_date?: string
           preferred_period?: string
+          quote_decision?: string | null
           servico?: string
           source?: string | null
           status?: string

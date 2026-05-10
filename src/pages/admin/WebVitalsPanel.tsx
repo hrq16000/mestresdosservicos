@@ -2,7 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, RefreshCw, Trash2, AlertTriangle } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ArrowLeft, RefreshCw, Trash2, AlertTriangle, Settings2 } from "lucide-react";
 import { getVitals, clearVitals, type VitalRecord } from "@/lib/webVitals";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -16,16 +19,16 @@ type Agg = {
   worst: VitalRecord["rating"];
 };
 
-const p75 = (xs: number[]) => {
+const percentile = (xs: number[], p: number) => {
   if (!xs.length) return 0;
   const s = [...xs].sort((a, b) => a - b);
-  return s[Math.min(s.length - 1, Math.floor(s.length * 0.75))];
+  return s[Math.min(s.length - 1, Math.floor(s.length * p))];
 };
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 
-const ratingForRoute = (lcp: number, cls: number): VitalRecord["rating"] => {
-  if (lcp > 4000 || cls > 0.25) return "poor";
-  if (lcp > 2500 || cls > 0.1) return "needs-improvement";
+const ratingForRoute = (lcp: number, cls: number, lcpLimit: number, clsLimit: number): VitalRecord["rating"] => {
+  if (lcp > lcpLimit * 1.6 || cls > clsLimit * 2.5) return "poor";
+  if (lcp > lcpLimit || cls > clsLimit) return "needs-improvement";
   return "good";
 };
 
@@ -36,18 +39,36 @@ const ratingClass = (r: VitalRecord["rating"]) =>
       ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
       : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300";
 
+type Settings = { lcpLimit: number; clsLimit: number; percentile: 0.75 | 0.9; days: number };
+const SETTINGS_KEY = "wv_alert_settings_v1";
+const defaultSettings: Settings = { lcpLimit: 2500, clsLimit: 0.1, percentile: 0.75, days: 14 };
+
 const WebVitalsPanel = () => {
   const [records, setRecords] = useState<VitalRecord[]>([]);
   const [source, setSource] = useState<"supabase" | "local">("supabase");
   const [loading, setLoading] = useState(false);
   const [tick, setTick] = useState(0);
+  const [settings, setSettings] = useState<Settings>(() => {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (raw) return { ...defaultSettings, ...JSON.parse(raw) };
+    } catch { /* ignore */ }
+    return defaultSettings;
+  });
+
+  const updateSettings = (patch: Partial<Settings>) => {
+    setSettings((prev) => {
+      const next = { ...prev, ...patch };
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
 
   useEffect(() => {
     let alive = true;
     (async () => {
       setLoading(true);
-      // Janela: últimos 14 dias.
-      const since = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString();
+      const since = new Date(Date.now() - settings.days * 24 * 3600 * 1000).toISOString();
       const { data, error } = await supabase
         .from("web_vitals")
         .select("route,metric,value,rating,created_at")
@@ -75,7 +96,7 @@ const WebVitalsPanel = () => {
     return () => {
       alive = false;
     };
-  }, [tick]);
+  }, [tick, settings.days]);
 
   const agg: Agg[] = useMemo(() => {
     const byRoute = new Map<string, VitalRecord[]>();
@@ -90,9 +111,9 @@ const WebVitalsPanel = () => {
         const lcps = arr.filter((x) => x.metric === "LCP").map((x) => x.value);
         const clss = arr.filter((x) => x.metric === "CLS").map((x) => x.value);
         const lcpAvg = avg(lcps);
-        const lcpP75 = p75(lcps);
+        const lcpP75 = percentile(lcps, settings.percentile);
         const clsAvg = avg(clss);
-        const clsP75 = p75(clss);
+        const clsP75 = percentile(clss, settings.percentile);
         return {
           route,
           lcpAvg,
@@ -100,16 +121,17 @@ const WebVitalsPanel = () => {
           clsAvg,
           clsP75,
           samples: arr.length,
-          worst: ratingForRoute(lcpP75, clsP75),
+          worst: ratingForRoute(lcpP75, clsP75, settings.lcpLimit, settings.clsLimit),
         };
       })
       .sort((a, b) => {
         const order = { poor: 0, "needs-improvement": 1, good: 2 } as const;
         return order[a.worst] - order[b.worst] || b.samples - a.samples;
       });
-  }, [records]);
+  }, [records, settings]);
 
   const alerts = agg.filter((a) => a.worst !== "good");
+  const bairroAlerts = alerts.filter((a) => /\/tecnicos\/[^/]+\/[^/]+/.test(a.route));
 
   return (
     <>
@@ -126,7 +148,7 @@ const WebVitalsPanel = () => {
           <div>
             <h1 className="font-display text-3xl font-bold text-primary">Web Vitals por rota</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              CLS e LCP agregados de todos os visitantes nos últimos 14 dias. Limites: LCP &lt; 2.5s · CLS &lt; 0.1.
+              CLS e LCP agregados nos últimos {settings.days} dias. Limites: LCP &lt; {settings.lcpLimit}ms · CLS &lt; {settings.clsLimit} · percentil p{Math.round(settings.percentile * 100)}.
               {" "}Fonte: <strong>{source === "supabase" ? "Supabase (cross-usuário)" : "localStorage (fallback)"}</strong>
               {loading && " — carregando…"}
             </p>
@@ -150,17 +172,54 @@ const WebVitalsPanel = () => {
           </div>
         </header>
 
+        <div className="mb-6 border rounded-lg p-4 bg-muted/30">
+          <div className="flex items-center gap-2 mb-3">
+            <Settings2 className="h-4 w-4 text-primary" />
+            <strong className="text-sm">Limiares de alerta (salvos no navegador)</strong>
+          </div>
+          <div className="grid sm:grid-cols-4 gap-3">
+            <div className="space-y-1">
+              <Label className="text-xs">LCP máximo (ms)</Label>
+              <Input type="number" min={500} max={10000} value={settings.lcpLimit} onChange={(e) => updateSettings({ lcpLimit: Math.max(500, Number(e.target.value) || 2500) })} />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">CLS máximo</Label>
+              <Input type="number" min={0} max={1} step={0.01} value={settings.clsLimit} onChange={(e) => updateSettings({ clsLimit: Math.max(0, Number(e.target.value) || 0.1) })} />
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Percentil</Label>
+              <Select value={String(settings.percentile)} onValueChange={(v) => updateSettings({ percentile: (Number(v) as 0.75 | 0.9) })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-background z-50">
+                  <SelectItem value="0.75">p75 (padrão Google)</SelectItem>
+                  <SelectItem value="0.9">p90 (mais rigoroso)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Janela (dias)</Label>
+              <Select value={String(settings.days)} onValueChange={(v) => updateSettings({ days: Number(v) })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-background z-50">
+                  {[3, 7, 14, 30].map((d) => <SelectItem key={d} value={String(d)}>{d} dias</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </div>
+
         {alerts.length > 0 && (
           <div className="mb-6 rounded-lg border border-amber-300/60 bg-amber-50 dark:bg-amber-900/20 p-4 flex gap-3">
             <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
             <div className="text-sm">
               <strong className="text-amber-900 dark:text-amber-200">
                 {alerts.length} rota{alerts.length > 1 ? "s" : ""} acima do limite
+                {bairroAlerts.length > 0 && ` — ${bairroAlerts.length} em páginas bairro×especialidade`}
               </strong>
               <ul className="list-disc ml-5 mt-1 text-amber-900/90 dark:text-amber-200/80">
                 {alerts.slice(0, 6).map((a) => (
                   <li key={a.route}>
-                    <code className="text-xs">{a.route}</code> — LCP p75 {Math.round(a.lcpP75)}ms · CLS p75 {a.clsP75.toFixed(3)}
+                    <code className="text-xs">{a.route}</code> — LCP p{Math.round(settings.percentile * 100)} {Math.round(a.lcpP75)}ms · CLS p{Math.round(settings.percentile * 100)} {a.clsP75.toFixed(3)}
                   </li>
                 ))}
               </ul>
