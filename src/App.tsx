@@ -157,6 +157,8 @@ import SolicitacoesPanel from "./pages/admin/SolicitacoesPanel";
 import MetricasPanel from "./pages/admin/MetricasPanel";
 import WebVitalsPanel from "./pages/admin/WebVitalsPanel";
 import AgendarDiagnostico from "./pages/AgendarDiagnostico";
+import OrcamentoQuiz from "./pages/OrcamentoQuiz";
+import DiagnosticosPanel from "./pages/admin/DiagnosticosPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
