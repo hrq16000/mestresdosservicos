@@ -16,6 +16,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
+import ServicePriceEstimator from "@/components/ServicePriceEstimator";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
@@ -158,6 +159,10 @@ const AgendarDiagnostico = () => {
               <ParkingCircle className="h-4 w-4 text-primary mt-0.5" />
               <div>Em condomínios sem vaga de visita, informe ponto de estacionamento próximo.</div>
             </Card>
+          </div>
+
+          <div className="max-w-3xl mx-auto mb-6">
+            <ServicePriceEstimator />
           </div>
 
           <Card className="max-w-3xl mx-auto p-5 md:p-7">
