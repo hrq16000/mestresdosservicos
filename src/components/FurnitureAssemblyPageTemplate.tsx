@@ -130,37 +130,63 @@ const FurnitureAssemblyPageTemplate = ({
         {/* Services */}
         <section className="py-16 bg-background">
           <div className="container">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
-              Serviços de Montagem no {neighborhood}
+            <h2 id="servicos-no-bairro" className="font-display text-2xl md:text-3xl font-bold text-center mb-4">
+              Serviços de montagem no bairro {neighborhood}
             </h2>
+            <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+              Atendemos o {neighborhood}, em {city}, com montagem e desmontagem completa de móveis residenciais e de escritório.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
               {services.map((service, index) => (
                 <div key={index} className="flex items-center gap-3 bg-muted/50 rounded-xl p-4 border border-border/50">
                   <div className="w-8 h-8 bg-secondary/20 rounded-lg flex items-center justify-center flex-shrink-0">
                     <Check className="h-4 w-4 text-primary" />
                   </div>
-                  <span className="text-foreground">{service}</span>
+                  <span className="text-foreground">{service} no {neighborhood}</span>
                 </div>
               ))}
+            </div>
+            <div className="mt-10 max-w-3xl mx-auto text-center">
+              <p className="text-muted-foreground mb-4">Precisa de outros serviços além de montagem no {neighborhood}?</p>
+              <div className="flex flex-wrap justify-center gap-2">
+                <Link to="/eletrica" className="px-4 py-2 rounded-full bg-muted hover:bg-secondary/20 text-sm border border-border/50">Eletricista no {neighborhood}</Link>
+                <Link to="/hidraulica" className="px-4 py-2 rounded-full bg-muted hover:bg-secondary/20 text-sm border border-border/50">Encanador no {neighborhood}</Link>
+                <Link to="/pintura" className="px-4 py-2 rounded-full bg-muted hover:bg-secondary/20 text-sm border border-border/50">Pintor no {neighborhood}</Link>
+                <Link to="/marido-de-aluguel" className="px-4 py-2 rounded-full bg-muted hover:bg-secondary/20 text-sm border border-border/50">Marido de aluguel no {neighborhood}</Link>
+                <Link to="/informatica" className="px-4 py-2 rounded-full bg-muted hover:bg-secondary/20 text-sm border border-border/50">Informática no {neighborhood}</Link>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Nearby Areas */}
         {nearby.length > 0 && (
-          <section className="py-16 bg-muted/50">
+          <section id="atendemos-este-bairro" className="py-16 bg-muted/50">
             <div className="container">
               <div className="max-w-4xl mx-auto">
-                <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
-                  Outras Regiões Atendidas em {city}
+                <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-4">
+                  Atendemos este bairro e regiões vizinhas em {city}
                 </h2>
+                <p className="text-center text-muted-foreground mb-8">
+                  Cobrimos o {neighborhood} e demais bairros de {city} com montador profissional. Veja regiões próximas:
+                </p>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   {nearby.filter(b => b !== neighborhood).map((bairro) => (
-                    <div key={bairro} className="flex items-center gap-2 bg-card rounded-xl p-4 border border-border/50">
-                      <MapPin className="h-4 w-4 text-secondary" />
-                      <span className="text-foreground text-sm">{bairro}</span>
-                    </div>
+                    <Link
+                      key={bairro}
+                      to={cityUrl}
+                      title={`Montagem de móveis no ${bairro}, ${city}`}
+                      className="flex items-center gap-2 bg-card rounded-xl p-4 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
+                    >
+                      <MapPin className="h-4 w-4 text-secondary flex-shrink-0" />
+                      <span className="text-foreground text-sm">Montagem em {bairro}</span>
+                    </Link>
                   ))}
+                </div>
+                <div className="mt-8 text-center">
+                  <Link to={cityUrl} className="text-primary hover:underline font-medium">
+                    Ver montagem de móveis em todo {city} →
+                  </Link>
                 </div>
               </div>
             </div>
