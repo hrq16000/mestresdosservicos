@@ -71,6 +71,8 @@ const ConstructionPageTemplate = ({
         .select("id, author_name, rating, review_text")
         .eq("categoria_slug", currentSlug)
         .eq("is_published", true)
+        .eq("is_approved", true)
+        .eq("is_blocked", false)
         .order("created_at", { ascending: false })
         .limit(6);
       if (bairro) {
@@ -86,6 +88,8 @@ const ConstructionPageTemplate = ({
         .eq("categoria_slug", currentSlug)
         .is("bairro_slug", null)
         .eq("is_published", true)
+        .eq("is_approved", true)
+        .eq("is_blocked", false)
         .order("created_at", { ascending: false })
         .limit(6);
       if (!cancelled) setDbReviews(data ?? []);
