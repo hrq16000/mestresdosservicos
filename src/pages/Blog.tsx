@@ -463,7 +463,7 @@ const Blog = () => {
             </div>
           )}
 
-          {totalPages > 1 && (
+          {!isPortalView && totalPages > 1 && (
             <nav
               aria-label="Paginação do blog"
               className="max-w-6xl mx-auto mt-10 flex items-center justify-center gap-2 flex-wrap"
