@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning, Download, Upload, History, RotateCcw, Eye, Gauge } from "lucide-react";
+import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning, Download, Upload, History, RotateCcw, Eye, Gauge, ShieldCheck } from "lucide-react";
 import { PRERENDER_ROUTES } from "@/seo/routesManifest";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -196,6 +196,65 @@ const SeoPanel = () => {
       pingIndexNow([path]);
       loadOverrides();
     }
+  };
+
+  // --- Aprovação de metadados ---------------------------------------------
+  const approveRoute = async (path: string) => {
+    const route = PRERENDER_ROUTES.find((r) => r.path === path);
+    if (!route) return;
+    const o = overrides[path];
+    const { data: ses } = await supabase.auth.getUser();
+    const payload = {
+      path,
+      title: o?.title ?? route.title,
+      description: o?.description ?? route.description,
+      keywords: o?.keywords ?? route.keywords ?? null,
+      og_image: o?.og_image ?? route.ogImage ?? null,
+      approved_at: new Date().toISOString(),
+      approved_by: ses.user?.id ?? null,
+    };
+    const { error } = await supabase.from("seo_overrides").upsert(payload, { onConflict: "path" });
+    if (error) return toast.error(error.message);
+    toast.success("Metadados aprovados e travados para o build.");
+    loadOverrides();
+  };
+
+  const unapproveRoute = async (path: string) => {
+    const { error } = await supabase
+      .from("seo_overrides")
+      .update({ approved_at: null, approved_by: null })
+      .eq("path", path);
+    if (error) return toast.error(error.message);
+    toast.success("Aprovação removida.");
+    loadOverrides();
+  };
+
+  const approveAllValid = async () => {
+    // Aprova rotas sem erro de validação que ainda não estão aprovadas.
+    const issues = validation ?? [];
+    const errPaths = new Set(issues.filter((i) => i.level === "error").map((i) => i.path));
+    const targets = PRERENDER_ROUTES.filter(
+      (r) => !errPaths.has(r.path) && !overrides[r.path]?.approved_at,
+    );
+    if (!targets.length) return toast.message("Nada a aprovar (rode a validação primeiro).");
+    const { data: ses } = await supabase.auth.getUser();
+    const now = new Date().toISOString();
+    const payload = targets.map((r) => {
+      const o = overrides[r.path];
+      return {
+        path: r.path,
+        title: o?.title ?? r.title,
+        description: o?.description ?? r.description,
+        keywords: o?.keywords ?? r.keywords ?? null,
+        og_image: o?.og_image ?? r.ogImage ?? null,
+        approved_at: now,
+        approved_by: ses.user?.id ?? null,
+      };
+    });
+    const { error } = await supabase.from("seo_overrides").upsert(payload, { onConflict: "path" });
+    if (error) return toast.error(error.message);
+    toast.success(`${payload.length} rota(s) aprovada(s).`);
+    loadOverrides();
   };
 
   const runLighthouseFor = async (path: string) => {
@@ -541,6 +600,12 @@ const SeoPanel = () => {
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) importCsv(f); e.currentTarget.value = ""; }} />
                     </label>
                   </Button>
+                  <Button size="sm" variant="default" onClick={approveAllValid}>
+                    <ShieldCheck className="h-4 w-4 mr-1" />Aprovar todos válidos
+                  </Button>
+                  <span className="text-xs text-muted-foreground self-center">
+                    Aprovados: <b>{Object.values(overrides).filter((o) => o.approved_at).length}</b>/{PRERENDER_ROUTES.length}
+                  </span>
                   <span className="text-xs text-muted-foreground self-center">
                     Edite em massa no Excel/Sheets. Linhas com path existente sobrescrevem; campos vazios mantêm o anterior do manifesto.
                   </span>
@@ -549,6 +614,7 @@ const SeoPanel = () => {
                 <div className="max-h-[500px] overflow-y-auto space-y-1 border rounded-md">
                   {filteredRoutes.map((r) => {
                     const has = !!overrides[r.path];
+                    const approved = !!overrides[r.path]?.approved_at;
                     return (
                       <div key={r.path} className="flex items-center justify-between gap-2 px-3 py-2 border-b last:border-0 hover:bg-accent/50">
                         <div className="flex-1 min-w-0">
@@ -556,7 +622,21 @@ const SeoPanel = () => {
                           <div className="text-xs text-muted-foreground truncate">{overrides[r.path]?.title || r.title}</div>
                         </div>
                         {has && <Badge variant="secondary">custom</Badge>}
+                        {approved ? (
+                          <Badge className="bg-green-600 text-white hover:bg-green-700">aprovado</Badge>
+                        ) : (
+                          <Badge variant="outline">pendente</Badge>
+                        )}
                         <Button size="sm" variant="outline" onClick={() => startEdit(r.path)}>Editar</Button>
+                        {approved ? (
+                          <Button size="sm" variant="ghost" onClick={() => unapproveRoute(r.path)} title="Remover aprovação">
+                            <RotateCcw className="h-4 w-4" />
+                          </Button>
+                        ) : (
+                          <Button size="sm" variant="ghost" onClick={() => approveRoute(r.path)} title="Aprovar metadados">
+                            <ShieldCheck className="h-4 w-4 text-green-600" />
+                          </Button>
+                        )}
                         <Button size="sm" variant="ghost" onClick={() => setInspectPath(r.path)} title="Inspecionar SEO">
                           <Eye className="h-4 w-4" />
                         </Button>
@@ -989,6 +1069,8 @@ interface OverrideRow {
   description: string | null;
   keywords: string | null;
   og_image: string | null;
+  approved_at?: string | null;
+  approved_by?: string | null;
 }
 interface ValidationIssue {
   path: string;
