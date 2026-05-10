@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RefreshCw, Trash2, AlertTriangle } from "lucide-react";
 import { getVitals, clearVitals, type VitalRecord } from "@/lib/webVitals";
+import { supabase } from "@/integrations/supabase/client";
 
 type Agg = {
   route: string;
@@ -37,10 +38,43 @@ const ratingClass = (r: VitalRecord["rating"]) =>
 
 const WebVitalsPanel = () => {
   const [records, setRecords] = useState<VitalRecord[]>([]);
+  const [source, setSource] = useState<"supabase" | "local">("supabase");
+  const [loading, setLoading] = useState(false);
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    setRecords(getVitals());
+    let alive = true;
+    (async () => {
+      setLoading(true);
+      // Janela: últimos 14 dias.
+      const since = new Date(Date.now() - 14 * 24 * 3600 * 1000).toISOString();
+      const { data, error } = await supabase
+        .from("web_vitals")
+        .select("route,metric,value,rating,created_at")
+        .gte("created_at", since)
+        .order("created_at", { ascending: false })
+        .limit(5000);
+      if (!alive) return;
+      if (!error && data) {
+        setSource("supabase");
+        setRecords(
+          data.map((r) => ({
+            route: r.route,
+            metric: r.metric as VitalRecord["metric"],
+            value: Number(r.value),
+            rating: r.rating as VitalRecord["rating"],
+            ts: new Date(r.created_at as string).getTime(),
+          })),
+        );
+      } else {
+        setSource("local");
+        setRecords(getVitals());
+      }
+      setLoading(false);
+    })();
+    return () => {
+      alive = false;
+    };
   }, [tick]);
 
   const agg: Agg[] = useMemo(() => {
@@ -92,7 +126,9 @@ const WebVitalsPanel = () => {
           <div>
             <h1 className="font-display text-3xl font-bold text-primary">Web Vitals por rota</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              CLS e LCP coletados no navegador dos visitantes (incluindo /tecnicos/:especialidade/:bairro). Limites: LCP &lt; 2.5s · CLS &lt; 0.1.
+              CLS e LCP agregados de todos os visitantes nos últimos 14 dias. Limites: LCP &lt; 2.5s · CLS &lt; 0.1.
+              {" "}Fonte: <strong>{source === "supabase" ? "Supabase (cross-usuário)" : "localStorage (fallback)"}</strong>
+              {loading && " — carregando…"}
             </p>
           </div>
           <div className="flex gap-2">

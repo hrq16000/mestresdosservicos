@@ -1,0 +1,157 @@
+import { useMemo, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Calculator, MessageCircle, Info } from "lucide-react";
+import { trackEstimator, trackWhatsApp } from "@/lib/track";
+
+/**
+ * Estimador genérico de preço por categoria + tempo.
+ * Política base: visita técnica/serviço inicial a partir de R$ 99,99 (até 30 min).
+ * Diagnóstico de R$ 90 abatido se o serviço for aprovado.
+ */
+
+type Category = {
+  slug: string;
+  label: string;
+  /** Faixa em R$ por 30 min (mínimo a média) — para dar transparência. */
+  per30min: [number, number];
+  /** Custo deslocamento padrão em Curitiba/SJP. */
+  baseTrip: number;
+};
+
+const CATEGORIES: Category[] = [
+  { slug: "eletrica", label: "Elétrica", per30min: [99.9, 160], baseTrip: 0 },
+  { slug: "hidraulica", label: "Hidráulica", per30min: [99.9, 180], baseTrip: 0 },
+  { slug: "marido", label: "Marido de Aluguel", per30min: [99.9, 140], baseTrip: 0 },
+  { slug: "montagem", label: "Montagem de Móveis", per30min: [99.9, 150], baseTrip: 0 },
+  { slug: "informatica", label: "Informática / Redes", per30min: [99.9, 170], baseTrip: 0 },
+  { slug: "eletronicos", label: "Conserto de Eletrônicos", per30min: [120, 220], baseTrip: 0 },
+  { slug: "cftv", label: "CFTV (Câmeras)", per30min: [120, 200], baseTrip: 0 },
+  { slug: "pintura", label: "Pintura (pequenos reparos)", per30min: [99.9, 140], baseTrip: 0 },
+  { slug: "ar", label: "Ar-condicionado (manutenção)", per30min: [180, 260], baseTrip: 0 },
+];
+
+const DURATIONS = [
+  { value: "30", label: "Até 30 min", units: 1 },
+  { value: "60", label: "Até 1 hora", units: 2 },
+  { value: "120", label: "Até 2 horas", units: 4 },
+  { value: "240", label: "Meio período (4 h)", units: 8 },
+];
+
+const fmt = (n: number) =>
+  n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+
+const PHONE = "5541997452053";
+
+const ServicePriceEstimator = ({
+  defaultCategory,
+  defaultCity = "Curitiba",
+  className = "",
+}: {
+  defaultCategory?: string;
+  defaultCity?: string;
+  className?: string;
+}) => {
+  const [cat, setCat] = useState(defaultCategory || CATEGORIES[0].slug);
+  const [dur, setDur] = useState("30");
+  const [city, setCity] = useState(defaultCity);
+
+  const result = useMemo(() => {
+    const c = CATEGORIES.find((x) => x.slug === cat) ?? CATEGORIES[0];
+    const d = DURATIONS.find((x) => x.value === dur) ?? DURATIONS[0];
+    const min = c.per30min[0] * d.units + c.baseTrip;
+    const max = c.per30min[1] * d.units + c.baseTrip;
+    return { c, d, min, max };
+  }, [cat, dur]);
+
+  const message = `Olá! Quero um orçamento de *${result.c.label}* em *${city}*.%0A%0AEstimativa de tempo: *${result.d.label}*.%0AFaixa estimada no site: *${fmt(result.min)} – ${fmt(result.max)}*.%0A%0AConfirmo a política de diagnóstico: R$ 90,00 cobrado apenas se eu cancelar ou não aprovar o orçamento.`;
+  const wppUrl = `https://wa.me/${PHONE}?text=${message}`;
+
+  return (
+    <Card className={`p-5 md:p-6 ${className}`}>
+      <header className="flex items-center gap-2 mb-4">
+        <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary/10 text-primary">
+          <Calculator className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="font-display text-lg md:text-xl font-bold text-primary">Estimador de preço</h2>
+          <p className="text-xs text-muted-foreground">A partir de R$ 99,99 (até 30 min) — orçamento final só após diagnóstico.</p>
+        </div>
+      </header>
+
+      <div className="grid sm:grid-cols-3 gap-3 mb-4">
+        <div className="space-y-1">
+          <Label className="text-xs">Serviço</Label>
+          <Select value={cat} onValueChange={setCat}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent className="bg-background z-50">
+              {CATEGORIES.map((c) => (
+                <SelectItem key={c.slug} value={c.slug}>{c.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-1">
+          <Label className="text-xs">Tempo estimado</Label>
+          <Select value={dur} onValueChange={setDur}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent className="bg-background z-50">
+              {DURATIONS.map((d) => (
+                <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="space-y-1">
+          <Label className="text-xs">Cidade</Label>
+          <Select value={city} onValueChange={setCity}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent className="bg-background z-50">
+              {["Curitiba","São José dos Pinhais","Pinhais","Colombo","Araucária","Campo Largo"].map((x) => (
+                <SelectItem key={x} value={x}>{x}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-border/60 bg-muted/40 p-4 mb-4">
+        <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
+        <div className="font-display text-2xl md:text-3xl font-bold text-primary tabular-nums mt-1">
+          {fmt(result.min)} <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max)}
+        </div>
+        <p className="text-[11px] text-muted-foreground mt-2 flex items-start gap-1.5">
+          <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
+          Valor de referência. Materiais, peças e deslocamentos especiais (acima de 4º andar sem elevador, distância acima de 30 km, fim de semana e feriados) podem alterar o preço final, sempre apresentado em orçamento escrito antes da execução.
+        </p>
+      </div>
+
+      <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 mb-4">
+        <strong>Diagnóstico R$ 90,00:</strong> cobrado <em>apenas</em> se o serviço for cancelado pelo cliente ou se o orçamento não for aprovado. Se aprovado, o valor é abatido do total.
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        <Button
+          asChild
+          variant="hero"
+          size="lg"
+          onClick={() => {
+            trackEstimator({ category: result.c.label, label: `${result.d.label}`, value: Math.round(result.min) });
+            trackWhatsApp({ surface: "service_estimator", service: result.c.label, city });
+          }}
+        >
+          <a href={wppUrl} target="_blank" rel="noopener">
+            <MessageCircle className="h-4 w-4 mr-2" /> Pedir orçamento no WhatsApp
+          </a>
+        </Button>
+        <Button asChild variant="outline" size="lg">
+          <a href="/agendar-diagnostico">Agendar diagnóstico</a>
+        </Button>
+      </div>
+    </Card>
+  );
+};
+
+export default ServicePriceEstimator;
