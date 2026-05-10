@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning, Download, Upload, History, RotateCcw, Eye, Gauge } from "lucide-react";
+import { CheckCircle2, ExternalLink, AlertCircle, Search, BarChart3, Globe, Save, Trash2, Play, Activity, FileWarning, Download, Upload, History, RotateCcw, Eye, Gauge, ShieldCheck } from "lucide-react";
 import { PRERENDER_ROUTES } from "@/seo/routesManifest";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -989,6 +989,8 @@ interface OverrideRow {
   description: string | null;
   keywords: string | null;
   og_image: string | null;
+  approved_at?: string | null;
+  approved_by?: string | null;
 }
 interface ValidationIssue {
   path: string;
