@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SocialProofControl } from "@/components/SocialProofNotifications";
-import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight, ArrowDownWideNarrow, ArrowUpWideNarrow } from "lucide-react";
+import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight, ArrowDownWideNarrow, ArrowUpWideNarrow, Download } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Session } from "@supabase/supabase-js";
 import ReviewsAdmin from "@/components/admin/ReviewsAdmin";
+import TermsStats from "@/components/admin/TermsStats";
 import { Star } from "lucide-react";
 
 interface TermRecord {
@@ -122,6 +123,54 @@ const AdminPanel = () => {
 
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
+  const exportCsv = async () => {
+    if (!isAdmin) return;
+    let q = supabase
+      .from("terms_acceptance")
+      .select("accepted_at, nome, telefone, email, servico, terms_version, ip_address")
+      .order("accepted_at", { ascending: sortDir === "asc" });
+    if (serviceFilter !== "all") q = q.ilike("servico", `%${serviceFilter}%`);
+    if (periodFilter !== "all") {
+      const days = parseInt(periodFilter, 10);
+      const since = new Date(Date.now() - days * 86400000).toISOString();
+      q = q.gte("accepted_at", since);
+    }
+    const term = search.trim();
+    if (term) {
+      const like = `%${term}%`;
+      q = q.or(`nome.ilike.${like},telefone.ilike.${like},email.ilike.${like}`);
+    }
+    const { data, error } = await q.limit(10000);
+    if (error || !data) return;
+    const head = "data_hora,nome,telefone,email,servico,terms_version,ip_address\n";
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const body = data
+      .map((r: any) =>
+        [
+          new Date(r.accepted_at).toISOString(),
+          r.nome,
+          r.telefone,
+          r.email,
+          r.servico,
+          r.terms_version,
+          r.ip_address,
+        ].map(esc).join(",")
+      )
+      .join("\n");
+    const blob = new Blob(["\uFEFF" + head + body], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const stamp = new Date().toISOString().slice(0, 10);
+    const suffix = [
+      serviceFilter !== "all" ? serviceFilter.toLowerCase().replace(/\s+/g, "-") : null,
+      periodFilter !== "all" ? `${periodFilter}d` : null,
+    ].filter(Boolean).join("_");
+    a.href = url;
+    a.download = `aceites-termos_${stamp}${suffix ? "_" + suffix : ""}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   if (!authChecked) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -210,6 +259,9 @@ const AdminPanel = () => {
             </div>
 
             <div className="space-y-6">
+              {/* Resumo com gráficos */}
+              <TermsStats />
+
               {/* Registros de Aceite */}
               <div className="bg-card border border-border rounded-xl p-6">
                 <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
@@ -219,9 +271,14 @@ const AdminPanel = () => {
                       Aceites de Termos ({totalCount})
                     </h2>
                   </div>
-                  <Button variant="outline" size="sm" onClick={loadRecords} disabled={loadingRecords} className="gap-2">
-                    <RefreshCw className={`h-4 w-4 ${loadingRecords ? "animate-spin" : ""}`} /> Atualizar
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" onClick={exportCsv} className="gap-2">
+                      <Download className="h-4 w-4" /> Exportar CSV
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={loadRecords} disabled={loadingRecords} className="gap-2">
+                      <RefreshCw className={`h-4 w-4 ${loadingRecords ? "animate-spin" : ""}`} /> Atualizar
+                    </Button>
+                  </div>
                 </div>
 
                 {/* Filtros */}
