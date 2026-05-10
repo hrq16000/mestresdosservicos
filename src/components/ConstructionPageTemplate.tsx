@@ -280,6 +280,15 @@ const ConstructionPageTemplate = ({
         <title>{title}</title>
         <meta name="description" content={metaDescription} />
         <link rel="canonical" href={canonicalUrl} />
+        {/* Performance: preconnect ao CDN de imagens e preload do hero (LCP) */}
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <link
+          rel="preload"
+          as="image"
+          href={heroImage}
+          fetchPriority="high"
+        />
         {/* Anti-duplicidade: cada variação por bairro tem conteúdo único (H1, FAQ, área servida) */}
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta property="og:title" content={title} />
