@@ -261,6 +261,8 @@ import ConsertoTV from "./pages/equipamentos/ConsertoTV";
 import ConsertoTelaTV from "./pages/equipamentos/ConsertoTelaTV";
 import ConsertoVideoGame from "./pages/equipamentos/ConsertoVideoGame";
 import TrocaHDSSDConsole from "./pages/equipamentos/TrocaHDSSDConsole";
+import ConsertoVideoGameBairro from "./pages/equipamentos/ConsertoVideoGameBairro";
+import ConstrucaoCategoriaBairro from "./pages/ConstrucaoCategoriaBairro";
 import ConsertoArCondicionado from "./pages/equipamentos/ConsertoArCondicionado";
 import ConsertoFogao from "./pages/equipamentos/ConsertoFogao";
 import ConsertoFerramentas from "./pages/equipamentos/ConsertoFerramentas";
@@ -530,6 +532,7 @@ const App = () => (
             <Route path="/conserto-video-game" element={<ConsertoVideoGame />} />
             <Route path="/conserto-videogame" element={<ConsertoVideoGame />} />
             <Route path="/conserto-console" element={<ConsertoVideoGame />} />
+            <Route path="/conserto-video-game/:bairroSlug" element={<ConsertoVideoGameBairro />} />
             <Route path="/troca-hd-ssd-videogame" element={<TrocaHDSSDConsole />} />
             <Route path="/upgrade-ssd-videogame" element={<TrocaHDSSDConsole />} />
             <Route path="/conserto-ar-condicionado" element={<ConsertoArCondicionado />} />
@@ -576,6 +579,7 @@ const App = () => (
             <Route path="/auth" element={<Auth />} />
             <Route path="/construcao" element={<Construcao />} />
             <Route path="/construcao/:slug" element={<ConstrucaoCategoria />} />
+            <Route path="/construcao/:slug/:bairro" element={<ConstrucaoCategoriaBairro />} />
             <Route path="/eletronicos" element={<Eletronicos />} />
             <Route path="/eletronicos/:slug" element={<EletronicosCategoria />} />
             <Route path="/eletronicos/:slug/:bairroSlug" element={<EletronicosCategoriaBairro />} />
