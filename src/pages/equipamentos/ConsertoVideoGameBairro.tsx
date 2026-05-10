@@ -9,6 +9,7 @@ import {
   Clock,
   Wrench,
   Truck,
+  Zap,
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -33,6 +34,44 @@ const ConsertoVideoGameBairro = () => {
   const title = `Conserto de Videogame ${b.bairro}, ${b.cidade} | PS5, PS4, Xbox, Switch`;
   const desc = `Assistência técnica de videogame no ${b.bairro}, ${b.cidade}. Coleta em domicílio, diagnóstico R$ 90, reparo a partir de R$ 300. PS5, PS4, Xbox e Nintendo Switch.`;
   const ctxLabel = `Conserto de videogame no ${b.bairro}, ${b.cidade}`;
+
+  const GALERIA = [
+    {
+      src: "https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=1200&q=80",
+      alt: `Console PlayStation aberto na bancada para reparo no ${b.bairro}, ${b.cidade}`,
+    },
+    {
+      src: "https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=1200&q=80",
+      alt: `Xbox em assistência técnica especializada — atendimento no ${b.bairro}`,
+    },
+    {
+      src: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=1200&q=80",
+      alt: `Nintendo Switch em diagnóstico de joy-con drift — coleta no ${b.bairro}`,
+    },
+  ];
+
+  const FAQ_BAIRRO = [
+    {
+      q: `Vocês atendem o bairro ${b.bairro} em ${b.cidade}?`,
+      a: `Sim. Fazemos coleta em domicílio no ${b.bairro} e bairros vizinhos de ${b.cidade}, normalmente em até 30 minutos para casos urgentes dentro do nosso raio de cobertura.`,
+    },
+    {
+      q: `Quanto custa o conserto de videogame no ${b.bairro}?`,
+      a: `Coleta + diagnóstico + orçamento custa R$ 90,00 (sem compromisso). O reparo mínimo pré-aprovado começa em R$ 300,00 de mão de obra. Peças (leitor, HDMI, fonte, SSD) são orçadas à parte e só compradas após sua aprovação por escrito.`,
+    },
+    {
+      q: `Em quanto tempo vocês chegam no ${b.bairro}?`,
+      a: `Para casos urgentes dentro do raio de cobertura no ${b.bairro}, conseguimos chegar em até 30 minutos em horário comercial. Para coletas agendadas, marcamos no horário que for melhor para você.`,
+    },
+    {
+      q: `Vocês atendem PS5 e Xbox Series X|S no ${b.bairro}?`,
+      a: `Sim, atendemos toda a linha atual (PS5, PS5 Slim, Xbox Series X/S, Switch OLED) e retro (PS3, Xbox 360, Wii). Bancada equipada com estação BGA, microscópio e câmera térmica.`,
+    },
+    {
+      q: `Tem garantia no serviço?`,
+      a: `Sim. 90 dias de garantia em mão de obra (CDC) e a garantia da peça conforme o fornecedor. Tudo registrado por escrito no WhatsApp.`,
+    },
+  ];
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -63,7 +102,7 @@ const ConsertoVideoGameBairro = () => {
     "@type": "Article",
     headline: `Conserto de Videogame no ${b.bairro}, ${b.cidade}`,
     description: desc,
-    image: [HERO_IMG],
+    image: [HERO_IMG, ...GALERIA.map((g) => g.src)],
     datePublished: "2026-05-10T08:00:00-03:00",
     dateModified: "2026-05-10T08:00:00-03:00",
     author: { "@type": "Organization", name: "Mestre dos Serviços" },
@@ -75,10 +114,44 @@ const ConsertoVideoGameBairro = () => {
     mainEntityOfPage: { "@type": "WebPage", "@id": URL },
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ_BAIRRO.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  const imageObjects = [
+    {
+      src: HERO_IMG,
+      alt: `Conserto de videogame em ${b.bairro}, ${b.cidade} — bancada profissional`,
+    },
+    ...GALERIA,
+  ].map((g, i) => ({
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    contentUrl: g.src,
+    url: g.src,
+    caption: g.alt,
+    representativeOfPage: i === 0,
+    width: 1600,
+    height: 1066,
+    license: "https://unsplash.com/license",
+    acquireLicensePage: "https://unsplash.com/license",
+    creditText: "Unsplash photographers (royalty-free)",
+    copyrightNotice: "Unsplash License",
+  }));
+
   const wppMsg = encodeURIComponent(
     `Olá! Preciso de orçamento para conserto de videogame no ${b.bairro}, ${b.cidade}. Modelo e defeito:`,
   );
   const wppUrl = `https://wa.me/5541997452053?text=${wppMsg}`;
+  const wpp30min = `https://wa.me/5541997452053?text=${encodeURIComponent(
+    `Olá! É urgente, preciso de atendimento de conserto de videogame em até 30 minutos no ${b.bairro}, ${b.cidade}. Console e defeito:`,
+  )}`;
 
   return (
     <>
@@ -100,6 +173,10 @@ const ConsertoVideoGameBairro = () => {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
         <script type="application/ld+json">{JSON.stringify(localBusiness)}</script>
         <script type="application/ld+json">{JSON.stringify(article)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        {imageObjects.map((io, i) => (
+          <script key={`io-${i}`} type="application/ld+json">{JSON.stringify(io)}</script>
+        ))}
       </Helmet>
 
       <Header />
