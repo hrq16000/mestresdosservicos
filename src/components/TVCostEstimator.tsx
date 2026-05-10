@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { MessageCircle, Calculator, AlertTriangle } from "lucide-react";
+import { trackEstimator, trackWhatsApp } from "@/lib/track";
 
 type Symptom =
   | "nao-liga"
@@ -45,7 +46,21 @@ const formatBRL = (n: number) =>
  * TV repair cost estimator — Discover-friendly interactive widget.
  * Returns a price range and a pre-filled WhatsApp CTA.
  */
-const TVCostEstimator = ({ context = "TV" }: { context?: string }) => {
+export interface TVEstimatorContext {
+  symptomLabel: string;
+  sizeLabel: string;
+  min: number;
+  max: number;
+  contextLines: string[];
+}
+
+interface TVCostEstimatorProps {
+  context?: string;
+  /** Notifica o pai quando o usuário escolhe sintoma+tamanho. */
+  onResult?: (data: TVEstimatorContext | null) => void;
+}
+
+const TVCostEstimator = ({ context = "TV", onResult }: TVCostEstimatorProps) => {
   const [symptom, setSymptom] = useState<Symptom | "">("");
   const [size, setSize] = useState<Size | "">("");
 
@@ -57,6 +72,32 @@ const TVCostEstimator = ({ context = "TV" }: { context?: string }) => {
     const max = Math.round((s.range[1] * m) / 10) * 10;
     return { min, max, tip: s.tip, label: s.label, sizeLabel: SIZE_MULT[size as Size].label };
   }, [symptom, size]);
+
+  // Sincroniza com o pai (formulário de lead) e envia evento de analytics.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useMemo(() => {
+    if (!onResult) return;
+    if (!result) return onResult(null);
+    const payload: TVEstimatorContext = {
+      symptomLabel: result.label,
+      sizeLabel: result.sizeLabel,
+      min: result.min,
+      max: result.max,
+      contextLines: [
+        `Aparelho: ${context}`,
+        `Sintoma: ${result.label}`,
+        `Tamanho: ${result.sizeLabel}`,
+        `Faixa estimada: ${formatBRL(result.min)} – ${formatBRL(result.max)}`,
+      ],
+    };
+    onResult(payload);
+    trackEstimator({
+      service: context,
+      label: result.label,
+      city: result.sizeLabel,
+      value: result.min,
+    });
+  }, [result?.label, result?.sizeLabel, result?.min, result?.max]);
 
   const wpp = useMemo(() => {
     if (!result) return "https://wa.me/5541997452053";
@@ -129,7 +170,19 @@ const TVCostEstimator = ({ context = "TV" }: { context?: string }) => {
             Estimativa apenas. O valor final é fechado após diagnóstico em bancada (R$ 90 com coleta) e
             sempre aprovado por escrito por você antes da execução, conforme o CDC.
           </p>
-          <a href={wpp} target="_blank" rel="noopener noreferrer">
+          <a
+            href={wpp}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsApp({
+                surface: "tv_estimator",
+                service: context,
+                label: result.label,
+                value: result.min,
+              })
+            }
+          >
             <Button size="lg" className="cta-shine gap-2 w-full md:w-auto">
               <MessageCircle className="h-5 w-5" />
               Pedir orçamento real no WhatsApp
