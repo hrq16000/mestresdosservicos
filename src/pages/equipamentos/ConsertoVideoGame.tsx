@@ -1,5 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+import VideoGameQuizDialog from "@/components/VideoGameQuizDialog";
 import {
   Gamepad2,
   AlertTriangle,
@@ -18,7 +20,6 @@ import {
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
-import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { Button } from "@/components/ui/button";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -272,12 +273,29 @@ const articleSchema = {
   mainEntityOfPage: { "@type": "WebPage", "@id": URL },
 };
 
+/** ImageObject schema para cada foto real — Discover prefere imagens com licença/credit */
+const imageObjects = [HERO_IMG, ...GALERIA.map((g) => g.src)].map((src, i) => ({
+  "@context": "https://schema.org",
+  "@type": "ImageObject",
+  contentUrl: src,
+  url: src,
+  caption: i === 0 ? HERO_IMG_ALT : GALERIA[i - 1]?.alt,
+  representativeOfPage: i === 0,
+  width: 1600,
+  height: 1066,
+  license: "https://unsplash.com/license",
+  acquireLicensePage: "https://unsplash.com/license",
+  creditText: "Unsplash photographers (royalty-free)",
+  copyrightNotice: "Unsplash License",
+}));
+
 const wppMsg = encodeURIComponent(
   "Olá! Preciso de orçamento para conserto de videogame. Modelo, marca e defeito:",
 );
 const wppUrl = `https://wa.me/5541997452053?text=${wppMsg}`;
 
 const ConsertoVideoGame = () => {
+  const [quizOpen, setQuizOpen] = useState(false);
   return (
     <>
       <Helmet>
@@ -310,6 +328,9 @@ const ConsertoVideoGame = () => {
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+        {imageObjects.map((io, i) => (
+          <script key={`io-${i}`} type="application/ld+json">{JSON.stringify(io)}</script>
+        ))}
       </Helmet>
 
       <Header />
@@ -343,12 +364,13 @@ const ConsertoVideoGame = () => {
               de <strong className="text-secondary">R$ 300</strong>.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-              <WhatsAppCTAButton
-                defaultService="Assistência Técnica (videogame)"
-                label="Pedir orçamento no WhatsApp"
+              <Button
                 size="lg"
-                noticeClassName="text-primary-foreground/70"
-              />
+                onClick={() => setQuizOpen(true)}
+                className="cta-shine gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90"
+              >
+                <Gamepad2 className="h-5 w-5" /> Quiz rápido (3 passos)
+              </Button>
               <a href="tel:+5541997452053">
                 <Button
                   variant="outline"
@@ -625,6 +647,11 @@ const ConsertoVideoGame = () => {
 
       <Footer />
       <WhatsAppFloat />
+      <VideoGameQuizDialog
+        open={quizOpen}
+        onOpenChange={setQuizOpen}
+        contextLabel="Conserto de Videogame — Curitiba e Região"
+      />
     </>
   );
 };

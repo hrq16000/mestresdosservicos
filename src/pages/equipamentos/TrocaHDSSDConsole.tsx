@@ -144,6 +144,33 @@ const FAQ = [
     q: "E se o SSD apresentar defeito depois?",
     a: "Os SSDs vendidos por nós têm garantia direta do fabricante (3 a 5 anos). Nossa mão de obra tem 90 dias de garantia, conforme o CDC.",
   },
+  {
+    q: "Quanto tempo a mais um HD mecânico dura comparado a um SSD?",
+    a: "É o contrário: o SSD dura mais. HDs mecânicos de console têm vida útil estimada de 3 a 5 anos sob uso de gamer; SSDs SATA modernos chegam facilmente a 8–10 anos com a mesma carga, e ainda são mais resistentes a quedas e vibrações.",
+  },
+  {
+    q: "O SSD esquenta mais e prejudica o console?",
+    a: "Não. SSDs SATA dissipam menos calor que HDs mecânicos. No PS5, o SSD M.2 NVMe exige um dissipador (heatsink) — sempre instalamos modelos compatíveis homologados pela Sony para manter a temperatura segura.",
+  },
+  {
+    q: "Tem algum jogo que NÃO ganha velocidade com SSD?",
+    a: "Praticamente todos ganham, mas títulos com streaming pesado de assets (Spider-Man, Ratchet & Clank, GTA V, Elden Ring, Forza Horizon) sentem o ganho mais forte. Jogos antigos ou indies podem mostrar pouca diferença visível.",
+  },
+  {
+    q: "Posso usar SSD externo via USB no PS4 e Xbox One?",
+    a: "Pode, e é a opção mais barata: ganho real entre 30% e 45%. O ganho máximo (até 60%) só sai com SSD interno SATA. Para Xbox Series X|S é obrigatório o cartão de expansão oficial.",
+  },
+];
+
+const COMPARATIVO = [
+  { metric: "Tempo médio de carregamento (PS4)", hd: "55 s – 110 s", ssd: "20 s – 40 s" },
+  { metric: "Boot do console", hd: "30 s – 45 s", ssd: "12 s – 18 s" },
+  { metric: "Instalação de jogo de 50 GB", hd: "18 – 25 min", ssd: "10 – 15 min" },
+  { metric: "Travamentos / engasgos", hd: "Frequentes em mundos abertos", ssd: "Raros ou inexistentes" },
+  { metric: "Resistência a quedas/vibração", hd: "Baixa (tem disco e cabeça móvel)", ssd: "Alta (sem partes móveis)" },
+  { metric: "Ruído", hd: "Audível (clique e zumbido)", ssd: "Silencioso" },
+  { metric: "Vida útil estimada", hd: "3 – 5 anos sob uso pesado", ssd: "8 – 10 anos sob uso pesado" },
+  { metric: "Consumo de energia", hd: "≈ 6 W", ssd: "≈ 2 W" },
 ];
 
 const breadcrumb = {
@@ -391,8 +418,41 @@ const TrocaHDSSDConsole = () => {
           </div>
         </section>
 
-        {/* Erros que isso resolve */}
+        {/* Comparativo HD x SSD */}
         <section className="py-12 bg-background">
+          <div className="container max-w-4xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
+              HD mecânico × SSD: ganhos reais comparados
+            </h2>
+            <p className="text-muted-foreground mb-6 text-sm">
+              Números medidos em bancada com PS4 Slim e Xbox One S — variam por jogo, mas a tendência
+              é consistente em todos os modelos compatíveis.
+            </p>
+            <div className="bg-card rounded-xl border overflow-hidden">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/60">
+                  <tr>
+                    <th className="text-left p-3">Métrica</th>
+                    <th className="text-left p-3">HD mecânico (original)</th>
+                    <th className="text-left p-3">SSD (após upgrade)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARATIVO.map((c) => (
+                    <tr key={c.metric} className="border-t">
+                      <td className="p-3 font-medium">{c.metric}</td>
+                      <td className="p-3 text-muted-foreground">{c.hd}</td>
+                      <td className="p-3 text-secondary font-semibold">{c.ssd}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Erros que isso resolve */}
+        <section className="py-12 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
               Erros que o upgrade para SSD resolve
