@@ -262,6 +262,7 @@ import ConsertoTelaTV from "./pages/equipamentos/ConsertoTelaTV";
 import ConsertoVideoGame from "./pages/equipamentos/ConsertoVideoGame";
 import TrocaHDSSDConsole from "./pages/equipamentos/TrocaHDSSDConsole";
 import ConsertoVideoGameBairro from "./pages/equipamentos/ConsertoVideoGameBairro";
+import ConsertoTVTCLRoku from "./pages/equipamentos/ConsertoTVTCLRoku";
 import ConstrucaoCategoriaBairro from "./pages/ConstrucaoCategoriaBairro";
 import ConsertoArCondicionado from "./pages/equipamentos/ConsertoArCondicionado";
 import ConsertoFogao from "./pages/equipamentos/ConsertoFogao";
@@ -529,6 +530,9 @@ const App = () => (
             <Route path="/conserto-tv" element={<ConsertoTV />} />
             <Route path="/conserto-tela-tv" element={<ConsertoTelaTV />} />
             <Route path="/conserto-display-tv" element={<ConsertoTelaTV />} />
+            <Route path="/conserto-tv-tcl-roku" element={<ConsertoTVTCLRoku />} />
+            <Route path="/conserto-tv-tcl" element={<ConsertoTVTCLRoku />} />
+            <Route path="/conserto-tv-roku" element={<ConsertoTVTCLRoku />} />
             <Route path="/conserto-video-game" element={<ConsertoVideoGame />} />
             <Route path="/conserto-videogame" element={<ConsertoVideoGame />} />
             <Route path="/conserto-console" element={<ConsertoVideoGame />} />
