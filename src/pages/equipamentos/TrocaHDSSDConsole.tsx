@@ -424,8 +424,6 @@ const TrocaHDSSDConsole = () => {
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
               Erros que o upgrade para SSD resolve
             </h2>
-
-        {/* placeholder removed in next patch */}
             <p className="text-muted-foreground mb-6 text-sm">
               Se você já passou por algum destes, o problema quase sempre é o HD original (mecânico)
               chegando ao fim de vida útil:
