@@ -482,6 +482,132 @@ const ConsertoTVTCLRoku = () => {
           </div>
         </section>
 
+        {/* Coleta e entrega — CTA R$ 300 mínimo pré-aprovado */}
+        <section className="py-12 bg-background">
+          <div className="container max-w-5xl grid md:grid-cols-2 gap-6 items-stretch">
+            <div className="bg-primary text-primary-foreground rounded-2xl p-6 md:p-8 flex flex-col">
+              <div className="inline-flex items-center gap-2 bg-secondary/30 text-secondary-foreground px-3 py-1 rounded-full text-xs font-semibold w-fit mb-3">
+                <Truck className="h-3.5 w-3.5" /> Coleta e entrega
+              </div>
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                Coleta e entrega com valor mínimo de <span className="text-secondary">R$ 300</span> pré-aprovado
+              </h2>
+              <p className="text-primary-foreground/85 text-sm md:text-base mb-4">
+                Para reparos com coleta em domicílio em Curitiba e região, trabalhamos com um
+                <strong> valor mínimo de R$ 300 pré-aprovado por escrito</strong> antes da retirada.
+                Inclui coleta, diagnóstico em bancada, reembalagem e devolução. Esse valor é abatido
+                integralmente do orçamento final do reparo, conforme o CDC.
+              </p>
+              <ul className="text-sm text-primary-foreground/85 space-y-1.5 mb-5">
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-secondary shrink-0 mt-0.5" /> Coleta agendada por WhatsApp em até 24h úteis.</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-secondary shrink-0 mt-0.5" /> Embalagem profissional na ida e na volta.</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-secondary shrink-0 mt-0.5" /> Diagnóstico em bancada com microscópio e estação BGA.</li>
+                <li className="flex items-start gap-2"><CheckCircle2 className="h-4 w-4 text-secondary shrink-0 mt-0.5" /> Orçamento por escrito antes de qualquer reparo.</li>
+              </ul>
+              <a
+                href={`https://wa.me/5541997452053?text=${encodeURIComponent(
+                  "Olá! Quero agendar a coleta e entrega da minha TV TCL/Roku (mínimo R$ 300 pré-aprovado). Modelo, tamanho e endereço:",
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto"
+              >
+                <Button size="lg" variant="secondary" className="cta-shine gap-2 w-full md:w-auto">
+                  <Truck className="h-5 w-5" /> Agendar coleta — R$ 300 pré-aprovado
+                </Button>
+              </a>
+            </div>
+
+            <LeadCaptureForm
+              source="tv-tcl-roku"
+              title="Prefere que a gente te ligue?"
+              description="Deixe seu nome, telefone e o melhor horário. Confirmamos coleta e prazo sem compromisso."
+              defaultMessage="Quero orçamento de TV TCL/Roku."
+            />
+          </div>
+        </section>
+
+        {/* Cidades atendidas */}
+        <section className="py-12 bg-muted/30">
+          <div className="container max-w-5xl">
+            <div className="flex items-center gap-2 mb-2">
+              <MapPin className="h-5 w-5 text-secondary" />
+              <h2 className="font-display text-2xl md:text-3xl font-bold">
+                Bairros e cidades atendidas
+              </h2>
+            </div>
+            <p className="text-sm text-muted-foreground mb-6">
+              Coleta + reparo + devolução com cobertura em Curitiba e região metropolitana:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {CIDADES.map((c) => (
+                <Link
+                  key={c.path}
+                  to={c.path}
+                  className="block bg-card border rounded-xl p-4 hover:border-secondary transition-colors"
+                >
+                  <p className="font-semibold text-primary flex items-center gap-1">
+                    {c.nome}
+                    <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                  </p>
+                  <p className="text-xs text-muted-foreground mt-1">{c.bairros}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Problemas relacionados */}
+        <section className="py-12 bg-background">
+          <div className="container max-w-5xl">
+            <div className="flex items-center gap-2 mb-2">
+              <Newspaper className="h-5 w-5 text-secondary" />
+              <h2 className="font-display text-2xl md:text-3xl font-bold">
+                Problemas relacionados (leia antes de decidir)
+              </h2>
+            </div>
+            <p className="text-sm text-muted-foreground mb-6">
+              Guias técnicos com sintomas, causas e faixas de preço — escritos pela nossa bancada.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {RELATED_POSTS.map((p) => (
+                <Link
+                  key={p.slug}
+                  to={`/blog/${p.slug}`}
+                  className="block bg-card border rounded-xl p-5 hover:border-secondary transition-colors group"
+                >
+                  <span className="text-[10px] font-semibold text-secondary uppercase">
+                    {p.cat}
+                  </span>
+                  <h3 className="font-display text-base font-bold text-primary mt-1 mb-2">
+                    {p.title}
+                  </h3>
+                  <span className="text-xs text-secondary font-semibold group-hover:underline">
+                    Ler artigo →
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-8 p-5 rounded-xl border bg-muted/40">
+              <h3 className="font-display text-base font-bold text-primary mb-3">
+                Outras páginas de TV e assistência
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {RELATED_PAGES.map((l) => (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    className="inline-flex items-center gap-1 text-sm bg-background border px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors"
+                  >
+                    {l.label} <ChevronRight className="h-3 w-3" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* CTA */}
         <section className="py-12 bg-secondary">
           <div className="container text-center">
