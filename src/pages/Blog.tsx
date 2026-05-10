@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams, useSearchParams, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -23,6 +23,7 @@ import {
   getCategoryByName,
   categorySlug,
 } from "@/data/blogArticles";
+import { trackBlogSearch, trackBlogFilter } from "@/lib/track";
 
 const PAGE_SIZE = 9;
 const SITE = "https://mestredosservicos.com.br";
@@ -58,6 +59,14 @@ const Blog = () => {
   const safePage = Math.min(page, totalPages);
   const start = (safePage - 1) * PAGE_SIZE;
   const pageArticles = filtered.slice(start, start + PAGE_SIZE);
+
+  useEffect(() => {
+    if (q) trackBlogSearch(q, filtered.length);
+  }, [q, filtered.length]);
+
+  useEffect(() => {
+    if (activeCategory) trackBlogFilter(activeCategory);
+  }, [activeCategory]);
 
   const setParam = (key: string, value: string | null) => {
     const next = new URLSearchParams(params);
