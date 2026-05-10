@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { tecnicosCategories } from "@/data/tecnicosCategories";
 import { constructionBairros } from "@/data/constructionBairros";
 import ConstructionPageTemplate, { HubConfig } from "@/components/ConstructionPageTemplate";
+import LocalTrustSections from "@/components/LocalTrustSections";
 import NotFound from "./NotFound";
 import { MapPin, Clock, Bike, ShieldCheck } from "lucide-react";
 
@@ -36,6 +37,7 @@ const TecnicosCategoriaBairro = () => {
   const introText = cityHash % 2 === 0 ? variantA : variantB;
 
   const introSection = (
+    <>
     <section className="py-10 bg-background border-t border-border/40">
       <div className="container max-w-4xl">
         <div className="bg-muted/40 border border-border/50 rounded-2xl p-6 md:p-8">
@@ -63,6 +65,14 @@ const TecnicosCategoriaBairro = () => {
         </div>
       </div>
     </section>
+    <LocalTrustSections
+      serviceName={cat.serviceName}
+      categoriaSlug={cat.slug}
+      bairro={b.bairro}
+      cidade={b.cidade}
+      bairroSlug={b.slug}
+    />
+    </>
   );
 
   return (
