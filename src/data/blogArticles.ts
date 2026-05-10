@@ -1000,6 +1000,152 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Posso fazer reforma futura em parede de steel frame?", a: "Sim, mas paredes estruturais não podem ser removidas sem novo cálculo. Pendurar TV ou prateleira pesada exige bucha apropriada (toggle bolt) ou montante reforçado." },
     ],
   },
+  {
+    slug: "vasos-sanitarios-inteligentes-instalacao-curitiba",
+    title: "Vasos sanitários inteligentes: como funcionam e quanto custa instalar em Curitiba",
+    excerpt:
+      "Modelos com bidê integrado, secador, assento aquecido e sensor já chegaram ao Brasil. Veja preço, requisitos elétricos e hidráulicos e como instalar com segurança.",
+    keywords: "vaso sanitário inteligente curitiba, washlet, bidê eletrônico, instalação banheiro inteligente",
+    category: "Hidráulica",
+    readTime: "7 min",
+    cover: "/blog/vaso-sanitario-inteligente.jpg",
+    contentHtml: `
+      <p>O <strong>vaso sanitário inteligente</strong> — também chamado de <em>washlet</em> ou bidê eletrônico — deixou de ser luxo de hotel japonês. Em 2026, modelos da TOTO, Roca, Deca e Xiaomi chegaram a redes de materiais de construção em Curitiba, com preços que partem de R$ 3.500 (assento eletrônico) e vão a R$ 18.000 (vaso completo com tanque integrado).</p>
+      <h2>O que um vaso inteligente faz</h2>
+      <ul>
+        <li>Higiene íntima com jato de água morna regulável (substitui o papel higiênico).</li>
+        <li>Assento aquecido (essencial no inverno de Curitiba).</li>
+        <li>Secador de ar quente após o jato.</li>
+        <li>Tampa com abertura/fechamento automático por sensor.</li>
+        <li>Descarga dupla com auto-limpeza por UV ou eletrólise.</li>
+        <li>Desodorização ativa por filtro de carvão.</li>
+      </ul>
+      <h2>O que precisa antes de instalar</h2>
+      <p>Não é só "trocar o vaso". O modelo eletrônico exige:</p>
+      <ul>
+        <li><strong>Tomada 110V ou 220V aterrada (3 pinos)</strong> dentro do box ou a até 1,2 m do vaso, com DR (interruptor diferencial-residual) obrigatório pela NBR 5410.</li>
+        <li><strong>Registro de água individual</strong> próximo ao vaso, com filtro de partículas (a água da Sanepar tem sedimentos que entopem o jato).</li>
+        <li><strong>Pressão entre 0,7 e 7,5 kgf/cm²</strong>. Apartamentos com caixa d'água no térreo precisam de pressurizador.</li>
+        <li>Espaço para mangueira flexível e cabo elétrico atrás do vaso (mínimo 8 cm).</li>
+      </ul>
+      <h2>Quanto custa instalar em Curitiba</h2>
+      <p>A instalação completa (remoção do vaso antigo, ponto elétrico aterrado com DR, registro com filtro, fixação e teste) fica entre <strong>R$ 480 e R$ 850</strong> em Curitiba e São José dos Pinhais. Se o banheiro não tiver tomada próxima, somar R$ 250-400 do ponto elétrico novo.</p>
+      <h2>Cuidados que ninguém comenta</h2>
+      <ul>
+        <li>NUNCA ligue em filtro de linha barato — use tomada direta com DR.</li>
+        <li>Em quedas de energia, alguns modelos travam a tampa. Verifique se tem descarga manual de emergência.</li>
+        <li>Filtro do bico precisa ser limpo a cada 3 meses (água de Curitiba tem cálcio).</li>
+      </ul>
+      <p>Atendemos instalação completa de vaso inteligente em Curitiba e região com hidráulico + eletricista no mesmo dia. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Posso instalar um vaso inteligente em qualquer banheiro?", a: "Quase sempre sim, desde que haja espaço para tomada aterrada com DR a até 1,2 m e pressão d'água adequada. Em apartamentos antigos pode ser preciso adaptar o ponto elétrico." },
+      { q: "Vaso inteligente gasta muita energia?", a: "Em média 0,5 a 1,5 kWh/dia (assento aquecido + secador). No tarifa residencial de Curitiba representa cerca de R$ 25 a R$ 70/mês." },
+      { q: "Vocês fornecem o vaso ou só instalam?", a: "Trabalhamos com instalação. O cliente compra o modelo de sua preferência e nós cuidamos da parte hidráulica, elétrica (tomada com DR) e fixação com garantia escrita." },
+    ],
+  },
+  {
+    slug: "provedores-internet-bairro-viram-operadora-celular-curitiba",
+    title: "Revolução dos provedores: a internet do seu bairro vai virar sua operadora de celular",
+    excerpt:
+      "Anatel liberou MVNOs regionais e provedores de fibra de Curitiba já testam planos de celular com fibra + 4G/5G no mesmo CNPJ. O que muda para você.",
+    keywords: "provedor internet curitiba, mvno, fibra ótica, operadora celular bairro, anatel mvno regional",
+    category: "Internet e Redes",
+    readTime: "6 min",
+    cover: "/blog/provedores-internet-bairro.jpg",
+    contentHtml: `
+      <p>Por anos, escolher operadora de celular significou Vivo, Claro, TIM ou Algar. Em 2026 isso mudou: a <strong>Anatel ampliou o regime de MVNO</strong> (operadora virtual) e os provedores regionais de fibra — aqueles que passam cabo no seu bairro — começaram a oferecer chip próprio com a marca da casa, usando a rede 4G/5G das operadoras tradicionais por trás.</p>
+      <h2>O que é uma MVNO regional</h2>
+      <p>É uma operadora "sem antena própria". O provedor de fibra do seu bairro aluga capacidade de uma das três grandes (Vivo, Claro, TIM) e vende sob a marca dele, integrando o plano com a internet residencial.</p>
+      <h2>Combo fibra + celular: faz sentido?</h2>
+      <ul>
+        <li><strong>Sim, se você já é cliente fibra do provedor</strong> e quer um chip extra barato (R$ 19,90 a R$ 39,90 com franquia 10–25 GB).</li>
+        <li><strong>Sim, se você mora em região atendida</strong> por antenas da operadora "host" (Vivo costuma cobrir melhor SJP, Claro melhor o centro de Curitiba).</li>
+        <li><strong>Não, se viaja muito</strong>: roaming nacional pode ser limitado ou cobrado à parte em algumas MVNOs.</li>
+      </ul>
+      <h2>Como saber se a antena cobre sua casa</h2>
+      <p>Antes de portar o número, peça um <strong>chip teste de 7 dias</strong> ao provedor. Em Curitiba, regiões como Cidade Industrial, Tatuquara e bairros de borda de SJP ainda têm pontos cegos.</p>
+      <h2>O risco real</h2>
+      <p>Se o provedor regional fechar (consolidação do setor é forte), você fica sem internet E sem celular ao mesmo tempo. Mantenha um chip secundário de uma operadora grande como backup — custa R$ 10/mês em pré-pago.</p>
+      <p>Precisa instalar fibra, melhorar o sinal de Wi-Fi em casa ou montar uma rede mesh? Nossa equipe de TI atende Curitiba e região via WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Posso portar meu número da Vivo para uma MVNO de provedor de bairro?", a: "Sim. A portabilidade é garantida pela Anatel e leva até 3 dias úteis. O número permanece o mesmo." },
+      { q: "A qualidade do sinal é pior que da operadora original?", a: "Não — a MVNO usa a mesma antena da host (Vivo, Claro ou TIM). A diferença está em prioridade de tráfego em horário de pico, que varia por contrato." },
+      { q: "Vocês instalam o roteador Wi-Fi mesh em casa?", a: "Sim. Fazemos passagem de cabo, configuração de mesh (Deco, Mercusys, Asus, UniFi) e otimização de canais Wi-Fi 5/6 com garantia escrita." },
+    ],
+  },
+  {
+    slug: "instalacao-ar-condicionado-split-curitiba-preco-2026",
+    title: "Instalação de ar-condicionado split em Curitiba: preço, prazo e garantia em 2026",
+    excerpt:
+      "Quanto custa instalar 9.000, 12.000 e 18.000 BTUs em Curitiba e São José dos Pinhais, com infraestrutura, vácuo e teste de pressão completos.",
+    keywords: "instalação ar condicionado curitiba, split 12000 btus preço, instalador são josé dos pinhais",
+    category: "Elétrica",
+    readTime: "7 min",
+    cover: "/blog/instalacao-ar-condicionado-curitiba.jpg",
+    contentHtml: `
+      <p>Curitiba tem fama de fria, mas janeiro e fevereiro batem 33°C com umidade alta. Resultado: a procura por <strong>instalação de ar-condicionado split</strong> dobrou nos últimos dois anos. Veja o que considerar antes de comprar e instalar.</p>
+      <h2>Quanto custa em 2026 (Curitiba e SJP)</h2>
+      <ul>
+        <li><strong>9.000 BTUs</strong> (quarto até 12 m²): instalação completa R$ 750 a R$ 1.100.</li>
+        <li><strong>12.000 BTUs</strong> (sala até 20 m²): instalação completa R$ 850 a R$ 1.300.</li>
+        <li><strong>18.000 BTUs</strong> (sala ampla até 30 m²): R$ 1.100 a R$ 1.700.</li>
+        <li><strong>24.000 BTUs ou multisplit</strong>: a partir de R$ 1.800, orçamento por visita técnica.</li>
+      </ul>
+      <p>O preço inclui infraestrutura padrão até 3 m de tubulação, suporte da condensadora, vácuo, teste de pressão e start-up.</p>
+      <h2>O que muda o preço</h2>
+      <ul>
+        <li>Distância entre evaporadora e condensadora maior que 3 m (a tubulação extra custa R$ 80–120/m).</li>
+        <li>Necessidade de cabo elétrico exclusivo + disjuntor próprio (R$ 250 a R$ 600).</li>
+        <li>Furação em parede de concreto armado (R$ 80 a R$ 150 por furo de 65 mm).</li>
+        <li>Andamento alto sem ponto de apoio (aluguel de andaime ou cadeirinha).</li>
+      </ul>
+      <h2>Atenção ao "instalador barato"</h2>
+      <p>Instalação sem vácuo de pelo menos 30 minutos com bomba de duplo estágio mata o compressor em 2-3 anos. Exija o relatório de vácuo e teste de pressão com nitrogênio. <strong>Sem isso, não há garantia do fabricante.</strong></p>
+      <h2>Prazo</h2>
+      <p>Em média, 3 a 5 horas por equipamento. Multisplit pode levar 1 dia inteiro. Trabalhamos com agendamento por WhatsApp e equipe própria em Curitiba e São José dos Pinhais. Fale conosco: <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Vocês fornecem o ar-condicionado ou só instalam?", a: "Apenas instalação. O cliente compra o equipamento (recomendamos modelos inverter de marcas conhecidas) e nós fornecemos a infraestrutura, vácuo e start-up com garantia." },
+      { q: "Quanto tempo demora para instalar um split de 12.000 BTUs?", a: "Em média 3 a 5 horas, considerando furação na parede, fixação do suporte da condensadora, passagem de tubulação, vácuo de 30 minutos e teste de pressão." },
+      { q: "Atendem São José dos Pinhais e Pinhais?", a: "Sim, atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo com a mesma garantia escrita." },
+    ],
+  },
+  {
+    slug: "conserto-maquina-de-lavar-sao-jose-dos-pinhais",
+    title: "Conserto de máquina de lavar em São José dos Pinhais: guia completo 2026",
+    excerpt:
+      "Defeitos mais comuns em Brastemp, Consul, LG, Samsung e Electrolux, preço médio em SJP e quando vale mais a pena trocar do que consertar.",
+    keywords: "conserto máquina de lavar são josé dos pinhais, técnico lavadora sjp, brastemp consul lg",
+    category: "Assistência Técnica",
+    readTime: "6 min",
+    cover: "/blog/conserto-maquina-lavar-sjp.jpg",
+    contentHtml: `
+      <p>Em São José dos Pinhais, a maior parte dos chamados de assistência de máquina de lavar é por <strong>quatro defeitos previsíveis</strong>: não centrifuga, não enche, vaza ou faz barulho de avião na centrifugação. Veja o que costuma ser e quanto custa em 2026.</p>
+      <h2>1. Não centrifuga (gira devagar e desliga)</h2>
+      <p>Quase sempre é <strong>sensor de tampa, capacitor de partida ou correia</strong>. Conserto em SJP fica entre R$ 180 e R$ 380 com peça inclusa.</p>
+      <h2>2. Não enche de água</h2>
+      <p>Costuma ser <strong>válvula de entrada solenoide entupida ou queimada</strong>. Antes de chamar técnico, feche o registro, desconecte a mangueira e limpe o filtrinho na entrada da máquina (90% dos casos resolve sozinho). Se persistir, troca da válvula custa R$ 150-260.</p>
+      <h2>3. Vaza embaixo</h2>
+      <p>Vazamentos podem vir do <strong>retentor do tambor, mangueira de drenagem rachada ou bomba</strong>. Pequenos vazamentos: R$ 200-350. Retentor (envolve abrir o tambor) é serviço maior: R$ 450-700.</p>
+      <h2>4. Barulho de avião na centrifugação</h2>
+      <p>Rolamento do tambor desgastado. Em máquinas com mais de 8 anos de uso, frequentemente compensa <strong>trocar a máquina em vez de consertar</strong> — o conserto sai em torno de R$ 600-900 e a máquina nova de entrada fica em R$ 1.800.</p>
+      <h2>Quando NÃO vale a pena consertar</h2>
+      <ul>
+        <li>Quando a placa eletrônica queimou em máquina com mais de 6 anos (peça custa R$ 500-1200).</li>
+        <li>Quando o tambor está enferrujado por dentro.</li>
+        <li>Quando o gabinete está corroído por vazamento crônico.</li>
+      </ul>
+      <h2>Atendimento em São José dos Pinhais</h2>
+      <p>Atendemos todos os bairros de SJP — Centro, Afonso Pena, Cidade Jardim, Águas Belas, Cruzeiro, Iná, Boneca do Iguaçu, Borda do Campo, Costeira e mais. Visita técnica a partir de R$ 99,99 (até 30 minutos), com diagnóstico e orçamento pré-aprovado antes de qualquer reparo. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Quanto cobra a visita técnica em São José dos Pinhais?", a: "A visita com diagnóstico parte de R$ 99,99 (até 30 minutos). Se o conserto for aprovado, esse valor é abatido do total do serviço." },
+      { q: "Qual marca tem mais defeito em SJP?", a: "Não há marca 'pior' — Brastemp, Consul, LG, Samsung e Electrolux têm taxas semelhantes. O que mais influencia é uso (sobrecarga e nivelamento) e qualidade da água." },
+      { q: "Vocês dão garantia no conserto?", a: "Sim. 90 dias de garantia escrita sobre o serviço executado e sobre a peça trocada, conforme o Código de Defesa do Consumidor." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);

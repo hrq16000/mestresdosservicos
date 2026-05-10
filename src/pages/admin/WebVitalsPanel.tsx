@@ -1,0 +1,182 @@
+import { useEffect, useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft, RefreshCw, Trash2, AlertTriangle } from "lucide-react";
+import { getVitals, clearVitals, type VitalRecord } from "@/lib/webVitals";
+
+type Agg = {
+  route: string;
+  lcpAvg: number;
+  lcpP75: number;
+  clsAvg: number;
+  clsP75: number;
+  samples: number;
+  worst: VitalRecord["rating"];
+};
+
+const p75 = (xs: number[]) => {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  return s[Math.min(s.length - 1, Math.floor(s.length * 0.75))];
+};
+const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+
+const ratingForRoute = (lcp: number, cls: number): VitalRecord["rating"] => {
+  if (lcp > 4000 || cls > 0.25) return "poor";
+  if (lcp > 2500 || cls > 0.1) return "needs-improvement";
+  return "good";
+};
+
+const ratingClass = (r: VitalRecord["rating"]) =>
+  r === "good"
+    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300"
+    : r === "needs-improvement"
+      ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
+      : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300";
+
+const WebVitalsPanel = () => {
+  const [records, setRecords] = useState<VitalRecord[]>([]);
+  const [tick, setTick] = useState(0);
+
+  useEffect(() => {
+    setRecords(getVitals());
+  }, [tick]);
+
+  const agg: Agg[] = useMemo(() => {
+    const byRoute = new Map<string, VitalRecord[]>();
+    for (const r of records) {
+      // Foco em rotas /tecnicos/:slug/:bairro (mas mostra todas)
+      const arr = byRoute.get(r.route) || [];
+      arr.push(r);
+      byRoute.set(r.route, arr);
+    }
+    return Array.from(byRoute.entries())
+      .map(([route, arr]) => {
+        const lcps = arr.filter((x) => x.metric === "LCP").map((x) => x.value);
+        const clss = arr.filter((x) => x.metric === "CLS").map((x) => x.value);
+        const lcpAvg = avg(lcps);
+        const lcpP75 = p75(lcps);
+        const clsAvg = avg(clss);
+        const clsP75 = p75(clss);
+        return {
+          route,
+          lcpAvg,
+          lcpP75,
+          clsAvg,
+          clsP75,
+          samples: arr.length,
+          worst: ratingForRoute(lcpP75, clsP75),
+        };
+      })
+      .sort((a, b) => {
+        const order = { poor: 0, "needs-improvement": 1, good: 2 } as const;
+        return order[a.worst] - order[b.worst] || b.samples - a.samples;
+      });
+  }, [records]);
+
+  const alerts = agg.filter((a) => a.worst !== "good");
+
+  return (
+    <>
+      <Helmet>
+        <title>Web Vitals (CLS/LCP) — Admin</title>
+        <meta name="robots" content="noindex,nofollow" />
+      </Helmet>
+      <div className="container py-8 max-w-5xl">
+        <Link to="/admin" className="text-sm text-muted-foreground inline-flex items-center gap-1 mb-4 hover:text-primary">
+          <ArrowLeft className="h-4 w-4" /> Voltar ao admin
+        </Link>
+
+        <header className="mb-6 flex items-start justify-between gap-3 flex-wrap">
+          <div>
+            <h1 className="font-display text-3xl font-bold text-primary">Web Vitals por rota</h1>
+            <p className="text-sm text-muted-foreground mt-1">
+              CLS e LCP coletados no navegador dos visitantes (incluindo /tecnicos/:especialidade/:bairro). Limites: LCP &lt; 2.5s · CLS &lt; 0.1.
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={() => setTick((t) => t + 1)}>
+              <RefreshCw className="h-4 w-4 mr-1" /> Atualizar
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                if (confirm("Apagar todas as métricas armazenadas localmente?")) {
+                  clearVitals();
+                  setTick((t) => t + 1);
+                }
+              }}
+            >
+              <Trash2 className="h-4 w-4 mr-1" /> Limpar
+            </Button>
+          </div>
+        </header>
+
+        {alerts.length > 0 && (
+          <div className="mb-6 rounded-lg border border-amber-300/60 bg-amber-50 dark:bg-amber-900/20 p-4 flex gap-3">
+            <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+            <div className="text-sm">
+              <strong className="text-amber-900 dark:text-amber-200">
+                {alerts.length} rota{alerts.length > 1 ? "s" : ""} acima do limite
+              </strong>
+              <ul className="list-disc ml-5 mt-1 text-amber-900/90 dark:text-amber-200/80">
+                {alerts.slice(0, 6).map((a) => (
+                  <li key={a.route}>
+                    <code className="text-xs">{a.route}</code> — LCP p75 {Math.round(a.lcpP75)}ms · CLS p75 {a.clsP75.toFixed(3)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {agg.length === 0 ? (
+          <p className="text-sm text-muted-foreground py-12 text-center border border-dashed rounded-lg">
+            Sem amostras ainda. Navegue pelo site (em outra aba) e volte aqui.
+          </p>
+        ) : (
+          <div className="overflow-x-auto border rounded-lg">
+            <table className="w-full text-sm">
+              <thead className="bg-muted/50 text-xs uppercase tracking-wide">
+                <tr>
+                  <th className="text-left px-3 py-2">Rota</th>
+                  <th className="text-right px-3 py-2">LCP avg</th>
+                  <th className="text-right px-3 py-2">LCP p75</th>
+                  <th className="text-right px-3 py-2">CLS avg</th>
+                  <th className="text-right px-3 py-2">CLS p75</th>
+                  <th className="text-right px-3 py-2">Amostras</th>
+                  <th className="text-right px-3 py-2">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {agg.map((a) => (
+                  <tr key={a.route} className="border-t">
+                    <td className="px-3 py-2 font-mono text-xs break-all">{a.route}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{Math.round(a.lcpAvg)}ms</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{Math.round(a.lcpP75)}ms</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{a.clsAvg.toFixed(3)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums">{a.clsP75.toFixed(3)}</td>
+                    <td className="px-3 py-2 text-right">{a.samples}</td>
+                    <td className="px-3 py-2 text-right">
+                      <span className={`inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded ${ratingClass(a.worst)}`}>
+                        {a.worst === "good" ? "OK" : a.worst === "needs-improvement" ? "Atenção" : "Crítico"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <p className="text-[11px] text-muted-foreground mt-4">
+          Coleta local (localStorage) por dispositivo. Para agregação cross-usuário, integre `getVitals()` a uma tabela no backend.
+        </p>
+      </div>
+    </>
+  );
+};
+
+export default WebVitalsPanel;

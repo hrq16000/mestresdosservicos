@@ -60,6 +60,23 @@ const Blog = () => {
   const start = (safePage - 1) * PAGE_SIZE;
   const pageArticles = filtered.slice(start, start + PAGE_SIZE);
 
+  // Portal layout: na home do blog (sem busca/categoria/página), destacamos
+  // featured + secundárias + trilhos por categoria. Em busca/paginação,
+  // mantém a grade simples para preservar UX de filtros.
+  const isPortalView = !q && !activeCategory && safePage === 1;
+  const featured = isPortalView ? filtered[0] : null;
+  const secondaries = isPortalView ? filtered.slice(1, 5) : [];
+  const restByCategory = useMemo(() => {
+    if (!isPortalView) return [] as { name: string; slug: string; items: typeof ARTICLES }[];
+    const used = new Set([featured?.slug, ...secondaries.map((s) => s.slug)].filter(Boolean));
+    const remaining = ARTICLES.filter((a) => !used.has(a.slug));
+    const groups: Record<string, typeof ARTICLES> = {};
+    for (const a of remaining) (groups[a.category] ||= []).push(a);
+    return Object.entries(groups)
+      .map(([name, items]) => ({ name, slug: categorySlug(name), items: items.slice(0, 4) }))
+      .sort((a, b) => b.items.length - a.items.length);
+  }, [isPortalView, featured, secondaries]);
+
   useEffect(() => {
     if (q) trackBlogSearch(q, filtered.length);
   }, [q, filtered.length]);
@@ -264,7 +281,123 @@ const Blog = () => {
             </p>
           )}
 
-          {pageArticles.length === 0 ? (
+          {isPortalView && featured ? (
+            <>
+              {/* Hero featured + 4 secundárias */}
+              <section className="max-w-6xl mx-auto mb-12 grid lg:grid-cols-3 gap-6">
+                <Link
+                  to={`/blog/${featured.slug}`}
+                  className="lg:col-span-2 group relative overflow-hidden rounded-2xl border border-border/50 bg-card aspect-[16/10]"
+                >
+                  <img
+                    src={buildCoverSrc(getArticleCover(featured), 1280, 800)}
+                    alt={featured.title}
+                    width={1280}
+                    height={800}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 text-white">
+                    <span className="inline-block bg-secondary text-secondary-foreground text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                      {featured.category} · Destaque
+                    </span>
+                    <h2 className="font-display text-2xl md:text-4xl font-bold mt-3 leading-tight drop-shadow">
+                      {featured.title}
+                    </h2>
+                    <p className="hidden md:block text-white/85 mt-2 text-sm md:text-base line-clamp-2 max-w-2xl">
+                      {featured.excerpt}
+                    </p>
+                    <span className="inline-flex items-center gap-1 mt-3 text-xs md:text-sm font-semibold">
+                      <Clock className="h-3.5 w-3.5" /> {featured.readTime} de leitura
+                    </span>
+                  </div>
+                </Link>
+
+                <div className="grid grid-cols-2 lg:grid-cols-1 gap-4">
+                  {secondaries.map((a) => (
+                    <Link
+                      key={a.slug}
+                      to={`/blog/${a.slug}`}
+                      className="group flex flex-col lg:flex-row gap-3 bg-card border border-border/60 rounded-xl overflow-hidden hover:border-primary transition-colors"
+                    >
+                      <div className="aspect-[16/10] lg:aspect-auto lg:w-32 lg:flex-shrink-0 bg-muted overflow-hidden">
+                        <img
+                          src={buildCoverSrc(getArticleCover(a), 320, 200)}
+                          alt={a.title}
+                          width={320}
+                          height={200}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                      <div className="p-3 lg:py-2 lg:pr-3 lg:pl-0 flex-1">
+                        <span className="text-[10px] font-bold text-secondary uppercase tracking-wide">
+                          {a.category}
+                        </span>
+                        <h3 className="font-display text-sm font-bold text-primary mt-1 line-clamp-3 leading-snug">
+                          {a.title}
+                        </h3>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+
+              {/* Trilhos por categoria — visual de portal */}
+              {restByCategory.map((g) => (
+                <section key={g.slug} className="max-w-6xl mx-auto mb-12">
+                  <header className="flex items-end justify-between mb-4 border-b border-border/60 pb-2">
+                    <h2 className="font-display text-xl md:text-2xl font-bold text-primary flex items-center gap-2">
+                      <span className="inline-block w-1.5 h-6 bg-secondary rounded-sm" />
+                      {g.name}
+                    </h2>
+                    <Link
+                      to={`/blog/categoria/${g.slug}`}
+                      className="text-xs font-semibold text-secondary hover:underline"
+                    >
+                      Ver todas →
+                    </Link>
+                  </header>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {g.items.map((a) => (
+                      <Link
+                        key={a.slug}
+                        to={`/blog/${a.slug}`}
+                        className="group flex flex-col bg-card border border-border/60 rounded-xl overflow-hidden hover:border-primary hover:shadow-md transition-all"
+                      >
+                        <div className="aspect-[16/10] bg-muted overflow-hidden">
+                          <img
+                            src={buildCoverSrc(getArticleCover(a), 480, 300)}
+                            alt={a.title}
+                            width={480}
+                            height={300}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        </div>
+                        <div className="p-3 flex-1 flex flex-col">
+                          <span className="text-[10px] font-bold text-secondary uppercase tracking-wide">
+                            {a.category}
+                          </span>
+                          <h3 className="font-display text-sm font-bold text-primary mt-1 line-clamp-3 leading-snug flex-1">
+                            {a.title}
+                          </h3>
+                          <span className="text-[11px] text-muted-foreground mt-2 flex items-center gap-1">
+                            <Clock className="h-3 w-3" /> {a.readTime}
+                          </span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </>
+          ) : pageArticles.length === 0 ? (
             <div className="max-w-xl mx-auto text-center py-12">
               <p className="text-muted-foreground mb-4">
                 Nenhum artigo encontrado para esta busca.
@@ -330,7 +463,7 @@ const Blog = () => {
             </div>
           )}
 
-          {totalPages > 1 && (
+          {!isPortalView && totalPages > 1 && (
             <nav
               aria-label="Paginação do blog"
               className="max-w-6xl mx-auto mt-10 flex items-center justify-center gap-2 flex-wrap"

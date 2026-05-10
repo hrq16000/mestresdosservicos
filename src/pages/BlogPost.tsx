@@ -70,27 +70,40 @@ const BlogPost = () => {
   const coverRaw = getArticleCover(article);
   const cover1200 = buildCoverSrc(coverRaw, 1200, 800);
   const cover800 = buildCoverSrc(coverRaw, 800);
+  // Para JSON-LD, usar URL absoluta (Discovery exige).
+  const absCover = cover1200.startsWith("http")
+    ? cover1200
+    : `${SITE}${cover1200.startsWith("/") ? "" : "/"}${cover1200}`;
 
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "NewsArticle",
     headline: article.title,
     description: article.excerpt,
     keywords: article.keywords,
     inLanguage: "pt-BR",
     datePublished: TODAY_ISO,
     dateModified: TODAY_ISO,
-    author: { "@type": "Organization", name: "Mestre dos Serviços", url: SITE },
+    author: [{ "@type": "Organization", name: "Mestre dos Serviços", url: SITE }],
     publisher: {
       "@type": "Organization",
       name: "Mestre dos Serviços",
-      logo: { "@type": "ImageObject", url: `${SITE}/logo.jpg` },
+      logo: { "@type": "ImageObject", url: `${SITE}/logo.jpg`, width: 600, height: 60 },
     },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     articleSection: article.category,
     image: [
-      { "@type": "ImageObject", url: cover1200, width: 1200, height: 800 },
+      {
+        "@type": "ImageObject",
+        url: absCover,
+        width: 1200,
+        height: 800,
+        caption: article.title,
+        representativeOfPage: true,
+      },
     ],
+    thumbnailUrl: absCover,
+    isAccessibleForFree: true,
   };
 
   const faqSchema = {
@@ -127,11 +140,11 @@ const BlogPost = () => {
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.excerpt} />
         <meta property="og:url" content={url} />
-        <meta property="og:image" content={cover1200} />
+        <meta property="og:image" content={absCover} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="800" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={cover1200} />
+        <meta name="twitter:image" content={absCover} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta property="article:published_time" content={TODAY_ISO} />
         <meta property="article:modified_time" content={TODAY_ISO} />

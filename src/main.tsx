@@ -1,8 +1,12 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { initWebVitals } from "./lib/webVitals";
 
 createRoot(document.getElementById("root")!).render(<App />);
+
+// Coleta CLS/LCP por rota (persistido em localStorage para o painel admin).
+initWebVitals();
 
 /**
  * Scroll-reveal global: marca toda <section> com [data-reveal] e revela
