@@ -20,6 +20,7 @@ import { toast } from "sonner";
 import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
 import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
+import { detectRouteContext } from "@/lib/routeContext";
 
 interface WhatsAppQuizDialogProps {
   open: boolean;
@@ -80,13 +81,19 @@ const WhatsAppQuizDialog = ({
   defaultCity,
   defaultNeighborhood,
 }: WhatsAppQuizDialogProps) => {
+  // Contexto inferido da rota atual (fallback quando o CTA não passa props).
+  const routeCtx = typeof window !== "undefined" ? detectRouteContext() : {};
+  const inferredService = defaultService || routeCtx.service;
+  const inferredCity = defaultCity || routeCtx.city;
+  const inferredNeighborhood = defaultNeighborhood || routeCtx.neighborhood;
+
   const [step, setStep] = useState(1);
-  const [service, setService] = useState(defaultService || "");
+  const [service, setService] = useState(inferredService || "");
   const [problem, setProblem] = useState("");
   const [urgency, setUrgency] = useState("");
   const [propertyType, setPropertyType] = useState("");
-  const [city, setCity] = useState(defaultCity || "");
-  const [neighborhood, setNeighborhood] = useState(defaultNeighborhood || "");
+  const [city, setCity] = useState(inferredCity || "");
+  const [neighborhood, setNeighborhood] = useState(inferredNeighborhood || "");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [accepted, setAccepted] = useState(false);
@@ -129,6 +136,11 @@ const WhatsAppQuizDialog = ({
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
     if (!open) return;
+    // 0) Reaplica contexto da rota a cada abertura (caso o usuário tenha navegado)
+    const ctx = detectRouteContext();
+    if (!defaultService && ctx.service) setService((s) => s || ctx.service!);
+    if (!defaultCity && ctx.city) setCity((c) => c || ctx.city!);
+    if (!defaultNeighborhood && ctx.neighborhood) setNeighborhood((n) => n || ctx.neighborhood!);
     // 1) Carrega localização global salva (selector / GPS / IP) como fallback
     const saved = getUserLocation();
     if (saved) {
@@ -490,6 +502,18 @@ const WhatsAppQuizDialog = ({
           <DialogDescription>
             Responda 30 segundos para que o técnico já chegue com o contexto certo.
           </DialogDescription>
+          {(inferredService || inferredCity || inferredNeighborhood) && (
+            <div className="mt-2 flex items-start gap-2 text-xs bg-secondary/15 border border-secondary/30 rounded-lg p-2">
+              <CheckCircle2 className="h-3.5 w-3.5 text-secondary shrink-0 mt-0.5" />
+              <span className="text-foreground/80">
+                Detectamos que você está vendo
+                {inferredService ? <> <strong>{inferredService}</strong></> : null}
+                {inferredNeighborhood ? <> em <strong>{inferredNeighborhood}</strong></> : inferredCity ? <> em <strong>{inferredCity}</strong></> : null}
+                {inferredNeighborhood && inferredCity ? <>, <strong>{inferredCity}</strong></> : null}
+                . Já preenchemos para você — confira e siga.
+              </span>
+            </div>
+          )}
           <div className="mt-2">
             <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
               <span>Progresso</span>
