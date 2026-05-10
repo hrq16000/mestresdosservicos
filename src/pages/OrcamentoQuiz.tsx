@@ -1,0 +1,317 @@
+import { useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import { Link, useNavigate } from "react-router-dom";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { trackEstimator, trackLeadSubmit, trackWhatsApp } from "@/lib/track";
+
+const SITE = "https://mestredosservicos.com.br";
+const PHONE = "5541997452053";
+
+type Service = {
+  slug: string;
+  label: string;
+  per30min: [number, number];
+  durations: { value: string; label: string; units: number }[];
+};
+
+const SERVICES: Service[] = [
+  { slug: "eletrica", label: "Elétrica", per30min: [99.9, 160], durations: defaultDurations() },
+  { slug: "hidraulica", label: "Hidráulica", per30min: [99.9, 180], durations: defaultDurations() },
+  { slug: "marido", label: "Marido de Aluguel", per30min: [99.9, 140], durations: defaultDurations() },
+  { slug: "montagem", label: "Montagem de Móveis", per30min: [99.9, 150], durations: defaultDurations() },
+  { slug: "informatica", label: "Informática / Redes", per30min: [99.9, 170], durations: defaultDurations() },
+  { slug: "eletronicos", label: "Conserto de Eletrônicos", per30min: [120, 220], durations: defaultDurations() },
+  { slug: "cftv", label: "CFTV (Câmeras)", per30min: [120, 200], durations: defaultDurations() },
+  { slug: "ar", label: "Ar-condicionado", per30min: [180, 260], durations: defaultDurations() },
+];
+
+function defaultDurations() {
+  return [
+    { value: "30", label: "Pequeno reparo (até 30 min)", units: 1 },
+    { value: "60", label: "Serviço médio (até 1 h)", units: 2 },
+    { value: "120", label: "Mais complexo (até 2 h)", units: 4 },
+    { value: "240", label: "Meio período (4 h)", units: 8 },
+  ];
+}
+
+const URGENCIES = [
+  { value: "agora", label: "Hoje / agora", multiplier: 1.15 },
+  { value: "24h", label: "Nas próximas 24 h", multiplier: 1.05 },
+  { value: "semana", label: "Esta semana", multiplier: 1.0 },
+  { value: "agendar", label: "Quero apenas agendar", multiplier: 1.0 },
+];
+
+const CITIES = ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"];
+
+const fmt = (n: number) =>
+  n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
+
+const STEP_LABELS = ["Serviço", "Local", "Tamanho", "Urgência", "Contato"];
+
+const OrcamentoQuiz = () => {
+  const [step, setStep] = useState(0);
+  const [serviceSlug, setServiceSlug] = useState(SERVICES[0].slug);
+  const [city, setCity] = useState("Curitiba");
+  const [bairro, setBairro] = useState("");
+  const [duration, setDuration] = useState("30");
+  const [urgency, setUrgency] = useState("semana");
+  const [nome, setNome] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const result = useMemo(() => {
+    const svc = SERVICES.find((s) => s.slug === serviceSlug) ?? SERVICES[0];
+    const dur = svc.durations.find((d) => d.value === duration) ?? svc.durations[0];
+    const urg = URGENCIES.find((u) => u.value === urgency) ?? URGENCIES[0];
+    const min = svc.per30min[0] * dur.units * urg.multiplier;
+    const max = svc.per30min[1] * dur.units * urg.multiplier;
+    return { svc, dur, urg, min, max };
+  }, [serviceSlug, duration, urgency]);
+
+  const next = () => setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
+  const prev = () => setStep((s) => Math.max(s - 1, 0));
+
+  const buildMessage = () => {
+    return (
+      `Olá! Acabei de fazer um *orçamento rápido* no site.%0A%0A` +
+      `*Serviço:* ${result.svc.label}%0A` +
+      `*Cidade:* ${city}${bairro ? " — " + bairro : ""}%0A` +
+      `*Tamanho estimado:* ${result.dur.label}%0A` +
+      `*Urgência:* ${result.urg.label}%0A` +
+      `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}%0A%0A` +
+      (nome ? `*Nome:* ${nome}%0A` : "") +
+      (telefone ? `*WhatsApp:* ${telefone}%0A` : "") +
+      `%0AConfirmo a *política de diagnóstico R$ 90,00*: cobrado apenas se eu cancelar ou não aprovar o orçamento. Se aprovado, é abatido do total.`
+    );
+  };
+
+  const sendQuiz = async (cta: "whatsapp" | "agendar") => {
+    if (nome.trim().length < 2 || telefone.replace(/\D/g, "").length < 10) {
+      toast.error("Preencha nome e WhatsApp para continuar.");
+      return;
+    }
+    setLoading(true);
+    const desc = `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Urgência: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`;
+    const { error } = await supabase.from("quiz_submissions").insert({
+      nome,
+      telefone,
+      servico: result.svc.label,
+      urgencia: result.urg.value,
+      cidade: city,
+      bairro: bairro || null,
+      descricao: desc,
+      detected_source: "orcamento_quiz",
+    });
+    setLoading(false);
+    if (error) {
+      toast.error("Não foi possível enviar agora. Tente novamente.");
+      return;
+    }
+    trackEstimator({ category: result.svc.label, label: result.dur.label, value: Math.round(result.min) });
+    trackLeadSubmit({ surface: "orcamento_quiz", service: result.svc.label, city });
+    if (cta === "whatsapp") {
+      trackWhatsApp({ surface: "orcamento_quiz", service: result.svc.label, city });
+      window.open(`https://wa.me/${PHONE}?text=${buildMessage()}`, "_blank", "noopener");
+      toast.success("Estimativa enviada! Continuamos no WhatsApp.");
+    } else {
+      toast.success("Estimativa salva! Vamos agendar seu diagnóstico.");
+      navigate(
+        `/agendar-diagnostico?servico=${encodeURIComponent(result.svc.label)}&cidade=${encodeURIComponent(city)}&bairro=${encodeURIComponent(bairro)}`,
+      );
+    }
+  };
+
+  const canonical = `${SITE}/orcamento-quiz`;
+
+  return (
+    <>
+      <Helmet>
+        <title>Orçamento rápido em 1 minuto | Mestre dos Serviços — Curitiba e SJP</title>
+        <meta
+          name="description"
+          content="Responda 4 perguntas e receba uma estimativa imediata de elétrica, hidráulica, informática e mais em Curitiba e Região Metropolitana. Diagnóstico R$ 90 só se cancelar ou não aprovar."
+        />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:title" content="Orçamento rápido em 1 minuto — Mestre dos Serviços" />
+        <meta property="og:description" content="Estimativa imediata por categoria, bairro e urgência. Curitiba e SJP." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+      </Helmet>
+
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main className="flex-1 container py-10">
+          <header className="max-w-2xl mx-auto text-center mb-6">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
+              <Calculator className="h-3.5 w-3.5" /> Orçamento em 1 minuto
+            </span>
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-primary">
+              Quanto deve custar o seu serviço?
+            </h1>
+            <p className="text-muted-foreground mt-2 text-sm md:text-base">
+              4 perguntas rápidas e você recebe uma faixa de preço com base em centenas de serviços já realizados em Curitiba e Região Metropolitana.
+            </p>
+          </header>
+
+          <div className="max-w-2xl mx-auto mb-3">
+            <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
+              <span>Etapa {step + 1} de {STEP_LABELS.length} — {STEP_LABELS[step]}</span>
+              <span>{Math.round(((step + 1) / STEP_LABELS.length) * 100)}%</span>
+            </div>
+            <Progress value={((step + 1) / STEP_LABELS.length) * 100} className="h-2" />
+          </div>
+
+          <Card className="max-w-2xl mx-auto p-5 md:p-7">
+            {step === 0 && (
+              <section>
+                <h2 className="font-display text-xl font-bold mb-3">Que tipo de serviço você precisa?</h2>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {SERVICES.map((s) => (
+                    <button
+                      key={s.slug}
+                      type="button"
+                      onClick={() => { setServiceSlug(s.slug); next(); }}
+                      className={`text-left rounded-lg border p-3 transition hover:border-primary hover:bg-primary/5 ${serviceSlug === s.slug ? "border-primary bg-primary/5" : "border-border"}`}
+                    >
+                      <div className="font-semibold text-sm">{s.label}</div>
+                      <div className="text-[11px] text-muted-foreground">a partir de {fmt(s.per30min[0])}</div>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {step === 1 && (
+              <section className="space-y-4">
+                <h2 className="font-display text-xl font-bold">Onde será o atendimento?</h2>
+                <div className="space-y-1">
+                  <Label>Cidade</Label>
+                  <Select value={city} onValueChange={setCity}>
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent className="bg-background z-50">
+                      {CITIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-1">
+                  <Label>Bairro (opcional)</Label>
+                  <Input value={bairro} onChange={(e) => setBairro(e.target.value)} maxLength={80} placeholder="Ex.: Batel, Afonso Pena, Centro…" />
+                </div>
+              </section>
+            )}
+
+            {step === 2 && (
+              <section className="space-y-3">
+                <h2 className="font-display text-xl font-bold">Qual o tamanho do serviço?</h2>
+                <p className="text-xs text-muted-foreground">Estimativa baseada na duração média de atendimento.</p>
+                <RadioGroup value={duration} onValueChange={setDuration} className="space-y-2">
+                  {result.svc.durations.map((d) => (
+                    <Label
+                      key={d.value}
+                      htmlFor={`dur-${d.value}`}
+                      className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-muted/40"
+                    >
+                      <RadioGroupItem id={`dur-${d.value}`} value={d.value} />
+                      <span className="text-sm">{d.label}</span>
+                    </Label>
+                  ))}
+                </RadioGroup>
+              </section>
+            )}
+
+            {step === 3 && (
+              <section className="space-y-3">
+                <h2 className="font-display text-xl font-bold">Qual a urgência?</h2>
+                <RadioGroup value={urgency} onValueChange={setUrgency} className="space-y-2">
+                  {URGENCIES.map((u) => (
+                    <Label key={u.value} htmlFor={`urg-${u.value}`} className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-muted/40">
+                      <RadioGroupItem id={`urg-${u.value}`} value={u.value} />
+                      <div>
+                        <div className="text-sm font-medium">{u.label}</div>
+                        {u.multiplier > 1 && (
+                          <div className="text-[11px] text-amber-700 dark:text-amber-300">+{Math.round((u.multiplier - 1) * 100)}% por urgência</div>
+                        )}
+                      </div>
+                    </Label>
+                  ))}
+                </RadioGroup>
+              </section>
+            )}
+
+            {step === 4 && (
+              <section className="space-y-4">
+                <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 text-center">
+                  <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
+                  <div className="font-display text-3xl font-bold text-primary tabular-nums mt-1">
+                    {fmt(result.min)} <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max)}
+                  </div>
+                  <div className="text-[11px] text-muted-foreground mt-1.5">
+                    {result.svc.label} · {city}{bairro ? " — " + bairro : ""} · {result.dur.label} · {result.urg.label}
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex gap-2">
+                  <ShieldCheck className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                  <span><strong>Diagnóstico R$ 90,00:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <Label>Nome *</Label>
+                    <Input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={120} required />
+                  </div>
+                  <div className="space-y-1">
+                    <Label>WhatsApp *</Label>
+                    <Input value={telefone} onChange={(e) => setTelefone(e.target.value)} placeholder="(41) 99999-9999" inputMode="tel" maxLength={20} required />
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                  <Button variant="hero" size="lg" disabled={loading} onClick={() => sendQuiz("whatsapp")} className="flex-1">
+                    {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <MessageCircle className="h-4 w-4 mr-2" />}
+                    Falar no WhatsApp
+                  </Button>
+                  <Button variant="outline" size="lg" disabled={loading} onClick={() => sendQuiz("agendar")} className="flex-1">
+                    <CalendarCheck className="h-4 w-4 mr-2" /> Agendar diagnóstico
+                  </Button>
+                </div>
+
+                <p className="text-[11px] text-muted-foreground text-center">
+                  Ao continuar você concorda com a <Link to="/termos-orcamento" className="underline">política de diagnóstico</Link>.
+                </p>
+              </section>
+            )}
+
+            {step < 4 && (
+              <div className="flex items-center justify-between mt-6 pt-4 border-t">
+                <Button variant="ghost" onClick={prev} disabled={step === 0}>
+                  <ChevronLeft className="h-4 w-4 mr-1" /> Voltar
+                </Button>
+                <Button onClick={next} variant="default">
+                  Avançar <ChevronRight className="h-4 w-4 ml-1" />
+                </Button>
+              </div>
+            )}
+          </Card>
+        </main>
+        <Footer />
+        <WhatsAppFloat />
+      </div>
+    </>
+  );
+};
+
+export default OrcamentoQuiz;
