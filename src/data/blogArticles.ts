@@ -873,6 +873,133 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Que garantia vocês dão?", a: "90 dias na mão de obra (CDC) + garantia da peça do fornecedor. Tudo registrado por escrito no WhatsApp." },
     ],
   },
+  {
+    slug: "casa-container-2-dormitorios-r-76500",
+    title: "Casa container de 2 dormitórios por R$ 76.500: vale a pena em Curitiba?",
+    excerpt:
+      "Caso real de Boituva (SP): 30 m², elétrica, hidráulica, pintura e esquadrias prontas. Como adaptar esse modelo para terrenos em Curitiba e região.",
+    keywords: "casa container, casa container preço, casa container curitiba, custo casa container",
+    category: "Construção",
+    readTime: "7 min",
+    cover: "/blog/casa-container-2-dormitorios.jpg",
+    contentHtml: `
+      <p>Uma casa container de 2 dormitórios e cerca de <strong>30 m²</strong> foi entregue em Boituva (SP) por <strong>R$ 76.500</strong>, já com elétrica, hidráulica, pintura, portas e janelas instaladas. O cliente só precisou ligar água, energia e esgoto. O caso viralizou e levanta a pergunta: <em>esse modelo cabe em Curitiba e região metropolitana?</em></p>
+      <p><img src="/blog/casa-container-2-dormitorios.jpg" alt="Casa container de dois dormitórios em terreno residencial" loading="lazy" width="1024" height="640" /></p>
+      <h2>O que está incluso em uma casa container "pronta para morar"</h2>
+      <ul>
+        <li>Estrutura em container marítimo de 12 m (40 pés HC) ou dois de 6 m (20 pés).</li>
+        <li>Isolamento térmico/acústico (lã de PET ou poliuretano expandido).</li>
+        <li>Revestimento interno em drywall ou OSB com pintura.</li>
+        <li>Elétrica e hidráulica completas, dimensionadas para chuveiro, geladeira e ar-condicionado.</li>
+        <li>Esquadrias de alumínio, portas internas e externas.</li>
+      </ul>
+      <h2>O que NÃO costuma estar no preço base</h2>
+      <ul>
+        <li>Terreno e regularização junto à prefeitura.</li>
+        <li>Fundação (radier ou sapatas) — em torno de R$ 6 mil a R$ 12 mil para 30 m².</li>
+        <li>Transporte e içamento com guindaste no destino (R$ 2 mil a R$ 8 mil em Curitiba conforme distância e acesso).</li>
+        <li>Ligações definitivas: padrão Copel (R$ 1.500–R$ 3.500), poço/cisterna ou ramal de água, fossa séptica.</li>
+      </ul>
+      <h2>Custo real "chave na mão" em Curitiba</h2>
+      <p>Somando container pronto + fundação + transporte + ligações, o investimento realista para algo equivalente em Curitiba/PR fica entre <strong>R$ 95 mil e R$ 130 mil</strong>, sem terreno. Ainda assim é menos da metade de uma alvenaria convencional de 30 m² (R$ 180–R$ 240 mil).</p>
+      <h2>O papel do Mestre dos Serviços</h2>
+      <p>Não fabricamos containers, mas executamos a infraestrutura crítica que define se sua casa container vai funcionar bem: padrão Copel, quadro elétrico dimensionado, hidráulica e esgoto, ar-condicionado split, internet e CFTV. Tudo com garantia escrita e nota fiscal.</p>
+      <h2>Quando o container compensa</h2>
+      <ul>
+        <li>Casa de praia/chácara em São José dos Pinhais, Mandirituba ou Tijucas do Sul.</li>
+        <li>Edícula nos fundos do terreno em bairros como Boqueirão, Pinheirinho ou Cajuru.</li>
+        <li>Escritório/atelier rápido para autônomos.</li>
+        <li>Locação por temporada (Airbnb) com acabamento diferenciado.</li>
+      </ul>
+      <p>Antes de comprar, peça projeto elétrico e hidráulico assinado e exija ART do fornecedor. Para a parte interna em Curitiba, fale com o Mestre dos Serviços pelo WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Casa container precisa de alvará na prefeitura de Curitiba?", a: "Sim. A prefeitura de Curitiba trata casa container como edificação permanente quando fixada no solo. É preciso projeto, ART do responsável técnico e habite-se ao final." },
+      { q: "Vocês instalam elétrica e hidráulica em casa container?", a: "Sim. Fazemos quadro elétrico, padrão Copel, hidráulica completa, ar-condicionado split, internet e CFTV. O container chega pronto e nós ligamos definitivamente." },
+      { q: "Quanto custa a parte de instalação no destino?", a: "Para 30 m², elétrica + hidráulica + padrão Copel + ar-condicionado fica entre R$ 6 mil e R$ 14 mil em Curitiba e região, conforme distância da rede e número de pontos. Orçamento gratuito pelo WhatsApp." },
+    ],
+  },
+  {
+    slug: "casa-container-suspensa-150-mil-parana",
+    title: "Casa container suspensa de R$ 150 mil: como o modelo elevado economiza em terreno irregular",
+    excerpt:
+      "Estrutura sobre estais de aço evita movimentação de terra e libera o solo. Quando faz sentido optar por container suspenso em Curitiba e litoral.",
+    keywords: "casa container suspensa, casa elevada, container parana, casa container chacara",
+    category: "Construção",
+    readTime: "6 min",
+    cover: "/blog/casa-container-suspensa.jpg",
+    contentHtml: `
+      <p>Uma casa container <strong>suspensa</strong> de 60 m² entregue por R$ 150 mil em uma chácara no Paraná chamou atenção pela escolha do modelo elevado: o container fica sobre estais de aço a 2,5 m do solo, eliminando a necessidade de terraplenagem e liberando a área inferior para garagem, depósito ou área coberta.</p>
+      <p><img src="/blog/casa-container-suspensa.jpg" alt="Casa container suspensa sobre estrutura metálica em chácara" loading="lazy" width="1024" height="640" /></p>
+      <h2>Por que elevar o container</h2>
+      <ul>
+        <li><strong>Terreno em declive:</strong> evita corte/aterro e contenções caras.</li>
+        <li><strong>Risco de enchente:</strong> em áreas de várzea ou perto de rios, eleva a casa do nível de inundação.</li>
+        <li><strong>Conforto térmico:</strong> ventilação por baixo do container reduz calor acumulado no piso.</li>
+        <li><strong>Multiuso:</strong> a área inferior vira garagem coberta, lavanderia ou área gourmet sem custo adicional de telhado.</li>
+      </ul>
+      <h2>Pontos de atenção que ninguém comenta</h2>
+      <ul>
+        <li><strong>Escada/rampa de acesso:</strong> precisa de projeto com guarda-corpo (NBR 9077). Custa R$ 4 a R$ 9 mil.</li>
+        <li><strong>Hidráulica e esgoto:</strong> a tubulação ficará exposta — exige isolamento térmico em Curitiba (geadas).</li>
+        <li><strong>Aterramento:</strong> estrutura metálica precisa de aterramento elétrico próprio (haste e cordoalha).</li>
+        <li><strong>Ancoragem:</strong> em PR, projeto deve considerar vento de até 35 m/s. Sem ART de eng. civil, é risco real.</li>
+      </ul>
+      <h2>Quando faz sentido em Curitiba e região</h2>
+      <p>Para chácaras em <strong>Mandirituba, Tijucas do Sul, Piraquara e Quatro Barras</strong>, o modelo elevado costuma sair mais barato que terraplanar. Já em loteamentos urbanos de Curitiba, o radier convencional (no chão) compensa pelo custo da estrutura metálica.</p>
+      <h2>O que entregamos</h2>
+      <p>O Mestre dos Serviços executa a parte elétrica, hidráulica, aterramento, instalação de ar-condicionado split, CFTV e iluminação externa da casa container suspensa. Trabalhamos com NBR 5410, garantia escrita de 90 dias e nota fiscal. Orçamento pelo WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Casa container suspensa precisa de fundação?", a: "Sim. Cada coluna apoia em sapata isolada de concreto armado, dimensionada por engenheiro civil conforme o solo do lote." },
+      { q: "Aguenta ventos fortes do Paraná?", a: "Sim, desde que o projeto siga NBR 6123. As ancoragens precisam de chumbador químico ou parabolt resistentes a tração." },
+      { q: "Como fica a hidráulica em dias de geada?", a: "Toda a tubulação exposta deve ter isolamento térmico (espuma elastomérica de 19 mm). Em casos extremos, rastreamento elétrico para evitar congelamento." },
+    ],
+  },
+  {
+    slug: "steel-frame-60m2-curitiba-2800-m2",
+    title: "Casa de steel frame de 60 m² em 40 a 90 dias por R$ 2.800/m²: vale a pena em Curitiba?",
+    excerpt:
+      "Sistema construtivo industrializado promete obra 4× mais rápida e só 1% de desperdício. Veja prazos reais, custos ocultos e quem deve indicar.",
+    keywords: "steel frame curitiba, casa steel frame preço, construção rápida, casa steel frame 60m2",
+    category: "Construção",
+    readTime: "8 min",
+    cover: "/blog/casa-steel-frame.jpg",
+    contentHtml: `
+      <p>Uma casa em <strong>steel frame</strong> de 60 m² fica pronta entre 40 e 90 dias por cerca de <strong>R$ 2.800 por metro quadrado</strong> instalado, gerando apenas 1% de desperdício de material — contra até 30% da alvenaria tradicional. Mas o preço final esconde detalhes que precisam ser discutidos antes de assinar contrato.</p>
+      <p><img src="/blog/casa-steel-frame.jpg" alt="Construção em steel frame com estrutura metálica e fechamento em OSB" loading="lazy" width="1024" height="640" /></p>
+      <h2>O que é steel frame, em uma frase</h2>
+      <p>Sistema construtivo a seco em que perfis de aço galvanizado leve formam a estrutura da casa, fechada por placas de OSB (madeira) por fora e drywall por dentro, com lã mineral entre elas para isolamento térmico e acústico.</p>
+      <h2>Vantagens reais</h2>
+      <ul>
+        <li><strong>Velocidade:</strong> 60 m² em 40–90 dias úteis (alvenaria leva 6–12 meses).</li>
+        <li><strong>Desperdício mínimo:</strong> ~1% contra ~25% em alvenaria.</li>
+        <li><strong>Isolamento térmico:</strong> 4 a 6× melhor que tijolo de 9 cm.</li>
+        <li><strong>Peso baixo:</strong> fundação mais simples (radier de 12 cm em vez de baldrame).</li>
+      </ul>
+      <h2>Os custos que ninguém coloca no anúncio</h2>
+      <ul>
+        <li><strong>Projeto estrutural:</strong> R$ 80–R$ 150/m² (não está incluído no R$ 2.800).</li>
+        <li><strong>Fundação:</strong> R$ 250–R$ 400/m² em Curitiba (solo argiloso).</li>
+        <li><strong>Acabamento:</strong> revestimento externo (siding, ACM ou textura), louças, metais, piso — R$ 600 a R$ 1.500/m² extra.</li>
+        <li><strong>Aprovação na prefeitura:</strong> ART, RRT, projeto arquitetônico e habite-se.</li>
+      </ul>
+      <p>Custo total realista "chave na mão" em Curitiba: <strong>R$ 4.500 a R$ 6.500/m²</strong>, ainda <em>mais barato e mais rápido</em> que alvenaria, mas longe dos R$ 2.800 de "estrutura instalada".</p>
+      <h2>Onde o steel frame não é boa ideia</h2>
+      <ul>
+        <li>Áreas com infiltração crônica (umidade ascendente arruína o OSB).</li>
+        <li>Locais sem profissional de obra a seco habilitado (qualquer pedreiro NÃO faz steel frame).</li>
+        <li>Quem quer paredes "maciças" para sensação de isolamento ou pendurar carga pesada sem reforço.</li>
+      </ul>
+      <h2>Onde entramos</h2>
+      <p>Casas em steel frame ainda precisam de elétrica, hidráulica, ar-condicionado e CFTV — e isso dentro de paredes leves exige prática para não rasgar OSB sem necessidade. O Mestre dos Serviços já executou instalações em casas de steel frame em Curitiba e Pinhais, com selagem de passantes contra umidade. Orçamento pelo WhatsApp <strong>(41) 99745-2053</strong>.</p>
+    `,
+    faq: [
+      { q: "Steel frame é seguro contra fogo?", a: "Sim. O conjunto OSB + drywall + lã mineral atinge TRRF (tempo de resistência ao fogo) de 30 a 60 minutos, equivalente a alvenaria convencional. Aço estrutural é incombustível." },
+      { q: "Aceita financiamento (Caixa, Minha Casa Minha Vida)?", a: "Sim. Steel frame é normatizado (NBR 15253 e NBR 15575) e aceito pela Caixa em Minha Casa Minha Vida, desde que o projeto tenha DATec do Sinat." },
+      { q: "Posso fazer reforma futura em parede de steel frame?", a: "Sim, mas paredes estruturais não podem ser removidas sem novo cálculo. Pendurar TV ou prateleira pesada exige bucha apropriada (toggle bolt) ou montante reforçado." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
