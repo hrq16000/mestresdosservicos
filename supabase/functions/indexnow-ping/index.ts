@@ -25,8 +25,10 @@ Deno.serve(async (req) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
+    const text = await r.text().catch(() => "");
+    console.log("indexnow response", r.status, text.slice(0, 300));
     return new Response(
-      JSON.stringify({ ok: r.ok, status: r.status, count: urlList.length }),
+      JSON.stringify({ ok: r.ok, status: r.status, count: urlList.length, body: text.slice(0, 300) }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (e) {
