@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SocialProofControl } from "@/components/SocialProofNotifications";
-import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight, ArrowDownWideNarrow, ArrowUpWideNarrow, Download } from "lucide-react";
+import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight, ArrowDownWideNarrow, ArrowUpWideNarrow, Download, Inbox, AlertCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,6 +43,8 @@ const AdminPanel = () => {
   const [periodFilter, setPeriodFilter] = useState<string>("all");
   const [sortDir, setSortDir] = useState<"desc" | "asc">("desc");
   const [page, setPage] = useState(0);
+  const [pendingReviews, setPendingReviews] = useState<number>(0);
+  const [newLeads, setNewLeads] = useState<number>(0);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -110,6 +112,29 @@ const AdminPanel = () => {
     if (isAdmin) loadRecords();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAdmin, serviceFilter, periodFilter, page, sortDir]);
+
+  // Carrega contadores de notificações (avaliações pendentes + leads novos).
+  useEffect(() => {
+    if (!isAdmin) return;
+    const loadCounts = async () => {
+      const [{ count: pr }, { count: nl }] = await Promise.all([
+        supabase
+          .from("construction_reviews")
+          .select("id", { count: "exact", head: true })
+          .eq("is_approved", false)
+          .eq("is_blocked", false),
+        supabase
+          .from("leads")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "new"),
+      ]);
+      setPendingReviews(pr ?? 0);
+      setNewLeads(nl ?? 0);
+    };
+    loadCounts();
+    const interval = setInterval(loadCounts, 30000);
+    return () => clearInterval(interval);
+  }, [isAdmin]);
 
   const handleSearch = () => {
     setPage(0);
@@ -249,6 +274,16 @@ const AdminPanel = () => {
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/solicitacoes"><FileText className="h-4 w-4" /> Solicitações</a>
                 </Button>
+                <Button asChild variant={newLeads > 0 ? "default" : "outline"} size="sm" className="gap-2 relative">
+                  <a href="/admin/leads">
+                    <Inbox className="h-4 w-4" /> Leads
+                    {newLeads > 0 && (
+                      <span className="ml-1 inline-flex items-center justify-center text-[10px] font-bold bg-destructive text-destructive-foreground rounded-full min-w-[1.25rem] h-5 px-1.5">
+                        {newLeads}
+                      </span>
+                    )}
+                  </a>
+                </Button>
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/metricas"><FileText className="h-4 w-4" /> Métricas</a>
                 </Button>
@@ -259,6 +294,28 @@ const AdminPanel = () => {
             </div>
 
             <div className="space-y-6">
+              {(pendingReviews > 0 || newLeads > 0) && (
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 flex items-start gap-3 animate-fade-in">
+                  <Bell className="h-5 w-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <p className="font-semibold text-foreground text-sm">Pendências de moderação</p>
+                    <ul className="text-sm text-muted-foreground mt-1 space-y-0.5">
+                      {pendingReviews > 0 && (
+                        <li>
+                          • <strong className="text-foreground">{pendingReviews}</strong> avaliação(ões) aguardando aprovação —{" "}
+                          <a href="#avaliacoes" className="underline">moderar agora</a>
+                        </li>
+                      )}
+                      {newLeads > 0 && (
+                        <li>
+                          • <strong className="text-foreground">{newLeads}</strong> lead(s) novo(s) sem contato —{" "}
+                          <a href="/admin/leads" className="underline">ver leads</a>
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                </div>
+              )}
               {/* Resumo com gráficos */}
               <TermsStats />
 
@@ -436,10 +493,17 @@ const AdminPanel = () => {
               </div>
 
               {/* Avaliações reais (Reviews / AggregateRating) */}
-              <div className="bg-card border border-border rounded-xl p-6">
+              <div id="avaliacoes" className="bg-card border border-border rounded-xl p-6 scroll-mt-24">
                 <div className="flex items-center gap-2 mb-4">
                   <Star className="h-5 w-5 text-primary" />
-                  <h2 className="text-lg font-semibold text-foreground">Avaliações de clientes</h2>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Avaliações de clientes
+                    {pendingReviews > 0 && (
+                      <span className="ml-2 inline-flex items-center text-[10px] font-bold bg-amber-500 text-white rounded-full px-2 py-0.5">
+                        {pendingReviews} pendente{pendingReviews > 1 ? "s" : ""}
+                      </span>
+                    )}
+                  </h2>
                 </div>
                 <p className="text-xs text-muted-foreground mb-4">
                   Cadastre avaliações reais por categoria e (opcionalmente) por bairro. Elas alimentam

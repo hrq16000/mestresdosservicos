@@ -75,3 +75,15 @@ export const trackCommunity = (extra: Omit<TrackParams, "event"> = {}) =>
 
 export const trackPartner = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "partner_apply_submit", category: "conversion", ...extra });
+
+export const trackLeadSubmit = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "lead_submit", category: "conversion", ...extra });
+
+export const trackBlogSearch = (query: string, results: number) =>
+  trackClick({ event: "blog_search", category: "engagement", label: query.slice(0, 80), value: results });
+
+export const trackBlogFilter = (category: string) =>
+  trackClick({ event: "blog_filter_category", category: "engagement", label: category });
+
+export const trackEstimator = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "tv_estimator_calc", category: "engagement", ...extra });

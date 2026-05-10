@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { CheckCircle2, Phone, Clock, User, MessageCircle, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
 
 const phoneRe = /^[0-9()+\-.\s]{8,20}$/;
 
@@ -36,6 +37,11 @@ interface Props {
   description?: string;
   defaultMessage?: string;
   className?: string;
+  /**
+   * Contexto extra (ex.: sintoma + tamanho da TV vindos do estimador).
+   * Vai junto para o banco e prefill da mensagem do WhatsApp.
+   */
+  contextLines?: string[];
 }
 
 const LeadCaptureForm = ({
@@ -44,6 +50,7 @@ const LeadCaptureForm = ({
   description = "Deixe seu nome, telefone e o melhor horário. Retornamos rápido — sem custo.",
   defaultMessage = "",
   className = "",
+  contextLines = [],
 }: Props) => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -62,11 +69,15 @@ const LeadCaptureForm = ({
       return;
     }
     setLoading(true);
+    const contextBlock = contextLines.length
+      ? "\n\nContexto:\n• " + contextLines.join("\n• ")
+      : "";
+    const fullMessage = (parsed.data.message || "") + contextBlock;
     const { error: dbError } = await supabase.from("leads").insert({
       name: parsed.data.name,
       phone: parsed.data.phone,
       best_time: parsed.data.best_time,
-      message: parsed.data.message || null,
+      message: fullMessage.trim() || null,
       source,
       page_url: typeof window !== "undefined" ? window.location.href.slice(0, 500) : null,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 500) : null,
@@ -76,10 +87,19 @@ const LeadCaptureForm = ({
       setError("Não foi possível enviar agora. Tente o WhatsApp.");
       return;
     }
+    trackLeadSubmit({
+      surface: "lead_form",
+      service: source,
+      label: bestTime,
+    });
     setDone(true);
   };
 
   if (done) {
+    const ctx = contextLines.length ? `\n\nContexto:\n• ${contextLines.join("\n• ")}` : "";
+    const waMsg = `Olá! Acabei de pedir retorno pelo site (${source}). Meu nome é ${name}.${
+      defaultMessage ? `\n${defaultMessage}` : ""
+    }${ctx}`;
     return (
       <Card className={`p-6 text-center ${className}`}>
         <CheckCircle2 className="h-10 w-10 text-secondary mx-auto mb-2" />
@@ -88,11 +108,10 @@ const LeadCaptureForm = ({
           Vamos te ligar em {bestTime.toLowerCase()}. Se preferir adiantar, fale agora pelo WhatsApp.
         </p>
         <a
-          href={`https://wa.me/5541997452053?text=${encodeURIComponent(
-            `Olá! Acabei de pedir retorno pelo site (${source}). Meu nome é ${name}.`,
-          )}`}
+          href={`https://wa.me/5541997452053?text=${encodeURIComponent(waMsg)}`}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackWhatsApp({ surface: "lead_form_done", service: source })}
         >
           <Button variant="whatsapp" size="lg" className="gap-2">
             <MessageCircle className="h-5 w-5" /> Falar no WhatsApp
@@ -106,6 +125,13 @@ const LeadCaptureForm = ({
     <Card className={`p-5 md:p-6 ${className}`}>
       <h3 className="font-display text-xl font-bold text-primary mb-1">{title}</h3>
       <p className="text-sm text-muted-foreground mb-4">{description}</p>
+      {contextLines.length > 0 && (
+        <ul className="mb-4 text-xs text-muted-foreground bg-muted/40 rounded-lg p-3 space-y-1">
+          {contextLines.map((c) => (
+            <li key={c}>• {c}</li>
+          ))}
+        </ul>
+      )}
       <form onSubmit={submit} className="space-y-3" noValidate>
         <div>
           <Label htmlFor="lead-name" className="text-xs uppercase tracking-wide text-muted-foreground">

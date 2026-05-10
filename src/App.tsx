@@ -149,6 +149,7 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 
 // Admin Panel
 import AdminPanel from "./pages/AdminPanel";
+import AdminLeads from "./pages/AdminLeads";
 import SeoPanel from "./pages/admin/SeoPanel";
 import ConversoesPanel from "./pages/admin/ConversoesPanel";
 import ParceirosPanel from "./pages/admin/ParceirosPanel";
@@ -421,6 +422,7 @@ const App = () => (
             
             {/* Admin Panel */}
             <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/admin/leads" element={<AdminLeads />} />
             <Route path="/admin/seo" element={<SeoPanel />} />
             <Route path="/admin/conversoes" element={<ConversoesPanel />} />
             <Route path="/admin/parceiros" element={<ParceirosPanel />} />
