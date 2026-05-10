@@ -28,6 +28,22 @@ const NeighborhoodPageTemplate = ({
 
   const whatsappMessage = encodeURIComponent(`Olá! Preciso de um serviço no bairro ${neighborhood}, ${city}.`);
 
+  const slugify = (s: string) =>
+    s.toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/(^-|-$)/g, "");
+
+  const nearbyByCity: Record<string, string[]> = {
+    curitiba: ["Batel", "Água Verde", "Centro", "Portão", "Boa Vista", "Cajuru", "Santa Felicidade", "Xaxim"],
+    "sao-jose-dos-pinhais": ["Centro", "Afonso Pena", "Guatupê", "Cidade Jardim", "Cruzeiro", "Pedro Moro"],
+    colombo: ["Centro", "Maracanã", "Atuba", "Roça Grande", "Osasco", "Palmital"],
+    pinhais: ["Centro", "Vargem Grande", "Weissópolis", "Emiliano Perneta", "Estância Pinhais"],
+    araucaria: ["Centro", "Chapada", "Iguaçu", "Costeira", "Thomaz Coelho"],
+    "campo-largo": ["Centro", "Ferraria", "Rondinha", "São Silvestre", "Jardim Bom Pastor"],
+  };
+  const nearby = (nearbyByCity[citySlug] || []).filter((b) => b !== neighborhood).slice(0, 6);
+
   return (
     <div className="min-h-screen flex flex-col">
       <LocalBusinessSchema
@@ -115,20 +131,60 @@ const NeighborhoodPageTemplate = ({
         {/* Services */}
         <section className="py-16 bg-background">
           <div className="container">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
-              Serviços no {neighborhood}
+            <h2 id="servicos-no-bairro" className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+              Serviços no bairro {neighborhood}
             </h2>
+            <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+              Conheça os serviços que <strong>atendemos no {neighborhood}</strong>, em {city}: clique e veja preços, prazos e como solicitar.
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
               {services.map((service) => (
                 <Link
                   key={service.href}
                   to={service.href}
+                  title={`${service.title} no ${neighborhood}, ${city}`}
                   className="flex flex-col items-center gap-3 bg-muted/50 rounded-xl p-6 border border-border/50 hover:border-secondary/50 hover:shadow-card transition-all"
                 >
                   <service.icon className="h-8 w-8 text-primary" />
-                  <span className="font-medium text-foreground text-center">{service.title}</span>
+                  <span className="font-medium text-foreground text-center">
+                    {service.title} no {neighborhood}
+                  </span>
                 </Link>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Atendemos este bairro */}
+        <section id="atendemos-este-bairro" className="py-16 bg-background border-t border-border/40">
+          <div className="container">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-4">
+                Atendemos este bairro: {neighborhood}, {city}
+              </h2>
+              <p className="text-center text-muted-foreground mb-8">
+                Cobrimos todas as ruas do {neighborhood} e bairros vizinhos em {city}. Veja outras regiões com atendimento rápido:
+              </p>
+              {nearby.length > 0 && (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                  {nearby.map((b) => (
+                    <Link
+                      key={b}
+                      to={`/bairro/${slugify(b)}-${citySlug}`}
+                      title={`Marido de aluguel no ${b}, ${city}`}
+                      className="flex items-center gap-2 bg-card rounded-xl p-4 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
+                    >
+                      <MapPin className="h-4 w-4 text-secondary flex-shrink-0" />
+                      <span className="text-foreground text-sm">Marido de aluguel no {b}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+              <div className="mt-8 text-center">
+                <Link to={`/${citySlug}`} className="text-primary hover:underline font-medium">
+                  Ver todos os bairros atendidos em {city} →
+                </Link>
+              </div>
             </div>
           </div>
         </section>
