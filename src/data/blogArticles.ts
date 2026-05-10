@@ -636,6 +636,93 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Quanto custa a visita técnica de redes do Mestre dos Serviços?", a: "A visita técnica para diagnóstico, configuração do roteador e medição de sinal começa em R$ 99,99 (até 30 min). Instalação de mesh ou repetidor é orçada após visita, conforme o número de pontos." },
     ],
   },
+  {
+    slug: "tcl-roku-tvs-bricadas-atualizacao-software-tem-conserto",
+    title: "TVs TCL e Roku 'mortas' por atualização: tem conserto sim — e vale a pena",
+    excerpt:
+      "Ação coletiva nos EUA acusa Roku e TCL de inutilizar TVs com firmware mal testado. No Brasil o defeito é o mesmo: tela preta, reboot infinito, não liga. O reparo existe, custa mais de R$ 1.500 e nós fazemos.",
+    keywords: "tcl tv não liga, roku reboot infinito, tv bricada atualização, conserto tv tcl curitiba, tv parou depois da atualização",
+    category: "Eletrônicos",
+    readTime: "8 min",
+    contentHtml: `
+      <p>Em maio de 2026 uma <strong>ação coletiva federal na Califórnia</strong> acusou a Roku e a TCL de <strong>inutilizar televisores inteligentes por meio de atualizações de software mal executadas</strong>. Os modelos atingidos incluem Roku Select Series, Roku Plus Series e as séries 3, 4, 5 e 6 da TCL — exatamente as escolhas mais comuns de quem busca TV de bom preço para substituir a TV a cabo. <em>(Fonte: Hardware.com.br, 04/05/2026.)</em></p>
+      <p>O defeito é cruel: a TV recebe a atualização durante a madrugada, reinicia… e nunca mais volta. Tela preta, ciclo infinito de boot ("logo TCL → preto → logo TCL"), ou simplesmente não liga. O aparelho que custou R$ 2.500 a R$ 5.000 vira <strong>peso de papel</strong> em 1 ou 2 anos de uso.</p>
+      <h2>Aqui em Curitiba o cenário é o mesmo</h2>
+      <p>Recebemos toda semana TVs TCL, Roku, Philco, Multilaser, AOC e até modelos de marca grande (Samsung, LG, Sony) com sintomas idênticos:</p>
+      <ul>
+        <li><strong>Reboot infinito</strong> após atualização (loop no logo da marca).</li>
+        <li><strong>Tela preta com som</strong> (a TV "liga" mas não dá imagem).</li>
+        <li><strong>Não liga</strong> — só LED vermelho aceso ou piscando.</li>
+        <li><strong>Travamento no app</strong> (Netflix, YouTube, Globoplay) que derruba o sistema todo.</li>
+        <li>Firmware corrompido que <strong>impede o factory reset</strong> pelo menu.</li>
+      </ul>
+      <h2>A maioria das TVs de hoje é fabricada para durar 1 a 3 anos</h2>
+      <p>Não é teoria conspiratória — é projeto industrial. A indústria chama isso de <strong>obsolescência programada</strong>, e em TVs Smart ela aparece de quatro formas:</p>
+      <ol>
+        <li><strong>Capacitores eletrolíticos baratos</strong> (geralmente CapXon, Su'scon) que ressecam em 2 a 3 anos com o calor da fonte.</li>
+        <li><strong>Memória eMMC subdimensionada</strong> (4 GB ou 8 GB) que satura com atualizações de firmware e apps — e o controlador morre por excesso de ciclos de escrita.</li>
+        <li><strong>Backlight de LED com vida útil curta</strong> (15.000 a 25.000 horas em painéis baratos vs 50.000 h em painéis profissionais).</li>
+        <li><strong>Suporte de software descontinuado</strong> em 2 anos — apps param de abrir e a TV "vira lixo digital" mesmo com hardware funcionando.</li>
+      </ol>
+      <p>Resultado: a vida útil real das TVs Smart populares hoje é de <strong>1 a 3 anos</strong>. As de marca premium chegam a 5–7 anos. Comparativo cruel: uma TV de tubo Philips de 1998 ainda liga e funciona; uma Smart TV de 2023 já está obsoleta.</p>
+      <h2>Tem conserto, sim. E custa mais de R$ 1.500.</h2>
+      <p>Para os defeitos descritos acima existem três caminhos técnicos — todos viáveis em bancada profissional:</p>
+      <h3>1. Reflash de firmware via UART/USB (TVs bricadas por atualização)</h3>
+      <p>Conectamos um programador direto na placa principal (TSOP/eMMC), fazemos backup do EEPROM, reescrevemos a imagem de firmware oficial baixada do servidor da fabricante (ou de banco técnico) e regravamos. Resolve a maioria dos casos Roku/TCL travados em loop. <strong>Custo: R$ 800 a R$ 1.800</strong>.</p>
+      <h3>2. Substituição da memória eMMC corrompida</h3>
+      <p>Quando a memória de armazenamento literalmente queimou, fazemos a <strong>troca do chip eMMC</strong> com estação BGA, microscópio e regravação completa do firmware. <strong>Custo: R$ 1.500 a R$ 2.800</strong> (eMMC + mão de obra).</p>
+      <h3>3. Reparo da fonte e troca de capacitores</h3>
+      <p>Para TVs que não ligam (LED apagado ou piscando), 80% dos casos são capacitores estufados na fonte. Trocamos por capacitores Rubycon/Nichicon de longa vida e a TV volta a durar mais 5 anos. <strong>Custo: R$ 350 a R$ 750</strong>.</p>
+      <h3>4. Troca da placa principal (último recurso)</h3>
+      <p>Se a placa principal queimou (raio, surto, líquido), a substituição completa custa <strong>R$ 1.200 a R$ 3.500</strong>, dependendo do modelo. Para TVs acima de 55", quase sempre vale a pena.</p>
+      <h2>Vale a pena consertar uma TV de R$ 3.000 pagando R$ 1.500 no reparo?</h2>
+      <p><strong>Vale na maioria dos casos</strong> — e a conta é simples:</p>
+      <ul>
+        <li>TV nova equivalente (55" 4K com Google TV/Roku) hoje sai por <strong>R$ 2.800 a R$ 4.500</strong>.</li>
+        <li>Reparo médio em bancada: <strong>R$ 800 a R$ 1.800</strong>.</li>
+        <li>Economia direta: <strong>R$ 1.000 a R$ 2.700</strong>.</li>
+        <li>Bônus ambiental: você não joga 12 kg de eletrônico no lixo (e não financia mais um ciclo de obsolescência programada).</li>
+      </ul>
+      <p>Não vale a pena consertar quando: a TV tem <strong>menos de 32"</strong> e o reparo passa de R$ 600, ou quando o painel LCD/LED está trincado (a tela representa 70% do custo de uma TV nova — orçamos honestamente antes de você gastar à toa).</p>
+      <h2>Como é o atendimento no Mestre dos Serviços</h2>
+      <ol>
+        <li><strong>Coleta em domicílio</strong> em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo: R$ 90 com diagnóstico.</li>
+        <li>Diagnóstico completo em até 48h: testamos fonte, T-CON, placa principal, eMMC e backlight.</li>
+        <li>Orçamento <strong>pré-aprovado por escrito</strong> no WhatsApp — só compramos peça depois do seu OK (CDC).</li>
+        <li>Reparo em bancada com estação BGA, microscópio e fonte ajustável.</li>
+        <li>Garantia de <strong>90 dias na mão de obra</strong> + garantia da peça do fornecedor.</li>
+      </ol>
+      <h2>E os direitos do consumidor?</h2>
+      <p>Pelo <a href="/termos-orcamento-pre-aprovado">Código de Defesa do Consumidor (art. 26)</a>, você tem direito a reclamar de <strong>vício oculto</strong> em até 90 dias <em>depois de descoberto</em> — e o defeito da TV TCL/Roku que "morre" após atualização caracteriza vício do produto. Vale a pena abrir reclamação na <a href="https://www.consumidor.gov.br" target="_blank" rel="noopener">Consumidor.gov.br</a> e no Procon-PR antes de pagar reparo do próprio bolso. Se a fabricante negar, mandamos a TV para conserto independente e você ainda pode pleitear o ressarcimento na Justiça do Consumidor (Juizado Especial, sem advogado até 20 salários mínimos).</p>
+      <p><strong>Nós fazemos esse reparo em Curitiba.</strong> Mande seu modelo de TV e o defeito pelo WhatsApp <a href="https://wa.me/5541997452053">(41) 99745-2053</a> — em até 30 minutos te respondemos com previsão técnica e faixa de preço.</p>
+    `,
+    faq: [
+      {
+        q: "Minha TV TCL/Roku ficou em loop infinito depois da atualização. Tem conserto?",
+        a: "Tem. O procedimento é o reflash de firmware via UART ou regravação direta do chip eMMC. Resolve em 80% dos casos. Custo entre R$ 800 e R$ 1.800 conforme o modelo.",
+      },
+      {
+        q: "Quanto custa consertar uma TV Smart que não liga em Curitiba?",
+        a: "Coleta + diagnóstico: R$ 90,00 (sem compromisso). Reparo de fonte com troca de capacitores: R$ 350 a R$ 750. Reflash de firmware: R$ 800 a R$ 1.800. Troca de eMMC: R$ 1.500 a R$ 2.800. Troca de placa principal: R$ 1.200 a R$ 3.500. Sempre orçado por escrito antes da compra de peça.",
+      },
+      {
+        q: "Vale a pena gastar R$ 1.500 no conserto se uma TV nova custa R$ 3.000?",
+        a: "Na maioria dos casos vale, sim. Você economiza de R$ 1.000 a R$ 2.700, mantém a TV que já conhece e evita descartar 12 kg de eletrônico. Só não vale para TVs abaixo de 32\\\" ou com painel LCD trincado — e nesses casos te avisamos honestamente antes de qualquer gasto.",
+      },
+      {
+        q: "É verdade que as TVs Smart de hoje só duram 1 a 3 anos?",
+        a: "Sim, em média. As populares (TCL, Roku, Philco, Multilaser, AOC) usam capacitores baratos, memória eMMC subdimensionada e backlight de vida curta. As premium (Samsung, LG OLED, Sony) chegam a 5–7 anos. É obsolescência programada — tanto de hardware quanto de software.",
+      },
+      {
+        q: "Vocês consertam TV em domicílio ou só na bancada?",
+        a: "Reparos eletrônicos são feitos em bancada com microscópio, estação BGA e fonte ajustável — exige equipamento que não cabe na sua casa. Fazemos coleta em domicílio em Curitiba e região metropolitana por R$ 90 (com diagnóstico) e devolvemos com tudo testado e garantia escrita.",
+      },
+      {
+        q: "Qual a garantia do conserto?",
+        a: "90 dias na mão de obra (Código de Defesa do Consumidor) + garantia da peça do fornecedor (geralmente 90 dias). Tudo registrado por escrito no WhatsApp.",
+      },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
