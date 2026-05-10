@@ -723,6 +723,156 @@ export const ARTICLES: BlogArticle[] = [
       },
     ],
   },
+  {
+    slug: "tv-nao-liga-led-vermelho-piscando-conserto-curitiba",
+    title: "TV não liga: o que significa o LED vermelho piscando — e quanto custa o conserto",
+    excerpt:
+      "TV apertou o botão e nada? LED apagado, piscando ou aceso fixo cada um significa um defeito diferente. Veja o diagnóstico, faixas de preço (até mais de R$ 1.500) e quando vale a pena consertar.",
+    keywords: "tv não liga, led vermelho piscando, conserto tv curitiba, fonte de tv queimada, capacitor estufado",
+    category: "Eletrônicos",
+    readTime: "7 min",
+    contentHtml: `
+      <p>Você aperta o botão, a TV emite um clique e... nada. Tela preta. Antes de jogar fora ou comprar uma nova, observe o <strong>LED de standby</strong>: a luzinha vermelha (ou branca) na frente da TV é o primeiro sinal de diagnóstico, e cada padrão indica um defeito diferente.</p>
+      <h2>1. LED apagado (TV totalmente "morta")</h2>
+      <p><strong>Diagnóstico provável:</strong> fonte queimada, capacitor estufado ou cabo de força com mau contato.</p>
+      <p><strong>Faixa de reparo:</strong> R$ 350 a R$ 750 (substituição de capacitores Rubycon/Nichicon e refazer soldas frias). Em 80% dos casos é isso.</p>
+      <p><strong>Antes de chamar técnico:</strong> teste o cabo em outra tomada e teste outro cabo de força (em TVs com cabo destacável).</p>
+      <h2>2. LED vermelho aceso fixo, mas TV não liga</h2>
+      <p><strong>Diagnóstico provável:</strong> placa principal travada, controle remoto com defeito (sensor IR), ou comando de power do botão físico oxidado.</p>
+      <p><strong>Faixa de reparo:</strong> R$ 250 a R$ 1.200 conforme o defeito. Reset por desligar da tomada por 5 minutos resolve uns 20% dos casos.</p>
+      <h2>3. LED vermelho piscando (códigos de erro)</h2>
+      <p>Esse é o mais técnico: o número de piscadas é um <strong>código de erro</strong> da fabricante.</p>
+      <ul>
+        <li><strong>2 piscadas:</strong> falha na fonte (PSU).</li>
+        <li><strong>4 piscadas:</strong> falha no inversor / backlight.</li>
+        <li><strong>6 piscadas:</strong> falha no T-CON (controlador do painel).</li>
+        <li><strong>10+ piscadas:</strong> falha na placa principal (main board).</li>
+      </ul>
+      <p><strong>Faixa de reparo:</strong> R$ 550 a R$ 2.200 conforme o módulo afetado. T-CON e backlight em TVs grandes (55"+) facilmente passam de R$ 1.500.</p>
+      <h2>4. Liga, faz "pop" e desliga (proteção)</h2>
+      <p><strong>Diagnóstico provável:</strong> curto na fonte ou no inversor. A TV detecta sobrecorrente e se protege.</p>
+      <p><strong>Faixa de reparo:</strong> R$ 450 a R$ 1.800. <strong>NÃO insista em ligar</strong> — você pode queimar a placa principal junto.</p>
+      <h2>Quando o reparo passa de R$ 1.500 — vale a pena?</h2>
+      <p>Vale na maioria dos casos. Faça a conta:</p>
+      <ul>
+        <li>TV nova 55" 4K hoje: <strong>R$ 2.800 a R$ 4.500</strong>.</li>
+        <li>Reparo de placa principal ou backlight: <strong>R$ 1.500 a R$ 2.500</strong>.</li>
+        <li>Economia: <strong>R$ 1.000 a R$ 2.700</strong> + 12 kg de eletrônico fora do lixo.</li>
+      </ul>
+      <p>Não vale a pena se: a TV é menor que 32" (o reparo aproxima do preço da nova) ou se o painel LCD está trincado (painel é 70% do custo de uma TV nova).</p>
+      <h2>Como é o atendimento</h2>
+      <p>O Mestre dos Serviços faz <strong>coleta + diagnóstico + orçamento por R$ 90</strong> (sem compromisso, abatido se aprovar) em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. Reparo em bancada com microscópio e fonte ajustável. Garantia de 90 dias por escrito (CDC). Use nosso <a href="/conserto-tv">estimador de custo</a> para uma faixa rápida.</p>
+    `,
+    faq: [
+      { q: "TV não liga e o LED está apagado. O que pode ser?", a: "Na maioria dos casos é fonte queimada ou capacitor estufado. Reparo entre R$ 350 e R$ 750 com troca de capacitores Rubycon/Nichicon de longa vida." },
+      { q: "O LED da minha TV pisca várias vezes. O que significa?", a: "É código de erro. 2 piscadas = fonte, 4 = backlight, 6 = T-CON, 10+ = placa principal. O reparo varia de R$ 550 a R$ 2.200 conforme o módulo afetado." },
+      { q: "Vale a pena gastar R$ 1.800 no conserto se a TV é de 2022?", a: "Vale, sim. TV nova equivalente custa R$ 3.000 a R$ 4.500 hoje. Você economiza pelo menos R$ 1.200 e mantém a TV que conhece, com garantia de 90 dias." },
+      { q: "Quanto custa o diagnóstico em Curitiba?", a: "R$ 90,00 com coleta em domicílio, sem compromisso. O valor é abatido na entrada se você aprovar o reparo." },
+      { q: "Quanto tempo demora?", a: "Reparo de fonte: 3 a 5 dias úteis. Troca de placa principal ou backlight: 7 a 20 dias úteis, conforme disponibilidade da peça." },
+    ],
+  },
+  {
+    slug: "tv-tela-preta-com-som-backlight-tcon-conserto",
+    title: "TV com tela preta mas com som: backlight queimado ou T-CON? Quanto custa o conserto",
+    excerpt:
+      "Se você ouve o som da TV mas a tela está totalmente preta, o defeito é eletrônico — e tem conserto. Veja como diferenciar backlight de T-CON, faixas de R$ 600 a R$ 2.200 e quando vale a pena.",
+    keywords: "tv tela preta com som, backlight queimado tv, conserto tcon, conserto led tv curitiba",
+    category: "Eletrônicos",
+    readTime: "7 min",
+    contentHtml: `
+      <p>É um dos defeitos mais clássicos: você liga a TV, escuta o som da abertura da Netflix ou do canal, mas a <strong>tela fica completamente preta</strong>. A boa notícia é que, na esmagadora maioria dos casos, o painel LCD está intacto — quem queimou foi a iluminação por trás (backlight) ou o controlador da imagem (T-CON).</p>
+      <h2>Como confirmar em casa antes de chamar o técnico</h2>
+      <p>Faça este teste com lanterna do celular:</p>
+      <ol>
+        <li>Ligue a TV em uma fonte de imagem (Netflix, canal aberto, console).</li>
+        <li>Apague a luz do ambiente.</li>
+        <li>Aproxime a lanterna do celular bem perto da tela e mova devagar.</li>
+        <li>Se aparecer uma "sombra" da imagem real (pessoas, logos, texto), <strong>é backlight queimado</strong>. Se não aparecer absolutamente nada, é T-CON ou placa principal.</li>
+      </ol>
+      <h2>O que é o backlight</h2>
+      <p>São fileiras de LEDs por trás do painel LCD que iluminam a imagem. Em TVs baratas (TCL, Roku, Philco, Multilaser, AOC) os LEDs queimam em 1 a 3 anos por superaquecimento ou pico de tensão. Em TVs de marca premium (Samsung, LG, Sony) duram 5 a 7 anos.</p>
+      <h3>Reparo do backlight</h3>
+      <ul>
+        <li>Diagnóstico em bancada (separar painel da carcaça): R$ 90 (coleta).</li>
+        <li>Substituição das barras de LED + difusor: <strong>R$ 650 a R$ 1.900</strong>.</li>
+        <li>Em TVs 55"+ frequentemente passa de <strong>R$ 1.500</strong>.</li>
+        <li>Garantia: 90 dias.</li>
+      </ul>
+      <h2>O que é o T-CON</h2>
+      <p>É a placa pequena coladada na parte de trás do painel, responsável por receber o sinal da placa principal e "desenhar" a imagem nos pixels. Quando queima, a TV fica preta total (mesmo com lanterna você não vê sombra) ou aparece <strong>imagem com cores invertidas, congelada ou com faixas brancas</strong>.</p>
+      <h3>Reparo do T-CON</h3>
+      <ul>
+        <li>Substituição da placa T-CON: <strong>R$ 550 a R$ 1.200</strong>.</li>
+        <li>Em TVs grandes (65"+), até <strong>R$ 1.800</strong>.</li>
+        <li>Garantia: 90 dias.</li>
+      </ul>
+      <h2>E se for placa principal queimada?</h2>
+      <p>Se nem som nem imagem aparecem, a falha pode estar na main board. Custo: <strong>R$ 1.200 a R$ 3.500</strong> conforme modelo. Vale a pena para TVs acima de 50" com menos de 5 anos.</p>
+      <h2>Quando NÃO vale o reparo</h2>
+      <ul>
+        <li>Painel LCD trincado (representa 70% do preço de uma TV nova).</li>
+        <li>TVs menores que 32" com reparo > R$ 600.</li>
+        <li>TVs muito antigas (10+ anos) com peças descontinuadas.</li>
+      </ul>
+      <p>Em todos os casos avisamos honestamente <strong>antes</strong> de qualquer compra de peça — orçamento sempre por escrito (CDC).</p>
+      <h2>Onde fazemos o conserto</h2>
+      <p>Coleta + diagnóstico em <strong>Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo por R$ 90</strong> (sem compromisso). Reparo em bancada com fonte ajustável, microscópio e estação BGA. Use o <a href="/conserto-tv-tcl-roku">estimador de custo no site</a> para uma faixa rápida e fale com a gente no WhatsApp.</p>
+    `,
+    faq: [
+      { q: "Como saber se a tela preta da TV é backlight ou T-CON?", a: "Use a lanterna do celular bem perto da tela com a TV ligada e luz apagada. Se aparecer sombra da imagem, é backlight queimado. Se não aparecer nada, é T-CON ou placa principal." },
+      { q: "Quanto custa trocar o backlight de uma TV 55\\\"?", a: "Entre R$ 1.100 e R$ 1.900 — inclui as barras de LED, difusor, mão de obra de bancada e garantia de 90 dias. Para TVs 65\\\"+ pode passar de R$ 2.000." },
+      { q: "E o T-CON, quanto custa?", a: "Entre R$ 550 e R$ 1.200 na maioria dos modelos. Em TVs grandes (65\\\"+) até R$ 1.800, com garantia de 90 dias." },
+      { q: "Vale a pena consertar minha TV de 50\\\" se sair R$ 1.500?", a: "Vale. Uma TV nova de 50\\\" 4K equivalente custa R$ 2.500 a R$ 3.500. Você economiza pelo menos R$ 1.000 e mantém o aparelho que já está integrado à sua casa." },
+      { q: "Vocês dão garantia escrita?", a: "Sim. 90 dias na mão de obra (CDC) + garantia da peça do fornecedor. Tudo registrado por WhatsApp." },
+    ],
+  },
+  {
+    slug: "tv-loop-reboot-reinicia-sozinha-firmware-emmc",
+    title: "TV reinicia em loop infinito (loop de reboot): firmware corrompido ou eMMC queimado",
+    excerpt:
+      "Smart TV liga, mostra o logo, dá tela preta e volta para o logo — sem parar. É loop de reboot. Veja por que acontece (atualização mal feita, eMMC saturado), faixas de R$ 800 a R$ 2.800 e como reparar.",
+    keywords: "tv loop reboot, tv reinicia sozinha, firmware tv corrompido, troca emmc tv, conserto smart tv curitiba",
+    category: "Eletrônicos",
+    readTime: "8 min",
+    contentHtml: `
+      <p>O sintoma é inconfundível: a TV liga, aparece o logo da marca (TCL, Roku, Samsung, LG…), a tela fica preta por uns segundos, volta o logo… e isso se repete <strong>indefinidamente</strong>. É o famoso <strong>loop de reboot</strong> — e tem conserto.</p>
+      <h2>Por que acontece o loop de reboot?</h2>
+      <h3>1. Atualização de firmware mal aplicada</h3>
+      <p>A causa mais comum em 2025–2026, especialmente em TVs TCL e Roku. A atualização baixa de madrugada, é interrompida (queda de luz, oscilação) ou simplesmente foi liberada com bug pela fabricante. O sistema operacional fica corrompido e a TV não consegue terminar o boot.</p>
+      <h3>2. Memória eMMC saturada ou queimada</h3>
+      <p>A memória de armazenamento (eMMC, geralmente de 4 ou 8 GB nas TVs populares) suporta um número limitado de ciclos de escrita. Atualizações de firmware + cache de apps (YouTube, Netflix) saturam o chip em 2–3 anos, e ele começa a apresentar setores ruins. Quando isso impede o boot, é loop infinito.</p>
+      <h3>3. App da loja "matando" o sistema</h3>
+      <p>Em alguns casos um app específico (Netflix, Globoplay, YouTube) tenta abrir no boot, trava o sistema todo e força o reinício. Soluciona com factory reset — se conseguir entrar no menu.</p>
+      <h2>O que tentar antes de chamar o técnico</h2>
+      <ol>
+        <li><strong>Hard reset elétrico:</strong> desligue a TV da tomada, segure o botão power físico por 30 segundos, espere 5 minutos e religue.</li>
+        <li><strong>Modo recovery:</strong> em algumas Roku/TCL, segurando o botão "Reset" por 20 segundos com a TV ligada entra no modo de recuperação.</li>
+        <li><strong>Atualização via USB:</strong> baixe o firmware oficial no site da fabricante, copie para um pendrive FAT32 e siga o procedimento do manual. <em>Cuidado:</em> firmware errado pode "bricar" de vez.</li>
+      </ol>
+      <h2>Reparo profissional — faixas de preço</h2>
+      <h3>Reflash de firmware via UART</h3>
+      <p>Conectamos um programador direto na placa principal, regravamos a imagem de firmware oficial baixada do servidor da fabricante (ou do banco técnico) e validamos. Resolve em 80% dos casos de loop por atualização.</p>
+      <p><strong>Custo: R$ 800 a R$ 1.800</strong> conforme modelo e tamanho. Em TVs 55"+ frequentemente passa de <strong>R$ 1.500</strong>.</p>
+      <h3>Troca do chip eMMC</h3>
+      <p>Quando a memória queimou de vez, fazemos a substituição do chip com estação BGA, microscópio e regravação completa do firmware.</p>
+      <p><strong>Custo: R$ 1.500 a R$ 2.800.</strong> É o reparo mais técnico e o mais durável — uma TV com eMMC novo volta a durar 5+ anos.</p>
+      <h3>Substituição da placa principal</h3>
+      <p>Quando o reflash e a troca de eMMC não compensam (placa multi-falha), substituímos a main board completa.</p>
+      <p><strong>Custo: R$ 1.200 a R$ 3.500.</strong></p>
+      <h2>Vale a pena pagar R$ 1.800 no reparo?</h2>
+      <p>Vale na maioria dos casos. TV nova equivalente (55" 4K com Smart) custa R$ 2.800 a R$ 4.500. Reparo em <strong>R$ 1.500–1.800</strong> = economia direta de R$ 1.000 a R$ 2.700, mantém a TV que já conhece e evita descartar 12 kg de eletrônico.</p>
+      <p>Não vale para TVs menores que 32" ou para TVs com mais de 8 anos de uso (peças descontinuadas).</p>
+      <h2>Como contratamos o serviço</h2>
+      <p>Coleta em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo por <strong>R$ 90 (com diagnóstico)</strong>. Orçamento por escrito no WhatsApp antes de qualquer compra de peça. Garantia de 90 dias na mão de obra (CDC). Veja a página dedicada de <a href="/conserto-tv-tcl-roku">conserto de TV TCL e Roku</a> com estimador de custo no site.</p>
+    `,
+    faq: [
+      { q: "Por que minha Smart TV ficou em loop depois da atualização?", a: "A atualização foi interrompida (queda de luz) ou veio com bug da fabricante. O firmware ficou corrompido e a TV não consegue concluir o boot. Reflash via UART resolve em 80% dos casos por R$ 800 a R$ 1.800." },
+      { q: "O que é o chip eMMC da TV?", a: "É a memória de armazenamento onde fica o sistema operacional e os apps. Em TVs populares tem só 4 ou 8 GB e suporta um número limitado de escritas. Quando satura ou queima, a TV não dá boot. Troca custa R$ 1.500 a R$ 2.800." },
+      { q: "Posso fazer o reflash sozinho em casa?", a: "Em alguns modelos sim, via USB e firmware oficial. Mas firmware errado bricka de vez a TV. Para TCL/Roku/Multilaser recomendamos bancada profissional — o erro é caro." },
+      { q: "Quanto tempo demora o reparo de loop de reboot?", a: "Reflash: 3 a 7 dias úteis. Troca de eMMC: 7 a 20 dias úteis, conforme disponibilidade do chip. Sempre informamos prazo real após diagnóstico." },
+      { q: "Que garantia vocês dão?", a: "90 dias na mão de obra (CDC) + garantia da peça do fornecedor. Tudo registrado por escrito no WhatsApp." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
