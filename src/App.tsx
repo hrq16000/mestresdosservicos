@@ -149,6 +149,7 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 
 // Admin Panel
 import AdminPanel from "./pages/AdminPanel";
+import AdminLeads from "./pages/AdminLeads";
 import SeoPanel from "./pages/admin/SeoPanel";
 import ConversoesPanel from "./pages/admin/ConversoesPanel";
 import ParceirosPanel from "./pages/admin/ParceirosPanel";
