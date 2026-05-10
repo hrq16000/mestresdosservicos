@@ -17,6 +17,37 @@ export type VitalRecord = {
 
 const KEY = "mds_vitals";
 const MAX = 500;
+const SESSION_KEY = "mds_vitals_session";
+
+function getSessionId(): string {
+  try {
+    let id = sessionStorage.getItem(SESSION_KEY);
+    if (!id) {
+      id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+      sessionStorage.setItem(SESSION_KEY, id);
+    }
+    return id;
+  } catch {
+    return "anon";
+  }
+}
+
+// Envia para Supabase de forma assíncrona (não bloqueia render).
+async function sendToSupabase(rec: VitalRecord) {
+  try {
+    const { supabase } = await import("@/integrations/supabase/client");
+    await supabase.from("web_vitals").insert({
+      route: rec.route.slice(0, 300),
+      metric: rec.metric,
+      value: rec.value,
+      rating: rec.rating,
+      session_id: getSessionId(),
+      user_agent: navigator.userAgent.slice(0, 300),
+    });
+  } catch {
+    /* noop — falha de rede não pode quebrar UX */
+  }
+}
 
 const LCP_NI = 2500;
 const LCP_POOR = 4000;
@@ -42,6 +73,8 @@ function persist(rec: VitalRecord) {
     // eslint-disable-next-line no-console
     console.warn(`[web-vitals] ${rec.metric} ${rec.value.toFixed(3)} (${rec.rating}) em ${rec.route}`);
   }
+  // Persistência remota (best-effort).
+  void sendToSupabase(rec);
 }
 
 export function getVitals(): VitalRecord[] {
