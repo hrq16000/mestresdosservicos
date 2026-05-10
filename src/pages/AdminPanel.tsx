@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SocialProofControl } from "@/components/SocialProofNotifications";
-import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight, ArrowDownWideNarrow, ArrowUpWideNarrow, Download } from "lucide-react";
+import { Settings, Bell, Info, FileText, LogOut, Loader2, RefreshCw, Search, ShieldAlert, ChevronLeft, ChevronRight, ArrowDownWideNarrow, ArrowUpWideNarrow, Download, Inbox, AlertCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,6 +43,8 @@ const AdminPanel = () => {
   const [periodFilter, setPeriodFilter] = useState<string>("all");
   const [sortDir, setSortDir] = useState<"desc" | "asc">("desc");
   const [page, setPage] = useState(0);
+  const [pendingReviews, setPendingReviews] = useState<number>(0);
+  const [newLeads, setNewLeads] = useState<number>(0);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -110,6 +112,29 @@ const AdminPanel = () => {
     if (isAdmin) loadRecords();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAdmin, serviceFilter, periodFilter, page, sortDir]);
+
+  // Carrega contadores de notificações (avaliações pendentes + leads novos).
+  useEffect(() => {
+    if (!isAdmin) return;
+    const loadCounts = async () => {
+      const [{ count: pr }, { count: nl }] = await Promise.all([
+        supabase
+          .from("construction_reviews")
+          .select("id", { count: "exact", head: true })
+          .eq("is_approved", false)
+          .eq("is_blocked", false),
+        supabase
+          .from("leads")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "new"),
+      ]);
+      setPendingReviews(pr ?? 0);
+      setNewLeads(nl ?? 0);
+    };
+    loadCounts();
+    const interval = setInterval(loadCounts, 30000);
+    return () => clearInterval(interval);
+  }, [isAdmin]);
 
   const handleSearch = () => {
     setPage(0);
