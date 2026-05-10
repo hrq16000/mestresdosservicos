@@ -6,6 +6,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
 
 interface ServiceLocationPageTemplateProps {
   service: string;
