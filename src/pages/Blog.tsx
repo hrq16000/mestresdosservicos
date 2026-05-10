@@ -60,6 +60,23 @@ const Blog = () => {
   const start = (safePage - 1) * PAGE_SIZE;
   const pageArticles = filtered.slice(start, start + PAGE_SIZE);
 
+  // Portal layout: na home do blog (sem busca/categoria/página), destacamos
+  // featured + secundárias + trilhos por categoria. Em busca/paginação,
+  // mantém a grade simples para preservar UX de filtros.
+  const isPortalView = !q && !activeCategory && safePage === 1;
+  const featured = isPortalView ? filtered[0] : null;
+  const secondaries = isPortalView ? filtered.slice(1, 5) : [];
+  const restByCategory = useMemo(() => {
+    if (!isPortalView) return [] as { name: string; slug: string; items: typeof ARTICLES }[];
+    const used = new Set([featured?.slug, ...secondaries.map((s) => s.slug)].filter(Boolean));
+    const remaining = ARTICLES.filter((a) => !used.has(a.slug));
+    const groups: Record<string, typeof ARTICLES> = {};
+    for (const a of remaining) (groups[a.category] ||= []).push(a);
+    return Object.entries(groups)
+      .map(([name, items]) => ({ name, slug: categorySlug(name), items: items.slice(0, 4) }))
+      .sort((a, b) => b.items.length - a.items.length);
+  }, [isPortalView, featured, secondaries]);
+
   useEffect(() => {
     if (q) trackBlogSearch(q, filtered.length);
   }, [q, filtered.length]);
