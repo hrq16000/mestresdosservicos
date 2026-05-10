@@ -364,3 +364,47 @@
     padding-bottom: 0;
   }
 }
+
+@layer utilities {
+  /* ============================================================
+     /local (bairro × serviço): otimização de LCP/CLS
+     - Sem scroll-reveal (já desligado no JS) e sem stagger
+     - content-visibility para acelerar pintura do conteúdo abaixo da dobra
+     - reserva de altura no hero e h1 para evitar deslocamento
+     ============================================================ */
+  body.route-local [data-reveal],
+  body.route-local [data-reveal].is-revealed,
+  body.route-local [data-reveal].is-revealed > * > *,
+  body.route-local [data-reveal].is-revealed .grid > *,
+  body.route-local [data-reveal].is-revealed .flex.flex-wrap > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Hero estável: reserva mínima previne CLS durante font swap */
+  body.route-local main > section:first-of-type {
+    min-height: clamp(280px, 36vh, 420px);
+  }
+  body.route-local main h1 {
+    min-height: 1.1em;
+    text-wrap: balance;
+  }
+
+  /* Pula a renderização e reserva espaço para seções fora da viewport.
+     Aumenta o tempo até o primeiro paint útil e reduz long tasks. */
+  body.route-local main > section:nth-of-type(n + 3) {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 600px;
+  }
+
+  /* Card-lift mais barato em /local (sem box-shadow recalculado) */
+  body.route-local .card-lift {
+    transition: transform 180ms ease-out;
+  }
+  body.route-local .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: none;
+  }
+}
