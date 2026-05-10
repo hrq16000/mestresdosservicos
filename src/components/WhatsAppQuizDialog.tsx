@@ -502,6 +502,18 @@ const WhatsAppQuizDialog = ({
           <DialogDescription>
             Responda 30 segundos para que o técnico já chegue com o contexto certo.
           </DialogDescription>
+          {(inferredService || inferredCity || inferredNeighborhood) && (
+            <div className="mt-2 flex items-start gap-2 text-xs bg-secondary/15 border border-secondary/30 rounded-lg p-2">
+              <CheckCircle2 className="h-3.5 w-3.5 text-secondary shrink-0 mt-0.5" />
+              <span className="text-foreground/80">
+                Detectamos que você está vendo
+                {inferredService ? <> <strong>{inferredService}</strong></> : null}
+                {inferredNeighborhood ? <> em <strong>{inferredNeighborhood}</strong></> : inferredCity ? <> em <strong>{inferredCity}</strong></> : null}
+                {inferredNeighborhood && inferredCity ? <>, <strong>{inferredCity}</strong></> : null}
+                . Já preenchemos para você — confira e siga.
+              </span>
+            </div>
+          )}
           <div className="mt-2">
             <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
               <span>Progresso</span>
