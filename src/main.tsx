@@ -49,6 +49,9 @@ if (typeof window !== "undefined") {
     const tag = (root: ParentNode) => {
       // Não aplica scroll-reveal em rotas administrativas (UX/operacional)
       if (window.location.pathname.startsWith("/admin")) return;
+      // Não aplica scroll-reveal em páginas de bairro×serviço (/local)
+      // — prioriza LCP/CLS estáveis para SEO local.
+      if (window.location.pathname.startsWith("/local")) return;
       root.querySelectorAll<HTMLElement>("section:not([data-reveal])").forEach((el) => {
         // Skip se estiver dentro de áreas críticas/admin marcadas com data-no-reveal
         if (el.closest("[data-no-reveal]")) return;
