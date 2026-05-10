@@ -493,10 +493,17 @@ const AdminPanel = () => {
               </div>
 
               {/* Avaliações reais (Reviews / AggregateRating) */}
-              <div className="bg-card border border-border rounded-xl p-6">
+              <div id="avaliacoes" className="bg-card border border-border rounded-xl p-6 scroll-mt-24">
                 <div className="flex items-center gap-2 mb-4">
                   <Star className="h-5 w-5 text-primary" />
-                  <h2 className="text-lg font-semibold text-foreground">Avaliações de clientes</h2>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    Avaliações de clientes
+                    {pendingReviews > 0 && (
+                      <span className="ml-2 inline-flex items-center text-[10px] font-bold bg-amber-500 text-white rounded-full px-2 py-0.5">
+                        {pendingReviews} pendente{pendingReviews > 1 ? "s" : ""}
+                      </span>
+                    )}
+                  </h2>
                 </div>
                 <p className="text-xs text-muted-foreground mb-4">
                   Cadastre avaliações reais por categoria e (opcionalmente) por bairro. Elas alimentam
