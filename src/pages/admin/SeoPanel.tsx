@@ -198,6 +198,65 @@ const SeoPanel = () => {
     }
   };
 
+  // --- Aprovação de metadados ---------------------------------------------
+  const approveRoute = async (path: string) => {
+    const route = PRERENDER_ROUTES.find((r) => r.path === path);
+    if (!route) return;
+    const o = overrides[path];
+    const { data: ses } = await supabase.auth.getUser();
+    const payload = {
+      path,
+      title: o?.title ?? route.title,
+      description: o?.description ?? route.description,
+      keywords: o?.keywords ?? route.keywords ?? null,
+      og_image: o?.og_image ?? route.ogImage ?? null,
+      approved_at: new Date().toISOString(),
+      approved_by: ses.user?.id ?? null,
+    };
+    const { error } = await supabase.from("seo_overrides").upsert(payload, { onConflict: "path" });
+    if (error) return toast.error(error.message);
+    toast.success("Metadados aprovados e travados para o build.");
+    loadOverrides();
+  };
+
+  const unapproveRoute = async (path: string) => {
+    const { error } = await supabase
+      .from("seo_overrides")
+      .update({ approved_at: null, approved_by: null })
+      .eq("path", path);
+    if (error) return toast.error(error.message);
+    toast.success("Aprovação removida.");
+    loadOverrides();
+  };
+
+  const approveAllValid = async () => {
+    // Aprova rotas sem erro de validação que ainda não estão aprovadas.
+    const issues = validation ?? [];
+    const errPaths = new Set(issues.filter((i) => i.level === "error").map((i) => i.path));
+    const targets = PRERENDER_ROUTES.filter(
+      (r) => !errPaths.has(r.path) && !overrides[r.path]?.approved_at,
+    );
+    if (!targets.length) return toast.message("Nada a aprovar (rode a validação primeiro).");
+    const { data: ses } = await supabase.auth.getUser();
+    const now = new Date().toISOString();
+    const payload = targets.map((r) => {
+      const o = overrides[r.path];
+      return {
+        path: r.path,
+        title: o?.title ?? r.title,
+        description: o?.description ?? r.description,
+        keywords: o?.keywords ?? r.keywords ?? null,
+        og_image: o?.og_image ?? r.ogImage ?? null,
+        approved_at: now,
+        approved_by: ses.user?.id ?? null,
+      };
+    });
+    const { error } = await supabase.from("seo_overrides").upsert(payload, { onConflict: "path" });
+    if (error) return toast.error(error.message);
+    toast.success(`${payload.length} rota(s) aprovada(s).`);
+    loadOverrides();
+  };
+
   const runLighthouseFor = async (path: string) => {
     setInspectLhBusy(true);
     try {
