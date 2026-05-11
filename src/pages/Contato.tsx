@@ -236,7 +236,6 @@ const Contato = () => {
                     <div className="space-y-4">
                       <a
                         href="https://wa.me/5541997452053?text=Olá! Gostaria de agendar um serviço."
-                        target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-4 p-4 bg-[#25D366]/10 rounded-xl hover:bg-[#25D366]/20 transition-colors"
                       >
@@ -245,20 +244,20 @@ const Contato = () => {
                         </div>
                         <div>
                           <p className="font-semibold text-foreground">WhatsApp</p>
-                          <p className="text-muted-foreground">(41) 99745-2053</p>
+                          <p className="text-muted-foreground">Solicitar contato (responde em minutos)</p>
                         </div>
                       </a>
 
                       <a
-                        href="tel:+5541997452053"
+                        href="https://wa.me/5541997452053?text=Olá! Gostaria de agendar um serviço."
                         className="flex items-center gap-4 p-4 bg-primary/10 rounded-xl hover:bg-primary/20 transition-colors"
                       >
                         <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
                           <Phone className="h-6 w-6 text-primary-foreground" />
                         </div>
                         <div>
-                          <p className="font-semibold text-foreground">Telefone</p>
-                          <p className="text-muted-foreground">(41) 99745-2053</p>
+                          <p className="font-semibold text-foreground">Atendimento</p>
+                          <p className="text-muted-foreground">Receba contato em poucos minutos</p>
                         </div>
                       </a>
 
