@@ -224,6 +224,54 @@ export type Database = {
         }
         Relationships: []
       }
+      location_consent_log: {
+        Row: {
+          city: string | null
+          consent: boolean
+          country: string | null
+          created_at: string
+          id: string
+          ip_address: string | null
+          neighborhood: string | null
+          page_path: string | null
+          provider: string | null
+          region: string | null
+          session_id: string | null
+          source: string
+          user_agent: string | null
+        }
+        Insert: {
+          city?: string | null
+          consent?: boolean
+          country?: string | null
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          neighborhood?: string | null
+          page_path?: string | null
+          provider?: string | null
+          region?: string | null
+          session_id?: string | null
+          source: string
+          user_agent?: string | null
+        }
+        Update: {
+          city?: string | null
+          consent?: boolean
+          country?: string | null
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          neighborhood?: string | null
+          page_path?: string | null
+          provider?: string | null
+          region?: string | null
+          session_id?: string | null
+          source?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       partner_registrations: {
         Row: {
           cidade: string
