@@ -515,6 +515,7 @@ const CadastroPrestador = () => {
                     toast.error("Marque o aceite das regras antes de entrar na comunidade.");
                     return;
                   }
+                  trackPartnerCommunityClick({ surface: "cadastro_prestador_done", label: "partner_join", service: especialidade, city: cidade, neighborhood: uf });
                   trackCommunity({ surface: "cadastro_prestador_done", label: "partner_join" });
                 }}
                 aria-disabled={!acceptedFinal}
