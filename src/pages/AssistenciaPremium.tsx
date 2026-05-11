@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";
 
 const AssistenciaPremium = () => {
   const schemaData = {
@@ -101,6 +102,9 @@ const AssistenciaPremium = () => {
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
+          <div className="container pt-6">
+            <PrecisoTecnicoBanner variant="default" />
+          </div>
           {/* Hero */}
           <section className="bg-gradient-to-br from-primary via-primary/90 to-primary/80 py-16 md:py-24">
             <div className="container">
