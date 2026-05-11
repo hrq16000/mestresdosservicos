@@ -708,3 +708,9 @@ for (const bs of BAIRRO_SERVICOS) {
     ],
   });
 }
+
+// Pós-processamento final: aplica auto-trim em TODAS as rotas (incluindo /local/*)
+for (const r of PRERENDER_ROUTES) {
+  if (r.title && r.title.length > 70) r.title = smartTrim(r.title, 70);
+  if (r.description && r.description.length > 165) r.description = smartTrim(r.description, 165);
+}
