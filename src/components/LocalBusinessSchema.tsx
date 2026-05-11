@@ -52,8 +52,9 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
         ? [
             {
               "@type": "Service",
+              name: `${service} em ${areaServed}`,
               serviceType: service,
-              provider: { "@id": `${url}#business` },
+              provider: { "@id": `${url}#business`, "@type": "LocalBusiness", name },
               areaServed: { "@type": "Place", name: areaServed },
               offers: {
                 "@type": "Offer",
