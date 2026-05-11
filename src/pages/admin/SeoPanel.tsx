@@ -510,6 +510,37 @@ const SeoPanel = () => {
     setTimeout(() => w.print(), 400);
   };
 
+  const exportInspectorJson = (path: string) => {
+    const route = PRERENDER_ROUTES.find((r) => r.path === path);
+    if (!route) return;
+    const o = overrides[path];
+    const fullUrl = `${SITE}${path === "/" ? "" : path}`;
+    const lh = lhRuns.find((r) => r.url === fullUrl);
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      route: {
+        path,
+        url: fullUrl,
+        title: o?.title || route.title,
+        description: o?.description || route.description,
+        keywords: route.keywords ?? null,
+        ogImage: o?.og_image || route.ogImage || null,
+        ogType: route.ogType ?? "website",
+      },
+      override: o ?? null,
+      schemas: route.schemas ?? [],
+      lighthouse: lh ?? null,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `seo-${path.replace(/\//g, "_") || "root"}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("JSON-LD + metadados exportados");
+  };
+
   const checkResources = async (path: string) => {
     setResourceCheck({ busy: true, results: [] });
     const route = PRERENDER_ROUTES.find((r) => r.path === path);
@@ -1100,6 +1131,9 @@ const SeoPanel = () => {
                     </Button>
                     <Button size="sm" variant="outline" onClick={() => exportInspectorPdf(inspectPath)}>
                       <Download className="h-3 w-3 mr-1" />Exportar PDF
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={() => exportInspectorJson(inspectPath)}>
+                      <Download className="h-3 w-3 mr-1" />Exportar JSON
                     </Button>
                     <Button asChild size="sm" variant="outline">
                       <a href={`https://search.google.com/test/rich-results?url=${encodeURIComponent(fullUrl)}`} target="_blank" rel="noreferrer">
