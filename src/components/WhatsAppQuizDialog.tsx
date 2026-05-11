@@ -154,6 +154,9 @@ const WhatsAppQuizDialog = ({
       if (!defaultCity && saved.city) setCity((c) => c || saved.city);
       if (!defaultNeighborhood && saved.neighborhood)
         setNeighborhood((n) => n || saved.neighborhood || "");
+      if (saved.city && (saved.source === "ip" || saved.source === "gps")) {
+        setDetectedHint({ city: saved.city, source: saved.source, dismissed: false });
+      }
     }
     // 2) Restaura progresso anterior do quiz (sobrepõe se houver)
     try {
@@ -175,6 +178,7 @@ const WhatsAppQuizDialog = ({
     if (!saved && !defaultCity) {
       detectByIP().then((r) => {
         if (r?.city) setCity((c) => c || r.city);
+        if (r?.city) setDetectedHint({ city: r.city, source: "ip", dismissed: false });
       }).catch(() => {});
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
