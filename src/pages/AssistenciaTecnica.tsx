@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Settings } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
+import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";
 
 const AssistenciaTecnica = () => {
   const services = [
@@ -56,6 +57,9 @@ const AssistenciaTecnica = () => {
         />
         <link rel="canonical" href="https://mestredosservicos.com.br/assistencia-tecnica" />
       </Helmet>
+      <div className="container mx-auto px-4 pt-6">
+        <PrecisoTecnicoBanner variant="default" />
+      </div>
       <ServicePageTemplate
         title="Assistência Técnica"
         subtitle="Conserto de eletrodomésticos, eletrônicos e ferramentas"
