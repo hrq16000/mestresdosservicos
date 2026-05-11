@@ -13,6 +13,7 @@
     "check:ssg": "bunx tsx scripts/validate-ssg.ts",
     "check:schemas": "bunx tsx scripts/validate-schemas.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
+    "check:banners": "node scripts/verify-banners.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
