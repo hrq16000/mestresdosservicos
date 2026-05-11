@@ -220,6 +220,8 @@ const WhatsAppQuizDialog = ({
   const [address, setAddress] = useState("");
   const [geoLoading, setGeoLoading] = useState(false);
   const [addressConfirmed, setAddressConfirmed] = useState(false);
+  // Pacote pré-selecionado para serviços de Informática.
+  const [informaticaPkg, setInformaticaPkg] = useState<InformaticaPackageId | "">("");
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -365,6 +367,7 @@ const WhatsAppQuizDialog = ({
     setCustomCity("");
     setAddress("");
     setAddressConfirmed(false);
+    setInformaticaPkg("");
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
