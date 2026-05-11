@@ -194,6 +194,7 @@ import TermosOrcamento from "./pages/TermosOrcamento";
 import Precos from "./pages/Precos";
 import Comunidade from "./pages/Comunidade";
 import CadastroPrestador from "./pages/CadastroPrestador";
+import HubPrestadores from "./pages/HubPrestadores";
 
 // Premium Repair Pages - MacBook
 import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
