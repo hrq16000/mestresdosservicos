@@ -161,6 +161,7 @@ import AgendarDiagnostico from "./pages/AgendarDiagnostico";
 import OrcamentoQuiz from "./pages/OrcamentoQuiz";
 import PastaTermica from "./pages/PastaTermica";
 import DiagnosticosPanel from "./pages/admin/DiagnosticosPanel";
+import LocalizacaoPanel from "./pages/admin/LocalizacaoPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
