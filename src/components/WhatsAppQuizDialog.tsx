@@ -22,12 +22,44 @@ import { introForService, locationLine } from "@/lib/whatsappTemplates";
 import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
+import QuizPhotoThumb from "./QuizPhotoThumb";
 
 // Texto de termos/valores conforme o serviço selecionado.
 // Apenas Reparo Eletrônico Avançado (TVs, MacBook, GPU, etc.) usa
 // a autorização de R$ 300 para diagnóstico técnico + R$ 90 desistência.
 // Demais serviços têm regras próprias (visita técnica, pacote fechado, coleta).
-const getTermsCopy = (service: string): { title: string; body: string } => {
+export const INFORMATICA_PACKAGES = [
+  {
+    id: "avulso",
+    label: "Avulso — R$ 100,00 a cada 30 minutos",
+    body:
+      "Atendimento avulso: visita técnica com cobrança a cada 30 minutos a partir de R$ 100,00. Você só paga o tempo realmente trabalhado.",
+  },
+  {
+    id: "pack2h",
+    label: "Pacote fechado até 2 horas — R$ 299,00",
+    body:
+      "Pacote fechado de até 2 horas por R$ 299,00 (peças não inclusas). Ideal para formatação, configuração de rede, limpeza e manutenção preventiva.",
+  },
+  {
+    id: "coleta",
+    label: "Diagnóstico com coleta e entrega — a partir de R$ 360,00",
+    body:
+      "Coleta do equipamento, diagnóstico em bancada e devolução a partir de R$ 360,00. Inclui laudo técnico; orçamento de reparo é informado antes de qualquer execução.",
+  },
+] as const;
+
+export type InformaticaPackageId = (typeof INFORMATICA_PACKAGES)[number]["id"];
+
+const isInformaticaService = (service: string) => {
+  const s = (service || "").toLowerCase();
+  return s.includes("ti ") || s.startsWith("ti") || s.includes("informática") || s.includes("informatica") || s.includes("computador") || s.includes("rede");
+};
+
+const getTermsCopy = (
+  service: string,
+  pkg?: InformaticaPackageId | "",
+): { title: string; body: string } => {
   const s = (service || "").toLowerCase();
   if (s.includes("reparo") || s.includes("macbook") || s.includes("iphone") || s.includes("placa de vídeo") || s.includes("placa de video") || s.includes("gpu")) {
     return {
@@ -43,11 +75,18 @@ const getTermsCopy = (service: string): { title: string; body: string } => {
         "Para assistência técnica de TV, som e eletrodomésticos: visita técnica/diagnóstico a partir de R$ 120,00, abatido do total se o serviço for aprovado. Em caso de desistência após orçamento, é cobrada apenas a visita.",
     };
   }
-  if (s.includes("ti") || s.includes("informática") || s.includes("informatica") || s.includes("computador") || s.includes("rede")) {
+  if (isInformaticaService(service)) {
+    const chosen = INFORMATICA_PACKAGES.find((p) => p.id === pkg);
+    if (chosen) {
+      return {
+        title: `Pacote escolhido: ${chosen.label}`,
+        body: chosen.body + " Você confirma esta opção com o técnico antes do início — sem alterações sem seu aceite.",
+      };
+    }
     return {
       title: "Como funciona o atendimento de Informática",
       body:
-        "O valor depende do pacote escolhido após o diagnóstico inicial: • Avulso a partir de R$ 100,00 a cada 30 minutos (visita técnica). • Pacote fechado até 2 horas por R$ 289,00. • Diagnóstico com coleta e entrega a partir de R$ 360,00. O técnico confirma a opção com você antes de iniciar.",
+        "Escolha o pacote acima para ver os valores: avulso (R$ 100,00 a cada 30 min), pacote fechado até 2 horas por R$ 299,00 ou diagnóstico com coleta a partir de R$ 360,00. O técnico confirma com você antes de iniciar.",
     };
   }
   if (s.includes("cftv") || s.includes("câmera") || s.includes("camera")) {
@@ -181,6 +220,8 @@ const WhatsAppQuizDialog = ({
   const [address, setAddress] = useState("");
   const [geoLoading, setGeoLoading] = useState(false);
   const [addressConfirmed, setAddressConfirmed] = useState(false);
+  // Pacote pré-selecionado para serviços de Informática.
+  const [informaticaPkg, setInformaticaPkg] = useState<InformaticaPackageId | "">("");
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -326,6 +367,7 @@ const WhatsAppQuizDialog = ({
     setCustomCity("");
     setAddress("");
     setAddressConfirmed(false);
+    setInformaticaPkg("");
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
@@ -424,6 +466,9 @@ const WhatsAppQuizDialog = ({
       introForService(service),
       "",
       `*Serviço:* ${service}`,
+      isInformaticaService(service) && informaticaPkg
+        ? `*Pacote escolhido:* ${INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)?.label}`
+        : "",
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
@@ -439,7 +484,7 @@ const WhatsAppQuizDialog = ({
     }
     lines.push(
       "",
-      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}): ${getTermsCopy(service).body}_`,
+      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}${isInformaticaService(service) && informaticaPkg ? " · " + INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)?.label : ""}): ${getTermsCopy(service, informaticaPkg).body}_`,
       `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
     );
     return lines.join("\n");
@@ -672,6 +717,34 @@ const WhatsAppQuizDialog = ({
                 <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
               )}
             </div>
+            {isInformaticaService(service) && (
+              <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
+                <Label className="mb-2 block font-semibold text-foreground">
+                  Qual pacote de Informática você prefere?
+                </Label>
+                <RadioGroup
+                  value={informaticaPkg}
+                  onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
+                  className="space-y-2"
+                >
+                  {INFORMATICA_PACKAGES.map((p) => (
+                    <Label
+                      key={p.id}
+                      className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-border bg-background p-2 hover:border-primary"
+                    >
+                      <RadioGroupItem value={p.id} className="mt-0.5" />
+                      <div className="flex-1">
+                        <div className="font-medium text-foreground">{p.label}</div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">{p.body}</div>
+                      </div>
+                    </Label>
+                  ))}
+                </RadioGroup>
+                <p className="text-[11px] text-muted-foreground mt-2">
+                  Você pode mudar o pacote com o técnico antes do início, sem custo extra.
+                </p>
+              </div>
+            )}
           </div>
         )}
 
@@ -898,7 +971,7 @@ const WhatsAppQuizDialog = ({
               <div className="flex flex-wrap gap-2 mb-2">
                 {photos.map((p, i) => (
                   <div key={i} className="relative w-16 h-16 rounded-lg overflow-hidden border border-border bg-muted">
-                    <img src={p.url} alt={p.name} className="w-full h-full object-cover" />
+                    <QuizPhotoThumb url={p.url} alt={p.name} className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setPhotos((arr) => arr.filter((_, idx) => idx !== i))}
@@ -1074,9 +1147,9 @@ const WhatsAppQuizDialog = ({
               <div className="flex items-start gap-2 text-sm">
                 <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold mb-1">{getTermsCopy(service).title}</p>
+                  <p className="font-semibold mb-1">{getTermsCopy(service, informaticaPkg).title}</p>
                   <p className="text-muted-foreground text-xs leading-relaxed whitespace-pre-line">
-                    {getTermsCopy(service).body}
+                    {getTermsCopy(service, informaticaPkg).body}
                   </p>
                   <p className="text-muted-foreground text-xs leading-relaxed mt-2">
                     Ao continuar você declara ter lido e aceito os{" "}
