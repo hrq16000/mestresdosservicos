@@ -8,6 +8,7 @@ type TrackParams = {
   category?: string;
   city?: string;
   neighborhood?: string;
+  address?: string;
   service?: string;
   surface?: string; // ex: "hero", "float", "bairro_page", "price_section"
   value?: number;
@@ -30,6 +31,7 @@ export function trackClick(params: TrackParams) {
       event_label: params.label,
       city: params.city,
       neighborhood: params.neighborhood,
+      address: params.address,
       service: params.service,
       surface: params.surface,
       value: params.value,

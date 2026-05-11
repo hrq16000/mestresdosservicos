@@ -11,6 +11,7 @@ type Ev = {
   event_label?: string;
   city?: string;
   neighborhood?: string;
+  address?: string;
   service?: string;
   surface?: string;
   page_path?: string;
@@ -95,19 +96,39 @@ const Table = ({
 const ConversoesPanel = () => {
   const [events, setEvents] = useState<Ev[]>([]);
   const [tick, setTick] = useState(0);
+  const [period, setPeriod] = useState<"7" | "30" | "90" | "all" | "custom">("30");
+  const [customFrom, setCustomFrom] = useState<string>("");
+  const [customTo, setCustomTo] = useState<string>("");
 
   useEffect(() => {
     setEvents(loadEvents());
   }, [tick]);
 
+  const { fromTs, toTs } = useMemo(() => {
+    const now = Date.now();
+    if (period === "all") return { fromTs: 0, toTs: now };
+    if (period === "custom") {
+      const f = customFrom ? new Date(customFrom).getTime() : 0;
+      const t = customTo ? new Date(customTo).getTime() + 86_399_999 : now;
+      return { fromTs: f, toTs: t };
+    }
+    const days = Number(period);
+    return { fromTs: now - days * 86_400_000, toTs: now };
+  }, [period, customFrom, customTo]);
+
+  const filteredAll = useMemo(
+    () => events.filter((e) => e.timestamp >= fromTs && e.timestamp <= toTs),
+    [events, fromTs, toTs],
+  );
+
   const wa = useMemo(
     () =>
-      events.filter((e) =>
+      filteredAll.filter((e) =>
         ["whatsapp_click", "whatsapp_quiz_open", "whatsapp_quiz_submit"].includes(
-          e.event
-        )
+          e.event,
+        ),
       ),
-    [events]
+    [filteredAll],
   );
 
   const opens = wa.filter((e) => e.event === "whatsapp_quiz_open");
@@ -116,6 +137,10 @@ const ConversoesPanel = () => {
   const byService = groupBy(wa, (e) => e.service || "");
   const opensByService = groupBy(opens, (e) => e.service || "");
   const submitsByService = groupBy(submits, (e) => e.service || "");
+  const clicksByService = groupBy(
+    wa.filter((e) => e.event === "whatsapp_click"),
+    (e) => e.service || "",
+  );
   const byCity = groupBy(wa, (e) => e.city || "");
   const byNeighborhood = groupBy(
     wa.filter((e) => e.neighborhood),
@@ -149,8 +174,9 @@ const ConversoesPanel = () => {
   const partnerCount = wa.filter((e) => e.city && !isCovered(e.city)).length;
 
   const exportCSV = () => {
-    const head = "timestamp,event,service,city,neighborhood,surface,label,page\n";
-    const rows = events
+    const head =
+      "timestamp,event,service,city,neighborhood,address,surface,label,page\n";
+    const rows = filteredAll
       .map((e) =>
         [
           new Date(e.timestamp).toISOString(),
@@ -158,6 +184,7 @@ const ConversoesPanel = () => {
           e.service || "",
           e.city || "",
           e.neighborhood || "",
+          e.address || "",
           e.surface || "",
           e.event_label || "",
           e.page_path || "",
@@ -208,6 +235,50 @@ const ConversoesPanel = () => {
           </Button>
         </div>
       </header>
+
+      <Card>
+        <CardContent className="p-4 flex flex-wrap items-center gap-2">
+          <span className="text-xs uppercase tracking-wide text-muted-foreground mr-2">
+            Período
+          </span>
+          {([
+            ["7", "Últimos 7 dias"],
+            ["30", "Últimos 30 dias"],
+            ["90", "Últimos 90 dias"],
+            ["all", "Tudo"],
+            ["custom", "Personalizado"],
+          ] as const).map(([v, l]) => (
+            <Button
+              key={v}
+              variant={period === v ? "default" : "outline"}
+              size="sm"
+              onClick={() => setPeriod(v)}
+            >
+              {l}
+            </Button>
+          ))}
+          {period === "custom" && (
+            <div className="flex items-center gap-2 ml-2">
+              <input
+                type="date"
+                value={customFrom}
+                onChange={(e) => setCustomFrom(e.target.value)}
+                className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+              />
+              <span className="text-xs text-muted-foreground">até</span>
+              <input
+                type="date"
+                value={customTo}
+                onChange={(e) => setCustomTo(e.target.value)}
+                className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+              />
+            </div>
+          )}
+          <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+            {wa.length} eventos no período
+          </span>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[
@@ -367,6 +438,77 @@ const ConversoesPanel = () => {
           </div>
         </TabsContent>
       </Tabs>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Funil completo por serviço (clique → quiz aberto → enviado)</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {(() => {
+            const services = Array.from(
+              new Set([
+                ...clicksByService.map(([s]) => s),
+                ...opensByService.map(([s]) => s),
+                ...submitsByService.map(([s]) => s),
+              ]),
+            );
+            const map = (rows: [string, number][]) =>
+              new Map(rows);
+            const c = map(clicksByService);
+            const o = map(opensByService);
+            const s = map(submitsByService);
+            const rows = services
+              .map((svc) => {
+                const cv = c.get(svc) || 0;
+                const ov = o.get(svc) || 0;
+                const sv = s.get(svc) || 0;
+                return { svc, cv, ov, sv };
+              })
+              .sort((a, b) => b.cv + b.ov + b.sv - (a.cv + a.ov + a.sv));
+            if (rows.length === 0)
+              return (
+                <p className="text-sm text-muted-foreground py-4 text-center">
+                  Sem dados ainda no período selecionado.
+                </p>
+              );
+            return (
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead className="text-xs text-muted-foreground">
+                    <tr className="border-b">
+                      <th className="text-left py-2">Serviço</th>
+                      <th className="text-right py-2">Cliques</th>
+                      <th className="text-right py-2">Quiz aberto</th>
+                      <th className="text-right py-2">% abertura</th>
+                      <th className="text-right py-2">Quiz enviado</th>
+                      <th className="text-right py-2">% envio</th>
+                      <th className="text-right py-2">Conv. total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map(({ svc, cv, ov, sv }) => {
+                      const pctOpen = cv ? Math.round((ov / cv) * 100) : 0;
+                      const pctSubmit = ov ? Math.round((sv / ov) * 100) : 0;
+                      const pctTotal = cv ? Math.round((sv / cv) * 100) : 0;
+                      return (
+                        <tr key={svc || "(?)"} className="border-b last:border-0">
+                          <td className="py-2 font-medium">{svc || "(não informado)"}</td>
+                          <td className="text-right tabular-nums">{cv}</td>
+                          <td className="text-right tabular-nums">{ov}</td>
+                          <td className="text-right tabular-nums text-muted-foreground">{pctOpen}%</td>
+                          <td className="text-right tabular-nums">{sv}</td>
+                          <td className="text-right tabular-nums text-muted-foreground">{pctSubmit}%</td>
+                          <td className="text-right tabular-nums font-semibold">{pctTotal}%</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            );
+          })()}
+        </CardContent>
+      </Card>
     </div>
   );
 };

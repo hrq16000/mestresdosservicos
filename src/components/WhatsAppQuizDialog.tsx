@@ -526,6 +526,7 @@ const WhatsAppQuizDialog = ({
       service,
       city: finalCity,
       neighborhood,
+      address,
       label: `quiz_${(service || "geral").toLowerCase().replace(/\s+/g, "_")}`,
     });
     try {
