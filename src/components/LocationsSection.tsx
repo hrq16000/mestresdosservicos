@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Armchair, Users, MapPin, Globe2 } from "lucide-react";
+import { Armchair, Users, MapPin, Globe2, Building2, FileText, Wallet, ShieldCheck } from "lucide-react";
 import LocationCard from "./LocationCard";
 import { trackCommunity } from "@/lib/track";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
