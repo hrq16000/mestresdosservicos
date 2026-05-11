@@ -194,6 +194,7 @@ import TermosOrcamento from "./pages/TermosOrcamento";
 import Precos from "./pages/Precos";
 import Comunidade from "./pages/Comunidade";
 import CadastroPrestador from "./pages/CadastroPrestador";
+import MeuCadastroPrestador from "./pages/MeuCadastroPrestador";
 import HubPrestadores from "./pages/HubPrestadores";
 
 // Premium Repair Pages - MacBook
@@ -605,6 +606,7 @@ const App = () => (
             <Route path="/precos" element={<Precos />} />
             <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/cadastro-prestador" element={<CadastroPrestador />} />
+            <Route path="/meu-cadastro-prestador" element={<MeuCadastroPrestador />} />
             <Route path="/hub-prestadores" element={<HubPrestadores />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/categoria/:categorySlug" element={<Blog />} />
