@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -10,6 +10,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { MessageCircle, Building2 } from "lucide-react";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { trackWhatsApp } from "@/lib/track";
+import { validateAttempt, markRateLimit, honeypotStyle } from "@/lib/antiSpam";
 
 const SERVICES = [
   "Elétrica",
@@ -58,6 +59,9 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
   const [payment, setPayment] = useState<string>("Combinar com o prestador");
   const [details, setDetails] = useState("");
   const [accept, setAccept] = useState(false);
+  const [hp, setHp] = useState(""); // honeypot
+  const mountedAt = useRef<number>(Date.now());
+  const [blocked, setBlocked] = useState<string | null>(null);
 
   const message = useMemo(() => {
     const lines: string[] = [];
@@ -106,6 +110,19 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* honeypot — não exibido para usuários reais */}
+        <div aria-hidden="true" style={honeypotStyle}>
+          <label>
+            Não preencher
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={hp}
+              onChange={(e) => setHp(e.target.value)}
+            />
+          </label>
+        </div>
         <div>
           <Label className="text-xs uppercase tracking-wide text-muted-foreground">Serviço *</Label>
           <select
@@ -260,6 +277,23 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
             e.preventDefault();
             return;
           }
+          const v = validateAttempt({
+            honeypot: hp,
+            mountedAt: mountedAt.current,
+            scope: "hub_form",
+            intervalMs: 15_000,
+          });
+          if (!v.ok) {
+            e.preventDefault();
+            if (v.reason === "rate_limited") {
+              setBlocked(`Aguarde ${Math.ceil((v.waitMs ?? 0) / 1000)}s antes de reenviar.`);
+            } else {
+              setBlocked("Não foi possível enviar agora. Recarregue a página e tente novamente.");
+            }
+            return;
+          }
+          markRateLimit("hub_form");
+          setBlocked(null);
           trackWhatsApp({ surface: "hub_form", service, city, label: "hub_quote_submit" });
         }}
       >
@@ -277,6 +311,11 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
       {!canSend && (
         <p className="text-[11px] text-muted-foreground text-center mt-2">
           Preencha serviço, cidade, nome, WhatsApp e aceite os Termos para liberar o envio.
+        </p>
+      )}
+      {blocked && (
+        <p className="text-[11px] text-destructive text-center mt-2" role="alert">
+          {blocked}
         </p>
       )}
     </Card>
