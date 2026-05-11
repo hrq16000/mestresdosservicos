@@ -2,7 +2,7 @@ import { ARTICLES, TODAY_ISO, getCategories, type BlogFAQ } from "../data/blogAr
 import { BAIRRO_SERVICOS } from "../data/bairroServicos";
 import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const DEFAULT_OG = `${SITE}/og-image.jpg`;
 
 export interface PrerenderRoute {

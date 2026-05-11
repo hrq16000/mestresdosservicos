@@ -235,9 +235,10 @@ export function seoPrerender(): Plugin {
         const title = o?.title || route.title;
         const description = o?.description || route.description;
         const keywords = o?.keywords || route.keywords;
-        const ogImageOverride = o?.og_image || route.ogImage;
         const url = `${SITE}${route.path === "/" ? "" : route.path}`;
-        const ogImage = ogImageOverride || `${SITE}/og-image.jpg`;
+        // Compartilhamento global: Facebook/WhatsApp/Twitter devem receber sempre
+        // a imagem local da marca, sem depender de CDN externa nem de redirects.
+        const ogImage = `${SITE}/og-image.jpg`;
         const ogType = route.ogType || "website";
 
         const head: string[] = [];
@@ -258,7 +259,7 @@ export function seoPrerender(): Plugin {
         head.push(`<meta property="og:image:secure_url" content="${ogImage}" />`);
         head.push(`<meta property="og:image:type" content="image/jpeg" />`);
         head.push(`<meta property="og:image:width" content="1200" />`);
-        head.push(`<meta property="og:image:height" content="${ogType === "article" ? 800 : 630}" />`);
+        head.push(`<meta property="og:image:height" content="630" />`);
         head.push(`<meta property="og:image:alt" content="Mestre dos Serviços - Soluções completas para sua casa e empresa" />`);
         head.push(`<meta property="og:locale" content="pt_BR" />`);
         head.push(`<meta property="og:site_name" content="Mestre dos Serviços" />`);
@@ -266,19 +267,18 @@ export function seoPrerender(): Plugin {
         head.push(`<meta name="twitter:title" content="${escape(title)}" />`);
         head.push(`<meta name="twitter:description" content="${escape(description)}" />`);
         head.push(`<meta name="twitter:image" content="${ogImage}" />`);
+        head.push(`<meta name="twitter:image:alt" content="Mestre dos Serviços - Soluções completas para sua casa e empresa" />`);
 
         if (route.schemas?.length) {
           for (const schema of route.schemas) {
             // Se houver og_image override, reflete também na imagem do schema
             // (LocalBusiness, Article, etc.) para preview consistente em ferramentas.
-            const finalSchema = ogImageOverride
-              ? JSON.parse(
-                  JSON.stringify(schema).replace(
-                    /"image"\s*:\s*"[^"]*"/g,
-                    `"image":"${ogImageOverride.replace(/"/g, '\\"')}"`,
-                  ),
-                )
-              : schema;
+            const finalSchema = JSON.parse(
+              JSON.stringify(schema).replace(
+                /"image"\s*:\s*"[^"]*"/g,
+                `"image":"${ogImage.replace(/"/g, '\\"')}"`,
+              ),
+            );
             head.push(
               `<script type="application/ld+json">${JSON.stringify(finalSchema).replace(
                 /</g,
@@ -295,8 +295,8 @@ export function seoPrerender(): Plugin {
           .replace(/<meta\s+name="description"[^>]*>/gi, "")
           .replace(/<meta\s+name="keywords"[^>]*>/gi, "")
           .replace(/<link\s+rel="canonical"[^>]*>/gi, "")
-          .replace(/<meta\s+property="og:(type|url|title|description|image|image:width|image:height|locale|site_name)"[^>]*>/gi, "")
-          .replace(/<meta\s+name="twitter:(card|title|description|image|url)"[^>]*>/gi, "")
+          .replace(/<meta\s+property="og:(type|url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|locale|site_name)"[^>]*>/gi, "")
+          .replace(/<meta\s+name="twitter:(card|title|description|image|image:alt|url)"[^>]*>/gi, "")
           .replace(/<meta\s+name="robots"[^>]*>/gi, "");
 
         const injection = `\n    ${head.join("\n    ")}\n  `;
