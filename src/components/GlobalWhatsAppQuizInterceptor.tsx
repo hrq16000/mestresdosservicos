@@ -15,10 +15,10 @@ import { logLocationConsent } from "@/lib/locationConsent";
  * elementos marcados com data-no-quiz="true" (ex.: bot\u00f5es de admin que
  * ligam para o telefone de um lead espec\u00edfico).
  */
-// Apenas área administrativa e autenticação ficam de fora.
-// Contato, suporte e qualquer outra rota DEVE passar pelo quiz.
-const EXCLUDED_PREFIXES = ["/admin", "/auth"];
-const EXCLUDED_PATTERNS: RegExp[] = [];
+// Áreas administrativas, autenticação e páginas explícitas de Contato/Suporte
+// ficam de fora — usuário pediu exceção para essas, pois já têm fluxo guiado próprio.
+const EXCLUDED_PREFIXES = ["/admin", "/auth", "/contato", "/suporte", "/suporte-tecnico"];
+const EXCLUDED_PATTERNS: RegExp[] = [/^\/suporte(-|\/|$)/i];
 
 const isExcludedRoute = (pathname: string) => {
   if (EXCLUDED_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))) return true;
