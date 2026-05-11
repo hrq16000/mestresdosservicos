@@ -177,7 +177,7 @@ const BlogPost = () => {
                 height={800}
                 loading="eager"
                 fetchPriority="high"
-                decoding="async"
+                decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/blog/placeholder.svg"; (e.currentTarget as HTMLImageElement).onerror = null; }}
                 className="w-full h-full object-cover"
               />
             </figure>
@@ -253,7 +253,7 @@ const BlogPost = () => {
                           width={600}
                           height={400}
                           loading="lazy"
-                          decoding="async"
+                          decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/blog/placeholder.svg"; (e.currentTarget as HTMLImageElement).onerror = null; }}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>

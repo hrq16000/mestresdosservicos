@@ -315,7 +315,7 @@ const Blog = () => {
                     height={800}
                     loading="eager"
                     fetchPriority="high"
-                    decoding="async"
+                    decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/blog/placeholder.svg"; (e.currentTarget as HTMLImageElement).onerror = null; }}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
@@ -349,7 +349,7 @@ const Blog = () => {
                           width={320}
                           height={200}
                           loading="lazy"
-                          decoding="async"
+                          decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/blog/placeholder.svg"; (e.currentTarget as HTMLImageElement).onerror = null; }}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
@@ -395,7 +395,7 @@ const Blog = () => {
                             width={480}
                             height={300}
                             loading="lazy"
-                            decoding="async"
+                            decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/blog/placeholder.svg"; (e.currentTarget as HTMLImageElement).onerror = null; }}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                         </div>
@@ -445,7 +445,7 @@ const Blog = () => {
                         width={800}
                         height={533}
                         loading="lazy"
-                        decoding="async"
+                        decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/blog/placeholder.svg"; (e.currentTarget as HTMLImageElement).onerror = null; }}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       />
                     </Link>
