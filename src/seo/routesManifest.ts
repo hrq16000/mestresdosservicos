@@ -572,6 +572,73 @@ for (const a of ARTICLES) {
 }
 
 export { SITE, DEFAULT_OG };
+
+// ---- Hubs de blog programáticos: categoria × cidade ----
+// Gera /blog/categoria/<slug> (já existente lógicamente) + /blog/categoria/<slug>/<cidade-slug>
+// para indexação SEO com schema CollectionPage + LocalBusiness.
+const BLOG_CITIES = ["curitiba", "sao-jose-dos-pinhais", "pinhais"];
+const BLOG_CITIES_NAMES: Record<string, string> = {
+  "curitiba": "Curitiba",
+  "sao-jose-dos-pinhais": "São José dos Pinhais",
+  "pinhais": "Pinhais",
+};
+for (const cat of getCategories()) {
+  // Hub geral por categoria (sem cidade)
+  PRERENDER_ROUTES.push({
+    path: `/blog/categoria/${cat.slug}`,
+    title: `${cat.name} — Artigos e dicas | Blog Mestre dos Serviços`,
+    description: `Conteúdo especializado em ${cat.name.toLowerCase()} para Curitiba e região: ${cat.count} artigos com dicas práticas, preços e quando chamar um profissional.`,
+    keywords: `${cat.name.toLowerCase()}, blog ${cat.name.toLowerCase()} curitiba, dicas ${cat.name.toLowerCase()}`,
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: `${cat.name} — Blog Mestre dos Serviços`,
+        url: `${SITE}/blog/categoria/${cat.slug}`,
+        about: cat.name,
+        inLanguage: "pt-BR",
+      },
+      localBusiness,
+    ],
+  });
+  // Hubs por cidade (Curitiba, SJP, Pinhais)
+  for (const citySlug of BLOG_CITIES) {
+    const cityName = BLOG_CITIES_NAMES[citySlug];
+    const city = CITIES.find((c) => c.slug === citySlug)!;
+    PRERENDER_ROUTES.push({
+      path: `/blog/categoria/${cat.slug}/${citySlug}`,
+      title: `${cat.name} em ${cityName} — Dicas e profissionais | Mestre dos Serviços`,
+      description: `Tudo sobre ${cat.name.toLowerCase()} em ${cityName}: artigos, preços de referência, sinais de alerta e quando chamar a Mestre dos Serviços. WhatsApp (41) 99745-2053.`,
+      keywords: `${cat.name.toLowerCase()} ${cityName.toLowerCase()}, dicas ${cat.name.toLowerCase()} ${cityName.toLowerCase()}, blog`,
+      schemas: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: `${cat.name} em ${cityName}`,
+          url: `${SITE}/blog/categoria/${cat.slug}/${citySlug}`,
+          about: { "@type": "Thing", name: `${cat.name} em ${cityName}` },
+          inLanguage: "pt-BR",
+          spatialCoverage: {
+            "@type": "Place",
+            name: cityName,
+            geo: { "@type": "GeoCoordinates", latitude: city.lat, longitude: city.lng },
+          },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+            { "@type": "ListItem", position: 3, name: cat.name, item: `${SITE}/blog/categoria/${cat.slug}` },
+            { "@type": "ListItem", position: 4, name: cityName, item: `${SITE}/blog/categoria/${cat.slug}/${citySlug}` },
+          ],
+        },
+        localBusiness,
+      ],
+    });
+  }
+}
 // ---- 72 páginas locais bairro × serviço (manifesto SSG) ----
 for (const bs of BAIRRO_SERVICOS) {
   const desc = `${bs.servicoLabel} no bairro ${bs.bairro}, ${bs.cidade}: atendimento rápido, orçamento sem compromisso e garantia escrita. WhatsApp (41) 99745-2053. A partir de R$ 99,99.`;
