@@ -382,7 +382,7 @@ export const ARTICLES: BlogArticle[] = [
     keywords: "conserto placa mae notebook curitiba, reparo bga, conserto notebook nao liga",
     category: "Assistência Técnica",
     readTime: "7 min",
-    cover: "https://images.unsplash.com/photo-1591488320449-011701bb6704",
+    cover: "/blog/covers/conserto-placa-mae-notebook-curitiba.webp",
     contentHtml: `
       <p>Quando um <strong>notebook não liga</strong>, mostra tela preta ou desliga sozinho, em 6 de cada 10 casos o problema está na placa-mãe. Em Curitiba, o conserto especializado custa muito menos que um aparelho novo — desde que o diagnóstico seja feito por quem entende de eletrônica em nível de componente.</p>
       <h2>1. Sintomas típicos de placa-mãe</h2>
@@ -417,7 +417,7 @@ export const ARTICLES: BlogArticle[] = [
     keywords: "conserto tv tela quebrada curitiba, tela tv trincada, reparo display tv",
     category: "Assistência Técnica",
     readTime: "5 min",
-    cover: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1",
+    cover: "/blog/covers/tv-com-tela-quebrada-vale-a-pena-consertar.webp",
     contentHtml: `
       <p>A maior dúvida de quem tem uma <strong>TV com tela quebrada</strong> é se o reparo compensa. A resposta direta: <strong>quase nunca compensa trocar o painel</strong> — mas existem casos em que o conserto faz total sentido.</p>
       <h2>1. Quebra externa vs. interna</h2>
@@ -448,7 +448,7 @@ export const ARTICLES: BlogArticle[] = [
     keywords: "ar condicionado nao gela, conserto ar condicionado curitiba, recarga gas split",
     category: "Assistência Técnica",
     readTime: "6 min",
-    cover: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789",
+    cover: "/blog/covers/ar-condicionado-nao-gela-causas-conserto.webp",
     contentHtml: `
       <p>Quando o <strong>ar-condicionado split não gela</strong>, o reflexo é pensar "acabou o gás". Em 4 de 10 casos, é outra coisa — e tem solução barata.</p>
       <h2>1. Filtro e evaporadora sujos (40% dos casos)</h2>
@@ -480,7 +480,7 @@ export const ARTICLES: BlogArticle[] = [
     keywords: "geladeira fazendo barulho, conserto geladeira curitiba, compressor geladeira",
     category: "Assistência Técnica",
     readTime: "5 min",
-    cover: "https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5",
+    cover: "/blog/covers/geladeira-fazendo-barulho-quando-preocupar.webp",
     contentHtml: `
       <p>Geladeira faz barulho — é normal. O problema é quando o som muda de padrão ou aumenta. Aqui está o guia rápido para identificar e agir cedo (antes de virar troca de compressor).</p>
       <h2>Estalos curtos (normal)</h2>
@@ -510,7 +510,7 @@ export const ARTICLES: BlogArticle[] = [
     keywords: "maquina de lavar nao centrifuga, conserto maquina lavar curitiba, lavadora",
     category: "Assistência Técnica",
     readTime: "5 min",
-    cover: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1",
+    cover: "/blog/covers/maquina-de-lavar-nao-centrifuga-causas.webp",
     contentHtml: `
       <p>Máquina lava bem, mas <strong>não centrifuga</strong> e a roupa sai encharcada? Antes de chamar o técnico, faça três checagens — e se não resolver, sabe exatamente o que pedir no orçamento.</p>
       <h2>Antes do técnico (5 minutos)</h2>
@@ -541,7 +541,7 @@ export const ARTICLES: BlogArticle[] = [
     keywords: "troca bateria iphone curitiba, saude bateria iphone, bateria viciada apple",
     category: "Assistência Técnica",
     readTime: "5 min",
-    cover: "https://images.unsplash.com/photo-1556656793-08538906a9f8",
+    cover: "/blog/covers/iphone-bateria-viciada-quando-trocar.webp",
     contentHtml: `
       <p>Notou que o iPhone descarrega rápido, desliga com 30% ou esquenta? Provavelmente é a bateria. Veja como confirmar e o que pesar antes da troca.</p>
       <h2>1. Onde ver a saúde</h2>

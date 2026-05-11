@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import type { Session } from "@supabase/supabase-js";
 import ReviewsAdmin from "@/components/admin/ReviewsAdmin";
 import TermsStats from "@/components/admin/TermsStats";
+import { downloadProjectSpec } from "@/lib/projectSpec";
 import { Star } from "lucide-react";
 
 interface TermRecord {
@@ -304,6 +305,9 @@ const AdminPanel = () => {
                 </Button>
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/fotos-bairro"><FileText className="h-4 w-4" /> Fotos por Bairro×Serviço</a>
+                </Button>
+                <Button variant="outline" size="sm" onClick={downloadProjectSpec} className="gap-2" title="Baixa um .md com regras do quiz, valores, termos, botões WhatsApp e auto-cidade">
+                  <Download className="h-4 w-4" /> Exportar Spec (.md)
                 </Button>
                 <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2">
                   <LogOut className="h-4 w-4" /> Sair
