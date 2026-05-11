@@ -539,6 +539,63 @@ const WhatsAppQuizDialog = ({
           </div>
         </DialogHeader>
 
+        {detectedHint && !detectedHint.dismissed && step === 1 && (
+          <div
+            role="status"
+            className="flex items-start gap-2 rounded-md border border-primary/20 bg-primary/5 px-3 py-2 text-xs"
+          >
+            <MapPin className="h-3.5 w-3.5 mt-0.5 text-primary shrink-0" />
+            <div className="flex-1">
+              Detectamos que você está em{" "}
+              <strong>{detectedHint.city}</strong>
+              <span className="text-muted-foreground">
+                {" "}
+                ({detectedHint.source === "gps" ? "GPS" : "IP, aproximado"}).
+              </span>{" "}
+              Atender aqui mesmo?
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                className="text-primary font-semibold hover:underline"
+                onClick={() => {
+                  if (detectedHint.city) {
+                    setCity(detectedHint.city);
+                    setUserLocation({
+                      city: detectedHint.city,
+                      neighborhood,
+                      source: detectedHint.source,
+                    });
+                    logLocationConsent({
+                      source: detectedHint.source,
+                      city: detectedHint.city,
+                      consent: true,
+                    });
+                  }
+                  setDetectedHint({ ...detectedHint, dismissed: true });
+                }}
+              >
+                Sim
+              </button>
+              <span className="text-muted-foreground">·</span>
+              <button
+                type="button"
+                className="text-muted-foreground hover:text-foreground hover:underline"
+                onClick={() => {
+                  logLocationConsent({
+                    source: "manual",
+                    city: detectedHint.city,
+                    consent: false,
+                  });
+                  setDetectedHint({ ...detectedHint, dismissed: true });
+                }}
+              >
+                Escolher outra
+              </button>
+            </div>
+          </div>
+        )}
+
         {step === 1 && (
           <div className="space-y-4">
             <div ref={refs.service}>
