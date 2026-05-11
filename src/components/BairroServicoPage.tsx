@@ -355,6 +355,99 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           </div>
         </section>
 
+        {/* Serviços no bairro: cruzamento serviço × bairro */}
+        <section
+          id="servicos-no-bairro"
+          className="py-12 bg-muted/30 scroll-mt-20"
+          aria-labelledby="servicos-no-bairro-titulo"
+        >
+          <div className="container max-w-5xl">
+            <h2
+              id="servicos-no-bairro-titulo"
+              className="font-display text-2xl md:text-3xl font-bold text-center mb-3"
+            >
+              Serviços no bairro {data.bairro}
+            </h2>
+            <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+              Além de {data.servicoLabel.toLowerCase()}, atendemos outros serviços no <strong>{data.bairro}</strong>, em {data.cidade}.
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              {outrosServicosNoBairro.map((s) => (
+                <Link
+                  key={s.path}
+                  to={s.path}
+                  title={`${s.label} no ${data.bairro}, ${data.cidade}`}
+                  onClick={() =>
+                    trackClick({
+                      event: "bairro_cross_service_click",
+                      surface: "bairro_servicos_no_bairro",
+                      label: s.label,
+                      neighborhood: data.bairro,
+                      city: data.cidade,
+                    })
+                  }
+                  className="flex items-center gap-2 bg-card rounded-xl p-4 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
+                >
+                  <Check className="h-4 w-4 text-secondary shrink-0" />
+                  <span className="text-sm">{s.label} no {data.bairro}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Atendemos este bairro: bairros vizinhos com o mesmo serviço */}
+        <section
+          id="atendemos-este-bairro"
+          className="py-12 bg-background border-t border-border/40 scroll-mt-20"
+          aria-labelledby="atendemos-este-bairro-titulo"
+        >
+          <div className="container max-w-5xl">
+            <h2
+              id="atendemos-este-bairro-titulo"
+              className="font-display text-2xl md:text-3xl font-bold text-center mb-3"
+            >
+              Atendemos este bairro: {data.bairro}, {data.cidade}
+            </h2>
+            <p className="text-center text-muted-foreground mb-8">
+              Cobrimos todo o {data.bairro} e regiões vizinhas. Veja outros bairros com {data.servicoLabel.toLowerCase()}:
+            </p>
+            {outrosBairrosMesmoServico.length > 0 && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {outrosBairrosMesmoServico.map((b) => (
+                  <Link
+                    key={b.path}
+                    to={b.path}
+                    title={`${data.servicoLabel} no ${b.bairro}, ${b.cidade}`}
+                    onClick={() =>
+                      trackClick({
+                        event: "bairro_cross_neighborhood_click",
+                        surface: "bairro_atendemos_este_bairro",
+                        label: b.bairro,
+                        service: data.servicoLabel,
+                        city: b.cidade,
+                        neighborhood: b.bairro,
+                      })
+                    }
+                    className="flex items-center gap-2 bg-card rounded-xl p-3 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
+                  >
+                    <MapPin className="h-4 w-4 text-secondary shrink-0" />
+                    <span className="text-sm">{data.servicoLabel} no {b.bairro}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+            <div className="mt-6 text-center">
+              <Link
+                to={`/${data.citySlug}`}
+                className="text-primary hover:underline font-medium"
+              >
+                Ver todos os bairros atendidos em {data.cidade} →
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section id="contato" className="py-12 bg-secondary scroll-mt-20">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-3">
