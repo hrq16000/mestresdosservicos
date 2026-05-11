@@ -605,6 +605,7 @@ const App = () => (
             <Route path="/precos" element={<Precos />} />
             <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/cadastro-prestador" element={<CadastroPrestador />} />
+            <Route path="/hub-prestadores" element={<HubPrestadores />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/categoria/:categorySlug" element={<Blog />} />
             <Route path="/blog/categoria/:categorySlug/:cidadeSlug" element={<Blog />} />
