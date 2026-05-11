@@ -110,6 +110,7 @@ Crawl-delay: 10
 # Sitemaps - Importante para indexação
 Sitemap: https://mestredosservicos.com.br/sitemap.xml
 Sitemap: https://mestredosservicos.com.br/sitemap-index.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-capitais.xml
 
 # Host canônico
 Host: https://mestredosservicos.com.br

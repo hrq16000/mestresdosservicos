@@ -2,7 +2,7 @@
 // quiz, botões WhatsApp, termos, valores e auto-detecção de cidade.
 // Pode ser baixado pelo /admin para reutilizar em outros projetos com a mesma régua.
 import { INFORMATICA_PACKAGES } from "@/components/WhatsAppQuizDialog";
-import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
+import { CAPITAIS_POR_REGIAO, type CapitalBR } from "@/data/capitaisBrasil";
 
 const NL = "\n";
 
@@ -131,6 +131,75 @@ export function downloadProjectSpec() {
   const stamp = new Date().toISOString().slice(0, 10);
   a.href = url;
   a.download = `mestre-dos-servicos_spec_${stamp}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * Spec por capital — regras do quiz com cidade/UF já preenchidas para revisão.
+ */
+export function buildCapitalSpecMarkdown(slug: string): string {
+  const all = CAPITAIS_POR_REGIAO.flatMap((r) =>
+    r.capitais.map((c) => ({ ...c, regiao: r.nome })),
+  );
+  const cap = all.find((c) => c.slug === slug);
+  if (!cap) return `# Capital não encontrada: ${slug}`;
+  const today = new Date().toISOString().slice(0, 10);
+  const url = `https://mestredosservicos.com.br/capital/${cap.slug}`;
+  const presencial = ["curitiba"].includes(cap.slug);
+  const tag = presencial ? "atendimento presencial" : "parceiro local — valores podem variar";
+  const waMsg =
+    `Olá! Gostaria de orçamento para *<SERVIÇO>* em *${cap.nome}/${cap.uf}* (${tag}).\n` +
+    `*Descrição:* <descrição do problema>\n` +
+    `*Urgência:* <Hoje | 24h | Esta semana | Sem pressa>\n` +
+    `*Local:* ${cap.nome} — <bairro/referência>\n` +
+    `*Nome:* <nome>\n*Telefone:* <DDD + número>\n` +
+    `_Aceito os Termos do orçamento pré-aprovado._`;
+
+  return [
+    `# Spec — ${cap.nome}/${cap.uf} (Região ${(cap as CapitalBR & { regiao: string }).regiao})`,
+    `_Atualizado em ${today}_`,
+    "",
+    `- **URL pública:** ${url}`,
+    `- **Cobertura:** ${tag}`,
+    `- **WhatsApp:** (41) 9 9745-2053`,
+    "",
+    `## Quiz — pré-preenchimento automático`,
+    `- Cidade: \`${cap.nome}\``,
+    `- UF: \`${cap.uf}\``,
+    `- Slug rota: \`${cap.slug}\``,
+    `- Tag de origem (analytics): \`capital_${cap.slug}\``,
+    `- Bairro: usuário digita (sem inferência automática fora do metro de Curitiba).`,
+    "",
+    `## Mensagem WhatsApp gerada`,
+    "```",
+    waMsg,
+    "```",
+    "",
+    `## JSON-LD LocalBusiness emitido`,
+    "- `@type: LocalBusiness`",
+    `- \`name: "Mestre dos Serviços — ${cap.nome}/${cap.uf} (Parceiros)"\``,
+    "- `address.addressLocality / addressRegion / addressCountry: BR`",
+    "- `telephone: +5541997452053`",
+    "- `offers.lowPrice: 99.99` (BRL) — \"a partir de R$ 99,99 por até 30 minutos\"",
+    "- `disambiguatingDescription`: atribuição via prestadores parceiros credenciados",
+    "",
+    `## Regras-chave`,
+    `- Valor final depende de **serviço, deslocamento, prestador e atividade**.`,
+    `- Orçamento **pré-aprovado por WhatsApp** antes de qualquer execução.`,
+    `- Garantia mínima de 90 dias (CDC art. 26).`,
+    `- Aceite de termos obrigatório (registrado em \`terms_acceptance\`).`,
+  ].join(NL);
+}
+
+export function downloadCapitalSpec(slug: string) {
+  const md = buildCapitalSpecMarkdown(slug);
+  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const stamp = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `mestre-dos-servicos_capital_${slug}_${stamp}.md`;
   a.click();
   URL.revokeObjectURL(url);
 }
