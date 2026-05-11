@@ -14,6 +14,7 @@
     "check:schemas": "bunx tsx scripts/validate-schemas.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
     "check:banners": "node scripts/verify-banners.mjs",
+    "gen:sitemap-bairros": "bunx tsx scripts/gen-sitemap-bairros.ts",
     "preview": "vite preview"
   },
   "dependencies": {
