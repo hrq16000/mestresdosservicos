@@ -28,8 +28,19 @@ import { trackBlogSearch, trackBlogFilter } from "@/lib/track";
 const PAGE_SIZE = 9;
 const SITE = "https://mestredosservicos.com.br";
 
+const CITY_NAMES: Record<string, string> = {
+  "curitiba": "Curitiba",
+  "sao-jose-dos-pinhais": "São José dos Pinhais",
+  "pinhais": "Pinhais",
+  "colombo": "Colombo",
+  "araucaria": "Araucária",
+  "campo-largo": "Campo Largo",
+  "piraquara": "Piraquara",
+};
+
 const Blog = () => {
-  const { categorySlug: catSlug } = useParams();
+  const { categorySlug: catSlug, cidadeSlug } = useParams();
+  const cityName = cidadeSlug ? CITY_NAMES[cidadeSlug] : null;
   const [params, setParams] = useSearchParams();
 
   const categories = getCategories();
@@ -37,6 +48,8 @@ const Blog = () => {
 
   // 404 if a category is in the URL but doesn't exist.
   if (catSlug && !activeCategory) return <Navigate to="/blog" replace />;
+  // 404 if cidade param exists but is invalid
+  if (cidadeSlug && !cityName) return <Navigate to={`/blog/categoria/${catSlug}`} replace />;
 
   const q = (params.get("q") || "").trim();
   const page = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
@@ -98,15 +111,21 @@ const Blog = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const baseUrl = activeCategory
+  const baseUrl = activeCategory && cidadeSlug
+    ? `${SITE}/blog/categoria/${catSlug}/${cidadeSlug}`
+    : activeCategory
     ? `${SITE}/blog/categoria/${catSlug}`
     : `${SITE}/blog`;
   const canonical = safePage === 1 ? baseUrl : `${baseUrl}?page=${safePage}`;
 
-  const heading = activeCategory
+  const heading = activeCategory && cityName
+    ? `${activeCategory} em ${cityName} — Blog`
+    : activeCategory
     ? `Blog — ${activeCategory}`
     : "Blog Mestre dos Serviços";
-  const subheading = activeCategory
+  const subheading = activeCategory && cityName
+    ? `Guias, dicas e profissionais de ${activeCategory.toLowerCase()} em ${cityName}. Atendimento Mestre dos Serviços via WhatsApp (41) 99745-2053.`
+    : activeCategory
     ? `Guias, dicas e tutoriais sobre ${activeCategory.toLowerCase()} em Curitiba e região.`
     : "Guias práticos, comparativos de preço e dicas profissionais para escolher bem o serviço técnico certo em Curitiba e região.";
 

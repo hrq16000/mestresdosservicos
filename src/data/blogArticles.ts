@@ -1570,5 +1570,6 @@ export const getCategoryByName = (slug: string) =>
 export const buildCoverSrc = (raw: string, w = 1200, h?: number) => {
   if (!raw.includes("unsplash.com")) return raw;
   const base = raw.split("?")[0];
-  return `${base}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ""}&q=80`;
+  // fm=webp + auto=format faz Unsplash entregar WebP/AVIF quando o browser suporta
+  return `${base}?auto=format&fit=crop&fm=webp&w=${w}${h ? `&h=${h}` : ""}&q=80`;
 };

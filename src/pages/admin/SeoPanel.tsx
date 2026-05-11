@@ -526,15 +526,51 @@ const SeoPanel = () => {
     }
 
     const results: typeof resourceCheck.results = [];
-    // Página (HEAD)
+
+    // Página (GET para extrair links/imagens/scripts reais)
+    let html = "";
     try {
-      const r = await fetch(fullUrl, { method: "HEAD", mode: "cors" });
+      const r = await fetch(fullUrl, { method: "GET", mode: "cors", cache: "no-store" });
       results.push({ url: fullUrl, type: "page", ok: r.ok, status: r.status });
-    } catch (e) {
+      if (r.ok) html = await r.text();
+    } catch {
       results.push({ url: fullUrl, type: "page", ok: null, error: "CORS/offline" });
     }
-    // Imagens (Image preload, sem CORS)
-    const imageUrls = Array.from(new Set([ogImage, ...schemaImages]));
+
+    // Parse HTML real para coletar <a>, <img>, <script>
+    const pageImages: string[] = [];
+    const pageScripts: string[] = [];
+    const pageLinks: string[] = [];
+    if (html) {
+      try {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        doc.querySelectorAll("img[src]").forEach((el) => {
+          const u = (el as HTMLImageElement).getAttribute("src");
+          if (u && !u.startsWith("data:")) pageImages.push(new URL(u, fullUrl).href);
+        });
+        doc.querySelectorAll("script[src]").forEach((el) => {
+          const u = (el as HTMLScriptElement).getAttribute("src");
+          if (u) pageScripts.push(new URL(u, fullUrl).href);
+        });
+        doc.querySelectorAll("a[href]").forEach((el) => {
+          const u = (el as HTMLAnchorElement).getAttribute("href");
+          if (!u) return;
+          if (u.startsWith("#") || u.startsWith("mailto:") || u.startsWith("tel:") || u.startsWith("whatsapp:") || u.startsWith("javascript:")) return;
+          try {
+            const abs = new URL(u, fullUrl).href;
+            // só checa links internos (mesmo host) — externos podem bloquear CORS
+            if (abs.startsWith(SITE) || abs.startsWith(window.location.origin)) {
+              pageLinks.push(abs);
+            }
+          } catch { /* ignore */ }
+        });
+      } catch {
+        results.push({ url: fullUrl, type: "page", ok: false, error: "parse HTML falhou" });
+      }
+    }
+
+    // Imagens (Image preload, sem CORS) — schemas + img tags da página + og
+    const imageUrls = Array.from(new Set([ogImage, ...schemaImages, ...pageImages]));
     await Promise.all(
       imageUrls.map(
         (u) =>
@@ -547,10 +583,39 @@ const SeoPanel = () => {
           }),
       ),
     );
+
+    // Scripts (HEAD)
+    const scriptUrls = Array.from(new Set(pageScripts));
+    await Promise.all(
+      scriptUrls.map(async (u) => {
+        try {
+          const r = await fetch(u, { method: "HEAD", mode: "no-cors", cache: "no-store" });
+          // no-cors devolve opaque (status=0); se chegou aqui sem throw, considera ok
+          results.push({ url: u, type: "script", ok: r.type === "opaque" ? true : r.ok, status: r.status || undefined });
+        } catch {
+          results.push({ url: u, type: "script", ok: false, error: "load error" });
+        }
+      }),
+    );
+
+    // Links internos (HEAD) — limita a 30 para não sobrecarregar
+    const uniqueLinks = Array.from(new Set(pageLinks)).slice(0, 30);
+    await Promise.all(
+      uniqueLinks.map(async (u) => {
+        try {
+          const r = await fetch(u, { method: "HEAD", cache: "no-store" });
+          results.push({ url: u, type: "page", ok: r.ok, status: r.status });
+        } catch {
+          results.push({ url: u, type: "page", ok: null, error: "CORS/offline" });
+        }
+      }),
+    );
+
     setResourceCheck({ busy: false, results });
     const broken = results.filter((r) => r.ok === false).length;
-    if (broken === 0) toast.success("Recursos OK");
-    else toast.error(`${broken} recurso(s) com problema`);
+    const total = results.length;
+    if (broken === 0) toast.success(`Recursos OK (${total} verificados)`);
+    else toast.error(`${broken}/${total} recurso(s) com problema`);
   };
 
   return (
