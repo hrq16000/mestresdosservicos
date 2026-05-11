@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Monitor } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
+import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";
 
 const Informatica = () => {
   const services = [
