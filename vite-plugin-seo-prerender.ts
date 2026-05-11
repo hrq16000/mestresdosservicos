@@ -266,8 +266,18 @@ export function seoPrerender(): Plugin {
 
         if (route.schemas?.length) {
           for (const schema of route.schemas) {
+            // Se houver og_image override, reflete também na imagem do schema
+            // (LocalBusiness, Article, etc.) para preview consistente em ferramentas.
+            const finalSchema = ogImageOverride
+              ? JSON.parse(
+                  JSON.stringify(schema).replace(
+                    /"image"\s*:\s*"[^"]*"/g,
+                    `"image":"${ogImageOverride.replace(/"/g, '\\"')}"`,
+                  ),
+                )
+              : schema;
             head.push(
-              `<script type="application/ld+json">${JSON.stringify(schema).replace(
+              `<script type="application/ld+json">${JSON.stringify(finalSchema).replace(
                 /</g,
                 "\\u003c"
               )}</script>`
