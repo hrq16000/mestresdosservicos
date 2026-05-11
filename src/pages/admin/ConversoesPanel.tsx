@@ -122,6 +122,10 @@ const ConversoesPanel = () => {
     (e) => `${e.neighborhood} — ${e.city || "?"}`
   );
 
+  const byRoute = groupBy(wa, (e) => e.page_path || "");
+  const opensByRoute = groupBy(opens, (e) => e.page_path || "");
+  const submitsByRoute = groupBy(submits, (e) => e.page_path || "");
+
   // Origem do clique (tel: vs wa.me vs float vs CTA, etc.) — usa o campo `surface`.
   const SURFACE_LABELS: Record<string, string> = {
     global_intercept: "Link WhatsApp (wa.me)",
@@ -244,6 +248,7 @@ const ConversoesPanel = () => {
           <TabsTrigger value="service">Por serviço</TabsTrigger>
           <TabsTrigger value="city">Por cidade</TabsTrigger>
           <TabsTrigger value="neighborhood">Por bairro</TabsTrigger>
+          <TabsTrigger value="route">Por rota</TabsTrigger>
           <TabsTrigger value="origin">Por origem</TabsTrigger>
           <TabsTrigger value="funnel">Funil</TabsTrigger>
         </TabsList>
@@ -279,6 +284,23 @@ const ConversoesPanel = () => {
               <Table rows={byNeighborhood} headLabel="Bairro" />
             </CardContent>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="route">
+          <div className="grid md:grid-cols-3 gap-4">
+            <Card>
+              <CardHeader><CardTitle>Cliques por rota</CardTitle></CardHeader>
+              <CardContent><Table rows={byRoute} headLabel="Rota (page_path)" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz aberto por rota</CardTitle></CardHeader>
+              <CardContent><Table rows={opensByRoute} headLabel="Rota" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz enviado por rota (lead)</CardTitle></CardHeader>
+              <CardContent><Table rows={submitsByRoute} headLabel="Rota" /></CardContent>
+            </Card>
+          </div>
         </TabsContent>
 
         <TabsContent value="origin">
