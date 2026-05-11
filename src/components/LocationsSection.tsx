@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Armchair, Users, MapPin, Globe2 } from "lucide-react";
+import { Armchair, Users, MapPin, Globe2, Building2, FileText, Wallet, ShieldCheck } from "lucide-react";
 import LocationCard from "./LocationCard";
 import { trackCommunity } from "@/lib/track";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
@@ -133,6 +133,61 @@ const LocationsSection = () => {
           </div>
           <p className="text-xs text-muted-foreground mt-4">
             Quer atender pela sua cidade? <Link to="/cadastro-prestador" className="underline font-medium">Cadastre-se como parceiro</Link>.
+          </p>
+        </div>
+
+        {/* Hub Nacional de Prestadores — escopo amplo */}
+        <div className="mt-10 rounded-2xl border border-primary/30 bg-gradient-to-br from-primary/5 via-card to-secondary/5 p-5 md:p-7">
+          <div className="flex items-start gap-3 mb-4">
+            <div className="bg-primary/15 rounded-xl p-3 shrink-0">
+              <Building2 className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg md:text-xl font-bold text-foreground">
+                Hub de Prestadores — todo serviço, em todo o Brasil
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Do reparo rápido ao projeto completo: empreiteiros, mestres de obras, técnicos especialistas e
+                equipes credenciadas em <strong>todas as cidades do Brasil</strong>. Atendemos pessoa física e
+                jurídica, com flexibilidade comercial conforme o porte do serviço.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="rounded-xl bg-card border border-border/50 p-4">
+              <ShieldCheck className="h-5 w-5 text-primary mb-2" />
+              <p className="text-sm font-semibold text-foreground">Todo tipo de serviço</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Básico rápido, manutenções, reformas, obras, projetos comerciais e industriais.
+              </p>
+            </div>
+            <div className="rounded-xl bg-card border border-border/50 p-4">
+              <MapPin className="h-5 w-5 text-primary mb-2" />
+              <p className="text-sm font-semibold text-foreground">Todo o Brasil</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Capitais, regiões metropolitanas e interior — rede de parceiros credenciados.
+              </p>
+            </div>
+            <div className="rounded-xl bg-card border border-border/50 p-4">
+              <FileText className="h-5 w-5 text-primary mb-2" />
+              <p className="text-sm font-semibold text-foreground">CPF, CNPJ, com ou sem NF</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Atendimento residencial, comercial e corporativo. Nota fiscal sob demanda.
+              </p>
+            </div>
+            <div className="rounded-xl bg-card border border-border/50 p-4">
+              <Wallet className="h-5 w-5 text-primary mb-2" />
+              <p className="text-sm font-semibold text-foreground">À vista ou faturado</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                Pix, cartão, boleto e faturamento corporativo (mediante análise).
+              </p>
+            </div>
+          </div>
+
+          <p className="text-xs text-muted-foreground mt-4">
+            * Valores, prazos, emissão de NF e condições de pagamento variam conforme escopo, deslocamento,
+            cidade e prestador parceiro. Confirmação no orçamento.
           </p>
         </div>
 
