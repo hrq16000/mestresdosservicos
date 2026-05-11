@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const RedeWifi = () => {
   const services = [
@@ -142,6 +143,7 @@ const RedeWifi = () => {
             </div>
           </section>
         </main>
+        <PriceWhatsAppCTA />
         <Footer />
         <WhatsAppFloat />
       </div>

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const MontagemMoveis = () => {
   const services = [
@@ -427,6 +428,7 @@ const MontagemMoveis = () => {
             </div>
           </section>
         </main>
+        <PriceWhatsAppCTA />
         <Footer />
         <WhatsAppFloat />
       </div>

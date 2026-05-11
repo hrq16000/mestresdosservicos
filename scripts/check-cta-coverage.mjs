@@ -15,7 +15,7 @@ import { join } from "node:path";
 
 const ROOT = "src/pages";
 const TEMPLATE_RE =
-  /from ["']@\/components\/(NeighborhoodPageTemplate|ServiceLocationPageTemplate|BairroServicoPage|ServicePageTemplate|LocationPageTemplate|ConstructionPageTemplate|PremiumRepairPageTemplate|EquipmentPageTemplate|FurnitureAssemblyPageTemplate|FAQPageTemplate|AboutServiceTemplate)["']/;
+  /from ["']@\/components\/(NeighborhoodPageTemplate|ServiceLocationPageTemplate|BairroServicoPage|ServicePageTemplate|LocationPageTemplate|ConstructionPageTemplate|PremiumRepairPageTemplate|EquipmentPageTemplate|FurnitureAssemblyPageTemplate|FAQPageTemplate|AboutServiceTemplate|PriceWhatsAppCTA)["']/;
 
 // Pages that target a city or a bairro
 const CITY_BAIRRO_DIRS = ["bairros", "servicos", "equipamentos", "premium"];

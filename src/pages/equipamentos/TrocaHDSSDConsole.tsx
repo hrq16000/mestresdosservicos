@@ -17,6 +17,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { Button } from "@/components/ui/button";
+import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/troca-hd-ssd-videogame`;
@@ -585,6 +586,8 @@ const TrocaHDSSDConsole = () => {
           </div>
         </section>
       </main>
+
+      <PriceWhatsAppCTA />
 
       <Footer />
       <WhatsAppFloat />

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const MontagemMoveisCentroPinhais = () => {
   const services = ["Montagem de guarda-roupas", "Montagem de camas e beliches", "Montagem de estantes", "Montagem de mesas", "Montagem de escrivaninhas", "Desmontagem para mudança", "Remontagem pós-mudança", "Móveis planejados"];
@@ -39,6 +40,7 @@ const MontagemMoveisCentroPinhais = () => {
           <section className="py-16 bg-background"><div className="container"><h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Serviços de Montagem</h2><div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">{services.map((service, index) => (<div key={index} className="flex items-center gap-3 bg-muted/50 rounded-xl p-4 border border-border/50"><div className="w-8 h-8 bg-secondary/20 rounded-lg flex items-center justify-center flex-shrink-0"><Check className="h-4 w-4 text-primary" /></div><span className="text-foreground">{service}</span></div>))}</div></div></section>
           <section className="py-16 bg-secondary"><div className="container text-center"><h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">Móvel chegou no Centro?</h2><p className="text-secondary-foreground/80 mb-6">Orçamento grátis!</p><a href="https://wa.me/5541997452053?text=Olá! Preciso de montagem de móveis no Centro de Pinhais." target="_blank" rel="noopener noreferrer"><Button variant="default" size="xl" className="gap-2"><MessageCircle className="h-5 w-5" />Chamar Montador</Button></a></div></section>
         </main>
+        <PriceWhatsAppCTA />
         <Footer /><WhatsAppFloat />
       </div>
     </>
