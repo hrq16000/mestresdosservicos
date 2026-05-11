@@ -28,6 +28,7 @@ const sitemaps = [
   "sitemap-construcao.xml",
   "sitemap-eletronicos.xml",
   "sitemap-premium.xml",
+  "sitemap-servicos-cidade.xml",
 ];
 
 const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
