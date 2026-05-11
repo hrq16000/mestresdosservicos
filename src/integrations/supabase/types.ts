@@ -574,6 +574,63 @@ export type Database = {
         }
         Relationships: []
       }
+      sitemap_refresh_runs: {
+        Row: {
+          details: Json | null
+          google_sitemap_status: number | null
+          id: string
+          new_urls: number
+          pinged_indexnow: number
+          ran_at: string
+          total_urls: number
+        }
+        Insert: {
+          details?: Json | null
+          google_sitemap_status?: number | null
+          id?: string
+          new_urls?: number
+          pinged_indexnow?: number
+          ran_at?: string
+          total_urls?: number
+        }
+        Update: {
+          details?: Json | null
+          google_sitemap_status?: number | null
+          id?: string
+          new_urls?: number
+          pinged_indexnow?: number
+          ran_at?: string
+          total_urls?: number
+        }
+        Relationships: []
+      }
+      sitemap_url_snapshots: {
+        Row: {
+          first_seen_at: string
+          id: string
+          last_pinged_at: string | null
+          ping_status: string | null
+          sitemap_name: string
+          url: string
+        }
+        Insert: {
+          first_seen_at?: string
+          id?: string
+          last_pinged_at?: string | null
+          ping_status?: string | null
+          sitemap_name: string
+          url: string
+        }
+        Update: {
+          first_seen_at?: string
+          id?: string
+          last_pinged_at?: string | null
+          ping_status?: string | null
+          sitemap_name?: string
+          url?: string
+        }
+        Relationships: []
+      }
       terms_acceptance: {
         Row: {
           accepted_at: string
