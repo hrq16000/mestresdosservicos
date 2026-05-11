@@ -65,11 +65,11 @@ const Contato = () => {
       `💬 Observações: ${formData.mensagem || "Nenhuma"}`
     );
 
-    window.open(`https://wa.me/5541997452053?text=${message}`, "_blank");
-    
+    // Não abrimos o WhatsApp diretamente — abre o quiz com aceite de termos.
+    window.dispatchEvent(new CustomEvent("mds-open-quiz"));
     toast({
-      title: "Redirecionando para WhatsApp",
-      description: "Complete o agendamento enviando a mensagem no WhatsApp.",
+      title: "Confirme seus dados no quiz",
+      description: "Para agendar, finalize as 3 etapas e aceite os termos.",
     });
   };
 
