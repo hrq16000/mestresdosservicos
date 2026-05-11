@@ -1147,9 +1147,9 @@ const WhatsAppQuizDialog = ({
               <div className="flex items-start gap-2 text-sm">
                 <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold mb-1">{getTermsCopy(service).title}</p>
+                  <p className="font-semibold mb-1">{getTermsCopy(service, informaticaPkg).title}</p>
                   <p className="text-muted-foreground text-xs leading-relaxed whitespace-pre-line">
-                    {getTermsCopy(service).body}
+                    {getTermsCopy(service, informaticaPkg).body}
                   </p>
                   <p className="text-muted-foreground text-xs leading-relaxed mt-2">
                     Ao continuar você declara ter lido e aceito os{" "}
