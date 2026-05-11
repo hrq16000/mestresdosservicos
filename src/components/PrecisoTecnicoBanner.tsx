@@ -55,7 +55,7 @@ export default function PrecisoTecnicoBanner({
   const isCompact = mobilePreset === "compact";
 
   const imgClass = isLetterbox
-    ? "block w-full h-[140px] xs:h-[160px] sm:h-auto object-contain bg-[#0b1d3a] rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
+    ? "block w-full h-[140px] min-[400px]:h-[160px] sm:h-auto object-contain bg-[#0b1d3a] rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
     : isCompact
       ? "block w-full h-auto min-h-[96px] rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
       : "block w-full h-auto rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]";
