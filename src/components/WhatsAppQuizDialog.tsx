@@ -652,20 +652,27 @@ const WhatsAppQuizDialog = ({
                     setGeoLoading(true);
                     // Fallback IP/operadora — usado se GPS falhar ou indisponível.
                     const ipFallback = async () => {
-                      try {
-                        const r = await fetch("https://ipapi.co/json/", { cache: "no-store" });
-                        if (!r.ok) return false;
-                        const d = await r.json();
-                        if (!d?.city) return false;
-                        if (CITIES.includes(d.city)) setCity(d.city);
-                        else { setCity("Outra"); setCustomCity(d.city); }
-                        toast.message(
-                          `Cidade aproximada por IP: ${d.city}. Escolha o endereço exato abaixo.`
-                        );
-                        return true;
-                      } catch {
+                      const { detectByIP } = await import("@/lib/userLocation");
+                      const { logLocationConsent } = await import("@/lib/locationConsent");
+                      const r = await detectByIP();
+                      if (!r?.city) {
+                        logLocationConsent({ source: "error", provider: "ip-cascade", consent: false });
                         return false;
                       }
+                      if (CITIES.includes(r.city)) setCity(r.city);
+                      else { setCity("Outra"); setCustomCity(r.city); }
+                      logLocationConsent({
+                        source: "ip",
+                        provider: r.provider,
+                        city: r.city,
+                        region: r.region,
+                        country: r.country,
+                        consent: true,
+                      });
+                      toast.message(
+                        `Cidade aproximada por IP: ${r.city}. Confirme o endereço exato abaixo.`
+                      );
+                      return true;
                     };
                     if (!navigator.geolocation) {
                       const ok = await ipFallback();
@@ -712,6 +719,14 @@ const WhatsAppQuizDialog = ({
                         neighborhood: detectedNeighborhood || neighborhood,
                         source: "gps",
                       });
+                      const { logLocationConsent } = await import("@/lib/locationConsent");
+                      logLocationConsent({
+                        source: "gps",
+                        provider: "nominatim",
+                        city: detectedCity || city,
+                        neighborhood: detectedNeighborhood || neighborhood,
+                        consent: true,
+                      });
                       if (accuracy > 200) {
                         toast.warning(
                           `Precisão baixa (~${Math.round(accuracy)}m). Escolha o endereço exato abaixo.`
@@ -720,6 +735,8 @@ const WhatsAppQuizDialog = ({
                         toast.success("Endereço detectado — confira e confirme abaixo.");
                       }
                     } catch {
+                      const { logLocationConsent } = await import("@/lib/locationConsent");
+                      logLocationConsent({ source: "denied", provider: "gps", consent: false });
                       const ok = await ipFallback();
                       if (!ok) toast.error("GPS e IP falharam — preencha manualmente.");
                     } finally {
