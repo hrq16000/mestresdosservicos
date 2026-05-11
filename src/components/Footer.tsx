@@ -84,7 +84,7 @@ const Footer = () => {
             className="cta-shine inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-sm md:text-base shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
           >
             <MessageCircle className="h-5 w-5" />
-            <span>WhatsApp: (41) 99745-2053</span>
+            <span>Solicitar contato pelo WhatsApp</span>
           </button>
           {/* Chips de serviço — pré-seleciona o serviço no quiz */}
           <div className="mt-3 flex flex-wrap justify-center gap-2">
@@ -208,20 +208,23 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-sm">
                 <Phone className="h-4 w-4 text-secondary" />
-                <a href="tel:+5541997452053" className="hover:text-secondary transition-colors">
-                  (41) 99745-2053
-                </a>
+                <button
+                  type="button"
+                  onClick={() => openWa()}
+                  className="hover:text-secondary transition-colors text-left"
+                >
+                  Solicitar contato
+                </button>
               </li>
               <li className="flex items-center gap-3 text-sm">
                 <MessageCircle className="h-4 w-4 text-secondary" />
-                <a
-                  href="https://wa.me/5541997452053"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-secondary transition-colors"
+                <button
+                  type="button"
+                  onClick={() => openWa()}
+                  className="hover:text-secondary transition-colors text-left"
                 >
-                  WhatsApp
-                </a>
+                  WhatsApp (via quiz)
+                </button>
               </li>
               <li className="flex items-center gap-3 text-sm">
                 <Mail className="h-4 w-4 text-secondary" />

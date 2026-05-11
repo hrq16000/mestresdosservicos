@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
+import { detectByIP, getUserLocation } from "@/lib/userLocation";
 
 /**
  * Intercepta globalmente cliques em links do WhatsApp (wa.me / api.whatsapp.com)
@@ -13,8 +14,10 @@ import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
  * elementos marcados com data-no-quiz="true" (ex.: bot\u00f5es de admin que
  * ligam para o telefone de um lead espec\u00edfico).
  */
-const EXCLUDED_PREFIXES = ["/contato", "/admin", "/auth"];
-const EXCLUDED_PATTERNS = [/suporte/i];
+// Apenas área administrativa e autenticação ficam de fora.
+// Contato, suporte e qualquer outra rota DEVE passar pelo quiz.
+const EXCLUDED_PREFIXES = ["/admin", "/auth"];
+const EXCLUDED_PATTERNS: RegExp[] = [];
 
 const isExcludedRoute = (pathname: string) => {
   if (EXCLUDED_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"))) return true;
@@ -22,9 +25,66 @@ const isExcludedRoute = (pathname: string) => {
   return false;
 };
 
+// Variações do número que devem ser ocultadas globalmente do DOM visível.
+const PHONE_PATTERNS: RegExp[] = [
+  /\(?41\)?\s*9?\s*9745[-\s.]?2053/g,
+  /\+?55\s*41\s*9?\s*9745[-\s.]?2053/g,
+  /5541997452053/g,
+];
+
+const scrubVisiblePhones = (root: Node) => {
+  try {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => {
+        const parent = (n as Text).parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        const tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
+        const text = (n as Text).nodeValue || "";
+        if (!text.trim()) return NodeFilter.FILTER_REJECT;
+        return PHONE_PATTERNS.some((rx) => { rx.lastIndex = 0; return rx.test(text); })
+          ? NodeFilter.FILTER_ACCEPT
+          : NodeFilter.FILTER_REJECT;
+      },
+    });
+    const matches: Text[] = [];
+    let node: Node | null = walker.nextNode();
+    while (node) {
+      matches.push(node as Text);
+      node = walker.nextNode();
+    }
+    matches.forEach((t) => {
+      let v = t.nodeValue || "";
+      PHONE_PATTERNS.forEach((rx) => { v = v.replace(rx, ""); });
+      // Limpa separadores residuais (ex.: "Telefone: " sozinho).
+      v = v.replace(/\s{2,}/g, " ").replace(/[•·|–-]\s*$/g, "").trim();
+      t.nodeValue = v;
+    });
+  } catch {}
+};
+
 const GlobalWhatsAppQuizInterceptor = () => {
   const location = useLocation();
   const [open, setOpen] = useState(false);
+
+  // Geolocalização silenciosa por IP (uma vez por sessão / dispositivo).
+  useEffect(() => {
+    const cached = getUserLocation();
+    if (cached?.city) return; // já temos algo (manual/gps/ip anterior)
+    const t = setTimeout(() => {
+      detectByIP().catch(() => {});
+    }, 800);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Scrubber: oculta o telefone visível em todo o DOM (cobre páginas legadas).
+  useEffect(() => {
+    const run = () => scrubVisiblePhones(document.body);
+    run();
+    const obs = new MutationObserver(() => run());
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    return () => obs.disconnect();
+  }, [location.pathname]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -41,21 +101,36 @@ const GlobalWhatsAppQuizInterceptor = () => {
 
       const href = anchor.getAttribute("href") || "";
       const isWa = /https?:\/\/(wa\.me|api\.whatsapp\.com)/i.test(href);
-      if (!isWa) return;
+      const isTel = /^tel:/i.test(href);
+      if (!isWa && !isTel) return;
 
       // Apenas o n\u00famero principal do escrit\u00f3rio dispara o quiz.
       // Liga\u00e7\u00f5es para n\u00fameros espec\u00edficos de leads (admin) j\u00e1 est\u00e3o em rota excluda.
       e.preventDefault();
       e.stopPropagation();
 
-      trackWhatsApp({ surface: "global_intercept", label: anchor.textContent?.trim().slice(0, 60) });
-      trackQuizOpen({ surface: "global_intercept" });
+      trackWhatsApp({
+        surface: isTel ? "global_intercept_tel" : "global_intercept",
+        label: anchor.textContent?.trim().slice(0, 60),
+      });
+      trackQuizOpen({ surface: isTel ? "global_intercept_tel" : "global_intercept" });
       setOpen(true);
     };
 
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
   }, [location.pathname]);
+
+  // Evento global para abrir o quiz de qualquer parte do código
+  // (substitui chamadas window.open(wa.me...) que escapam ao listener de click).
+  useEffect(() => {
+    const onOpen = () => {
+      trackQuizOpen({ surface: "global_event" });
+      setOpen(true);
+    };
+    window.addEventListener("mds-open-quiz", onOpen);
+    return () => window.removeEventListener("mds-open-quiz", onOpen);
+  }, []);
 
   return (
     <WhatsAppQuizDialog

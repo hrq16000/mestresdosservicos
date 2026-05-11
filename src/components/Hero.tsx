@@ -1,4 +1,4 @@
-import { Phone, Zap, Wrench, Shield } from "lucide-react";
+import { Zap, Wrench, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 const Hero = () => {
@@ -65,12 +65,13 @@ const Hero = () => {
               className="w-full sm:w-auto"
               noticeClassName="text-primary-foreground/70"
             />
-            <a href="tel:+5541997452053">
-              <Button variant="outline" size="xl" className="cta-shine w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                <Phone className="h-5 w-5" />
-                (41) 9 9745-2053
-              </Button>
-            </a>
+            <WhatsAppCTAButton
+              label="Solicitar contato"
+              variant="outline"
+              size="xl"
+              className="cta-shine w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+              noticeClassName="text-primary-foreground/60"
+            />
           </div>
 
           {/* Trust Indicators */}

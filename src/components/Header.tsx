@@ -93,12 +93,10 @@ const Header = () => {
         {/* CTA Buttons */}
         <div className="hidden md:flex items-center gap-3">
           <LocationSelector />
-          <a href="tel:+5541997452053">
-            <Button variant="outline" size="sm" className="gap-2">
-              <Phone className="h-4 w-4" />
-              <span className="hidden xl:inline">(41) 99745-2053</span>
-            </Button>
-          </a>
+          <Button variant="outline" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
+            <Phone className="h-4 w-4" />
+            <span className="hidden xl:inline">Solicitar contato</span>
+          </Button>
           <div className="flex flex-col items-center gap-0.5">
             <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
               <MessageCircle className="h-4 w-4" />
@@ -145,12 +143,14 @@ const Header = () => {
               </div>
             </div>
             <div className="flex gap-2 mt-2">
-              <a href="tel:+5541997452053" className="flex-1">
-                <Button variant="outline" className="w-full gap-2">
-                  <Phone className="h-4 w-4" />
-                  Ligar
-                </Button>
-              </a>
+              <Button
+                variant="outline"
+                className="flex-1 gap-2"
+                onClick={() => { setIsMenuOpen(false); setWaOpen(true); }}
+              >
+                <Phone className="h-4 w-4" />
+                Solicitar contato
+              </Button>
               <div className="flex-1 flex flex-col items-center gap-1">
                 <Button
                   variant="whatsapp"
