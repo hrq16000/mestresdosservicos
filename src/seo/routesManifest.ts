@@ -23,6 +23,7 @@ const CITIES: { name: string; slug: string; lat: number; lng: number }[] = [
   { name: "Colombo", slug: "colombo", lat: -25.2917, lng: -49.2236 },
   { name: "Araucária", slug: "araucaria", lat: -25.5933, lng: -49.4106 },
   { name: "Campo Largo", slug: "campo-largo", lat: -25.4584, lng: -49.5286 },
+  { name: "Piraquara", slug: "piraquara", lat: -25.4419, lng: -49.0625 },
 ];
 
 const POSTAL_ADDRESS = {
