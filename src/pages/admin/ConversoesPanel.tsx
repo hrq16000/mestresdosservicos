@@ -321,7 +321,7 @@ const ConversoesPanel = () => {
                 <Table rows={submitsBySurface} headLabel="Origem" />
               </CardContent>
             </Card>
-          </Card>
+          </div>
         </TabsContent>
 
         <TabsContent value="funnel">
