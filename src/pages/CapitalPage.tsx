@@ -98,7 +98,6 @@ const CapitalPage = () => {
                   defaultCity={capital.nome}
                   size="lg"
                   label={`Falar com parceiro em ${capital.nome}`}
-                  surface={`capital_${capital.slug}_hero`}
                 />
               </div>
             </div>
