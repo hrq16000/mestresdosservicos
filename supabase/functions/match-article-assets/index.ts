@@ -12,6 +12,10 @@ interface ReqBody {
   slugs: string[]; // lista de slugs válidos (ex.: posts de Informática)
   prefix?: string; // pasta opcional dentro do bucket
   dryRun?: boolean;
+  /** Score mínimo para aceitar um match (default 40). */
+  threshold?: number;
+  /** Margem mínima entre o melhor e o segundo melhor score (default 10). */
+  minMargin?: number;
 }
 
 const norm = (s: string) =>
@@ -84,6 +88,9 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, serviceKey);
 
+    const threshold = typeof body.threshold === "number" ? body.threshold : 40;
+    const minMargin = typeof body.minMargin === "number" ? body.minMargin : 10;
+
     // Lista recursiva do bucket
     const visited: string[] = [];
     const queue: string[] = [body.prefix || ""];
@@ -109,11 +116,14 @@ Deno.serve(async (req) => {
     for (const o of objects) {
       const file_path = o.folder ? `${o.folder}/${o.name}` : o.name;
       let best = { slug: "" as string | null, sc: 0 };
+      let second = 0;
       for (const sl of slugs) {
         const sc = score(o.name, o.folder, sl);
-        if (sc > best.sc) best = { slug: sl, sc };
+        if (sc > best.sc) { second = best.sc; best = { slug: sl, sc }; }
+        else if (sc > second) second = sc;
       }
-      const matched = best.sc >= 40 ? best.slug : null;
+      const margin = best.sc - second;
+      const matched = best.sc >= threshold && margin >= minMargin ? best.slug : null;
       results.push({ file_path, matched_slug: matched, score: best.sc });
 
       if (!body.dryRun) {
@@ -124,7 +134,7 @@ Deno.serve(async (req) => {
           folder: o.folder,
           matched_slug: matched,
           match_score: best.sc,
-          match_method: "name+folder+size",
+          match_method: `name+folder+size t${threshold} m${minMargin}`,
           status: matched ? "matched" : "unmatched",
         }, { onConflict: "file_path" });
       }
@@ -133,6 +143,8 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({
       total: objects.length,
       matched: results.filter((r) => r.matched_slug).length,
+      threshold,
+      minMargin,
       results,
     }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (e) {
