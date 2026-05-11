@@ -122,6 +122,25 @@ const ConversoesPanel = () => {
     (e) => `${e.neighborhood} — ${e.city || "?"}`
   );
 
+  // Origem do clique (tel: vs wa.me vs float vs CTA, etc.) — usa o campo `surface`.
+  const SURFACE_LABELS: Record<string, string> = {
+    global_intercept: "Link WhatsApp (wa.me)",
+    global_intercept_tel: "Botão Telefone (tel:)",
+    global_event: "Programático (CTA app)",
+    float: "Botão flutuante",
+    cta_button: "CTA padrão (página)",
+    hero: "Hero (topo)",
+    exit_intent: "Exit intent (popup saída)",
+    orcamento_quiz: "Página /orcamento-quiz",
+  };
+  const labelSurface = (s: string) => SURFACE_LABELS[s] || s;
+  const opensBySurface = groupBy(opens, (e) => labelSurface(e.surface || "(sem origem)"));
+  const submitsBySurface = groupBy(submits, (e) => labelSurface(e.surface || "(sem origem)"));
+  const telOpens = opens.filter((e) => e.surface === "global_intercept_tel").length;
+  const waOpens = opens.filter(
+    (e) => e.surface === "global_intercept" || e.surface === "float"
+  ).length;
+
   const coveredCount = wa.filter((e) => isCovered(e.city)).length;
   const partnerCount = wa.filter((e) => e.city && !isCovered(e.city)).length;
 
@@ -225,6 +244,7 @@ const ConversoesPanel = () => {
           <TabsTrigger value="service">Por serviço</TabsTrigger>
           <TabsTrigger value="city">Por cidade</TabsTrigger>
           <TabsTrigger value="neighborhood">Por bairro</TabsTrigger>
+          <TabsTrigger value="origin">Por origem</TabsTrigger>
           <TabsTrigger value="funnel">Funil</TabsTrigger>
         </TabsList>
 
@@ -258,6 +278,49 @@ const ConversoesPanel = () => {
             <CardContent>
               <Table rows={byNeighborhood} headLabel="Bairro" />
             </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="origin">
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-xs text-muted-foreground">Aberturas via tel:</p>
+                  <p className="text-2xl font-bold tabular-nums">{telOpens}</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-xs text-muted-foreground">Aberturas via wa.me / float</p>
+                  <p className="text-2xl font-bold tabular-nums">{waOpens}</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardContent className="p-4">
+                  <p className="text-xs text-muted-foreground">Razão tel : wa.me</p>
+                  <p className="text-2xl font-bold tabular-nums">
+                    {waOpens ? (telOpens / waOpens).toFixed(2) : telOpens ? "∞" : "—"}
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+            <Card>
+              <CardHeader>
+                <CardTitle>Aberturas do quiz por origem</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table rows={opensBySurface} headLabel="Origem" />
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Envios do quiz (lead) por origem</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table rows={submitsBySurface} headLabel="Origem" />
+              </CardContent>
+            </Card>
           </Card>
         </TabsContent>
 
