@@ -69,6 +69,18 @@ export const locations = {
       "Jardim Campo Verde", "Jardim Santa Bárbara", "Jardim Esperança",
     ],
   },
+  piraquara: {
+    name: "Piraquara",
+    slug: "piraquara",
+    neighborhoods: [
+      "Centro", "Vila Macedo", "Planta Araçatuba", "Jardim Esmeralda",
+      "Vila Fuck", "Guarituba", "Planta Deodoro", "Jardim Primavera",
+      "Vila Franca", "São Cristóvão", "Recanto Bom Jesus", "Jardim Bandeirantes",
+      "Borda do Campo", "Roça Velha", "Planta Suburbana", "Vila Rosa",
+      "Jardim Iguaçu", "Vila Juliana", "Jardim Liane", "Jardim Esperança",
+      "Capoeira dos Dinos", "Vila Marumbi",
+    ],
+  },
 };
 
 export const services = {
