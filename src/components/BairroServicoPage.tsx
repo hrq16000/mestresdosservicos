@@ -289,6 +289,8 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
                 { href: "#servicos", label: `O que fazemos no ${data.bairro}` },
                 { href: "#beneficios", label: "Por que nos contratar" },
                 { href: "#faq", label: "Perguntas frequentes" },
+                { href: "#servicos-no-bairro", label: "Serviços no bairro" },
+                { href: "#atendemos-este-bairro", label: "Atendemos este bairro" },
                 { href: "#contato", label: "Falar agora" },
               ].map((a) => (
                 <li key={a.href}>
