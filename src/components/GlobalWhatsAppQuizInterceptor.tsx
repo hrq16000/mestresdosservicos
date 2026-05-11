@@ -33,6 +33,9 @@ const PHONE_PATTERNS: RegExp[] = [
   /5541997452053/g,
 ];
 
+// Rótulos órfãos que ficam pendurados após remover o número.
+const ORPHAN_LABEL = /(?:^|\s)(telefone|tel\.?|fone|ligar|ligue|whatsapp|wpp|zap|whats)\s*[:\-–]?\s*$/gi;
+
 const scrubVisiblePhones = (root: Node) => {
   try {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -58,9 +61,31 @@ const scrubVisiblePhones = (root: Node) => {
       let v = t.nodeValue || "";
       PHONE_PATTERNS.forEach((rx) => { v = v.replace(rx, ""); });
       // Limpa separadores residuais (ex.: "Telefone: " sozinho).
-      v = v.replace(/\s{2,}/g, " ").replace(/[•·|–-]\s*$/g, "").trim();
+      v = v
+        .replace(/\s{2,}/g, " ")
+        .replace(ORPHAN_LABEL, "")
+        .replace(/[•·|–\-,/]\s*$/g, "")
+        .replace(/^\s*[•·|–\-,/]\s*/g, "")
+        .trim();
       t.nodeValue = v;
     });
+
+    // Esconde links/botões que ficaram completamente vazios após o scrub
+    // (ex.: <a href="tel:..."><Phone/>(41) 9 9745-2053</a> com só o ícone restante).
+    try {
+      const candidates = (root as Element).querySelectorAll?.(
+        'a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]'
+      );
+      candidates?.forEach((el) => {
+        const txt = (el.textContent || "").replace(/\s+/g, "").trim();
+        if (!txt) {
+          // Se o link ficou só com ícone e sem rótulo legível, dá um aria-label coerente.
+          if (!el.getAttribute("aria-label")) {
+            el.setAttribute("aria-label", "Solicitar atendimento via quiz");
+          }
+        }
+      });
+    } catch {}
   } catch {}
 };
 
