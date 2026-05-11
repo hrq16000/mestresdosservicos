@@ -539,6 +539,7 @@ const AdminPanel = () => {
         </main>
         <Footer />
       </div>
+      <SpecPreviewDialog open={specOpen} onOpenChange={setSpecOpen} />
     </>
   );
 };
