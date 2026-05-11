@@ -10,6 +10,13 @@ export type BannerVariant =
 interface PrecisoTecnicoBannerProps {
   variant?: BannerVariant;
   className?: string;
+  /**
+   * Mobile sizing preset:
+   * - "auto" (default): scales by aspect-ratio (3:1)
+   * - "compact": guarantees a min height on tiny screens so text remains legible
+   * - "letterbox": uses object-contain on a fixed mobile height with brand background
+   */
+  mobilePreset?: "auto" | "compact" | "letterbox";
 }
 
 const SITE_URL = "https://precisodeumtecnico.com";
@@ -34,6 +41,7 @@ function fileSlug(variant: BannerVariant) {
 export default function PrecisoTecnicoBanner({
   variant = "default",
   className = "",
+  mobilePreset = "compact",
 }: PrecisoTecnicoBannerProps) {
   const [failed, setFailed] = useState(false);
   const slug = fileSlug(variant);
@@ -41,14 +49,25 @@ export default function PrecisoTecnicoBanner({
   const png = `/banners/${slug}.png`;
   const alt = ALT_BY_VARIANT[variant];
 
+  // Letterbox: fixed mobile heights with object-contain on a brand-tinted bg
+  // so the full banner is always visible without cropping, even <360px.
+  const isLetterbox = mobilePreset === "letterbox";
+  const isCompact = mobilePreset === "compact";
+
+  const imgClass = isLetterbox
+    ? "block w-full h-[140px] min-[400px]:h-[160px] sm:h-auto object-contain bg-[#0b1d3a] rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
+    : isCompact
+      ? "block w-full h-auto min-h-[96px] rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
+      : "block w-full h-auto rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]";
+
   return (
-    <div className={`w-full my-6 ${className}`}>
+    <div className={`w-full max-w-full my-6 overflow-hidden ${className}`}>
       <a
         href={SITE_URL}
         target="_blank"
         rel="noopener noreferrer sponsored"
         aria-label="Acessar PrecisoDeUmTecnico.com — assistência técnica"
-        className="block group focus:outline-none focus:ring-4 focus:ring-primary/40 rounded-2xl"
+        className="block group focus:outline-none focus:ring-4 focus:ring-primary/40 rounded-2xl w-full"
         data-track="banner-preciso-tecnico"
         data-variant={variant}
       >
@@ -62,8 +81,8 @@ export default function PrecisoTecnicoBanner({
             loading="lazy"
             decoding="async"
             onError={() => setFailed(true)}
-            className="w-full h-auto rounded-2xl shadow-lg ring-1 ring-border/40 transition-transform duration-300 group-hover:scale-[1.01]"
-            style={{ aspectRatio: "1200 / 400" }}
+            className={imgClass}
+            style={isLetterbox ? undefined : { aspectRatio: "1200 / 400" }}
           />
         </picture>
         <noscript>
