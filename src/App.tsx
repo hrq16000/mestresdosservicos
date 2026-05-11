@@ -163,6 +163,7 @@ import OrcamentoQuiz from "./pages/OrcamentoQuiz";
 import PastaTermica from "./pages/PastaTermica";
 import DiagnosticosPanel from "./pages/admin/DiagnosticosPanel";
 import LocalizacaoPanel from "./pages/admin/LocalizacaoPanel";
+import ArticleAssetsPanel from "./pages/admin/ArticleAssetsPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
