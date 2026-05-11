@@ -24,6 +24,7 @@ import Pinhais from "./pages/Pinhais";
 import Colombo from "./pages/Colombo";
 import Araucaria from "./pages/Araucaria";
 import CampoLargo from "./pages/CampoLargo";
+import Piraquara from "./pages/Piraquara";
 import Contato from "./pages/Contato";
 import NotFound from "./pages/NotFound";
 import Blog from "./pages/Blog";
