@@ -22,7 +22,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { detectByGPS, getUserLocation } from "@/lib/userLocation";
-import { trackPartner, trackCommunity } from "@/lib/track";
+import {
+  trackPartner,
+  trackCommunity,
+  trackPartnerQuizOpen,
+  trackPartnerQuizStep,
+  trackPartnerCommunityClick,
+} from "@/lib/track";
 
 const COMMUNITY_URL = "https://chat.whatsapp.com/Kfhxluk8mb7BRGNIuMoLdt";
 
@@ -84,6 +90,7 @@ const CadastroPrestador = () => {
     if (saved?.city) setCidade(saved.city);
     autoDetect();
     loadCoverage();
+    trackPartnerQuizOpen({ surface: "cadastro_prestador" });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -132,7 +139,11 @@ const CadastroPrestador = () => {
   const next = () => {
     if (step === 1 && !valid1) return toast.error("Preencha nome e WhatsApp.");
     if (step === 2 && !valid2) return toast.error("Escolha sua especialidade e experiência.");
-    setStep((s) => s + 1);
+    setStep((s) => {
+      const nx = s + 1;
+      trackPartnerQuizStep(nx, { surface: "cadastro_prestador", service: especialidade });
+      return nx;
+    });
   };
 
   const submit = async () => {
