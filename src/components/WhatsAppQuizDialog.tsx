@@ -23,6 +23,48 @@ import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 
+// Texto de termos/valores conforme o serviço selecionado.
+// Apenas Reparo Eletrônico Avançado (TVs, MacBook, GPU, etc.) usa
+// a autorização de R$ 300 para diagnóstico técnico + R$ 90 desistência.
+// Demais serviços têm regras próprias (visita técnica, pacote fechado, coleta).
+const getTermsCopy = (service: string): { title: string; body: string } => {
+  const s = (service || "").toLowerCase();
+  if (s.includes("reparo") || s.includes("macbook") || s.includes("iphone") || s.includes("placa de vídeo") || s.includes("placa de video") || s.includes("gpu")) {
+    return {
+      title: "Antes de prosseguir",
+      body:
+        "Para reparo eletrônico avançado (MacBook, iPhone, placa de vídeo) há autorização de R$ 300,00 para diagnóstico técnico em bancada e R$ 90,00 em caso de desistência após orçamento. Valores abatidos se o reparo for aprovado.",
+    };
+  }
+  if (s.includes("assistência") || s.includes("assistencia") || s.includes("eletrodom") || s.includes("tv") || s.includes("som")) {
+    return {
+      title: "Antes de prosseguir",
+      body:
+        "Para assistência técnica de TV, som e eletrodomésticos: visita técnica/diagnóstico a partir de R$ 120,00, abatido do total se o serviço for aprovado. Em caso de desistência após orçamento, é cobrada apenas a visita.",
+    };
+  }
+  if (s.includes("ti") || s.includes("informática") || s.includes("informatica") || s.includes("computador") || s.includes("rede")) {
+    return {
+      title: "Como funciona o atendimento de Informática",
+      body:
+        "O valor depende do pacote escolhido após o diagnóstico inicial: • Avulso a partir de R$ 100,00 a cada 30 minutos (visita técnica). • Pacote fechado até 2 horas por R$ 289,00. • Diagnóstico com coleta e entrega a partir de R$ 360,00. O técnico confirma a opção com você antes de iniciar.",
+    };
+  }
+  if (s.includes("cftv") || s.includes("câmera") || s.includes("camera")) {
+    return {
+      title: "Antes de prosseguir",
+      body:
+        "CFTV/câmeras: visita técnica para levantamento e orçamento a partir de R$ 120,00, abatida do total se o projeto for aprovado.",
+    };
+  }
+  // Elétrica, Hidráulica, Pintura, Marido de Aluguel, Montagem etc.
+  return {
+    title: "Antes de prosseguir",
+    body:
+      "Serviços a partir de R$ 99,99 por até 30 minutos. Visita técnica/orçamento conforme combinado por WhatsApp antes do deslocamento. Sem surpresas: você só aprova o que for fechado.",
+  };
+};
+
 interface WhatsAppQuizDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -397,7 +439,7 @@ const WhatsAppQuizDialog = ({
     }
     lines.push(
       "",
-      "_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado (R$ 300,00 diagnóstico / R$ 90,00 desistência) — /termos-orcamento-pre-aprovado_",
+      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}): ${getTermsCopy(service).body}_`,
       `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
     );
     return lines.join("\n");
@@ -1032,13 +1074,16 @@ const WhatsAppQuizDialog = ({
               <div className="flex items-start gap-2 text-sm">
                 <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold mb-1">Antes de prosseguir</p>
-                  <p className="text-muted-foreground text-xs leading-relaxed">
+                  <p className="font-semibold mb-1">{getTermsCopy(service).title}</p>
+                  <p className="text-muted-foreground text-xs leading-relaxed whitespace-pre-line">
+                    {getTermsCopy(service).body}
+                  </p>
+                  <p className="text-muted-foreground text-xs leading-relaxed mt-2">
                     Ao continuar você declara ter lido e aceito os{" "}
                     <Link to="/termos-orcamento-pre-aprovado" target="_blank" className="text-primary underline font-medium">
                       Termos de Orçamento Pré-Aprovado
                     </Link>
-                    , incluindo a autorização de R$ 300,00 para diagnóstico técnico e R$ 90,00 em caso de desistência.
+                    .
                   </p>
                 </div>
               </div>
