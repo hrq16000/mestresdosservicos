@@ -21,6 +21,7 @@ import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
 import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
+import { logLocationConsent } from "@/lib/locationConsent";
 
 interface WhatsAppQuizDialogProps {
   open: boolean;
