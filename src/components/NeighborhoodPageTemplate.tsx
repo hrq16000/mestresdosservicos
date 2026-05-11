@@ -1,5 +1,6 @@
 import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -45,8 +46,40 @@ const NeighborhoodPageTemplate = ({
   };
   const nearby = (nearbyByCity[citySlug] || []).filter((b) => b !== neighborhood).slice(0, 6);
 
+  const faqs = [
+    {
+      q: `Quais serviços vocês oferecem no ${neighborhood}, ${city}?`,
+      a: `No bairro ${neighborhood} em ${city} atendemos elétrica, hidráulica, pintura, marido de aluguel, informática e CFTV, com profissionais que conhecem a região.`,
+    },
+    {
+      q: `Qual o tempo médio de atendimento no ${neighborhood}?`,
+      a: `Para emergências no ${neighborhood} (${city}), conseguimos enviar profissional em até 90 minutos. Serviços agendados normalmente no mesmo dia.`,
+    },
+    {
+      q: `Quanto custa um serviço básico no ${neighborhood}?`,
+      a: `Os serviços começam em R$ 99,99 para atendimentos de até 30 minutos. Orçamento sem compromisso pelo WhatsApp (41) 99745-2053.`,
+    },
+    {
+      q: `Vocês emitem nota fiscal e dão garantia em ${city}?`,
+      a: `Sim. Emitimos nota fiscal eletrônica e oferecemos garantia escrita de 90 dias em mão de obra, conforme o Código de Defesa do Consumidor.`,
+    },
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      </Helmet>
       <LocalBusinessSchema
         name={`Mestre dos Serviços - ${neighborhood}, ${city}`}
         description={`Marido de aluguel, elétrica, hidráulica, pintura, montagem e informática no ${neighborhood} em ${city}. A partir de R$ 99,99.`}
