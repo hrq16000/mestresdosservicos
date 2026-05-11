@@ -189,6 +189,20 @@ const LocationsSection = () => {
             * Valores, prazos, emissão de NF e condições de pagamento variam conforme escopo, deslocamento,
             cidade e prestador parceiro. Confirmação no orçamento.
           </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              to="/hub-prestadores"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
+            >
+              <Building2 className="h-4 w-4" /> Conhecer o Hub Nacional
+            </Link>
+            <Link
+              to="/hub-prestadores#solicitar"
+              className="inline-flex items-center gap-2 bg-card border border-border hover:border-primary/50 text-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
+            >
+              <FileText className="h-4 w-4" /> Solicitar orçamento
+            </Link>
+          </div>
         </div>
 
         {/* Montagem de Móveis */}
