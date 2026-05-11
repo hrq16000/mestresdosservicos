@@ -1132,6 +1132,9 @@ const SeoPanel = () => {
                     <Button size="sm" variant="outline" onClick={() => exportInspectorPdf(inspectPath)}>
                       <Download className="h-3 w-3 mr-1" />Exportar PDF
                     </Button>
+                    <Button size="sm" variant="outline" onClick={() => exportInspectorJson(inspectPath)}>
+                      <Download className="h-3 w-3 mr-1" />Exportar JSON
+                    </Button>
                     <Button asChild size="sm" variant="outline">
                       <a href={`https://search.google.com/test/rich-results?url=${encodeURIComponent(fullUrl)}`} target="_blank" rel="noreferrer">
                         Rich Results Test <ExternalLink className="h-3 w-3 ml-1" />
