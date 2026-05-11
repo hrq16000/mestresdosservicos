@@ -39,10 +39,7 @@ const ExitIntentPopup = () => {
 
   const handleCTA = () => {
     setIsVisible(false);
-    window.open(
-      "https://wa.me/5541997452053?text=Olá! Gostaria de mais informações sobre os serviços disponíveis.",
-      "_blank"
-    );
+    window.dispatchEvent(new CustomEvent("mds-open-quiz"));
   };
 
   if (!isVisible) return null;
