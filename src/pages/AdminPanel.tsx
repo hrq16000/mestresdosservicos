@@ -296,6 +296,9 @@ const AdminPanel = () => {
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/localizacao"><FileText className="h-4 w-4" /> Localização</a>
                 </Button>
+                <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a href="/admin/article-assets"><FileText className="h-4 w-4" /> Anexos de Posts</a>
+                </Button>
                 <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2">
                   <LogOut className="h-4 w-4" /> Sair
                 </Button>
