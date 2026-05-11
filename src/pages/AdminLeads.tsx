@@ -22,6 +22,7 @@ import {
   ChevronLeft,
   Search,
   ArrowLeft,
+  Copy,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { Session } from "@supabase/supabase-js";
@@ -237,6 +238,22 @@ const AdminLeads = () => {
                             <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                           </Button>
                         </a>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full gap-1"
+                          onClick={async () => {
+                            const msg = `Olá ${l.name.split(" ")[0]}, aqui é do Mestre dos Serviços. Vi seu pedido de retorno (${l.source ?? "site"}). Posso te ajudar agora?`;
+                            try {
+                              await navigator.clipboard.writeText(msg);
+                              toast.success("Mensagem copiada");
+                            } catch {
+                              toast.error("Não foi possível copiar");
+                            }
+                          }}
+                        >
+                          <Copy className="h-3.5 w-3.5" /> Copiar msg
+                        </Button>
                         <a href={`tel:+55${l.phone.replace(/\D/g, "")}`} className="flex-1">
                           <Button variant="outline" size="sm" className="w-full gap-1">
                             <Phone className="h-3.5 w-3.5" /> Ligar
