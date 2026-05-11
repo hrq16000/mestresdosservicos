@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { CheckCircle2, Phone, Clock, User, MessageCircle, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
+import { validateAttempt, markRateLimit, honeypotStyle } from "@/lib/antiSpam";
 
 const phoneRe = /^[0-9()+\-.\s]{8,20}$/;
 
@@ -59,10 +60,26 @@ const LeadCaptureForm = ({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const [hp, setHp] = useState("");
+  const mountedAt = useRef<number>(Date.now());
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    const v = validateAttempt({
+      honeypot: hp,
+      mountedAt: mountedAt.current,
+      scope: `lead_${source}`,
+      intervalMs: 15_000,
+    });
+    if (!v.ok) {
+      if (v.reason === "rate_limited") {
+        setError(`Aguarde ${Math.ceil((v.waitMs ?? 0) / 1000)}s antes de reenviar.`);
+      } else {
+        setError("Não foi possível enviar agora. Tente novamente em instantes.");
+      }
+      return;
+    }
     const parsed = leadSchema.safeParse({ name, phone, best_time: bestTime, message });
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? "Dados inválidos.");
@@ -87,6 +104,7 @@ const LeadCaptureForm = ({
       setError("Não foi possível enviar agora. Tente o WhatsApp.");
       return;
     }
+    markRateLimit(`lead_${source}`);
     trackLeadSubmit({
       surface: "lead_form",
       service: source,
@@ -133,6 +151,19 @@ const LeadCaptureForm = ({
         </ul>
       )}
       <form onSubmit={submit} className="space-y-3" noValidate>
+        {/* honeypot */}
+        <div aria-hidden="true" style={honeypotStyle}>
+          <label>
+            Não preencher
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={hp}
+              onChange={(e) => setHp(e.target.value)}
+            />
+          </label>
+        </div>
         <div>
           <Label htmlFor="lead-name" className="text-xs uppercase tracking-wide text-muted-foreground">
             Nome
