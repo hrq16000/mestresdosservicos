@@ -111,15 +111,21 @@ const Blog = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const baseUrl = activeCategory
+  const baseUrl = activeCategory && cidadeSlug
+    ? `${SITE}/blog/categoria/${catSlug}/${cidadeSlug}`
+    : activeCategory
     ? `${SITE}/blog/categoria/${catSlug}`
     : `${SITE}/blog`;
   const canonical = safePage === 1 ? baseUrl : `${baseUrl}?page=${safePage}`;
 
-  const heading = activeCategory
+  const heading = activeCategory && cityName
+    ? `${activeCategory} em ${cityName} — Blog`
+    : activeCategory
     ? `Blog — ${activeCategory}`
     : "Blog Mestre dos Serviços";
-  const subheading = activeCategory
+  const subheading = activeCategory && cityName
+    ? `Guias, dicas e profissionais de ${activeCategory.toLowerCase()} em ${cityName}. Atendimento Mestre dos Serviços via WhatsApp (41) 99745-2053.`
+    : activeCategory
     ? `Guias, dicas e tutoriais sobre ${activeCategory.toLowerCase()} em Curitiba e região.`
     : "Guias práticos, comparativos de preço e dicas profissionais para escolher bem o serviço técnico certo em Curitiba e região.";
 
