@@ -531,6 +531,13 @@ const CadastroPrestador = () => {
               </Link>
               .
             </p>
+            <p className="text-xs text-muted-foreground pt-2">
+              Já é parceiro?{" "}
+              <Link to="/meu-cadastro-prestador" className="underline text-primary">
+                Acesse a área do parceiro
+              </Link>{" "}
+              para ver o status e atualizar seus dados.
+            </p>
           </div>
         )}
       </section>
