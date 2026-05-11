@@ -186,6 +186,13 @@ const Comunidade = () => {
             <p className="text-[11px] text-muted-foreground max-w-md mx-auto">
               Quiz rápido em 3 etapas. Após enviar, o link da comunidade é liberado.
             </p>
+            <p className="text-xs text-muted-foreground mt-2">
+              Já é parceiro?{" "}
+              <Link to="/meu-cadastro-prestador" className="underline text-primary">
+                Ver status e atualizar meus dados
+              </Link>
+              .
+            </p>
           </div>
         </div>
       </section>

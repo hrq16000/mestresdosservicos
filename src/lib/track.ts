@@ -78,6 +78,15 @@ export const trackCommunity = (extra: Omit<TrackParams, "event"> = {}) =>
 export const trackPartner = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "partner_apply_submit", category: "conversion", ...extra });
 
+export const trackPartnerQuizOpen = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "partner_quiz_open", category: "conversion", ...extra });
+
+export const trackPartnerQuizStep = (step: number, extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "partner_quiz_step", category: "conversion", value: step, label: `step_${step}`, ...extra });
+
+export const trackPartnerCommunityClick = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "partner_community_click", category: "conversion", ...extra });
+
 export const trackLeadSubmit = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "lead_submit", category: "conversion", ...extra });
 
