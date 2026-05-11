@@ -466,6 +466,9 @@ const WhatsAppQuizDialog = ({
       introForService(service),
       "",
       `*Serviço:* ${service}`,
+      isInformaticaService(service) && informaticaPkg
+        ? `*Pacote escolhido:* ${INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)?.label}`
+        : "",
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
@@ -481,7 +484,7 @@ const WhatsAppQuizDialog = ({
     }
     lines.push(
       "",
-      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}): ${getTermsCopy(service).body}_`,
+      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}${isInformaticaService(service) && informaticaPkg ? " · " + INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)?.label : ""}): ${getTermsCopy(service, informaticaPkg).body}_`,
       `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
     );
     return lines.join("\n");
