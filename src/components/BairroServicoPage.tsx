@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import { Button } from "./ui/button";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
+import { BAIRRO_SERVICOS, SERVICOS_BAIRRO } from "@/data/bairroServicos";
 import { trackWhatsApp, trackPhone, trackClick } from "@/lib/track";
 
 const SITE = "https://mestredosservicos.com.br";
@@ -78,13 +79,43 @@ const localBusinessSchema = (data: BairroServicoEntry) => ({
     streetAddress: `Atendimento em domicílio - ${data.bairro}`,
   },
   geo: { "@type": "GeoCoordinates", latitude: data.cityLat, longitude: data.cityLng },
-  areaServed: { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
+  areaServed: [
+    { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
+    { "@type": "City", name: data.cidade, address: { "@type": "PostalAddress", addressRegion: "PR", addressCountry: "BR" } },
+  ],
   openingHoursSpecification: [{
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
     opens: "07:00", closes: "22:00",
   }],
   aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "127" },
+});
+
+// Service schema explícito para o cruzamento serviço × bairro × cidade.
+const serviceSchema = (data: BairroServicoEntry) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SITE}${data.path}#service`,
+  name: `${data.servicoLabel} no ${data.bairro}, ${data.cidade}`,
+  serviceType: data.servicoLabel,
+  url: `${SITE}${data.path}`,
+  provider: {
+    "@type": "LocalBusiness",
+    "@id": `${SITE}${data.path}#business`,
+    name: "Mestre dos Serviços",
+    telephone: "+5541997452053",
+  },
+  areaServed: [
+    { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
+    { "@type": "City", name: data.cidade },
+    { "@type": "AdministrativeArea", name: "Paraná" },
+  ],
+  offers: {
+    "@type": "Offer",
+    price: "99.99",
+    priceCurrency: "BRL",
+    description: "A partir de R$ 99,99 por até 30 minutos",
+  },
 });
 
 const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
@@ -152,6 +183,29 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
     ],
   };
 
+  // Outros serviços disponíveis no mesmo bairro (cross-link)
+  const outrosServicosNoBairro = SERVICOS_BAIRRO
+    .filter((s) => s.key !== data.servicoKey)
+    .map((s) => ({
+      label: s.label,
+      path: `/local/${s.key}-${data.bairroSlug}-${data.citySlug}`,
+    }));
+
+  // Outros bairros que oferecem o mesmo serviço (até 8, mesma cidade quando possível)
+  const outrosBairrosMesmoServico = BAIRRO_SERVICOS
+    .filter(
+      (e) =>
+        e.servicoKey === data.servicoKey &&
+        e.bairroSlug !== data.bairroSlug,
+    )
+    .sort((a, b) => {
+      // prioriza mesma cidade
+      const aw = a.citySlug === data.citySlug ? 0 : 1;
+      const bw = b.citySlug === data.citySlug ? 0 : 1;
+      return aw - bw;
+    })
+    .slice(0, 8);
+
   return (
     <>
       <Helmet>
@@ -162,6 +216,7 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
         <meta property="og:description" content={description.slice(0, 160)} />
         <meta property="og:url" content={url} />
         <script type="application/ld+json">{JSON.stringify(localBusinessSchema(data))}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema(data))}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
@@ -234,6 +289,8 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
                 { href: "#servicos", label: `O que fazemos no ${data.bairro}` },
                 { href: "#beneficios", label: "Por que nos contratar" },
                 { href: "#faq", label: "Perguntas frequentes" },
+                { href: "#servicos-no-bairro", label: "Serviços no bairro" },
+                { href: "#atendemos-este-bairro", label: "Atendemos este bairro" },
                 { href: "#contato", label: "Falar agora" },
               ].map((a) => (
                 <li key={a.href}>
@@ -296,6 +353,99 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
                   <p className="mt-2 text-muted-foreground text-sm">{f.a}</p>
                 </details>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Serviços no bairro: cruzamento serviço × bairro */}
+        <section
+          id="servicos-no-bairro"
+          className="py-12 bg-muted/30 scroll-mt-20"
+          aria-labelledby="servicos-no-bairro-titulo"
+        >
+          <div className="container max-w-5xl">
+            <h2
+              id="servicos-no-bairro-titulo"
+              className="font-display text-2xl md:text-3xl font-bold text-center mb-3"
+            >
+              Serviços no bairro {data.bairro}
+            </h2>
+            <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
+              Além de {data.servicoLabel.toLowerCase()}, atendemos outros serviços no <strong>{data.bairro}</strong>, em {data.cidade}.
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              {outrosServicosNoBairro.map((s) => (
+                <Link
+                  key={s.path}
+                  to={s.path}
+                  title={`${s.label} no ${data.bairro}, ${data.cidade}`}
+                  onClick={() =>
+                    trackClick({
+                      event: "bairro_cross_service_click",
+                      surface: "bairro_servicos_no_bairro",
+                      label: s.label,
+                      neighborhood: data.bairro,
+                      city: data.cidade,
+                    })
+                  }
+                  className="flex items-center gap-2 bg-card rounded-xl p-4 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
+                >
+                  <Check className="h-4 w-4 text-secondary shrink-0" />
+                  <span className="text-sm">{s.label} no {data.bairro}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Atendemos este bairro: bairros vizinhos com o mesmo serviço */}
+        <section
+          id="atendemos-este-bairro"
+          className="py-12 bg-background border-t border-border/40 scroll-mt-20"
+          aria-labelledby="atendemos-este-bairro-titulo"
+        >
+          <div className="container max-w-5xl">
+            <h2
+              id="atendemos-este-bairro-titulo"
+              className="font-display text-2xl md:text-3xl font-bold text-center mb-3"
+            >
+              Atendemos este bairro: {data.bairro}, {data.cidade}
+            </h2>
+            <p className="text-center text-muted-foreground mb-8">
+              Cobrimos todo o {data.bairro} e regiões vizinhas. Veja outros bairros com {data.servicoLabel.toLowerCase()}:
+            </p>
+            {outrosBairrosMesmoServico.length > 0 && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                {outrosBairrosMesmoServico.map((b) => (
+                  <Link
+                    key={b.path}
+                    to={b.path}
+                    title={`${data.servicoLabel} no ${b.bairro}, ${b.cidade}`}
+                    onClick={() =>
+                      trackClick({
+                        event: "bairro_cross_neighborhood_click",
+                        surface: "bairro_atendemos_este_bairro",
+                        label: b.bairro,
+                        service: data.servicoLabel,
+                        city: b.cidade,
+                        neighborhood: b.bairro,
+                      })
+                    }
+                    className="flex items-center gap-2 bg-card rounded-xl p-3 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
+                  >
+                    <MapPin className="h-4 w-4 text-secondary shrink-0" />
+                    <span className="text-sm">{data.servicoLabel} no {b.bairro}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+            <div className="mt-6 text-center">
+              <Link
+                to={`/${data.citySlug}`}
+                className="text-primary hover:underline font-medium"
+              >
+                Ver todos os bairros atendidos em {data.cidade} →
+              </Link>
             </div>
           </div>
         </section>

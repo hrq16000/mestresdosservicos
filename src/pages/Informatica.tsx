@@ -47,9 +47,6 @@ const Informatica = () => {
           content="Assistência técnica em informática em Curitiba e região. Formatação, upgrades, redes Wi-Fi, suporte técnico. A partir de R$ 99,99. Ligue: (41) 9745-2053"
         />
       </Helmet>
-      <div className="container mx-auto px-4 pt-6">
-        <PrecisoTecnicoBanner variant="informatica" />
-      </div>
       <ServicePageTemplate
         title="TI & Informática"
         subtitle="Seu TI em boas mãos"
@@ -57,6 +54,7 @@ const Informatica = () => {
         icon={Monitor}
         services={services}
         relatedLinks={relatedLinks}
+        midSlot={<PrecisoTecnicoBanner variant="informatica" />}
         schemaData={{
           serviceName: "TI e Informática",
           serviceDescription: "Assistência técnica em informática em Curitiba e região. Formatação, upgrades, redes Wi-Fi, suporte técnico.",

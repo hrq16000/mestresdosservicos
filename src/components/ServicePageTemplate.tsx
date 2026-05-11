@@ -1,4 +1,5 @@
 import { LucideIcon, Check, Phone } from "lucide-react";
+import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
@@ -29,6 +30,11 @@ interface ServicePageTemplateProps {
   metaDescription?: string;
   schemaData?: ServiceSchemaData;
   relatedLinks?: RelatedLink[];
+  /** Slot rendered between the Services list and the Benefits sections.
+   *  Use it for banners that should sit visually in the middle of the page. */
+  midSlot?: ReactNode;
+  /** Slot rendered after the Benefits and before the Related Links section. */
+  extraSections?: ReactNode;
 }
 
 const ServicePageTemplate = ({
@@ -42,6 +48,8 @@ const ServicePageTemplate = ({
   metaDescription,
   schemaData,
   relatedLinks,
+  midSlot,
+  extraSections,
 }: ServicePageTemplateProps) => {
   const defaultBenefits = [
     "Profissionais qualificados",
@@ -197,6 +205,12 @@ const ServicePageTemplate = ({
             </div>
           </section>
 
+          {midSlot && (
+            <section className="bg-background">
+              <div className="container max-w-5xl">{midSlot}</div>
+            </section>
+          )}
+
           {/* Benefits */}
           <section className="py-16 bg-muted/50">
             <div className="container">
@@ -218,6 +232,8 @@ const ServicePageTemplate = ({
               </div>
             </div>
           </section>
+
+          {extraSections}
 
           {/* Related Links */}
           {relatedLinks && relatedLinks.length > 0 && (
