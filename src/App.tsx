@@ -165,6 +165,7 @@ import DiagnosticosPanel from "./pages/admin/DiagnosticosPanel";
 import LocalizacaoPanel from "./pages/admin/LocalizacaoPanel";
 import ArticleAssetsPanel from "./pages/admin/ArticleAssetsPanel";
 import QuizPhotosPanel from "./pages/admin/QuizPhotosPanel";
+import FotosBairroPanel from "./pages/admin/FotosBairroPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
@@ -444,6 +445,7 @@ const App = () => (
             <Route path="/admin/localizacao" element={<LocalizacaoPanel />} />
             <Route path="/admin/article-assets" element={<ArticleAssetsPanel />} />
             <Route path="/admin/quiz-photos" element={<QuizPhotosPanel />} />
+            <Route path="/admin/fotos-bairro" element={<FotosBairroPanel />} />
             <Route path="/agendar-diagnostico" element={<AgendarDiagnostico />} />
             <Route path="/orcamento-quiz" element={<OrcamentoQuiz />} />
             <Route path="/pasta-termica" element={<PastaTermica />} />
