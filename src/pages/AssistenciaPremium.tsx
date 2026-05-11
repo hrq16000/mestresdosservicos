@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";
 
 const AssistenciaPremium = () => {
   const schemaData = {
