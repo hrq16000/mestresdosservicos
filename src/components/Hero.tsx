@@ -1,4 +1,4 @@
-import { Phone, Zap, Wrench, Shield } from "lucide-react";
+import { Zap, Wrench, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 const Hero = () => {
