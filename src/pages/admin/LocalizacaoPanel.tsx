@@ -2,9 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, RefreshCw, MapPin, Globe2, Smartphone, Hand, AlertTriangle, Ban } from "lucide-react";
+import { Loader2, RefreshCw, MapPin, Globe2, Smartphone, Hand, AlertTriangle, Ban, Download, Search, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 
 type Row = {
@@ -76,6 +79,14 @@ const LocalizacaoPanel = () => {
   const [tick, setTick] = useState(0);
   const [error, setError] = useState<string | null>(null);
 
+  // ===== Filtros =====
+  const [q, setQ] = useState("");
+  const [filterCity, setFilterCity] = useState<string>("__all__");
+  const [filterNeighborhood, setFilterNeighborhood] = useState<string>("__all__");
+  const [filterSource, setFilterSource] = useState<string>("__all__");
+  const [periodDays, setPeriodDays] = useState<string>("30"); // 1, 7, 30, 90, all
+  const [onlyConsent, setOnlyConsent] = useState<string>("__all__"); // all/yes/no
+
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
@@ -96,36 +107,71 @@ const LocalizacaoPanel = () => {
     };
   }, [tick]);
 
+  // Aplica filtros antes das agregações.
+  const filtered = useMemo(() => {
+    const now = Date.now();
+    const days = periodDays === "all" ? null : Number(periodDays);
+    const cutoff = days != null ? now - days * 24 * 60 * 60 * 1000 : null;
+    const needle = q.trim().toLowerCase();
+    return rows.filter((r) => {
+      if (cutoff != null && +new Date(r.created_at) < cutoff) return false;
+      if (filterCity !== "__all__" && (r.city || "(sem cidade)") !== filterCity) return false;
+      if (
+        filterNeighborhood !== "__all__" &&
+        (r.neighborhood || "(sem bairro)") !== filterNeighborhood
+      )
+        return false;
+      if (filterSource !== "__all__" && r.source !== filterSource) return false;
+      if (onlyConsent === "yes" && !r.consent) return false;
+      if (onlyConsent === "no" && r.consent) return false;
+      if (needle) {
+        const blob = `${r.city || ""} ${r.neighborhood || ""} ${r.region || ""} ${r.country || ""} ${r.provider || ""} ${r.page_path || ""} ${r.session_id || ""}`.toLowerCase();
+        if (!blob.includes(needle)) return false;
+      }
+      return true;
+    });
+  }, [rows, periodDays, filterCity, filterNeighborhood, filterSource, onlyConsent, q]);
+
   const totals = useMemo(() => {
-    const t = { total: rows.length, ip: 0, gps: 0, manual: 0, denied: 0, error: 0, consented: 0 };
-    rows.forEach((r) => {
+    const t = { total: filtered.length, ip: 0, gps: 0, manual: 0, denied: 0, error: 0, consented: 0 };
+    filtered.forEach((r) => {
       t[r.source] = (t as any)[r.source] + 1;
       if (r.consent) t.consented += 1;
     });
     return t;
-  }, [rows]);
+  }, [filtered]);
 
   const byCity = useMemo(
-    () => groupBy(rows.filter((r) => r.city), (r) => r.city || ""),
-    [rows]
+    () => groupBy(filtered.filter((r) => r.city), (r) => r.city || ""),
+    [filtered]
   );
   const bySource = useMemo(
-    () => groupBy(rows, (r) => SOURCE_META[r.source]?.label || r.source),
-    [rows]
+    () => groupBy(filtered, (r) => SOURCE_META[r.source]?.label || r.source),
+    [filtered]
   );
   const byProvider = useMemo(
-    () => groupBy(rows.filter((r) => r.provider), (r) => r.provider || ""),
-    [rows]
+    () => groupBy(filtered.filter((r) => r.provider), (r) => r.provider || ""),
+    [filtered]
   );
   const byCountry = useMemo(
-    () => groupBy(rows.filter((r) => r.country), (r) => r.country || ""),
+    () => groupBy(filtered.filter((r) => r.country), (r) => r.country || ""),
+    [filtered]
+  );
+
+  // Listas de opções para os selects (a partir do dataset bruto).
+  const cityOptions = useMemo(
+    () => [...new Set(rows.map((r) => r.city || "(sem cidade)"))].sort(),
+    [rows]
+  );
+  const neighborhoodOptions = useMemo(
+    () => [...new Set(rows.map((r) => r.neighborhood || "(sem bairro)"))].sort(),
     [rows]
   );
 
   // Trilha por sessão: agrupa eventos por session_id e ordena cronologicamente.
   const sessions = useMemo(() => {
     const m = new Map<string, Row[]>();
-    rows.forEach((r) => {
+    filtered.forEach((r) => {
       const k = r.session_id || `(sem-sessao)-${r.id}`;
       const arr = m.get(k) || [];
       arr.push(r);
@@ -139,7 +185,78 @@ const LocalizacaoPanel = () => {
       }))
       .sort((a, b) => +new Date(b.last) - +new Date(a.last))
       .slice(0, 100);
-  }, [rows]);
+  }, [filtered]);
+
+  // ===== Exportação =====
+  const downloadFile = (filename: string, content: string, mime: string) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const exportCSV = () => {
+    const head = "created_at,session_id,source,provider,city,neighborhood,region,country,consent,page_path\n";
+    const body = filtered
+      .map((r) =>
+        [
+          r.created_at,
+          r.session_id || "",
+          r.source,
+          r.provider || "",
+          r.city || "",
+          r.neighborhood || "",
+          r.region || "",
+          r.country || "",
+          r.consent ? "1" : "0",
+          r.page_path || "",
+        ]
+          .map((v) => `"${String(v).replace(/"/g, '""')}"`)
+          .join(",")
+      )
+      .join("\n");
+    downloadFile(
+      `localizacao-${new Date().toISOString().slice(0, 10)}.csv`,
+      head + body,
+      "text/csv;charset=utf-8"
+    );
+  };
+
+  const exportJSON = () => {
+    downloadFile(
+      `localizacao-${new Date().toISOString().slice(0, 10)}.json`,
+      JSON.stringify(filtered, null, 2),
+      "application/json"
+    );
+  };
+
+  const exportSessionsJSON = () => {
+    downloadFile(
+      `trilhas-sessao-${new Date().toISOString().slice(0, 10)}.json`,
+      JSON.stringify(sessions, null, 2),
+      "application/json"
+    );
+  };
+
+  const clearFilters = () => {
+    setQ("");
+    setFilterCity("__all__");
+    setFilterNeighborhood("__all__");
+    setFilterSource("__all__");
+    setOnlyConsent("__all__");
+    setPeriodDays("30");
+  };
+
+  const hasActiveFilters =
+    !!q ||
+    filterCity !== "__all__" ||
+    filterNeighborhood !== "__all__" ||
+    filterSource !== "__all__" ||
+    onlyConsent !== "__all__" ||
+    periodDays !== "30";
 
   return (
     <div className="container py-8 space-y-6">
@@ -155,10 +272,108 @@ const LocalizacaoPanel = () => {
             Trilha de auditoria do fluxo IP → GPS → quiz, agregada por cidade e origem.
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={() => setTick((t) => t + 1)}>
-          <RefreshCw className="h-4 w-4 mr-1" /> Atualizar
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" size="sm" onClick={() => setTick((t) => t + 1)}>
+            <RefreshCw className="h-4 w-4 mr-1" /> Atualizar
+          </Button>
+          <Button variant="outline" size="sm" onClick={exportCSV} disabled={filtered.length === 0}>
+            <Download className="h-4 w-4 mr-1" /> CSV
+          </Button>
+          <Button variant="outline" size="sm" onClick={exportJSON} disabled={filtered.length === 0}>
+            <Download className="h-4 w-4 mr-1" /> JSON
+          </Button>
+          <Button variant="outline" size="sm" onClick={exportSessionsJSON} disabled={sessions.length === 0}>
+            <Download className="h-4 w-4 mr-1" /> Trilhas (JSON)
+          </Button>
+        </div>
       </header>
+
+      <Card>
+        <CardContent className="p-4 space-y-3">
+          <div className="grid gap-3 md:grid-cols-6">
+            <div className="md:col-span-2 space-y-1">
+              <Label className="text-xs">Buscar</Label>
+              <div className="relative">
+                <Search className="h-3.5 w-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="cidade, bairro, página, sessão…"
+                  className="pl-8 h-9 text-sm"
+                />
+              </div>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Cidade</Label>
+              <Select value={filterCity} onValueChange={setFilterCity}>
+                <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-background z-50 max-h-72">
+                  <SelectItem value="__all__">Todas</SelectItem>
+                  {cityOptions.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Bairro</Label>
+              <Select value={filterNeighborhood} onValueChange={setFilterNeighborhood}>
+                <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-background z-50 max-h-72">
+                  <SelectItem value="__all__">Todos</SelectItem>
+                  {neighborhoodOptions.map((n) => <SelectItem key={n} value={n}>{n}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Origem</Label>
+              <Select value={filterSource} onValueChange={setFilterSource}>
+                <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-background z-50">
+                  <SelectItem value="__all__">Todas</SelectItem>
+                  <SelectItem value="ip">IP</SelectItem>
+                  <SelectItem value="gps">GPS</SelectItem>
+                  <SelectItem value="manual">Manual</SelectItem>
+                  <SelectItem value="denied">Negado</SelectItem>
+                  <SelectItem value="error">Erro</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label className="text-xs">Período</Label>
+              <Select value={periodDays} onValueChange={setPeriodDays}>
+                <SelectTrigger className="h-9 text-sm"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-background z-50">
+                  <SelectItem value="1">Últimas 24h</SelectItem>
+                  <SelectItem value="7">7 dias</SelectItem>
+                  <SelectItem value="30">30 dias</SelectItem>
+                  <SelectItem value="90">90 dias</SelectItem>
+                  <SelectItem value="all">Tudo</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2">
+              <Label className="text-xs">Consentimento</Label>
+              <Select value={onlyConsent} onValueChange={setOnlyConsent}>
+                <SelectTrigger className="h-8 w-32 text-xs"><SelectValue /></SelectTrigger>
+                <SelectContent className="bg-background z-50">
+                  <SelectItem value="__all__">Todos</SelectItem>
+                  <SelectItem value="yes">Apenas com consentimento</SelectItem>
+                  <SelectItem value="no">Sem consentimento</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <span className="text-xs text-muted-foreground">
+              {filtered.length} de {rows.length} registros
+            </span>
+            {hasActiveFilters && (
+              <Button variant="ghost" size="sm" className="h-7 text-xs ml-auto" onClick={clearFilters}>
+                <X className="h-3.5 w-3.5 mr-1" /> Limpar filtros
+              </Button>
+            )}
+          </div>
+        </CardContent>
+      </Card>
 
       {error && (
         <div className="rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">

@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "prebuild": "bun scripts/check-quiz-interceptor.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "check:quiz-links": "bun scripts/check-quiz-interceptor.ts",
     "preview": "vite preview"
   },
   "dependencies": {
