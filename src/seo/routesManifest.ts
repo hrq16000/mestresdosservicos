@@ -570,6 +570,29 @@ for (const a of ARTICLES) {
   });
 }
 
+// ============================================================
+// Auto-trim de meta titles (>70) e descriptions (>165)
+// Reduz avisos do validador SEO sem perder palavras-chave.
+// ============================================================
+function smartTrim(text: string, max: number): string {
+  if (!text || text.length <= max) return text;
+  // Tenta cortar em separadores conhecidos, do mais à direita possível
+  const seps = [" | ", " — ", " – ", " - "];
+  for (const sep of seps) {
+    const cut = text.lastIndexOf(sep, max);
+    if (cut > Math.floor(max * 0.55)) return text.slice(0, cut).trim();
+  }
+  // Fallback: corte por palavra
+  const slice = text.slice(0, max - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  return (lastSpace > Math.floor(max * 0.6) ? slice.slice(0, lastSpace) : slice).trim().replace(/[,;:.\-–—|]+$/, "") + "…";
+}
+
+for (const r of PRERENDER_ROUTES) {
+  if (r.title && r.title.length > 70) r.title = smartTrim(r.title, 70);
+  if (r.description && r.description.length > 165) r.description = smartTrim(r.description, 165);
+}
+
 export { SITE, DEFAULT_OG };
 
 // ---- Hubs de blog programáticos: categoria × cidade ----
