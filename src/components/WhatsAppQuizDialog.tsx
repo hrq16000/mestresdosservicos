@@ -22,12 +22,44 @@ import { introForService, locationLine } from "@/lib/whatsappTemplates";
 import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
+import QuizPhotoThumb from "./QuizPhotoThumb";
 
 // Texto de termos/valores conforme o serviço selecionado.
 // Apenas Reparo Eletrônico Avançado (TVs, MacBook, GPU, etc.) usa
 // a autorização de R$ 300 para diagnóstico técnico + R$ 90 desistência.
 // Demais serviços têm regras próprias (visita técnica, pacote fechado, coleta).
-const getTermsCopy = (service: string): { title: string; body: string } => {
+export const INFORMATICA_PACKAGES = [
+  {
+    id: "avulso",
+    label: "Avulso — R$ 100,00 a cada 30 minutos",
+    body:
+      "Atendimento avulso: visita técnica com cobrança a cada 30 minutos a partir de R$ 100,00. Você só paga o tempo realmente trabalhado.",
+  },
+  {
+    id: "pack2h",
+    label: "Pacote fechado até 2 horas — R$ 299,00",
+    body:
+      "Pacote fechado de até 2 horas por R$ 299,00 (peças não inclusas). Ideal para formatação, configuração de rede, limpeza e manutenção preventiva.",
+  },
+  {
+    id: "coleta",
+    label: "Diagnóstico com coleta e entrega — a partir de R$ 360,00",
+    body:
+      "Coleta do equipamento, diagnóstico em bancada e devolução a partir de R$ 360,00. Inclui laudo técnico; orçamento de reparo é informado antes de qualquer execução.",
+  },
+] as const;
+
+export type InformaticaPackageId = (typeof INFORMATICA_PACKAGES)[number]["id"];
+
+const isInformaticaService = (service: string) => {
+  const s = (service || "").toLowerCase();
+  return s.includes("ti ") || s.startsWith("ti") || s.includes("informática") || s.includes("informatica") || s.includes("computador") || s.includes("rede");
+};
+
+const getTermsCopy = (
+  service: string,
+  pkg?: InformaticaPackageId | "",
+): { title: string; body: string } => {
   const s = (service || "").toLowerCase();
   if (s.includes("reparo") || s.includes("macbook") || s.includes("iphone") || s.includes("placa de vídeo") || s.includes("placa de video") || s.includes("gpu")) {
     return {
@@ -43,11 +75,18 @@ const getTermsCopy = (service: string): { title: string; body: string } => {
         "Para assistência técnica de TV, som e eletrodomésticos: visita técnica/diagnóstico a partir de R$ 120,00, abatido do total se o serviço for aprovado. Em caso de desistência após orçamento, é cobrada apenas a visita.",
     };
   }
-  if (s.includes("ti") || s.includes("informática") || s.includes("informatica") || s.includes("computador") || s.includes("rede")) {
+  if (isInformaticaService(service)) {
+    const chosen = INFORMATICA_PACKAGES.find((p) => p.id === pkg);
+    if (chosen) {
+      return {
+        title: `Pacote escolhido: ${chosen.label}`,
+        body: chosen.body + " Você confirma esta opção com o técnico antes do início — sem alterações sem seu aceite.",
+      };
+    }
     return {
       title: "Como funciona o atendimento de Informática",
       body:
-        "O valor depende do pacote escolhido após o diagnóstico inicial: • Avulso a partir de R$ 100,00 a cada 30 minutos (visita técnica). • Pacote fechado até 2 horas por R$ 289,00. • Diagnóstico com coleta e entrega a partir de R$ 360,00. O técnico confirma a opção com você antes de iniciar.",
+        "Escolha o pacote acima para ver os valores: avulso (R$ 100,00 a cada 30 min), pacote fechado até 2 horas por R$ 299,00 ou diagnóstico com coleta a partir de R$ 360,00. O técnico confirma com você antes de iniciar.",
     };
   }
   if (s.includes("cftv") || s.includes("câmera") || s.includes("camera")) {
