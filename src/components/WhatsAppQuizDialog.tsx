@@ -98,6 +98,12 @@ const WhatsAppQuizDialog = ({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [accepted, setAccepted] = useState(false);
+  // Banner discreto: mostra cidade detectada por IP/GPS para o usuário confirmar.
+  const [detectedHint, setDetectedHint] = useState<{
+    city: string;
+    source: "ip" | "gps" | "manual";
+    dismissed: boolean;
+  } | null>(null);
   const [photos, setPhotos] = useState<{ url: string; name: string }[]>([]);
   const [uploading, setUploading] = useState(false);
   const [failedUploads, setFailedUploads] = useState<{ file: File; error: string }[]>([]);
