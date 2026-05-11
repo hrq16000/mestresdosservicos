@@ -33,6 +33,13 @@ const CapitalPage = () => {
     name: `Mestre dos Serviços — ${capital.nome}/${capital.uf} (Parceiros)`,
     description,
     url,
+    telephone: "+5541997452053",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: capital.nome,
+      addressRegion: capital.uf,
+      addressCountry: "BR",
+    },
     areaServed: { "@type": "City", name: capital.nome, addressRegion: capital.uf, addressCountry: "BR" },
     serviceType: SERVICOS.map((s) => s.nome),
     priceRange: "R$$",

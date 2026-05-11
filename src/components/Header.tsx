@@ -21,6 +21,7 @@ const Header = () => {
     { href: "/montagem-moveis", label: "Montagem de Móveis" },
     { href: "/informatica", label: "TI & Informática" },
     { href: "/locais", label: "Regiões" },
+    { href: "/hub-prestadores", label: "Hub Nacional" },
     { href: "/blog", label: "Blog" },
     { href: "/orcamento-quiz", label: "Orçamento" },
     { href: "/contato", label: "Contato" },
