@@ -21,6 +21,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Button } from "@/components/ui/button";
+import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/conserto-video-game`;
@@ -644,6 +645,8 @@ const ConsertoVideoGame = () => {
           </div>
         </section>
       </main>
+
+      <PriceWhatsAppCTA />
 
       <Footer />
       <WhatsAppFloat />

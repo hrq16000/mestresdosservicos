@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import VideoGameQuizDialog from "@/components/VideoGameQuizDialog";
 import { videogameBairros } from "@/data/videogameBairros";
 import NotFound from "@/pages/NotFound";
+import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const HERO_IMG =
@@ -406,6 +407,7 @@ const ConsertoVideoGameBairro = () => {
           </div>
         </section>
       </main>
+      <PriceWhatsAppCTA />
       <Footer />
       <WhatsAppFloat />
       <VideoGameQuizDialog

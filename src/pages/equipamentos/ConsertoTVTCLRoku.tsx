@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import TVCostEstimator from "@/components/TVCostEstimator";
 import type { TVEstimatorContext } from "@/components/TVCostEstimator";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
+import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/conserto-tv-tcl-roku`;
@@ -644,6 +645,7 @@ const ConsertoTVTCLRoku = () => {
           </div>
         </section>
       </main>
+      <PriceWhatsAppCTA />
       <Footer />
       <WhatsAppFloat />
     </>
