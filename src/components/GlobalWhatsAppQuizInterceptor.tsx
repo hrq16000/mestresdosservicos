@@ -121,6 +121,17 @@ const GlobalWhatsAppQuizInterceptor = () => {
     return () => document.removeEventListener("click", onClick, true);
   }, [location.pathname]);
 
+  // Evento global para abrir o quiz de qualquer parte do código
+  // (substitui chamadas window.open(wa.me...) que escapam ao listener de click).
+  useEffect(() => {
+    const onOpen = () => {
+      trackQuizOpen({ surface: "global_event" });
+      setOpen(true);
+    };
+    window.addEventListener("mds-open-quiz", onOpen);
+    return () => window.removeEventListener("mds-open-quiz", onOpen);
+  }, []);
+
   return (
     <WhatsAppQuizDialog
       open={open}
