@@ -717,6 +717,34 @@ const WhatsAppQuizDialog = ({
                 <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
               )}
             </div>
+            {isInformaticaService(service) && (
+              <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
+                <Label className="mb-2 block font-semibold text-foreground">
+                  Qual pacote de Informática você prefere?
+                </Label>
+                <RadioGroup
+                  value={informaticaPkg}
+                  onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
+                  className="space-y-2"
+                >
+                  {INFORMATICA_PACKAGES.map((p) => (
+                    <Label
+                      key={p.id}
+                      className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-border bg-background p-2 hover:border-primary"
+                    >
+                      <RadioGroupItem value={p.id} className="mt-0.5" />
+                      <div className="flex-1">
+                        <div className="font-medium text-foreground">{p.label}</div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">{p.body}</div>
+                      </div>
+                    </Label>
+                  ))}
+                </RadioGroup>
+                <p className="text-[11px] text-muted-foreground mt-2">
+                  Você pode mudar o pacote com o técnico antes do início, sem custo extra.
+                </p>
+              </div>
+            )}
           </div>
         )}
 
