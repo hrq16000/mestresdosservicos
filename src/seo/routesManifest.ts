@@ -533,6 +533,13 @@ for (const r of CAPITAIS_POR_REGIAO) {
           name: `Mestre dos Serviços — ${c.nome}/${c.uf} (Parceiros)`,
           description,
           url,
+          telephone: "+5541997452053",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: c.nome,
+            addressRegion: c.uf,
+            addressCountry: "BR",
+          },
           areaServed: { "@type": "City", name: c.nome, addressRegion: c.uf, addressCountry: "BR" },
           serviceType: ["Eletricista", "Encanador", "Pintor", "Marido de Aluguel", "Informática", "CFTV"],
           priceRange: "R$$",
