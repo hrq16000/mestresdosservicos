@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import { Button } from "./ui/button";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
+import { BAIRRO_SERVICOS, SERVICOS_BAIRRO } from "@/data/bairroServicos";
 import { trackWhatsApp, trackPhone, trackClick } from "@/lib/track";
 
 const SITE = "https://mestredosservicos.com.br";
@@ -78,13 +79,43 @@ const localBusinessSchema = (data: BairroServicoEntry) => ({
     streetAddress: `Atendimento em domicílio - ${data.bairro}`,
   },
   geo: { "@type": "GeoCoordinates", latitude: data.cityLat, longitude: data.cityLng },
-  areaServed: { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
+  areaServed: [
+    { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
+    { "@type": "City", name: data.cidade, address: { "@type": "PostalAddress", addressRegion: "PR", addressCountry: "BR" } },
+  ],
   openingHoursSpecification: [{
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
     opens: "07:00", closes: "22:00",
   }],
   aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "127" },
+});
+
+// Service schema explícito para o cruzamento serviço × bairro × cidade.
+const serviceSchema = (data: BairroServicoEntry) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SITE}${data.path}#service`,
+  name: `${data.servicoLabel} no ${data.bairro}, ${data.cidade}`,
+  serviceType: data.servicoLabel,
+  url: `${SITE}${data.path}`,
+  provider: {
+    "@type": "LocalBusiness",
+    "@id": `${SITE}${data.path}#business`,
+    name: "Mestre dos Serviços",
+    telephone: "+5541997452053",
+  },
+  areaServed: [
+    { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
+    { "@type": "City", name: data.cidade },
+    { "@type": "AdministrativeArea", name: "Paraná" },
+  ],
+  offers: {
+    "@type": "Offer",
+    price: "99.99",
+    priceCurrency: "BRL",
+    description: "A partir de R$ 99,99 por até 30 minutos",
+  },
 });
 
 const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
@@ -152,6 +183,29 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
     ],
   };
 
+  // Outros serviços disponíveis no mesmo bairro (cross-link)
+  const outrosServicosNoBairro = SERVICOS_BAIRRO
+    .filter((s) => s.key !== data.servicoKey)
+    .map((s) => ({
+      label: s.label,
+      path: `/local/${s.key}-${data.bairroSlug}-${data.citySlug}`,
+    }));
+
+  // Outros bairros que oferecem o mesmo serviço (até 8, mesma cidade quando possível)
+  const outrosBairrosMesmoServico = BAIRRO_SERVICOS
+    .filter(
+      (e) =>
+        e.servicoKey === data.servicoKey &&
+        e.bairroSlug !== data.bairroSlug,
+    )
+    .sort((a, b) => {
+      // prioriza mesma cidade
+      const aw = a.citySlug === data.citySlug ? 0 : 1;
+      const bw = b.citySlug === data.citySlug ? 0 : 1;
+      return aw - bw;
+    })
+    .slice(0, 8);
+
   return (
     <>
       <Helmet>
@@ -162,6 +216,7 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
         <meta property="og:description" content={description.slice(0, 160)} />
         <meta property="og:url" content={url} />
         <script type="application/ld+json">{JSON.stringify(localBusinessSchema(data))}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema(data))}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
