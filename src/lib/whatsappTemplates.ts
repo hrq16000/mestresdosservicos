@@ -22,6 +22,8 @@ const SERVICE_INTROS: Record<string, string> = {
     "Quero um orçamento de *instalação/manutenção de CFTV*.",
 };
 
+import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
+
 const COVERED_CITIES = [
   "curitiba",
   "são josé dos pinhais",
@@ -36,15 +38,33 @@ const COVERED_CITIES = [
 const isCovered = (city: string) =>
   COVERED_CITIES.includes(city.trim().toLowerCase());
 
+// Mapa nome→UF para todas as 27 capitais (e variações sem acento).
+const CAPITAL_UF: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const r of CAPITAIS_POR_REGIAO) {
+    for (const c of r.capitais) {
+      const key = c.nome.toLowerCase();
+      const noAcc = key.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      map[key] = c.uf;
+      map[noAcc] = c.uf;
+    }
+  }
+  return map;
+})();
+
+const ufFor = (city: string) => CAPITAL_UF[city.trim().toLowerCase()] || CAPITAL_UF[city.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")];
+
 export const introForService = (service: string) =>
   SERVICE_INTROS[service] || "Gostaria de um orçamento.";
 
 export const locationLine = (city: string, neighborhood?: string) => {
   if (!city && !neighborhood) return "";
-  const where = neighborhood ? `${neighborhood}, ${city || ""}`.replace(/,\s*$/, "") : city;
+  const uf = city ? ufFor(city) : undefined;
+  const cityWithUf = city && uf ? `${city}/${uf}` : city;
+  const where = neighborhood ? `${neighborhood}, ${cityWithUf || ""}`.replace(/,\s*$/, "") : cityWithUf;
   if (!city) return `*Local:* ${where}`;
   if (isCovered(city)) {
     return `*Local:* ${where} (atendimento presencial)`;
   }
-  return `*Local:* ${where} (parceiro local — valores podem variar conforme a região)`;
+  return `*Local:* ${where} (parceiro local credenciado — valor varia por serviço, deslocamento e atividade)`;
 };

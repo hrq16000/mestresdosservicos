@@ -119,7 +119,12 @@ const LocationsSection = () => {
                   {regiao.capitais.map((c) => (
                     <li key={c.slug} className="flex items-center gap-2">
                       <span className="inline-block w-1.5 h-1.5 rounded-full bg-secondary" />
-                      <span>{c.nome} <span className="text-muted-foreground">— {c.uf}</span></span>
+                      <Link
+                        to={c.slug === "curitiba" ? "/curitiba" : `/capital/${c.slug}`}
+                        className="hover:underline"
+                      >
+                        {c.nome} <span className="text-muted-foreground">— {c.uf}</span>
+                      </Link>
                     </li>
                   ))}
                 </ul>
