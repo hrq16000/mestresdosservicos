@@ -971,7 +971,7 @@ const WhatsAppQuizDialog = ({
               <div className="flex flex-wrap gap-2 mb-2">
                 {photos.map((p, i) => (
                   <div key={i} className="relative w-16 h-16 rounded-lg overflow-hidden border border-border bg-muted">
-                    <img src={p.url} alt={p.name} className="w-full h-full object-cover" />
+                    <QuizPhotoThumb url={p.url} alt={p.name} className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setPhotos((arr) => arr.filter((_, idx) => idx !== i))}
