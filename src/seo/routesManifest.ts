@@ -1,5 +1,6 @@
 import { ARTICLES, TODAY_ISO, getCategories, type BlogFAQ } from "../data/blogArticles";
 import { BAIRRO_SERVICOS } from "../data/bairroServicos";
+import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
 
 const SITE = "https://mestredosservicos.com.br";
 const DEFAULT_OG = `${SITE}/og-image.jpg`;
@@ -513,6 +514,49 @@ PRERENDER_ROUTES.push(
     schemas: [localBusiness],
   },
 );
+
+// ---- Capitais BR (atendimento via parceiros) ----
+for (const r of CAPITAIS_POR_REGIAO) {
+  for (const c of r.capitais) {
+    if (c.slug === "curitiba") continue; // já tem /curitiba próprio
+    const path = `/capital/${c.slug}`;
+    const url = `${SITE}${path}`;
+    const description = `Eletricista, encanador, pintor, informática, montagem e CFTV em ${c.nome}/${c.uf} via prestadores parceiros credenciados. A partir de R$ 99,99 por até 30 minutos — valor varia por serviço, deslocamento, prestador e atividade.`;
+    PRERENDER_ROUTES.push({
+      path,
+      title: `Serviços em ${c.nome} (${c.uf}) — Prestadores Parceiros | Mestre dos Serviços`,
+      description,
+      schemas: [
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          name: `Mestre dos Serviços — ${c.nome}/${c.uf} (Parceiros)`,
+          description,
+          url,
+          areaServed: { "@type": "City", name: c.nome, addressRegion: c.uf, addressCountry: "BR" },
+          serviceType: ["Eletricista", "Encanador", "Pintor", "Marido de Aluguel", "Informática", "CFTV"],
+          priceRange: "R$$",
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "BRL",
+            lowPrice: "99.99",
+            description: "A partir de R$ 99,99 por até 30 minutos. Atendimento via prestadores parceiros credenciados; valor final depende de serviço, deslocamento, prestador e atividade.",
+          },
+          disambiguatingDescription: "Atendimento via prestadores parceiros credenciados. Valores podem variar conforme o parceiro local e a atividade.",
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: "Capitais", item: `${SITE}/locais` },
+            { "@type": "ListItem", position: 3, name: c.nome, item: url },
+          ],
+        },
+      ],
+    });
+  }
+}
 
 // Append blog articles automatically
 for (const a of ARTICLES) {

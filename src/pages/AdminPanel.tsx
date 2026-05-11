@@ -13,7 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import type { Session } from "@supabase/supabase-js";
 import ReviewsAdmin from "@/components/admin/ReviewsAdmin";
 import TermsStats from "@/components/admin/TermsStats";
-import { downloadProjectSpec } from "@/lib/projectSpec";
+import SpecPreviewDialog from "@/components/admin/SpecPreviewDialog";
 import { Star } from "lucide-react";
 
 interface TermRecord {
@@ -47,6 +47,7 @@ const AdminPanel = () => {
   const [pendingReviews, setPendingReviews] = useState<number>(0);
   const [newLeads, setNewLeads] = useState<number>(0);
   const navigate = useNavigate();
+  const [specOpen, setSpecOpen] = useState(false);
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => {
@@ -306,7 +307,7 @@ const AdminPanel = () => {
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/fotos-bairro"><FileText className="h-4 w-4" /> Fotos por Bairro×Serviço</a>
                 </Button>
-                <Button variant="outline" size="sm" onClick={downloadProjectSpec} className="gap-2" title="Baixa um .md com regras do quiz, valores, termos, botões WhatsApp e auto-cidade">
+                <Button variant="outline" size="sm" onClick={() => setSpecOpen(true)} className="gap-2" title="Pré-visualizar e baixar spec do projeto em Markdown">
                   <Download className="h-4 w-4" /> Exportar Spec (.md)
                 </Button>
                 <Button variant="outline" size="sm" onClick={handleLogout} className="gap-2">
@@ -538,6 +539,7 @@ const AdminPanel = () => {
         </main>
         <Footer />
       </div>
+      <SpecPreviewDialog open={specOpen} onOpenChange={setSpecOpen} />
     </>
   );
 };

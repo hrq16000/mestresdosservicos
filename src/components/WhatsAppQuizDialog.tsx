@@ -23,6 +23,7 @@ import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
+import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 
 // Texto de termos/valores conforme o serviço selecionado.
 // Apenas Reparo Eletrônico Avançado (TVs, MacBook, GPU, etc.) usa
@@ -134,13 +135,21 @@ const URGENCIES = [
 
 const PROPERTY_TYPES = ["Casa", "Apartamento", "Comércio", "Condomínio", "Outro"];
 
-const CITIES = [
+// Cidades de atendimento próprio (Curitiba e RM) + 27 capitais via parceiros.
+const CIDADES_PROPRIAS = [
   "Curitiba",
   "São José dos Pinhais",
   "Pinhais",
   "Colombo",
   "Araucária",
   "Campo Largo",
+];
+const CAPITAIS_BR = CAPITAIS_POR_REGIAO
+  .flatMap((r) => r.capitais.map((c) => `${c.nome} (${c.uf})`))
+  .filter((label) => !label.startsWith("Curitiba"));
+const CITIES = [
+  ...CIDADES_PROPRIAS,
+  ...CAPITAIS_BR,
   "Outra",
 ];
 
