@@ -52,7 +52,16 @@ const CAPITAL_UF: Record<string, string> = (() => {
   return map;
 })();
 
-const ufFor = (city: string) => CAPITAL_UF[city.trim().toLowerCase()] || CAPITAL_UF[city.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")];
+const ufFor = (city: string) => {
+  // Aceita "Recife", "recife", "Recife (PE)" → retorna UF.
+  const inline = city.match(/\(([A-Z]{2})\)\s*$/);
+  if (inline) return inline[1];
+  const key = city.replace(/\s*\([A-Z]{2}\)\s*$/, "").trim().toLowerCase();
+  const noAcc = key.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return CAPITAL_UF[key] || CAPITAL_UF[noAcc];
+};
+
+const cleanCity = (city: string) => city.replace(/\s*\([A-Z]{2}\)\s*$/, "").trim();
 
 export const introForService = (service: string) =>
   SERVICE_INTROS[service] || "Gostaria de um orçamento.";
@@ -60,10 +69,11 @@ export const introForService = (service: string) =>
 export const locationLine = (city: string, neighborhood?: string) => {
   if (!city && !neighborhood) return "";
   const uf = city ? ufFor(city) : undefined;
-  const cityWithUf = city && uf ? `${city}/${uf}` : city;
+  const display = city ? cleanCity(city) : "";
+  const cityWithUf = display && uf ? `${display}/${uf}` : display;
   const where = neighborhood ? `${neighborhood}, ${cityWithUf || ""}`.replace(/,\s*$/, "") : cityWithUf;
   if (!city) return `*Local:* ${where}`;
-  if (isCovered(city)) {
+  if (isCovered(cleanCity(city))) {
     return `*Local:* ${where} (atendimento presencial)`;
   }
   return `*Local:* ${where} (parceiro local credenciado — valor varia por serviço, deslocamento e atividade)`;
