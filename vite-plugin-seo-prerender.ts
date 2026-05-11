@@ -255,8 +255,11 @@ export function seoPrerender(): Plugin {
         head.push(`<meta property="og:title" content="${escape(title)}" />`);
         head.push(`<meta property="og:description" content="${escape(description)}" />`);
         head.push(`<meta property="og:image" content="${ogImage}" />`);
+        head.push(`<meta property="og:image:secure_url" content="${ogImage}" />`);
+        head.push(`<meta property="og:image:type" content="image/jpeg" />`);
         head.push(`<meta property="og:image:width" content="1200" />`);
         head.push(`<meta property="og:image:height" content="${ogType === "article" ? 800 : 630}" />`);
+        head.push(`<meta property="og:image:alt" content="Mestre dos Serviços - Soluções completas para sua casa e empresa" />`);
         head.push(`<meta property="og:locale" content="pt_BR" />`);
         head.push(`<meta property="og:site_name" content="Mestre dos Serviços" />`);
         head.push(`<meta name="twitter:card" content="summary_large_image" />`);
