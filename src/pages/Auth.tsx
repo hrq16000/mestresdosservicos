@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import Header from "@/components/Header";
 
 const Auth = () => {
   const [mode, setMode] = useState<"login" | "signup">("login");
@@ -62,6 +63,7 @@ const Auth = () => {
         <title>Acesso Restrito | Mestre dos Serviços</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
+      <Header />
       <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
         <Card className="w-full max-w-md p-8">
           <div className="flex flex-col items-center mb-6">

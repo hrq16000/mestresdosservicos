@@ -43,6 +43,9 @@ jobs:
       - name: Validar SSG das rotas críticas
         run: bun run check:ssg
 
+      - name: Validar previews sociais e favicon
+        run: bun run check:social-previews | tee reports/social-previews.txt
+
       - name: Validar sitemaps & manifesto SEO
         run: bun run check:sitemaps
 

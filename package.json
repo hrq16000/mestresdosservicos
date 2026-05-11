@@ -12,6 +12,7 @@
     "check:quiz-links": "bun scripts/check-quiz-interceptor.ts",
     "check:ssg": "bunx tsx scripts/validate-ssg.ts",
     "check:schemas": "bunx tsx scripts/validate-schemas.ts",
+    "check:social-previews": "bunx tsx scripts/validate-social-previews.ts",
     "check:bairro-schemas": "bunx tsx scripts/validate-bairro-schemas.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
     "check:banners": "node scripts/verify-banners.mjs",
@@ -76,6 +77,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@playwright/test": "^1.59.1",
     "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",
