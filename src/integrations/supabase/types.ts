@@ -14,6 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
+      article_assets: {
+        Row: {
+          created_at: string
+          file_name: string
+          file_path: string
+          file_size: number | null
+          folder: string | null
+          id: string
+          match_method: string | null
+          match_score: number | null
+          matched_slug: string | null
+          notes: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          file_name: string
+          file_path: string
+          file_size?: number | null
+          folder?: string | null
+          id?: string
+          match_method?: string | null
+          match_score?: number | null
+          matched_slug?: string | null
+          notes?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          file_size?: number | null
+          folder?: string | null
+          id?: string
+          match_method?: string | null
+          match_score?: number | null
+          matched_slug?: string | null
+          notes?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       construction_reviews: {
         Row: {
           author_name: string
