@@ -144,7 +144,6 @@ const FAQPageTemplate = ({
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
                   href="https://wa.me/5541997452053?text=Olá! Tenho uma dúvida sobre os serviços."
-                  target="_blank"
                   rel="noopener noreferrer"
                 >
                   <Button variant="default" size="xl" className="gap-2">
@@ -152,10 +151,10 @@ const FAQPageTemplate = ({
                     Chamar no WhatsApp
                   </Button>
                 </a>
-                <a href="tel:+5541997452053">
+                <a href="https://wa.me/5541997452053?text=Olá! Tenho uma dúvida.">
                   <Button variant="outline" size="lg" className="gap-2 border-secondary-foreground/30 text-secondary-foreground hover:bg-secondary-foreground/10">
                     <Phone className="h-5 w-5" />
-                    (41) 99745-2053
+                    Solicitar contato
                   </Button>
                 </a>
               </div>
