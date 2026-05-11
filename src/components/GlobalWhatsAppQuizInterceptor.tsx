@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
 import { detectByIP, getUserLocation } from "@/lib/userLocation";
+import { logLocationConsent } from "@/lib/locationConsent";
 
 /**
  * Intercepta globalmente cliques em links do WhatsApp (wa.me / api.whatsapp.com)
@@ -72,7 +73,24 @@ const GlobalWhatsAppQuizInterceptor = () => {
     const cached = getUserLocation();
     if (cached?.city) return; // já temos algo (manual/gps/ip anterior)
     const t = setTimeout(() => {
-      detectByIP().catch(() => {});
+      detectByIP()
+        .then((r) => {
+          if (r) {
+            logLocationConsent({
+              source: "ip",
+              provider: r.provider,
+              city: r.city,
+              region: r.region,
+              country: r.country,
+              consent: false,
+            });
+          } else {
+            logLocationConsent({ source: "error", provider: "ip-cascade", consent: false });
+          }
+        })
+        .catch(() => {
+          logLocationConsent({ source: "error", provider: "ip-cascade", consent: false });
+        });
     }, 800);
     return () => clearTimeout(t);
   }, []);
