@@ -439,7 +439,7 @@ const WhatsAppQuizDialog = ({
     }
     lines.push(
       "",
-      "_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado (R$ 300,00 diagnóstico / R$ 90,00 desistência) — /termos-orcamento-pre-aprovado_",
+      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}): ${getTermsCopy(service).body}_`,
       `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
     );
     return lines.join("\n");
