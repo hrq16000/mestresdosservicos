@@ -12,6 +12,7 @@
     "check:quiz-links": "bun scripts/check-quiz-interceptor.ts",
     "check:ssg": "bunx tsx scripts/validate-ssg.ts",
     "check:schemas": "bunx tsx scripts/validate-schemas.ts",
+    "check:social-previews": "bunx tsx scripts/validate-social-previews.ts",
     "check:bairro-schemas": "bunx tsx scripts/validate-bairro-schemas.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
     "check:banners": "node scripts/verify-banners.mjs",

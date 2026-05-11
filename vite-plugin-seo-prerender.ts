@@ -296,7 +296,7 @@ export function seoPrerender(): Plugin {
           .replace(/<meta\s+name="description"[^>]*>/gi, "")
           .replace(/<meta\s+name="keywords"[^>]*>/gi, "")
           .replace(/<link\s+rel="canonical"[^>]*>/gi, "")
-          .replace(/<meta\s+property="og:(type|url|title|description|image|image:secure_url|image:type|image:width|image:height|image:alt|locale|site_name)"[^>]*>/gi, "")
+          .replace(/<meta\s+property="og:(type|url|title|description|image|image:url|image:secure_url|image:type|image:width|image:height|image:alt|locale|site_name)"[^>]*>/gi, "")
           .replace(/<meta\s+name="twitter:(card|title|description|image|image:alt|url)"[^>]*>/gi, "")
           .replace(/<meta\s+name="robots"[^>]*>/gi, "");
 
