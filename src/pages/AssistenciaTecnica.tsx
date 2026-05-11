@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Settings, AlertTriangle, ShieldCheck, Tv } from "lucide-react";
+import { Settings, AlertTriangle, ShieldCheck, Tv, Check } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";
 
