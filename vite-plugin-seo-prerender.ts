@@ -256,6 +256,7 @@ export function seoPrerender(): Plugin {
         head.push(`<meta property="og:title" content="${escape(title)}" />`);
         head.push(`<meta property="og:description" content="${escape(description)}" />`);
         head.push(`<meta property="og:image" content="${ogImage}" />`);
+        head.push(`<meta property="og:image:url" content="${ogImage}" />`);
         head.push(`<meta property="og:image:secure_url" content="${ogImage}" />`);
         head.push(`<meta property="og:image:type" content="image/jpeg" />`);
         head.push(`<meta property="og:image:width" content="1200" />`);
