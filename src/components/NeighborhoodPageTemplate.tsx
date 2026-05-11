@@ -252,6 +252,27 @@ const NeighborhoodPageTemplate = ({
 
         {/* CTA */}
         <section className="py-16 bg-secondary">
+          {/* FAQ */}
+        </section>
+        <section id="faq" className="py-16 bg-background scroll-mt-20" aria-labelledby="faq-heading">
+          <div className="container max-w-3xl">
+            <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+              Perguntas frequentes — {neighborhood}, {city}
+            </h2>
+            <div className="space-y-3">
+              {faqs.map((f) => (
+                <details key={f.q} className="group rounded-xl border border-border/60 bg-card p-4">
+                  <summary className="cursor-pointer font-semibold text-foreground flex justify-between items-center">
+                    {f.q}
+                    <span className="text-primary transition-transform group-open:rotate-180">⌄</span>
+                  </summary>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="py-16 bg-secondary">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">
               Precisa de um serviço no {neighborhood}?
