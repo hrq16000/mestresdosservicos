@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { Armchair, Users, MapPin } from "lucide-react";
+import { Armchair, Users, MapPin, Globe2 } from "lucide-react";
 import LocationCard from "./LocationCard";
 import { trackCommunity } from "@/lib/track";
+import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 
 const LocationsSection = () => {
   const locations = [
@@ -91,6 +92,43 @@ const LocationsSection = () => {
           >
             <Users className="h-4 w-4" /> Faça parte da comunidade
           </Link>
+        </div>
+
+        {/* Capitais BR atendidas via parceiros credenciados */}
+        <div className="mt-10 rounded-2xl border border-border/60 bg-card p-5 md:p-7">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="bg-secondary/20 rounded-xl p-3">
+              <Globe2 className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg md:text-xl font-bold text-foreground">
+                Capitais atendidas por prestadores parceiros
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                Profissionais credenciados nas 27 capitais. Valores podem variar conforme a região e o parceiro local.
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CAPITAIS_POR_REGIAO.map((regiao) => (
+              <div key={regiao.nome} className="rounded-xl bg-muted/40 border border-border/40 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-2">
+                  Região {regiao.nome}
+                </p>
+                <ul className="text-sm text-foreground space-y-1">
+                  {regiao.capitais.map((c) => (
+                    <li key={c.slug} className="flex items-center gap-2">
+                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-secondary" />
+                      <span>{c.nome} <span className="text-muted-foreground">— {c.uf}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground mt-4">
+            Quer atender pela sua cidade? <Link to="/cadastro-prestador" className="underline font-medium">Cadastre-se como parceiro</Link>.
+          </p>
         </div>
 
         {/* Montagem de Móveis */}
