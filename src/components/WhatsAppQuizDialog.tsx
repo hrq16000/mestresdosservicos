@@ -1074,13 +1074,16 @@ const WhatsAppQuizDialog = ({
               <div className="flex items-start gap-2 text-sm">
                 <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold mb-1">Antes de prosseguir</p>
-                  <p className="text-muted-foreground text-xs leading-relaxed">
+                  <p className="font-semibold mb-1">{getTermsCopy(service).title}</p>
+                  <p className="text-muted-foreground text-xs leading-relaxed whitespace-pre-line">
+                    {getTermsCopy(service).body}
+                  </p>
+                  <p className="text-muted-foreground text-xs leading-relaxed mt-2">
                     Ao continuar você declara ter lido e aceito os{" "}
                     <Link to="/termos-orcamento-pre-aprovado" target="_blank" className="text-primary underline font-medium">
                       Termos de Orçamento Pré-Aprovado
                     </Link>
-                    , incluindo a autorização de R$ 300,00 para diagnóstico técnico e R$ 90,00 em caso de desistência.
+                    .
                   </p>
                 </div>
               </div>
