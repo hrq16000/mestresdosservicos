@@ -10,6 +10,9 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "check:quiz-links": "bun scripts/check-quiz-interceptor.ts",
+    "check:ssg": "bunx tsx scripts/validate-ssg.ts",
+    "check:schemas": "bunx tsx scripts/validate-schemas.ts",
+    "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
     "preview": "vite preview"
   },
   "dependencies": {
