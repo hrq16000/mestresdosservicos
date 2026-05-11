@@ -515,6 +515,57 @@ PRERENDER_ROUTES.push(
   },
 );
 
+// ---- Hub Nacional de Prestadores ----
+PRERENDER_ROUTES.push({
+  path: "/hub-prestadores",
+  title: "Hub Nacional de Prestadores — serviços em todo o Brasil | Mestre dos Serviços",
+  description:
+    "Hub de prestadores credenciados para todo tipo de serviço, em todas as cidades do Brasil. CPF/CNPJ, com ou sem NF, à vista ou faturado. Orçamento pré-aprovado por WhatsApp.",
+  keywords:
+    "hub de prestadores, prestadores de serviços brasil, eletricista, encanador, mestre de obras, empreiteiro, manutenção predial, cnpj, nota fiscal",
+  schemas: [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Mestre dos Serviços — Hub Nacional de Prestadores",
+      url: `${SITE}/hub-prestadores`,
+      logo: `${SITE}/logo.jpg`,
+      telephone: "+5541997452053",
+      areaServed: { "@type": "Country", name: "Brasil" },
+      contactPoint: [{
+        "@type": "ContactPoint",
+        telephone: "+5541997452053",
+        contactType: "customer service",
+        areaServed: "BR",
+        availableLanguage: ["Portuguese"],
+      }],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Hub Nacional de Prestadores",
+      serviceType: ["Elétrica","Hidráulica","Pintura","Marido de Aluguel","Montagem de Móveis","Informática","CFTV","Assistência Técnica","Reformas","Empreitada","Projetos comerciais e industriais"],
+      provider: { "@type": "Organization", name: "Mestre dos Serviços", url: SITE, telephone: "+5541997452053" },
+      areaServed: { "@type": "Country", name: "Brasil" },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "BRL",
+        lowPrice: "99.99",
+        description: "A partir de R$ 99,99 por até 30 minutos. Atendimento via prestadores parceiros credenciados; valor varia conforme serviço, deslocamento, cidade, prestador e atividade.",
+      },
+      disambiguatingDescription: "Atendimento via prestadores parceiros credenciados em todo o Brasil. CPF/CNPJ, com ou sem NF, à vista ou faturado.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Hub Nacional", item: `${SITE}/hub-prestadores` },
+      ],
+    },
+  ],
+});
+
 // ---- Capitais BR (atendimento via parceiros) ----
 for (const r of CAPITAIS_POR_REGIAO) {
   for (const c of r.capitais) {
