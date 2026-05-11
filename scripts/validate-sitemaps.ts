@@ -11,7 +11,7 @@ import path from "node:path";
 import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 
 const SITE = "https://mestredosservicos.com.br";
-const ROOT = path.resolve(__dirname, "..", "public");
+const ROOT = path.resolve(process.cwd(), "public");
 
 function readLocs(file: string): string[] {
   const xml = fs.readFileSync(path.join(ROOT, file), "utf8");
