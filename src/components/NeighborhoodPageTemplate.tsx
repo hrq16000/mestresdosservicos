@@ -251,9 +251,6 @@ const NeighborhoodPageTemplate = ({
         </section>
 
         {/* CTA */}
-        <section className="py-16 bg-secondary">
-          {/* FAQ */}
-        </section>
         <section id="faq" className="py-16 bg-background scroll-mt-20" aria-labelledby="faq-heading">
           <div className="container max-w-3xl">
             <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
