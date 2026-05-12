@@ -297,7 +297,7 @@ const WhatsAppQuizDialog = ({
 }: WhatsAppQuizDialogProps) => {
   // Contexto inferido da rota atual (fallback quando o CTA não passa props).
   const routeCtx = typeof window !== "undefined" ? detectRouteContext() : {};
-  const inferredService = defaultService || routeCtx.service;
+  const inferredService = resolveServiceKey(defaultService || routeCtx.service);
   const inferredCity = defaultCity || routeCtx.city;
   const inferredNeighborhood = defaultNeighborhood || routeCtx.neighborhood;
   const inferredSubService = routeCtx.subService;
@@ -375,7 +375,11 @@ const WhatsAppQuizDialog = ({
     if (!open) return;
     // 0) Reaplica contexto da rota a cada abertura (caso o usuário tenha navegado)
     const ctx = detectRouteContext();
-    if (!defaultService && ctx.service) setService((s) => s || ctx.service!);
+    const normalizedCtx = resolveServiceKey(ctx.service);
+    if (!defaultService && normalizedCtx) setService((s) => s || normalizedCtx);
+    // Se já há serviço (de defaultService ou localStorage), garante que
+    // esteja na forma canônica para casar com SUBSERVICES_BY_SERVICE.
+    setService((s) => (s ? resolveServiceKey(s) : s));
     if (!defaultCity && ctx.city) setCity((c) => c || ctx.city!);
     if (!defaultNeighborhood && ctx.neighborhood) setNeighborhood((n) => n || ctx.neighborhood!);
     // Pré-preenche descrição com equipamento detectado, se houver e ainda vazio.
