@@ -14,6 +14,11 @@ export interface BrandCityEntry {
 const CITIES: { city: string; citySlug: string }[] = [
   { city: "Curitiba", citySlug: "curitiba" },
   { city: "Pinhais", citySlug: "pinhais" },
+  { city: "São José dos Pinhais", citySlug: "sao-jose-dos-pinhais" },
+  { city: "Colombo", citySlug: "colombo" },
+  { city: "Piraquara", citySlug: "piraquara" },
+  { city: "Araucária", citySlug: "araucaria" },
+  { city: "Campo Largo", citySlug: "campo-largo" },
 ];
 
 interface BrandSpec {
