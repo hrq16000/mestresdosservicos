@@ -24,6 +24,7 @@ import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
+import { BAIRROS_TOP } from "@/data/bairroServicos";
 
 // Texto de termos/valores conforme o serviço selecionado.
 // Apenas Reparo Eletrônico Avançado (TVs, MacBook, GPU, etc.) usa
@@ -334,6 +335,26 @@ const CITIES = [
   ...CAPITAIS_BR,
   "Outra",
 ];
+
+// Bairros sugeridos por cidade (datalist) — usado quando o usuário digita o bairro.
+const BAIRROS_POR_CIDADE: Record<string, string[]> = BAIRROS_TOP.reduce((acc, b) => {
+  if (!acc[b.cidade]) acc[b.cidade] = [];
+  if (!acc[b.cidade].includes(b.bairro)) acc[b.cidade].push(b.bairro);
+  return acc;
+}, {} as Record<string, string[]>);
+
+// Placeholder/dica de bairro contextual por categoria de serviço.
+const BAIRRO_HINT_BY_SERVICE: Record<string, string> = {
+  "TI / Informática": "Ex: Batel, Centro, Água Verde…",
+  "Elétrica": "Ex: Centro, Boqueirão, Cajuru…",
+  "Hidráulica": "Ex: Portão, Sítio Cercado, Pinheirinho…",
+  "Pintura": "Ex: Bigorrilho, Mercês, Cabral…",
+  "Marido de Aluguel": "Ex: Batel, Juvevê, Champagnat…",
+  "Montagem de Móveis": "Ex: Centro, Água Verde, Rebouças…",
+  "CFTV / Câmeras": "Ex: Boqueirão, Pinheirinho, CIC…",
+  "Assistência Técnica (eletrodomésticos)": "Ex: Centro, Cajuru, Bairro Alto…",
+  "Reparo MacBook / iPhone / Placa de Vídeo": "Ex: Batel, Centro, Água Verde…",
+};
 
 const STORAGE_KEY = "mds_quiz_progress_v1";
 
