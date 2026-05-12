@@ -13,6 +13,8 @@
     "check:ssg": "bunx tsx scripts/validate-ssg.ts",
     "check:schemas": "bunx tsx scripts/validate-schemas.ts",
     "check:social-previews": "bunx tsx scripts/validate-social-previews.ts",
+    "report:social": "bunx tsx scripts/social-report.ts",
+    "check:redirects": "bunx tsx scripts/validate-redirects.ts",
     "check:bairro-schemas": "bunx tsx scripts/validate-bairro-schemas.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
     "check:banners": "node scripts/verify-banners.mjs",

@@ -196,6 +196,7 @@ import Comunidade from "./pages/Comunidade";
 import CadastroPrestador from "./pages/CadastroPrestador";
 import MeuCadastroPrestador from "./pages/MeuCadastroPrestador";
 import HubPrestadores from "./pages/HubPrestadores";
+import SocialDebug from "./pages/SocialDebug";
 
 // Premium Repair Pages - MacBook
 import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
@@ -608,6 +609,7 @@ const App = () => (
             <Route path="/cadastro-prestador" element={<CadastroPrestador />} />
             <Route path="/meu-cadastro-prestador" element={<MeuCadastroPrestador />} />
             <Route path="/hub-prestadores" element={<HubPrestadores />} />
+            <Route path="/social-debug" element={<SocialDebug />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/categoria/:categorySlug" element={<Blog />} />
             <Route path="/blog/categoria/:categorySlug/:cidadeSlug" element={<Blog />} />

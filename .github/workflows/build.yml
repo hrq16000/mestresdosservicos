@@ -46,6 +46,12 @@ jobs:
       - name: Validar previews sociais e favicon
         run: bun run check:social-previews | tee reports/social-previews.txt
 
+      - name: Gerar relatório social (HTML/JSON por rota)
+        run: bun run report:social || true
+
+      - name: Validar redirects www vs apex (best-effort)
+        run: bun run check:redirects | tee reports/redirects.txt || true
+
       - name: Validar sitemaps & manifesto SEO
         run: bun run check:sitemaps
 
