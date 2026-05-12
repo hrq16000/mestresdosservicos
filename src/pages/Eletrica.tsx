@@ -30,11 +30,12 @@ const Eletrica = () => {
   return (
     <>
       <Helmet>
-        <title>Eletricista em Curitiba | Serviços de Elétrica | Mestre dos Serviços</title>
+        <title>Eletricista Residencial e Predial em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Serviços de elétrica profissional em Curitiba e região. Instalações, reparos, quadros elétricos e laudos. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+          content="Eletricista residencial, predial e emergencial em Curitiba, São José dos Pinhais, Pinhais, Colombo e região. Instalação, conserto, quadros elétricos e laudos. Atendimento desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
         />
+        <meta name="keywords" content="eletricista curitiba, eletricista residencial, eletricista predial, instalação elétrica, conserto elétrico, eletricista são josé dos pinhais, eletricista pinhais, eletricista emergência" />
       </Helmet>
       <ServicePageTemplate
         title="Elétrica Profissional"
