@@ -1596,18 +1596,24 @@ const WhatsAppQuizDialog = ({
                   : "Toque em \"Usar localização\" para preencher automaticamente."}
               </p>
               {address.trim().length > 0 && (
-                <div className={`mt-1.5 rounded-md border px-2 py-1.5 flex items-start gap-2 text-[11px] ${addressConfirmed ? "border-green-500/50 bg-green-500/5" : "border-amber-500/50 bg-amber-500/5"}`}>
-                  <CheckCircle2 className={`h-3.5 w-3.5 mt-0.5 ${addressConfirmed ? "text-green-600" : "text-amber-600"}`} />
-                  <Label className="flex-1 cursor-pointer leading-snug">
-                    <input
-                      type="checkbox"
-                      checked={addressConfirmed}
-                      onChange={(e) => setAddressConfirmed(e.target.checked)}
-                      className="mr-1.5 align-middle accent-primary h-3 w-3"
-                    />
+                <label
+                  htmlFor="addr-confirm"
+                  className={`mt-2 rounded-md border px-3 py-2.5 flex items-center gap-3 text-xs cursor-pointer select-none transition-colors ${
+                    addressConfirmed
+                      ? "border-green-600 bg-green-50 dark:bg-green-950/30 text-green-900 dark:text-green-100"
+                      : "border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-100"
+                  }`}
+                >
+                  <Checkbox
+                    id="addr-confirm"
+                    checked={addressConfirmed}
+                    onCheckedChange={(v) => setAddressConfirmed(!!v)}
+                    className="h-5 w-5 border-2 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                  />
+                  <span className="flex-1 leading-snug font-medium">
                     Confirmo que o endereço está correto (rua + número).
-                  </Label>
-                </div>
+                  </span>
+                </label>
               )}
             </div>
             <div>
