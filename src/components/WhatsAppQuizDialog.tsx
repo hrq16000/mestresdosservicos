@@ -430,6 +430,10 @@ const WhatsAppQuizDialog = ({
   const [locationSource, setLocationSource] = useState<"ip" | "gps" | "manual" | "page" | null>(null);
   // Sugestões de endereço vindas do reverse geocoding (datalist)
   const [addressSuggestions, setAddressSuggestions] = useState<string[]>([]);
+  // Expander para revisar campos pré-preenchidos (urgência, imóvel, cidade, bairro)
+  // quando o quiz entra em fast-path. Começa fechado para não poluir a etapa 1.
+  const [showFastPathReview, setShowFastPathReview] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -463,6 +467,7 @@ const WhatsAppQuizDialog = ({
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const s = JSON.parse(raw);
+      const hasDraft = !!(s.problem || s.name || s.phone);
       if (s.service && !defaultService) setService(s.service);
       if (s.problem) setProblem(s.problem);
       if (s.urgency) setUrgency(s.urgency);
@@ -473,6 +478,13 @@ const WhatsAppQuizDialog = ({
       if (s.phone) setPhone(s.phone);
       if (s.address) setAddress(s.address);
       if (typeof s.step === "number") setStep(s.step);
+      if (hasDraft && !draftRestored) {
+        setDraftRestored(true);
+        toast.message("Rascunho restaurado", {
+          description: "Continuamos de onde você parou. Use 'Recomeçar' para limpar.",
+          duration: 4000,
+        });
+      }
     } catch {}
     // 3) Tenta IP em background sempre que ainda não houver cidade resolvida
     //    (não trava o quiz se falhar — usuário pode digitar manualmente)
