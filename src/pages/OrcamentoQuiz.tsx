@@ -15,6 +15,7 @@ import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, Sh
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackEstimator, trackLeadSubmit, trackWhatsApp } from "@/lib/track";
+import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 
 const SITE = "https://mestredosservicos.com.br";
 const PHONE = "5541997452053";
@@ -52,23 +53,7 @@ const URGENCIES_ALL = [
   { value: "semana", label: "Esta semana", multiplier: 1.0 },
   { value: "agendar", label: "Quero apenas agendar", multiplier: 1.0 },
 ];
-// Janela "Hoje / agora" disponível somente das 06h às 16h, fuso de Brasília.
-const isHojeOpen = (): boolean => {
-  try {
-    const h = parseInt(
-      new Intl.DateTimeFormat("en-US", {
-        hour: "numeric",
-        hour12: false,
-        timeZone: "America/Sao_Paulo",
-      }).format(new Date()),
-      10
-    );
-    return Number.isFinite(h) && h >= 6 && h < 16;
-  } catch {
-    return true;
-  }
-};
-const URGENCIES = isHojeOpen()
+const URGENCIES = isHojeAvailableBrasilia()
   ? URGENCIES_ALL
   : URGENCIES_ALL.filter((u) => u.value !== "agora");
 
