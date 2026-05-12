@@ -449,6 +449,10 @@ const WhatsAppQuizDialog = ({
   // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
   // sem pressão de preço).
   const [informaticaPkg, setInformaticaPkg] = useState<InformaticaPackageId | "">("orcamento-wpp");
+  // Origem da sugestão de cidade/bairro (para badge informativo + ação "desfazer")
+  const [locationSource, setLocationSource] = useState<"ip" | "gps" | "manual" | "page" | null>(null);
+  // Sugestões de endereço vindas do reverse geocoding (datalist)
+  const [addressSuggestions, setAddressSuggestions] = useState<string[]>([]);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
