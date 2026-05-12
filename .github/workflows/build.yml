@@ -61,6 +61,9 @@ jobs:
       - name: Validar sitemaps & manifesto SEO
         run: bun run check:sitemaps
 
+      - name: Link-check interno (bairro × serviço × marca, 200 + sitemap + redirects)
+        run: bun run check:internal-links | tee reports/internal-links.txt
+
       - name: CTA coverage (R$ 99,99 + 30 min + WhatsApp)
         run: node scripts/check-cta-coverage.mjs | tee reports/cta-coverage.txt
 
@@ -94,6 +97,9 @@ jobs:
             echo "Baixe o artifact **seo-validation-reports** acima e abra os arquivos abaixo:"
             echo ""
             for f in social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt; do
+              :
+            done
+            for f in social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt internal-links.txt; do
               if [ -f "reports/$f" ]; then
                 size=$(stat -c%s "reports/$f" 2>/dev/null || echo "?")
                 echo "- \`reports/$f\` (${size} bytes)"
