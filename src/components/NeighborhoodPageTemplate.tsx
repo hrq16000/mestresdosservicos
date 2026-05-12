@@ -36,15 +36,41 @@ const NeighborhoodPageTemplate = ({
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
 
+  // 8–10 bairros vizinhos por cidade — cobre Curitiba, RM e Piraquara.
   const nearbyByCity: Record<string, string[]> = {
-    curitiba: ["Batel", "Água Verde", "Centro", "Portão", "Boa Vista", "Cajuru", "Santa Felicidade", "Xaxim"],
-    "sao-jose-dos-pinhais": ["Centro", "Afonso Pena", "Guatupê", "Cidade Jardim", "Cruzeiro", "Pedro Moro"],
-    colombo: ["Centro", "Maracanã", "Atuba", "Roça Grande", "Osasco", "Palmital"],
-    pinhais: ["Centro", "Vargem Grande", "Weissópolis", "Emiliano Perneta", "Estância Pinhais"],
-    araucaria: ["Centro", "Chapada", "Iguaçu", "Costeira", "Thomaz Coelho"],
-    "campo-largo": ["Centro", "Ferraria", "Rondinha", "São Silvestre", "Jardim Bom Pastor"],
+    curitiba: [
+      "Batel", "Água Verde", "Centro", "Portão", "Boa Vista", "Cajuru",
+      "Santa Felicidade", "Xaxim", "Bigorrilho", "Bacacheri",
+    ],
+    "sao-jose-dos-pinhais": [
+      "Centro", "Afonso Pena", "Guatupê", "Cidade Jardim", "Cruzeiro",
+      "Pedro Moro", "Boneca do Iguaçu", "São Cristóvão", "Aristocrata", "Ouro Fino",
+    ],
+    colombo: [
+      "Centro", "Maracanã", "Atuba", "Roça Grande", "Osasco", "Palmital",
+      "Guaraituba", "São Dimas", "Mauá", "Vila Zumbi",
+    ],
+    pinhais: [
+      "Centro", "Vargem Grande", "Weissópolis", "Emiliano Perneta",
+      "Estância Pinhais", "Maria Antonieta", "Palmital", "Jardim Claudia",
+      "Vila Amélia", "Alto Tarumã",
+    ],
+    araucaria: [
+      "Centro", "Chapada", "Iguaçu", "Costeira", "Thomaz Coelho",
+      "Capela Velha", "Campina da Barra", "Tindiquera", "Fazenda Velha", "Sabiá",
+    ],
+    "campo-largo": [
+      "Centro", "Ferraria", "Rondinha", "São Silvestre", "Jardim Bom Pastor",
+      "Itaqui", "Botiatuva", "Três Córregos", "Vila Solene", "Jardim das Américas",
+    ],
+    piraquara: [
+      "Centro", "Vila Macedo", "Guarituba", "Planta Araçatuba", "Jardim Esmeralda",
+      "São Cristóvão", "Recanto Bom Jesus", "Borda do Campo", "Vila Fuck", "Jardim Primavera",
+    ],
   };
-  const nearby = (nearbyByCity[citySlug] || []).filter((b) => b !== neighborhood).slice(0, 6);
+  const nearby = (nearbyByCity[citySlug] || [])
+    .filter((b) => b !== neighborhood)
+    .slice(0, 10);
 
   const faqs = [
     {
