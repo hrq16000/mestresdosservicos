@@ -1288,29 +1288,38 @@ const WhatsAppQuizDialog = ({
               </div>
               <Input
                 id="endereco"
+                list="mds-enderecos-sugestoes"
                 value={address}
                 onChange={(e) => {
                   setAddress(e.target.value);
                   setAddressConfirmed(false);
                 }}
                 placeholder="Ex: Rua das Flores, 123 — apto 402"
+                className="h-9"
               />
-              <p className="text-[11px] text-muted-foreground mt-1">
-                Detectamos por GPS quando você permite. Confirme antes de enviar — assim
-                acionamos o prestador mais próximo.
+              <datalist id="mds-enderecos-sugestoes">
+                {addressSuggestions.map((a) => (
+                  <option key={a} value={a} />
+                ))}
+              </datalist>
+              <p className="text-[10px] text-muted-foreground mt-0.5">
+                {locationSource === "gps"
+                  ? "Sugerido por GPS — confira ou edite."
+                  : locationSource === "ip"
+                  ? "Cidade aproximada por IP — confirme o endereço exato."
+                  : "Toque em \"Usar localização\" para preencher automaticamente."}
               </p>
               {address.trim().length > 0 && (
-                <div className={`mt-2 rounded-lg border p-2.5 flex items-start gap-2 text-xs ${addressConfirmed ? "border-green-500/50 bg-green-500/5" : "border-amber-500/50 bg-amber-500/5"}`}>
-                  <CheckCircle2 className={`h-4 w-4 mt-0.5 ${addressConfirmed ? "text-green-600" : "text-amber-600"}`} />
+                <div className={`mt-1.5 rounded-md border px-2 py-1.5 flex items-start gap-2 text-[11px] ${addressConfirmed ? "border-green-500/50 bg-green-500/5" : "border-amber-500/50 bg-amber-500/5"}`}>
+                  <CheckCircle2 className={`h-3.5 w-3.5 mt-0.5 ${addressConfirmed ? "text-green-600" : "text-amber-600"}`} />
                   <Label className="flex-1 cursor-pointer leading-snug">
                     <input
                       type="checkbox"
                       checked={addressConfirmed}
                       onChange={(e) => setAddressConfirmed(e.target.checked)}
-                      className="mr-2 align-middle accent-primary h-3.5 w-3.5"
+                      className="mr-1.5 align-middle accent-primary h-3 w-3"
                     />
-                    Confirmo que o endereço acima está completo e correto
-                    (rua, número e complemento se houver). Sem isso o envio fica bloqueado.
+                    Confirmo que o endereço está correto (rua + número).
                   </Label>
                 </div>
               )}
