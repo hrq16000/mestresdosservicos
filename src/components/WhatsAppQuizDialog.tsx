@@ -1459,6 +1459,7 @@ const WhatsAppQuizDialog = ({
                   size="sm"
                   className="h-7 gap-1 text-[11px] px-2"
                   disabled={geoLoading}
+                  ref={geoBtnRef}
                   onClick={async () => {
                     setGeoLoading(true);
                     // Fallback IP/operadora — usado se GPS falhar ou indisponível.
