@@ -123,6 +123,13 @@ const LocationPageTemplate = ({
 
   return (
     <div className="min-h-screen flex flex-col">
+      <LocalBusinessSchema
+        name={`Mestre dos Serviços em ${city}`}
+        description={`Serviços de elétrica, hidráulica, pintura, marido de aluguel, informática, CFTV, alarmes e interfonia em ${city} e região metropolitana de Curitiba.`}
+        city={city}
+        url={`https://mestredosservicos.com.br/${citySlug}`}
+        niches={allNiches}
+      />
       <Header />
       <main className="flex-1">
         {/* Hero */}
