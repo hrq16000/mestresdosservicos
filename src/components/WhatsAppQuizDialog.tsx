@@ -220,6 +220,35 @@ export const SUBSERVICES_BY_SERVICE: Record<string, string[]> = {
   ],
 };
 
+/**
+ * Normaliza rótulos de serviço vindos das páginas (ex.: "TI & Informática",
+ * "CFTV & Segurança Eletrônica", "Hidráulica & Reparos", "Assistência Técnica",
+ * "Pintura Residencial e Comercial", "Elétrica Profissional") para a chave
+ * canônica usada em SUBSERVICES_BY_SERVICE / SERVICE_BY_PATH.
+ * Sem isso, o radio de subserviços some em modo contextual quando o título
+ * da página difere da chave do mapa.
+ */
+export function resolveServiceKey(label: string | undefined | null): string {
+  if (!label) return "";
+  const s = label.toLowerCase();
+  if (s.includes("ti ") || s.startsWith("ti") || s.includes("informát") || s.includes("informat"))
+    return "TI / Informática";
+  if (s.includes("cftv") || s.includes("câmera") || s.includes("camera") || s.includes("segurança eletr"))
+    return "CFTV / Câmeras";
+  if (s.includes("reparo") && (s.includes("macbook") || s.includes("iphone") || s.includes("placa")))
+    return "Reparo MacBook / iPhone / Placa de Vídeo";
+  if (s.includes("assistência") || s.includes("assistencia") || s.includes("eletrodom"))
+    return "Assistência Técnica (eletrodomésticos)";
+  if (s.includes("hidráulic") || s.includes("hidraulic") || s.includes("encanador"))
+    return "Hidráulica";
+  if (s.includes("elétric") || s.includes("eletric") || s.includes("eletricista"))
+    return "Elétrica";
+  if (s.includes("pintura") || s.includes("pintor")) return "Pintura";
+  if (s.includes("montagem")) return "Montagem de Móveis";
+  if (s.includes("marido")) return "Marido de Aluguel";
+  return label;
+}
+
 const URGENCIES = [
   "Hoje (emergência)",
   "Nas próximas 24h",
@@ -268,7 +297,7 @@ const WhatsAppQuizDialog = ({
 }: WhatsAppQuizDialogProps) => {
   // Contexto inferido da rota atual (fallback quando o CTA não passa props).
   const routeCtx = typeof window !== "undefined" ? detectRouteContext() : {};
-  const inferredService = defaultService || routeCtx.service;
+  const inferredService = resolveServiceKey(defaultService || routeCtx.service);
   const inferredCity = defaultCity || routeCtx.city;
   const inferredNeighborhood = defaultNeighborhood || routeCtx.neighborhood;
   const inferredSubService = routeCtx.subService;
@@ -346,7 +375,11 @@ const WhatsAppQuizDialog = ({
     if (!open) return;
     // 0) Reaplica contexto da rota a cada abertura (caso o usuário tenha navegado)
     const ctx = detectRouteContext();
-    if (!defaultService && ctx.service) setService((s) => s || ctx.service!);
+    const normalizedCtx = resolveServiceKey(ctx.service);
+    if (!defaultService && normalizedCtx) setService((s) => s || normalizedCtx);
+    // Se já há serviço (de defaultService ou localStorage), garante que
+    // esteja na forma canônica para casar com SUBSERVICES_BY_SERVICE.
+    setService((s) => (s ? resolveServiceKey(s) : s));
     if (!defaultCity && ctx.city) setCity((c) => c || ctx.city!);
     if (!defaultNeighborhood && ctx.neighborhood) setNeighborhood((n) => n || ctx.neighborhood!);
     // Pré-preenche descrição com equipamento detectado, se houver e ainda vazio.
