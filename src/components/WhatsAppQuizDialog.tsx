@@ -1505,8 +1505,11 @@ const WhatsAppQuizDialog = ({
                       const detectedNeighborhood =
                         a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
                       const street = a.road || a.pedestrian || a.cycleway || "";
-                      const houseNumber = a.house_number || "";
-                      const fullAddr = [street, houseNumber].filter(Boolean).join(", ");
+                      const detectedNumber = a.house_number || "";
+                      const fullAddr = [street, detectedNumber].filter(Boolean).join(", ");
+                      setGpsStreet(street);
+                      setHouseNumber(detectedNumber);
+                      setNeedsHouseNumber(!!street && !detectedNumber);
                       if (detectedCity) {
                         if (CITIES.includes(detectedCity)) {
                           setCity(detectedCity);
