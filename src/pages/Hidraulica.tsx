@@ -30,11 +30,12 @@ const Hidraulica = () => {
   return (
     <>
       <Helmet>
-        <title>Encanador em Curitiba | Serviços de Hidráulica | Mestre dos Serviços</title>
+        <title>Encanador 24h e Hidráulica em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Serviços de hidráulica em Curitiba e região. Vazamentos, instalação de louças, chuveiros, torneiras. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+          content="Encanador e serviços de hidráulica em Curitiba, São José dos Pinhais, Pinhais, Colombo e região. Conserto de vazamentos, desentupimento, instalação de louças, chuveiros e aquecedores. Especialistas desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
         />
+        <meta name="keywords" content="encanador curitiba, hidráulica curitiba, conserto vazamento, desentupimento, instalação aquecedor, encanador são josé dos pinhais, encanador emergência" />
       </Helmet>
       <ServicePageTemplate
         title="Hidráulica & Reparos"
