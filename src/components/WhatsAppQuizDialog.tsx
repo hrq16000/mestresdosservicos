@@ -1573,6 +1573,8 @@ const WhatsAppQuizDialog = ({
                 onChange={(e) => {
                   setAddress(e.target.value);
                   setAddressConfirmed(false);
+                  // Se o usuário editar manualmente e já tiver número, esconde o prompt.
+                  if (/\d/.test(e.target.value)) setNeedsHouseNumber(false);
                 }}
                 placeholder="Ex: Rua das Flores, 123 — apto 402"
                 className="h-9"
@@ -1589,23 +1591,66 @@ const WhatsAppQuizDialog = ({
                   ? "Cidade aproximada por IP — confirme o endereço exato."
                   : "Toque em \"Usar localização\" para preencher automaticamente."}
               </p>
+              {needsHouseNumber && (
+                <div className="mt-2 rounded-md border border-amber-500 bg-amber-50 dark:bg-amber-950/30 p-2.5">
+                  <Label htmlFor="house-number" className="text-xs font-semibold text-amber-900 dark:text-amber-100">
+                    Qual o número da residência? *
+                  </Label>
+                  <p className="text-[10px] text-amber-800/80 dark:text-amber-200/80 mb-1.5 leading-snug">
+                    O GPS encontrou apenas <strong>{gpsStreet || "a rua"}</strong>{neighborhood ? <> em <strong>{neighborhood}</strong></> : null}. Informe o nº (e complemento, se houver) para finalizar.
+                  </p>
+                  <div className="flex gap-1.5">
+                    <Input
+                      id="house-number"
+                      inputMode="numeric"
+                      autoFocus
+                      value={houseNumber}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setHouseNumber(v);
+                        const next = [gpsStreet, v].filter(Boolean).join(", ");
+                        if (next) {
+                          setAddress(next);
+                          setAddressConfirmed(false);
+                        }
+                      }}
+                      placeholder="Ex: 123 (apto 402)"
+                      className="h-8 text-xs flex-1"
+                    />
+                    <Button
+                      type="button"
+                      size="sm"
+                      className="h-8 text-xs"
+                      disabled={!houseNumber.trim()}
+                      onClick={() => setNeedsHouseNumber(false)}
+                    >
+                      Confirmar nº
+                    </Button>
+                  </div>
+                </div>
+              )}
               {address.trim().length > 0 && (
                 <label
                   htmlFor="addr-confirm"
                   className={`mt-2 rounded-md border px-3 py-2.5 flex items-center gap-3 text-xs cursor-pointer select-none transition-colors ${
                     addressConfirmed
                       ? "border-green-600 bg-green-50 dark:bg-green-950/30 text-green-900 dark:text-green-100"
+                      : needsHouseNumber
+                      ? "border-muted bg-muted/40 text-muted-foreground opacity-70 cursor-not-allowed"
                       : "border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-100"
                   }`}
                 >
                   <Checkbox
                     id="addr-confirm"
                     checked={addressConfirmed}
+                    disabled={needsHouseNumber}
                     onCheckedChange={(v) => setAddressConfirmed(!!v)}
                     className="h-5 w-5 border-2 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
                   />
                   <span className="flex-1 leading-snug font-medium">
-                    Confirmo que o endereço está correto (rua + número).
+                    {needsHouseNumber
+                      ? "Informe o número da residência acima para confirmar."
+                      : "Confirmo que o endereço está correto (rua + número)."}
                   </span>
                 </label>
               )}
