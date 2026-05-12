@@ -7,6 +7,8 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import { getServiceCityFaqs, buildFaqPageSchema } from "@/data/serviceCityFaqs";
+import type { NicheKey } from "@/data/brandsByNiche";
 
 interface ServiceLocationPageTemplateProps {
   service: string;
@@ -17,6 +19,8 @@ interface ServiceLocationPageTemplateProps {
   description: string;
   services: string[];
   neighborhoods: string[];
+  /** Quando informado, FAQ ganha perguntas de marca + emergência. */
+  niche?: NicheKey;
 }
 
 const ServiceLocationPageTemplate = ({
@@ -28,10 +32,11 @@ const ServiceLocationPageTemplate = ({
   description,
   services,
   neighborhoods,
+  niche,
 }: ServiceLocationPageTemplateProps) => {
   const whatsappMessage = encodeURIComponent(`Olá! Preciso de ${service} em ${city}.`);
 
-  const faqs = [
+  const baseFaqs = [
     {
       q: `Quanto custa ${service.toLowerCase()} em ${city}?`,
       a: `Os serviços de ${service.toLowerCase()} em ${city} começam a partir de R$ 99,99 para atendimentos de até 30 minutos. Para serviços mais complexos, fazemos um orçamento prévio sem compromisso pelo WhatsApp.`,
@@ -49,16 +54,11 @@ const ServiceLocationPageTemplate = ({
       a: `Sim. Todos os serviços de ${service.toLowerCase()} executados em ${city} possuem garantia escrita conforme o Código de Defesa do Consumidor (CDC), com prazo mínimo de 90 dias para serviços duráveis.`,
     },
   ];
+  // Combina FAQs base + dinâmicas (marca/emergência) deduplicadas por pergunta.
+  const dynamic = niche ? getServiceCityFaqs({ service, city, niche, emergency: true }) : [];
+  const faqs = [...baseFaqs, ...dynamic.filter((d) => !baseFaqs.some((b) => b.q === d.q))];
 
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
+  const faqSchema = buildFaqPageSchema(faqs);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -71,6 +71,7 @@ const ServiceLocationPageTemplate = ({
         city={city}
         url={`https://mestredosservicos.com.br/${serviceSlug}-${citySlug}`}
         service={service}
+        niche={niche}
       />
       <Header />
       <main className="flex-1">
