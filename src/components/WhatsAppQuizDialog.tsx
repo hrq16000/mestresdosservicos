@@ -52,6 +52,29 @@ export const INFORMATICA_PACK_COMPATIBLE_SUBS = new Set<string>([
 ]);
 
 /**
+ * Subserviços elegíveis ao bloco de Garantia & Condições (orçamento sem
+ * compromisso vs. conserto a partir de R$ 300, com 90 dias de garantia).
+ * Restrito a placas (vídeo/eletrônicas), TVs e equipamentos de som.
+ */
+export const WARRANTY_ELIGIBLE_SUBS = new Set<string>([
+  "Placa de vídeo (artefatos, reballing)",
+  "TV",
+  "Som / Home theater",
+]);
+
+const isWarrantyEligible = (service: string, sub: string) => {
+  if (WARRANTY_ELIGIBLE_SUBS.has(sub)) return true;
+  const s = (service || "").toLowerCase();
+  const p = (sub || "").toLowerCase();
+  return (
+    p.includes("placa") ||
+    (p === "tv" && !s.includes("ti ")) ||
+    p.includes("som") ||
+    p.includes("home theater")
+  );
+};
+
+/**
  * Placeholder contextual para o textarea "Descreva o que precisa".
  * Primeiro tenta casar pelo subserviço escolhido; depois pelo serviço/categoria;
  * por fim cai no genérico.
@@ -69,15 +92,56 @@ const PROBLEM_PLACEHOLDERS_BY_SUB: Record<string, string> = {
   "Tomada / Interruptor": "Ex: tomada da cozinha não funciona, quero trocar interruptor simples por paralelo...",
   "Disjuntor / Quadro de luz": "Ex: disjuntor desarma toda hora, quero revisar o quadro e identificar o circuito...",
   "Iluminação / Lustre": "Ex: instalar lustre na sala (pé-direito 3m), trocar plafons por LED...",
+  "Curto-circuito / Sobrecarga": "Ex: cheiro de queimado na tomada, disjuntor cai ao ligar o chuveiro, faísca no quadro...",
+  "Aterramento / DPS": "Ex: choque leve na geladeira, quero aterrar a casa e instalar DPS no quadro principal...",
+  "Instalação de chuveiro / forno": "Ex: chuveiro 220V 7500W, forno elétrico 4200W — preciso de circuito dedicado e disjuntor correto...",
   // Hidráulica
   "Vazamento": "Ex: vazamento embaixo da pia, mancha úmida na parede do banheiro...",
   "Desentupimento (pia / ralo / vaso)": "Ex: pia da cozinha entupida, ralo do box devolvendo água...",
+  "Caixa d'água / Bóia": "Ex: caixa d'água transbordando, bóia travada, água barrenta após limpeza...",
+  "Troca de torneira / registro": "Ex: trocar torneira monocomando da pia, registro da ducha com vazamento...",
+  "Vaso sanitário": "Ex: vaso com base solta vazando, caixa acoplada não para de encher, trocar assento...",
+  "Aquecedor / Boiler": "Ex: aquecedor a gás Rinnai não acende, boiler elétrico parou de aquecer, falta pressão na ducha...",
+  // Pintura
+  "Parede interna": "Ex: pintar 2 quartos (~30m²) cor clara, com massa corrida e acabamento acetinado...",
+  "Fachada externa": "Ex: pintar fachada de sobrado (~120m²), cor branca, massa acrílica e tinta premium...",
+  "Textura / Grafiato": "Ex: aplicar grafiato na sala (parede TV), tom areia, com selador antes...",
+  "Reparos e massa corrida": "Ex: tapar furos, corrigir rachaduras, lixar e nivelar antes de pintar 1 quarto...",
+  "Forro / Teto": "Ex: pintar teto de gesso (~25m²) tinta branca antimofo, sem manchar parede...",
+  "Portões e grades": "Ex: portão social + portão de garagem, lixar, tratar ferrugem e aplicar esmalte...",
+  // Marido de Aluguel
+  "Pequenos reparos gerais": "Ex: porta desalinhada, dobradiça caindo, vazamento no sifão, vidro do box solto...",
+  "Furação e fixação na parede": "Ex: 6 furos na parede de concreto, fixar suporte de TV 65', prateleiras de gesso...",
+  "Instalação de prateleiras": "Ex: 3 prateleiras flutuantes (80cm) em parede de drywall, alinhar e fixar com bucha...",
+  "Cortinas / Persianas": "Ex: instalar trilho de cortina sala (3m), persiana rolô blackout no quarto...",
+  "Quadros e suportes (TV, ar)": "Ex: suporte fixo TV 55' parede de tijolo, suporte do split 12.000 BTUs com nivelamento...",
+  // Montagem de Móveis
+  "Guarda-roupa": "Ex: guarda-roupa Madesa 6 portas (3 gavetas), nivelar, prender na parede para crianças...",
+  "Cozinha planejada": "Ex: cozinha modulada Itatiaia 8 módulos, cuba inox e cooktop já comprados...",
+  "Estante / Rack": "Ex: rack TV até 65', painel suspenso 1,80m, estante de canto com 5 prateleiras...",
+  "Cama / Berço": "Ex: cama box queen com baú, berço 3 em 1 conversível, beliche infantil com escada...",
+  "Mesa / Cadeira": "Ex: mesa de jantar 6 lugares, escrivaninha em L, cadeira gamer com pistão a gás...",
+  "Móveis de escritório": "Ex: 4 estações de trabalho, gaveteiros volantes e armário alto com chave...",
   // CFTV
   "Instalação de câmera nova": "Ex: 4 câmeras na fachada da casa, gravação 30 dias, acesso pelo celular...",
+  "Manutenção de sistema existente": "Ex: 1 câmera sem imagem, DVR reiniciando sozinho, gravação parou há 1 semana...",
+  "Acesso remoto / celular": "Ex: configurar app no celular, P2P caiu após troca de roteador, acesso pelo computador...",
+  "Troca de DVR / HD": "Ex: trocar HD do DVR (2TB), upgrade para NVR IP, manter as câmeras antigas...",
+  "Cabeamento e infraestrutura": "Ex: passar cabos novos pelo forro, organizar rack, instalar conduítes externos...",
+  "Projeto novo": "Ex: residência 3 pavimentos, 8 câmeras + alarme + interfonia, acesso remoto, NF...",
   // Assistência
   "Geladeira": "Ex: Brastemp Frost Free não gela embaixo, congelador funcionando normal...",
   "Máquina de lavar": "Ex: Electrolux 11kg não centrifuga, faz barulho na agitação...",
+  "Fogão / Cooktop": "Ex: fogão Atlas 5 bocas, 2 queimadores fracos, forno não acende...",
+  "Microondas": "Ex: Panasonic 32L liga mas não esquenta, prato girando normalmente...",
+  "Ar-condicionado": "Ex: split LG 9.000 BTUs piscando, não gela, precisa de higienização e gás...",
   "TV": "Ex: Samsung 50' liga mas tela escura, som normal — barras coloridas...",
+  "Som / Home theater": "Ex: home theater LG sem som no subwoofer, soundbar não pareia, queimou após raio...",
+  // Reparo Eletrônico Avançado
+  "MacBook (não liga, tela, bateria)": "Ex: MacBook Pro 2019 não liga após líquido, tela trincada, bateria estufando...",
+  "iPhone (tela, bateria, placa)": "Ex: iPhone 12 sem imagem após queda, bateria 70%, não carrega — possível dano em placa...",
+  "Placa de vídeo (artefatos, reballing)": "Ex: RTX 3060 com artefatos, BSoD em jogos, suspeita de chip de memória — orçar reballing...",
+  "Console (PS / Xbox)": "Ex: PS5 com fan barulhenta + travando, Xbox Series X com erro de disco, troca de pasta térmica...",
 };
 const PROBLEM_PLACEHOLDERS_BY_SERVICE: Record<string, string> = {
   "TI / Informática": "Ex: notebook lento, Wi-Fi caindo, formatar PC, recuperar arquivos...",
@@ -246,6 +310,7 @@ export const SUBSERVICES_BY_SERVICE: Record<string, string[]> = {
     "Microondas",
     "Ar-condicionado",
     "TV",
+    "Som / Home theater",
     "Outro",
   ],
   "Reparo MacBook / iPhone / Placa de Vídeo": [
@@ -426,6 +491,9 @@ const WhatsAppQuizDialog = ({
   // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
   // sem pressão de preço).
   const [informaticaPkg, setInformaticaPkg] = useState<InformaticaPackageId | "">("orcamento-wpp");
+  // Modalidade de Garantia & Condições para placa/TV/som.
+  // "orcamento" = avaliação sem compromisso · "conserto" = aceite do conserto a partir de R$ 300
+  const [warrantyMode, setWarrantyMode] = useState<"orcamento" | "conserto">("orcamento");
   // Origem da sugestão de cidade/bairro (para badge informativo + ação "desfazer")
   const [locationSource, setLocationSource] = useState<"ip" | "gps" | "manual" | "page" | null>(null);
   // Sugestões de endereço vindas do reverse geocoding (datalist)
@@ -703,6 +771,7 @@ const WhatsAppQuizDialog = ({
     setAddress("");
     setAddressConfirmed(false);
     setInformaticaPkg("");
+    setWarrantyMode("orcamento");
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
@@ -796,8 +865,24 @@ const WhatsAppQuizDialog = ({
   const buildMessage = () => {
     const finalCity = city === "Outra" ? customCity.trim() : city;
     const subInfo = subService && subService !== "Outro" ? subService : "";
-    const pkgChosen = INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg);
-    const isWppOnly = informaticaPkg === "orcamento-wpp";
+    // Modalidade Informática só conta se o subserviço estiver realmente mapeado
+    // para a tabela de pacotes (evita envio "silencioso" do default).
+    const showInformaticaPkg =
+      isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService);
+    const pkgChosen = showInformaticaPkg
+      ? INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)
+      : undefined;
+    const isWppOnly = pkgChosen?.id === "orcamento-wpp";
+    const showWarranty = isWarrantyEligible(service, subService);
+    const warrantyLine = showWarranty
+      ? warrantyMode === "conserto"
+        ? "*Modalidade:* Conserto autorizado a partir de R$ 300,00 — com garantia de 90 dias no serviço executado e garantia do fabricante nas peças trocadas."
+        : "*Modalidade:* Orçamento sem compromisso — avaliação técnica primeiro; conserto só com seu aceite (a partir de R$ 300,00, garantia de 90 dias)."
+      : "";
+    const fallbackModality =
+      !pkgChosen && !showWarranty
+        ? "*Modalidade:* Orçamento sem compromisso — valores, prazos e visita técnica alinhados pelo WhatsApp antes de qualquer execução."
+        : "";
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
@@ -808,6 +893,8 @@ const WhatsAppQuizDialog = ({
       pkgChosen
         ? `*Modalidade:* ${pkgChosen.label}${isWppOnly ? " (sem valor pré-fixado — alinhar pelo WhatsApp)" : ""}`
         : "",
+      warrantyLine,
+      fallbackModality,
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
@@ -823,7 +910,7 @@ const WhatsAppQuizDialog = ({
     }
     lines.push(
       "",
-      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}${isInformaticaService(service) && informaticaPkg ? " · " + INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)?.label : ""}): ${getTermsCopy(service, informaticaPkg).body}_`,
+      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}${pkgChosen ? " · " + pkgChosen.label : ""}${showWarranty ? " · " + (warrantyMode === "conserto" ? "Conserto a partir de R$ 300 (garantia 90 dias)" : "Orçamento sem compromisso") : ""}): ${getTermsCopy(service, pkgChosen?.id || "").body}_`,
       `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
     );
     return lines.join("\n");
@@ -1624,6 +1711,48 @@ const WhatsAppQuizDialog = ({
 
         {step === 3 && (
           <div className="space-y-2.5">
+            {/* Garantia & Condições — somente para placa de vídeo, TV e som.
+                Define a modalidade ("orçamento sem compromisso" vs "conserto
+                a partir de R$ 300 com garantia de 90 dias") incluída no texto
+                final enviado ao WhatsApp. */}
+            {isWarrantyEligible(service, subService) && (
+              <div className="rounded-lg border border-secondary/40 bg-secondary/10 p-2">
+                <Label className="mb-1 block font-semibold text-foreground text-xs">
+                  Garantia & condições do conserto
+                </Label>
+                <p className="text-[10px] text-muted-foreground leading-tight mb-1.5">
+                  Conserto realizado tem <strong>90 dias de garantia</strong> no serviço; peças trocadas seguem garantia do fabricante. Diagnóstico em bancada e orçamento sem custo se você não autorizar o conserto.
+                </p>
+                <RadioGroup
+                  value={warrantyMode}
+                  onValueChange={(v) => setWarrantyMode(v as "orcamento" | "conserto")}
+                  className="space-y-1"
+                >
+                  <Label className="flex items-start gap-2 cursor-pointer rounded-md border border-border bg-background px-2 py-1.5 hover:border-primary">
+                    <RadioGroupItem value="orcamento" className="mt-0.5" />
+                    <div className="flex-1">
+                      <div className="font-medium text-foreground text-xs leading-tight">
+                        Orçamento sem compromisso
+                      </div>
+                      <div className="text-[10px] text-muted-foreground leading-tight">
+                        Avaliação técnica primeiro. Você só paga se autorizar o conserto.
+                      </div>
+                    </div>
+                  </Label>
+                  <Label className="flex items-start gap-2 cursor-pointer rounded-md border border-border bg-background px-2 py-1.5 hover:border-primary">
+                    <RadioGroupItem value="conserto" className="mt-0.5" />
+                    <div className="flex-1">
+                      <div className="font-medium text-foreground text-xs leading-tight">
+                        Quero o conserto (a partir de R$ 300,00)
+                      </div>
+                      <div className="text-[10px] text-muted-foreground leading-tight">
+                        Já autorizo o reparo após orçamento. Garantia de 90 dias no serviço executado.
+                      </div>
+                    </div>
+                  </Label>
+                </RadioGroup>
+              </div>
+            )}
             {/* Modalidade — só aparece para subserviços de Informática
                 compatíveis com a tabela de pacotes. Para os demais (e para
                 outras categorias) o envio segue silenciosamente como
