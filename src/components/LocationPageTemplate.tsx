@@ -5,6 +5,8 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import LocalBusinessSchema from "./LocalBusinessSchema";
+import type { NicheKey } from "@/data/brandsByNiche";
 
 interface NeighborhoodLink {
   name: string;
@@ -22,6 +24,17 @@ const LocationPageTemplate = ({
   city,
   neighborhoods,
 }: LocationPageTemplateProps) => {
+  const citySlug = city
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+  const allNiches: NicheKey[] = [
+    "eletrica", "hidraulica", "pintura", "marido-aluguel",
+    "informatica", "cftv", "seguranca", "interfonia", "alarmes",
+    "eletronicos", "climatizacao",
+  ];
   const services = [
     { icon: Zap, title: "Elétrica", href: "/eletrica" },
     { icon: Droplets, title: "Hidráulica", href: "/hidraulica" },
