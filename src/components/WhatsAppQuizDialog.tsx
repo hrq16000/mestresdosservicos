@@ -732,7 +732,7 @@ const WhatsAppQuizDialog = ({
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="font-display text-xl">
-            Atendimento via WhatsApp — Etapa {step} de {TOTAL_STEPS}
+            Atendimento via WhatsApp — Etapa {stepIndex} de {TOTAL_STEPS}
           </DialogTitle>
           <DialogDescription>
             Responda 30 segundos para que o técnico já chegue com o contexto certo.
@@ -1391,7 +1391,11 @@ const WhatsAppQuizDialog = ({
 
         <DialogFooter className="flex-col sm:flex-row gap-2">
           {step > 1 && (
-            <Button variant="outline" onClick={() => setStep(step - 1)} className="gap-2">
+            <Button
+              variant="outline"
+              onClick={() => setStep(isFastPath && step === 3 ? 1 : step - 1)}
+              className="gap-2"
+            >
               <ArrowLeft className="h-4 w-4" /> Voltar
             </Button>
           )}
@@ -1400,7 +1404,7 @@ const WhatsAppQuizDialog = ({
               onClick={handleNext}
               className="gap-2"
             >
-              Continuar <ArrowRight className="h-4 w-4" />
+              {isFastPath && step === 1 ? "Ir para contato" : "Continuar"} <ArrowRight className="h-4 w-4" />
             </Button>
           )}
           {step === 3 && (
