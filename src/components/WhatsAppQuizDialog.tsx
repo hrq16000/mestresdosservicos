@@ -491,6 +491,10 @@ const WhatsAppQuizDialog = ({
   const [address, setAddress] = useState("");
   const [geoLoading, setGeoLoading] = useState(false);
   const [addressConfirmed, setAddressConfirmed] = useState(false);
+  // Quando o GPS retorna apenas rua + bairro (sem número), pedimos o nº ao usuário.
+  const [gpsStreet, setGpsStreet] = useState("");
+  const [houseNumber, setHouseNumber] = useState("");
+  const [needsHouseNumber, setNeedsHouseNumber] = useState(false);
   // Pacote pré-selecionado para serviços de Informática.
   // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
   // sem pressão de preço).
