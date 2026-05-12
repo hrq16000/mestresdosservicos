@@ -498,7 +498,7 @@ const WhatsAppQuizDialog = ({
     problem: useRef<HTMLTextAreaElement>(null),
     urgency: useRef<HTMLDivElement>(null),
     propertyType: useRef<HTMLDivElement>(null),
-    city: useRef<HTMLSelectElement>(null),
+    city: useRef<HTMLInputElement>(null),
     neighborhood: useRef<HTMLInputElement>(null),
     name: useRef<HTMLInputElement>(null),
     phone: useRef<HTMLInputElement>(null),
