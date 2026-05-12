@@ -1114,6 +1114,96 @@ const WhatsAppQuizDialog = ({
               </div>
             )}
 
+            {/* Expander para revisar/ajustar dados pré-preenchidos no fast-path */}
+            {isFastPath && (
+              <div className="rounded-lg border border-border bg-muted/30">
+                <button
+                  type="button"
+                  onClick={() => setShowFastPathReview((v) => !v)}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-medium text-foreground"
+                  aria-expanded={showFastPathReview}
+                >
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-secondary" />
+                    Pré-preenchido: <strong>{urgency || "—"}</strong> · <strong>{propertyType || "—"}</strong> · <strong>{city === "Outra" ? customCity : city || "—"}</strong>
+                    {neighborhood ? <> / <strong>{neighborhood}</strong></> : null}
+                  </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform ${showFastPathReview ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {showFastPathReview && (
+                  <div className="px-2.5 pb-2.5 pt-1 space-y-2 border-t border-border/60">
+                    <div>
+                      <Label className="mb-1 block text-[11px]">Urgência</Label>
+                      <RadioGroup value={urgency} onValueChange={setUrgency} className="grid grid-cols-2 gap-1.5">
+                        {URGENCIES.map((u) => (
+                          <Label key={u} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
+                            <RadioGroupItem value={u} />
+                            {u}
+                          </Label>
+                        ))}
+                      </RadioGroup>
+                    </div>
+                    <div>
+                      <Label className="mb-1 block text-[11px]">Tipo de imóvel</Label>
+                      <RadioGroup value={propertyType} onValueChange={setPropertyType} className="flex flex-wrap gap-1.5">
+                        {PROPERTY_TYPES.map((p) => (
+                          <Label key={p} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
+                            <RadioGroupItem value={p} />
+                            {p}
+                          </Label>
+                        ))}
+                      </RadioGroup>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <Label className="mb-1 block text-[11px]">Cidade</Label>
+                        <Input
+                          list="mds-cidades-sugestoes-fp"
+                          value={city === "Outra" ? customCity : city}
+                          onChange={(e) => {
+                            setLocationSource("manual");
+                            const v = e.target.value;
+                            if (CITIES.includes(v) && v !== "Outra") {
+                              setCity(v);
+                              setCustomCity("");
+                            } else {
+                              setCity("Outra");
+                              setCustomCity(v);
+                            }
+                          }}
+                          className="h-8 text-xs"
+                        />
+                        <datalist id="mds-cidades-sugestoes-fp">
+                          {CITIES.filter((c) => c !== "Outra").map((c) => (
+                            <option key={c} value={c} />
+                          ))}
+                        </datalist>
+                      </div>
+                      <div>
+                        <Label className="mb-1 block text-[11px]">Bairro</Label>
+                        <Input
+                          list="mds-bairros-sugestoes-fp"
+                          value={neighborhood}
+                          onChange={(e) => setNeighborhood(e.target.value)}
+                          className="h-8 text-xs"
+                        />
+                        <datalist id="mds-bairros-sugestoes-fp">
+                          {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
+                            <option key={b} value={b} />
+                          ))}
+                        </datalist>
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground">
+                      Ajuste o que estiver diferente. Mudanças aqui pulam direto para o contato.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
           </div>
         )}
 
