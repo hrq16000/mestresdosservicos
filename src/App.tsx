@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
+import GlobalLocationPrompt from "./components/GlobalLocationPrompt";
 import MarcaCidade from "./pages/MarcaCidade";
 import InterfoniaPage from "./pages/InterfoniaPage";
 import AlarmesPage from "./pages/AlarmesPage";
@@ -316,6 +317,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <GlobalWhatsAppQuizInterceptor />
+          <GlobalLocationPrompt />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/servicos" element={<Servicos />} />
