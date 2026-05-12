@@ -1417,46 +1417,46 @@ const WhatsAppQuizDialog = ({
         )}
 
         {step === 3 && (
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {/* Modalidade — só aparece para subserviços de Informática
                 compatíveis com a tabela de pacotes. Para os demais (e para
                 outras categorias) o envio segue silenciosamente como
                 "Orçamento via WhatsApp sem compromisso". */}
             {isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService) && (
-              <div className="rounded-lg border border-primary/30 bg-primary/5 p-2.5">
-                <Label className="mb-1.5 block font-semibold text-foreground text-sm">
+              <div className="rounded-lg border border-primary/30 bg-primary/5 p-2">
+                <Label className="mb-1 block font-semibold text-foreground text-xs">
                   Como prefere prosseguir?
                 </Label>
                 <RadioGroup
                   value={informaticaPkg}
                   onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
-                  className="space-y-1.5"
+                  className="space-y-1"
                 >
                   {INFORMATICA_PACKAGES.filter((p) => p.id !== "coleta").map((p) => (
                     <Label
                       key={p.id}
-                      className="flex items-start gap-2 cursor-pointer text-xs rounded-md border border-border bg-background p-2 hover:border-primary"
+                      className="flex items-start gap-2 cursor-pointer rounded-md border border-border bg-background px-2 py-1.5 hover:border-primary"
                     >
                       <RadioGroupItem value={p.id} className="mt-0.5" />
                       <div className="flex-1">
-                        <div className="font-medium text-foreground text-sm leading-tight">{p.label}</div>
-                        <div className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{p.body}</div>
+                        <div className="font-medium text-foreground text-xs leading-tight">{p.label}</div>
+                        <div className="text-[10px] text-muted-foreground leading-tight">{p.body}</div>
                       </div>
                     </Label>
                   ))}
                 </RadioGroup>
               </div>
             )}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <div>
-                <Label htmlFor="nome" className="text-sm">Seu nome</Label>
-                <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name")} />
+                <Label htmlFor="nome" className="text-xs">Nome</Label>
+                <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name", "h-9")} />
                 {attempted[3] && !valid.name && (
-                  <p className="text-xs text-red-600 mt-1">Mín. 2 caracteres.</p>
+                  <p className="text-[11px] text-red-600">Mín. 2 caracteres.</p>
                 )}
               </div>
               <div>
-                <Label htmlFor="tel" className="text-sm">WhatsApp</Label>
+                <Label htmlFor="tel" className="text-xs">WhatsApp</Label>
                 <Input
                   id="tel"
                   ref={refs.phone}
@@ -1467,16 +1467,16 @@ const WhatsAppQuizDialog = ({
                   value={phone}
                   onChange={(e) => setPhone(formatPhoneBR(e.target.value))}
                   placeholder="(41) 9 9999-9999"
-                  className={fieldClass("phone")}
+                  className={fieldClass("phone", "h-9")}
                 />
                 {attempted[3] && !valid.phone && (
-                  <p className="text-xs text-red-600 mt-1">Telefone inválido.</p>
+                  <p className="text-[11px] text-red-600">Telefone inválido.</p>
                 )}
               </div>
             </div>
 
-            <div ref={refs.accepted} className={`bg-muted/40 border rounded-lg p-2.5 ${attempted[3] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
-              <Label className="flex items-start gap-2 cursor-pointer text-xs leading-snug">
+            <div ref={refs.accepted} className={`bg-muted/40 border rounded-lg px-2.5 py-2 ${attempted[3] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
+              <Label className="flex items-start gap-2 cursor-pointer text-[11px] leading-snug">
                 <Checkbox checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} className="mt-0.5" />
                 <span>
                   Li e aceito os{" "}
