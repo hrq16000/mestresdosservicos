@@ -519,6 +519,10 @@ const WhatsAppQuizDialog = ({
   // quando o quiz entra em fast-path. Começa fechado para não poluir a etapa 1.
   const [showFastPathReview, setShowFastPathReview] = useState(false);
   const [draftRestored, setDraftRestored] = useState(false);
+  // Ref para o botão "Usar minha localização" — usado para disparo automático ao abrir o quiz.
+  const geoBtnRef = useRef<HTMLButtonElement>(null);
+  // Garante que tentamos auto-detectar apenas uma vez por abertura
+  const autoGeoTriedRef = useRef(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
