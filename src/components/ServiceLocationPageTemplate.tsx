@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import EmergencyBanner from "./EmergencyBanner";
 import { getServiceCityFaqs, buildFaqPageSchema } from "@/data/serviceCityFaqs";
 import type { NicheKey } from "@/data/brandsByNiche";
 
@@ -75,6 +76,9 @@ const ServiceLocationPageTemplate = ({
       />
       <Header />
       <main className="flex-1">
+        <div className="container pt-4">
+          <EmergencyBanner service={service} city={city} />
+        </div>
         {/* Hero */}
         <section className="bg-hero py-16 md:py-24">
           <div className="container">
