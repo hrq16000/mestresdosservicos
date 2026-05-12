@@ -1383,83 +1383,71 @@ const WhatsAppQuizDialog = ({
                 outras categorias) o envio segue silenciosamente como
                 "Orçamento via WhatsApp sem compromisso". */}
             {isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService) && (
-              <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
-                <Label className="mb-2 block font-semibold text-foreground">
+              <div className="rounded-lg border border-primary/30 bg-primary/5 p-2.5">
+                <Label className="mb-1.5 block font-semibold text-foreground text-sm">
                   Como prefere prosseguir?
                 </Label>
                 <RadioGroup
                   value={informaticaPkg}
                   onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
-                  className="space-y-2"
+                  className="space-y-1.5"
                 >
-                  {INFORMATICA_PACKAGES.map((p) => (
+                  {INFORMATICA_PACKAGES.filter((p) => p.id !== "coleta").map((p) => (
                     <Label
                       key={p.id}
-                      className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-border bg-background p-2 hover:border-primary"
+                      className="flex items-start gap-2 cursor-pointer text-xs rounded-md border border-border bg-background p-2 hover:border-primary"
                     >
                       <RadioGroupItem value={p.id} className="mt-0.5" />
                       <div className="flex-1">
-                        <div className="font-medium text-foreground">{p.label}</div>
-                        <div className="text-[11px] text-muted-foreground mt-0.5">{p.body}</div>
+                        <div className="font-medium text-foreground text-sm leading-tight">{p.label}</div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5 leading-snug">{p.body}</div>
                       </div>
                     </Label>
                   ))}
                 </RadioGroup>
-                <p className="text-[11px] text-muted-foreground mt-2">
-                  Confirma a modalidade direto com o técnico antes do início — foco em
-                  confiabilidade, sem surpresa.
-                </p>
               </div>
             )}
-            <div>
-              <Label htmlFor="nome">Seu nome</Label>
-              <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name")} />
-              {attempted[3] && !valid.name && (
-                <p className="text-xs text-red-600 mt-1">Informe seu nome (mín. 2 caracteres).</p>
-              )}
-            </div>
-            <div>
-              <Label htmlFor="tel">Telefone / WhatsApp</Label>
-              <Input
-                id="tel"
-                ref={refs.phone}
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                maxLength={16}
-                value={phone}
-                onChange={(e) => setPhone(formatPhoneBR(e.target.value))}
-                placeholder="(41) 9 9999-9999"
-                className={fieldClass("phone")}
-              />
-              {attempted[3] && !valid.phone && (
-                <p className="text-xs text-red-600 mt-1">Informe um telefone válido.</p>
-              )}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <Label htmlFor="nome" className="text-sm">Seu nome</Label>
+                <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name")} />
+                {attempted[3] && !valid.name && (
+                  <p className="text-xs text-red-600 mt-1">Mín. 2 caracteres.</p>
+                )}
+              </div>
+              <div>
+                <Label htmlFor="tel" className="text-sm">WhatsApp</Label>
+                <Input
+                  id="tel"
+                  ref={refs.phone}
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={16}
+                  value={phone}
+                  onChange={(e) => setPhone(formatPhoneBR(e.target.value))}
+                  placeholder="(41) 9 9999-9999"
+                  className={fieldClass("phone")}
+                />
+                {attempted[3] && !valid.phone && (
+                  <p className="text-xs text-red-600 mt-1">Telefone inválido.</p>
+                )}
+              </div>
             </div>
 
-            <div ref={refs.accepted} className={`bg-muted/50 border rounded-lg p-3 space-y-2 ${attempted[3] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
-              <div className="flex items-start gap-2 text-sm">
-                <ShieldCheck className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-semibold mb-1">{getTermsCopy(service, informaticaPkg).title}</p>
-                  <p className="text-muted-foreground text-xs leading-relaxed whitespace-pre-line">
-                    {getTermsCopy(service, informaticaPkg).body}
-                  </p>
-                  <p className="text-muted-foreground text-xs leading-relaxed mt-2">
-                    Ao continuar você declara ter lido e aceito os{" "}
-                    <Link to="/termos-orcamento-pre-aprovado" target="_blank" className="text-primary underline font-medium">
-                      Termos de Orçamento Pré-Aprovado
-                    </Link>
-                    .
-                  </p>
-                </div>
-              </div>
-              <Label className="flex items-center gap-2 cursor-pointer text-sm">
-                <Checkbox checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} />
-                Li e aceito os Termos e Condições
+            <div ref={refs.accepted} className={`bg-muted/40 border rounded-lg p-2.5 ${attempted[3] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
+              <Label className="flex items-start gap-2 cursor-pointer text-xs leading-snug">
+                <Checkbox checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} className="mt-0.5" />
+                <span>
+                  Li e aceito os{" "}
+                  <Link to="/termos-orcamento-pre-aprovado" target="_blank" className="text-primary underline font-medium">
+                    Termos de Orçamento Pré-Aprovado
+                  </Link>
+                  {" "}— {getTermsCopy(service, informaticaPkg).title.toLowerCase()}.
+                </span>
               </Label>
               {attempted[3] && !valid.accepted && (
-                <p className="text-xs text-red-600">Você precisa aceitar os termos.</p>
+                <p className="text-xs text-red-600 mt-1">Você precisa aceitar os termos.</p>
               )}
             </div>
           </div>
