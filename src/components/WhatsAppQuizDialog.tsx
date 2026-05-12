@@ -52,6 +52,29 @@ export const INFORMATICA_PACK_COMPATIBLE_SUBS = new Set<string>([
 ]);
 
 /**
+ * Subserviços elegíveis ao bloco de Garantia & Condições (orçamento sem
+ * compromisso vs. conserto a partir de R$ 300, com 90 dias de garantia).
+ * Restrito a placas (vídeo/eletrônicas), TVs e equipamentos de som.
+ */
+export const WARRANTY_ELIGIBLE_SUBS = new Set<string>([
+  "Placa de vídeo (artefatos, reballing)",
+  "TV",
+  "Som / Home theater",
+]);
+
+const isWarrantyEligible = (service: string, sub: string) => {
+  if (WARRANTY_ELIGIBLE_SUBS.has(sub)) return true;
+  const s = (service || "").toLowerCase();
+  const p = (sub || "").toLowerCase();
+  return (
+    p.includes("placa") ||
+    (p === "tv" && !s.includes("ti ")) ||
+    p.includes("som") ||
+    p.includes("home theater")
+  );
+};
+
+/**
  * Placeholder contextual para o textarea "Descreva o que precisa".
  * Primeiro tenta casar pelo subserviço escolhido; depois pelo serviço/categoria;
  * por fim cai no genérico.
