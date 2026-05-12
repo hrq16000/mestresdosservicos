@@ -21,13 +21,19 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness",
+        "@type": ["LocalBusiness", "ProfessionalService", "HomeAndConstructionBusiness"],
         "@id": `${url}#business`,
         name,
         description,
         url,
         telephone: "+5541997452053",
         priceRange: "R$ 99,99+",
+        foundingDate: "1999",
+        slogan: "Especialistas locais desde 1999",
+        sameAs: [
+          "https://wa.me/5541997452053",
+          "https://www.mestredosservicos.com.br",
+        ],
         image: "https://mestredosservicos.com.br/og-image.jpg",
         address: {
           "@type": "PostalAddress",
@@ -40,6 +46,8 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
           "@type": "AggregateRating",
           ratingValue: "4.9",
           reviewCount: "187",
+          bestRating: "5",
+          worstRating: "1",
         },
         openingHoursSpecification: {
           "@type": "OpeningHoursSpecification",
@@ -58,9 +66,14 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
               areaServed: { "@type": "Place", name: areaServed },
               offers: {
                 "@type": "Offer",
-                price: "99.99",
-                priceCurrency: "BRL",
                 availability: "https://schema.org/InStock",
+                priceCurrency: "BRL",
+                priceSpecification: {
+                  "@type": "PriceSpecification",
+                  minPrice: "99.99",
+                  priceCurrency: "BRL",
+                  description: "A partir de R$ 99,99 por até 30 minutos",
+                },
               },
             },
           ]
