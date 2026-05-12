@@ -478,6 +478,7 @@ const WhatsAppQuizDialog = ({
         setNeighborhood((n) => n || saved.neighborhood || "");
       if (saved.city && (saved.source === "ip" || saved.source === "gps")) {
         setDetectedHint({ city: saved.city, source: saved.source, dismissed: false });
+        setLocationSource((s) => s || saved.source);
       }
     }
     // 2) Restaura progresso anterior do quiz (sobrepõe se houver)
@@ -498,6 +499,7 @@ const WhatsAppQuizDialog = ({
     } catch {}
     // 3) Tenta IP em background sempre que ainda não houver cidade resolvida
     //    (não trava o quiz se falhar — usuário pode digitar manualmente)
+    if (defaultCity || defaultNeighborhood || ctx.city) setLocationSource((s) => s || "page");
     setTimeout(() => {
       setCity((cur) => {
         if (cur) return cur;
@@ -511,6 +513,7 @@ const WhatsAppQuizDialog = ({
               return "Outra";
             });
             setDetectedHint({ city: r.city, source: "ip", dismissed: false });
+            setLocationSource((s) => s || "ip");
           })
           .catch(() => {});
         return cur;
