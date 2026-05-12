@@ -9,6 +9,10 @@ export interface RouteContext {
   service?: string;
   city?: string;
   neighborhood?: string;
+  /** Equipamento/sub-serviço detectado pela rota (ex.: "TV TCL Roku", "Geladeira"). */
+  subService?: string;
+  /** true quando a rota é a home universal (/) e não há contexto de serviço. */
+  isHome?: boolean;
 }
 
 const SERVICE_BY_PATH: { test: RegExp; label: string }[] = [
@@ -42,9 +46,28 @@ const SERVICE_BY_KEY: Record<string, string> = {
   cftv: "CFTV / Câmeras",
 };
 
+// Equipamento detectado em /conserto-... ou /reparo-...
+const EQUIPMENT_BY_PATH: { test: RegExp; label: string }[] = [
+  { test: /conserto-tv-tcl-roku/i, label: "TV TCL Roku" },
+  { test: /conserto-tela-tv/i, label: "Tela de TV" },
+  { test: /conserto-tv/i, label: "TV" },
+  { test: /conserto-geladeira/i, label: "Geladeira" },
+  { test: /conserto-maquina-lavar/i, label: "Máquina de Lavar" },
+  { test: /conserto-fogao/i, label: "Fogão / Cooktop" },
+  { test: /conserto-microondas/i, label: "Microondas" },
+  { test: /conserto-ar-condicionado/i, label: "Ar-condicionado" },
+  { test: /conserto-ferramentas/i, label: "Ferramenta elétrica" },
+  { test: /conserto-video-?game/i, label: "Videogame" },
+  { test: /troca-hd-ssd-console/i, label: "HD/SSD de console" },
+  { test: /reparo-macbook/i, label: "MacBook" },
+  { test: /reparo-iphone/i, label: "iPhone" },
+  { test: /reparo-placa-de-video/i, label: "Placa de vídeo (GPU)" },
+];
+
 export function detectRouteContext(pathname?: string): RouteContext {
   const p = (pathname ?? (typeof window !== "undefined" ? window.location.pathname : "")) || "";
-  if (!p) return {};
+  if (!p) return { isHome: true };
+  if (p === "/" || p === "") return { isHome: true };
 
   const ctx: RouteContext = {};
 
@@ -81,6 +104,14 @@ export function detectRouteContext(pathname?: string): RouteContext {
   for (const m of SERVICE_BY_PATH) {
     if (m.test.test(p)) {
       ctx.service = m.label;
+      break;
+    }
+  }
+
+  // 4) Equipamento específico (rotas /conserto-... e /reparo-...)
+  for (const m of EQUIPMENT_BY_PATH) {
+    if (m.test.test(p)) {
+      ctx.subService = m.label;
       break;
     }
   }
