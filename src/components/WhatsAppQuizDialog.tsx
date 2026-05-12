@@ -351,21 +351,8 @@ export function resolveServiceKey(label: string | undefined | null): string {
   return label;
 }
 
-// Brasília (America/Sao_Paulo) — "Hoje (emergência)" disponível somente das 06h às 16h.
-// Após as 16h o quiz oculta a opção e cai para "Nas próximas 24h" como atendimento prioritário.
-export const isHojeAvailableBrasilia = (now: Date = new Date()): boolean => {
-  try {
-    const fmt = new Intl.DateTimeFormat("en-US", {
-      hour: "numeric",
-      hour12: false,
-      timeZone: "America/Sao_Paulo",
-    });
-    const h = parseInt(fmt.format(now), 10);
-    return Number.isFinite(h) && h >= 6 && h < 16;
-  } catch {
-    return true;
-  }
-};
+import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
+
 const URGENCIES_FULL = [
   "Hoje (emergência)",
   "Nas próximas 24h",
