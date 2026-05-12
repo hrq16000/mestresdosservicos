@@ -1218,6 +1218,13 @@ const WhatsAppQuizDialog = ({
                       }
                       if (detectedNeighborhood) setNeighborhood(detectedNeighborhood);
                       if (fullAddr) setAddress(fullAddr);
+                      const suggestions = [
+                        fullAddr,
+                        street,
+                        data?.display_name?.split(",").slice(0, 2).join(",").trim(),
+                      ].filter(Boolean) as string[];
+                      setAddressSuggestions(Array.from(new Set(suggestions)));
+                      setLocationSource("gps");
                       setAddressConfirmed(false);
                       setUserLocation({
                         city: detectedCity || city,
