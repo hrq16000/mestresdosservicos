@@ -196,6 +196,7 @@ import Comunidade from "./pages/Comunidade";
 import CadastroPrestador from "./pages/CadastroPrestador";
 import MeuCadastroPrestador from "./pages/MeuCadastroPrestador";
 import HubPrestadores from "./pages/HubPrestadores";
+import SocialDebug from "./pages/SocialDebug";
 
 // Premium Repair Pages - MacBook
 import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
