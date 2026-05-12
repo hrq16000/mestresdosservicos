@@ -31,6 +31,12 @@ import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 // Demais serviços têm regras próprias (visita técnica, pacote fechado, coleta).
 export const INFORMATICA_PACKAGES = [
   {
+    id: "orcamento-wpp",
+    label: "Orçamento via WhatsApp sem compromisso",
+    body:
+      "Atendimento direto com o técnico pelo WhatsApp. Você descreve o que precisa, recebe o orçamento e só fecha se concordar — confiabilidade e clareza, sem pressão.",
+  },
+  {
     id: "avulso",
     label: "Avulso — R$ 100,00 a cada 30 minutos",
     body:
@@ -87,7 +93,7 @@ const getTermsCopy = (
     return {
       title: "Como funciona o atendimento de Informática",
       body:
-        "Escolha o pacote acima para ver os valores: avulso (R$ 100,00 a cada 30 min), pacote fechado até 2 horas por R$ 299,00 ou diagnóstico com coleta a partir de R$ 360,00. O técnico confirma com você antes de iniciar.",
+        "Você pode pedir orçamento via WhatsApp sem compromisso, ou escolher um pacote: avulso (R$ 100,00 a cada 30 min), pacote fechado até 2 horas por R$ 299,00 ou diagnóstico com coleta a partir de R$ 360,00. O técnico confirma tudo com você antes de iniciar.",
     };
   }
   if (s.includes("cftv") || s.includes("câmera") || s.includes("camera")) {
@@ -125,6 +131,94 @@ const SERVICES = [
   "CFTV / Câmeras",
   "Outro",
 ];
+
+/**
+ * Subserviços específicos por categoria — usados quando o usuário está numa
+ * página de serviço/categoria (não na home). Sempre inclui "Outro" para
+ * liberar o campo livre de descrição.
+ */
+export const SUBSERVICES_BY_SERVICE: Record<string, string[]> = {
+  "TI / Informática": [
+    "Formatação e otimização",
+    "Limpeza / Remoção de vírus",
+    "Upgrade (RAM / SSD)",
+    "Manutenção de notebook",
+    "Configuração de rede Wi-Fi",
+    "Recuperação de arquivos / dados",
+    "Instalação de programas",
+    "Suporte técnico (presencial / remoto)",
+    "Outro",
+  ],
+  "Elétrica": [
+    "Tomada / Interruptor",
+    "Disjuntor / Quadro de luz",
+    "Iluminação / Lustre",
+    "Curto-circuito / Sobrecarga",
+    "Aterramento / DPS",
+    "Instalação de chuveiro / forno",
+    "Outro",
+  ],
+  "Hidráulica": [
+    "Vazamento",
+    "Desentupimento (pia / ralo / vaso)",
+    "Caixa d'água / Bóia",
+    "Troca de torneira / registro",
+    "Vaso sanitário",
+    "Aquecedor / Boiler",
+    "Outro",
+  ],
+  "Pintura": [
+    "Parede interna",
+    "Fachada externa",
+    "Textura / Grafiato",
+    "Reparos e massa corrida",
+    "Forro / Teto",
+    "Portões e grades",
+    "Outro",
+  ],
+  "Marido de Aluguel": [
+    "Pequenos reparos gerais",
+    "Furação e fixação na parede",
+    "Instalação de prateleiras",
+    "Cortinas / Persianas",
+    "Quadros e suportes (TV, ar)",
+    "Outro",
+  ],
+  "Montagem de Móveis": [
+    "Guarda-roupa",
+    "Cozinha planejada",
+    "Estante / Rack",
+    "Cama / Berço",
+    "Mesa / Cadeira",
+    "Móveis de escritório",
+    "Outro",
+  ],
+  "CFTV / Câmeras": [
+    "Instalação de câmera nova",
+    "Manutenção de sistema existente",
+    "Acesso remoto / celular",
+    "Troca de DVR / HD",
+    "Cabeamento e infraestrutura",
+    "Projeto novo",
+    "Outro",
+  ],
+  "Assistência Técnica (eletrodomésticos)": [
+    "Geladeira",
+    "Máquina de lavar",
+    "Fogão / Cooktop",
+    "Microondas",
+    "Ar-condicionado",
+    "TV",
+    "Outro",
+  ],
+  "Reparo MacBook / iPhone / Placa de Vídeo": [
+    "MacBook (não liga, tela, bateria)",
+    "iPhone (tela, bateria, placa)",
+    "Placa de vídeo (artefatos, reballing)",
+    "Console (PS / Xbox)",
+    "Outro",
+  ],
+};
 
 const URGENCIES = [
   "Hoje (emergência)",
@@ -177,10 +271,15 @@ const WhatsAppQuizDialog = ({
   const inferredService = defaultService || routeCtx.service;
   const inferredCity = defaultCity || routeCtx.city;
   const inferredNeighborhood = defaultNeighborhood || routeCtx.neighborhood;
+  const inferredSubService = routeCtx.subService;
+  // Modo contextual: ativo sempre que tivermos um serviço detectado/forçado.
+  // Apenas a Home (/) fica em modo universal com seleção livre.
+  const isContextual = !!inferredService;
 
   const [step, setStep] = useState(1);
   const [service, setService] = useState(inferredService || "");
   const [problem, setProblem] = useState("");
+  const [subService, setSubService] = useState<string>("");
   const [urgency, setUrgency] = useState("");
   const [propertyType, setPropertyType] = useState("");
   const [city, setCity] = useState(inferredCity || "");
@@ -230,7 +329,9 @@ const WhatsAppQuizDialog = ({
   const [geoLoading, setGeoLoading] = useState(false);
   const [addressConfirmed, setAddressConfirmed] = useState(false);
   // Pacote pré-selecionado para serviços de Informática.
-  const [informaticaPkg, setInformaticaPkg] = useState<InformaticaPackageId | "">("");
+  // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
+  // sem pressão de preço).
+  const [informaticaPkg, setInformaticaPkg] = useState<InformaticaPackageId | "">("orcamento-wpp");
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -240,6 +341,10 @@ const WhatsAppQuizDialog = ({
     if (!defaultService && ctx.service) setService((s) => s || ctx.service!);
     if (!defaultCity && ctx.city) setCity((c) => c || ctx.city!);
     if (!defaultNeighborhood && ctx.neighborhood) setNeighborhood((n) => n || ctx.neighborhood!);
+    // Pré-preenche descrição com equipamento detectado, se houver e ainda vazio.
+    if (ctx.subService) {
+      setProblem((cur) => cur || `Atendimento para ${ctx.subService}: `);
+    }
     // 1) Carrega localização global salva (selector / GPS / IP) como fallback
     const saved = getUserLocation();
     if (saved) {
@@ -303,7 +408,11 @@ const WhatsAppQuizDialog = ({
   // helpers de validação por campo
   const valid = {
     service: !!service,
-    problem: problem.trim().length >= 5,
+    // Em modo contextual basta escolher um subserviço (ou "Outro" + descrever).
+    // Na home (universal) mantém regra antiga.
+    problem: isContextual
+      ? (subService && subService !== "Outro") || problem.trim().length >= 5
+      : problem.trim().length >= 5,
     urgency: !!urgency,
     propertyType: !!propertyType,
     city: !!city && (city !== "Outra" || customCity.trim().length >= 2),
@@ -469,14 +578,18 @@ const WhatsAppQuizDialog = ({
 
   const buildMessage = () => {
     const finalCity = city === "Outra" ? customCity.trim() : city;
+    const subInfo = subService && subService !== "Outro" ? subService : "";
+    const pkgChosen = INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg);
+    const isWppOnly = informaticaPkg === "orcamento-wpp";
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
       introForService(service),
       "",
       `*Serviço:* ${service}`,
-      isInformaticaService(service) && informaticaPkg
-        ? `*Pacote escolhido:* ${INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)?.label}`
+      subInfo ? `*Tipo / Equipamento:* ${subInfo}` : "",
+      pkgChosen
+        ? `*Modalidade:* ${pkgChosen.label}${isWppOnly ? " (sem valor pré-fixado — alinhar pelo WhatsApp)" : ""}`
         : "",
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
@@ -695,42 +808,100 @@ const WhatsAppQuizDialog = ({
 
         {step === 1 && (
           <div className="space-y-4">
-            <div ref={refs.service}>
-              <Label className="mb-2 block">Qual serviço você precisa?</Label>
-              <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-2 rounded-lg p-1")}>
-                {SERVICES.map((s) => (
-                  <Label
-                    key={s}
-                    className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
-                  >
-                    <RadioGroupItem value={s} />
-                    {s}
-                  </Label>
-                ))}
-              </RadioGroup>
-              {attempted[1] && !valid.service && (
-                <p className="text-xs text-red-600 mt-1">Selecione um serviço.</p>
-              )}
-            </div>
-            <div>
-              <Label htmlFor="problem">Descreva o problema ou o que precisa</Label>
-              <Textarea
-                id="problem"
-                ref={refs.problem}
-                value={problem}
-                onChange={(e) => setProblem(e.target.value)}
-                placeholder="Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas..."
-                rows={3}
-                className={fieldClass("problem")}
-              />
-              {attempted[1] && !valid.problem && (
-                <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
-              )}
-            </div>
-            {isInformaticaService(service) && (
+            {/* Modo UNIVERSAL (apenas /): usuário escolhe categoria livremente */}
+            {!isContextual && (
+              <div ref={refs.service}>
+                <Label className="mb-2 block">Qual serviço você precisa?</Label>
+                <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-2 rounded-lg p-1")}>
+                  {SERVICES.map((s) => (
+                    <Label
+                      key={s}
+                      className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
+                    >
+                      <RadioGroupItem value={s} />
+                      {s}
+                    </Label>
+                  ))}
+                </RadioGroup>
+                {attempted[1] && !valid.service && (
+                  <p className="text-xs text-red-600 mt-1">Selecione um serviço.</p>
+                )}
+              </div>
+            )}
+
+            {/* Modo CONTEXTUAL: mostra serviço detectado + subserviços da página */}
+            {isContextual && (
+              <>
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-2.5 text-sm">
+                  <span className="text-muted-foreground">Serviço:</span>{" "}
+                  <strong className="text-foreground">{service}</strong>
+                  {inferredSubService && (
+                    <>
+                      <span className="text-muted-foreground"> · </span>
+                      <strong className="text-foreground">{inferredSubService}</strong>
+                    </>
+                  )}
+                  <span className="block text-[11px] text-muted-foreground mt-0.5">
+                    Detectado pela página. Atendimento direto com o técnico.
+                  </span>
+                </div>
+                {SUBSERVICES_BY_SERVICE[service] && (
+                  <div>
+                    <Label className="mb-2 block">O que você precisa em {service}?</Label>
+                    <RadioGroup
+                      value={subService}
+                      onValueChange={setSubService}
+                      className="grid grid-cols-2 gap-2"
+                    >
+                      {SUBSERVICES_BY_SERVICE[service].map((s) => (
+                        <Label
+                          key={s}
+                          className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
+                        >
+                          <RadioGroupItem value={s} />
+                          <span>{s}</span>
+                        </Label>
+                      ))}
+                    </RadioGroup>
+                    {attempted[1] && !valid.problem && (
+                      <p className="text-xs text-red-600 mt-1">
+                        Escolha uma opção (ou marque "Outro" e descreva abaixo).
+                      </p>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Descrição: sempre na home; em modo contextual só aparece com "Outro" */}
+            {(!isContextual || subService === "Outro") && (
+              <div>
+                <Label htmlFor="problem">
+                  {subService === "Outro"
+                    ? "Descreva o que você precisa"
+                    : "Descreva o problema ou o que precisa"}
+                </Label>
+                <Textarea
+                  id="problem"
+                  ref={refs.problem}
+                  value={problem}
+                  onChange={(e) => setProblem(e.target.value)}
+                  placeholder="Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas..."
+                  rows={3}
+                  className={fieldClass("problem")}
+                />
+                {attempted[1] && !valid.problem && (
+                  <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
+                )}
+              </div>
+            )}
+
+            {/* Modalidade — disponível para todos os serviços. "Orçamento via WhatsApp"
+                vem pré-selecionado; pacotes com R$ aparecem só para Informática. */}
+            {isInformaticaService(service) ? (
               <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
                 <Label className="mb-2 block font-semibold text-foreground">
-                  Qual pacote de Informática você prefere?
+                  Como prefere prosseguir?
                 </Label>
                 <RadioGroup
                   value={informaticaPkg}
@@ -751,9 +922,32 @@ const WhatsAppQuizDialog = ({
                   ))}
                 </RadioGroup>
                 <p className="text-[11px] text-muted-foreground mt-2">
-                  Você pode mudar o pacote com o técnico antes do início, sem custo extra.
+                  Você confirma a modalidade direto com o técnico antes do início — foco em
+                  confiabilidade, sem surpresa.
                 </p>
               </div>
+            ) : (
+              service && (
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
+                  <Label className="mb-2 block font-semibold text-foreground">
+                    Como prefere prosseguir?
+                  </Label>
+                  <div className="flex items-start gap-2 text-sm rounded-md border border-primary bg-background p-2">
+                    <span className="mt-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full border border-primary">
+                      <span className="h-2 w-2 rounded-full bg-primary" />
+                    </span>
+                    <div className="flex-1">
+                      <div className="font-medium text-foreground">
+                        Orçamento via WhatsApp sem compromisso
+                      </div>
+                      <div className="text-[11px] text-muted-foreground mt-0.5">
+                        Atendimento direto com o técnico. Você descreve, recebe o orçamento e
+                        decide com calma — confiabilidade primeiro.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
             )}
           </div>
         )}
