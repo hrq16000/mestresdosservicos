@@ -932,8 +932,10 @@ const WhatsAppQuizDialog = ({
                   <Label className="mb-2 block font-semibold text-foreground">
                     Como prefere prosseguir?
                   </Label>
-                  <Label className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-primary bg-background p-2">
-                    <RadioGroupItem value="orcamento-wpp" checked readOnly className="mt-0.5" />
+                  <div className="flex items-start gap-2 text-sm rounded-md border border-primary bg-background p-2">
+                    <span className="mt-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full border border-primary">
+                      <span className="h-2 w-2 rounded-full bg-primary" />
+                    </span>
                     <div className="flex-1">
                       <div className="font-medium text-foreground">
                         Orçamento via WhatsApp sem compromisso
@@ -943,7 +945,7 @@ const WhatsAppQuizDialog = ({
                         decide com calma — confiabilidade primeiro.
                       </div>
                     </div>
-                  </Label>
+                  </div>
                 </div>
               )
             )}
