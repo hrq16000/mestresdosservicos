@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, ShieldCheck, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2 } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
