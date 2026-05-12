@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Star, Quote, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 interface Testimonial {
   id: number;
@@ -108,8 +109,39 @@ const testimonials: Testimonial[] = [
 const Testimonials = () => {
   const [expanded, setExpanded] = useState(false);
   const visible = expanded ? testimonials : testimonials.slice(0, 3);
+
+  // Schema: aggregateRating + Review individuais (rich results de avaliação).
+  const reviewSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "https://mestredosservicos.com.br/#business",
+    name: "Mestre dos Serviços",
+    url: "https://mestredosservicos.com.br/",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: String(testimonials.length),
+      bestRating: "5",
+      worstRating: "1",
+    },
+    review: testimonials.map((t) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: `Cliente ${t.initials}` },
+      reviewRating: { "@type": "Rating", ratingValue: String(t.rating), bestRating: "5", worstRating: "1" },
+      reviewBody: t.text,
+      itemReviewed: {
+        "@type": "Service",
+        name: t.service,
+        areaServed: { "@type": "Place", name: t.location },
+      },
+    })),
+  };
+
   return (
     <section id="avaliacoes" className="py-10 md:py-14 bg-muted/20 scroll-mt-20">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
+      </Helmet>
       <div className="container">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-2">

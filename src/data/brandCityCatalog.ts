@@ -1,4 +1,5 @@
 import type { NicheKey } from "./brandsByNiche";
+import { getServiceCityFaqs } from "./serviceCityFaqs";
 
 export interface BrandCityEntry {
   slug: string;          // ex: "intelbras-curitiba"
@@ -14,6 +15,11 @@ export interface BrandCityEntry {
 const CITIES: { city: string; citySlug: string }[] = [
   { city: "Curitiba", citySlug: "curitiba" },
   { city: "Pinhais", citySlug: "pinhais" },
+  { city: "São José dos Pinhais", citySlug: "sao-jose-dos-pinhais" },
+  { city: "Colombo", citySlug: "colombo" },
+  { city: "Piraquara", citySlug: "piraquara" },
+  { city: "Araucária", citySlug: "araucaria" },
+  { city: "Campo Largo", citySlug: "campo-largo" },
 ];
 
 interface BrandSpec {
@@ -50,24 +56,14 @@ const BRANDS: BrandSpec[] = [
     services: ["Pequenos reparos", "Furação e fixação", "Montagem de móveis", "Manutenção predial"] },
 ];
 
-const buildFaqs = (brand: string, city: string, niceNiche: string) => [
-  {
-    q: `Vocês atendem ${brand} em ${city}?`,
-    a: `Sim. Temos técnicos especializados em ${brand} atendendo em ${city} e região metropolitana, normalmente no mesmo dia útil.`,
-  },
-  {
-    q: `Quanto custa um conserto ${brand} em ${city}?`,
-    a: `O atendimento começa em R$ 99,99 (visita + até 30 minutos de mão de obra). Peças e tempo extra são orçados antes da execução, conforme CDC.`,
-  },
-  {
-    q: `Atendem emergência ${brand} em ${city}?`,
-    a: `Sim, mediante disponibilidade. Para urgências em ${niceNiche.toLowerCase()}, chame no WhatsApp para confirmarmos prazo de chegada.`,
-  },
-  {
-    q: `Há garantia para o serviço ${brand}?`,
-    a: `Toda a mão de obra possui garantia conforme o Código de Defesa do Consumidor. Peças seguem garantia do fabricante ${brand}.`,
-  },
-];
+const buildFaqs = (brand: string, city: string, niche: NicheKey, niceNiche: string) =>
+  getServiceCityFaqs({
+    service: `Assistência ${niceNiche}`,
+    city,
+    niche,
+    brand,
+    emergency: true,
+  });
 
 export const BRAND_CITY_CATALOG: BrandCityEntry[] = BRANDS.flatMap((b) =>
   CITIES.map<BrandCityEntry>((c) => ({
@@ -78,7 +74,7 @@ export const BRAND_CITY_CATALOG: BrandCityEntry[] = BRANDS.flatMap((b) =>
     niche: b.niche,
     niceNiche: b.niceNiche,
     services: b.services,
-    faqs: buildFaqs(b.brand, c.city, b.niceNiche),
+    faqs: buildFaqs(b.brand, c.city, b.niche, b.niceNiche),
   }))
 );
 
