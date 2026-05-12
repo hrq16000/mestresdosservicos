@@ -491,6 +491,9 @@ const WhatsAppQuizDialog = ({
   // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
   // sem pressão de preço).
   const [informaticaPkg, setInformaticaPkg] = useState<InformaticaPackageId | "">("orcamento-wpp");
+  // Modalidade de Garantia & Condições para placa/TV/som.
+  // "orcamento" = avaliação sem compromisso · "conserto" = aceite do conserto a partir de R$ 300
+  const [warrantyMode, setWarrantyMode] = useState<"orcamento" | "conserto">("orcamento");
   // Origem da sugestão de cidade/bairro (para badge informativo + ação "desfazer")
   const [locationSource, setLocationSource] = useState<"ip" | "gps" | "manual" | "page" | null>(null);
   // Sugestões de endereço vindas do reverse geocoding (datalist)
