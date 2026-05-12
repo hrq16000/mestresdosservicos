@@ -2,7 +2,7 @@ import { useState } from "react";
 import { MessageCircle, Check, Clock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
+import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 
 const PriceSection = () => {
   const [waOpen, setWaOpen] = useState(false);
