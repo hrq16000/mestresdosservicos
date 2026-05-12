@@ -310,6 +310,7 @@ export const SUBSERVICES_BY_SERVICE: Record<string, string[]> = {
     "Microondas",
     "Ar-condicionado",
     "TV",
+    "Som / Home theater",
     "Outro",
   ],
   "Reparo MacBook / iPhone / Placa de Vídeo": [
