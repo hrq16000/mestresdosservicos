@@ -33,9 +33,15 @@ const CFTV = () => {
         <title>Instalação de CFTV, Alarmes e Interfonia em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Instalação e conserto de câmeras CFTV, alarmes, interfonia, vídeo-porteiro e fechaduras digitais em Curitiba, São José dos Pinhais, Pinhais e Colombo. Projetos para residências, empresas e condomínios. Atendimento técnico desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
+          content="Instalação e conserto de câmeras CFTV Intelbras, Hikvision, Giga e Vivotek, alarmes, interfonia, vídeo-porteiro e fechaduras digitais em Curitiba, São José dos Pinhais, Pinhais, Colombo e em todo o Brasil via rede de parceiros. Projetos para residências, empresas, condomínios e bairros nobres. Desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
         />
-        <meta name="keywords" content="instalação cftv curitiba, câmeras de segurança, conserto alarmes, instalação interfonia, vídeo porteiro, fechadura digital, cftv são josé dos pinhais, cftv condomínio" />
+        <meta name="keywords" content="instalação cftv curitiba, câmeras intelbras, câmeras hikvision, giga security, vivotek, dahua, conserto alarmes intelbras, instalação interfonia hdl, vídeo porteiro intelbras, fechadura digital intelbras, cftv são josé dos pinhais, cftv condomínio, cftv brasil" />
+        <meta property="og:title" content="CFTV Intelbras e Hikvision em Curitiba e Brasil | Mestre dos Serviços" />
+        <meta property="og:description" content="Instalação e conserto de CFTV, alarmes e interfonia. Marcas Intelbras, Hikvision, Giga, HDL. Curitiba + parceiros em todo o Brasil. A partir de R$ 99,99." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="CFTV Intelbras e Hikvision em Curitiba e Brasil" />
+        <meta name="twitter:description" content="CFTV, alarmes, interfonia. Intelbras, Hikvision, Giga, HDL. A partir de R$ 99,99." />
       </Helmet>
       <ServicePageTemplate
         title="CFTV & Segurança Eletrônica"

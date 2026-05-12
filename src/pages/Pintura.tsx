@@ -33,9 +33,15 @@ const Pintura = () => {
         <title>Pintor Residencial e Predial em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Pintor residencial, comercial e predial em Curitiba, São José dos Pinhais, Pinhais, Colombo e região. Pintura interna, externa, textura, grafiato e pós-obra. Acabamento de alto padrão desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
+          content="Pintor residencial, comercial e predial em Curitiba, São José dos Pinhais, Pinhais, Colombo e em todo o Brasil via rede de parceiros. Pintura interna, externa, textura, grafiato e pós-obra com tintas Suvinil, Coral, Sherwin-Williams e Eucatex. Bairros nobres com acabamento de alto padrão desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
         />
-        <meta name="keywords" content="pintor curitiba, pintura residencial, pintura predial, pintura comercial, textura grafiato, pintor são josé dos pinhais, pintor pinhais" />
+        <meta name="keywords" content="pintor curitiba, pintura residencial, pintura predial, tinta suvinil, tinta coral, sherwin williams, eucatex, textura grafiato, pintor são josé dos pinhais, pintor pinhais, pintor brasil" />
+        <meta property="og:title" content="Pintor de Alto Padrão em Curitiba e Brasil | Mestre dos Serviços" />
+        <meta property="og:description" content="Pintura residencial, predial e comercial com tintas Suvinil, Coral e Sherwin-Williams. A partir de R$ 99,99." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Pintor de Alto Padrão em Curitiba e Brasil" />
+        <meta name="twitter:description" content="Suvinil, Coral, Sherwin-Williams. Acabamento premium. A partir de R$ 99,99." />
       </Helmet>
       <ServicePageTemplate
         title="Pintura Residencial e Comercial"
