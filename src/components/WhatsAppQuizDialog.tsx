@@ -351,12 +351,29 @@ export function resolveServiceKey(label: string | undefined | null): string {
   return label;
 }
 
-const URGENCIES = [
+// Brasília (America/Sao_Paulo) — "Hoje (emergência)" disponível somente das 06h às 16h.
+// Após as 16h o quiz oculta a opção e cai para "Nas próximas 24h" como atendimento prioritário.
+export const isHojeAvailableBrasilia = (now: Date = new Date()): boolean => {
+  try {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      hour12: false,
+      timeZone: "America/Sao_Paulo",
+    });
+    const h = parseInt(fmt.format(now), 10);
+    return Number.isFinite(h) && h >= 6 && h < 16;
+  } catch {
+    return true;
+  }
+};
+const URGENCIES_FULL = [
   "Hoje (emergência)",
   "Nas próximas 24h",
   "Esta semana",
   "Sem pressa, só orçamento",
 ];
+const getUrgencies = (now?: Date) =>
+  isHojeAvailableBrasilia(now) ? URGENCIES_FULL : URGENCIES_FULL.filter((u) => u !== "Hoje (emergência)");
 
 const PROPERTY_TYPES = ["Casa", "Apartamento", "Comércio", "Condomínio", "Outro"];
 
@@ -502,6 +519,10 @@ const WhatsAppQuizDialog = ({
   // quando o quiz entra em fast-path. Começa fechado para não poluir a etapa 1.
   const [showFastPathReview, setShowFastPathReview] = useState(false);
   const [draftRestored, setDraftRestored] = useState(false);
+  // Ref para o botão "Usar minha localização" — usado para disparo automático ao abrir o quiz.
+  const geoBtnRef = useRef<HTMLButtonElement>(null);
+  // Garante que tentamos auto-detectar apenas uma vez por abertura
+  const autoGeoTriedRef = useRef(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -665,6 +686,36 @@ const WhatsAppQuizDialog = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [city, customCity, open]);
+
+  // Auto-sugere bairro + endereço via GPS assim que o quiz abre.
+  // Dispara apenas se ainda não houver bairro OU endereço preenchidos
+  // e respeita "uma vez por abertura" via autoGeoTriedRef.
+  useEffect(() => {
+    if (!open) {
+      autoGeoTriedRef.current = false;
+      return;
+    }
+    if (autoGeoTriedRef.current) return;
+    if (neighborhood && address) return;
+    autoGeoTriedRef.current = true;
+    // Pequeno delay para o dialog montar o botão antes do clique programático.
+    const t = setTimeout(() => {
+      try {
+        geoBtnRef.current?.click();
+      } catch {}
+    }, 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Se "Hoje (emergência)" estiver selecionado fora da janela 06h-16h (BR), reseta.
+  useEffect(() => {
+    if (!open) return;
+    if (urgency === "Hoje (emergência)" && !isHojeAvailableBrasilia()) {
+      setUrgency("Nas próximas 24h");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, urgency]);
 
   // refs para focar no primeiro campo pendente
   const refs = {
@@ -1223,8 +1274,8 @@ const WhatsAppQuizDialog = ({
                   <div className="px-2.5 pb-2.5 pt-1 space-y-2 border-t border-border/60">
                     <div>
                       <Label className="mb-1 block text-[11px]">Urgência</Label>
-                      <RadioGroup value={urgency} onValueChange={setUrgency} className="grid grid-cols-2 gap-1.5">
-                        {URGENCIES.map((u) => (
+                       <RadioGroup value={urgency} onValueChange={setUrgency} className="grid grid-cols-2 gap-1.5">
+                        {getUrgencies().map((u) => (
                           <Label key={u} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
                             <RadioGroupItem value={u} />
                             {u}
@@ -1299,7 +1350,7 @@ const WhatsAppQuizDialog = ({
             <div ref={refs.urgency}>
               <Label className="mb-1.5 block text-xs">Qual a urgência?</Label>
               <RadioGroup value={urgency} onValueChange={setUrgency} className={fieldClass("urgency", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
-                {URGENCIES.map((u) => (
+                {getUrgencies().map((u) => (
                   <Label key={u} className="flex items-center gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-muted text-xs">
                     <RadioGroupItem value={u} />
                     {u}
@@ -1408,6 +1459,7 @@ const WhatsAppQuizDialog = ({
                   size="sm"
                   className="h-7 gap-1 text-[11px] px-2"
                   disabled={geoLoading}
+                  ref={geoBtnRef}
                   onClick={async () => {
                     setGeoLoading(true);
                     // Fallback IP/operadora — usado se GPS falhar ou indisponível.
@@ -1544,18 +1596,24 @@ const WhatsAppQuizDialog = ({
                   : "Toque em \"Usar localização\" para preencher automaticamente."}
               </p>
               {address.trim().length > 0 && (
-                <div className={`mt-1.5 rounded-md border px-2 py-1.5 flex items-start gap-2 text-[11px] ${addressConfirmed ? "border-green-500/50 bg-green-500/5" : "border-amber-500/50 bg-amber-500/5"}`}>
-                  <CheckCircle2 className={`h-3.5 w-3.5 mt-0.5 ${addressConfirmed ? "text-green-600" : "text-amber-600"}`} />
-                  <Label className="flex-1 cursor-pointer leading-snug">
-                    <input
-                      type="checkbox"
-                      checked={addressConfirmed}
-                      onChange={(e) => setAddressConfirmed(e.target.checked)}
-                      className="mr-1.5 align-middle accent-primary h-3 w-3"
-                    />
+                <label
+                  htmlFor="addr-confirm"
+                  className={`mt-2 rounded-md border px-3 py-2.5 flex items-center gap-3 text-xs cursor-pointer select-none transition-colors ${
+                    addressConfirmed
+                      ? "border-green-600 bg-green-50 dark:bg-green-950/30 text-green-900 dark:text-green-100"
+                      : "border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-100"
+                  }`}
+                >
+                  <Checkbox
+                    id="addr-confirm"
+                    checked={addressConfirmed}
+                    onCheckedChange={(v) => setAddressConfirmed(!!v)}
+                    className="h-5 w-5 border-2 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                  />
+                  <span className="flex-1 leading-snug font-medium">
                     Confirmo que o endereço está correto (rua + número).
-                  </Label>
-                </div>
+                  </span>
+                </label>
               )}
             </div>
             <div>

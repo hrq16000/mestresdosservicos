@@ -46,12 +46,31 @@ function defaultDurations() {
   ];
 }
 
-const URGENCIES = [
+const URGENCIES_ALL = [
   { value: "agora", label: "Hoje / agora", multiplier: 1.15 },
   { value: "24h", label: "Nas próximas 24 h", multiplier: 1.05 },
   { value: "semana", label: "Esta semana", multiplier: 1.0 },
   { value: "agendar", label: "Quero apenas agendar", multiplier: 1.0 },
 ];
+// Janela "Hoje / agora" disponível somente das 06h às 16h, fuso de Brasília.
+const isHojeOpen = (): boolean => {
+  try {
+    const h = parseInt(
+      new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        hour12: false,
+        timeZone: "America/Sao_Paulo",
+      }).format(new Date()),
+      10
+    );
+    return Number.isFinite(h) && h >= 6 && h < 16;
+  } catch {
+    return true;
+  }
+};
+const URGENCIES = isHojeOpen()
+  ? URGENCIES_ALL
+  : URGENCIES_ALL.filter((u) => u.value !== "agora");
 
 const CITIES = ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"];
 
