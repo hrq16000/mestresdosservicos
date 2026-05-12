@@ -58,6 +58,65 @@ export const INFORMATICA_PACKAGES = [
 
 export type InformaticaPackageId = (typeof INFORMATICA_PACKAGES)[number]["id"];
 
+/**
+ * Subserviços de Informática compatíveis com a tabela de pacotes (Avulso /
+ * Pacote 2h / Diagnóstico com coleta). Para os demais (Recuperação de arquivos,
+ * Manutenção de notebook, Limpeza de vírus, Outro etc.) os valores variam
+ * caso a caso — então o bloco de modalidade fica oculto e a solicitação segue
+ * automaticamente como "Orçamento via WhatsApp sem compromisso".
+ */
+export const INFORMATICA_PACK_COMPATIBLE_SUBS = new Set<string>([
+  "Formatação e otimização",
+  "Upgrade (RAM / SSD)",
+  "Configuração de rede Wi-Fi",
+  "Instalação de programas",
+  "Suporte técnico (presencial / remoto)",
+]);
+
+/**
+ * Placeholder contextual para o textarea "Descreva o que precisa".
+ * Primeiro tenta casar pelo subserviço escolhido; depois pelo serviço/categoria;
+ * por fim cai no genérico.
+ */
+const PROBLEM_PLACEHOLDERS_BY_SUB: Record<string, string> = {
+  "Formatação e otimização": "Ex: PC travando, quero formatar mantendo arquivos, instalar Windows + Office...",
+  "Limpeza / Remoção de vírus": "Ex: notebook com pop-ups, lentidão, navegador abrindo sites estranhos...",
+  "Upgrade (RAM / SSD)": "Ex: notebook Dell i5, quero trocar HD por SSD 480GB e ir para 16GB de RAM...",
+  "Manutenção de notebook": "Ex: notebook esquentando, ventoinha barulhenta, quero limpeza e troca de pasta térmica...",
+  "Configuração de rede Wi-Fi": "Ex: Wi-Fi cai no quarto, quero repetidor / mesh, configurar roteador novo...",
+  "Recuperação de arquivos / dados": "Ex: HD externo parou de ser reconhecido, preciso recuperar fotos / documentos...",
+  "Instalação de programas": "Ex: instalar pacote Office, antivírus, sistema de gestão, impressora em rede...",
+  "Suporte técnico (presencial / remoto)": "Ex: e-mail não envia, impressora não imprime, configurar backup na nuvem...",
+  // Elétrica
+  "Tomada / Interruptor": "Ex: tomada da cozinha não funciona, quero trocar interruptor simples por paralelo...",
+  "Disjuntor / Quadro de luz": "Ex: disjuntor desarma toda hora, quero revisar o quadro e identificar o circuito...",
+  "Iluminação / Lustre": "Ex: instalar lustre na sala (pé-direito 3m), trocar plafons por LED...",
+  // Hidráulica
+  "Vazamento": "Ex: vazamento embaixo da pia, mancha úmida na parede do banheiro...",
+  "Desentupimento (pia / ralo / vaso)": "Ex: pia da cozinha entupida, ralo do box devolvendo água...",
+  // CFTV
+  "Instalação de câmera nova": "Ex: 4 câmeras na fachada da casa, gravação 30 dias, acesso pelo celular...",
+  // Assistência
+  "Geladeira": "Ex: Brastemp Frost Free não gela embaixo, congelador funcionando normal...",
+  "Máquina de lavar": "Ex: Electrolux 11kg não centrifuga, faz barulho na agitação...",
+  "TV": "Ex: Samsung 50' liga mas tela escura, som normal — barras coloridas...",
+};
+const PROBLEM_PLACEHOLDERS_BY_SERVICE: Record<string, string> = {
+  "TI / Informática": "Ex: notebook lento, Wi-Fi caindo, formatar PC, recuperar arquivos...",
+  "Elétrica": "Ex: disjuntor desarma, tomada sem energia, instalar chuveiro 220V...",
+  "Hidráulica": "Ex: vazamento na pia, vaso entupido, trocar registro do banheiro...",
+  "Pintura": "Ex: pintar 2 quartos (≈30m²) cor clara, com massa corrida e textura...",
+  "Marido de Aluguel": "Ex: instalar suporte de TV, montar prateleira, trocar puxadores...",
+  "Montagem de Móveis": "Ex: guarda-roupa 6 portas Madesa, cama box queen, rack de TV...",
+  "CFTV / Câmeras": "Ex: 4 câmeras na fachada, gravação 30 dias, acesso pelo celular...",
+  "Assistência Técnica (eletrodomésticos)": "Ex: geladeira não gela, máquina de lavar não centrifuga, microondas sem aquecer...",
+  "Reparo MacBook / iPhone / Placa de Vídeo": "Ex: MacBook Pro 2019 não liga, iPhone 12 com tela trincada, RTX 3060 com artefatos...",
+};
+const getProblemPlaceholder = (service: string, sub: string) =>
+  PROBLEM_PLACEHOLDERS_BY_SUB[sub] ||
+  PROBLEM_PLACEHOLDERS_BY_SERVICE[service] ||
+  "Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas...";
+
 const isInformaticaService = (service: string) => {
   const s = (service || "").toLowerCase();
   return s.includes("ti ") || s.startsWith("ti") || s.includes("informática") || s.includes("informatica") || s.includes("computador") || s.includes("rede");
