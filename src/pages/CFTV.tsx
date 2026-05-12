@@ -30,11 +30,12 @@ const CFTV = () => {
   return (
     <>
       <Helmet>
-        <title>CFTV e Segurança Eletrônica Curitiba | Mestre dos Serviços</title>
+        <title>Instalação de CFTV, Alarmes e Interfonia em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Instalação de câmeras de segurança e CFTV em Curitiba e região. DVR, NVR, alarmes, fechaduras digitais. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+          content="Instalação e conserto de câmeras CFTV, alarmes, interfonia, vídeo-porteiro e fechaduras digitais em Curitiba, São José dos Pinhais, Pinhais e Colombo. Projetos para residências, empresas e condomínios. Atendimento técnico desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
         />
+        <meta name="keywords" content="instalação cftv curitiba, câmeras de segurança, conserto alarmes, instalação interfonia, vídeo porteiro, fechadura digital, cftv são josé dos pinhais, cftv condomínio" />
       </Helmet>
       <ServicePageTemplate
         title="CFTV & Segurança Eletrônica"
