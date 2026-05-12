@@ -6,6 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
+import MarcaCidade from "./pages/MarcaCidade";
+import InterfoniaPage from "./pages/InterfoniaPage";
+import AlarmesPage from "./pages/AlarmesPage";
 
 // Pages
 import Index from "./pages/Index";
@@ -624,6 +627,14 @@ const App = () => (
             <Route path="/tecnicos" element={<Tecnicos />} />
             <Route path="/tecnicos/:slug" element={<TecnicosCategoria />} />
             <Route path="/tecnicos/:slug/:bairroSlug" element={<TecnicosCategoriaBairro />} />
+            {/* Marca + Cidade (autoridade local por marca) */}
+            <Route path="/marca/:slug" element={<MarcaCidade />} />
+            {/* Silos locais — Interfonia */}
+            <Route path="/interfonia" element={<InterfoniaPage />} />
+            <Route path="/interfonia-:citySlug" element={<InterfoniaPage />} />
+            {/* Silos locais — Alarmes */}
+            <Route path="/alarmes" element={<AlarmesPage />} />
+            <Route path="/alarmes-:citySlug" element={<AlarmesPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
