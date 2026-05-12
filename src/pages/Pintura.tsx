@@ -30,11 +30,12 @@ const Pintura = () => {
   return (
     <>
       <Helmet>
-        <title>Pintor em Curitiba | Serviços de Pintura | Mestre dos Serviços</title>
+        <title>Pintor Residencial e Predial em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Serviços de pintura residencial e comercial em Curitiba e região. Acabamento de alto padrão. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+          content="Pintor residencial, comercial e predial em Curitiba, São José dos Pinhais, Pinhais, Colombo e região. Pintura interna, externa, textura, grafiato e pós-obra. Acabamento de alto padrão desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
         />
+        <meta name="keywords" content="pintor curitiba, pintura residencial, pintura predial, pintura comercial, textura grafiato, pintor são josé dos pinhais, pintor pinhais" />
       </Helmet>
       <ServicePageTemplate
         title="Pintura Residencial e Comercial"
