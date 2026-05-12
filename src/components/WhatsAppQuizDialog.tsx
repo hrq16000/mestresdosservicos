@@ -275,13 +275,21 @@ const WhatsAppQuizDialog = ({
   // Modo contextual: ativo sempre que tivermos um serviço detectado/forçado.
   // Apenas a Home (/) fica em modo universal com seleção livre.
   const isContextual = !!inferredService;
+  // Fast-path para deep links completos (/local/svc-bairro-cidade ou
+  // /conserto-equipamento-cidade): vamos direto para Descrição +
+  // Nome/Telefone/Aceite, com urgência e tipo de imóvel auto-preenchidos
+  // (revisáveis em um expander).
+  const isFastPath =
+    !!inferredService &&
+    !!inferredCity &&
+    (!!inferredNeighborhood || !!inferredSubService);
 
   const [step, setStep] = useState(1);
   const [service, setService] = useState(inferredService || "");
   const [problem, setProblem] = useState("");
   const [subService, setSubService] = useState<string>("");
-  const [urgency, setUrgency] = useState("");
-  const [propertyType, setPropertyType] = useState("");
+  const [urgency, setUrgency] = useState(isFastPath ? "Nas próximas 24h" : "");
+  const [propertyType, setPropertyType] = useState(isFastPath ? "Casa" : "");
   const [city, setCity] = useState(inferredCity || "");
   const [neighborhood, setNeighborhood] = useState(inferredNeighborhood || "");
   const [name, setName] = useState("");
@@ -462,6 +470,11 @@ const WhatsAppQuizDialog = ({
     setAttempted((a) => ({ ...a, [step]: true }));
     if (step === 1) {
       if (focusFirstInvalid(["service", "problem"])) return;
+      if (isFastPath) {
+        // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto
+        setStep(3);
+        return;
+      }
     } else if (step === 2) {
       if (focusFirstInvalid(["urgency", "propertyType", "city", "neighborhood"])) return;
     }
@@ -709,9 +722,10 @@ const WhatsAppQuizDialog = ({
   const allValid2 = valid.urgency && valid.propertyType && valid.city && valid.neighborhood;
   const allValid3 = valid.name && valid.phone && valid.accepted && valid.addressConfirmed && valid.photosOk;
 
-  const TOTAL_STEPS = 3;
+  const TOTAL_STEPS = isFastPath ? 2 : 3;
+  const stepIndex = isFastPath && step === 3 ? 2 : step;
   const stepCompletion = step === 1 ? (allValid1 ? 1 : 0) : step === 2 ? (allValid2 ? 1 : 0) : (allValid3 ? 1 : 0);
-  const progressPct = Math.round(((step - 1 + stepCompletion) / TOTAL_STEPS) * 100);
+  const progressPct = Math.round(((stepIndex - 1 + stepCompletion) / TOTAL_STEPS) * 100);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
