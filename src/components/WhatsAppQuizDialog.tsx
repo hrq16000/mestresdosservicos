@@ -522,6 +522,68 @@ const WhatsAppQuizDialog = ({
     } catch {}
   }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step]);
 
+  // Auto-save extra: persistir contato/descrição mesmo sem o dialog estar aberto,
+  // para o usuário não perder dados ao trocar de aba/fechar a página acidentalmente.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handler = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const cur = raw ? JSON.parse(raw) : {};
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ ...cur, problem, name, phone, savedAt: Date.now() })
+        );
+      } catch {}
+    };
+    window.addEventListener("beforeunload", handler);
+    window.addEventListener("pagehide", handler);
+    return () => {
+      window.removeEventListener("beforeunload", handler);
+      window.removeEventListener("pagehide", handler);
+    };
+  }, [problem, name, phone]);
+
+  // Validação de parâmetros vindos da URL/deep link + analytics de fast-path.
+  // Se a query trouxer service/city/bairro inválidos, avisa e cai no fluxo normal.
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qService = sp.get("service") || sp.get("servico");
+      const qCity = sp.get("city") || sp.get("cidade");
+      const qBairro = sp.get("bairro") || sp.get("neighborhood");
+      const issues: string[] = [];
+      if (qService && !SERVICES.includes(resolveServiceKey(qService))) {
+        issues.push(`servico inválido: ${qService}`);
+      }
+      if (qCity && !CITIES.includes(qCity)) {
+        issues.push(`cidade inválida: ${qCity}`);
+      }
+      const effCity = (qCity && CITIES.includes(qCity)) ? qCity : (city === "Outra" ? customCity : city);
+      if (qBairro && effCity && BAIRROS_POR_CIDADE[effCity] && !BAIRROS_POR_CIDADE[effCity].includes(qBairro)) {
+        issues.push(`bairro fora de ${effCity}: ${qBairro}`);
+      }
+      if (issues.length > 0) {
+        const reason = issues.join(" | ");
+        trackQuizInvalidParams(reason, { service: qService || undefined, city: qCity || undefined, neighborhood: qBairro || undefined });
+        toast.warning("Link incompleto", {
+          description: "Alguns dados do link não foram reconhecidos. Confira e complete manualmente.",
+          duration: 5000,
+        });
+      }
+    } catch {}
+    if (isFastPath) {
+      trackQuizFastPath({
+        service: inferredService,
+        city: inferredCity,
+        neighborhood: inferredNeighborhood,
+        label: `fast_${(inferredService || "geral").toLowerCase().replace(/\s+/g, "_")}`,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   // Quando a cidade muda, recalcula compatibilidade do bairro:
   // se o bairro atual não pertence à nova cidade (ou é "Outra"), limpa.
   useEffect(() => {
