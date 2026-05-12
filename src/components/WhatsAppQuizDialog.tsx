@@ -992,7 +992,7 @@ const WhatsAppQuizDialog = ({
                   ref={refs.problem}
                   value={problem}
                   onChange={(e) => setProblem(e.target.value)}
-                  placeholder="Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas..."
+                  placeholder={getProblemPlaceholder(service, subService)}
                   rows={3}
                   className={fieldClass("problem")}
                 />
@@ -1002,59 +1002,6 @@ const WhatsAppQuizDialog = ({
               </div>
             )}
 
-            {/* Modalidade — disponível para todos os serviços. "Orçamento via WhatsApp"
-                vem pré-selecionado; pacotes com R$ aparecem só para Informática. */}
-            {isInformaticaService(service) ? (
-              <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
-                <Label className="mb-2 block font-semibold text-foreground">
-                  Como prefere prosseguir?
-                </Label>
-                <RadioGroup
-                  value={informaticaPkg}
-                  onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
-                  className="space-y-2"
-                >
-                  {INFORMATICA_PACKAGES.map((p) => (
-                    <Label
-                      key={p.id}
-                      className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-border bg-background p-2 hover:border-primary"
-                    >
-                      <RadioGroupItem value={p.id} className="mt-0.5" />
-                      <div className="flex-1">
-                        <div className="font-medium text-foreground">{p.label}</div>
-                        <div className="text-[11px] text-muted-foreground mt-0.5">{p.body}</div>
-                      </div>
-                    </Label>
-                  ))}
-                </RadioGroup>
-                <p className="text-[11px] text-muted-foreground mt-2">
-                  Você confirma a modalidade direto com o técnico antes do início — foco em
-                  confiabilidade, sem surpresa.
-                </p>
-              </div>
-            ) : (
-              service && (
-                <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
-                  <Label className="mb-2 block font-semibold text-foreground">
-                    Como prefere prosseguir?
-                  </Label>
-                  <div className="flex items-start gap-2 text-sm rounded-md border border-primary bg-background p-2">
-                    <span className="mt-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full border border-primary">
-                      <span className="h-2 w-2 rounded-full bg-primary" />
-                    </span>
-                    <div className="flex-1">
-                      <div className="font-medium text-foreground">
-                        Orçamento via WhatsApp sem compromisso
-                      </div>
-                      <div className="text-[11px] text-muted-foreground mt-0.5">
-                        Atendimento direto com o técnico. Você descreve, recebe o orçamento e
-                        decide com calma — confiabilidade primeiro.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            )}
           </div>
         )}
 
