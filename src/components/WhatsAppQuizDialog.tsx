@@ -808,42 +808,100 @@ const WhatsAppQuizDialog = ({
 
         {step === 1 && (
           <div className="space-y-4">
-            <div ref={refs.service}>
-              <Label className="mb-2 block">Qual serviço você precisa?</Label>
-              <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-2 rounded-lg p-1")}>
-                {SERVICES.map((s) => (
-                  <Label
-                    key={s}
-                    className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
-                  >
-                    <RadioGroupItem value={s} />
-                    {s}
-                  </Label>
-                ))}
-              </RadioGroup>
-              {attempted[1] && !valid.service && (
-                <p className="text-xs text-red-600 mt-1">Selecione um serviço.</p>
-              )}
-            </div>
-            <div>
-              <Label htmlFor="problem">Descreva o problema ou o que precisa</Label>
-              <Textarea
-                id="problem"
-                ref={refs.problem}
-                value={problem}
-                onChange={(e) => setProblem(e.target.value)}
-                placeholder="Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas..."
-                rows={3}
-                className={fieldClass("problem")}
-              />
-              {attempted[1] && !valid.problem && (
-                <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
-              )}
-            </div>
-            {isInformaticaService(service) && (
+            {/* Modo UNIVERSAL (apenas /): usuário escolhe categoria livremente */}
+            {!isContextual && (
+              <div ref={refs.service}>
+                <Label className="mb-2 block">Qual serviço você precisa?</Label>
+                <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-2 rounded-lg p-1")}>
+                  {SERVICES.map((s) => (
+                    <Label
+                      key={s}
+                      className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
+                    >
+                      <RadioGroupItem value={s} />
+                      {s}
+                    </Label>
+                  ))}
+                </RadioGroup>
+                {attempted[1] && !valid.service && (
+                  <p className="text-xs text-red-600 mt-1">Selecione um serviço.</p>
+                )}
+              </div>
+            )}
+
+            {/* Modo CONTEXTUAL: mostra serviço detectado + subserviços da página */}
+            {isContextual && (
+              <>
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-2.5 text-sm">
+                  <span className="text-muted-foreground">Serviço:</span>{" "}
+                  <strong className="text-foreground">{service}</strong>
+                  {inferredSubService && (
+                    <>
+                      <span className="text-muted-foreground"> · </span>
+                      <strong className="text-foreground">{inferredSubService}</strong>
+                    </>
+                  )}
+                  <span className="block text-[11px] text-muted-foreground mt-0.5">
+                    Detectado pela página. Atendimento direto com o técnico.
+                  </span>
+                </div>
+                {SUBSERVICES_BY_SERVICE[service] && (
+                  <div>
+                    <Label className="mb-2 block">O que você precisa em {service}?</Label>
+                    <RadioGroup
+                      value={subService}
+                      onValueChange={setSubService}
+                      className="grid grid-cols-2 gap-2"
+                    >
+                      {SUBSERVICES_BY_SERVICE[service].map((s) => (
+                        <Label
+                          key={s}
+                          className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
+                        >
+                          <RadioGroupItem value={s} />
+                          <span>{s}</span>
+                        </Label>
+                      ))}
+                    </RadioGroup>
+                    {attempted[1] && !valid.problem && (
+                      <p className="text-xs text-red-600 mt-1">
+                        Escolha uma opção (ou marque "Outro" e descreva abaixo).
+                      </p>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Descrição: sempre na home; em modo contextual só aparece com "Outro" */}
+            {(!isContextual || subService === "Outro") && (
+              <div>
+                <Label htmlFor="problem">
+                  {subService === "Outro"
+                    ? "Descreva o que você precisa"
+                    : "Descreva o problema ou o que precisa"}
+                </Label>
+                <Textarea
+                  id="problem"
+                  ref={refs.problem}
+                  value={problem}
+                  onChange={(e) => setProblem(e.target.value)}
+                  placeholder="Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas..."
+                  rows={3}
+                  className={fieldClass("problem")}
+                />
+                {attempted[1] && !valid.problem && (
+                  <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
+                )}
+              </div>
+            )}
+
+            {/* Modalidade — disponível para todos os serviços. "Orçamento via WhatsApp"
+                vem pré-selecionado; pacotes com R$ aparecem só para Informática. */}
+            {isInformaticaService(service) ? (
               <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
                 <Label className="mb-2 block font-semibold text-foreground">
-                  Qual pacote de Informática você prefere?
+                  Como prefere prosseguir?
                 </Label>
                 <RadioGroup
                   value={informaticaPkg}
@@ -864,9 +922,30 @@ const WhatsAppQuizDialog = ({
                   ))}
                 </RadioGroup>
                 <p className="text-[11px] text-muted-foreground mt-2">
-                  Você pode mudar o pacote com o técnico antes do início, sem custo extra.
+                  Você confirma a modalidade direto com o técnico antes do início — foco em
+                  confiabilidade, sem surpresa.
                 </p>
               </div>
+            ) : (
+              service && (
+                <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
+                  <Label className="mb-2 block font-semibold text-foreground">
+                    Como prefere prosseguir?
+                  </Label>
+                  <Label className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-primary bg-background p-2">
+                    <RadioGroupItem value="orcamento-wpp" checked readOnly className="mt-0.5" />
+                    <div className="flex-1">
+                      <div className="font-medium text-foreground">
+                        Orçamento via WhatsApp sem compromisso
+                      </div>
+                      <div className="text-[11px] text-muted-foreground mt-0.5">
+                        Atendimento direto com o técnico. Você descreve, recebe o orçamento e
+                        decide com calma — confiabilidade primeiro.
+                      </div>
+                    </div>
+                  </Label>
+                </div>
+              )
             )}
           </div>
         )}
