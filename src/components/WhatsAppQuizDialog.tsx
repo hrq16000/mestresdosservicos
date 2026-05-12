@@ -492,13 +492,26 @@ const WhatsAppQuizDialog = ({
       if (s.address) setAddress(s.address);
       if (typeof s.step === "number") setStep(s.step);
     } catch {}
-    // 3) Tenta IP em background se ainda não temos cidade
-    if (!saved && !defaultCity) {
-      detectByIP().then((r) => {
-        if (r?.city) setCity((c) => c || r.city);
-        if (r?.city) setDetectedHint({ city: r.city, source: "ip", dismissed: false });
-      }).catch(() => {});
-    }
+    // 3) Tenta IP em background sempre que ainda não houver cidade resolvida
+    //    (não trava o quiz se falhar — usuário pode digitar manualmente)
+    setTimeout(() => {
+      setCity((cur) => {
+        if (cur) return cur;
+        detectByIP()
+          .then((r) => {
+            if (!r?.city) return;
+            setCity((c) => {
+              if (c) return c;
+              if (CITIES.includes(r.city)) return r.city;
+              setCustomCity(r.city);
+              return "Outra";
+            });
+            setDetectedHint({ city: r.city, source: "ip", dismissed: false });
+          })
+          .catch(() => {});
+        return cur;
+      });
+    }, 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
