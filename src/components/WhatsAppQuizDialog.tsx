@@ -1166,6 +1166,7 @@ const WhatsAppQuizDialog = ({
                       }
                       if (CITIES.includes(r.city)) setCity(r.city);
                       else { setCity("Outra"); setCustomCity(r.city); }
+                      setLocationSource("ip");
                       logLocationConsent({
                         source: "ip",
                         provider: r.provider,
