@@ -96,9 +96,6 @@ jobs:
             echo ""
             echo "Baixe o artifact **seo-validation-reports** acima e abra os arquivos abaixo:"
             echo ""
-            for f in social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt; do
-              :
-            done
             for f in social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt internal-links.txt; do
               if [ -f "reports/$f" ]; then
                 size=$(stat -c%s "reports/$f" 2>/dev/null || echo "?")
