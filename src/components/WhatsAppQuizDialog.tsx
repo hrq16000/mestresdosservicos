@@ -1038,30 +1038,34 @@ const WhatsAppQuizDialog = ({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label className="mb-2 block">Cidade</Label>
-                <select
-                  ref={refs.city}
-                  className={fieldClass("city", "w-full border border-input rounded-md h-10 px-3 bg-background text-sm")}
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                >
-                  <option value="">Selecione...</option>
-                  {CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
-                </select>
+                <Input
+                  list="mds-cidades-sugestoes"
+                  value={city === "Outra" ? customCity : city}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    if (CITIES.includes(v) && v !== "Outra") {
+                      setCity(v);
+                      setCustomCity("");
+                    } else {
+                      setCity("Outra");
+                      setCustomCity(v);
+                    }
+                  }}
+                  placeholder="Sua cidade"
+                  className={fieldClass("city")}
+                />
+                <datalist id="mds-cidades-sugestoes">
+                  {CITIES.filter((c) => c !== "Outra").map((c) => (
+                    <option key={c} value={c} />
+                  ))}
+                </datalist>
                 {attempted[2] && !valid.city && (
                   <p className="text-xs text-red-600 mt-1">Selecione a cidade.</p>
                 )}
-                {city === "Outra" && (
-                  <div className="mt-2">
-                    <Input
-                      value={customCity}
-                      onChange={(e) => setCustomCity(e.target.value)}
-                      placeholder="Digite sua cidade"
-                      className={fieldClass("city")}
-                    />
-                    <p className="text-[11px] text-muted-foreground mt-1">
-                      Fora de Curitiba/RM atendemos via parceiros locais — valores podem variar.
-                    </p>
-                  </div>
+                {city === "Outra" && customCity.trim().length >= 2 && (
+                  <p className="text-[11px] text-muted-foreground mt-1">
+                    Fora de Curitiba/RM atendemos via parceiros locais.
+                  </p>
                 )}
               </div>
               <div>
