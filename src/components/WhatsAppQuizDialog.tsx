@@ -968,16 +968,16 @@ const WhatsAppQuizDialog = ({
         )}
 
         {step === 1 && (
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             {/* Modo UNIVERSAL (apenas /): usuário escolhe categoria livremente */}
             {!isContextual && (
               <div ref={refs.service}>
-                <Label className="mb-2 block">Qual serviço você precisa?</Label>
-                <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-2 rounded-lg p-1")}>
+                <Label className="mb-1.5 block text-xs">Qual serviço você precisa?</Label>
+                <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
                   {SERVICES.map((s) => (
                     <Label
                       key={s}
-                      className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
+                      className="flex items-center gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-muted text-xs"
                     >
                       <RadioGroupItem value={s} />
                       {s}
@@ -985,7 +985,7 @@ const WhatsAppQuizDialog = ({
                   ))}
                 </RadioGroup>
                 {attempted[1] && !valid.service && (
-                  <p className="text-xs text-red-600 mt-1">Selecione um serviço.</p>
+                  <p className="text-[11px] text-red-600 mt-1">Selecione um serviço.</p>
                 )}
               </div>
             )}
@@ -993,7 +993,7 @@ const WhatsAppQuizDialog = ({
             {/* Modo CONTEXTUAL: mostra serviço detectado + subserviços da página */}
             {isContextual && (
               <>
-                <div className="rounded-lg border border-primary/30 bg-primary/5 p-2.5 text-sm">
+                <div className="rounded-lg border border-primary/30 bg-primary/5 px-2.5 py-1.5 text-xs">
                   <span className="text-muted-foreground">Serviço:</span>{" "}
                   <strong className="text-foreground">{service}</strong>
                   {inferredSubService && (
@@ -1002,22 +1002,22 @@ const WhatsAppQuizDialog = ({
                       <strong className="text-foreground">{inferredSubService}</strong>
                     </>
                   )}
-                  <span className="block text-[11px] text-muted-foreground mt-0.5">
+                  <span className="block text-[10px] text-muted-foreground">
                     Detectado pela página. Atendimento direto com o técnico.
                   </span>
                 </div>
                 {SUBSERVICES_BY_SERVICE[service] && (
                   <div>
-                    <Label className="mb-2 block">O que você precisa em {service}?</Label>
+                    <Label className="mb-1.5 block text-xs">O que você precisa em {service}?</Label>
                     <RadioGroup
                       value={subService}
                       onValueChange={setSubService}
-                      className="grid grid-cols-2 gap-2"
+                      className="grid grid-cols-2 gap-1.5"
                     >
                       {SUBSERVICES_BY_SERVICE[service].map((s) => (
                         <Label
                           key={s}
-                          className="flex items-center gap-2 border border-border rounded-lg p-2 cursor-pointer hover:bg-muted text-sm"
+                          className="flex items-center gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-muted text-xs"
                         >
                           <RadioGroupItem value={s} />
                           <span>{s}</span>
@@ -1025,7 +1025,7 @@ const WhatsAppQuizDialog = ({
                       ))}
                     </RadioGroup>
                     {attempted[1] && !valid.problem && (
-                      <p className="text-xs text-red-600 mt-1">
+                      <p className="text-[11px] text-red-600 mt-1">
                         Escolha uma opção (ou marque "Outro" e descreva abaixo).
                       </p>
                     )}
@@ -1037,7 +1037,7 @@ const WhatsAppQuizDialog = ({
             {/* Descrição: sempre na home; em modo contextual só aparece com "Outro" */}
             {(!isContextual || subService === "Outro") && (
               <div>
-                <Label htmlFor="problem">
+                <Label htmlFor="problem" className="text-xs">
                   {subService === "Outro"
                     ? "Descreva o que você precisa"
                     : "Descreva o problema ou o que precisa"}
@@ -1048,11 +1048,11 @@ const WhatsAppQuizDialog = ({
                   value={problem}
                   onChange={(e) => setProblem(e.target.value)}
                   placeholder={getProblemPlaceholder(service, subService)}
-                  rows={3}
+                  rows={2}
                   className={fieldClass("problem")}
                 />
                 {attempted[1] && !valid.problem && (
-                  <p className="text-xs text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
+                  <p className="text-[11px] text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
                 )}
               </div>
             )}
@@ -1061,42 +1061,60 @@ const WhatsAppQuizDialog = ({
         )}
 
         {step === 2 && (
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             <div ref={refs.urgency}>
-              <Label className="mb-2 block">Qual a urgência?</Label>
-              <RadioGroup value={urgency} onValueChange={setUrgency} className={fieldClass("urgency", "space-y-1 rounded-lg p-1")}>
+              <Label className="mb-1.5 block text-xs">Qual a urgência?</Label>
+              <RadioGroup value={urgency} onValueChange={setUrgency} className={fieldClass("urgency", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
                 {URGENCIES.map((u) => (
-                  <Label key={u} className="flex items-center gap-2 cursor-pointer text-sm">
+                  <Label key={u} className="flex items-center gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-muted text-xs">
                     <RadioGroupItem value={u} />
                     {u}
                   </Label>
                 ))}
               </RadioGroup>
               {attempted[2] && !valid.urgency && (
-                <p className="text-xs text-red-600 mt-1">Selecione a urgência.</p>
+                <p className="text-[11px] text-red-600 mt-1">Selecione a urgência.</p>
               )}
             </div>
             <div ref={refs.propertyType}>
-              <Label className="mb-2 block">Tipo de imóvel</Label>
-              <RadioGroup value={propertyType} onValueChange={setPropertyType} className={fieldClass("propertyType", "flex flex-wrap gap-2 rounded-lg p-1")}>
+              <Label className="mb-1.5 block text-xs">Tipo de imóvel</Label>
+              <RadioGroup value={propertyType} onValueChange={setPropertyType} className={fieldClass("propertyType", "flex flex-wrap gap-1.5 rounded-lg p-0.5")}>
                 {PROPERTY_TYPES.map((p) => (
-                  <Label key={p} className="flex items-center gap-2 border border-border rounded-lg px-3 py-1.5 cursor-pointer hover:bg-muted text-sm">
+                  <Label key={p} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-xs">
                     <RadioGroupItem value={p} />
                     {p}
                   </Label>
                 ))}
               </RadioGroup>
               {attempted[2] && !valid.propertyType && (
-                <p className="text-xs text-red-600 mt-1">Escolha o tipo de imóvel.</p>
+                <p className="text-[11px] text-red-600 mt-1">Escolha o tipo de imóvel.</p>
               )}
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <div>
-                <Label className="mb-2 block">Cidade</Label>
+                <Label className="mb-1 block text-xs flex items-center justify-between gap-1">
+                  <span>Cidade</span>
+                  {locationSource && locationSource !== "manual" && (city || customCity) && (
+                    <button
+                      type="button"
+                      className="text-[10px] text-muted-foreground hover:text-foreground underline"
+                      onClick={() => {
+                        setLocationSource("manual");
+                        setCity("");
+                        setCustomCity("");
+                        setNeighborhood("");
+                      }}
+                      title="Desfazer sugestão e digitar manualmente"
+                    >
+                      desfazer ({locationSource === "gps" ? "GPS" : locationSource === "ip" ? "IP" : "página"})
+                    </button>
+                  )}
+                </Label>
                 <Input
                   list="mds-cidades-sugestoes"
                   value={city === "Outra" ? customCity : city}
                   onChange={(e) => {
+                    setLocationSource("manual");
                     const v = e.target.value;
                     if (CITIES.includes(v) && v !== "Outra") {
                       setCity(v);
@@ -1107,24 +1125,27 @@ const WhatsAppQuizDialog = ({
                     }
                   }}
                   placeholder={detectedHint?.city ? `Ex: ${detectedHint.city}` : "Ex: Curitiba, São José dos Pinhais…"}
-                  className={fieldClass("city")}
+                  className={fieldClass("city", "h-9")}
                 />
                 <datalist id="mds-cidades-sugestoes">
+                  {detectedHint?.city && !CITIES.includes(detectedHint.city) && (
+                    <option value={detectedHint.city} />
+                  )}
                   {CITIES.filter((c) => c !== "Outra").map((c) => (
                     <option key={c} value={c} />
                   ))}
                 </datalist>
                 {attempted[2] && !valid.city && (
-                  <p className="text-xs text-red-600 mt-1">Selecione a cidade.</p>
+                  <p className="text-[11px] text-red-600 mt-1">Selecione a cidade.</p>
                 )}
                 {city === "Outra" && customCity.trim().length >= 2 && (
-                  <p className="text-[11px] text-muted-foreground mt-1">
+                  <p className="text-[10px] text-muted-foreground mt-0.5">
                     Fora de Curitiba/RM atendemos via parceiros locais.
                   </p>
                 )}
               </div>
               <div>
-                <Label htmlFor="bairro">Bairro *</Label>
+                <Label htmlFor="bairro" className="text-xs">Bairro *</Label>
                 <Input
                   id="bairro"
                   ref={refs.neighborhood}
@@ -1132,7 +1153,7 @@ const WhatsAppQuizDialog = ({
                   value={neighborhood}
                   onChange={(e) => setNeighborhood(e.target.value)}
                   placeholder={BAIRRO_HINT_BY_SERVICE[service] || "Ex: Batel, Centro…"}
-                  className={fieldClass("neighborhood")}
+                  className={fieldClass("neighborhood", "h-9")}
                 />
                 <datalist id="mds-bairros-sugestoes">
                   {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
@@ -1140,18 +1161,18 @@ const WhatsAppQuizDialog = ({
                   ))}
                 </datalist>
                 {attempted[2] && !valid.neighborhood && (
-                  <p className="text-xs text-red-600 mt-1">Informe seu bairro.</p>
+                  <p className="text-[11px] text-red-600 mt-1">Informe seu bairro.</p>
                 )}
               </div>
             </div>
             <div>
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <Label htmlFor="endereco">Endereço (rua, número, complemento)</Label>
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <Label htmlFor="endereco" className="text-xs">Endereço (rua, número)</Label>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
-                  className="h-8 gap-1.5 text-xs"
+                  className="h-7 gap-1 text-[11px] px-2"
                   disabled={geoLoading}
                   onClick={async () => {
                     setGeoLoading(true);
