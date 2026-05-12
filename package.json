@@ -17,6 +17,8 @@
     "check:redirects": "bunx tsx scripts/validate-redirects.ts",
     "check:bairro-schemas": "bunx tsx scripts/validate-bairro-schemas.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
+    "check:brand-schemas": "bunx tsx scripts/audit-brand-schemas.ts",
+    "test": "bunx vitest run",
     "check:banners": "node scripts/verify-banners.mjs",
     "check:anchors": "node scripts/check-anchors.mjs",
     "gen:sitemap-bairros": "bunx tsx scripts/gen-sitemap-bairros.ts",

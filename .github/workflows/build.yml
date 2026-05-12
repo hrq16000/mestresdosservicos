@@ -31,6 +31,12 @@ jobs:
       - name: TypeScript check
         run: bunx tsc --noEmit
 
+      - name: Unit tests (vitest — Brand/makesOffer/FAQs/silos)
+        run: bun run test
+
+      - name: Auditoria de Brand schema + sitemap-marcas-silos
+        run: bun run check:brand-schemas | tee reports/brand-schemas.txt
+
       - name: Vite build (inclui plugin de prerender SEO)
         run: bun run build
 
