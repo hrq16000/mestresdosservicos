@@ -1711,6 +1711,48 @@ const WhatsAppQuizDialog = ({
 
         {step === 3 && (
           <div className="space-y-2.5">
+            {/* Garantia & Condições — somente para placa de vídeo, TV e som.
+                Define a modalidade ("orçamento sem compromisso" vs "conserto
+                a partir de R$ 300 com garantia de 90 dias") incluída no texto
+                final enviado ao WhatsApp. */}
+            {isWarrantyEligible(service, subService) && (
+              <div className="rounded-lg border border-secondary/40 bg-secondary/10 p-2">
+                <Label className="mb-1 block font-semibold text-foreground text-xs">
+                  Garantia & condições do conserto
+                </Label>
+                <p className="text-[10px] text-muted-foreground leading-tight mb-1.5">
+                  Conserto realizado tem <strong>90 dias de garantia</strong> no serviço; peças trocadas seguem garantia do fabricante. Diagnóstico em bancada e orçamento sem custo se você não autorizar o conserto.
+                </p>
+                <RadioGroup
+                  value={warrantyMode}
+                  onValueChange={(v) => setWarrantyMode(v as "orcamento" | "conserto")}
+                  className="space-y-1"
+                >
+                  <Label className="flex items-start gap-2 cursor-pointer rounded-md border border-border bg-background px-2 py-1.5 hover:border-primary">
+                    <RadioGroupItem value="orcamento" className="mt-0.5" />
+                    <div className="flex-1">
+                      <div className="font-medium text-foreground text-xs leading-tight">
+                        Orçamento sem compromisso
+                      </div>
+                      <div className="text-[10px] text-muted-foreground leading-tight">
+                        Avaliação técnica primeiro. Você só paga se autorizar o conserto.
+                      </div>
+                    </div>
+                  </Label>
+                  <Label className="flex items-start gap-2 cursor-pointer rounded-md border border-border bg-background px-2 py-1.5 hover:border-primary">
+                    <RadioGroupItem value="conserto" className="mt-0.5" />
+                    <div className="flex-1">
+                      <div className="font-medium text-foreground text-xs leading-tight">
+                        Quero o conserto (a partir de R$ 300,00)
+                      </div>
+                      <div className="text-[10px] text-muted-foreground leading-tight">
+                        Já autorizo o reparo após orçamento. Garantia de 90 dias no serviço executado.
+                      </div>
+                    </div>
+                  </Label>
+                </RadioGroup>
+              </div>
+            )}
             {/* Modalidade — só aparece para subserviços de Informática
                 compatíveis com a tabela de pacotes. Para os demais (e para
                 outras categorias) o envio segue silenciosamente como
