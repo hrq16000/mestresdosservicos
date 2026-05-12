@@ -89,9 +89,14 @@ const ServicePageTemplate = ({
     ],
     "offers": {
       "@type": "Offer",
-      "price": "99.99",
       "priceCurrency": "BRL",
-      "description": "A partir de R$ 99,99 por até 30 minutos"
+      "availability": "https://schema.org/InStock",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": "99.99",
+        "priceCurrency": "BRL",
+        "description": "A partir de R$ 99,99 por até 30 minutos"
+      }
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
