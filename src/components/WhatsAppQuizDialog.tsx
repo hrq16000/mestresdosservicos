@@ -864,8 +864,24 @@ const WhatsAppQuizDialog = ({
   const buildMessage = () => {
     const finalCity = city === "Outra" ? customCity.trim() : city;
     const subInfo = subService && subService !== "Outro" ? subService : "";
-    const pkgChosen = INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg);
-    const isWppOnly = informaticaPkg === "orcamento-wpp";
+    // Modalidade Informática só conta se o subserviço estiver realmente mapeado
+    // para a tabela de pacotes (evita envio "silencioso" do default).
+    const showInformaticaPkg =
+      isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService);
+    const pkgChosen = showInformaticaPkg
+      ? INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)
+      : undefined;
+    const isWppOnly = pkgChosen?.id === "orcamento-wpp";
+    const showWarranty = isWarrantyEligible(service, subService);
+    const warrantyLine = showWarranty
+      ? warrantyMode === "conserto"
+        ? "*Modalidade:* Conserto autorizado a partir de R$ 300,00 — com garantia de 90 dias no serviço executado e garantia do fabricante nas peças trocadas."
+        : "*Modalidade:* Orçamento sem compromisso — avaliação técnica primeiro; conserto só com seu aceite (a partir de R$ 300,00, garantia de 90 dias)."
+      : "";
+    const fallbackModality =
+      !pkgChosen && !showWarranty
+        ? "*Modalidade:* Orçamento sem compromisso — valores, prazos e visita técnica alinhados pelo WhatsApp antes de qualquer execução."
+        : "";
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
@@ -876,6 +892,8 @@ const WhatsAppQuizDialog = ({
       pkgChosen
         ? `*Modalidade:* ${pkgChosen.label}${isWppOnly ? " (sem valor pré-fixado — alinhar pelo WhatsApp)" : ""}`
         : "",
+      warrantyLine,
+      fallbackModality,
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
@@ -891,7 +909,7 @@ const WhatsAppQuizDialog = ({
     }
     lines.push(
       "",
-      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}${isInformaticaService(service) && informaticaPkg ? " · " + INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)?.label : ""}): ${getTermsCopy(service, informaticaPkg).body}_`,
+      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}${pkgChosen ? " · " + pkgChosen.label : ""}${showWarranty ? " · " + (warrantyMode === "conserto" ? "Conserto a partir de R$ 300 (garantia 90 dias)" : "Orçamento sem compromisso") : ""}): ${getTermsCopy(service, pkgChosen?.id || "").body}_`,
       `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
     );
     return lines.join("\n");
