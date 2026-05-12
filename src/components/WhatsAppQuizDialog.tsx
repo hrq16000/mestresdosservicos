@@ -771,6 +771,7 @@ const WhatsAppQuizDialog = ({
     setAddress("");
     setAddressConfirmed(false);
     setInformaticaPkg("");
+    setWarrantyMode("orcamento");
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
