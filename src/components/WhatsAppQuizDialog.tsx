@@ -1240,8 +1240,8 @@ const WhatsAppQuizDialog = ({
                   <div className="px-2.5 pb-2.5 pt-1 space-y-2 border-t border-border/60">
                     <div>
                       <Label className="mb-1 block text-[11px]">Urgência</Label>
-                      <RadioGroup value={urgency} onValueChange={setUrgency} className="grid grid-cols-2 gap-1.5">
-                        {URGENCIES.map((u) => (
+                       <RadioGroup value={urgency} onValueChange={setUrgency} className="grid grid-cols-2 gap-1.5">
+                        {getUrgencies().map((u) => (
                           <Label key={u} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
                             <RadioGroupItem value={u} />
                             {u}
@@ -1316,7 +1316,7 @@ const WhatsAppQuizDialog = ({
             <div ref={refs.urgency}>
               <Label className="mb-1.5 block text-xs">Qual a urgência?</Label>
               <RadioGroup value={urgency} onValueChange={setUrgency} className={fieldClass("urgency", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
-                {URGENCIES.map((u) => (
+                {getUrgencies().map((u) => (
                   <Label key={u} className="flex items-center gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-muted text-xs">
                     <RadioGroupItem value={u} />
                     {u}
