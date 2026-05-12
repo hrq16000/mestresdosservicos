@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2 } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2, ChevronDown } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -19,7 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
-import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
+import { trackWhatsApp, trackQuizSubmit, trackQuizFastPath, trackQuizStepSkipped, trackQuizInvalidParams } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
@@ -430,6 +430,10 @@ const WhatsAppQuizDialog = ({
   const [locationSource, setLocationSource] = useState<"ip" | "gps" | "manual" | "page" | null>(null);
   // Sugestões de endereço vindas do reverse geocoding (datalist)
   const [addressSuggestions, setAddressSuggestions] = useState<string[]>([]);
+  // Expander para revisar campos pré-preenchidos (urgência, imóvel, cidade, bairro)
+  // quando o quiz entra em fast-path. Começa fechado para não poluir a etapa 1.
+  const [showFastPathReview, setShowFastPathReview] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -463,6 +467,7 @@ const WhatsAppQuizDialog = ({
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const s = JSON.parse(raw);
+      const hasDraft = !!(s.problem || s.name || s.phone);
       if (s.service && !defaultService) setService(s.service);
       if (s.problem) setProblem(s.problem);
       if (s.urgency) setUrgency(s.urgency);
@@ -473,6 +478,13 @@ const WhatsAppQuizDialog = ({
       if (s.phone) setPhone(s.phone);
       if (s.address) setAddress(s.address);
       if (typeof s.step === "number") setStep(s.step);
+      if (hasDraft && !draftRestored) {
+        setDraftRestored(true);
+        toast.message("Rascunho restaurado", {
+          description: "Continuamos de onde você parou. Use 'Recomeçar' para limpar.",
+          duration: 4000,
+        });
+      }
     } catch {}
     // 3) Tenta IP em background sempre que ainda não houver cidade resolvida
     //    (não trava o quiz se falhar — usuário pode digitar manualmente)
@@ -509,6 +521,68 @@ const WhatsAppQuizDialog = ({
       );
     } catch {}
   }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step]);
+
+  // Auto-save extra: persistir contato/descrição mesmo sem o dialog estar aberto,
+  // para o usuário não perder dados ao trocar de aba/fechar a página acidentalmente.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const handler = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const cur = raw ? JSON.parse(raw) : {};
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ ...cur, problem, name, phone, savedAt: Date.now() })
+        );
+      } catch {}
+    };
+    window.addEventListener("beforeunload", handler);
+    window.addEventListener("pagehide", handler);
+    return () => {
+      window.removeEventListener("beforeunload", handler);
+      window.removeEventListener("pagehide", handler);
+    };
+  }, [problem, name, phone]);
+
+  // Validação de parâmetros vindos da URL/deep link + analytics de fast-path.
+  // Se a query trouxer service/city/bairro inválidos, avisa e cai no fluxo normal.
+  useEffect(() => {
+    if (!open || typeof window === "undefined") return;
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const qService = sp.get("service") || sp.get("servico");
+      const qCity = sp.get("city") || sp.get("cidade");
+      const qBairro = sp.get("bairro") || sp.get("neighborhood");
+      const issues: string[] = [];
+      if (qService && !SERVICES.includes(resolveServiceKey(qService))) {
+        issues.push(`servico inválido: ${qService}`);
+      }
+      if (qCity && !CITIES.includes(qCity)) {
+        issues.push(`cidade inválida: ${qCity}`);
+      }
+      const effCity = (qCity && CITIES.includes(qCity)) ? qCity : (city === "Outra" ? customCity : city);
+      if (qBairro && effCity && BAIRROS_POR_CIDADE[effCity] && !BAIRROS_POR_CIDADE[effCity].includes(qBairro)) {
+        issues.push(`bairro fora de ${effCity}: ${qBairro}`);
+      }
+      if (issues.length > 0) {
+        const reason = issues.join(" | ");
+        trackQuizInvalidParams(reason, { service: qService || undefined, city: qCity || undefined, neighborhood: qBairro || undefined });
+        toast.warning("Link incompleto", {
+          description: "Alguns dados do link não foram reconhecidos. Confira e complete manualmente.",
+          duration: 5000,
+        });
+      }
+    } catch {}
+    if (isFastPath) {
+      trackQuizFastPath({
+        service: inferredService,
+        city: inferredCity,
+        neighborhood: inferredNeighborhood,
+        label: `fast_${(inferredService || "geral").toLowerCase().replace(/\s+/g, "_")}`,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // Quando a cidade muda, recalcula compatibilidade do bairro:
   // se o bairro atual não pertence à nova cidade (ou é "Outra"), limpa.
@@ -596,6 +670,12 @@ const WhatsAppQuizDialog = ({
       if (focusFirstInvalid(["service", "problem"])) return;
       if (isFastPath) {
         // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto
+        trackQuizStepSkipped(1, 3, {
+          service,
+          city: city === "Outra" ? customCity : city,
+          neighborhood,
+          label: "fast_path_skip_step2",
+        });
         setStep(3);
         return;
       }
@@ -1030,6 +1110,96 @@ const WhatsAppQuizDialog = ({
                 />
                 {attempted[1] && !valid.problem && (
                   <p className="text-[11px] text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
+                )}
+              </div>
+            )}
+
+            {/* Expander para revisar/ajustar dados pré-preenchidos no fast-path */}
+            {isFastPath && (
+              <div className="rounded-lg border border-border bg-muted/30">
+                <button
+                  type="button"
+                  onClick={() => setShowFastPathReview((v) => !v)}
+                  className="w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-medium text-foreground"
+                  aria-expanded={showFastPathReview}
+                >
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-secondary" />
+                    Pré-preenchido: <strong>{urgency || "—"}</strong> · <strong>{propertyType || "—"}</strong> · <strong>{city === "Outra" ? customCity : city || "—"}</strong>
+                    {neighborhood ? <> / <strong>{neighborhood}</strong></> : null}
+                  </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform ${showFastPathReview ? "rotate-180" : ""}`}
+                  />
+                </button>
+                {showFastPathReview && (
+                  <div className="px-2.5 pb-2.5 pt-1 space-y-2 border-t border-border/60">
+                    <div>
+                      <Label className="mb-1 block text-[11px]">Urgência</Label>
+                      <RadioGroup value={urgency} onValueChange={setUrgency} className="grid grid-cols-2 gap-1.5">
+                        {URGENCIES.map((u) => (
+                          <Label key={u} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
+                            <RadioGroupItem value={u} />
+                            {u}
+                          </Label>
+                        ))}
+                      </RadioGroup>
+                    </div>
+                    <div>
+                      <Label className="mb-1 block text-[11px]">Tipo de imóvel</Label>
+                      <RadioGroup value={propertyType} onValueChange={setPropertyType} className="flex flex-wrap gap-1.5">
+                        {PROPERTY_TYPES.map((p) => (
+                          <Label key={p} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
+                            <RadioGroupItem value={p} />
+                            {p}
+                          </Label>
+                        ))}
+                      </RadioGroup>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <Label className="mb-1 block text-[11px]">Cidade</Label>
+                        <Input
+                          list="mds-cidades-sugestoes-fp"
+                          value={city === "Outra" ? customCity : city}
+                          onChange={(e) => {
+                            setLocationSource("manual");
+                            const v = e.target.value;
+                            if (CITIES.includes(v) && v !== "Outra") {
+                              setCity(v);
+                              setCustomCity("");
+                            } else {
+                              setCity("Outra");
+                              setCustomCity(v);
+                            }
+                          }}
+                          className="h-8 text-xs"
+                        />
+                        <datalist id="mds-cidades-sugestoes-fp">
+                          {CITIES.filter((c) => c !== "Outra").map((c) => (
+                            <option key={c} value={c} />
+                          ))}
+                        </datalist>
+                      </div>
+                      <div>
+                        <Label className="mb-1 block text-[11px]">Bairro</Label>
+                        <Input
+                          list="mds-bairros-sugestoes-fp"
+                          value={neighborhood}
+                          onChange={(e) => setNeighborhood(e.target.value)}
+                          className="h-8 text-xs"
+                        />
+                        <datalist id="mds-bairros-sugestoes-fp">
+                          {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
+                            <option key={b} value={b} />
+                          ))}
+                        </datalist>
+                      </div>
+                    </div>
+                    <p className="text-[10px] text-muted-foreground">
+                      Ajuste o que estiver diferente. Mudanças aqui pulam direto para o contato.
+                    </p>
+                  </div>
                 )}
               </div>
             )}

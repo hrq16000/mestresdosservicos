@@ -72,6 +72,36 @@ export const trackQuizOpen = (extra: Omit<TrackParams, "event"> = {}) =>
 export const trackQuizSubmit = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "whatsapp_quiz_submit", category: "conversion", ...extra });
 
+/** Quiz fast-path acionado: deep link com serviço + cidade + (bairro|equipamento). */
+export const trackQuizFastPath = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "whatsapp_quiz_fast_path", category: "engagement", ...extra });
+
+/** Etapa pulada (ex.: fast-path pula a etapa 2 de urgência/cidade/bairro). */
+export const trackQuizStepSkipped = (
+  fromStep: number,
+  toStep: number,
+  extra: Omit<TrackParams, "event"> = {},
+) =>
+  trackClick({
+    event: "whatsapp_quiz_step_skipped",
+    category: "engagement",
+    label: `from_${fromStep}_to_${toStep}`,
+    value: toStep,
+    ...extra,
+  });
+
+/** URL trazia params incompletos/ inválidos para o fluxo do quiz. */
+export const trackQuizInvalidParams = (
+  reason: string,
+  extra: Omit<TrackParams, "event"> = {},
+) =>
+  trackClick({
+    event: "whatsapp_quiz_invalid_params",
+    category: "engagement",
+    label: reason.slice(0, 80),
+    ...extra,
+  });
+
 export const trackCommunity = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "community_join_click", category: "conversion", ...extra });
 
