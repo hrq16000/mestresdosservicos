@@ -670,6 +670,12 @@ const WhatsAppQuizDialog = ({
       if (focusFirstInvalid(["service", "problem"])) return;
       if (isFastPath) {
         // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto
+        trackQuizStepSkipped(1, 3, {
+          service,
+          city: city === "Outra" ? customCity : city,
+          neighborhood,
+          label: "fast_path_skip_step2",
+        });
         setStep(3);
         return;
       }
