@@ -1374,6 +1374,39 @@ const WhatsAppQuizDialog = ({
 
         {step === 3 && (
           <div className="space-y-4">
+            {/* Modalidade — só aparece para subserviços de Informática
+                compatíveis com a tabela de pacotes. Para os demais (e para
+                outras categorias) o envio segue silenciosamente como
+                "Orçamento via WhatsApp sem compromisso". */}
+            {isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService) && (
+              <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
+                <Label className="mb-2 block font-semibold text-foreground">
+                  Como prefere prosseguir?
+                </Label>
+                <RadioGroup
+                  value={informaticaPkg}
+                  onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
+                  className="space-y-2"
+                >
+                  {INFORMATICA_PACKAGES.map((p) => (
+                    <Label
+                      key={p.id}
+                      className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-border bg-background p-2 hover:border-primary"
+                    >
+                      <RadioGroupItem value={p.id} className="mt-0.5" />
+                      <div className="flex-1">
+                        <div className="font-medium text-foreground">{p.label}</div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">{p.body}</div>
+                      </div>
+                    </Label>
+                  ))}
+                </RadioGroup>
+                <p className="text-[11px] text-muted-foreground mt-2">
+                  Confirma a modalidade direto com o técnico antes do início — foco em
+                  confiabilidade, sem surpresa.
+                </p>
+              </div>
+            )}
             <div>
               <Label htmlFor="nome">Seu nome</Label>
               <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name")} />
