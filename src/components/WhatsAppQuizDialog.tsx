@@ -1085,7 +1085,7 @@ const WhatsAppQuizDialog = ({
                       setCustomCity(v);
                     }
                   }}
-                  placeholder="Sua cidade"
+                  placeholder={detectedHint?.city ? `Ex: ${detectedHint.city}` : "Ex: Curitiba, São José dos Pinhais…"}
                   className={fieldClass("city")}
                 />
                 <datalist id="mds-cidades-sugestoes">
@@ -1107,11 +1107,17 @@ const WhatsAppQuizDialog = ({
                 <Input
                   id="bairro"
                   ref={refs.neighborhood}
+                  list="mds-bairros-sugestoes"
                   value={neighborhood}
                   onChange={(e) => setNeighborhood(e.target.value)}
-                  placeholder="Ex: Batel, Centro…"
+                  placeholder={BAIRRO_HINT_BY_SERVICE[service] || "Ex: Batel, Centro…"}
                   className={fieldClass("neighborhood")}
                 />
+                <datalist id="mds-bairros-sugestoes">
+                  {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
+                    <option key={b} value={b} />
+                  ))}
+                </datalist>
                 {attempted[2] && !valid.neighborhood && (
                   <p className="text-xs text-red-600 mt-1">Informe seu bairro.</p>
                 )}
