@@ -533,6 +533,20 @@ const WhatsAppQuizDialog = ({
     } catch {}
   }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step]);
 
+  // Quando a cidade muda, recalcula compatibilidade do bairro:
+  // se o bairro atual não pertence à nova cidade (ou é "Outra"), limpa.
+  useEffect(() => {
+    if (!open) return;
+    const effectiveCity = city === "Outra" ? customCity : city;
+    if (!effectiveCity || !neighborhood) return;
+    const list = BAIRROS_POR_CIDADE[effectiveCity];
+    if (!list) return; // cidade sem mapeamento — mantém o que o usuário digitou
+    if (!list.includes(neighborhood)) {
+      setNeighborhood("");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city, customCity, open]);
+
   // refs para focar no primeiro campo pendente
   const refs = {
     service: useRef<HTMLDivElement>(null),
