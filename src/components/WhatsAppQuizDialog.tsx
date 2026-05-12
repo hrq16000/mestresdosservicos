@@ -687,6 +687,36 @@ const WhatsAppQuizDialog = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [city, customCity, open]);
 
+  // Auto-sugere bairro + endereço via GPS assim que o quiz abre.
+  // Dispara apenas se ainda não houver bairro OU endereço preenchidos
+  // e respeita "uma vez por abertura" via autoGeoTriedRef.
+  useEffect(() => {
+    if (!open) {
+      autoGeoTriedRef.current = false;
+      return;
+    }
+    if (autoGeoTriedRef.current) return;
+    if (neighborhood && address) return;
+    autoGeoTriedRef.current = true;
+    // Pequeno delay para o dialog montar o botão antes do clique programático.
+    const t = setTimeout(() => {
+      try {
+        geoBtnRef.current?.click();
+      } catch {}
+    }, 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // Se "Hoje (emergência)" estiver selecionado fora da janela 06h-16h (BR), reseta.
+  useEffect(() => {
+    if (!open) return;
+    if (urgency === "Hoje (emergência)" && !isHojeAvailableBrasilia()) {
+      setUrgency("Nas próximas 24h");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, urgency]);
+
   // refs para focar no primeiro campo pendente
   const refs = {
     service: useRef<HTMLDivElement>(null),
