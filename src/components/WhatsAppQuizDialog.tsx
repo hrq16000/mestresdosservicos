@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2 } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2, ChevronDown } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -19,7 +19,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
-import { trackWhatsApp, trackQuizSubmit } from "@/lib/track";
+import { trackWhatsApp, trackQuizSubmit, trackQuizFastPath, trackQuizStepSkipped, trackQuizInvalidParams } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
