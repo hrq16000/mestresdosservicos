@@ -25,39 +25,16 @@ import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
+import { INFORMATICA_PACKAGES, type InformaticaPackageId } from "@/data/informaticaPackages";
+
+// Re-export para compatibilidade com imports legados.
+export { INFORMATICA_PACKAGES };
+export type { InformaticaPackageId };
 
 // Texto de termos/valores conforme o serviço selecionado.
 // Apenas Reparo Eletrônico Avançado (TVs, MacBook, GPU, etc.) usa
 // a autorização de R$ 300 para diagnóstico técnico + R$ 90 desistência.
 // Demais serviços têm regras próprias (visita técnica, pacote fechado, coleta).
-export const INFORMATICA_PACKAGES = [
-  {
-    id: "orcamento-wpp",
-    label: "Orçamento via WhatsApp sem compromisso",
-    body:
-      "Atendimento direto com o técnico pelo WhatsApp. Você descreve o que precisa, recebe o orçamento e só fecha se concordar — confiabilidade e clareza, sem pressão.",
-  },
-  {
-    id: "avulso",
-    label: "Avulso — R$ 100,00 a cada 30 minutos",
-    body:
-      "Atendimento avulso: visita técnica com cobrança a cada 30 minutos a partir de R$ 100,00. Você só paga o tempo realmente trabalhado.",
-  },
-  {
-    id: "pack2h",
-    label: "Pacote fechado até 2 horas — R$ 299,00",
-    body:
-      "Pacote fechado de até 2 horas por R$ 299,00 (peças não inclusas). Ideal para formatação, configuração de rede, limpeza e manutenção preventiva.",
-  },
-  {
-    id: "coleta",
-    label: "Diagnóstico com coleta e entrega — a partir de R$ 360,00",
-    body:
-      "Coleta do equipamento, diagnóstico em bancada e devolução a partir de R$ 360,00. Inclui laudo técnico; orçamento de reparo é informado antes de qualquer execução.",
-  },
-] as const;
-
-export type InformaticaPackageId = (typeof INFORMATICA_PACKAGES)[number]["id"];
 
 /**
  * Subserviços de Informática compatíveis com a tabela de pacotes (Avulso /

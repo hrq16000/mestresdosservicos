@@ -1,55 +1,78 @@
-## Escopo
+# Plano de execução
 
-Você pediu 10 itens grandes em um único turno (admin de avaliações, moderação, FAQ por bairro, páginas por serviço, validação de imagens reais + ImageObject, FAQPage em SSD/videogame-bairro, sitemap automático + GSC, tracking de eventos, relatórios GA, cache por rota). Implementar tudo de uma vez em uma resposta resultaria em 25+ arquivos novos/editados, alto risco de regressões e difícil revisão. Vou propor uma execução em fases priorizadas.
+Trabalho grande dividido em 6 fases entregáveis. Cada fase é independente e pode ser revisada antes da próxima.
 
-## Fase 1 — Moderação de avaliações (alta prioridade, base para o resto)
+## Fase 1 — Marcas por nicho + páginas de marca
 
-1. **Migration**: garantir colunas em `construction_reviews` (já existem `is_approved`, `is_published`, `is_blocked`, `report_count`) e adicionar índice por `(categoria_slug, bairro_slug, is_approved, is_published)` para cache/listagem.
-2. **Página admin** `/admin/avaliacoes` (`src/pages/admin/AdminReviews.tsx`):
-   - Filtros: status (pendente/aprovado/bloqueado), categoria, bairro, cidade, busca por texto.
-   - Ações: aprovar, despublicar, bloquear, editar texto e rating, excluir.
-   - Paginação 50 por página.
-3. **Schema público**: ajustar geração de `AggregateRating`/`Review` JSON-LD para incluir somente `is_approved=true AND is_published=true AND is_blocked=false`.
-4. Link no menu do `/admin`.
+1. Criar `src/data/brandsByNiche.ts` mapeando cada nicho às marcas reais:
+   - `eletrica`, `hidraulica`, `pintura`, `cftv`, `seguranca`, `marido-aluguel`, `informatica`, `eletronicos`.
+2. Atualizar `LocalBusinessSchema` para aceitar `niche?: NicheKey` e gerar `brand` + `makesOffer` filtrados (mantém DEFAULT_BRANDS como fallback).
+3. Repassar `niche` em `ServicePageTemplate`, `LocationPageTemplate`, `EquipmentPageTemplate`.
+4. Criar template `BrandCityPageTemplate` (autoridade + CTA WhatsApp + Brand schema + LocalBusiness).
+5. Gerar 12 páginas iniciais: Samsung, LG, Brastemp, Consul, Apple, Dell, Intelbras, Hikvision, TP-Link, Bosch, Suvinil, Makita — cada uma em Curitiba e Pinhais (`/marca/<brand>-<cidade>`).
+6. Adicionar rotas e entradas em `sitemap-services.xml` (ou novo `sitemap-marcas.xml`).
 
-## Fase 2 — FAQ por bairro + páginas dedicadas por serviço
+## Fase 2 — Interfonia e Alarmes locais (silos próprios)
 
-1. Adicionar bloco `<FAQBairro>` reutilizável nas páginas de bairro existentes (Curitiba/SJP/videogame), com 5–7 perguntas geradas a partir de `bairroServicos.ts` + `FAQPage` JSON-LD.
-2. Criar rota dinâmica `/servicos/:slug` com detalhes do serviço, áreas atendidas (lista de bairros), links internos para `/servicos/:slug/:bairro`, CTA WhatsApp + quiz contextual.
+1. Criar `/interfonia` e `/alarmes` (hubs nacionais) se ainda não existirem como páginas independentes do CFTV.
+2. Páginas por cidade: `/interfonia-curitiba`, `/interfonia-sao-jose-dos-pinhais`, `/interfonia-pinhais`, `/interfonia-colombo`, `/interfonia-araucaria`, `/interfonia-campo-largo` (e mesmas 6 para `alarmes`).
+3. Internal linking bidirecional: hub nicho ↔ cada cidade ↔ CFTV (relacionado, não pai).
+4. Adicionar ao sitemap.
 
-## Fase 3 — FAQPage + ImageObject
+## Fase 3 — Schemas avançados
 
-1. `TrocaHDSSDConsole.tsx`: emitir `FAQPage` JSON-LD a partir do FAQ já existente.
-2. `ConsertoVideoGameBairro.tsx`: emitir `FAQPage` JSON-LD.
-3. **Validação de imagens reais**: script `scripts/validate-real-images.ts` que percorre páginas de videogame e falha se encontrar src de imagem gerada por IA (lista de prefixos conhecidos / pasta `src/assets/ai-*`). Para cada imagem real da galeria, emitir `ImageObject` com `contentUrl`, `license`, `creditText`, `width`, `height`.
+1. `LocationPageTemplate`: injetar `LocalBusinessSchema` com `niche` agregado, garantindo cobertura para SJP/Pinhais/Colombo/Araucária/Campo Largo (não só capital).
+2. FAQ schema nas seções existentes (`HomeFAQ`, `FAQPageTemplate`, blocos em `ServiceLocationPageTemplate`).
+3. FAQ schema nos bairros nobres: Batel, Ecoville, Água Verde, Alto da Glória, Cabral, Juvevê (3 perguntas mínimo cada, foco em "marca + conserto" e "atendimento emergência").
+4. `Review` individual ao lado do `aggregateRating` em páginas com depoimentos reais (`Testimonials.tsx`).
+5. Bloco "Credenciais por marca" reutilizável em `ServicePageTemplate` quando `niche` tiver marcas.
 
-## Fase 4 — Sitemap automático + GSC ping
+## Fase 4 — FAQ por serviço+cidade (marca + conserto + emergência)
 
-1. Edge function `notify-search-console`:
-   - Lê todos `public/sitemap-*.xml`, regenera `sitemap-index.xml` com `lastmod` atualizado.
-   - Faz ping em `https://www.google.com/ping?sitemap=...` e em `IndexNow` (já existe `INDEXNOW_KEY`).
-2. Cron diário via `pg_cron` + gatilho manual no `/admin/indexacao`.
+1. Gerador `getServiceCityFaqs(service, city)` em `src/data/serviceCityFaqs.ts` retornando 4–6 perguntas dinâmicas:
+   - "Vocês atendem [marca] em [cidade]?"
+   - "Atendimento de emergência 24h em [cidade]?"
+   - "Quanto custa conserto de [marca] em [cidade]?"
+2. Renderizar em `ServiceLocationPageTemplate` + `BairroServicoPage` com FAQPage JSON-LD.
 
-## Fase 5 — Tracking de conversões + relatórios GA
+## Fase 5 — Lazy-load do WhatsAppQuizDialog
 
-1. Helper `src/lib/analytics.ts` com `trackEvent(name, params)` enviando para `gtag` (GA4) e gravando em nova tabela `conversion_events` (event_name, route, bairro, servico, value).
-2. Disparar nos pontos: quiz concluído, clique WhatsApp (todos os entry points), clique em telefone (`tel:`).
-3. Painel `/admin/conversoes`: gráficos por bairro/serviço/dia (recharts), filtros 7/30/90 dias.
+1. Em `GlobalWhatsAppQuizInterceptor` (e qualquer outro consumidor) trocar import direto por `React.lazy` + `Suspense` com fallback null.
+2. Pré-carregar (`import()`) no primeiro `pointerdown`/`focus` em CTA WhatsApp, não no mount inicial.
+3. Manter estado de cidade/bairro fora do componente lazy (já está em hook/`userLocation`), garantindo nada trava se chunk demorar.
 
-## Fase 6 — Cache de avaliações por rota
+## Fase 6 — Validação
 
-1. `src/lib/reviewsCache.ts`: cache em memória + `localStorage` com TTL 10 min, chave `${categoria}:${bairro}`.
-2. Hook `useReviews(categoria, bairro)` substitui chamadas diretas ao Supabase nas páginas de bairro/categoria.
+1. Atualizar `scripts/validate-schemas.ts` para incluir `Brand` e `makesOffer`.
+2. Adicionar testes em `src/test/schemas.test.ts` para:
+   - cada nicho gera marcas filtradas (não duplicadas);
+   - Brand schema válido;
+   - FAQPage por bairro nobre tem ≥3 entries;
+   - LocationPage emite LocalBusiness para todas as 6 cidades.
+3. Rodar `bunx tsx scripts/validate-schemas.ts` + `bunx vitest run`.
+4. Spot-check no Google Rich Results Test em 3 URLs (relatório textual no final).
+
+## Bug colateral observado
+
+Runtime error "Failed to fetch dynamically imported module HomeFAQ.tsx" — vou abrir o arquivo na Fase 3 (FAQ schema) e corrigir junto.
 
 ## Detalhes técnicos
 
-- Nenhuma alteração em `src/integrations/supabase/{client,types}.ts`.
-- Migrations separadas por fase para facilitar rollback.
-- RLS: `conversion_events` insert público (validação de tamanho), select admin-only.
-- Todas as novas funções SECURITY DEFINER seguem o padrão já corrigido (revoke public + check `has_role`).
+- Todas as marcas como `Brand` schema com `name` + `url` (link interno para `/marca/<brand>-<cidade>` quando existir).
+- `BrandCityPageTemplate` reutiliza `LocalBusinessSchema` passando `brands={[brand]}` para focar autoridade na marca daquela página.
+- `LocationPageTemplate` recebe novo prop opcional `niches?: NicheKey[]` para concatenar marcas de múltiplos nichos no LocalBusiness daquela cidade.
+- Lazy quiz: `const WhatsAppQuizDialog = lazy(() => import("@/components/WhatsAppQuizDialog"))`; warmup via `onPointerEnter` no botão flutuante.
+- Sem mudanças em `supabase/integrations` ou business logic — só presentation/SEO.
 
-## Pergunta antes de começar
+## Entregáveis por fase
 
-Vou executar **Fase 1 agora** (admin de avaliações + moderação no schema), já que é pré-requisito para o resto e cabe num turno seguro. Quando você aprovar e validar, sigo para Fase 2 e assim por diante.
+| Fase | Arquivos novos (aprox.) | Arquivos editados (aprox.) |
+|------|-------------------------|----------------------------|
+| 1    | 3 + 24 páginas marca    | 4                          |
+| 2    | 14 páginas              | 3 (rotas, sitemap, CFTV)   |
+| 3    | 1 (faqs bairros)        | 6                          |
+| 4    | 1 (gerador)             | 2                          |
+| 5    | 0                       | 2                          |
+| 6    | 0                       | 2 (testes/scripts)         |
 
-Confirma que posso começar pela Fase 1?
+Confirma para eu iniciar pela Fase 1, ou prefere outra ordem / escopo reduzido?

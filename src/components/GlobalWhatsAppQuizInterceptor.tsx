@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
+import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
 import { detectByIP, getUserLocation } from "@/lib/userLocation";
 import { logLocationConsent } from "@/lib/locationConsent";

@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { ALL_BRANDS, BRANDS_BY_NICHE, getBrandsForNiches, type NicheKey } from "@/data/brandsByNiche";
 
 interface Props {
   name: string;
@@ -8,42 +9,31 @@ interface Props {
   url: string;
   service?: string;
   brands?: string[];
+  /** Filtra marcas pelo nicho (ex: "cftv"). Ignorado se `brands` for passado. */
+  niche?: NicheKey;
+  /** Combina marcas de vários nichos (ex: página de cidade que cobre múltiplos serviços). */
+  niches?: NicheKey[];
 }
 
-/**
- * Curated list of brands serviced across all niches.
- * Used to reinforce E-E-A-T and brand-name search relevance.
- */
-const DEFAULT_BRANDS = [
-  // Eletrodomésticos / Linha branca
-  "Brastemp", "Consul", "Electrolux", "Samsung", "LG", "Panasonic", "Midea", "Philco",
-  // TV / Eletrônicos
-  "Sony", "Philips", "TCL", "AOC", "Hisense", "Toshiba",
-  // Climatização
-  "Springer", "Carrier", "Fujitsu", "Daikin", "Gree", "Elgin",
-  // Informática
-  "Dell", "Lenovo", "HP", "Acer", "Apple", "Asus", "Kingston", "Crucial",
-  // Redes / CFTV / Segurança
-  "Intelbras", "Hikvision", "Dahua", "Giga Security", "Vivotek", "TP-Link", "HDL",
-  // Hidráulica
-  "Deca", "Docol", "Roca", "Lorenzetti", "Bosch", "Rinnai",
-  // Elétrica
-  "Schneider", "Siemens", "WEG",
-  // Pintura
-  "Suvinil", "Coral", "Sherwin-Williams", "Eucatex",
-  // Ferramentas
-  "Makita", "DeWalt", "Black+Decker", "Milwaukee",
-];
+/** Lista padrão (todas as marcas atendidas em todos os nichos) — fallback. */
+const DEFAULT_BRANDS = ALL_BRANDS;
 
 /**
  * Injects LocalBusiness + Service JSON-LD for local SEO ranking.
  */
-const LocalBusinessSchema = ({ name, description, city, neighborhood, url, service, brands }: Props) => {
+const LocalBusinessSchema = ({ name, description, city, neighborhood, url, service, brands, niche, niches }: Props) => {
   const areaServed = neighborhood
     ? `${neighborhood}, ${city}, PR`
     : `${city}, PR`;
 
-  const brandList = (brands && brands.length > 0 ? brands : DEFAULT_BRANDS).map((b) => ({
+  const resolvedBrands = (() => {
+    if (brands && brands.length > 0) return brands;
+    if (niches && niches.length > 0) return getBrandsForNiches(niches);
+    if (niche) return BRANDS_BY_NICHE[niche] || DEFAULT_BRANDS;
+    return DEFAULT_BRANDS;
+  })();
+
+  const brandList = resolvedBrands.map((b) => ({
     "@type": "Brand",
     name: b,
   }));

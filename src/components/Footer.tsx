@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
 import logo from "@/assets/logo.jpg";
-import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
+import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackCommunity } from "@/lib/track";
 
 const Footer = () => {

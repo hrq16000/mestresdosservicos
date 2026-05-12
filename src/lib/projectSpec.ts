@@ -1,7 +1,7 @@
 // Gera um documento Markdown com todas as regras operacionais do projeto:
 // quiz, botões WhatsApp, termos, valores e auto-detecção de cidade.
 // Pode ser baixado pelo /admin para reutilizar em outros projetos com a mesma régua.
-import { INFORMATICA_PACKAGES } from "@/components/WhatsAppQuizDialog";
+import { INFORMATICA_PACKAGES } from "@/data/informaticaPackages";
 import { CAPITAIS_POR_REGIAO, type CapitalBR } from "@/data/capitaisBrasil";
 
 const NL = "\n";

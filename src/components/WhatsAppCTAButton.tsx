@@ -2,7 +2,7 @@ import { useState, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import WhatsAppQuizDialog from "./WhatsAppQuizDialog";
+import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { cn } from "@/lib/utils";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
 
