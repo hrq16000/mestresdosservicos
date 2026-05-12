@@ -58,6 +58,65 @@ export const INFORMATICA_PACKAGES = [
 
 export type InformaticaPackageId = (typeof INFORMATICA_PACKAGES)[number]["id"];
 
+/**
+ * Subserviços de Informática compatíveis com a tabela de pacotes (Avulso /
+ * Pacote 2h / Diagnóstico com coleta). Para os demais (Recuperação de arquivos,
+ * Manutenção de notebook, Limpeza de vírus, Outro etc.) os valores variam
+ * caso a caso — então o bloco de modalidade fica oculto e a solicitação segue
+ * automaticamente como "Orçamento via WhatsApp sem compromisso".
+ */
+export const INFORMATICA_PACK_COMPATIBLE_SUBS = new Set<string>([
+  "Formatação e otimização",
+  "Upgrade (RAM / SSD)",
+  "Configuração de rede Wi-Fi",
+  "Instalação de programas",
+  "Suporte técnico (presencial / remoto)",
+]);
+
+/**
+ * Placeholder contextual para o textarea "Descreva o que precisa".
+ * Primeiro tenta casar pelo subserviço escolhido; depois pelo serviço/categoria;
+ * por fim cai no genérico.
+ */
+const PROBLEM_PLACEHOLDERS_BY_SUB: Record<string, string> = {
+  "Formatação e otimização": "Ex: PC travando, quero formatar mantendo arquivos, instalar Windows + Office...",
+  "Limpeza / Remoção de vírus": "Ex: notebook com pop-ups, lentidão, navegador abrindo sites estranhos...",
+  "Upgrade (RAM / SSD)": "Ex: notebook Dell i5, quero trocar HD por SSD 480GB e ir para 16GB de RAM...",
+  "Manutenção de notebook": "Ex: notebook esquentando, ventoinha barulhenta, quero limpeza e troca de pasta térmica...",
+  "Configuração de rede Wi-Fi": "Ex: Wi-Fi cai no quarto, quero repetidor / mesh, configurar roteador novo...",
+  "Recuperação de arquivos / dados": "Ex: HD externo parou de ser reconhecido, preciso recuperar fotos / documentos...",
+  "Instalação de programas": "Ex: instalar pacote Office, antivírus, sistema de gestão, impressora em rede...",
+  "Suporte técnico (presencial / remoto)": "Ex: e-mail não envia, impressora não imprime, configurar backup na nuvem...",
+  // Elétrica
+  "Tomada / Interruptor": "Ex: tomada da cozinha não funciona, quero trocar interruptor simples por paralelo...",
+  "Disjuntor / Quadro de luz": "Ex: disjuntor desarma toda hora, quero revisar o quadro e identificar o circuito...",
+  "Iluminação / Lustre": "Ex: instalar lustre na sala (pé-direito 3m), trocar plafons por LED...",
+  // Hidráulica
+  "Vazamento": "Ex: vazamento embaixo da pia, mancha úmida na parede do banheiro...",
+  "Desentupimento (pia / ralo / vaso)": "Ex: pia da cozinha entupida, ralo do box devolvendo água...",
+  // CFTV
+  "Instalação de câmera nova": "Ex: 4 câmeras na fachada da casa, gravação 30 dias, acesso pelo celular...",
+  // Assistência
+  "Geladeira": "Ex: Brastemp Frost Free não gela embaixo, congelador funcionando normal...",
+  "Máquina de lavar": "Ex: Electrolux 11kg não centrifuga, faz barulho na agitação...",
+  "TV": "Ex: Samsung 50' liga mas tela escura, som normal — barras coloridas...",
+};
+const PROBLEM_PLACEHOLDERS_BY_SERVICE: Record<string, string> = {
+  "TI / Informática": "Ex: notebook lento, Wi-Fi caindo, formatar PC, recuperar arquivos...",
+  "Elétrica": "Ex: disjuntor desarma, tomada sem energia, instalar chuveiro 220V...",
+  "Hidráulica": "Ex: vazamento na pia, vaso entupido, trocar registro do banheiro...",
+  "Pintura": "Ex: pintar 2 quartos (≈30m²) cor clara, com massa corrida e textura...",
+  "Marido de Aluguel": "Ex: instalar suporte de TV, montar prateleira, trocar puxadores...",
+  "Montagem de Móveis": "Ex: guarda-roupa 6 portas Madesa, cama box queen, rack de TV...",
+  "CFTV / Câmeras": "Ex: 4 câmeras na fachada, gravação 30 dias, acesso pelo celular...",
+  "Assistência Técnica (eletrodomésticos)": "Ex: geladeira não gela, máquina de lavar não centrifuga, microondas sem aquecer...",
+  "Reparo MacBook / iPhone / Placa de Vídeo": "Ex: MacBook Pro 2019 não liga, iPhone 12 com tela trincada, RTX 3060 com artefatos...",
+};
+const getProblemPlaceholder = (service: string, sub: string) =>
+  PROBLEM_PLACEHOLDERS_BY_SUB[sub] ||
+  PROBLEM_PLACEHOLDERS_BY_SERVICE[service] ||
+  "Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas...";
+
 const isInformaticaService = (service: string) => {
   const s = (service || "").toLowerCase();
   return s.includes("ti ") || s.startsWith("ti") || s.includes("informática") || s.includes("informatica") || s.includes("computador") || s.includes("rede");
@@ -933,7 +992,7 @@ const WhatsAppQuizDialog = ({
                   ref={refs.problem}
                   value={problem}
                   onChange={(e) => setProblem(e.target.value)}
-                  placeholder="Ex: tomada da cozinha não funciona, pia entupida, montar guarda-roupa de 6 portas..."
+                  placeholder={getProblemPlaceholder(service, subService)}
                   rows={3}
                   className={fieldClass("problem")}
                 />
@@ -943,59 +1002,6 @@ const WhatsAppQuizDialog = ({
               </div>
             )}
 
-            {/* Modalidade — disponível para todos os serviços. "Orçamento via WhatsApp"
-                vem pré-selecionado; pacotes com R$ aparecem só para Informática. */}
-            {isInformaticaService(service) ? (
-              <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
-                <Label className="mb-2 block font-semibold text-foreground">
-                  Como prefere prosseguir?
-                </Label>
-                <RadioGroup
-                  value={informaticaPkg}
-                  onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
-                  className="space-y-2"
-                >
-                  {INFORMATICA_PACKAGES.map((p) => (
-                    <Label
-                      key={p.id}
-                      className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-border bg-background p-2 hover:border-primary"
-                    >
-                      <RadioGroupItem value={p.id} className="mt-0.5" />
-                      <div className="flex-1">
-                        <div className="font-medium text-foreground">{p.label}</div>
-                        <div className="text-[11px] text-muted-foreground mt-0.5">{p.body}</div>
-                      </div>
-                    </Label>
-                  ))}
-                </RadioGroup>
-                <p className="text-[11px] text-muted-foreground mt-2">
-                  Você confirma a modalidade direto com o técnico antes do início — foco em
-                  confiabilidade, sem surpresa.
-                </p>
-              </div>
-            ) : (
-              service && (
-                <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
-                  <Label className="mb-2 block font-semibold text-foreground">
-                    Como prefere prosseguir?
-                  </Label>
-                  <div className="flex items-start gap-2 text-sm rounded-md border border-primary bg-background p-2">
-                    <span className="mt-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full border border-primary">
-                      <span className="h-2 w-2 rounded-full bg-primary" />
-                    </span>
-                    <div className="flex-1">
-                      <div className="font-medium text-foreground">
-                        Orçamento via WhatsApp sem compromisso
-                      </div>
-                      <div className="text-[11px] text-muted-foreground mt-0.5">
-                        Atendimento direto com o técnico. Você descreve, recebe o orçamento e
-                        decide com calma — confiabilidade primeiro.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )
-            )}
           </div>
         )}
 
@@ -1368,6 +1374,39 @@ const WhatsAppQuizDialog = ({
 
         {step === 3 && (
           <div className="space-y-4">
+            {/* Modalidade — só aparece para subserviços de Informática
+                compatíveis com a tabela de pacotes. Para os demais (e para
+                outras categorias) o envio segue silenciosamente como
+                "Orçamento via WhatsApp sem compromisso". */}
+            {isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService) && (
+              <div className="rounded-lg border border-primary/30 bg-primary/5 p-3">
+                <Label className="mb-2 block font-semibold text-foreground">
+                  Como prefere prosseguir?
+                </Label>
+                <RadioGroup
+                  value={informaticaPkg}
+                  onValueChange={(v) => setInformaticaPkg(v as InformaticaPackageId)}
+                  className="space-y-2"
+                >
+                  {INFORMATICA_PACKAGES.map((p) => (
+                    <Label
+                      key={p.id}
+                      className="flex items-start gap-2 cursor-pointer text-sm rounded-md border border-border bg-background p-2 hover:border-primary"
+                    >
+                      <RadioGroupItem value={p.id} className="mt-0.5" />
+                      <div className="flex-1">
+                        <div className="font-medium text-foreground">{p.label}</div>
+                        <div className="text-[11px] text-muted-foreground mt-0.5">{p.body}</div>
+                      </div>
+                    </Label>
+                  ))}
+                </RadioGroup>
+                <p className="text-[11px] text-muted-foreground mt-2">
+                  Confirma a modalidade direto com o técnico antes do início — foco em
+                  confiabilidade, sem surpresa.
+                </p>
+              </div>
+            )}
             <div>
               <Label htmlFor="nome">Seu nome</Label>
               <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name")} />
