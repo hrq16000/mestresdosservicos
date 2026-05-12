@@ -19,12 +19,20 @@ const TAGS = [
 
 const FAVICONS = ["/favicon.ico", "/favicon-32.png", "/favicon-16.png", "/apple-touch-icon.png", "/logo.jpg", "/og-image.jpg"];
 
+const ORIGINS = {
+  apex: "https://mestredosservicos.com.br",
+  www: "https://www.mestredosservicos.com.br",
+} as const;
+type OriginKey = keyof typeof ORIGINS;
+
 interface RouteRow {
   path: string;
   status: "ok" | "warn" | "error" | "loading";
   meta: Record<string, string>;
   context: ReturnType<typeof detectRouteContext>;
   message?: string;
+  /** Meta paralela buscada de apex e www, para comparação lado a lado. */
+  origins?: Partial<Record<OriginKey, { meta: Record<string, string>; error?: string }>>;
 }
 
 function parseMeta(html: string): Record<string, string> {
@@ -37,7 +45,17 @@ function parseMeta(html: string): Record<string, string> {
   return out;
 }
 
-async function loadRoute(path: string): Promise<RouteRow> {
+async function loadOrigin(origin: string, path: string) {
+  try {
+    const res = await fetch(`${origin}${path}`, { headers: { Accept: "text/html" }, mode: "cors" });
+    const text = await res.text();
+    return { meta: parseMeta(text) };
+  } catch (e) {
+    return { meta: {}, error: String(e) };
+  }
+}
+
+async function loadRoute(path: string, includeOrigins: boolean): Promise<RouteRow> {
   const context = detectRouteContext(path);
   try {
     const res = await fetch(path === "/" ? "/" : path, { headers: { Accept: "text/html" } });
@@ -45,12 +63,21 @@ async function loadRoute(path: string): Promise<RouteRow> {
     const meta = parseMeta(text);
     const expectedOg = `${SITE}/og-image.jpg`;
     const ok = meta["og:image"] === expectedOg && meta["twitter:image"] === expectedOg;
+    let origins: RouteRow["origins"] | undefined;
+    if (includeOrigins) {
+      const [apex, www] = await Promise.all([
+        loadOrigin(ORIGINS.apex, path),
+        loadOrigin(ORIGINS.www, path),
+      ]);
+      origins = { apex, www };
+    }
     return {
       path,
       status: ok ? "ok" : "warn",
       meta,
       context,
       message: ok ? undefined : `og:image=${meta["og:image"] || "—"} | twitter:image=${meta["twitter:image"] || "—"}`,
+      origins,
     };
   } catch (e) {
     return { path, status: "error", meta: {}, context, message: String(e) };
@@ -63,11 +90,48 @@ export default function SocialDebug() {
   const [rows, setRows] = useState<RouteRow[]>([]);
   const [loading, setLoading] = useState(false);
   const [limit, setLimit] = useState(20);
+  const [compareOrigins, setCompareOrigins] = useState(false);
+  // Filtros estruturados por contexto detectado (serviço/cidade/bairro/equipamento).
+  const [fService, setFService] = useState("");
+  const [fCity, setFCity] = useState("");
+  const [fNeighborhood, setFNeighborhood] = useState("");
+  const [fEquipment, setFEquipment] = useState("");
 
-  const filtered = useMemo(
-    () => allRoutes.filter((r) => r.toLowerCase().includes(filter.toLowerCase())).slice(0, limit),
-    [allRoutes, filter, limit],
-  );
+  // Indexa contexto por rota uma única vez.
+  const contextByRoute = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof detectRouteContext>>();
+    for (const p of allRoutes) map.set(p, detectRouteContext(p));
+    return map;
+  }, [allRoutes]);
+
+  const facets = useMemo(() => {
+    const services = new Set<string>();
+    const cities = new Set<string>();
+    const neighborhoods = new Set<string>();
+    const equipments = new Set<string>();
+    for (const ctx of contextByRoute.values()) {
+      if (ctx.service) services.add(ctx.service);
+      if (ctx.city) cities.add(ctx.city);
+      if (ctx.neighborhood) neighborhoods.add(ctx.neighborhood);
+      if (ctx.subService) equipments.add(ctx.subService);
+    }
+    const sort = (s: Set<string>) => [...s].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    return { services: sort(services), cities: sort(cities), neighborhoods: sort(neighborhoods), equipments: sort(equipments) };
+  }, [contextByRoute]);
+
+  const filtered = useMemo(() => {
+    return allRoutes
+      .filter((r) => r.toLowerCase().includes(filter.toLowerCase()))
+      .filter((r) => {
+        const ctx = contextByRoute.get(r) || {};
+        if (fService && ctx.service !== fService) return false;
+        if (fCity && ctx.city !== fCity) return false;
+        if (fNeighborhood && ctx.neighborhood !== fNeighborhood) return false;
+        if (fEquipment && ctx.subService !== fEquipment) return false;
+        return true;
+      })
+      .slice(0, limit);
+  }, [allRoutes, filter, limit, fService, fCity, fNeighborhood, fEquipment, contextByRoute]);
 
   async function run() {
     setLoading(true);
@@ -75,7 +139,7 @@ export default function SocialDebug() {
     const results: RouteRow[] = [];
     for (const p of filtered) {
       // eslint-disable-next-line no-await-in-loop
-      results.push(await loadRoute(p));
+      results.push(await loadRoute(p, compareOrigins));
       setRows([...results, ...filtered.slice(results.length).map((pp) => ({
         path: pp, status: "loading" as const, meta: {}, context: detectRouteContext(pp),
       }))]);
@@ -136,6 +200,41 @@ export default function SocialDebug() {
             <Button variant="outline" onClick={exportJson} disabled={!rows.length}>
               Exportar JSON
             </Button>
+            <label className="flex items-center gap-1.5 text-xs ml-2">
+              <input
+                type="checkbox"
+                checked={compareOrigins}
+                onChange={(e) => setCompareOrigins(e.target.checked)}
+              />
+              Comparar apex × www
+            </label>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+            <select className="text-xs border rounded px-2 py-1.5 bg-background" value={fService} onChange={(e) => setFService(e.target.value)}>
+              <option value="">Serviço (todos)</option>
+              {facets.services.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+            <select className="text-xs border rounded px-2 py-1.5 bg-background" value={fCity} onChange={(e) => setFCity(e.target.value)}>
+              <option value="">Cidade (todas)</option>
+              {facets.cities.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+            <select className="text-xs border rounded px-2 py-1.5 bg-background" value={fNeighborhood} onChange={(e) => setFNeighborhood(e.target.value)}>
+              <option value="">Bairro (todos)</option>
+              {facets.neighborhoods.map((b) => <option key={b} value={b}>{b}</option>)}
+            </select>
+            <select className="text-xs border rounded px-2 py-1.5 bg-background" value={fEquipment} onChange={(e) => setFEquipment(e.target.value)}>
+              <option value="">Equipamento (todos)</option>
+              {facets.equipments.map((eq) => <option key={eq} value={eq}>{eq}</option>)}
+            </select>
+            {(fService || fCity || fNeighborhood || fEquipment) && (
+              <button
+                type="button"
+                onClick={() => { setFService(""); setFCity(""); setFNeighborhood(""); setFEquipment(""); }}
+                className="text-xs text-muted-foreground underline col-span-2 md:col-span-4 text-left"
+              >
+                Limpar filtros de contexto
+              </button>
+            )}
           </div>
           {rows.length > 0 && (
             <div className="text-sm text-muted-foreground">
@@ -204,6 +303,46 @@ export default function SocialDebug() {
                   className="mt-2 max-w-md w-full rounded border"
                   loading="lazy"
                 />
+              )}
+              {r.origins && (
+                <div className="mt-3 grid md:grid-cols-2 gap-3 text-[11px]">
+                  {(["apex", "www"] as OriginKey[]).map((o) => {
+                    const data = r.origins?.[o];
+                    return (
+                      <div key={o} className="border rounded p-2 bg-muted/30">
+                        <div className="font-mono mb-1 flex items-center gap-1.5">
+                          <strong>{o}</strong>
+                          <span className="text-muted-foreground">{ORIGINS[o]}</span>
+                        </div>
+                        {data?.error ? (
+                          <p className="text-red-600 break-all">{data.error} (CORS pode bloquear no preview)</p>
+                        ) : (
+                          <div className="grid gap-1">
+                            {TAGS.map((t) => (
+                              <div key={t} className="flex gap-2">
+                                <code className="text-muted-foreground min-w-[140px]">{t}</code>
+                                <span className="break-all">{data?.meta[t] || "—"}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                  {(() => {
+                    const a = r.origins?.apex?.meta || {};
+                    const w = r.origins?.www?.meta || {};
+                    const diffs = TAGS.filter((t) => (a[t] || "") !== (w[t] || ""));
+                    if (diffs.length === 0) return (
+                      <p className="md:col-span-2 text-emerald-700 dark:text-emerald-400">apex e www idênticos.</p>
+                    );
+                    return (
+                      <p className="md:col-span-2 text-yellow-700 dark:text-yellow-400">
+                        Divergências: {diffs.join(", ")}
+                      </p>
+                    );
+                  })()}
+                </div>
               )}
               {r.message && <p className="text-xs text-muted-foreground">{r.message}</p>}
             </Card>

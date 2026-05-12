@@ -85,6 +85,35 @@ jobs:
           path: reports/
           retention-days: 14
 
+      - name: Publicar links dos relatórios no Job Summary
+        if: always()
+        run: |
+          {
+            echo "## 📊 Relatórios SEO/Sociais"
+            echo ""
+            echo "Baixe o artifact **seo-validation-reports** acima e abra os arquivos abaixo:"
+            echo ""
+            for f in social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt; do
+              if [ -f "reports/$f" ]; then
+                size=$(stat -c%s "reports/$f" 2>/dev/null || echo "?")
+                echo "- \`reports/$f\` (${size} bytes)"
+              fi
+            done
+            echo ""
+            if [ -f reports/redirects.txt ]; then
+              echo "### 🔁 redirects.txt (resumo)"
+              echo '```'
+              tail -n 30 reports/redirects.txt
+              echo '```'
+            fi
+            if [ -f reports/social-report.json ]; then
+              echo "### 🖼️ social-report.json (sumário)"
+              echo '```json'
+              node -e "const j=require('./reports/social-report.json');console.log(JSON.stringify(j.summary,null,2))" 2>/dev/null || true
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
   lighthouse-mobile:
     name: Lighthouse mobile (320/375/414)
     needs: build

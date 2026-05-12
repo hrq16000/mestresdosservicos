@@ -10,6 +10,7 @@ import { detectRouteContext } from "../src/lib/routeContext";
 
 const DIST = path.resolve("dist");
 const REPORTS = path.resolve("reports");
+const OG_THUMBS_DIR = path.join(REPORTS, "og-thumbs");
 const EXPECTED_OG = `${SITE}/og-image.jpg`;
 
 const TAGS = ["og:title","og:description","og:image","og:image:url","og:image:secure_url","og:url","twitter:card","twitter:image"] as const;
@@ -34,12 +35,41 @@ async function fileExists(rel: string) {
 }
 
 await fs.mkdir(REPORTS, { recursive: true });
+await fs.mkdir(OG_THUMBS_DIR, { recursive: true });
 const rows = [] as Array<{
   path: string; status: "ok"|"warn"|"missing";
   meta: Record<string,string>;
   context: ReturnType<typeof detectRouteContext>;
   favicons: { href: string; ok: boolean }[];
+  ogScreenshot?: string;
 }>;
+
+/** Baixa o og:image localmente para reports/og-thumbs/<hash>.jpg, garantindo
+ *  que a prévia continue navegável mesmo sem rede ao abrir o relatório. */
+async function captureOgThumb(ogUrl: string | undefined): Promise<string | undefined> {
+  if (!ogUrl) return undefined;
+  try {
+    let buf: Buffer | undefined;
+    if (ogUrl.startsWith("http")) {
+      const res = await fetch(ogUrl);
+      if (!res.ok) return undefined;
+      buf = Buffer.from(await res.arrayBuffer());
+    } else {
+      const localPath = path.join(DIST, ogUrl.replace(/^\//, ""));
+      try { buf = await fs.readFile(localPath); } catch { return undefined; }
+    }
+    if (!buf) return undefined;
+    const ext = (ogUrl.match(/\.(png|jpe?g|webp|gif|svg)(\?.*)?$/i)?.[1] || "jpg").toLowerCase();
+    // hash simples baseado na URL para deduplicar
+    let h = 0;
+    for (let i = 0; i < ogUrl.length; i++) h = (h * 31 + ogUrl.charCodeAt(i)) | 0;
+    const name = `og-${(h >>> 0).toString(16)}.${ext === "jpeg" ? "jpg" : ext}`;
+    await fs.writeFile(path.join(OG_THUMBS_DIR, name), buf);
+    return `og-thumbs/${name}`;
+  } catch {
+    return undefined;
+  }
+}
 
 for (const route of PRERENDER_ROUTES) {
   let html = "";
@@ -51,7 +81,8 @@ for (const route of PRERENDER_ROUTES) {
   const meta = parseMeta(html);
   const ok = meta["og:image"] === EXPECTED_OG && meta["twitter:image"] === EXPECTED_OG;
   const favicons = await Promise.all(FAVICON_FILES.map(async (f) => ({ href: f, ok: await fileExists(f) })));
-  rows.push({ path: route.path, status: ok ? "ok" : "warn", meta, context: detectRouteContext(route.path), favicons });
+  const ogScreenshot = await captureOgThumb(meta["og:image"]);
+  rows.push({ path: route.path, status: ok ? "ok" : "warn", meta, context: detectRouteContext(route.path), favicons, ogScreenshot });
 }
 
 const summary = {
@@ -74,7 +105,10 @@ const tableRows = rows.map((r) => {
   ].filter(Boolean).join("<br>") || "—";
   const og = r.meta["og:image"] || "—";
   const tw = r.meta["twitter:image"] || "—";
-  const img = r.meta["og:image"] ? `<img class="thumb" src="${r.meta["og:image"]}" alt="">` : "—";
+  const thumbSrc = r.ogScreenshot || r.meta["og:image"];
+  const img = thumbSrc
+    ? `<a href="${thumbSrc}" target="_blank" rel="noreferrer"><img class="thumb" src="${thumbSrc}" alt="og preview" loading="lazy"></a>`
+    : "—";
   return `<tr class="${r.status}"><td><code>${r.path}</code></td><td>${r.status}</td><td>${ctx}</td><td><code>${og}</code></td><td><code>${tw}</code></td><td>${img}</td></tr>`;
 }).join("");
 
