@@ -496,6 +496,14 @@ const WhatsAppQuizDialog = ({
   const [gpsStreet, setGpsStreet] = useState("");
   const [houseNumber, setHouseNumber] = useState("");
   const [needsHouseNumber, setNeedsHouseNumber] = useState(false);
+  // Complemento opcional do endereço (apto, bloco, sala, ponto de referência).
+  // Aparece quando há nº/endereço preenchido. Vai para a mensagem do WhatsApp.
+  const [complemento, setComplemento] = useState("");
+  // Coleta/entrega para categorias com bancada (TV, Som, Placa).
+  // "" = não escolheu · "levar" = cliente leva à oficina · "coletar" = pedir coleta agendada
+  const [pickupMode, setPickupMode] = useState<"" | "levar" | "coletar">("");
+  // Sugestões de bairro pós-GPS para correção rápida (3-6 vizinhos da cidade).
+  const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   // Pacote pré-selecionado para serviços de Informática.
   // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
   // sem pressão de preço).
