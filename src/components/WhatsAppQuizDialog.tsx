@@ -1562,6 +1562,14 @@ const WhatsAppQuizDialog = ({
                       }
                       if (detectedNeighborhood) setNeighborhood(detectedNeighborhood);
                       if (fullAddr) setAddress(fullAddr);
+                      // Sugere até 6 bairros próximos da cidade detectada para
+                      // o usuário corrigir rapidamente caso o bairro do GPS esteja errado.
+                      const cityKey = CITIES.includes(detectedCity) ? detectedCity : (city === "Outra" ? customCity : city);
+                      const list = BAIRROS_POR_CIDADE[cityKey] || [];
+                      const suggested = list
+                        .filter((b) => b !== detectedNeighborhood)
+                        .slice(0, 6);
+                      setBairroSuggestions(suggested);
                       const suggestions = [
                         fullAddr,
                         street,
