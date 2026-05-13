@@ -110,15 +110,14 @@ const Precos = () => {
                     </ul>
                     <div className="mt-auto">
                       <WhatsAppCTAButton
-                        service="orcamento-precos"
+                        defaultService="orcamento-precos"
                         equipmentType="geral"
                         placement="mid"
-                        variant={t.highlight ? "default" : "outline"}
+                        variant={t.highlight ? "whatsapp" : "outline"}
+                        label="Pedir orçamento"
                         className="w-full gap-2"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        Pedir orçamento
-                      </WhatsAppCTAButton>
+                        fullWidth
+                      />
                     </div>
                   </CardContent>
                 </Card>
