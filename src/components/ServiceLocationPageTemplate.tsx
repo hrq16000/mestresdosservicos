@@ -104,7 +104,7 @@ const ServiceLocationPageTemplate = ({
                 <WhatsAppCTAButton
                   defaultService={service}
                   defaultCity={city}
-                  label="Solicitar Orçamento"
+                  placement="hero"
                   variant="hero"
                   size="lg"
                   noticeClassName="text-primary-foreground/70"

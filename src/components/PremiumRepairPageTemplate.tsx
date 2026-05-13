@@ -250,7 +250,7 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
                 <WhatsAppCTAButton
                   defaultService={config.title}
                   defaultCity={city}
-                  label="Solicitar Orçamento Grátis"
+                  placement="hero"
                   variant="hero"
                   size="xl"
                   noticeClassName="text-primary-foreground/70"

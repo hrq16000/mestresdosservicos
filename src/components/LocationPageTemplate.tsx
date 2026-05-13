@@ -152,7 +152,7 @@ const LocationPageTemplate = ({
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <WhatsAppCTAButton
                   defaultCity={city}
-                  label="Solicitar Orçamento"
+                  placement="hero"
                   variant="hero"
                   size="lg"
                   noticeClassName="text-primary-foreground/70"

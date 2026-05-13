@@ -137,7 +137,7 @@ const NeighborhoodPageTemplate = ({
                 <WhatsAppCTAButton
                   defaultCity={city}
                   defaultNeighborhood={neighborhood}
-                  label="Solicitar Orçamento"
+                  placement="hero"
                   variant="hero"
                   size="lg"
                   noticeClassName="text-primary-foreground/70"

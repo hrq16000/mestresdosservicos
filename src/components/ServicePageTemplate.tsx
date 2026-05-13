@@ -170,7 +170,7 @@ const ServicePageTemplate = ({
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <WhatsAppCTAButton
                     defaultService={title}
-                    label="Solicitar Orçamento"
+                    placement="hero"
                     variant="hero"
                     size="lg"
                     noticeClassName="text-primary-foreground/70"
