@@ -14,6 +14,8 @@ type Ev = {
   address?: string;
   service?: string;
   surface?: string;
+  placement?: string;
+  equipment_type?: string;
   page_path?: string;
   timestamp: number;
 };
