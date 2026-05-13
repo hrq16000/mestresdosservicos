@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Star, Quote, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { Helmet } from "react-helmet-async";
+import { supabase } from "@/integrations/supabase/client";
 
 interface Testimonial {
-  id: number;
+  id: number | string;
   initials: string;
   location: string;
   service: string;
@@ -11,9 +12,11 @@ interface Testimonial {
   text: string;
   date: string;
   verified: boolean;
+  photoUrl?: string;
+  fullName?: string;
 }
 
-const testimonials: Testimonial[] = [
+const fallbackTestimonials: Testimonial[] = [
   {
     id: 1,
     initials: "M.S.",
@@ -106,9 +109,73 @@ const testimonials: Testimonial[] = [
   }
 ];
 
-const Testimonials = () => {
+function relativeDate(iso: string): string {
+  const d = new Date(iso);
+  const diff = Math.max(0, Date.now() - d.getTime());
+  const days = Math.floor(diff / 86_400_000);
+  if (days < 1) return "hoje";
+  if (days === 1) return "ontem";
+  if (days < 7) return `há ${days} dias`;
+  if (days < 30) return `há ${Math.floor(days / 7)} semana${Math.floor(days / 7) > 1 ? "s" : ""}`;
+  if (days < 365) return `há ${Math.floor(days / 30)} ${Math.floor(days / 30) > 1 ? "meses" : "mês"}`;
+  return `há ${Math.floor(days / 365)} ano${Math.floor(days / 365) > 1 ? "s" : ""}`;
+}
+
+function initialsFrom(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}.${parts[parts.length - 1][0]}.`.toUpperCase();
+}
+
+interface TestimonialsProps {
+  cidade?: string;
+  bairroSlug?: string;
+  /** título customizado (ex: para variações em páginas de bairro) */
+  title?: string;
+}
+
+const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => {
   const [expanded, setExpanded] = useState(false);
-  const visible = expanded ? testimonials : testimonials.slice(0, 3);
+  const [items, setItems] = useState<Testimonial[]>(fallbackTestimonials);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        let q = supabase
+          .from("testimonials")
+          .select("id, author_name, photo_url, servico, cidade, bairro, bairro_slug, rating, testimonial_text, is_featured, display_order, created_at")
+          .order("is_featured", { ascending: false })
+          .order("display_order", { ascending: true })
+          .order("created_at", { ascending: false })
+          .limit(24);
+        if (bairroSlug) q = q.eq("bairro_slug", bairroSlug);
+        else if (cidade) q = q.eq("cidade", cidade);
+        const { data, error } = await q;
+        if (cancelled || error || !data || data.length === 0) return;
+        const mapped: Testimonial[] = data.map((r: any) => ({
+          id: r.id,
+          initials: initialsFrom(r.author_name || "Cliente"),
+          fullName: r.author_name,
+          location: [r.cidade, r.bairro].filter(Boolean).join(" - ") || "Cliente verificado",
+          service: r.servico || "Serviço",
+          rating: Number(r.rating) || 5,
+          text: r.testimonial_text,
+          date: relativeDate(r.created_at),
+          verified: true,
+          photoUrl: r.photo_url || undefined,
+        }));
+        setItems(mapped);
+      } catch {
+        // mantém fallback
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [cidade, bairroSlug]);
+
+  const visible = expanded ? items : items.slice(0, 3);
 
   // Schema: aggregateRating + Review individuais (rich results de avaliação).
   const reviewSchema = {
@@ -120,13 +187,13 @@ const Testimonials = () => {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",
-      reviewCount: String(testimonials.length),
+      reviewCount: String(items.length),
       bestRating: "5",
       worstRating: "1",
     },
-    review: testimonials.map((t) => ({
+    review: items.map((t) => ({
       "@type": "Review",
-      author: { "@type": "Person", name: `Cliente ${t.initials}` },
+      author: { "@type": "Person", name: t.fullName ? t.fullName : `Cliente ${t.initials}` },
       reviewRating: { "@type": "Rating", ratingValue: String(t.rating), bestRating: "5", worstRating: "1" },
       reviewBody: t.text,
       itemReviewed: {
@@ -145,7 +212,7 @@ const Testimonials = () => {
       <div className="container">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-2">
-            Avaliações de Clientes
+            {title || "Avaliações de Clientes"}
           </h2>
           <div className="flex items-center justify-center gap-2 mt-2">
             <div className="flex">
@@ -168,14 +235,23 @@ const Testimonials = () => {
               className="bg-card border border-border/50 rounded-xl p-4 md:p-5 shadow-sm hover:shadow-md transition-shadow"
             >
               <div className="flex items-start gap-3 mb-2">
-                <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
-                  <span className="text-sm font-bold text-primary">
-                    {testimonial.initials}
-                  </span>
-                </div>
+                {testimonial.photoUrl ? (
+                  <img
+                    src={testimonial.photoUrl}
+                    alt={`Foto de ${testimonial.fullName || "cliente"}`}
+                    loading="lazy"
+                    className="w-10 h-10 rounded-full object-cover shrink-0 border border-border/50"
+                  />
+                ) : (
+                  <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0">
+                    <span className="text-sm font-bold text-primary">{testimonial.initials}</span>
+                  </div>
+                )}
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <h4 className="font-semibold text-foreground text-sm">Cliente {testimonial.initials}</h4>
+                    <h4 className="font-semibold text-foreground text-sm">
+                      {testimonial.fullName ? testimonial.fullName : `Cliente ${testimonial.initials}`}
+                    </h4>
                     {testimonial.verified && (
                       <span className="text-[10px] bg-green-500/10 text-green-600 px-1.5 py-0.5 rounded-full">
                         Verificado
@@ -209,7 +285,7 @@ const Testimonials = () => {
           ))}
         </div>
 
-        {/* Sanfona ver mais / ver menos */}
+        {items.length > 3 && (
         <div className="mt-4 flex justify-center">
           <button
             type="button"
@@ -223,11 +299,12 @@ const Testimonials = () => {
               </>
             ) : (
               <>
-                Ver mais avaliações ({testimonials.length - 3}) <ChevronDown className="h-4 w-4" />
+                Ver mais avaliações ({items.length - 3}) <ChevronDown className="h-4 w-4" />
               </>
             )}
           </button>
         </div>
+        )}
 
         {/* Call to action para avaliações */}
         <div className="mt-5 text-center">
