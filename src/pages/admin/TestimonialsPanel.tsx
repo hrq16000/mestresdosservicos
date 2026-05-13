@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Card } from "@/components/ui/card";
-import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus } from "lucide-react";
+import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp } from "lucide-react";
 import { toast } from "sonner";
 
 interface T {
@@ -55,6 +55,112 @@ const TestimonialsPanel = () => {
   const [items, setItems] = useState<T[]>([]);
   const [draft, setDraft] = useState(empty);
   const [savingNew, setSavingNew] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "approved" | "blocked">("all");
+  const [uploading, setUploading] = useState(false);
+  const [csvBusy, setCsvBusy] = useState(false);
+
+  const uploadPhoto = async (file: File): Promise<string | null> => {
+    setUploading(true);
+    try {
+      const ext = file.name.split(".").pop() || "jpg";
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error } = await supabase.storage.from("testimonial-photos").upload(path, file, {
+        cacheControl: "3600",
+        upsert: false,
+        contentType: file.type || "image/jpeg",
+      });
+      if (error) throw error;
+      const { data } = supabase.storage.from("testimonial-photos").getPublicUrl(path);
+      return data.publicUrl;
+    } catch (e: any) {
+      toast.error("Falha no upload: " + (e.message || e));
+      return null;
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleDraftFile = async (f?: File | null) => {
+    if (!f) return;
+    const url = await uploadPhoto(f);
+    if (url) setDraft((d) => ({ ...d, photo_url: url }));
+  };
+
+  const handleRowFile = async (id: string, f?: File | null) => {
+    if (!f) return;
+    const url = await uploadPhoto(f);
+    if (url) update(id, { photo_url: url });
+  };
+
+  const importCsv = async (file: File) => {
+    setCsvBusy(true);
+    try {
+      const text = await file.text();
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      if (lines.length < 2) {
+        toast.error("CSV vazio.");
+        return;
+      }
+      const header = lines[0].split(",").map((h) => h.trim().toLowerCase());
+      const idx = (k: string) => header.indexOf(k);
+      const required = ["nome", "servico", "nota", "texto"];
+      for (const r of required) {
+        if (idx(r) < 0) {
+          toast.error(`CSV sem coluna obrigatória: ${r}`);
+          return;
+        }
+      }
+      const rows: any[] = [];
+      // Parser CSV simples respeitando aspas duplas.
+      const parseLine = (line: string): string[] => {
+        const out: string[] = [];
+        let cur = "";
+        let inQ = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQ && line[i + 1] === '"') { cur += '"'; i++; } else inQ = !inQ;
+          } else if (ch === "," && !inQ) {
+            out.push(cur); cur = "";
+          } else cur += ch;
+        }
+        out.push(cur);
+        return out.map((s) => s.trim());
+      };
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseLine(lines[i]);
+        if (cols.length < required.length) continue;
+        const bairro = idx("bairro") >= 0 ? cols[idx("bairro")] : "";
+        rows.push({
+          author_name: cols[idx("nome")] || "",
+          servico: cols[idx("servico")] || "",
+          cidade: idx("cidade") >= 0 ? cols[idx("cidade")] || null : null,
+          bairro: bairro || null,
+          bairro_slug: bairro ? slugify(bairro) : null,
+          rating: Math.max(1, Math.min(5, Number(cols[idx("nota")]) || 5)),
+          testimonial_text: cols[idx("texto")] || "",
+          photo_url: idx("foto") >= 0 ? cols[idx("foto")] || null : null,
+          is_approved: false,
+          is_published: true,
+          is_featured: false,
+          is_blocked: false,
+        });
+      }
+      const valid = rows.filter((r) => r.author_name && r.servico && r.testimonial_text);
+      if (valid.length === 0) {
+        toast.error("Nenhuma linha válida.");
+        return;
+      }
+      const { error } = await supabase.from("testimonials").insert(valid as any);
+      if (error) throw error;
+      toast.success(`${valid.length} depoimentos importados (pendentes de aprovação).`);
+      load();
+    } catch (e: any) {
+      toast.error("Falha CSV: " + (e.message || e));
+    } finally {
+      setCsvBusy(false);
+    }
+  };
 
   const load = async () => {
     setLoading(true);
@@ -116,6 +222,15 @@ const TestimonialsPanel = () => {
     }
   };
 
+  const filteredItems = items.filter((t) => {
+    if (statusFilter === "all") return true;
+    if (statusFilter === "pending") return !t.is_approved && !t.is_blocked;
+    if (statusFilter === "approved") return t.is_approved && !t.is_blocked;
+    if (statusFilter === "blocked") return t.is_blocked;
+    return true;
+  });
+  const pendingCount = items.filter((t) => !t.is_approved && !t.is_blocked).length;
+
   return (
     <>
       <Helmet>
@@ -131,10 +246,25 @@ const TestimonialsPanel = () => {
             </Link>
             <h1 className="font-display text-2xl font-bold mt-1">Depoimentos / Prova social</h1>
           </div>
-          <Button variant="outline" size="sm" onClick={load} disabled={loading}>
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-          </Button>
+          <div className="flex items-center gap-2">
+            <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer border border-border rounded-md px-2.5 py-1.5 hover:bg-muted">
+              {csvBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <FileUp className="h-3.5 w-3.5" />}
+              Importar CSV
+              <input
+                type="file"
+                accept=".csv,text/csv"
+                hidden
+                onChange={(e) => e.target.files?.[0] && importCsv(e.target.files[0])}
+              />
+            </label>
+            <Button variant="outline" size="sm" onClick={load} disabled={loading}>
+              {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+            </Button>
+          </div>
         </div>
+        <p className="text-[11px] text-muted-foreground -mt-4 mb-4">
+          CSV esperado: <code>nome,servico,cidade,bairro,nota,texto,foto</code> (cabeçalho obrigatório). Importados ficam <strong>pendentes de aprovação</strong>.
+        </p>
 
         <Card className="p-4 mb-6">
           <h2 className="font-semibold mb-3 flex items-center gap-2"><Plus className="h-4 w-4" /> Novo depoimento</h2>
@@ -156,8 +286,28 @@ const TestimonialsPanel = () => {
               <Input value={draft.bairro || ""} onChange={(e) => setDraft({ ...draft, bairro: e.target.value, bairro_slug: slugify(e.target.value) })} />
             </div>
             <div>
-              <Label>Foto (URL pública opcional)</Label>
-              <Input value={draft.photo_url || ""} onChange={(e) => setDraft({ ...draft, photo_url: e.target.value })} placeholder="https://..." />
+              <Label>Foto do cliente (opcional)</Label>
+              <div className="flex items-center gap-2">
+                <Input
+                  value={draft.photo_url || ""}
+                  onChange={(e) => setDraft({ ...draft, photo_url: e.target.value })}
+                  placeholder="URL ou envie um arquivo →"
+                  className="flex-1"
+                />
+                <label className="inline-flex items-center gap-1 text-xs cursor-pointer border border-border rounded-md px-2 py-1.5 hover:bg-muted shrink-0">
+                  {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
+                  Enviar
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={(e) => handleDraftFile(e.target.files?.[0])}
+                  />
+                </label>
+              </div>
+              {draft.photo_url && (
+                <img src={draft.photo_url} alt="Pré-visualização" className="mt-2 w-16 h-16 rounded-full object-cover border border-border/50" />
+              )}
             </div>
             <div>
               <Label>Nota (1-5)</Label>
@@ -182,10 +332,31 @@ const TestimonialsPanel = () => {
           </Button>
         </Card>
 
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {(["all", "pending", "approved", "blocked"] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setStatusFilter(k)}
+              className={`text-xs rounded-full px-3 py-1 border transition-colors ${
+                statusFilter === k ? "bg-primary text-primary-foreground border-primary" : "bg-card text-muted-foreground border-border hover:border-primary"
+              }`}
+            >
+              {k === "all" && `Todos (${items.length})`}
+              {k === "pending" && `Pendentes (${pendingCount})`}
+              {k === "approved" && `Aprovados (${items.filter((x) => x.is_approved && !x.is_blocked).length})`}
+              {k === "blocked" && `Bloqueados (${items.filter((x) => x.is_blocked).length})`}
+            </button>
+          ))}
+        </div>
+
         <div className="space-y-3">
-          {items.map((t) => (
+          {filteredItems.map((t) => (
             <Card key={t.id} className="p-4">
               <div className="flex items-start justify-between gap-3">
+                {t.photo_url && (
+                  <img src={t.photo_url} alt={t.author_name} className="w-12 h-12 rounded-full object-cover border border-border/50 shrink-0" />
+                )}
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
                     <strong>{t.author_name}</strong>
@@ -209,6 +380,15 @@ const TestimonialsPanel = () => {
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
                       <Switch checked={t.is_blocked} onCheckedChange={(v) => update(t.id, { is_blocked: v })} /> Bloqueado
                     </label>
+                    <label className="inline-flex items-center gap-1 text-xs cursor-pointer border border-border rounded px-1.5 py-0.5 hover:bg-muted">
+                      <Upload className="h-3 w-3" /> Foto
+                      <input
+                        type="file"
+                        accept="image/*"
+                        hidden
+                        onChange={(e) => handleRowFile(t.id, e.target.files?.[0])}
+                      />
+                    </label>
                   </div>
                 </div>
                 <Button variant="ghost" size="icon" onClick={() => remove(t.id)}>
@@ -217,8 +397,8 @@ const TestimonialsPanel = () => {
               </div>
             </Card>
           ))}
-          {!loading && items.length === 0 && (
-            <p className="text-sm text-muted-foreground text-center py-8">Nenhum depoimento cadastrado ainda.</p>
+          {!loading && filteredItems.length === 0 && (
+            <p className="text-sm text-muted-foreground text-center py-8">Nenhum depoimento neste filtro.</p>
           )}
         </div>
       </main>
