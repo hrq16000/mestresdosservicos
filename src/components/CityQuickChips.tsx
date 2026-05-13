@@ -92,17 +92,25 @@ const CityQuickChips = () => {
       className="py-6 md:py-10 bg-muted/30 border-y border-border/40"
     >
       <div className="container max-w-5xl">
-        <details className="group">
-          <summary className="list-none cursor-pointer select-none text-center py-2 rounded-lg hover:bg-muted/50 transition-colors">
+        <details
+          className="group"
+          aria-label="Lista completa de cidades e bairros atendidos"
+        >
+          <summary
+            className="list-none cursor-pointer select-none text-center py-2 rounded-lg hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors [&::-webkit-details-marker]:hidden"
+            aria-controls="cidades-bairros-content"
+          >
             <span className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-foreground/80">
-              <MapPin className="h-3.5 w-3.5 text-primary" />
+              <MapPin className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               Ver todas as áreas atendidas (Curitiba e região)
-              <span className="text-muted-foreground font-normal group-open:hidden">▾</span>
-              <span className="text-muted-foreground font-normal hidden group-open:inline">▴</span>
+              <span aria-hidden="true" className="text-muted-foreground font-normal group-open:hidden">▾</span>
+              <span aria-hidden="true" className="text-muted-foreground font-normal hidden group-open:inline">▴</span>
+              <span className="sr-only group-open:hidden">expandir</span>
+              <span className="sr-only hidden group-open:inline">recolher</span>
             </span>
           </summary>
 
-          <div className="pt-4 md:pt-5">
+          <div id="cidades-bairros-content" className="pt-4 md:pt-5">
             <div id="cidade-list" className="mb-3 md:mb-4 scroll-mt-20">
               <p className="text-[10px] md:text-xs uppercase tracking-wide text-muted-foreground mb-2 font-semibold">
                 Cidades
