@@ -1,9 +1,10 @@
 import { Helmet } from "react-helmet-async";
-import { LucideIcon, MessageCircle, Phone, CheckCircle2 } from "lucide-react";
+import { LucideIcon, CheckCircle2 } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
-import { Button } from "./ui/button";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 
 interface EquipmentPageTemplateProps {
   equipment: string;
@@ -19,18 +20,13 @@ interface EquipmentPageTemplateProps {
 
 const EquipmentPageTemplate = ({
   equipment,
-  equipmentSlug,
   city,
-  citySlug,
   icon: Icon,
   description,
   problems,
   brands,
   neighborhoods,
 }: EquipmentPageTemplateProps) => {
-  const locationText = city ? ` em ${city}` : " em Curitiba e Região";
-  const whatsappMessage = `Olá! Preciso de ${equipment.toLowerCase()}${locationText}.`;
-
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -49,17 +45,15 @@ const EquipmentPageTemplate = ({
               <p className="text-primary-foreground/80 text-lg max-w-2xl mx-auto mb-8">
                 {description}
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href={`https://wa.me/5541997452053?text=${encodeURIComponent(whatsappMessage)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button variant="hero" size="lg" className="w-full sm:w-auto gap-2">
-                    <MessageCircle className="h-5 w-5" />
-                    Chamar no WhatsApp
-                  </Button>
-                </a>
+              <div className="flex justify-center">
+                <WhatsAppCTAButton
+                  defaultService={equipment}
+                  defaultCity={city}
+                  placement="hero"
+                  variant="hero"
+                  size="xl"
+                  noticeClassName="text-primary-foreground/70"
+                />
               </div>
             </div>
           </div>
@@ -108,6 +102,9 @@ const EquipmentPageTemplate = ({
           </div>
         </section>
 
+        {/* CTA padrão de meio de página */}
+        <MidPriceCTA service={equipment} city={city} />
+
         {/* Bairros atendidos */}
         {neighborhoods && neighborhoods.length > 0 && (
           <section className="py-16 bg-background">
@@ -138,18 +135,18 @@ const EquipmentPageTemplate = ({
               Precisa de {equipment}?
             </h2>
             <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-              Entre em contato agora e receba um orçamento sem compromisso. Atendimento rápido e profissional.
+              Entre em contato agora e receba um orçamento sem compromisso.
             </p>
-            <a
-              href={`https://wa.me/5541997452053?text=${encodeURIComponent(whatsappMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button variant="hero" size="lg" className="gap-2">
-                <MessageCircle className="h-5 w-5" />
-                Solicitar Orçamento Grátis
-              </Button>
-            </a>
+            <div className="flex justify-center">
+              <WhatsAppCTAButton
+                defaultService={equipment}
+                defaultCity={city}
+                placement="final"
+                variant="hero"
+                size="xl"
+                noticeClassName="text-primary-foreground/70"
+              />
+            </div>
           </div>
         </section>
       </main>
