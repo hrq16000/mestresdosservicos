@@ -486,3 +486,26 @@
     display: none;
   }
 }
+
+/* Active anchor highlight para chips de cidade/bairro (#cidade-*, #bairros, #cidades) */
+@layer components {
+  :target > .scroll-mt-20,
+  [id^="cidade-"]:target,
+  #bairros:target,
+  #cidades:target {
+    animation: mds-anchor-pulse 1.4s ease-out 1;
+  }
+  [id^="cidade-"]:target a,
+  #bairros:target,
+  #cidades:target {
+    outline: 2px solid hsl(var(--secondary) / 0.6);
+    outline-offset: 3px;
+    border-radius: 9999px;
+  }
+}
+
+@keyframes mds-anchor-pulse {
+  0%   { box-shadow: 0 0 0 0 hsl(var(--secondary) / 0.55); }
+  70%  { box-shadow: 0 0 0 10px hsl(var(--secondary) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--secondary) / 0); }
+}
