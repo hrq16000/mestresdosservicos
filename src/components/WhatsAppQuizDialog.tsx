@@ -1478,6 +1478,24 @@ const WhatsAppQuizDialog = ({
                     <option key={b} value={b} />
                   ))}
                 </datalist>
+                {bairroSuggestions.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1" role="group" aria-label="Sugestões de bairro">
+                    <span className="text-[10px] text-muted-foreground self-center mr-0.5">Não é esse? →</span>
+                    {bairroSuggestions.map((b) => (
+                      <button
+                        key={b}
+                        type="button"
+                        onClick={() => {
+                          setNeighborhood(b);
+                          setBairroSuggestions([]);
+                        }}
+                        className="text-[10px] px-2 py-0.5 rounded-full border border-border hover:border-primary hover:bg-primary/5 transition-colors"
+                      >
+                        {b}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {attempted[2] && !valid.neighborhood && (
                   <p className="text-[11px] text-red-600 mt-1">Informe seu bairro.</p>
                 )}
