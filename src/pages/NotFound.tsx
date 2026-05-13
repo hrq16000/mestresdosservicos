@@ -127,15 +127,13 @@ const NotFound = () => {
                     Página de Contato
                   </Button>
                 </Link>
-                <a 
-                  href="https://wa.me/5541997452053"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button className="w-full bg-green-600 hover:bg-green-700">
-                    WhatsApp: (41) 9 9745-2053
-                  </Button>
-                </a>
+                <WhatsAppCTAButton
+                  placement="final"
+                  variant="whatsapp"
+                  size="lg"
+                  fullWidth
+                  label="WhatsApp: (41) 9 9745-2053"
+                />
               </div>
             </div>
           </div>
