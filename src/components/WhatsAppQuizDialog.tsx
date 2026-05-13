@@ -1327,6 +1327,7 @@ const WhatsAppQuizDialog = ({
                           value={city === "Outra" ? customCity : city}
                           onChange={(e) => {
                             setLocationSource("manual");
+                            setAddressConfirmed(false);
                             const v = e.target.value;
                             if (CITIES.includes(v) && v !== "Outra") {
                               setCity(v);
@@ -1349,7 +1350,10 @@ const WhatsAppQuizDialog = ({
                         <Input
                           list="mds-bairros-sugestoes-fp"
                           value={neighborhood}
-                          onChange={(e) => setNeighborhood(e.target.value)}
+                          onChange={(e) => {
+                            setNeighborhood(e.target.value);
+                            setAddressConfirmed(false);
+                          }}
                           className="h-8 text-xs"
                         />
                         <datalist id="mds-bairros-sugestoes-fp">
