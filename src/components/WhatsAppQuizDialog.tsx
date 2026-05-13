@@ -527,7 +527,13 @@ const WhatsAppQuizDialog = ({
     // esteja na forma canônica para casar com SUBSERVICES_BY_SERVICE.
     setService((s) => (s ? resolveServiceKey(s) : s));
     if (!defaultCity && ctx.city) setCity((c) => c || ctx.city!);
-    if (!defaultNeighborhood && ctx.neighborhood) setNeighborhood((n) => n || ctx.neighborhood!);
+    if (!defaultNeighborhood && ctx.neighborhood) {
+      const cityForMatch = ctx.city || defaultCity || "";
+      const canonical =
+        findCanonicalBairro(ctx.neighborhood, BAIRROS_POR_CIDADE[cityForMatch]) ||
+        ctx.neighborhood;
+      setNeighborhood((n) => n || canonical);
+    }
     // Pré-preenche descrição com equipamento detectado, se houver e ainda vazio.
     if (ctx.subService) {
       setProblem((cur) => cur || `Atendimento para ${ctx.subService}: `);
@@ -536,8 +542,13 @@ const WhatsAppQuizDialog = ({
     const saved = getUserLocation();
     if (saved) {
       if (!defaultCity && saved.city) setCity((c) => c || saved.city);
-      if (!defaultNeighborhood && saved.neighborhood)
-        setNeighborhood((n) => n || saved.neighborhood || "");
+      if (!defaultNeighborhood && saved.neighborhood) {
+        const cityForMatch = saved.city || defaultCity || "";
+        const canonical =
+          findCanonicalBairro(saved.neighborhood, BAIRROS_POR_CIDADE[cityForMatch]) ||
+          saved.neighborhood;
+        setNeighborhood((n) => n || canonical || "");
+      }
       if (saved.city && (saved.source === "ip" || saved.source === "gps")) {
         setDetectedHint({ city: saved.city, source: saved.source, dismissed: false });
         setLocationSource((s) => s || saved.source);
