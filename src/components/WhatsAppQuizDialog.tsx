@@ -501,7 +501,6 @@ const WhatsAppQuizDialog = ({
   const [complemento, setComplemento] = useState("");
   // Coleta/entrega para categorias com bancada (TV, Som, Placa).
   // "" = não escolheu · "levar" = cliente leva à oficina · "coletar" = pedir coleta agendada
-  const [pickupMode, setPickupMode] = useState<"" | "levar" | "coletar">("");
   // Sugestões de bairro pós-GPS para correção rápida (3-6 vizinhos da cidade).
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   // Pacote pré-selecionado para serviços de Informática.
@@ -841,7 +840,7 @@ const WhatsAppQuizDialog = ({
     setInformaticaPkg("");
     setWarrantyMode("orcamento");
     setComplemento("");
-    setPickupMode("");
+    
     setBairroSuggestions([]);
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
@@ -954,15 +953,9 @@ const WhatsAppQuizDialog = ({
       !pkgChosen && !showWarranty
         ? "*Modalidade:* Orçamento sem compromisso — valores, prazos e visita técnica alinhados pelo WhatsApp antes de qualquer execução."
         : "";
-    // Bloco extra de Coleta/Entrega para placa/TV/som (bancada).
-    const pickupLine = showWarranty && pickupMode
-      ? pickupMode === "coletar"
-        ? "*Coleta/Entrega:* Solicito coleta agendada do equipamento (Curitiba e RM). Valor da coleta a combinar pelo WhatsApp conforme distância e horário."
-        : "*Coleta/Entrega:* Vou levar o equipamento até a oficina (sem custo de coleta)."
-      : "";
     // Condições de atendimento detalhadas para placa/TV/som.
     const warrantyConditions = showWarranty
-      ? "*Condições:* Atendimento seg-sáb 8h-18h. Diagnóstico em ~24-48h após chegada à bancada. Conserto em garantia (90 dias) requer visita à oficina. Orçamento recusado: equipamento devolvido sem custo, sem cobrança de diagnóstico para reparos simples."
+      ? "*Condições:* Atendimento seg-sáb 8h-18h. Diagnóstico em ~24-48h após chegada à bancada. Garantia de 90 dias no serviço executado. Caso desistência ou orçamento não aprovado, é cobrada apenas a taxa de diagnóstico de R$ 90,00 (já inclui eventual coleta/devolução); aprovado, é abatida do total a partir de R$ 300,00."
       : "";
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
@@ -976,7 +969,6 @@ const WhatsAppQuizDialog = ({
         : "",
       warrantyLine,
       fallbackModality,
-      pickupLine,
       warrantyConditions,
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
@@ -1738,30 +1730,8 @@ const WhatsAppQuizDialog = ({
                 </div>
               )}
               {isWarrantyEligible(service, subService) && (
-                <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5">
-                  <Label className="text-xs font-semibold text-foreground mb-1.5 block">
-                    Como prefere o atendimento?
-                  </Label>
-                  <RadioGroup
-                    value={pickupMode}
-                    onValueChange={(v) => setPickupMode(v as "" | "levar" | "coletar")}
-                    className="grid grid-cols-1 gap-1.5"
-                  >
-                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
-                      <RadioGroupItem value="levar" className="mt-0.5" />
-                      <span>
-                        <strong>Vou levar à oficina</strong>
-                        <span className="block text-[10px] text-muted-foreground">Sem custo de coleta. Endereço da oficina enviado pelo WhatsApp.</span>
-                      </span>
-                    </Label>
-                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
-                      <RadioGroupItem value="coletar" className="mt-0.5" />
-                      <span>
-                        <strong>Coleta agendada</strong>
-                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM. Valor da coleta combinado pelo WhatsApp conforme distância. Devolução agendada após o reparo.</span>
-                      </span>
-                    </Label>
-                  </RadioGroup>
+                <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5 text-[11px] text-muted-foreground">
+                  <strong className="text-foreground">Coleta/Entrega:</strong> sem custo extra — está incluída na taxa de diagnóstico de <strong>R$ 90,00</strong>, cobrada apenas em caso de desistência ou orçamento não aprovado. Aprovando o reparo (a partir de <strong>R$ 300,00</strong>), a taxa é abatida do total. Detalhes finalizados pelo WhatsApp.
                 </div>
               )}
             </div>
