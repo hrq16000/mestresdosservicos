@@ -957,7 +957,7 @@ const WhatsAppQuizDialog = ({
     // Bloco extra de Coleta/Entrega para placa/TV/som (bancada).
     const pickupLine = showWarranty && pickupMode
       ? pickupMode === "coletar"
-        ? "*Coleta/Entrega:* Solicito coleta agendada do equipamento (a combinar dia/horário). Estimativa Curitiba e RM: a partir de R$ 30, sob consulta conforme distância."
+        ? "*Coleta/Entrega:* Solicito coleta agendada do equipamento (Curitiba e RM). Valor da coleta a combinar pelo WhatsApp conforme distância e horário."
         : "*Coleta/Entrega:* Vou levar o equipamento até a oficina (sem custo de coleta)."
       : "";
     // Condições de atendimento detalhadas para placa/TV/som.
@@ -1758,7 +1758,7 @@ const WhatsAppQuizDialog = ({
                       <RadioGroupItem value="coletar" className="mt-0.5" />
                       <span>
                         <strong>Coleta agendada</strong>
-                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM, a partir de R$ 30 (sob consulta). Devolução combinada após o reparo.</span>
+                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM. Valor da coleta combinado pelo WhatsApp conforme distância. Devolução agendada após o reparo.</span>
                       </span>
                     </Label>
                   </RadioGroup>
