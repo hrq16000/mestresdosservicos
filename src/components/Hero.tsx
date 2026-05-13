@@ -87,13 +87,17 @@ const Hero = () => {
             style={{ animationDelay: "0.5s" }}
           >
             <p className="text-primary-foreground/70 text-sm md:text-base font-medium mb-1">
-              Atendimento presencial em Curitiba e Região Metropolitana
+              Atendimento presencial em <strong className="text-secondary">todo o Brasil</strong> 🇧🇷
             </p>
             <p className="text-primary-foreground/50 text-xs md:text-sm mb-4">
-              Suporte remoto de TI, informática e consultoria técnica para{" "}
-              <strong className="text-secondary">todo o Brasil</strong> 🇧🇷 — atendemos
-              clientes em <strong className="text-secondary">todos os estados</strong>,
-              de norte a sul, com agilidade e segurança.
+              <span className="md:hidden">
+                Sede em Curitiba • técnicos parceiros de norte a sul, com suporte remoto de TI.
+              </span>
+              <span className="hidden md:inline">
+                Sede em Curitiba e Região Metropolitana, com rede de técnicos parceiros
+                em todos os estados e suporte remoto de TI, informática e consultoria
+                técnica para qualquer cidade do país.
+              </span>
             </p>
 
             {/* Cidades — grade compacta e alinhada */}
