@@ -1,172 +1,149 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { Check, Clock, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import PriceSection from "@/components/PriceSection";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
-import { Tag, MessageCircle, Search, Wrench, Car, FlaskConical, ShieldCheck, Clock } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 
-interface PriceRow {
-  service: string;
-  price: string;
-  unit?: string;
-  note: string;
-}
-
-const rows: PriceRow[] = [
-  { service: "Orçamento via WhatsApp", price: "Gratuito", note: "Valor estimado, sujeito a diagnóstico" },
-  { service: "Diagnóstico técnico (placas, TV, notebook, som, vídeo)", price: "R$ 90,00", note: "Cobrado apenas em desistência ou não aprovação do orçamento" },
-  { service: "Reparo pré-aprovado (mínimo)", price: "R$ 300,00", note: "Acima desse valor, informado previamente para aprovação" },
-  { service: "Visita técnica de inspeção – São José dos Pinhais", price: "R$ 69,99", unit: "até 15 min", note: "Sem compromisso, exclusivo para SJP" },
-  { service: "Atendimento avulso de informática", price: "R$ 100,00", unit: "a cada 30 min", note: "Peças não inclusas" },
-  { service: "Pacote 2 horas de informática", price: "R$ 299,00", unit: "até 2 h", note: "Acima disso, indicado o serviço de laboratório" },
-  { service: "Logística + reparo em laboratório", price: "A partir de R$ 360,00", note: "Prazo de 7 a 15 dias úteis" },
-  { service: "Serviços rápidos (até 30 min)", price: "A partir de R$ 99,99", note: "Hidráulica, elétrica, marido de aluguel e pequenos reparos" },
+const tiers = [
+  {
+    name: "Serviço Rápido",
+    price: "R$ 99,99",
+    window: "até 30 minutos",
+    desc: "Ideal para pequenos reparos, ajustes e instalações simples já com diagnóstico inicial incluso.",
+    features: [
+      "Diagnóstico inicial incluso",
+      "Profissional qualificado",
+      "Ferramentas básicas inclusas",
+      "Garantia no serviço executado",
+    ],
+  },
+  {
+    name: "Serviço Estendido",
+    price: "Sob orçamento",
+    window: "acima de 30 minutos",
+    desc: "Para serviços mais demorados, projetos ou reparos técnicos. Orçamento transparente antes de iniciar.",
+    features: [
+      "Orçamento detalhado por escrito",
+      "Aprovação prévia obrigatória",
+      "Materiais cotados separadamente",
+      "Garantia conforme escopo",
+    ],
+    highlight: true,
+  },
+  {
+    name: "Assistência Premium",
+    price: "Sob diagnóstico",
+    window: "Apple, GPU e placas",
+    desc: "Reparos avançados em eletrônicos como MacBook, iPhone, GPU e placas-mãe com técnicos especializados.",
+    features: [
+      "Diagnóstico técnico avançado",
+      "Microsoldagem quando necessário",
+      "Peças com procedência",
+      "Garantia em peça e mão de obra",
+    ],
+  },
 ];
 
 const Precos = () => {
-  const url = "https://mestredosservicos.com.br/precos";
-
-  // JSON-LD: ItemList de Offer/PriceSpecification para Rich Results
-  const offerCatalog = {
-    "@context": "https://schema.org",
-    "@type": "OfferCatalog",
-    name: "Tabela de preços – Mestre dos Serviços",
-    itemListElement: rows.map((r, i) => ({
-      "@type": "Offer",
-      position: i + 1,
-      name: r.service,
-      description: r.note,
-      priceCurrency: "BRL",
-      price: (r.price.match(/[\d,]+/) || ["0"])[0].replace(",", "."),
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        priceCurrency: "BRL",
-        price: (r.price.match(/[\d,]+/) || ["0"])[0].replace(",", "."),
-        valueAddedTaxIncluded: true,
-      },
-      availability: "https://schema.org/InStock",
-      areaServed: ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
-    })),
-  };
-
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br" },
-      { "@type": "ListItem", position: 2, name: "Preços", item: url },
-    ],
-  };
-
   return (
     <>
       <Helmet>
-        <title>Tabela de Preços | Diagnóstico, Reparo e Visita Técnica em Curitiba</title>
+        <title>Tabela de Preços a partir de R$ 99,99 | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Tabela transparente de preços: orçamento gratuito via WhatsApp, diagnóstico R$ 90, reparo a partir de R$ 300, visita SJP R$ 69,99, avulso R$ 100/30min, laboratório a partir de R$ 360."
+          content="Tabela de preços de serviços em Curitiba e região: a partir de R$ 99,99 para janelas de até 30 minutos. Orçamento transparente pelo WhatsApp."
         />
-        <link rel="canonical" href={url} />
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-        <meta property="og:title" content="Tabela de Preços – Mestre dos Serviços" />
-        <meta property="og:description" content="Preços transparentes para diagnóstico, reparo, visita técnica e laboratório em Curitiba e Região." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={url} />
-        <script type="application/ld+json">{JSON.stringify(offerCatalog)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/precos" />
+        <meta property="og:title" content="Tabela de Preços | Mestre dos Serviços" />
+        <meta
+          property="og:description"
+          content="Serviços a partir de R$ 99,99 com até 30 minutos. Orçamento sem compromisso pelo WhatsApp."
+        />
+        <meta property="og:url" content="https://www.mestredosservicos.com.br/precos" />
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className="flex-1">
-          <section className="bg-hero py-16">
-            <div className="container max-w-4xl text-center">
-              <div className="w-16 h-16 mx-auto mb-5 bg-secondary/20 rounded-2xl flex items-center justify-center">
-                <Tag className="h-8 w-8 text-secondary" />
-              </div>
-              <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-3">
-                Tabela de Preços Transparente
+          <section className="container py-10 md:py-16">
+            <div className="max-w-3xl mx-auto text-center">
+              <span className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full text-sm font-semibold text-primary mb-4">
+                <Clock className="h-4 w-4" /> Atendimento rápido em Curitiba e região
+              </span>
+              <h1 className="font-display text-3xl md:text-5xl font-bold mb-4">
+                Tabela de preços a partir de <span className="text-primary">R$ 99,99</span>
               </h1>
-              <p className="text-primary-foreground/85 text-lg mb-6">
-                Sem surpresas: você sabe exatamente quanto custa cada serviço antes de aprovar.
+              <p className="text-muted-foreground text-lg">
+                Janelas de até 30 minutos para pequenos reparos. Para serviços maiores,
+                orçamento sob medida com aprovação prévia. Tudo em conformidade com o CDC.
               </p>
-              <WhatsAppCTAButton
-                defaultService="Orçamento"
-                label="Pedir orçamento gratuito"
-                variant="hero"
-                size="lg"
-                noticeClassName="text-primary-foreground/80"
-              />
             </div>
-          </section>
 
-          <section className="py-12 md:py-16 bg-muted/40">
-            <div className="container max-w-5xl">
-              <div className="bg-card rounded-2xl shadow-card border border-border/50 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
-                    <thead className="bg-primary/5">
-                      <tr>
-                        <th className="text-left p-4 font-semibold text-foreground">Serviço</th>
-                        <th className="text-left p-4 font-semibold text-foreground">Valor</th>
-                        <th className="text-left p-4 font-semibold text-foreground hidden md:table-cell">Observação</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((r, i) => (
-                        <tr key={i} className={i % 2 ? "bg-muted/30" : ""}>
-                          <td className="p-4 text-foreground font-medium border-t border-border/50">
-                            {r.service}
-                            <p className="text-xs text-muted-foreground md:hidden mt-1">{r.note}</p>
-                          </td>
-                          <td className="p-4 border-t border-border/50">
-                            <span className="font-display text-base font-bold text-primary">{r.price}</span>
-                            {r.unit && <span className="text-xs text-muted-foreground block">{r.unit}</span>}
-                          </td>
-                          <td className="p-4 text-muted-foreground border-t border-border/50 hidden md:table-cell">{r.note}</td>
-                        </tr>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
+              {tiers.map((t) => (
+                <Card
+                  key={t.name}
+                  className={
+                    t.highlight
+                      ? "border-primary shadow-lg ring-1 ring-primary/30"
+                      : ""
+                  }
+                >
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <h2 className="font-display text-xl font-bold mb-1">{t.name}</h2>
+                    <p className="text-sm text-muted-foreground mb-3">{t.window}</p>
+                    <p className="font-display text-3xl font-bold text-primary mb-3">
+                      {t.price}
+                    </p>
+                    <p className="text-sm text-muted-foreground mb-4">{t.desc}</p>
+                    <ul className="space-y-2 mb-6">
+                      {t.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2 text-sm">
+                          <Check className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                          <span>{f}</span>
+                        </li>
                       ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4 mt-8">
-                {[
-                  { icon: MessageCircle, t: "Orçamento sem custo", d: "Mande foto e descrição pelo WhatsApp e receba estimativa preliminar gratuita." },
-                  { icon: Search, t: "Diagnóstico justo", d: "R$ 90 cobrados só se você desistir do reparo. Aprovou? Está incluso." },
-                  { icon: Wrench, t: "Reparo pré-aprovado", d: "Mínimo de R$ 300. Acima disso, comunicamos antes de executar." },
-                  { icon: Car, t: "Estacionamento", d: "É de responsabilidade do cliente fornecer vaga ou pagar estacionamento." },
-                  { icon: FlaskConical, t: "Laboratório", d: "Reparos longos vão para bancada com prazo de 7 a 15 dias úteis." },
-                  { icon: ShieldCheck, t: "Garantia escrita", d: "90 dias em peça e mão de obra, conforme CDC." },
-                ].map((b, i) => {
-                  const Icon = b.icon;
-                  return (
-                    <div key={i} className="flex gap-3 p-4 rounded-2xl bg-card border border-border/50">
-                      <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                        <Icon className="h-5 w-5 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-foreground text-sm mb-1">{b.t}</h3>
-                        <p className="text-xs text-muted-foreground leading-relaxed">{b.d}</p>
-                      </div>
+                    </ul>
+                    <div className="mt-auto">
+                      <WhatsAppCTAButton
+                        defaultService="orcamento-precos"
+                        equipmentType="geral"
+                        placement="mid"
+                        variant={t.highlight ? "whatsapp" : "outline"}
+                        label="Pedir orçamento"
+                        className="w-full gap-2"
+                        fullWidth
+                      />
                     </div>
-                  );
-                })}
-              </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
 
-              <div className="text-center mt-8 text-sm text-muted-foreground">
-                <p className="flex items-center justify-center gap-2">
-                  <Clock className="h-4 w-4" /> Valores válidos para Curitiba e Região Metropolitana.
-                </p>
-                <p className="mt-2">
-                  Veja os <Link to="/termos-orcamento-pre-aprovado" className="text-primary underline">Termos completos</Link> ou
-                  fale conosco no <a href="https://wa.me/5541997452053" target="_blank" rel="noopener noreferrer" className="text-primary underline">WhatsApp</a>.
-                </p>
-              </div>
+            <div className="mt-10 max-w-3xl mx-auto bg-muted/40 rounded-lg p-5 text-sm text-muted-foreground space-y-2">
+              <p className="flex items-start gap-2">
+                <ShieldCheck className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
+                <span>
+                  Todos os atendimentos seguem o{" "}
+                  <Link to="/termos-orcamento-pre-aprovado" className="underline">
+                    orçamento pré-aprovado
+                  </Link>{" "}
+                  e o Código de Defesa do Consumidor.
+                </span>
+              </p>
+              <p>
+                * Taxa de deslocamento pode variar conforme a região. Materiais e peças
+                não estão inclusos no valor mínimo. Coleta e entrega para TV, som e
+                placas pode ser cotada separadamente.
+              </p>
             </div>
           </section>
+
+          <PriceSection />
         </main>
         <Footer />
         <WhatsAppFloat />

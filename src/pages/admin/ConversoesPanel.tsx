@@ -173,6 +173,39 @@ const ConversoesPanel = () => {
   const byPlacement = groupBy(wa, (e) => e.placement || "");
   const opensByPlacement = groupBy(opens, (e) => e.placement || "");
   const submitsByPlacement = groupBy(submits, (e) => e.placement || "");
+
+  // ---- Funil por dimensão (clicks → opens → submits + taxas) ----
+  type FunnelRow = {
+    key: string;
+    clicks: number;
+    opens: number;
+    submits: number;
+    openRate: number; // opens / clicks
+    submitRate: number; // submits / opens
+    overall: number; // submits / clicks
+  };
+  const buildFunnel = (dim: (e: Ev) => string): FunnelRow[] => {
+    const map = new Map<string, { clicks: number; opens: number; submits: number }>();
+    for (const e of wa) {
+      const k = dim(e) || "(não informado)";
+      const cur = map.get(k) || { clicks: 0, opens: 0, submits: 0 };
+      if (e.event === "whatsapp_click") cur.clicks += 1;
+      if (e.event === "whatsapp_quiz_open") cur.opens += 1;
+      if (e.event === "whatsapp_quiz_submit") cur.submits += 1;
+      map.set(k, cur);
+    }
+    return [...map.entries()]
+      .map(([key, v]) => ({
+        key,
+        ...v,
+        openRate: v.clicks ? v.opens / v.clicks : 0,
+        submitRate: v.opens ? v.submits / v.opens : 0,
+        overall: v.clicks ? v.submits / v.clicks : 0,
+      }))
+      .sort((a, b) => b.clicks + b.opens + b.submits - (a.clicks + a.opens + a.submits));
+  };
+  const funnelByEquipment = buildFunnel((e) => e.equipment_type || "");
+  const funnelByPlacement = buildFunnel((e) => e.placement || "");
   const telOpens = opens.filter((e) => e.surface === "global_intercept_tel").length;
   const waOpens = opens.filter(
     (e) => e.surface === "global_intercept" || e.surface === "float"
@@ -555,8 +588,101 @@ const ConversoesPanel = () => {
           })()}
         </CardContent>
       </Card>
+
+      <FunnelTable
+        title="Funil por equipamento (clique → aberto → enviado)"
+        rows={funnelByEquipment}
+        keyLabel="Equipamento"
+      />
+
+      <FunnelTable
+        title="Funil por placement (hero / final / sticky / mid…)"
+        rows={funnelByPlacement}
+        keyLabel="Placement"
+      />
     </div>
   );
 };
 
 export default ConversoesPanel;
+
+const FunnelTable = ({
+  title,
+  rows,
+  keyLabel,
+}: {
+  title: string;
+  rows: Array<{
+    key: string;
+    clicks: number;
+    opens: number;
+    submits: number;
+    openRate: number;
+    submitRate: number;
+    overall: number;
+  }>;
+  keyLabel: string;
+}) => {
+  const pct = (n: number) => `${Math.round(n * 100)}%`;
+  const totalC = rows.reduce((s, r) => s + r.clicks, 0);
+  const totalO = rows.reduce((s, r) => s + r.opens, 0);
+  const totalS = rows.reduce((s, r) => s + r.submits, 0);
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {rows.length === 0 ? (
+          <p className="text-sm text-muted-foreground py-4 text-center">
+            Sem dados ainda no período selecionado.
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-xs text-muted-foreground">
+                <tr className="border-b">
+                  <th className="text-left py-2">{keyLabel}</th>
+                  <th className="text-right py-2">Cliques</th>
+                  <th className="text-right py-2">Aberturas</th>
+                  <th className="text-right py-2">% ab.</th>
+                  <th className="text-right py-2">Envios</th>
+                  <th className="text-right py-2">% env.</th>
+                  <th className="text-right py-2">Conv. total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.key} className="border-b last:border-0">
+                    <td className="py-2 font-medium">{r.key}</td>
+                    <td className="text-right tabular-nums">{r.clicks}</td>
+                    <td className="text-right tabular-nums">{r.opens}</td>
+                    <td className="text-right tabular-nums text-muted-foreground">{pct(r.openRate)}</td>
+                    <td className="text-right tabular-nums">{r.submits}</td>
+                    <td className="text-right tabular-nums text-muted-foreground">{pct(r.submitRate)}</td>
+                    <td className="text-right tabular-nums font-semibold">{pct(r.overall)}</td>
+                  </tr>
+                ))}
+                <tr className="border-t-2 font-semibold bg-muted/30">
+                  <td className="py-2">Total</td>
+                  <td className="text-right tabular-nums">{totalC}</td>
+                  <td className="text-right tabular-nums">{totalO}</td>
+                  <td className="text-right tabular-nums text-muted-foreground">
+                    {totalC ? pct(totalO / totalC) : "—"}
+                  </td>
+                  <td className="text-right tabular-nums">{totalS}</td>
+                  <td className="text-right tabular-nums text-muted-foreground">
+                    {totalO ? pct(totalS / totalO) : "—"}
+                  </td>
+                  <td className="text-right tabular-nums">
+                    {totalC ? pct(totalS / totalC) : "—"}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
