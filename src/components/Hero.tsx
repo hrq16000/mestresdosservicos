@@ -89,6 +89,11 @@ const Hero = () => {
             />
           </div>
 
+          {/* Confirmação inline da localização (GPS aceito ou aproximada por IP) */}
+          <div className="mt-1 flex justify-center animate-fade-in" style={{ animationDelay: "0.41s" }}>
+            <HeroLocationConfirm />
+          </div>
+
           {/* Prova social — micro-linha logo abaixo do botão */}
           <div
             className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs md:text-sm text-primary-foreground/80 animate-fade-in"
