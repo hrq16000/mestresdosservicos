@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import Testimonials from "./Testimonials";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
 import { BAIRRO_SERVICOS, SERVICOS_BAIRRO } from "@/data/bairroServicos";
 import { trackClick } from "@/lib/track";
@@ -429,6 +430,13 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           service={data.servicoLabel}
           city={data.cidade}
           neighborhood={data.bairro}
+        />
+
+        {/* Depoimentos filtrados por bairro (fallback p/ globais quando vazio) */}
+        <Testimonials
+          cidade={data.cidade}
+          bairroSlug={data.bairroSlug}
+          title={`O que dizem clientes de ${data.bairro}`}
         />
 
         <section id="contato" className="py-12 bg-secondary scroll-mt-20">
