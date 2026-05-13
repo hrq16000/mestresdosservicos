@@ -4,6 +4,8 @@ import EquipmentPageTemplate from "@/components/EquipmentPageTemplate";
 import { equipmentData } from "@/data/equipment";
 import TVDefectsDetail from "@/components/TVDefectsDetail";
 import TVFAQ from "@/components/TVFAQ";
+import TVRepairTimeline from "@/components/TVRepairTimeline";
+import TVRepairSchema from "@/components/TVRepairSchema";
 
 const ConsertoTV = () => {
   const data = equipmentData.tv;
@@ -25,7 +27,9 @@ const ConsertoTV = () => {
         extraContent={
           <>
             <TVDefectsDetail />
+            <TVRepairTimeline />
             <TVFAQ />
+            <TVRepairSchema />
           </>
         }
       />
