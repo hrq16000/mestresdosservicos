@@ -260,6 +260,9 @@ const OrcamentoQuiz = () => {
                   {geoLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <MapPin className="h-4 w-4" />}
                   {geoLoading ? "Detectando..." : "Usar minha localização"}
                 </Button>
+                <p className="text-[11px] text-muted-foreground -mt-2">
+                  Sem GPS? Sem problema — escolha a cidade e o bairro manualmente que o orçamento segue normal.
+                </p>
                 <div className="space-y-1">
                   <Label>Cidade</Label>
                   <Select value={city} onValueChange={(v) => { setCity(v); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
