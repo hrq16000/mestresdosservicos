@@ -11,11 +11,13 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2 } from "lucide-react";
+import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackEstimator, trackLeadSubmit, trackWhatsApp } from "@/lib/track";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
+import { detectByGPS, detectByIP } from "@/lib/userLocation";
+import { BAIRROS_TOP } from "@/data/bairroServicos";
 
 const SITE = "https://mestredosservicos.com.br";
 const PHONE = "5541997452053";
@@ -74,6 +76,10 @@ const OrcamentoQuiz = () => {
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
+  const [endereco, setEndereco] = useState("");
+  const [complemento, setComplemento] = useState("");
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   const navigate = useNavigate();
 
   const result = useMemo(() => {
@@ -93,6 +99,8 @@ const OrcamentoQuiz = () => {
       `Olá! Acabei de fazer um *orçamento rápido* no site.%0A%0A` +
       `*Serviço:* ${result.svc.label}%0A` +
       `*Cidade:* ${city}${bairro ? " — " + bairro : ""}%0A` +
+      (endereco.trim() ? `*Endereço:* ${endereco.trim()}%0A` : "") +
+      (complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}%0A` : "") +
       `*Tamanho estimado:* ${result.dur.label}%0A` +
       `*Urgência:* ${result.urg.label}%0A` +
       `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}%0A%0A` +
@@ -116,6 +124,7 @@ const OrcamentoQuiz = () => {
       urgencia: result.urg.value,
       cidade: city,
       bairro: bairro || null,
+      endereco: [endereco.trim(), complemento.trim()].filter(Boolean).join(" — ") || null,
       descricao: desc,
       detected_source: "orcamento_quiz",
     });
