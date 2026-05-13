@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -14,7 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { trackEstimator, trackLeadSubmit, trackWhatsApp } from "@/lib/track";
+import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQuizSubmit } from "@/lib/track";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 import { detectByGPS, detectByIP } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
@@ -82,6 +82,11 @@ const OrcamentoQuiz = () => {
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   const navigate = useNavigate();
 
+  // Marca abertura da página /orcamento como "quiz aberto" para comparar com o modal.
+  useEffect(() => {
+    trackQuizOpen({ surface: "orcamento_page" });
+  }, []);
+
   const result = useMemo(() => {
     const svc = SERVICES.find((s) => s.slug === serviceSlug) ?? SERVICES[0];
     const dur = svc.durations.find((d) => d.value === duration) ?? svc.durations[0];
@@ -135,6 +140,13 @@ const OrcamentoQuiz = () => {
     }
     trackEstimator({ category: result.svc.label, label: result.dur.label, value: Math.round(result.min) });
     trackLeadSubmit({ surface: "orcamento_quiz", service: result.svc.label, city });
+    trackQuizSubmit({
+      surface: "orcamento_page",
+      service: result.svc.label,
+      city,
+      neighborhood: bairro,
+      address: endereco,
+    });
     if (cta === "whatsapp") {
       trackWhatsApp({ surface: "orcamento_quiz", service: result.svc.label, city });
       window.open(`https://wa.me/${PHONE}?text=${buildMessage()}`, "_blank", "noopener");
