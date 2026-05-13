@@ -840,6 +840,9 @@ const WhatsAppQuizDialog = ({
     setAddressConfirmed(false);
     setInformaticaPkg("");
     setWarrantyMode("orcamento");
+    setComplemento("");
+    setPickupMode("");
+    setBairroSuggestions([]);
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
