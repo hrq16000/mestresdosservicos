@@ -424,30 +424,31 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           </div>
         </section>
 
+        {/* CTA padrão de meio de página */}
+        <MidPriceCTA
+          service={data.servicoLabel}
+          city={data.cidade}
+          neighborhood={data.bairro}
+        />
+
         <section id="contato" className="py-12 bg-secondary scroll-mt-20">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-3">
               Precisa de {data.servicoLabel.toLowerCase()} no {data.bairro} agora?
             </h2>
             <p className="text-secondary-foreground/80 mb-5">A partir de R$ 99,99 (até 30 minutos)</p>
-            <a
-              href={wppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackWhatsApp({
-                  surface: "bairro_footer_cta",
-                  label: ctaLabel,
-                  service: data.servicoLabel,
-                  city: data.cidade,
-                  neighborhood: data.bairro,
-                })
-              }
-            >
-              <Button variant="default" size="xl" className="cta-shine gap-2">
-                <MessageCircle className="h-5 w-5" />{ctaLabel}
-              </Button>
-            </a>
+            <div className="flex justify-center">
+              <WhatsAppCTAButton
+                defaultService={data.servicoLabel}
+                defaultCity={data.cidade}
+                defaultNeighborhood={data.bairro}
+                label={ctaLabel}
+                placement="final"
+                variant="default"
+                size="xl"
+                noticeClassName="text-secondary-foreground/80"
+              />
+            </div>
           </div>
         </section>
       </main>
