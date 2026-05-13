@@ -132,11 +132,7 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
     "Pinhais": `Olá! Preciso de ${data.servicoLabel} no ${data.bairro} (Pinhais). Conseguem ir hoje?`,
     "Colombo": `Olá! Quero orçamento de ${data.servicoLabel} no ${data.bairro}, Colombo. Atende rápido?`,
   };
-  const wppText = cityMsg[data.cidade] ?? `Olá! Preciso de ${data.servicoLabel} no ${data.bairro}, ${data.cidade}. Pode me passar um orçamento?`;
-  const wpp = encodeURIComponent(wppText);
-  const wppUrl = `https://wa.me/5541997452053?text=${wpp}`;
-
-  // CTA label otimizado por cidade
+  // CTA label otimizado por cidade (mantemos para tracking/contexto)
   const ctaLabel = data.cidade === "São José dos Pinhais"
     ? `Orçamento agora no WhatsApp — ${data.bairro} / SJP`
     : data.cidade === "Curitiba"
@@ -233,25 +229,17 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
               {data.servicoLabel} no {data.bairro}
             </h1>
             <p className="text-primary-foreground/90 text-lg mb-6 max-w-2xl mx-auto">{c.intro}</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a
-                href={wppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackWhatsApp({
-                    surface: "bairro_hero",
-                    label: ctaLabel,
-                    service: data.servicoLabel,
-                    city: data.cidade,
-                    neighborhood: data.bairro,
-                  })
-                }
-              >
-                <Button variant="hero" size="lg" className="cta-shine gap-2 w-full sm:w-auto">
-                  <MessageCircle className="h-5 w-5" />{ctaLabel}
-                </Button>
-              </a>
+            <div className="flex justify-center">
+              <WhatsAppCTAButton
+                defaultService={data.servicoLabel}
+                defaultCity={data.cidade}
+                defaultNeighborhood={data.bairro}
+                label={ctaLabel}
+                placement="hero"
+                variant="hero"
+                size="lg"
+                noticeClassName="text-primary-foreground/70"
+              />
             </div>
           </div>
         </section>
