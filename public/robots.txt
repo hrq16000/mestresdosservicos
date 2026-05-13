@@ -111,6 +111,14 @@ Crawl-delay: 10
 Sitemap: https://mestredosservicos.com.br/sitemap.xml
 Sitemap: https://mestredosservicos.com.br/sitemap-index.xml
 Sitemap: https://mestredosservicos.com.br/sitemap-capitais.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-locations.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-services.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-neighborhoods.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-eletronicos.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-tecnicos.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-construcao.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-premium.xml
+Sitemap: https://mestredosservicos.com.br/sitemap-blog.xml
 
 # Host canônico
 Host: https://mestredosservicos.com.br
