@@ -14,6 +14,8 @@ type Ev = {
   address?: string;
   service?: string;
   surface?: string;
+  placement?: string;
+  equipment_type?: string;
   page_path?: string;
   timestamp: number;
 };
@@ -165,6 +167,12 @@ const ConversoesPanel = () => {
   const labelSurface = (s: string) => SURFACE_LABELS[s] || s;
   const opensBySurface = groupBy(opens, (e) => labelSurface(e.surface || "(sem origem)"));
   const submitsBySurface = groupBy(submits, (e) => labelSurface(e.surface || "(sem origem)"));
+  const byEquipment = groupBy(wa, (e) => e.equipment_type || "");
+  const opensByEquipment = groupBy(opens, (e) => e.equipment_type || "");
+  const submitsByEquipment = groupBy(submits, (e) => e.equipment_type || "");
+  const byPlacement = groupBy(wa, (e) => e.placement || "");
+  const opensByPlacement = groupBy(opens, (e) => e.placement || "");
+  const submitsByPlacement = groupBy(submits, (e) => e.placement || "");
   const telOpens = opens.filter((e) => e.surface === "global_intercept_tel").length;
   const waOpens = opens.filter(
     (e) => e.surface === "global_intercept" || e.surface === "float"
@@ -175,13 +183,15 @@ const ConversoesPanel = () => {
 
   const exportCSV = () => {
     const head =
-      "timestamp,event,service,city,neighborhood,address,surface,label,page\n";
+      "timestamp,event,service,equipment_type,placement,city,neighborhood,address,surface,label,page\n";
     const rows = filteredAll
       .map((e) =>
         [
           new Date(e.timestamp).toISOString(),
           e.event,
           e.service || "",
+          e.equipment_type || "",
+          e.placement || "",
           e.city || "",
           e.neighborhood || "",
           e.address || "",
@@ -321,6 +331,8 @@ const ConversoesPanel = () => {
           <TabsTrigger value="neighborhood">Por bairro</TabsTrigger>
           <TabsTrigger value="route">Por rota</TabsTrigger>
           <TabsTrigger value="origin">Por origem</TabsTrigger>
+          <TabsTrigger value="equipment">Equipamento</TabsTrigger>
+          <TabsTrigger value="placement">Placement</TabsTrigger>
           <TabsTrigger value="funnel">Funil</TabsTrigger>
         </TabsList>
 
@@ -434,6 +446,40 @@ const ConversoesPanel = () => {
               <CardContent>
                 <Table rows={submitsByService} headLabel="Serviço" />
               </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="equipment">
+          <div className="grid md:grid-cols-3 gap-4">
+            <Card>
+              <CardHeader><CardTitle>Cliques por equipamento</CardTitle></CardHeader>
+              <CardContent><Table rows={byEquipment} headLabel="equipment_type" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz aberto por equipamento</CardTitle></CardHeader>
+              <CardContent><Table rows={opensByEquipment} headLabel="equipment_type" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz enviado por equipamento</CardTitle></CardHeader>
+              <CardContent><Table rows={submitsByEquipment} headLabel="equipment_type" /></CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="placement">
+          <div className="grid md:grid-cols-3 gap-4">
+            <Card>
+              <CardHeader><CardTitle>Cliques por placement</CardTitle></CardHeader>
+              <CardContent><Table rows={byPlacement} headLabel="placement (hero/final/sticky/...)" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz aberto por placement</CardTitle></CardHeader>
+              <CardContent><Table rows={opensByPlacement} headLabel="placement" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz enviado por placement</CardTitle></CardHeader>
+              <CardContent><Table rows={submitsByPlacement} headLabel="placement" /></CardContent>
             </Card>
           </div>
         </TabsContent>
