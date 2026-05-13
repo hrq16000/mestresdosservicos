@@ -475,3 +475,14 @@
     box-shadow: none;
   }
 }
+
+/* Mobile sticky CTA spacing — evita que a barra inferior cubra conteúdo */
+@media (max-width: 767px) {
+  body.has-mobile-cta {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  /* Esconde o WhatsAppFloat enquanto a sticky bar mobile estiver visível */
+  body.has-mobile-cta [aria-label="Falar agora no WhatsApp — orçamento rápido"] {
+    display: none;
+  }
+}
