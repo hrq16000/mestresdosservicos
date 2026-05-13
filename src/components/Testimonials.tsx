@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Star, Quote, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
@@ -137,6 +137,7 @@ interface TestimonialsProps {
 const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => {
   const [expanded, setExpanded] = useState(false);
   const [items, setItems] = useState<Testimonial[]>(fallbackTestimonials);
+  const [areaFilter, setAreaFilter] = useState<string>("all");
 
   useEffect(() => {
     let cancelled = false;
@@ -175,7 +176,39 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
     };
   }, [cidade, bairroSlug]);
 
-  const visible = expanded ? items : items.slice(0, 3);
+  // Áreas/subserviços disponíveis baseados no que veio do banco/fallback.
+  // Mapeia o texto livre do `service` para uma "área" canônica via palavras-chave.
+  const areaOf = (s: string): string => {
+    const t = (s || "").toLowerCase();
+    if (/(el[eé]tric|eletric)/.test(t)) return "Elétrica";
+    if (/(hidr[aá]ulic|encanad)/.test(t)) return "Hidráulica";
+    if (/marido/.test(t)) return "Marido de Aluguel";
+    if (/(inform[aá]tic|computad|rede|wi-?fi|formata)/.test(t)) return "Informática";
+    if (/(montagem|m[oó]vel)/.test(t)) return "Montagem";
+    if (/(tv|som|placa|gpu|macbook|iphone|reparo)/.test(t)) return "Eletrônicos";
+    if (/(cftv|c[âa]mera)/.test(t)) return "CFTV";
+    if (/(pintur)/.test(t)) return "Pintura";
+    if (/(assist[eê]ncia|geladeir|fog[aã]o|lava-?roupa)/.test(t)) return "Assistência";
+    return "Outros";
+  };
+  const availableAreas = useMemo(() => {
+    const set = new Set<string>();
+    items.forEach((t) => set.add(areaOf(t.service)));
+    return Array.from(set);
+  }, [items]);
+  const filtered = useMemo(
+    () => (areaFilter === "all" ? items : items.filter((t) => areaOf(t.service) === areaFilter)),
+    [items, areaFilter],
+  );
+  const visible = expanded ? filtered : filtered.slice(0, 3);
+
+  // AggregateRating REAL — média e total a partir dos depoimentos atualmente carregados.
+  const ratingAvg = useMemo(() => {
+    if (items.length === 0) return 5;
+    const sum = items.reduce((a, t) => a + (Number(t.rating) || 0), 0);
+    return Math.round((sum / items.length) * 10) / 10;
+  }, [items]);
+  const ratingCount = items.length;
 
   // Schema: aggregateRating + Review individuais (rich results de avaliação).
   const reviewSchema = {
@@ -186,8 +219,8 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
     url: "https://mestredosservicos.com.br/",
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: String(items.length),
+      ratingValue: ratingAvg.toFixed(1),
+      reviewCount: String(ratingCount),
       bestRating: "5",
       worstRating: "1",
     },
