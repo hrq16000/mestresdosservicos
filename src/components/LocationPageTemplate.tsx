@@ -200,6 +200,16 @@ const LocationPageTemplate = ({
                 </div>
               ))}
             </div>
+            {/* CTA do meio: convida para WhatsApp após mostrar bairros */}
+            <div className="mt-10 flex justify-center">
+              <WhatsAppCTAButton
+                defaultCity={city}
+                placement="mid"
+                variant="hero"
+                size="lg"
+                showNotice={false}
+              />
+            </div>
           </div>
         </section>
 
@@ -254,7 +264,7 @@ const LocationPageTemplate = ({
             <div className="flex justify-center">
               <WhatsAppCTAButton
                 defaultCity={city}
-                label="Chamar no WhatsApp"
+                placement="final"
                 variant="default"
                 size="xl"
                 noticeClassName="text-secondary-foreground/80"
