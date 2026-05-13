@@ -14,6 +14,7 @@ import AlarmesPage from "./pages/AlarmesPage";
 // Pages
 import Index from "./pages/Index";
 import Servicos from "./pages/Servicos";
+import Precos from "./pages/Precos";
 import Eletrica from "./pages/Eletrica";
 import Hidraulica from "./pages/Hidraulica";
 import Pintura from "./pages/Pintura";
@@ -321,6 +322,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/servicos" element={<Servicos />} />
+            <Route path="/precos" element={<Precos />} />
             <Route path="/eletrica" element={<Eletrica />} />
             <Route path="/hidraulica" element={<Hidraulica />} />
             <Route path="/pintura" element={<Pintura />} />
