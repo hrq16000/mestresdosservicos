@@ -183,13 +183,15 @@ const ConversoesPanel = () => {
 
   const exportCSV = () => {
     const head =
-      "timestamp,event,service,city,neighborhood,address,surface,label,page\n";
+      "timestamp,event,service,equipment_type,placement,city,neighborhood,address,surface,label,page\n";
     const rows = filteredAll
       .map((e) =>
         [
           new Date(e.timestamp).toISOString(),
           e.event,
           e.service || "",
+          e.equipment_type || "",
+          e.placement || "",
           e.city || "",
           e.neighborhood || "",
           e.address || "",
