@@ -635,6 +635,47 @@ const ConversoesPanel = () => {
         rows={funnelByPlacement}
         keyLabel="Placement"
       />
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Modal vs Página /orçamento (taxa de abertura → envio → WhatsApp)</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-xs text-muted-foreground">
+                <tr className="border-b">
+                  <th className="text-left py-2">Canal</th>
+                  <th className="text-right py-2">Aberturas</th>
+                  <th className="text-right py-2">Envios (lead)</th>
+                  <th className="text-right py-2">% envio</th>
+                  <th className="text-right py-2">Cliques WhatsApp</th>
+                  <th className="text-right py-2">% WhatsApp</th>
+                </tr>
+              </thead>
+              <tbody>
+                {compareRows.map((r) => (
+                  <tr key={r.key} className="border-b last:border-0">
+                    <td className="py-2 font-medium">{r.key}</td>
+                    <td className="text-right tabular-nums">{r.opens}</td>
+                    <td className="text-right tabular-nums">{r.submits}</td>
+                    <td className="text-right tabular-nums text-muted-foreground">
+                      {r.opens ? `${Math.round(r.submitRate * 100)}%` : "—"}
+                    </td>
+                    <td className="text-right tabular-nums">{r.waClicks}</td>
+                    <td className="text-right tabular-nums text-muted-foreground">
+                      {r.opens ? `${Math.round(r.waRate * 100)}%` : "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="text-[11px] text-muted-foreground mt-2">
+              Modal = WhatsAppQuizDialog (popups, CTAs, intercept). Página = /orcamento (fluxo premium com estimativa).
+            </p>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 };
