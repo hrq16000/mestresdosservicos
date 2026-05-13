@@ -92,46 +92,50 @@ const CityQuickChips = () => {
       className="py-6 md:py-10 bg-muted/30 border-y border-border/40"
     >
       <div className="container max-w-5xl">
-        <div className="text-center mb-4 md:mb-6">
-          <h2 className="font-display text-lg md:text-2xl font-bold text-foreground mb-1">
-            Atendimento rápido na sua região
-          </h2>
-          <p className="text-muted-foreground text-xs md:text-sm">
-            Toque na cidade ou bairro e fale agora no WhatsApp
-          </p>
-        </div>
+        <details className="group">
+          <summary className="list-none cursor-pointer select-none text-center py-2 rounded-lg hover:bg-muted/50 transition-colors">
+            <span className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-foreground/80">
+              <MapPin className="h-3.5 w-3.5 text-primary" />
+              Ver todas as áreas atendidas (Curitiba e região)
+              <span className="text-muted-foreground font-normal group-open:hidden">▾</span>
+              <span className="text-muted-foreground font-normal hidden group-open:inline">▴</span>
+            </span>
+          </summary>
 
-        <div id="cidade-list" className="mb-3 md:mb-4 scroll-mt-20">
-          <p className="text-[10px] md:text-xs uppercase tracking-wide text-muted-foreground mb-2 font-semibold">
-            Cidades
-          </p>
-          <div className="flex flex-wrap gap-1.5 md:gap-2">
-            {CITIES.map((c) => (
-              <span
-                key={c.label}
-                id={`cidade-${c.city
-                  .toLowerCase()
-                  .normalize("NFD")
-                  .replace(/[\u0300-\u036f]/g, "")
-                  .replace(/\s+/g, "-")}`}
-                className="scroll-mt-20"
-              >
-                <Chip c={c} surface="home_city_chips" />
-              </span>
-            ))}
-          </div>
-        </div>
+          <div className="pt-4 md:pt-5">
+            <div id="cidade-list" className="mb-3 md:mb-4 scroll-mt-20">
+              <p className="text-[10px] md:text-xs uppercase tracking-wide text-muted-foreground mb-2 font-semibold">
+                Cidades
+              </p>
+              <div className="flex flex-wrap gap-1.5 md:gap-2">
+                {CITIES.map((c) => (
+                  <span
+                    key={c.label}
+                    id={`cidade-${c.city
+                      .toLowerCase()
+                      .normalize("NFD")
+                      .replace(/[\u0300-\u036f]/g, "")
+                      .replace(/\s+/g, "-")}`}
+                    className="scroll-mt-20"
+                  >
+                    <Chip c={c} surface="home_city_chips" />
+                  </span>
+                ))}
+              </div>
+            </div>
 
-        <div id="bairros" className="scroll-mt-20">
-          <p className="text-[10px] md:text-xs uppercase tracking-wide text-muted-foreground mb-2 font-semibold">
-            Bairros mais buscados
-          </p>
-          <div className="flex flex-wrap gap-1.5 md:gap-2">
-            {BAIRROS.map((c) => (
-              <Chip key={c.label} c={c} surface="home_bairro_chips" />
-            ))}
+            <div id="bairros" className="scroll-mt-20">
+              <p className="text-[10px] md:text-xs uppercase tracking-wide text-muted-foreground mb-2 font-semibold">
+                Bairros mais buscados
+              </p>
+              <div className="flex flex-wrap gap-1.5 md:gap-2">
+                {BAIRROS.map((c) => (
+                  <Chip key={c.label} c={c} surface="home_bairro_chips" />
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
+        </details>
       </div>
     </section>
   );
