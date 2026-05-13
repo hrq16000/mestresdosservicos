@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair, Cpu } from "lucide-react";
 import { trackWhatsApp } from "@/lib/track";
 
@@ -38,7 +37,7 @@ const HomeServicesQuickCTA = () => {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-w-5xl mx-auto">
-          {SERVICES.map(({ label, icon: Icon, page, message }) => {
+          {SERVICES.map(({ label, icon: Icon, message }) => {
             const href = `https://wa.me/5541997452053?text=${encodeURIComponent(message)}`;
             return (
               <a
@@ -58,13 +57,6 @@ const HomeServicesQuickCTA = () => {
                 <span className="text-[11px] text-muted-foreground">
                   a partir de <strong className="text-primary">R$ 99,99</strong>
                 </span>
-                <Link
-                  to={page}
-                  onClick={(e) => e.stopPropagation()}
-                  className="text-[11px] text-muted-foreground/80 underline hover:text-primary"
-                >
-                  ver detalhes
-                </Link>
               </a>
             );
           })}
