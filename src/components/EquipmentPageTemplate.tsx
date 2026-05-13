@@ -17,6 +17,8 @@ interface EquipmentPageTemplateProps {
   problems: string[];
   brands: string[];
   neighborhoods?: string[];
+  /** Categoria curta para tracking (TV, Geladeira, Máquina de Lavar…). */
+  equipmentType?: string;
   /** Conteúdo extra renderizado antes do CTA final (ex.: TVDefectsDetail). */
   extraContent?: ReactNode;
 }
@@ -29,6 +31,7 @@ const EquipmentPageTemplate = ({
   problems,
   brands,
   neighborhoods,
+  equipmentType,
   extraContent,
 }: EquipmentPageTemplateProps) => {
   return (
@@ -53,6 +56,7 @@ const EquipmentPageTemplate = ({
                 <WhatsAppCTAButton
                   defaultService={equipment}
                   defaultCity={city}
+                  equipmentType={equipmentType ?? equipment}
                   placement="hero"
                   variant="hero"
                   size="xl"
@@ -147,6 +151,7 @@ const EquipmentPageTemplate = ({
               <WhatsAppCTAButton
                 defaultService={equipment}
                 defaultCity={city}
+                equipmentType={equipmentType ?? equipment}
                 placement="final"
                 variant="hero"
                 size="xl"
