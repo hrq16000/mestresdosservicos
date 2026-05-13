@@ -664,6 +664,63 @@ export type Database = {
         }
         Relationships: []
       }
+      testimonials: {
+        Row: {
+          author_name: string
+          bairro: string | null
+          bairro_slug: string | null
+          cidade: string | null
+          created_at: string
+          display_order: number
+          id: string
+          is_approved: boolean
+          is_blocked: boolean
+          is_featured: boolean
+          is_published: boolean
+          photo_url: string | null
+          rating: number
+          servico: string
+          testimonial_text: string
+          updated_at: string
+        }
+        Insert: {
+          author_name: string
+          bairro?: string | null
+          bairro_slug?: string | null
+          cidade?: string | null
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_approved?: boolean
+          is_blocked?: boolean
+          is_featured?: boolean
+          is_published?: boolean
+          photo_url?: string | null
+          rating: number
+          servico: string
+          testimonial_text: string
+          updated_at?: string
+        }
+        Update: {
+          author_name?: string
+          bairro?: string | null
+          bairro_slug?: string | null
+          cidade?: string | null
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_approved?: boolean
+          is_blocked?: boolean
+          is_featured?: boolean
+          is_published?: boolean
+          photo_url?: string | null
+          rating?: number
+          servico?: string
+          testimonial_text?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
