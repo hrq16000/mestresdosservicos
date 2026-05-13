@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "bun scripts/check-quiz-interceptor.ts",
+    "prebuild": "bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "check:quiz-links": "bun scripts/check-quiz-interceptor.ts",
@@ -23,7 +23,8 @@
     "check:banners": "node scripts/verify-banners.mjs",
     "check:anchors": "node scripts/check-anchors.mjs",
     "gen:sitemap-bairros": "bunx tsx scripts/gen-sitemap-bairros.ts",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:content": "node scripts/check-content-consistency.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
