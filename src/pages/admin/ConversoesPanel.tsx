@@ -214,6 +214,41 @@ const ConversoesPanel = () => {
   const coveredCount = wa.filter((e) => isCovered(e.city)).length;
   const partnerCount = wa.filter((e) => e.city && !isCovered(e.city)).length;
 
+  // Comparativo Modal (WhatsAppQuizDialog) vs Página /orcamento
+  const isModalOpen = (e: Ev) =>
+    e.event === "whatsapp_quiz_open" &&
+    !!e.surface &&
+    e.surface !== "orcamento_page";
+  const isPageOpen = (e: Ev) =>
+    e.event === "whatsapp_quiz_open" && e.surface === "orcamento_page";
+  const isModalSubmit = (e: Ev) =>
+    e.event === "whatsapp_quiz_submit" && e.surface !== "orcamento_page";
+  const isPageSubmit = (e: Ev) =>
+    e.event === "whatsapp_quiz_submit" && e.surface === "orcamento_page";
+  const isModalWA = (e: Ev) =>
+    e.event === "whatsapp_click" && e.surface !== "orcamento_quiz";
+  const isPageWA = (e: Ev) =>
+    e.event === "whatsapp_click" && e.surface === "orcamento_quiz";
+
+  const compareRows = [
+    {
+      key: "Modal (WhatsAppQuizDialog)",
+      opens: filteredAll.filter(isModalOpen).length,
+      submits: filteredAll.filter(isModalSubmit).length,
+      waClicks: filteredAll.filter(isModalWA).length,
+    },
+    {
+      key: "Página /orcamento",
+      opens: filteredAll.filter(isPageOpen).length,
+      submits: filteredAll.filter(isPageSubmit).length,
+      waClicks: filteredAll.filter(isPageWA).length,
+    },
+  ].map((r) => ({
+    ...r,
+    submitRate: r.opens ? r.submits / r.opens : 0,
+    waRate: r.opens ? r.waClicks / r.opens : 0,
+  }));
+
   const exportCSV = () => {
     const head =
       "timestamp,event,service,equipment_type,placement,city,neighborhood,address,surface,label,page\n";
