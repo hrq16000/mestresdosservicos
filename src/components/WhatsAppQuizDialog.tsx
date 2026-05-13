@@ -677,14 +677,20 @@ const WhatsAppQuizDialog = ({
   }, [open]);
 
   // Quando a cidade muda, recalcula compatibilidade do bairro:
-  // se o bairro atual não pertence à nova cidade (ou é "Outra"), limpa.
+  // - tenta resolver via matcher fuzzy (ex.: "Centro/Sede" → "Centro",
+  //   "S. Felicidade" → "Santa Felicidade") antes de limpar.
+  // - só limpa se realmente não houver match plausível.
   useEffect(() => {
     if (!open) return;
     const effectiveCity = city === "Outra" ? customCity : city;
     if (!effectiveCity || !neighborhood) return;
     const list = BAIRROS_POR_CIDADE[effectiveCity];
     if (!list) return; // cidade sem mapeamento — mantém o que o usuário digitou
-    if (!list.includes(neighborhood)) {
+    if (list.includes(neighborhood)) return;
+    const canonical = findCanonicalBairro(neighborhood, list);
+    if (canonical) {
+      setNeighborhood(canonical);
+    } else {
       setNeighborhood("");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
