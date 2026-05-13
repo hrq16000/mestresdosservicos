@@ -1730,30 +1730,8 @@ const WhatsAppQuizDialog = ({
                 </div>
               )}
               {isWarrantyEligible(service, subService) && (
-                <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5">
-                  <Label className="text-xs font-semibold text-foreground mb-1.5 block">
-                    Como prefere o atendimento?
-                  </Label>
-                  <RadioGroup
-                    value={pickupMode}
-                    onValueChange={(v) => setPickupMode(v as "" | "levar" | "coletar")}
-                    className="grid grid-cols-1 gap-1.5"
-                  >
-                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
-                      <RadioGroupItem value="levar" className="mt-0.5" />
-                      <span>
-                        <strong>Vou levar à oficina</strong>
-                        <span className="block text-[10px] text-muted-foreground">Sem custo de coleta. Endereço da oficina enviado pelo WhatsApp.</span>
-                      </span>
-                    </Label>
-                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
-                      <RadioGroupItem value="coletar" className="mt-0.5" />
-                      <span>
-                        <strong>Coleta agendada</strong>
-                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM. Valor da coleta combinado pelo WhatsApp conforme distância. Devolução agendada após o reparo.</span>
-                      </span>
-                    </Label>
-                  </RadioGroup>
+                <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5 text-[11px] text-muted-foreground">
+                  <strong className="text-foreground">Coleta/Entrega:</strong> sem custo extra — está incluída na taxa de diagnóstico de <strong>R$ 90,00</strong>, cobrada apenas em caso de desistência ou orçamento não aprovado. Aprovando o reparo (a partir de <strong>R$ 300,00</strong>), a taxa é abatida do total. Detalhes finalizados pelo WhatsApp.
                 </div>
               )}
             </div>
