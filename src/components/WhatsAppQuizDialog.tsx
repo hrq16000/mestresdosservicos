@@ -1046,6 +1046,7 @@ const WhatsAppQuizDialog = ({
         photos: photos as any,
         user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 300) : null,
         status: "novo",
+        detected_source: "modal",
       } as any);
       // Alerta imediato no WhatsApp do admin (CallMeBot)
       supabase.functions.invoke("notify-admin", {
