@@ -10,6 +10,10 @@ type TrackParams = {
   neighborhood?: string;
   address?: string;
   service?: string;
+  /** Tipo de equipamento (TV, Geladeira, Notebook, Câmera, etc.) — usado em relatórios por categoria. */
+  equipmentType?: string;
+  /** Onde o CTA está posicionado (hero/mid/final/float/sticky_mobile/faq). */
+  placement?: string;
   surface?: string; // ex: "hero", "float", "bairro_page", "price_section"
   value?: number;
   [k: string]: unknown;
@@ -33,6 +37,8 @@ export function trackClick(params: TrackParams) {
       neighborhood: params.neighborhood,
       address: params.address,
       service: params.service,
+      equipment_type: params.equipmentType,
+      placement: params.placement,
       surface: params.surface,
       value: params.value,
       page_path: window.location.pathname,

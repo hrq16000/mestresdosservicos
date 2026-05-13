@@ -46,6 +46,8 @@ interface WhatsAppCTAButtonProps {
   defaultService?: string;
   defaultCity?: string;
   defaultNeighborhood?: string;
+  /** Tipo de equipamento (TV, Notebook, Câmera, Geladeira…) — propagado para tracking. */
+  equipmentType?: string;
   label?: string;
   variant?: ButtonProps["variant"];
   size?: ButtonProps["size"];
@@ -72,6 +74,7 @@ const WhatsAppCTAButton = ({
   defaultService,
   defaultCity,
   defaultNeighborhood,
+  equipmentType,
   label,
   variant = "whatsapp",
   size = "lg",
@@ -115,6 +118,7 @@ const WhatsAppCTAButton = ({
             service: defaultService,
             city: defaultCity,
             neighborhood: defaultNeighborhood,
+            equipmentType,
             placement,
           });
           trackQuizOpen({
@@ -123,6 +127,7 @@ const WhatsAppCTAButton = ({
             service: defaultService,
             city: defaultCity,
             neighborhood: defaultNeighborhood,
+            equipmentType,
             placement,
           });
           setOpen(true);

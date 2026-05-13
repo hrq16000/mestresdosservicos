@@ -3,6 +3,7 @@ import { Tv } from "lucide-react";
 import EquipmentPageTemplate from "@/components/EquipmentPageTemplate";
 import { equipmentData } from "@/data/equipment";
 import TVDefectsDetail from "@/components/TVDefectsDetail";
+import TVFAQ from "@/components/TVFAQ";
 
 const ConsertoTV = () => {
   const data = equipmentData.tv;
@@ -20,7 +21,13 @@ const ConsertoTV = () => {
         description="Assistência técnica especializada em conserto de TV LED, LCD e Smart TV de todas as marcas. Diagnóstico preciso e garantia."
         problems={data.problems}
         brands={data.brands}
-        extraContent={<TVDefectsDetail />}
+        equipmentType="TV"
+        extraContent={
+          <>
+            <TVDefectsDetail />
+            <TVFAQ />
+          </>
+        }
       />
     </>
   );
