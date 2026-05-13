@@ -25,6 +25,7 @@ import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
+import { findCanonicalBairro } from "@/lib/bairroMatch";
 import { INFORMATICA_PACKAGES, type InformaticaPackageId } from "@/data/informaticaPackages";
 
 // Re-export para compatibilidade com imports legados.
