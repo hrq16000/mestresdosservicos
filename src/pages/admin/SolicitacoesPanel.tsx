@@ -60,6 +60,7 @@ const SolicitacoesPanel = () => {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [serviceFilter, setServiceFilter] = useState<string>("all");
   const [cityFilter, setCityFilter] = useState<string>("all");
+  const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [selected, setSelected] = useState<Submission | null>(null);
   const [editNotes, setEditNotes] = useState("");
 
@@ -105,6 +106,10 @@ const SolicitacoesPanel = () => {
     () => Array.from(new Set(rows.map((r) => r.cidade).filter(Boolean))) as string[],
     [rows]
   );
+  const sources = useMemo(
+    () => Array.from(new Set(rows.map((r) => r.detected_source).filter(Boolean))) as string[],
+    [rows]
+  );
 
   const filtered = useMemo(() => {
     const s = search.trim().toLowerCase();
@@ -112,11 +117,12 @@ const SolicitacoesPanel = () => {
       if (statusFilter !== "all" && r.status !== statusFilter) return false;
       if (serviceFilter !== "all" && r.servico !== serviceFilter) return false;
       if (cityFilter !== "all" && r.cidade !== cityFilter) return false;
+      if (sourceFilter !== "all" && (r.detected_source || "—") !== sourceFilter) return false;
       if (!s) return true;
       return [r.nome, r.telefone, r.bairro, r.endereco, r.descricao]
         .filter(Boolean).some((x) => String(x).toLowerCase().includes(s));
     });
-  }, [rows, search, statusFilter, serviceFilter, cityFilter]);
+  }, [rows, search, statusFilter, serviceFilter, cityFilter, sourceFilter]);
 
   const stats = useMemo(() => {
     const by = (k: string) => rows.filter((r) => r.status === k).length;
@@ -264,6 +270,13 @@ const SolicitacoesPanel = () => {
             <SelectContent>
               <SelectItem value="all">Todas as cidades</SelectItem>
               {cities.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={sourceFilter} onValueChange={setSourceFilter}>
+            <SelectTrigger className="w-[170px]"><SelectValue placeholder="Canal" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos os canais</SelectItem>
+              {sources.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
             </SelectContent>
           </Select>
         </div>
