@@ -134,3 +134,24 @@ export const trackBlogFilter = (category: string) =>
 
 export const trackEstimator = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "tv_estimator_calc", category: "engagement", ...extra });
+
+/**
+ * Eventos de localização (GPS aceito, IP, manual, negado).
+ * Usado para medir taxa de aceite do prompt e qualidade da detecção.
+ */
+export const trackLocation = (
+  outcome:
+    | "gps_accepted"
+    | "gps_denied"
+    | "gps_unavailable"
+    | "ip_used"
+    | "manual_set"
+    | "manual_corrected",
+  extra: Omit<TrackParams, "event"> = {},
+) =>
+  trackClick({
+    event: "location_outcome",
+    category: "engagement",
+    label: outcome,
+    ...extra,
+  });

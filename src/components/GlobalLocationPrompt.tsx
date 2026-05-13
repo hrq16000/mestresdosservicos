@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { setUserLocation, getUserLocation, detectByIP } from "@/lib/userLocation";
 import { logLocationConsent } from "@/lib/locationConsent";
+import { trackLocation } from "@/lib/track";
+import { toast } from "sonner";
 
 const ASK_KEY = "mds_geo_asked_v1";
 
@@ -41,11 +43,13 @@ const GlobalLocationPrompt = () => {
               country: r.country,
               consent: true,
             });
+            trackLocation("ip_used", { city: r.city, surface: "global_prompt" });
           }
         } catch {}
       };
 
       if (!navigator.geolocation) {
+        trackLocation("gps_unavailable", { surface: "global_prompt" });
         void ipFallback();
         return;
       }
@@ -75,6 +79,11 @@ const GlobalLocationPrompt = () => {
                 neighborhood,
                 consent: true,
               });
+              trackLocation("gps_accepted", {
+                city,
+                neighborhood,
+                surface: "global_prompt",
+              });
             } else {
               void ipFallback();
             }
@@ -84,6 +93,14 @@ const GlobalLocationPrompt = () => {
         },
         () => {
           logLocationConsent({ source: "denied", provider: "gps", consent: false });
+          trackLocation("gps_denied", { surface: "global_prompt" });
+          // Pequena UI fallback: avisa o usuário que pode informar manualmente.
+          try {
+            toast("Não conseguimos detectar sua região automaticamente.", {
+              description: "Toque em \u201cInformar minha região\u201d no Hero para um atendimento mais preciso.",
+              duration: 6000,
+            });
+          } catch {}
           void ipFallback();
         },
         { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
@@ -94,11 +111,17 @@ const GlobalLocationPrompt = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("touchmove", onScroll);
       window.removeEventListener("wheel", onScroll);
+      window.removeEventListener("pointerdown", onScroll);
+      window.removeEventListener("keydown", onScroll);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("touchmove", onScroll, { passive: true });
     window.addEventListener("wheel", onScroll, { passive: true });
+    // Mobile: alguns navegadores não disparam scroll/touchmove imediatamente —
+    // pointerdown/keydown são mais confiáveis na primeira interação.
+    window.addEventListener("pointerdown", onScroll, { passive: true });
+    window.addEventListener("keydown", onScroll);
     // Fallback: dispara após ~2s mesmo sem interação, para já confirmar a região no Hero.
     const timer = window.setTimeout(() => onScroll(), 2000);
     return () => {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { MapPin, CheckCircle2, Loader2, Pencil } from "lucide-react";
 import { detectByIP, getUserLocation, setUserLocation, type UserLocation } from "@/lib/userLocation";
 import LocationSelector from "./LocationSelector";
+import { trackLocation } from "@/lib/track";
 
 /**
  * Linha inline no Hero (logo abaixo do CTA) confirmando a localização do usuário.
@@ -39,6 +40,11 @@ const HeroLocationConfirm = () => {
     if (!loc) return;
     setUserLocation({ ...loc, source: "manual", provider: loc.provider });
     setConfirmed(true);
+    trackLocation("manual_corrected", {
+      city: loc.city,
+      neighborhood: loc.neighborhood,
+      surface: "hero_confirm",
+    });
   };
 
   if (loading) {
