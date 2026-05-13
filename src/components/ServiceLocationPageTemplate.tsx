@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 import EmergencyBanner from "./EmergencyBanner";
 import { getServiceCityFaqs, buildFaqPageSchema } from "@/data/serviceCityFaqs";
 import type { NicheKey } from "@/data/brandsByNiche";
@@ -239,7 +240,10 @@ const ServiceLocationPageTemplate = ({
           </div>
         </section>
 
-        {/* CTA */}
+        {/* CTA padrão de meio de página */}
+        <MidPriceCTA service={service} city={city} />
+
+        {/* CTA Final */}
         <section className="py-16 bg-secondary">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">
