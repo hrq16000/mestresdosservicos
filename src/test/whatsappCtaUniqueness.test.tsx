@@ -52,7 +52,7 @@ describe("WhatsApp CTA — single source of truth", () => {
     const offenders: string[] = [];
     const heroRe = /href=["'`]https:\/\/wa\.me\/[^"'`]+["'`][\s\S]{0,400}?<Button\b/;
     for (const f of files) {
-      if (allowed.has(f.replaceAll("\\", "/"))) continue;
+      if (allowed.has(f.split("\\").join("/"))) continue;
       const src = readFileSync(f, "utf8");
       // Only flag templates / page-level files, not data/config helpers.
       if (!/Template\.tsx$/.test(f) && !f.includes("/pages/")) continue;
