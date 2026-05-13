@@ -837,7 +837,7 @@ const WhatsAppQuizDialog = ({
     setCustomCity("");
     setAddress("");
     setAddressConfirmed(false);
-    setInformaticaPkg("");
+    setInformaticaPkg("orcamento-wpp");
     setWarrantyMode("orcamento");
     setComplemento("");
     
