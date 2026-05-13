@@ -112,7 +112,7 @@ const Precos = () => {
                       <WhatsAppCTAButton
                         service="orcamento-precos"
                         equipmentType="geral"
-                        placement="precos_card"
+                        placement="mid"
                         variant={t.highlight ? "default" : "outline"}
                         className="w-full gap-2"
                       >
