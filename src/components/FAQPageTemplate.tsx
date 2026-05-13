@@ -1,6 +1,5 @@
-import { LucideIcon, MessageCircle, Phone, ChevronDown } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { Button } from "@/components/ui/button";
 import {
   Accordion,
   AccordionContent,
@@ -10,6 +9,8 @@ import {
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 
 interface FAQItem {
   question: string;
@@ -132,31 +133,26 @@ const FAQPageTemplate = ({
             </div>
           </section>
 
-          {/* CTA */}
+          {/* CTA padrão de meio de página */}
+          <MidPriceCTA service={serviceName} />
+
+          {/* CTA Final */}
           <section className="py-16 bg-secondary">
             <div className="container text-center">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">
                 Ainda tem dúvidas?
               </h2>
               <p className="text-secondary-foreground/80 mb-6">
-                Entre em contato conosco pelo WhatsApp ou telefone
+                Fale com a gente agora pelo WhatsApp
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="https://wa.me/5541997452053?text=Olá! Tenho uma dúvida sobre os serviços."
-                  rel="noopener noreferrer"
-                >
-                  <Button variant="default" size="xl" className="gap-2">
-                    <MessageCircle className="h-5 w-5" />
-                    Chamar no WhatsApp
-                  </Button>
-                </a>
-                <a href="https://wa.me/5541997452053?text=Olá! Tenho uma dúvida.">
-                  <Button variant="outline" size="lg" className="gap-2 border-secondary-foreground/30 text-secondary-foreground hover:bg-secondary-foreground/10">
-                    <Phone className="h-5 w-5" />
-                    Solicitar contato
-                  </Button>
-                </a>
+              <div className="flex justify-center">
+                <WhatsAppCTAButton
+                  defaultService={serviceName}
+                  placement="final"
+                  variant="default"
+                  size="xl"
+                  noticeClassName="text-secondary-foreground/80"
+                />
               </div>
             </div>
           </section>
