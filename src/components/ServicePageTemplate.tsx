@@ -6,6 +6,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 
 interface ServiceSchemaData {
   serviceName: string;
@@ -258,7 +259,10 @@ const ServicePageTemplate = ({
             </section>
           )}
 
-          {/* CTA */}
+          {/* CTA padrão de meio de página — R$ 99,99 + WhatsApp */}
+          <MidPriceCTA service={title} />
+
+          {/* CTA Final */}
           <section className="py-16 bg-secondary">
             <div className="container text-center">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">

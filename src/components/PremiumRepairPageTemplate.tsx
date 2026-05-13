@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import { Button } from "./ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 
 interface PremiumRepairPageTemplateProps {
   city: string;
@@ -236,6 +237,9 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
               </div>
             </div>
           </section>
+
+          {/* CTA padrão de meio de página */}
+          <MidPriceCTA service={config.title} city={city} />
 
           {/* CTA Final */}
           <section className="py-16 bg-primary">

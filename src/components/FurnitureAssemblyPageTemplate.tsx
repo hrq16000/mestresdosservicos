@@ -1,10 +1,11 @@
-import { Armchair, MessageCircle, Phone, Check, MapPin } from "lucide-react";
+import { Armchair, Check, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 
 interface FurnitureAssemblyPageTemplateProps {
   neighborhood: string;
@@ -30,7 +31,6 @@ const FurnitureAssemblyPageTemplate = ({
     "Móveis de escritório",
   ];
 
-  const whatsappMessage = encodeURIComponent(`Olá! Preciso de montagem de móveis no ${neighborhood}, ${city}.`);
   const cityUrl = `/montagem-moveis-${citySlug}`;
 
   // Nearby neighborhoods based on city
@@ -72,17 +72,16 @@ const FurnitureAssemblyPageTemplate = ({
                 Montador profissional de móveis no bairro {neighborhood}. Guarda-roupas, camas, estantes, 
                 escrivaninhas e muito mais com qualidade garantida.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href={`https://wa.me/5541997452053?text=${whatsappMessage}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Button variant="hero" size="lg" className="w-full sm:w-auto gap-2">
-                    <MessageCircle className="h-5 w-5" />
-                    Solicitar Orçamento
-                  </Button>
-                </a>
+              <div className="flex justify-center">
+                <WhatsAppCTAButton
+                  defaultService="Montagem de Móveis"
+                  defaultCity={city}
+                  defaultNeighborhood={neighborhood}
+                  placement="hero"
+                  variant="hero"
+                  size="xl"
+                  noticeClassName="text-primary-foreground/70"
+                />
               </div>
             </div>
           </div>
@@ -187,23 +186,27 @@ const FurnitureAssemblyPageTemplate = ({
           </section>
         )}
 
-        {/* CTA */}
+        {/* CTA padrão de meio de página */}
+        <MidPriceCTA service="Montagem de Móveis" city={city} neighborhood={neighborhood} />
+
+        {/* CTA Final */}
         <section className="py-16 bg-secondary">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">
               Móvel chegou no {neighborhood}?
             </h2>
             <p className="text-secondary-foreground/80 mb-6">Orçamento grátis pelo WhatsApp!</p>
-            <a
-              href={`https://wa.me/5541997452053?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button variant="default" size="xl" className="gap-2">
-                <MessageCircle className="h-5 w-5" />
-                Chamar Montador
-              </Button>
-            </a>
+            <div className="flex justify-center">
+              <WhatsAppCTAButton
+                defaultService="Montagem de Móveis"
+                defaultCity={city}
+                defaultNeighborhood={neighborhood}
+                placement="final"
+                variant="default"
+                size="xl"
+                noticeClassName="text-secondary-foreground/80"
+              />
+            </div>
           </div>
         </section>
       </main>

@@ -101,6 +101,7 @@ const WhatsAppCTAButton = ({
       <Button
         variant={variant}
         size={size}
+        data-testid="whatsapp-cta-button"
         className={cn(
           "gap-2 cta-shine cta-glow",
           placement === "mid" && "shadow-md",

@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 
 interface NeighborhoodPageTemplateProps {
   neighborhood: string;
@@ -289,6 +290,10 @@ const NeighborhoodPageTemplate = ({
             </div>
           </div>
         </section>
+
+        {/* CTA padrão de meio de página */}
+        <MidPriceCTA city={city} neighborhood={neighborhood} />
+
         <section className="py-16 bg-secondary">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">

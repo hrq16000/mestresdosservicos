@@ -8,6 +8,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ScarcityBanner from "@/components/ScarcityBanner";
 import TrustBadges from "@/components/TrustBadges";
 import NearYouBanner from "@/components/NearYouBanner";
+import HomeServicesQuickCTA from "@/components/HomeServicesQuickCTA";
 
 // Below-the-fold: lazy-loaded to improve LCP/INP
 const ClientTypes = lazy(() => import("@/components/ClientTypes"));
@@ -223,6 +224,7 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           <Hero />
+          <HomeServicesQuickCTA />
           <NearYouBanner />
           <ScarcityBanner />
           <TrustBadges />

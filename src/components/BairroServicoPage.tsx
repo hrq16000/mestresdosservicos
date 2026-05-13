@@ -1,13 +1,14 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { MapPin, MessageCircle, Phone, Check, Star, Clock, Shield } from "lucide-react";
+import { MapPin, Check, Star, Clock, Shield } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
-import { Button } from "./ui/button";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
 import { BAIRRO_SERVICOS, SERVICOS_BAIRRO } from "@/data/bairroServicos";
-import { trackWhatsApp, trackPhone, trackClick } from "@/lib/track";
+import { trackClick } from "@/lib/track";
 
 const SITE = "https://mestredosservicos.com.br";
 
@@ -131,11 +132,7 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
     "Pinhais": `Olá! Preciso de ${data.servicoLabel} no ${data.bairro} (Pinhais). Conseguem ir hoje?`,
     "Colombo": `Olá! Quero orçamento de ${data.servicoLabel} no ${data.bairro}, Colombo. Atende rápido?`,
   };
-  const wppText = cityMsg[data.cidade] ?? `Olá! Preciso de ${data.servicoLabel} no ${data.bairro}, ${data.cidade}. Pode me passar um orçamento?`;
-  const wpp = encodeURIComponent(wppText);
-  const wppUrl = `https://wa.me/5541997452053?text=${wpp}`;
-
-  // CTA label otimizado por cidade
+  // CTA label otimizado por cidade (mantemos para tracking/contexto)
   const ctaLabel = data.cidade === "São José dos Pinhais"
     ? `Orçamento agora no WhatsApp — ${data.bairro} / SJP`
     : data.cidade === "Curitiba"
@@ -232,25 +229,17 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
               {data.servicoLabel} no {data.bairro}
             </h1>
             <p className="text-primary-foreground/90 text-lg mb-6 max-w-2xl mx-auto">{c.intro}</p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a
-                href={wppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackWhatsApp({
-                    surface: "bairro_hero",
-                    label: ctaLabel,
-                    service: data.servicoLabel,
-                    city: data.cidade,
-                    neighborhood: data.bairro,
-                  })
-                }
-              >
-                <Button variant="hero" size="lg" className="cta-shine gap-2 w-full sm:w-auto">
-                  <MessageCircle className="h-5 w-5" />{ctaLabel}
-                </Button>
-              </a>
+            <div className="flex justify-center">
+              <WhatsAppCTAButton
+                defaultService={data.servicoLabel}
+                defaultCity={data.cidade}
+                defaultNeighborhood={data.bairro}
+                label={ctaLabel}
+                placement="hero"
+                variant="hero"
+                size="lg"
+                noticeClassName="text-primary-foreground/70"
+              />
             </div>
           </div>
         </section>
@@ -435,30 +424,31 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
           </div>
         </section>
 
+        {/* CTA padrão de meio de página */}
+        <MidPriceCTA
+          service={data.servicoLabel}
+          city={data.cidade}
+          neighborhood={data.bairro}
+        />
+
         <section id="contato" className="py-12 bg-secondary scroll-mt-20">
           <div className="container text-center">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-3">
               Precisa de {data.servicoLabel.toLowerCase()} no {data.bairro} agora?
             </h2>
             <p className="text-secondary-foreground/80 mb-5">A partir de R$ 99,99 (até 30 minutos)</p>
-            <a
-              href={wppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackWhatsApp({
-                  surface: "bairro_footer_cta",
-                  label: ctaLabel,
-                  service: data.servicoLabel,
-                  city: data.cidade,
-                  neighborhood: data.bairro,
-                })
-              }
-            >
-              <Button variant="default" size="xl" className="cta-shine gap-2">
-                <MessageCircle className="h-5 w-5" />{ctaLabel}
-              </Button>
-            </a>
+            <div className="flex justify-center">
+              <WhatsAppCTAButton
+                defaultService={data.servicoLabel}
+                defaultCity={data.cidade}
+                defaultNeighborhood={data.bairro}
+                label={ctaLabel}
+                placement="final"
+                variant="default"
+                size="xl"
+                noticeClassName="text-secondary-foreground/80"
+              />
+            </div>
           </div>
         </section>
       </main>
