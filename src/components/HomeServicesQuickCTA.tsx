@@ -36,7 +36,7 @@ const HomeServicesQuickCTA = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-w-5xl mx-auto">
+        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 gap-2 max-w-4xl mx-auto">
           {SERVICES.map(({ label, icon: Icon, message }) => {
             const href = `https://wa.me/5541997452053?text=${encodeURIComponent(message)}`;
             return (
@@ -46,16 +46,13 @@ const HomeServicesQuickCTA = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsApp({ surface: "home_quick_services", label, service: label })}
-                className="group flex flex-col items-center justify-between gap-2 rounded-xl border border-border/60 bg-card p-4 text-center hover:border-secondary/60 hover:shadow-card transition-all"
+                className="group flex flex-col items-center justify-center gap-1.5 rounded-lg border border-border/50 bg-card px-2 py-3 text-center hover:border-secondary/60 hover:bg-secondary/5 transition-colors"
               >
-                <div className="w-11 h-11 rounded-xl bg-secondary/15 flex items-center justify-center group-hover:bg-secondary/25 transition-colors">
-                  <Icon className="h-5 w-5 text-primary" />
+                <div className="w-9 h-9 rounded-lg bg-secondary/15 flex items-center justify-center group-hover:bg-secondary/25 transition-colors">
+                  <Icon className="h-4.5 w-4.5 text-primary" />
                 </div>
-                <span className="text-sm font-semibold text-foreground leading-tight">
+                <span className="text-xs sm:text-sm font-semibold text-foreground leading-tight">
                   {label}
-                </span>
-                <span className="text-[11px] text-muted-foreground">
-                  a partir de <strong className="text-primary">R$ 99,99</strong>
                 </span>
               </a>
             );
