@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Armchair, MessageCircle, Phone, Check, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -51,9 +52,7 @@ const MontagemMoveisAguaVerde = () => {
                 <p className="text-secondary text-xl font-semibold mb-2">Curitiba - PR</p>
                 <p className="text-primary-foreground/80 text-lg mb-8">Montador profissional de móveis no bairro Água Verde.</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a href="https://wa.me/5541997452053?text=Olá! Preciso de montagem de móveis no Água Verde." target="_blank" rel="noopener noreferrer">
-                    <Button variant="hero" size="lg" className="w-full sm:w-auto gap-2"><MessageCircle className="h-5 w-5" />Solicitar Orçamento</Button>
-                  </a>
+                  <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
               </div>
             </div>
@@ -85,9 +84,7 @@ const MontagemMoveisAguaVerde = () => {
             <div className="container text-center">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">Móvel chegou no Água Verde?</h2>
               <p className="text-secondary-foreground/80 mb-6">Orçamento grátis pelo WhatsApp!</p>
-              <a href="https://wa.me/5541997452053?text=Olá! Preciso de montagem de móveis no Água Verde." target="_blank" rel="noopener noreferrer">
-                <Button variant="default" size="xl" className="gap-2"><MessageCircle className="h-5 w-5" />Chamar Montador</Button>
-              </a>
+              <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
             </div>
           </section>
         </main>

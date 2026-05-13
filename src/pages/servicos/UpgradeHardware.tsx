@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Cpu, MessageCircle, Check, Phone, Shield, Clock, Award, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -78,16 +79,7 @@ const UpgradeHardware = () => {
                   Instalação profissional de memória RAM, SSD, placa de vídeo e outros componentes. Transforme seu PC antigo em uma máquina potente.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="https://wa.me/5541997452053?text=Olá! Preciso de upgrade de hardware."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="hero" size="lg" className="w-full sm:w-auto gap-2">
-                      <MessageCircle className="h-5 w-5" />
-                      Solicitar Orçamento
-                    </Button>
-                  </a>
+                  <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
               </div>
             </div>
@@ -165,16 +157,7 @@ const UpgradeHardware = () => {
               <p className="text-secondary-foreground/80 mb-6">
                 Instalação a partir de <strong>R$ 79,99</strong> (peças à parte)
               </p>
-              <a
-                href="https://wa.me/5541997452053?text=Olá! Preciso de upgrade de hardware."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="default" size="xl" className="gap-2">
-                  <MessageCircle className="h-5 w-5" />
-                  Chamar no WhatsApp
-                </Button>
-              </a>
+              <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
             </div>
           </section>
         </main>

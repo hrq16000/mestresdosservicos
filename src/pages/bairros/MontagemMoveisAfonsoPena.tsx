@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Armchair, MessageCircle, Phone, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -28,16 +29,14 @@ const MontagemMoveisAfonsoPena = () => {
                 <p className="text-secondary text-xl font-semibold mb-2">São José dos Pinhais - PR</p>
                 <p className="text-primary-foreground/80 text-lg mb-8">Montador profissional no bairro Afonso Pena.</p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a href="https://wa.me/5541997452053?text=Olá! Preciso de montagem de móveis no Afonso Pena." target="_blank" rel="noopener noreferrer">
-                    <Button variant="hero" size="lg" className="w-full sm:w-auto gap-2"><MessageCircle className="h-5 w-5" />Solicitar Orçamento</Button>
-                  </a>
+                  <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
               </div>
             </div>
           </section>
           <nav className="bg-muted/30 py-3 border-b border-border/50"><div className="container"><ol className="flex items-center gap-2 text-sm text-muted-foreground flex-wrap"><li><Link to="/" className="hover:text-primary">Início</Link></li><span>/</span><li><Link to="/montagem-moveis" className="hover:text-primary">Montagem de Móveis</Link></li><span>/</span><li><Link to="/montagem-moveis-sao-jose-dos-pinhais" className="hover:text-primary">São José dos Pinhais</Link></li><span>/</span><li className="text-foreground">Afonso Pena</li></ol></div></nav>
           <section className="py-16 bg-background"><div className="container"><h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Serviços de Montagem</h2><div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">{services.map((service, index) => (<div key={index} className="flex items-center gap-3 bg-muted/50 rounded-xl p-4 border border-border/50"><div className="w-8 h-8 bg-secondary/20 rounded-lg flex items-center justify-center flex-shrink-0"><Check className="h-4 w-4 text-primary" /></div><span className="text-foreground">{service}</span></div>))}</div></div></section>
-          <section className="py-16 bg-secondary"><div className="container text-center"><h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">Móvel chegou no Afonso Pena?</h2><p className="text-secondary-foreground/80 mb-6">Orçamento grátis!</p><a href="https://wa.me/5541997452053?text=Olá! Preciso de montagem de móveis no Afonso Pena." target="_blank" rel="noopener noreferrer"><Button variant="default" size="xl" className="gap-2"><MessageCircle className="h-5 w-5" />Chamar Montador</Button></a></div></section>
+          <section className="py-16 bg-secondary"><div className="container text-center"><h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">Móvel chegou no Afonso Pena?</h2><p className="text-secondary-foreground/80 mb-6">Orçamento grátis!</p><WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" /></div></section>
         </main>
         <PriceWhatsAppCTA />
         <Footer /><WhatsAppFloat />

@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import LocationCard from "@/components/LocationCard";
@@ -89,16 +90,7 @@ const Locais = () => {
               <p className="text-secondary-foreground/80 mb-6">
                 Entre em contato conosco. Podemos atender outras regiões!
               </p>
-              <a
-                href="https://wa.me/5541997452053?text=Olá! Gostaria de saber se vocês atendem minha região."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="default" size="xl" className="gap-2">
-                  <MessageCircle className="h-5 w-5" />
-                  Consultar Atendimento
-                </Button>
-              </a>
+              <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
             </div>
           </section>
         </main>

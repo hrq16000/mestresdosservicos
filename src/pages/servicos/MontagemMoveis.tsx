@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Armchair, MessageCircle, Check, Phone, Clock, Shield, Award, Truck, Wrench, Package, Home, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -166,16 +167,7 @@ const MontagemMoveis = () => {
                   Montamos e desmontamos móveis de todas as lojas e marcas. Guarda-roupas, camas, estantes, mesas, móveis planejados e muito mais.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a
-                    href="https://wa.me/5541997452053?text=Olá! Preciso de montagem de móveis."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="hero" size="xl" className="w-full sm:w-auto gap-3 text-lg">
-                      <MessageCircle className="h-6 w-6" />
-                      Solicitar Orçamento Grátis
-                    </Button>
-                  </a>
+                  <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
               </div>
             </div>
@@ -409,16 +401,7 @@ const MontagemMoveis = () => {
               <p className="text-secondary-foreground/80 text-lg mb-8 max-w-xl mx-auto">
                 Orçamento grátis pelo WhatsApp. Envie fotos do móvel e receba o valor em minutos.
               </p>
-              <a
-                href="https://wa.me/5541997452053?text=Olá! Preciso de montagem de móveis. Posso enviar fotos?"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Button variant="default" size="xl" className="gap-3 text-lg">
-                  <MessageCircle className="h-6 w-6" />
-                  Enviar Fotos do Móvel
-                </Button>
-              </a>
+              <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
             </div>
           </section>
         </main>
