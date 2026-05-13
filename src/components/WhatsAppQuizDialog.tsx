@@ -951,6 +951,16 @@ const WhatsAppQuizDialog = ({
       !pkgChosen && !showWarranty
         ? "*Modalidade:* Orçamento sem compromisso — valores, prazos e visita técnica alinhados pelo WhatsApp antes de qualquer execução."
         : "";
+    // Bloco extra de Coleta/Entrega para placa/TV/som (bancada).
+    const pickupLine = showWarranty && pickupMode
+      ? pickupMode === "coletar"
+        ? "*Coleta/Entrega:* Solicito coleta agendada do equipamento (a combinar dia/horário). Estimativa Curitiba e RM: a partir de R$ 30, sob consulta conforme distância."
+        : "*Coleta/Entrega:* Vou levar o equipamento até a oficina (sem custo de coleta)."
+      : "";
+    // Condições de atendimento detalhadas para placa/TV/som.
+    const warrantyConditions = showWarranty
+      ? "*Condições:* Atendimento seg-sáb 8h-18h. Diagnóstico em ~24-48h após chegada à bancada. Conserto em garantia (90 dias) requer visita à oficina. Orçamento recusado: equipamento devolvido sem custo, sem cobrança de diagnóstico para reparos simples."
+      : "";
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
@@ -963,11 +973,14 @@ const WhatsAppQuizDialog = ({
         : "",
       warrantyLine,
       fallbackModality,
+      pickupLine,
+      warrantyConditions,
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
       locationLine(finalCity, neighborhood),
       address ? `*Endereço:* ${address}` : "",
+      complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}` : "",
       "",
       `*Nome:* ${name}`,
       `*Telefone:* ${phone}`,
