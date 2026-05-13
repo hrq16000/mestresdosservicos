@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ServicesSection from "@/components/ServicesSection";
 import PriceSection from "@/components/PriceSection";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { Accessibility, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
