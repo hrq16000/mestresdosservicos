@@ -167,6 +167,12 @@ const ConversoesPanel = () => {
   const labelSurface = (s: string) => SURFACE_LABELS[s] || s;
   const opensBySurface = groupBy(opens, (e) => labelSurface(e.surface || "(sem origem)"));
   const submitsBySurface = groupBy(submits, (e) => labelSurface(e.surface || "(sem origem)"));
+  const byEquipment = groupBy(wa, (e) => e.equipment_type || "");
+  const opensByEquipment = groupBy(opens, (e) => e.equipment_type || "");
+  const submitsByEquipment = groupBy(submits, (e) => e.equipment_type || "");
+  const byPlacement = groupBy(wa, (e) => e.placement || "");
+  const opensByPlacement = groupBy(opens, (e) => e.placement || "");
+  const submitsByPlacement = groupBy(submits, (e) => e.placement || "");
   const telOpens = opens.filter((e) => e.surface === "global_intercept_tel").length;
   const waOpens = opens.filter(
     (e) => e.surface === "global_intercept" || e.surface === "float"
