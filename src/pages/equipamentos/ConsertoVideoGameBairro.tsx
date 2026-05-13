@@ -225,15 +225,6 @@ const ConsertoVideoGameBairro = () => {
                   <MessageCircle className="h-5 w-5" /> WhatsApp direto
                 </Button>
               </a>
-              <a href="tel:+5541997452053">
-                <Button
-                  variant="ghost"
-                  size="lg"
-                  className="gap-2 text-primary-foreground hover:bg-primary-foreground/10"
-                >
-                  <Phone className="h-5 w-5" /> (41) 99745-2053
-                </Button>
-              </a>
             </div>
           </div>
         </section>

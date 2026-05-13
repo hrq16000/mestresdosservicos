@@ -176,12 +176,6 @@ const MontagemMoveis = () => {
                       Solicitar Orçamento Grátis
                     </Button>
                   </a>
-                  <a href="tel:+5541997452053">
-                    <Button variant="outline" size="xl" className="w-full sm:w-auto gap-3 text-lg border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                      <Phone className="h-6 w-6" />
-                      (41) 99745-2053
-                    </Button>
-                  </a>
                 </div>
               </div>
             </div>

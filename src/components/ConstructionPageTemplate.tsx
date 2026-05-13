@@ -346,11 +346,6 @@ const ConstructionPageTemplate = ({
                   size="lg"
                   noticeClassName="text-primary-foreground/80"
                 />
-                <a href="tel:+5541997452053">
-                  <Button variant="outline" size="lg" className="gap-2 border-primary-foreground/40 text-primary-foreground hover:bg-primary-foreground/10">
-                    <Phone className="h-5 w-5" /> (41) 99745-2053
-                  </Button>
-                </a>
               </div>
               <div className="flex flex-wrap gap-4 mt-6 text-primary-foreground/90 text-sm">
                 <span className="flex items-center gap-1">
