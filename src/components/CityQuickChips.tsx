@@ -14,6 +14,7 @@ const CITIES: Chip[] = [
 ];
 
 const BAIRROS: Chip[] = [
+  // Curitiba — bairros mais buscados
   { label: "Centro (Curitiba)", city: "Curitiba", bairro: "Centro" },
   { label: "Batel", city: "Curitiba", bairro: "Batel" },
   { label: "Água Verde", city: "Curitiba", bairro: "Água Verde" },
@@ -24,10 +25,41 @@ const BAIRROS: Chip[] = [
   { label: "Bacacheri", city: "Curitiba", bairro: "Bacacheri" },
   { label: "Xaxim", city: "Curitiba", bairro: "Xaxim" },
   { label: "Pinheirinho", city: "Curitiba", bairro: "Pinheirinho" },
-  { label: "Afonso Pena (SJP)", city: "São José dos Pinhais", bairro: "Afonso Pena" },
+  { label: "CIC", city: "Curitiba", bairro: "Cidade Industrial" },
+  { label: "Sítio Cercado", city: "Curitiba", bairro: "Sítio Cercado" },
+  { label: "Boa Vista", city: "Curitiba", bairro: "Boa Vista" },
+  { label: "Bigorrilho", city: "Curitiba", bairro: "Bigorrilho" },
+  { label: "Cabral", city: "Curitiba", bairro: "Cabral" },
+  { label: "Mercês", city: "Curitiba", bairro: "Mercês" },
+  { label: "Capão Raso", city: "Curitiba", bairro: "Capão Raso" },
+  { label: "Novo Mundo", city: "Curitiba", bairro: "Novo Mundo" },
+  { label: "Tatuquara", city: "Curitiba", bairro: "Tatuquara" },
+  { label: "Uberaba", city: "Curitiba", bairro: "Uberaba" },
+  // São José dos Pinhais
   { label: "Centro (SJP)", city: "São José dos Pinhais", bairro: "Centro" },
+  { label: "Afonso Pena (SJP)", city: "São José dos Pinhais", bairro: "Afonso Pena" },
+  { label: "Cidade Jardim (SJP)", city: "São José dos Pinhais", bairro: "Cidade Jardim" },
+  { label: "Boqueirão (SJP)", city: "São José dos Pinhais", bairro: "Boqueirão" },
+  { label: "Cruzeiro (SJP)", city: "São José dos Pinhais", bairro: "Cruzeiro" },
+  { label: "Guatupê", city: "São José dos Pinhais", bairro: "Guatupê" },
+  { label: "Pedro Moro (SJP)", city: "São José dos Pinhais", bairro: "Pedro Moro" },
+  { label: "Aristocrata (SJP)", city: "São José dos Pinhais", bairro: "Aristocrata" },
+  { label: "IPÊ (SJP)", city: "São José dos Pinhais", bairro: "IPÊ" },
+  // Pinhais
   { label: "Centro (Pinhais)", city: "Pinhais", bairro: "Centro" },
   { label: "Weissópolis", city: "Pinhais", bairro: "Weissópolis" },
+  { label: "Vargem Grande (Pinhais)", city: "Pinhais", bairro: "Vargem Grande" },
+  { label: "Emiliano Perneta", city: "Pinhais", bairro: "Emiliano Perneta" },
+  { label: "Maria Antonieta", city: "Pinhais", bairro: "Maria Antonieta" },
+  { label: "Estância Pinhais", city: "Pinhais", bairro: "Estância Pinhais" },
+  { label: "Vila Tarumã", city: "Pinhais", bairro: "Vila Tarumã" },
+  // Piraquara
+  { label: "Centro (Piraquara)", city: "Piraquara", bairro: "Centro" },
+  { label: "Vila Macedo", city: "Piraquara", bairro: "Vila Macedo" },
+  { label: "Guarituba", city: "Piraquara", bairro: "Guarituba" },
+  { label: "Planta Deodoro", city: "Piraquara", bairro: "Planta Deodoro" },
+  { label: "São Cristóvão (Piraquara)", city: "Piraquara", bairro: "São Cristóvão" },
+  // Colombo
   { label: "Maracanã (Colombo)", city: "Colombo", bairro: "Maracanã" },
   { label: "Atuba (Colombo)", city: "Colombo", bairro: "Atuba" },
 ];
