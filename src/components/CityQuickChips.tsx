@@ -86,6 +86,7 @@ const Chip = ({ c, surface }: { c: Chip; surface: string }) => (
 const CityQuickChips = () => {
   return (
     <section
+      id="cidades"
       data-cta="home-city-chips"
       aria-label="Atendimento rápido por cidade e bairro"
       className="py-6 md:py-10 bg-muted/30 border-y border-border/40"
@@ -100,18 +101,28 @@ const CityQuickChips = () => {
           </p>
         </div>
 
-        <div className="mb-3 md:mb-4">
+        <div id="cidade-list" className="mb-3 md:mb-4 scroll-mt-20">
           <p className="text-[10px] md:text-xs uppercase tracking-wide text-muted-foreground mb-2 font-semibold">
             Cidades
           </p>
           <div className="flex flex-wrap gap-1.5 md:gap-2">
             {CITIES.map((c) => (
-              <Chip key={c.label} c={c} surface="home_city_chips" />
+              <span
+                key={c.label}
+                id={`cidade-${c.city
+                  .toLowerCase()
+                  .normalize("NFD")
+                  .replace(/[\u0300-\u036f]/g, "")
+                  .replace(/\s+/g, "-")}`}
+                className="scroll-mt-20"
+              >
+                <Chip c={c} surface="home_city_chips" />
+              </span>
             ))}
           </div>
         </div>
 
-        <div>
+        <div id="bairros" className="scroll-mt-20">
           <p className="text-[10px] md:text-xs uppercase tracking-wide text-muted-foreground mb-2 font-semibold">
             Bairros mais buscados
           </p>
