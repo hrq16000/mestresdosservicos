@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Tv } from "lucide-react";
 import EquipmentPageTemplate from "@/components/EquipmentPageTemplate";
 import { equipmentData } from "@/data/equipment";
+import TVDefectsDetail from "@/components/TVDefectsDetail";
 
 const ConsertoTV = () => {
   const data = equipmentData.tv;
@@ -20,6 +21,7 @@ const ConsertoTV = () => {
         problems={data.problems}
         brands={data.brands}
       />
+      <TVDefectsDetail />
     </>
   );
 };
