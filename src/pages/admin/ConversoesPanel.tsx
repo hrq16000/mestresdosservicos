@@ -447,6 +447,40 @@ const ConversoesPanel = () => {
             </Card>
           </div>
         </TabsContent>
+
+        <TabsContent value="equipment">
+          <div className="grid md:grid-cols-3 gap-4">
+            <Card>
+              <CardHeader><CardTitle>Cliques por equipamento</CardTitle></CardHeader>
+              <CardContent><Table rows={byEquipment} headLabel="equipment_type" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz aberto por equipamento</CardTitle></CardHeader>
+              <CardContent><Table rows={opensByEquipment} headLabel="equipment_type" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz enviado por equipamento</CardTitle></CardHeader>
+              <CardContent><Table rows={submitsByEquipment} headLabel="equipment_type" /></CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="placement">
+          <div className="grid md:grid-cols-3 gap-4">
+            <Card>
+              <CardHeader><CardTitle>Cliques por placement</CardTitle></CardHeader>
+              <CardContent><Table rows={byPlacement} headLabel="placement (hero/final/sticky/...)" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz aberto por placement</CardTitle></CardHeader>
+              <CardContent><Table rows={opensByPlacement} headLabel="placement" /></CardContent>
+            </Card>
+            <Card>
+              <CardHeader><CardTitle>Quiz enviado por placement</CardTitle></CardHeader>
+              <CardContent><Table rows={submitsByPlacement} headLabel="placement" /></CardContent>
+            </Card>
+          </div>
+        </TabsContent>
       </Tabs>
 
       <Card>
