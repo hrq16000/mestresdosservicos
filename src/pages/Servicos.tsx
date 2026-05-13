@@ -72,17 +72,13 @@ const Servicos = () => {
                   ))}
                 </div>
 
-                <div className="text-center">
-                  <a
-                    href="https://wa.me/5541997452053?text=Olá! Preciso de adaptações de acessibilidade."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="secondary" size="lg" className="gap-2">
-                      <MessageCircle className="h-5 w-5" />
-                      Solicitar Orçamento de Acessibilidade
-                    </Button>
-                  </a>
+                <div className="flex justify-center">
+                  <WhatsAppCTAButton
+                    defaultService="Acessibilidade"
+                    placement="mid"
+                    variant="secondary"
+                    size="lg"
+                  />
                 </div>
               </div>
             </div>
