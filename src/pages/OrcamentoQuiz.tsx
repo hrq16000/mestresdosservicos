@@ -11,11 +11,13 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2 } from "lucide-react";
+import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackEstimator, trackLeadSubmit, trackWhatsApp } from "@/lib/track";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
+import { detectByGPS, detectByIP } from "@/lib/userLocation";
+import { BAIRROS_TOP } from "@/data/bairroServicos";
 
 const SITE = "https://mestredosservicos.com.br";
 const PHONE = "5541997452053";
@@ -74,6 +76,10 @@ const OrcamentoQuiz = () => {
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
+  const [endereco, setEndereco] = useState("");
+  const [complemento, setComplemento] = useState("");
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   const navigate = useNavigate();
 
   const result = useMemo(() => {
@@ -93,6 +99,8 @@ const OrcamentoQuiz = () => {
       `Olá! Acabei de fazer um *orçamento rápido* no site.%0A%0A` +
       `*Serviço:* ${result.svc.label}%0A` +
       `*Cidade:* ${city}${bairro ? " — " + bairro : ""}%0A` +
+      (endereco.trim() ? `*Endereço:* ${endereco.trim()}%0A` : "") +
+      (complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}%0A` : "") +
       `*Tamanho estimado:* ${result.dur.label}%0A` +
       `*Urgência:* ${result.urg.label}%0A` +
       `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}%0A%0A` +
@@ -116,6 +124,7 @@ const OrcamentoQuiz = () => {
       urgencia: result.urg.value,
       cidade: city,
       bairro: bairro || null,
+      endereco: [endereco.trim(), complemento.trim()].filter(Boolean).join(" — ") || null,
       descricao: desc,
       detected_source: "orcamento_quiz",
     });
@@ -201,9 +210,47 @@ const OrcamentoQuiz = () => {
             {step === 1 && (
               <section className="space-y-4">
                 <h2 className="font-display text-xl font-bold">Onde será o atendimento?</h2>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={geoLoading}
+                  onClick={async () => {
+                    setGeoLoading(true);
+                    try {
+                      const gps = await detectByGPS();
+                      const loc = gps || (await detectByIP());
+                      if (!loc?.city) {
+                        toast.error("Não consegui detectar sua localização. Selecione manualmente.");
+                        return;
+                      }
+                      const matched = CITIES.find(
+                        (c) => c.toLowerCase() === loc.city.toLowerCase(),
+                      );
+                      if (matched) setCity(matched);
+                      if (loc.neighborhood) setBairro(loc.neighborhood);
+                      const sugs = BAIRROS_TOP
+                        .filter((b) => b.cidade === (matched || city))
+                        .slice(0, 6)
+                        .map((b) => b.bairro);
+                      setBairroSuggestions(sugs);
+                      toast.success(
+                        `Localização: ${matched || loc.city}${loc.neighborhood ? " — " + loc.neighborhood : ""}`,
+                      );
+                    } catch {
+                      toast.error("Falha ao detectar localização.");
+                    } finally {
+                      setGeoLoading(false);
+                    }
+                  }}
+                  className="gap-2"
+                >
+                  {geoLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <MapPin className="h-4 w-4" />}
+                  {geoLoading ? "Detectando..." : "Usar minha localização"}
+                </Button>
                 <div className="space-y-1">
                   <Label>Cidade</Label>
-                  <Select value={city} onValueChange={setCity}>
+                  <Select value={city} onValueChange={(v) => { setCity(v); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent className="bg-background z-50">
                       {CITIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -213,7 +260,45 @@ const OrcamentoQuiz = () => {
                 <div className="space-y-1">
                   <Label>Bairro (opcional)</Label>
                   <Input value={bairro} onChange={(e) => setBairro(e.target.value)} maxLength={80} placeholder="Ex.: Batel, Afonso Pena, Centro…" />
+                  {bairroSuggestions.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1.5">
+                      {bairroSuggestions.map((b) => (
+                        <button
+                          key={b}
+                          type="button"
+                          onClick={() => setBairro(b)}
+                          className={`text-[11px] rounded-full px-2.5 py-1 border transition-colors ${
+                            bairro === b
+                              ? "bg-primary text-primary-foreground border-primary"
+                              : "bg-card text-muted-foreground border-border hover:border-primary"
+                          }`}
+                        >
+                          {b}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
+                <div className="space-y-1">
+                  <Label>Endereço (opcional)</Label>
+                  <Input
+                    value={endereco}
+                    onChange={(e) => setEndereco(e.target.value)}
+                    maxLength={200}
+                    placeholder="Rua, número"
+                  />
+                </div>
+                {endereco.trim().length > 0 && (
+                  <div className="space-y-1">
+                    <Label>Complemento / Referência (opcional)</Label>
+                    <Input
+                      value={complemento}
+                      onChange={(e) => setComplemento(e.target.value)}
+                      maxLength={120}
+                      placeholder="Apto, bloco, ponto de referência…"
+                    />
+                  </div>
+                )}
               </section>
             )}
 

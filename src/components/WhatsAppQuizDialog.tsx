@@ -1747,6 +1747,18 @@ const WhatsAppQuizDialog = ({
               <Label className="mb-2 block flex items-center gap-2">
                 <Camera className="h-4 w-4" /> Fotos do problema (opcional, até 5)
               </Label>
+              {(() => {
+                const s = `${service} ${subService}`.toLowerCase();
+                const sugerir = /(tv|som|placa|gpu|eletr[oô]nic|macbook|iphone|notebook|console|playstation|xbox|videogame)/.test(s);
+                if (!sugerir) return null;
+                return (
+                  <div className="mb-2 rounded-md border border-secondary/40 bg-secondary/10 p-2 text-[11px] text-foreground leading-snug">
+                    <strong>Dica:</strong> para esse tipo de equipamento, 1–3 fotos
+                    (placa/parte traseira, etiqueta com modelo e área do defeito)
+                    ajudam a antecipar o diagnóstico no WhatsApp.
+                  </div>
+                );
+              })()}
               <div className="flex flex-wrap gap-2 mb-2">
                 {photos.map((p, i) => (
                   <div key={i} className="relative w-16 h-16 rounded-lg overflow-hidden border border-border bg-muted">
