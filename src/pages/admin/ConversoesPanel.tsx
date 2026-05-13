@@ -329,6 +329,8 @@ const ConversoesPanel = () => {
           <TabsTrigger value="neighborhood">Por bairro</TabsTrigger>
           <TabsTrigger value="route">Por rota</TabsTrigger>
           <TabsTrigger value="origin">Por origem</TabsTrigger>
+          <TabsTrigger value="equipment">Equipamento</TabsTrigger>
+          <TabsTrigger value="placement">Placement</TabsTrigger>
           <TabsTrigger value="funnel">Funil</TabsTrigger>
         </TabsList>
 
