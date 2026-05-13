@@ -253,12 +253,40 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
                 <Star key={i} className="h-4 w-4 md:h-5 md:w-5 fill-secondary text-secondary" />
               ))}
             </div>
-            <span className="text-base md:text-xl font-bold text-foreground">4.9</span>
-            <span className="text-xs md:text-sm text-muted-foreground">(500+ avaliações)</span>
+            <span className="text-base md:text-xl font-bold text-foreground">{ratingAvg.toFixed(1)}</span>
+            <span className="text-xs md:text-sm text-muted-foreground">({ratingCount} {ratingCount === 1 ? "avaliação" : "avaliações"})</span>
           </div>
           <p className="text-[11px] md:text-xs text-muted-foreground mt-1">
             Verificadas • Nomes abreviados para privacidade
           </p>
+          {availableAreas.length > 1 && (
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setAreaFilter("all")}
+                className={`text-[11px] rounded-full px-2.5 py-1 border transition-colors ${
+                  areaFilter === "all" ? "bg-primary text-primary-foreground border-primary" : "bg-card text-muted-foreground border-border hover:border-primary"
+                }`}
+              >
+                Todas ({items.length})
+              </button>
+              {availableAreas.map((a) => {
+                const count = items.filter((t) => areaOf(t.service) === a).length;
+                return (
+                  <button
+                    key={a}
+                    type="button"
+                    onClick={() => setAreaFilter(a)}
+                    className={`text-[11px] rounded-full px-2.5 py-1 border transition-colors ${
+                      areaFilter === a ? "bg-primary text-primary-foreground border-primary" : "bg-card text-muted-foreground border-border hover:border-primary"
+                    }`}
+                  >
+                    {a} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
