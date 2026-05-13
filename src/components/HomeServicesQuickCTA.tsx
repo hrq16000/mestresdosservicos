@@ -29,10 +29,10 @@ const HomeServicesQuickCTA = () => {
       <div className="container">
         <div className="text-center mb-5 md:mb-8">
           <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-1 md:mb-2">
-            Serviços a partir de <span className="text-primary">R$ 99,99</span>
+            Qual serviço você precisa <span className="text-primary">agora</span>?
           </h2>
           <p className="text-muted-foreground text-xs md:text-base">
-            Toque e fale agora no WhatsApp — atendimento em até 30 min
+            Toque e fale direto no WhatsApp — atendimento em até 30 min
           </p>
         </div>
 
