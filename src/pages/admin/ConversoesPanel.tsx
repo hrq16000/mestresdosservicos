@@ -588,8 +588,101 @@ const ConversoesPanel = () => {
           })()}
         </CardContent>
       </Card>
+
+      <FunnelTable
+        title="Funil por equipamento (clique → aberto → enviado)"
+        rows={funnelByEquipment}
+        keyLabel="Equipamento"
+      />
+
+      <FunnelTable
+        title="Funil por placement (hero / final / sticky / mid…)"
+        rows={funnelByPlacement}
+        keyLabel="Placement"
+      />
     </div>
   );
 };
 
 export default ConversoesPanel;
+
+const FunnelTable = ({
+  title,
+  rows,
+  keyLabel,
+}: {
+  title: string;
+  rows: Array<{
+    key: string;
+    clicks: number;
+    opens: number;
+    submits: number;
+    openRate: number;
+    submitRate: number;
+    overall: number;
+  }>;
+  keyLabel: string;
+}) => {
+  const pct = (n: number) => `${Math.round(n * 100)}%`;
+  const totalC = rows.reduce((s, r) => s + r.clicks, 0);
+  const totalO = rows.reduce((s, r) => s + r.opens, 0);
+  const totalS = rows.reduce((s, r) => s + r.submits, 0);
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>{title}</CardTitle>
+      </CardHeader>
+      <CardContent>
+        {rows.length === 0 ? (
+          <p className="text-sm text-muted-foreground py-4 text-center">
+            Sem dados ainda no período selecionado.
+          </p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead className="text-xs text-muted-foreground">
+                <tr className="border-b">
+                  <th className="text-left py-2">{keyLabel}</th>
+                  <th className="text-right py-2">Cliques</th>
+                  <th className="text-right py-2">Aberturas</th>
+                  <th className="text-right py-2">% ab.</th>
+                  <th className="text-right py-2">Envios</th>
+                  <th className="text-right py-2">% env.</th>
+                  <th className="text-right py-2">Conv. total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.key} className="border-b last:border-0">
+                    <td className="py-2 font-medium">{r.key}</td>
+                    <td className="text-right tabular-nums">{r.clicks}</td>
+                    <td className="text-right tabular-nums">{r.opens}</td>
+                    <td className="text-right tabular-nums text-muted-foreground">{pct(r.openRate)}</td>
+                    <td className="text-right tabular-nums">{r.submits}</td>
+                    <td className="text-right tabular-nums text-muted-foreground">{pct(r.submitRate)}</td>
+                    <td className="text-right tabular-nums font-semibold">{pct(r.overall)}</td>
+                  </tr>
+                ))}
+                <tr className="border-t-2 font-semibold bg-muted/30">
+                  <td className="py-2">Total</td>
+                  <td className="text-right tabular-nums">{totalC}</td>
+                  <td className="text-right tabular-nums">{totalO}</td>
+                  <td className="text-right tabular-nums text-muted-foreground">
+                    {totalC ? pct(totalO / totalC) : "—"}
+                  </td>
+                  <td className="text-right tabular-nums">{totalS}</td>
+                  <td className="text-right tabular-nums text-muted-foreground">
+                    {totalO ? pct(totalS / totalO) : "—"}
+                  </td>
+                  <td className="text-right tabular-nums">
+                    {totalC ? pct(totalS / totalC) : "—"}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+};
