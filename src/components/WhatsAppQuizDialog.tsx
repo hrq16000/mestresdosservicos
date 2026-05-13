@@ -1758,7 +1758,7 @@ const WhatsAppQuizDialog = ({
                       <RadioGroupItem value="coletar" className="mt-0.5" />
                       <span>
                         <strong>Coleta agendada</strong>
-                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM, a partir de R$ 30 (sob consulta). Devolução combinada após o reparo.</span>
+                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM. Valor da coleta combinado pelo WhatsApp conforme distância. Devolução agendada após o reparo.</span>
                       </span>
                     </Label>
                   </RadioGroup>
