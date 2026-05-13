@@ -1,6 +1,14 @@
+import { useEffect, useState } from "react";
 import { Zap, Wrench, Shield, BadgeDollarSign, Clock, Star } from "lucide-react";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 const Hero = () => {
+  const [hojeOn, setHojeOn] = useState(false);
+  useEffect(() => {
+    setHojeOn(isHojeAvailableBrasilia());
+    const t = setInterval(() => setHojeOn(isHojeAvailableBrasilia()), 60_000);
+    return () => clearInterval(t);
+  }, []);
   return <section className="relative bg-hero overflow-hidden hero-reveal">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-10">
@@ -12,10 +20,24 @@ const Hero = () => {
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-3 py-1.5 md:px-4 md:py-2 mb-3 md:mb-6 animate-fade-in">
-            <Zap className="h-3.5 w-3.5 md:h-4 md:w-4 text-secondary" />
-            <span className="text-xs md:text-sm font-medium text-primary-foreground">
-              Atendimento rápido • Profissionais verificados
-            </span>
+            {hojeOn ? (
+              <>
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
+                </span>
+                <span className="text-xs md:text-sm font-medium text-primary-foreground">
+                  Atendendo agora • Resposta em ~3 min
+                </span>
+              </>
+            ) : (
+              <>
+                <Zap className="h-3.5 w-3.5 md:h-4 md:w-4 text-secondary" />
+                <span className="text-xs md:text-sm font-medium text-primary-foreground">
+                  Atendimento rápido • Profissionais verificados
+                </span>
+              </>
+            )}
           </div>
 
           {/* Title */}
