@@ -301,7 +301,7 @@ const NeighborhoodPageTemplate = ({
               <WhatsAppCTAButton
                 defaultCity={city}
                 defaultNeighborhood={neighborhood}
-                label="Chamar no WhatsApp"
+                placement="final"
                 variant="default"
                 size="xl"
                 noticeClassName="text-secondary-foreground/80"

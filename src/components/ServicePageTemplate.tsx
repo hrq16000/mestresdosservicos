@@ -270,7 +270,7 @@ const ServicePageTemplate = ({
               <div className="flex justify-center">
                 <WhatsAppCTAButton
                   defaultService={title}
-                  label="Chamar no WhatsApp"
+                  placement="final"
                   variant="default"
                   size="xl"
                   noticeClassName="text-secondary-foreground/80"

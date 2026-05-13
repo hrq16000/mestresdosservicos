@@ -252,7 +252,7 @@ const ServiceLocationPageTemplate = ({
               <WhatsAppCTAButton
                 defaultService={service}
                 defaultCity={city}
-                label="Chamar no WhatsApp"
+                placement="final"
                 variant="default"
                 size="xl"
                 noticeClassName="text-secondary-foreground/80"
