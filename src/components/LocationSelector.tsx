@@ -16,6 +16,7 @@ import {
   setUserLocation,
   type UserLocation,
 } from "@/lib/userLocation";
+import { trackLocation } from "@/lib/track";
 
 const CITIES = [
   "Curitiba",
@@ -90,6 +91,11 @@ const LocationSelector = ({ variant = "compact", className = "", autoOpen = fals
       city: city.trim(),
       neighborhood: neighborhood.trim() || undefined,
       source: "manual",
+    });
+    trackLocation("manual_set", {
+      city: city.trim(),
+      neighborhood: neighborhood.trim() || undefined,
+      surface: "location_selector",
     });
     toast.success("Local salvo. Suas mensagens serão personalizadas.");
     setOpen(false);
