@@ -1,0 +1,51 @@
+# Mestre dos Serviços
+
+> Serviços técnicos, reparos rápidos e projetos completos em Curitiba e Região Metropolitana. A partir de R$ 99,99 por até 30 minutos. WhatsApp (41) 99745-2053.
+
+Atendimento presencial em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara. Suporte remoto e parceiros para outras capitais.
+
+## Páginas principais
+
+- [Início](/): Visão geral dos serviços e atendimento.
+- [Serviços](/servicos): Catálogo completo de serviços.
+- [Preços](/precos): Tabela e política de preços (a partir de R$ 99,99).
+- [Termos de Orçamento](/termos-orcamento): Política de diagnóstico e orçamento pré-aprovado (CDC).
+- [Contato](/contato): WhatsApp, telefone e formulário.
+- [Solicitar orçamento](/orcamento): Quiz inteligente com fotos e estimativa.
+
+## Serviços
+
+- [Marido de Aluguel](/marido-de-aluguel): Pequenos reparos residenciais.
+- [Elétrica](/eletrica): Instalações, reparos e laudos.
+- [Hidráulica](/hidraulica): Vazamentos, desentupimento e instalações.
+- [Pintura](/pintura): Residencial e comercial.
+- [Informática / TI](/informatica): Suporte, redes e manutenção.
+- [Assistência Técnica](/assistencia-tecnica): Eletrodomésticos e eletrônicos.
+- [Assistência Premium](/assistencia-premium): Reparo Apple, MacBook, iPhone e GPU.
+- [CFTV](/cftv): Câmeras de segurança.
+- [Alarmes](/alarmes): Sistemas de alarme residencial e comercial.
+- [Interfonia](/interfonia): Porteiro eletrônico e interfones.
+- [Construção](/construcao): Pequenas obras e reformas.
+- [Eletrônicos](/eletronicos): Categorias de reparo eletrônico.
+- [Técnicos](/tecnicos): Especialidades técnicas (som automotivo, portões eletrônicos etc.).
+
+## Cidades atendidas
+
+- [Curitiba](/curitiba)
+- [São José dos Pinhais](/sao-jose-dos-pinhais)
+- [Pinhais](/pinhais)
+- [Colombo](/colombo)
+- [Araucária](/araucaria)
+- [Campo Largo](/campo-largo)
+- [Piraquara](/piraquara)
+
+## Conteúdo
+
+- [Blog](/blog): Artigos sobre manutenção, reparos e dicas.
+- [Comunidade](/comunidade): Fórum e ajuda mútua.
+- [Cadastro de Prestador](/cadastro-prestador): Para profissionais que querem se cadastrar.
+
+## Optional
+
+- [Sitemap](/sitemap.xml)
+- [Sitemap Index](/sitemap-index.xml)
