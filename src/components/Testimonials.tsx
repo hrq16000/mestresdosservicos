@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Star, Quote, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
@@ -137,6 +137,7 @@ interface TestimonialsProps {
 const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => {
   const [expanded, setExpanded] = useState(false);
   const [items, setItems] = useState<Testimonial[]>(fallbackTestimonials);
+  const [areaFilter, setAreaFilter] = useState<string>("all");
 
   useEffect(() => {
     let cancelled = false;
@@ -175,7 +176,39 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
     };
   }, [cidade, bairroSlug]);
 
-  const visible = expanded ? items : items.slice(0, 3);
+  // Áreas/subserviços disponíveis baseados no que veio do banco/fallback.
+  // Mapeia o texto livre do `service` para uma "área" canônica via palavras-chave.
+  const areaOf = (s: string): string => {
+    const t = (s || "").toLowerCase();
+    if (/(el[eé]tric|eletric)/.test(t)) return "Elétrica";
+    if (/(hidr[aá]ulic|encanad)/.test(t)) return "Hidráulica";
+    if (/marido/.test(t)) return "Marido de Aluguel";
+    if (/(inform[aá]tic|computad|rede|wi-?fi|formata)/.test(t)) return "Informática";
+    if (/(montagem|m[oó]vel)/.test(t)) return "Montagem";
+    if (/(tv|som|placa|gpu|macbook|iphone|reparo)/.test(t)) return "Eletrônicos";
+    if (/(cftv|c[âa]mera)/.test(t)) return "CFTV";
+    if (/(pintur)/.test(t)) return "Pintura";
+    if (/(assist[eê]ncia|geladeir|fog[aã]o|lava-?roupa)/.test(t)) return "Assistência";
+    return "Outros";
+  };
+  const availableAreas = useMemo(() => {
+    const set = new Set<string>();
+    items.forEach((t) => set.add(areaOf(t.service)));
+    return Array.from(set);
+  }, [items]);
+  const filtered = useMemo(
+    () => (areaFilter === "all" ? items : items.filter((t) => areaOf(t.service) === areaFilter)),
+    [items, areaFilter],
+  );
+  const visible = expanded ? filtered : filtered.slice(0, 3);
+
+  // AggregateRating REAL — média e total a partir dos depoimentos atualmente carregados.
+  const ratingAvg = useMemo(() => {
+    if (items.length === 0) return 5;
+    const sum = items.reduce((a, t) => a + (Number(t.rating) || 0), 0);
+    return Math.round((sum / items.length) * 10) / 10;
+  }, [items]);
+  const ratingCount = items.length;
 
   // Schema: aggregateRating + Review individuais (rich results de avaliação).
   const reviewSchema = {
@@ -186,8 +219,8 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
     url: "https://mestredosservicos.com.br/",
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: String(items.length),
+      ratingValue: ratingAvg.toFixed(1),
+      reviewCount: String(ratingCount),
       bestRating: "5",
       worstRating: "1",
     },
@@ -220,12 +253,40 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
                 <Star key={i} className="h-4 w-4 md:h-5 md:w-5 fill-secondary text-secondary" />
               ))}
             </div>
-            <span className="text-base md:text-xl font-bold text-foreground">4.9</span>
-            <span className="text-xs md:text-sm text-muted-foreground">(500+ avaliações)</span>
+            <span className="text-base md:text-xl font-bold text-foreground">{ratingAvg.toFixed(1)}</span>
+            <span className="text-xs md:text-sm text-muted-foreground">({ratingCount} {ratingCount === 1 ? "avaliação" : "avaliações"})</span>
           </div>
           <p className="text-[11px] md:text-xs text-muted-foreground mt-1">
             Verificadas • Nomes abreviados para privacidade
           </p>
+          {availableAreas.length > 1 && (
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setAreaFilter("all")}
+                className={`text-[11px] rounded-full px-2.5 py-1 border transition-colors ${
+                  areaFilter === "all" ? "bg-primary text-primary-foreground border-primary" : "bg-card text-muted-foreground border-border hover:border-primary"
+                }`}
+              >
+                Todas ({items.length})
+              </button>
+              {availableAreas.map((a) => {
+                const count = items.filter((t) => areaOf(t.service) === a).length;
+                return (
+                  <button
+                    key={a}
+                    type="button"
+                    onClick={() => setAreaFilter(a)}
+                    className={`text-[11px] rounded-full px-2.5 py-1 border transition-colors ${
+                      areaFilter === a ? "bg-primary text-primary-foreground border-primary" : "bg-card text-muted-foreground border-border hover:border-primary"
+                    }`}
+                  >
+                    {a} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
