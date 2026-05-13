@@ -1,4 +1,4 @@
-import { useState, ReactNode } from "react";
+import { useState, useEffect, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,40 @@ import { cn } from "@/lib/utils";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
 
 type ButtonProps = React.ComponentProps<typeof Button>;
+
+/**
+ * Posicionamento do CTA na página — controla o texto exibido
+ * (curto/longo) e a intensidade visual do halo.
+ * - "hero": topo da página (texto longo, glow forte)
+ * - "mid":  no meio do conteúdo (texto curto, glow padrão)
+ * - "final": último CTA antes do footer (texto longo, glow forte)
+ */
+export type CTAPlacement = "hero" | "mid" | "final";
+
+const PLACEMENT_DEFAULTS: Record<CTAPlacement, { label: string }> = {
+  hero:  { label: "Solicitar contato pelo WhatsApp" },
+  mid:   { label: "Chamar no WhatsApp" },
+  final: { label: "Solicitar contato pelo WhatsApp" },
+};
+
+/**
+ * Inferência de "page glow" a partir do pathname — usado para variar
+ * cor + velocidade do halo do CTA por contexto. Mantém a UX consistente
+ * sem exigir prop em cada call site.
+ */
+const inferPageGlow = (pathname: string): string => {
+  const p = pathname.toLowerCase();
+  if (p.includes("premium") || p.includes("macbook") || p.includes("iphone") || p.includes("placa-de-video")) return "premium";
+  if (p.includes("eletrica") || p.includes("eletricista")) return "eletrica";
+  if (p.includes("hidraulic") || p.includes("encanador")) return "hidraulica";
+  if (p.includes("pintura") || p.includes("pintor")) return "pintura";
+  if (p.includes("informatica") || p.includes("formatacao") || p.includes("notebook") || p.includes("rede-wifi") || p.includes("backup") || p.includes("recuperacao")) return "informatica";
+  if (p.includes("cftv") || p.includes("camera") || p.includes("alarme")) return "cftv";
+  if (p.includes("marido")) return "marido";
+  if (p.includes("montagem")) return "montagem";
+  if (p.includes("conserto") || p.includes("equipament") || p.includes("videogame") || p.includes("tv-")) return "equipamentos";
+  return "local";
+};
 
 interface WhatsAppCTAButtonProps {
   defaultService?: string;
@@ -21,6 +55,10 @@ interface WhatsAppCTAButtonProps {
   icon?: ReactNode;
   showNotice?: boolean;
   fullWidth?: boolean;
+  /** Posição do CTA na página — controla label padrão + intensidade do halo. */
+  placement?: CTAPlacement;
+  /** Sobrescreve manualmente a cor de glow. Se ausente, é inferido pela rota. */
+  pageGlow?: string;
 }
 
 /**
@@ -28,12 +66,13 @@ interface WhatsAppCTAButtonProps {
  * - Abre o quiz de 3 etapas (popup responsivo)
  * - Mostra microcopy de aceite dos Termos abaixo do botão
  * - Garante que o aceite seja registrado antes do redirecionamento
+ * - Halo (glow pulse) varia automaticamente conforme a rota atual
  */
 const WhatsAppCTAButton = ({
   defaultService,
   defaultCity,
   defaultNeighborhood,
-  label = "Chamar no WhatsApp",
+  label,
   variant = "whatsapp",
   size = "lg",
   className,
@@ -42,26 +81,43 @@ const WhatsAppCTAButton = ({
   icon,
   showNotice = true,
   fullWidth = false,
+  placement = "hero",
+  pageGlow,
 }: WhatsAppCTAButtonProps) => {
   const [open, setOpen] = useState(false);
+  const resolvedLabel = label ?? PLACEMENT_DEFAULTS[placement].label;
+
+  // Aplica data-page-glow no <html> (uma vez por mount) para que o CSS
+  // possa selecionar a variante correta sem precisar de prop em todo lugar.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const glow = pageGlow || inferPageGlow(window.location.pathname);
+    const root = document.documentElement;
+    if (!root.dataset.pageGlow) root.dataset.pageGlow = glow;
+  }, [pageGlow]);
 
   return (
     <div className={cn("flex flex-col items-center gap-1.5", fullWidth && "w-full", containerClassName)}>
       <Button
         variant={variant}
         size={size}
-        className={cn("gap-2 cta-shine", fullWidth && "w-full", className)}
+        className={cn(
+          "gap-2 cta-shine cta-glow",
+          placement === "mid" && "shadow-md",
+          fullWidth && "w-full",
+          className
+        )}
         onClick={() => {
           trackWhatsApp({
             surface: "cta_button",
-            label,
+            label: resolvedLabel,
             service: defaultService,
             city: defaultCity,
             neighborhood: defaultNeighborhood,
           });
           trackQuizOpen({
             surface: "cta_button",
-            label,
+            label: resolvedLabel,
             service: defaultService,
             city: defaultCity,
             neighborhood: defaultNeighborhood,
@@ -70,7 +126,7 @@ const WhatsAppCTAButton = ({
         }}
       >
         {icon ?? <MessageCircle className="h-5 w-5" />}
-        {label}
+        {resolvedLabel}
       </Button>
       {showNotice && (
         <p
