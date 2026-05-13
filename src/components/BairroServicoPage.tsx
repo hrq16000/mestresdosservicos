@@ -251,21 +251,6 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
                   <MessageCircle className="h-5 w-5" />{ctaLabel}
                 </Button>
               </a>
-              <a
-                href="tel:+5541997452053"
-                onClick={() =>
-                  trackPhone({
-                    surface: "bairro_hero",
-                    service: data.servicoLabel,
-                    city: data.cidade,
-                    neighborhood: data.bairro,
-                  })
-                }
-              >
-                <Button variant="outline" size="lg" className="cta-shine gap-2 w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                  <Phone className="h-5 w-5" />(41) 99745-2053
-                </Button>
-              </a>
             </div>
           </div>
         </section>
