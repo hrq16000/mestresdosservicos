@@ -5,6 +5,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import { ReactNode } from "react";
 
 interface EquipmentPageTemplateProps {
   equipment: string;
@@ -16,6 +17,8 @@ interface EquipmentPageTemplateProps {
   problems: string[];
   brands: string[];
   neighborhoods?: string[];
+  /** Conteúdo extra renderizado antes do CTA final (ex.: TVDefectsDetail). */
+  extraContent?: ReactNode;
 }
 
 const EquipmentPageTemplate = ({
@@ -26,6 +29,7 @@ const EquipmentPageTemplate = ({
   problems,
   brands,
   neighborhoods,
+  extraContent,
 }: EquipmentPageTemplateProps) => {
   return (
     <div className="min-h-screen flex flex-col">
@@ -104,6 +108,8 @@ const EquipmentPageTemplate = ({
 
         {/* CTA padrão de meio de página */}
         <MidPriceCTA service={equipment} city={city} />
+
+        {extraContent}
 
         {/* Bairros atendidos */}
         {neighborhoods && neighborhoods.length > 0 && (

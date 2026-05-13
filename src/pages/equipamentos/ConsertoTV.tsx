@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Tv } from "lucide-react";
 import EquipmentPageTemplate from "@/components/EquipmentPageTemplate";
 import { equipmentData } from "@/data/equipment";
+import TVDefectsDetail from "@/components/TVDefectsDetail";
 
 const ConsertoTV = () => {
   const data = equipmentData.tv;
@@ -19,6 +20,7 @@ const ConsertoTV = () => {
         description="Assistência técnica especializada em conserto de TV LED, LCD e Smart TV de todas as marcas. Diagnóstico preciso e garantia."
         problems={data.problems}
         brands={data.brands}
+        extraContent={<TVDefectsDetail />}
       />
     </>
   );

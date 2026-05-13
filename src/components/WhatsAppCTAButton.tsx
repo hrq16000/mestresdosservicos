@@ -115,6 +115,7 @@ const WhatsAppCTAButton = ({
             service: defaultService,
             city: defaultCity,
             neighborhood: defaultNeighborhood,
+            placement,
           });
           trackQuizOpen({
             surface: "cta_button",
@@ -122,6 +123,7 @@ const WhatsAppCTAButton = ({
             service: defaultService,
             city: defaultCity,
             neighborhood: defaultNeighborhood,
+            placement,
           });
           setOpen(true);
         }}

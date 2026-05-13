@@ -26,6 +26,17 @@ function walk(dir: string): string[] {
 
 const files = ROOT_DIRS.flatMap(walk);
 
+/**
+ * Page/template budget for <WhatsAppCTAButton />. Default budget is 2
+ * (hero CTA + final CTA). Anything beyond requires explicit allowlisting
+ * here so reviewers see the deviation in code review.
+ */
+const PER_FILE_BUDGET = 2;
+const ALLOWLIST: Record<string, number> = {
+  // LocationPageTemplate has hero + mid + final CTA by design.
+  "src/components/LocationPageTemplate.tsx": 3,
+};
+
 describe("WhatsApp CTA — single source of truth", () => {
   it("never renders two <WhatsAppCTAButton /> back-to-back in the same parent", () => {
     const offenders: string[] = [];
@@ -35,6 +46,23 @@ describe("WhatsApp CTA — single source of truth", () => {
       if (dupRe.test(src)) offenders.push(f);
     }
     expect(offenders, `duplicate CTAs in:\n${offenders.join("\n")}`).toEqual([]);
+  });
+
+  it("does not exceed the per-file CTA budget (max 2 unless allowlisted)", () => {
+    const offenders: string[] = [];
+    const re = /<WhatsAppCTAButton\b/g;
+    for (const f of files) {
+      const norm = f.split("\\").join("/");
+      const src = readFileSync(f, "utf8");
+      const count = (src.match(re) || []).length;
+      const budget = ALLOWLIST[norm] ?? PER_FILE_BUDGET;
+      if (count > budget) offenders.push(`${norm} → ${count} (budget ${budget})`);
+    }
+    expect(
+      offenders,
+      `templates/pages com excesso de WhatsAppCTAButton:\n${offenders.join("\n")}\n` +
+        `Se o excesso for intencional, adicione o caminho ao ALLOWLIST com a quantidade permitida.`
+    ).toEqual([]);
   });
 
   it("page/template files do not mix raw wa.me anchors with Button in a hero block", () => {

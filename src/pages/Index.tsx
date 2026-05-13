@@ -10,6 +10,7 @@ import TrustBadges from "@/components/TrustBadges";
 import NearYouBanner from "@/components/NearYouBanner";
 import HomeServicesQuickCTA from "@/components/HomeServicesQuickCTA";
 import CityQuickChips from "@/components/CityQuickChips";
+import MobileStickyCTA from "@/components/MobileStickyCTA";
 
 // Below-the-fold: lazy-loaded to improve LCP/INP
 const ClientTypes = lazy(() => import("@/components/ClientTypes"));
@@ -243,6 +244,7 @@ const Index = () => {
         </main>
         <Footer />
         <WhatsAppFloat />
+        <MobileStickyCTA />
         <Suspense fallback={null}>
           <SocialProofNotifications />
           <ExitIntentPopup />
