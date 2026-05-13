@@ -173,6 +173,39 @@ const ConversoesPanel = () => {
   const byPlacement = groupBy(wa, (e) => e.placement || "");
   const opensByPlacement = groupBy(opens, (e) => e.placement || "");
   const submitsByPlacement = groupBy(submits, (e) => e.placement || "");
+
+  // ---- Funil por dimensão (clicks → opens → submits + taxas) ----
+  type FunnelRow = {
+    key: string;
+    clicks: number;
+    opens: number;
+    submits: number;
+    openRate: number; // opens / clicks
+    submitRate: number; // submits / opens
+    overall: number; // submits / clicks
+  };
+  const buildFunnel = (dim: (e: Ev) => string): FunnelRow[] => {
+    const map = new Map<string, { clicks: number; opens: number; submits: number }>();
+    for (const e of wa) {
+      const k = dim(e) || "(não informado)";
+      const cur = map.get(k) || { clicks: 0, opens: 0, submits: 0 };
+      if (e.event === "whatsapp_click") cur.clicks += 1;
+      if (e.event === "whatsapp_quiz_open") cur.opens += 1;
+      if (e.event === "whatsapp_quiz_submit") cur.submits += 1;
+      map.set(k, cur);
+    }
+    return [...map.entries()]
+      .map(([key, v]) => ({
+        key,
+        ...v,
+        openRate: v.clicks ? v.opens / v.clicks : 0,
+        submitRate: v.opens ? v.submits / v.opens : 0,
+        overall: v.clicks ? v.submits / v.clicks : 0,
+      }))
+      .sort((a, b) => b.clicks + b.opens + b.submits - (a.clicks + a.opens + a.submits));
+  };
+  const funnelByEquipment = buildFunnel((e) => e.equipment_type || "");
+  const funnelByPlacement = buildFunnel((e) => e.placement || "");
   const telOpens = opens.filter((e) => e.surface === "global_intercept_tel").length;
   const waOpens = opens.filter(
     (e) => e.surface === "global_intercept" || e.surface === "float"
