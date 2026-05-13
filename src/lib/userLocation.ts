@@ -172,6 +172,18 @@ export const detectByGPS = (): Promise<UserLocation | null> =>
       async (pos) => {
         try {
           const { latitude, longitude } = pos.coords;
+          // Cache hit?
+          const cached = getCachedReverseGeocode(latitude, longitude);
+          if (cached) {
+            return resolve(
+              setUserLocation({
+                city: cached.city || "",
+                neighborhood: cached.neighborhood,
+                provider: "nominatim-cache",
+                source: "gps",
+              }),
+            );
+          }
           const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=pt-BR&zoom=16`;
           const res = await fetch(url, { headers: { Accept: "application/json" } });
           if (!res.ok) return resolve(null);
@@ -182,6 +194,7 @@ export const detectByGPS = (): Promise<UserLocation | null> =>
           const neighborhood =
             a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
           if (!city && !neighborhood) return resolve(null);
+          setCachedReverseGeocode(latitude, longitude, { city, neighborhood: neighborhood || undefined });
           resolve(
             setUserLocation({
               city: city || "",
