@@ -370,6 +370,7 @@
     .hero-reveal,
     .cta-shine,
     .cta-shine::after,
+    .cta-glow::before,
     [data-no-motion],
     [data-no-motion] * {
       animation: none !important;
