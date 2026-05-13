@@ -5,6 +5,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { constructionCategories } from "@/data/constructionCategories";
@@ -556,7 +557,10 @@ const ConstructionPageTemplate = ({
             </div>
           </section>
 
-          {/* CTA */}
+          {/* CTA padrão de meio de página */}
+          <MidPriceCTA service={serviceName} city={cidade} neighborhood={bairro} />
+
+          {/* CTA Final */}
           <section className="py-14 bg-secondary">
             <div className="container text-center">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-3">
@@ -569,7 +573,8 @@ const ConstructionPageTemplate = ({
                 defaultService={serviceName}
                 defaultCity={cidade}
                 defaultNeighborhood={bairro}
-                label="Falar no WhatsApp"
+                label="Solicitar contato pelo WhatsApp"
+                placement="final"
                 variant="default"
                 size="xl"
                 noticeClassName="text-secondary-foreground/80"
