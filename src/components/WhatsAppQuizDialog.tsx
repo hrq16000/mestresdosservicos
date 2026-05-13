@@ -25,6 +25,7 @@ import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
+import { findCanonicalBairro } from "@/lib/bairroMatch";
 import { INFORMATICA_PACKAGES, type InformaticaPackageId } from "@/data/informaticaPackages";
 
 // Re-export para compatibilidade com imports legados.
@@ -526,7 +527,13 @@ const WhatsAppQuizDialog = ({
     // esteja na forma canônica para casar com SUBSERVICES_BY_SERVICE.
     setService((s) => (s ? resolveServiceKey(s) : s));
     if (!defaultCity && ctx.city) setCity((c) => c || ctx.city!);
-    if (!defaultNeighborhood && ctx.neighborhood) setNeighborhood((n) => n || ctx.neighborhood!);
+    if (!defaultNeighborhood && ctx.neighborhood) {
+      const cityForMatch = ctx.city || defaultCity || "";
+      const canonical =
+        findCanonicalBairro(ctx.neighborhood, BAIRROS_POR_CIDADE[cityForMatch]) ||
+        ctx.neighborhood;
+      setNeighborhood((n) => n || canonical);
+    }
     // Pré-preenche descrição com equipamento detectado, se houver e ainda vazio.
     if (ctx.subService) {
       setProblem((cur) => cur || `Atendimento para ${ctx.subService}: `);
@@ -535,8 +542,13 @@ const WhatsAppQuizDialog = ({
     const saved = getUserLocation();
     if (saved) {
       if (!defaultCity && saved.city) setCity((c) => c || saved.city);
-      if (!defaultNeighborhood && saved.neighborhood)
-        setNeighborhood((n) => n || saved.neighborhood || "");
+      if (!defaultNeighborhood && saved.neighborhood) {
+        const cityForMatch = saved.city || defaultCity || "";
+        const canonical =
+          findCanonicalBairro(saved.neighborhood, BAIRROS_POR_CIDADE[cityForMatch]) ||
+          saved.neighborhood;
+        setNeighborhood((n) => n || canonical || "");
+      }
       if (saved.city && (saved.source === "ip" || saved.source === "gps")) {
         setDetectedHint({ city: saved.city, source: saved.source, dismissed: false });
         setLocationSource((s) => s || saved.source);
@@ -665,14 +677,20 @@ const WhatsAppQuizDialog = ({
   }, [open]);
 
   // Quando a cidade muda, recalcula compatibilidade do bairro:
-  // se o bairro atual não pertence à nova cidade (ou é "Outra"), limpa.
+  // - tenta resolver via matcher fuzzy (ex.: "Centro/Sede" → "Centro",
+  //   "S. Felicidade" → "Santa Felicidade") antes de limpar.
+  // - só limpa se realmente não houver match plausível.
   useEffect(() => {
     if (!open) return;
     const effectiveCity = city === "Outra" ? customCity : city;
     if (!effectiveCity || !neighborhood) return;
     const list = BAIRROS_POR_CIDADE[effectiveCity];
     if (!list) return; // cidade sem mapeamento — mantém o que o usuário digitou
-    if (!list.includes(neighborhood)) {
+    if (list.includes(neighborhood)) return;
+    const canonical = findCanonicalBairro(neighborhood, list);
+    if (canonical) {
+      setNeighborhood(canonical);
+    } else {
       setNeighborhood("");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

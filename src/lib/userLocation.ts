@@ -12,6 +12,63 @@ export type UserLocation = {
 
 const KEY = "mds_user_location_v1";
 const SESSION_KEY = "mds_session_id_v1";
+const REVERSE_CACHE_KEY = "mds_reverse_geocode_cache_v1";
+const REVERSE_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
+const REVERSE_CACHE_MAX = 30;
+
+type ReverseGeocodeResult = { city: string; neighborhood?: string };
+
+/**
+ * Cache local de reverse-geocode para evitar refazer chamadas ao Nominatim
+ * quando o usuário volta atrás, troca a cidade ou reabre o quiz.
+ * Chave: lat,lon arredondado a 4 casas (~11m). Mantém apenas REVERSE_CACHE_MAX
+ * entradas (FIFO) e TTL de 24h.
+ */
+const reverseKey = (lat: number, lon: number) =>
+  `${lat.toFixed(4)},${lon.toFixed(4)}`;
+
+export const getCachedReverseGeocode = (
+  lat: number,
+  lon: number,
+): ReverseGeocodeResult | null => {
+  try {
+    const raw = localStorage.getItem(REVERSE_CACHE_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw) as Record<string, { v: ReverseGeocodeResult; t: number }>;
+    const hit = obj[reverseKey(lat, lon)];
+    if (!hit) return null;
+    if (Date.now() - hit.t > REVERSE_CACHE_TTL_MS) return null;
+    return hit.v;
+  } catch {
+    return null;
+  }
+};
+
+export const setCachedReverseGeocode = (
+  lat: number,
+  lon: number,
+  v: ReverseGeocodeResult,
+) => {
+  try {
+    const raw = localStorage.getItem(REVERSE_CACHE_KEY);
+    const obj = (raw ? JSON.parse(raw) : {}) as Record<
+      string,
+      { v: ReverseGeocodeResult; t: number }
+    >;
+    obj[reverseKey(lat, lon)] = { v, t: Date.now() };
+    // Limita a REVERSE_CACHE_MAX entradas (remove as mais antigas)
+    const entries = Object.entries(obj);
+    if (entries.length > REVERSE_CACHE_MAX) {
+      entries.sort((a, b) => a[1].t - b[1].t);
+      const trimmed = entries.slice(entries.length - REVERSE_CACHE_MAX);
+      const next: typeof obj = {};
+      for (const [k, val] of trimmed) next[k] = val;
+      localStorage.setItem(REVERSE_CACHE_KEY, JSON.stringify(next));
+    } else {
+      localStorage.setItem(REVERSE_CACHE_KEY, JSON.stringify(obj));
+    }
+  } catch {}
+};
 
 export const getSessionId = (): string => {
   try {
@@ -115,6 +172,18 @@ export const detectByGPS = (): Promise<UserLocation | null> =>
       async (pos) => {
         try {
           const { latitude, longitude } = pos.coords;
+          // Cache hit?
+          const cached = getCachedReverseGeocode(latitude, longitude);
+          if (cached) {
+            return resolve(
+              setUserLocation({
+                city: cached.city || "",
+                neighborhood: cached.neighborhood,
+                provider: "nominatim-cache",
+                source: "gps",
+              }),
+            );
+          }
           const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=pt-BR&zoom=16`;
           const res = await fetch(url, { headers: { Accept: "application/json" } });
           if (!res.ok) return resolve(null);
@@ -125,6 +194,7 @@ export const detectByGPS = (): Promise<UserLocation | null> =>
           const neighborhood =
             a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
           if (!city && !neighborhood) return resolve(null);
+          setCachedReverseGeocode(latitude, longitude, { city, neighborhood: neighborhood || undefined });
           resolve(
             setUserLocation({
               city: city || "",
