@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Zap, Wrench, Shield, BadgeDollarSign, Clock, Star } from "lucide-react";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import HeroLocationConfirm from "./HeroLocationConfirm";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 const Hero = () => {
   const [hojeOn, setHojeOn] = useState(false);
