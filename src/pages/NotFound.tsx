@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Home, Wrench, MapPin, Phone, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
