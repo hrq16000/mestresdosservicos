@@ -1722,6 +1722,48 @@ const WhatsAppQuizDialog = ({
                   </span>
                 </label>
               )}
+              {(address.trim().length > 0 || houseNumber.trim().length > 0) && (
+                <div className="mt-2">
+                  <Label htmlFor="complemento" className="text-xs text-muted-foreground">
+                    Complemento / referência (opcional)
+                  </Label>
+                  <Input
+                    id="complemento"
+                    value={complemento}
+                    onChange={(e) => setComplemento(e.target.value)}
+                    placeholder="Ex: apto 402 bl B, sala 12, próx. à padaria…"
+                    className="h-9 mt-1"
+                    maxLength={120}
+                  />
+                </div>
+              )}
+              {isWarrantyEligible(service, subService) && (
+                <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5">
+                  <Label className="text-xs font-semibold text-foreground mb-1.5 block">
+                    Como prefere o atendimento?
+                  </Label>
+                  <RadioGroup
+                    value={pickupMode}
+                    onValueChange={(v) => setPickupMode(v as "" | "levar" | "coletar")}
+                    className="grid grid-cols-1 gap-1.5"
+                  >
+                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
+                      <RadioGroupItem value="levar" className="mt-0.5" />
+                      <span>
+                        <strong>Vou levar à oficina</strong>
+                        <span className="block text-[10px] text-muted-foreground">Sem custo de coleta. Endereço da oficina enviado pelo WhatsApp.</span>
+                      </span>
+                    </Label>
+                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
+                      <RadioGroupItem value="coletar" className="mt-0.5" />
+                      <span>
+                        <strong>Coleta agendada</strong>
+                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM, a partir de R$ 30 (sob consulta). Devolução combinada após o reparo.</span>
+                      </span>
+                    </Label>
+                  </RadioGroup>
+                </div>
+              )}
             </div>
             <div>
               <Label className="mb-2 block flex items-center gap-2">
