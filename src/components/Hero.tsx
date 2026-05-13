@@ -1,5 +1,4 @@
-import { Zap, Wrench, Shield } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Zap, Wrench, Shield, BadgeDollarSign, Clock } from "lucide-react";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 const Hero = () => {
   return <section className="relative bg-hero overflow-hidden hero-reveal">
@@ -65,13 +64,21 @@ const Hero = () => {
               className="w-full sm:w-auto"
               noticeClassName="text-primary-foreground/70"
             />
-            <WhatsAppCTAButton
-              label="Solicitar contato"
-              variant="outline"
-              size="xl"
-              className="cta-shine w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
-              noticeClassName="text-primary-foreground/60"
-            />
+          </div>
+
+          {/* Destaque de preço — substitui o segundo botão */}
+          <div
+            className="mt-4 md:mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 animate-fade-in"
+            style={{ animationDelay: "0.45s" }}
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-secondary/10 px-4 py-2 text-sm md:text-base font-semibold text-secondary">
+              <BadgeDollarSign className="h-4 w-4 md:h-5 md:w-5" />
+              Serviços a partir de R$ 99,99
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs md:text-sm text-primary-foreground/70">
+              <Clock className="h-3.5 w-3.5 md:h-4 md:w-4" />
+              até 30 minutos de serviço
+            </span>
           </div>
 
           {/* Trust Indicators */}
