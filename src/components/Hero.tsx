@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Zap, Wrench, Shield, BadgeDollarSign, Clock, Star } from "lucide-react";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import HeroLocationConfirm from "./HeroLocationConfirm";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 const Hero = () => {
   const [hojeOn, setHojeOn] = useState(false);
@@ -86,6 +87,11 @@ const Hero = () => {
               className="w-full sm:w-auto"
               noticeClassName="text-primary-foreground/70"
             />
+          </div>
+
+          {/* Confirmação inline da localização (GPS aceito ou aproximada por IP) */}
+          <div className="mt-1 flex justify-center animate-fade-in" style={{ animationDelay: "0.41s" }}>
+            <HeroLocationConfirm />
           </div>
 
           {/* Prova social — micro-linha logo abaixo do botão */}

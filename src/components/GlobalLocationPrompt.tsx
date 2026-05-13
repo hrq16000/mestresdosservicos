@@ -99,7 +99,12 @@ const GlobalLocationPrompt = () => {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("touchmove", onScroll, { passive: true });
     window.addEventListener("wheel", onScroll, { passive: true });
-    return cleanup;
+    // Fallback: dispara após ~2s mesmo sem interação, para já confirmar a região no Hero.
+    const timer = window.setTimeout(() => onScroll(), 2000);
+    return () => {
+      cleanup();
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return null;
