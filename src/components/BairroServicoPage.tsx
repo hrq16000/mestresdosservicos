@@ -1,13 +1,14 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { MapPin, MessageCircle, Phone, Check, Star, Clock, Shield } from "lucide-react";
+import { MapPin, Check, Star, Clock, Shield } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
-import { Button } from "./ui/button";
+import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import MidPriceCTA from "./MidPriceCTA";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
 import { BAIRRO_SERVICOS, SERVICOS_BAIRRO } from "@/data/bairroServicos";
-import { trackWhatsApp, trackPhone, trackClick } from "@/lib/track";
+import { trackClick } from "@/lib/track";
 
 const SITE = "https://mestredosservicos.com.br";
 
