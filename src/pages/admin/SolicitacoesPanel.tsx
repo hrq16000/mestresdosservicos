@@ -394,6 +394,10 @@ const SolicitacoesPanel = () => {
                         <p className="text-muted-foreground">{selected.endereco}</p>
                       )}
                     </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground">Canal de origem</p>
+                      <p>{selected.detected_source || "—"}</p>
+                    </div>
                     <div className="col-span-2">
                       <p className="text-xs text-muted-foreground">Descrição</p>
                       <p className="whitespace-pre-wrap">{selected.descricao || "—"}</p>
