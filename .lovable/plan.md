@@ -1,78 +1,43 @@
-# Plano de execução
+## Plano de ação — itens pendentes (priorizados)
 
-Trabalho grande dividido em 6 fases entregáveis. Cada fase é independente e pode ser revisada antes da próxima.
+A lista é grande e tem dependências (ex.: GSC Service Account exige escolha de auth + secret novo; testes E2E exigem decisão sobre runner). Proponho entregar em **4 ondas**, começando pelas que não bloqueiam nada e dão valor imediato.
 
-## Fase 1 — Marcas por nicho + páginas de marca
+---
 
-1. Criar `src/data/brandsByNiche.ts` mapeando cada nicho às marcas reais:
-   - `eletrica`, `hidraulica`, `pintura`, `cftv`, `seguranca`, `marido-aluguel`, `informatica`, `eletronicos`.
-2. Atualizar `LocalBusinessSchema` para aceitar `niche?: NicheKey` e gerar `brand` + `makesOffer` filtrados (mantém DEFAULT_BRANDS como fallback).
-3. Repassar `niche` em `ServicePageTemplate`, `LocationPageTemplate`, `EquipmentPageTemplate`.
-4. Criar template `BrandCityPageTemplate` (autoridade + CTA WhatsApp + Brand schema + LocalBusiness).
-5. Gerar 12 páginas iniciais: Samsung, LG, Brastemp, Consul, Apple, Dell, Intelbras, Hikvision, TP-Link, Bosch, Suvinil, Makita — cada uma em Curitiba e Pinhais (`/marca/<brand>-<cidade>`).
-6. Adicionar rotas e entradas em `sitemap-services.xml` (ou novo `sitemap-marcas.xml`).
+### Onda 1 — Quiz, endereço e UX (frontend, sem novos secrets)
+Foco: completar dados do WhatsApp + corrigir GPS mobile.
 
-## Fase 2 — Interfonia e Alarmes locais (silos próprios)
+1. **Complemento de endereço** (apto/bloco/sala/referência) no `WhatsAppQuizDialog` e `OrcamentoQuiz`, aparecendo só quando `numero` for preenchido. Texto incluído no `buildMessage`.
+2. **Sugestões de bairro pós-GPS**: chips clicáveis com 3–5 bairros próximos da cidade detectada, antes da confirmação.
+3. **Auto-preenchimento por GPS/IP no OrcamentoQuiz** (espelhar lógica que já existe no `WhatsAppQuizDialog` via `userLocation.ts`).
+4. **Coleta/entrega para TV, Som, Placa**: nova etapa opcional ("Levar à oficina" / "Coleta agendada R$ X / Retirada após reparo") incluída no preview e na mensagem.
+5. **GPS prompt mobile**: trocar `pointerdown` por `{ once: true, passive: true, capture: true }` e mover toast de fallback para usar `sonner` já existente; respeitar `prefers-reduced-motion`.
+6. **Condições de atendimento** no bloco de Garantia das páginas de Placa/TV/Som e mesmo texto refletido no WhatsApp (`buildMessage` quando categoria ∈ {placa, tv, som}).
 
-1. Criar `/interfonia` e `/alarmes` (hubs nacionais) se ainda não existirem como páginas independentes do CFTV.
-2. Páginas por cidade: `/interfonia-curitiba`, `/interfonia-sao-jose-dos-pinhais`, `/interfonia-pinhais`, `/interfonia-colombo`, `/interfonia-araucaria`, `/interfonia-campo-largo` (e mesmas 6 para `alarmes`).
-3. Internal linking bidirecional: hub nicho ↔ cada cidade ↔ CFTV (relacionado, não pai).
-4. Adicionar ao sitemap.
+### Onda 2 — Testes (vitest + Playwright)
+7. Unit: `isWarrantyEligible`, `buildMessage` (com/sem modalidade, fallback "sem compromisso", coleta).
+8. Unit: `resolveServiceKey` + invariantes de âncoras (`#cidade-*`, `#bairros`, `#garantia`) — falha CI se template divergir do mapa.
+9. E2E Playwright: fluxo completo serviço→subserviço→quiz→deep link WhatsApp, validando params e texto final para Placa, TV, Som.
+10. E2E: amostragem de combinações bairro×serviço do sitemap (10 rotas) verificando render da seção correta + `og:image` + `<h1>`.
 
-## Fase 3 — Schemas avançados
+### Onda 3 — SEO infra (precisa de decisão sua)
+11. **Social report v2**: resumo apex vs www, contagem de divergências por tag, top 20 problemas. (Sem dependência — posso fazer já.)
+12. **Validação de redirects www/apex + canonical/og em todas as rotas do sitemap** como script CI.
+13. **Submissão autenticada do sitemap-index ao GSC**:
+    - Opção A: **Service Account** (precisa subir JSON como secret `GSC_SERVICE_ACCOUNT_JSON` + adicionar SA como owner verificado da propriedade).
+    - Opção B: **OAuth via connector Google Search Console** já listado (mais simples, sem JSON; mas requer conexão sua via `standard_connectors--connect`).
+    - **⚠ preciso da sua escolha A ou B antes de implementar.**
 
-1. `LocationPageTemplate`: injetar `LocalBusinessSchema` com `niche` agregado, garantindo cobertura para SJP/Pinhais/Colombo/Araucária/Campo Largo (não só capital).
-2. FAQ schema nas seções existentes (`HomeFAQ`, `FAQPageTemplate`, blocos em `ServiceLocationPageTemplate`).
-3. FAQ schema nos bairros nobres: Batel, Ecoville, Água Verde, Alto da Glória, Cabral, Juvevê (3 perguntas mínimo cada, foco em "marca + conserto" e "atendimento emergência").
-4. `Review` individual ao lado do `aggregateRating` em páginas com depoimentos reais (`Testimonials.tsx`).
-5. Bloco "Credenciais por marca" reutilizável em `ServicePageTemplate` quando `niche` tiver marcas.
+### Onda 4 — Analytics
+14. Auditar eventos do dataLayer no quiz: garantir disparo único por abertura para `quiz_open`, `quiz_step_skipped`, `quiz_fast_path`, `whatsapp_submit`. Adicionar payload padronizado (`service`, `cidade`, `bairro`, `step`, `equipmentType`, `placement`).
+15. Documentar em `/admin/conversoes` os novos campos disponíveis.
 
-## Fase 4 — FAQ por serviço+cidade (marca + conserto + emergência)
+---
 
-1. Gerador `getServiceCityFaqs(service, city)` em `src/data/serviceCityFaqs.ts` retornando 4–6 perguntas dinâmicas:
-   - "Vocês atendem [marca] em [cidade]?"
-   - "Atendimento de emergência 24h em [cidade]?"
-   - "Quanto custa conserto de [marca] em [cidade]?"
-2. Renderizar em `ServiceLocationPageTemplate` + `BairroServicoPage` com FAQPage JSON-LD.
+### Perguntas antes de começar a Onda 1
 
-## Fase 5 — Lazy-load do WhatsAppQuizDialog
+1. **Coleta/entrega** — qual estimativa de custo usar? (sugestão: "Coleta + entrega na região metropolitana a partir de R$ 30, sob consulta". Confirma ou prefere outro texto/valor?)
+2. **GSC (item 13)** — Service Account (A) ou connector OAuth (B)?
+3. Posso seguir direto Onda 1 + 2 + item 11 (que não dependem de você) enquanto aguardo respostas para 1 e 2? 
 
-1. Em `GlobalWhatsAppQuizInterceptor` (e qualquer outro consumidor) trocar import direto por `React.lazy` + `Suspense` com fallback null.
-2. Pré-carregar (`import()`) no primeiro `pointerdown`/`focus` em CTA WhatsApp, não no mount inicial.
-3. Manter estado de cidade/bairro fora do componente lazy (já está em hook/`userLocation`), garantindo nada trava se chunk demorar.
-
-## Fase 6 — Validação
-
-1. Atualizar `scripts/validate-schemas.ts` para incluir `Brand` e `makesOffer`.
-2. Adicionar testes em `src/test/schemas.test.ts` para:
-   - cada nicho gera marcas filtradas (não duplicadas);
-   - Brand schema válido;
-   - FAQPage por bairro nobre tem ≥3 entries;
-   - LocationPage emite LocalBusiness para todas as 6 cidades.
-3. Rodar `bunx tsx scripts/validate-schemas.ts` + `bunx vitest run`.
-4. Spot-check no Google Rich Results Test em 3 URLs (relatório textual no final).
-
-## Bug colateral observado
-
-Runtime error "Failed to fetch dynamically imported module HomeFAQ.tsx" — vou abrir o arquivo na Fase 3 (FAQ schema) e corrigir junto.
-
-## Detalhes técnicos
-
-- Todas as marcas como `Brand` schema com `name` + `url` (link interno para `/marca/<brand>-<cidade>` quando existir).
-- `BrandCityPageTemplate` reutiliza `LocalBusinessSchema` passando `brands={[brand]}` para focar autoridade na marca daquela página.
-- `LocationPageTemplate` recebe novo prop opcional `niches?: NicheKey[]` para concatenar marcas de múltiplos nichos no LocalBusiness daquela cidade.
-- Lazy quiz: `const WhatsAppQuizDialog = lazy(() => import("@/components/WhatsAppQuizDialog"))`; warmup via `onPointerEnter` no botão flutuante.
-- Sem mudanças em `supabase/integrations` ou business logic — só presentation/SEO.
-
-## Entregáveis por fase
-
-| Fase | Arquivos novos (aprox.) | Arquivos editados (aprox.) |
-|------|-------------------------|----------------------------|
-| 1    | 3 + 24 páginas marca    | 4                          |
-| 2    | 14 páginas              | 3 (rotas, sitemap, CFTV)   |
-| 3    | 1 (faqs bairros)        | 6                          |
-| 4    | 1 (gerador)             | 2                          |
-| 5    | 0                       | 2                          |
-| 6    | 0                       | 2 (testes/scripts)         |
-
-Confirma para eu iniciar pela Fase 1, ou prefere outra ordem / escopo reduzido?
+Se você só responder "vai", eu sigo com o default: Onda 1 (texto de coleta = sugestão acima) → Onda 2 → item 11, e paro antes do GSC esperando sua escolha A/B.

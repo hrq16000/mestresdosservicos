@@ -496,6 +496,14 @@ const WhatsAppQuizDialog = ({
   const [gpsStreet, setGpsStreet] = useState("");
   const [houseNumber, setHouseNumber] = useState("");
   const [needsHouseNumber, setNeedsHouseNumber] = useState(false);
+  // Complemento opcional do endereço (apto, bloco, sala, ponto de referência).
+  // Aparece quando há nº/endereço preenchido. Vai para a mensagem do WhatsApp.
+  const [complemento, setComplemento] = useState("");
+  // Coleta/entrega para categorias com bancada (TV, Som, Placa).
+  // "" = não escolheu · "levar" = cliente leva à oficina · "coletar" = pedir coleta agendada
+  const [pickupMode, setPickupMode] = useState<"" | "levar" | "coletar">("");
+  // Sugestões de bairro pós-GPS para correção rápida (3-6 vizinhos da cidade).
+  const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   // Pacote pré-selecionado para serviços de Informática.
   // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
   // sem pressão de preço).
@@ -832,6 +840,9 @@ const WhatsAppQuizDialog = ({
     setAddressConfirmed(false);
     setInformaticaPkg("");
     setWarrantyMode("orcamento");
+    setComplemento("");
+    setPickupMode("");
+    setBairroSuggestions([]);
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
   };
 
@@ -943,6 +954,16 @@ const WhatsAppQuizDialog = ({
       !pkgChosen && !showWarranty
         ? "*Modalidade:* Orçamento sem compromisso — valores, prazos e visita técnica alinhados pelo WhatsApp antes de qualquer execução."
         : "";
+    // Bloco extra de Coleta/Entrega para placa/TV/som (bancada).
+    const pickupLine = showWarranty && pickupMode
+      ? pickupMode === "coletar"
+        ? "*Coleta/Entrega:* Solicito coleta agendada do equipamento (a combinar dia/horário). Estimativa Curitiba e RM: a partir de R$ 30, sob consulta conforme distância."
+        : "*Coleta/Entrega:* Vou levar o equipamento até a oficina (sem custo de coleta)."
+      : "";
+    // Condições de atendimento detalhadas para placa/TV/som.
+    const warrantyConditions = showWarranty
+      ? "*Condições:* Atendimento seg-sáb 8h-18h. Diagnóstico em ~24-48h após chegada à bancada. Conserto em garantia (90 dias) requer visita à oficina. Orçamento recusado: equipamento devolvido sem custo, sem cobrança de diagnóstico para reparos simples."
+      : "";
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
       "",
@@ -955,11 +976,14 @@ const WhatsAppQuizDialog = ({
         : "",
       warrantyLine,
       fallbackModality,
+      pickupLine,
+      warrantyConditions,
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
       `*Tipo de imóvel:* ${propertyType}`,
       locationLine(finalCity, neighborhood),
       address ? `*Endereço:* ${address}` : "",
+      complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}` : "",
       "",
       `*Nome:* ${name}`,
       `*Telefone:* ${phone}`,
@@ -1454,6 +1478,24 @@ const WhatsAppQuizDialog = ({
                     <option key={b} value={b} />
                   ))}
                 </datalist>
+                {bairroSuggestions.length > 0 && (
+                  <div className="mt-1.5 flex flex-wrap gap-1" role="group" aria-label="Sugestões de bairro">
+                    <span className="text-[10px] text-muted-foreground self-center mr-0.5">Não é esse? →</span>
+                    {bairroSuggestions.map((b) => (
+                      <button
+                        key={b}
+                        type="button"
+                        onClick={() => {
+                          setNeighborhood(b);
+                          setBairroSuggestions([]);
+                        }}
+                        className="text-[10px] px-2 py-0.5 rounded-full border border-border hover:border-primary hover:bg-primary/5 transition-colors"
+                      >
+                        {b}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {attempted[2] && !valid.neighborhood && (
                   <p className="text-[11px] text-red-600 mt-1">Informe seu bairro.</p>
                 )}
@@ -1538,6 +1580,14 @@ const WhatsAppQuizDialog = ({
                       }
                       if (detectedNeighborhood) setNeighborhood(detectedNeighborhood);
                       if (fullAddr) setAddress(fullAddr);
+                      // Sugere até 6 bairros próximos da cidade detectada para
+                      // o usuário corrigir rapidamente caso o bairro do GPS esteja errado.
+                      const cityKey = CITIES.includes(detectedCity) ? detectedCity : (city === "Outra" ? customCity : city);
+                      const list = BAIRROS_POR_CIDADE[cityKey] || [];
+                      const suggested = list
+                        .filter((b) => b !== detectedNeighborhood)
+                        .slice(0, 6);
+                      setBairroSuggestions(suggested);
                       const suggestions = [
                         fullAddr,
                         street,
@@ -1671,6 +1721,48 @@ const WhatsAppQuizDialog = ({
                       : "Confirmo que o endereço está correto (rua + número)."}
                   </span>
                 </label>
+              )}
+              {(address.trim().length > 0 || houseNumber.trim().length > 0) && (
+                <div className="mt-2">
+                  <Label htmlFor="complemento" className="text-xs text-muted-foreground">
+                    Complemento / referência (opcional)
+                  </Label>
+                  <Input
+                    id="complemento"
+                    value={complemento}
+                    onChange={(e) => setComplemento(e.target.value)}
+                    placeholder="Ex: apto 402 bl B, sala 12, próx. à padaria…"
+                    className="h-9 mt-1"
+                    maxLength={120}
+                  />
+                </div>
+              )}
+              {isWarrantyEligible(service, subService) && (
+                <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5">
+                  <Label className="text-xs font-semibold text-foreground mb-1.5 block">
+                    Como prefere o atendimento?
+                  </Label>
+                  <RadioGroup
+                    value={pickupMode}
+                    onValueChange={(v) => setPickupMode(v as "" | "levar" | "coletar")}
+                    className="grid grid-cols-1 gap-1.5"
+                  >
+                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
+                      <RadioGroupItem value="levar" className="mt-0.5" />
+                      <span>
+                        <strong>Vou levar à oficina</strong>
+                        <span className="block text-[10px] text-muted-foreground">Sem custo de coleta. Endereço da oficina enviado pelo WhatsApp.</span>
+                      </span>
+                    </Label>
+                    <Label className="flex items-start gap-2 border border-border rounded-md px-2 py-1.5 cursor-pointer hover:bg-background text-[11px]">
+                      <RadioGroupItem value="coletar" className="mt-0.5" />
+                      <span>
+                        <strong>Coleta agendada</strong>
+                        <span className="block text-[10px] text-muted-foreground">Curitiba e RM, a partir de R$ 30 (sob consulta). Devolução combinada após o reparo.</span>
+                      </span>
+                    </Label>
+                  </RadioGroup>
+                </div>
               )}
             </div>
             <div>
