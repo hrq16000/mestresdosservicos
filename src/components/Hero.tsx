@@ -14,7 +14,7 @@ const Hero = () => {
           <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-3 py-1.5 md:px-4 md:py-2 mb-3 md:mb-6 animate-fade-in">
             <Zap className="h-3.5 w-3.5 md:h-4 md:w-4 text-secondary" />
             <span className="text-xs md:text-sm font-medium text-primary-foreground">
-              Serviços a partir de R$ 99,99
+              Atendimento rápido • Profissionais verificados
             </span>
           </div>
 
@@ -91,7 +91,9 @@ const Hero = () => {
             </p>
             <p className="text-primary-foreground/50 text-xs md:text-sm mb-4">
               Suporte remoto de TI, informática e consultoria técnica para{" "}
-              <strong className="text-secondary">todo o Brasil</strong> 🇧🇷
+              <strong className="text-secondary">todo o Brasil</strong> 🇧🇷 — atendemos
+              clientes em <strong className="text-secondary">todos os estados</strong>,
+              de norte a sul, com agilidade e segurança.
             </p>
 
             {/* Cidades — grade compacta e alinhada */}
