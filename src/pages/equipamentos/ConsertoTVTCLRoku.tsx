@@ -310,15 +310,6 @@ const ConsertoTVTCLRoku = () => {
                   <MessageCircle className="h-5 w-5" /> Orçamento no WhatsApp
                 </Button>
               </a>
-              <a href="tel:+5541997452053">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="cta-shine gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
-                >
-                  <Phone className="h-5 w-5" /> (41) 99745-2053
-                </Button>
-              </a>
             </div>
           </div>
         </section>

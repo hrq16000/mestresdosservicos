@@ -195,6 +195,72 @@
     transform: translateX(100%);
   }
 
+  /* ============================================================
+     CTA Glow Pulse — variantes de "halo" sutis para o botão
+     único de WhatsApp. A intensidade muda por página via
+     atributo data-page-glow ("eletrica", "hidraulica", etc.).
+     ============================================================ */
+  .cta-glow {
+    position: relative;
+  }
+  .cta-glow::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    background: radial-gradient(circle, hsl(var(--secondary) / 0.55), transparent 70%);
+    z-index: -1;
+    opacity: 0;
+    animation: cta-glow-pulse 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  /* Variantes por página (cor + intensidade do halo) */
+  [data-page-glow="eletrica"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(45 95% 55% / 0.6), transparent 70%);
+    animation-duration: 2.6s;
+  }
+  [data-page-glow="hidraulica"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(200 90% 55% / 0.55), transparent 70%);
+    animation-duration: 3.4s;
+  }
+  [data-page-glow="pintura"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(280 75% 60% / 0.5), transparent 72%);
+    animation-duration: 3.8s;
+  }
+  [data-page-glow="informatica"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(160 80% 45% / 0.55), transparent 70%);
+    animation-duration: 2.9s;
+  }
+  [data-page-glow="cftv"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(0 75% 55% / 0.55), transparent 70%);
+    animation-duration: 2.4s;
+  }
+  [data-page-glow="marido"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(25 90% 55% / 0.55), transparent 72%);
+    animation-duration: 3.0s;
+  }
+  [data-page-glow="montagem"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(140 60% 50% / 0.5), transparent 72%);
+    animation-duration: 3.6s;
+  }
+  [data-page-glow="premium"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(220 90% 60% / 0.6), transparent 68%);
+    animation-duration: 2.2s;
+  }
+  [data-page-glow="equipamentos"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(190 85% 55% / 0.55), transparent 70%);
+    animation-duration: 3.0s;
+  }
+  [data-page-glow="local"] .cta-glow::before {
+    background: radial-gradient(circle, hsl(var(--secondary) / 0.55), transparent 72%);
+    animation-duration: 3.2s;
+  }
+
+  @keyframes cta-glow-pulse {
+    0%, 100% { opacity: 0.25; transform: scale(1); }
+    50%      { opacity: 0.85; transform: scale(1.06); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     [data-reveal],
     [data-reveal].is-revealed,
@@ -304,6 +370,7 @@
     .hero-reveal,
     .cta-shine,
     .cta-shine::after,
+    .cta-glow::before,
     [data-no-motion],
     [data-no-motion] * {
       animation: none !important;

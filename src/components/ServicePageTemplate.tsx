@@ -170,17 +170,11 @@ const ServicePageTemplate = ({
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <WhatsAppCTAButton
                     defaultService={title}
-                    label="Solicitar Orçamento"
+                    placement="hero"
                     variant="hero"
                     size="lg"
                     noticeClassName="text-primary-foreground/70"
                   />
-                  <a href="tel:+5541997452053">
-                    <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                      <Phone className="h-5 w-5" />
-                      (41) 99745-2053
-                    </Button>
-                  </a>
                 </div>
               </div>
             </div>
@@ -276,7 +270,7 @@ const ServicePageTemplate = ({
               <div className="flex justify-center">
                 <WhatsAppCTAButton
                   defaultService={title}
-                  label="Chamar no WhatsApp"
+                  placement="final"
                   variant="default"
                   size="xl"
                   noticeClassName="text-secondary-foreground/80"
