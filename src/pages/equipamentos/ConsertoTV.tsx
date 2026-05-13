@@ -20,8 +20,8 @@ const ConsertoTV = () => {
         description="Assistência técnica especializada em conserto de TV LED, LCD e Smart TV de todas as marcas. Diagnóstico preciso e garantia."
         problems={data.problems}
         brands={data.brands}
+        extraContent={<TVDefectsDetail />}
       />
-      <TVDefectsDetail />
     </>
   );
 };
