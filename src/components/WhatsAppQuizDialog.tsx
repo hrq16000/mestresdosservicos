@@ -1422,6 +1422,7 @@ const WhatsAppQuizDialog = ({
                         setCity("");
                         setCustomCity("");
                         setNeighborhood("");
+                        setAddressConfirmed(false);
                       }}
                       title="Desfazer sugestão e digitar manualmente"
                     >
@@ -1434,6 +1435,7 @@ const WhatsAppQuizDialog = ({
                   value={city === "Outra" ? customCity : city}
                   onChange={(e) => {
                     setLocationSource("manual");
+                    setAddressConfirmed(false);
                     const v = e.target.value;
                     if (CITIES.includes(v) && v !== "Outra") {
                       setCity(v);
@@ -1470,7 +1472,10 @@ const WhatsAppQuizDialog = ({
                   ref={refs.neighborhood}
                   list="mds-bairros-sugestoes"
                   value={neighborhood}
-                  onChange={(e) => setNeighborhood(e.target.value)}
+                  onChange={(e) => {
+                    setNeighborhood(e.target.value);
+                    setAddressConfirmed(false);
+                  }}
                   placeholder={BAIRRO_HINT_BY_SERVICE[service] || "Ex: Batel, Centro…"}
                   className={fieldClass("neighborhood", "h-9")}
                 />
@@ -1489,6 +1494,7 @@ const WhatsAppQuizDialog = ({
                         onClick={() => {
                           setNeighborhood(b);
                           setBairroSuggestions([]);
+                          setAddressConfirmed(false);
                         }}
                         className="text-[10px] px-2 py-0.5 rounded-full border border-border hover:border-primary hover:bg-primary/5 transition-colors"
                       >
