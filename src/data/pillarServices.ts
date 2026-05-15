@@ -787,5 +787,3 @@ export const pillarContent: Record<string, PillarContent> = {
     aggregateRating: { ratingValue: 4.8, reviewCount: 241 },
   },
 };
-
-};
