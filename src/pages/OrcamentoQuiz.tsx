@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -78,6 +79,7 @@ const OrcamentoQuiz = () => {
   const [loading, setLoading] = useState(false);
   const [endereco, setEndereco] = useState("");
   const [complemento, setComplemento] = useState("");
+  const [addressConfirmed, setAddressConfirmed] = useState(false);
   const [geoLoading, setGeoLoading] = useState(false);
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   const navigate = useNavigate();
@@ -119,6 +121,24 @@ const OrcamentoQuiz = () => {
     if (nome.trim().length < 2 || telefone.replace(/\D/g, "").length < 10) {
       toast.error("Preencha nome e WhatsApp para continuar.");
       return;
+    }
+    if (cta === "whatsapp") {
+      if (!city) {
+        toast.error("Selecione a cidade antes de enviar.");
+        return;
+      }
+      if (bairro.trim().length < 2) {
+        toast.error("Informe o bairro antes de enviar.");
+        return;
+      }
+      if (endereco.trim().length < 5) {
+        toast.error("Informe o endereço (rua e número) antes de enviar.");
+        return;
+      }
+      if (!addressConfirmed) {
+        toast.error("Confirme que o endereço está correto antes de enviar.");
+        return;
+      }
     }
     setLoading(true);
     const desc = `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Urgência: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`;
@@ -265,7 +285,7 @@ const OrcamentoQuiz = () => {
                 </p>
                 <div className="space-y-1">
                   <Label>Cidade</Label>
-                  <Select value={city} onValueChange={(v) => { setCity(v); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
+                  <Select value={city} onValueChange={(v) => { setCity(v); setAddressConfirmed(false); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent className="bg-background z-50">
                       {CITIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -274,14 +294,14 @@ const OrcamentoQuiz = () => {
                 </div>
                 <div className="space-y-1">
                   <Label>Bairro (opcional)</Label>
-                  <Input value={bairro} onChange={(e) => setBairro(e.target.value)} maxLength={80} placeholder="Ex.: Batel, Afonso Pena, Centro…" />
+                  <Input value={bairro} onChange={(e) => { setBairro(e.target.value); setAddressConfirmed(false); }} maxLength={80} placeholder="Ex.: Batel, Afonso Pena, Centro…" />
                   {bairroSuggestions.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1.5">
-                      {bairroSuggestions.map((b) => (
+                       {bairroSuggestions.map((b) => (
                         <button
                           key={b}
                           type="button"
-                          onClick={() => setBairro(b)}
+                          onClick={() => { setBairro(b); setAddressConfirmed(false); }}
                           className={`text-[11px] rounded-full px-2.5 py-1 border transition-colors ${
                             bairro === b
                               ? "bg-primary text-primary-foreground border-primary"
@@ -298,21 +318,41 @@ const OrcamentoQuiz = () => {
                   <Label>Endereço (opcional)</Label>
                   <Input
                     value={endereco}
-                    onChange={(e) => setEndereco(e.target.value)}
+                    onChange={(e) => { setEndereco(e.target.value); setAddressConfirmed(false); }}
                     maxLength={200}
                     placeholder="Rua, número"
                   />
                 </div>
                 {endereco.trim().length > 0 && (
+                  <>
                   <div className="space-y-1">
                     <Label>Complemento / Referência (opcional)</Label>
                     <Input
                       value={complemento}
-                      onChange={(e) => setComplemento(e.target.value)}
+                      onChange={(e) => { setComplemento(e.target.value); setAddressConfirmed(false); }}
                       maxLength={120}
                       placeholder="Apto, bloco, ponto de referência…"
                     />
                   </div>
+                  <label
+                    htmlFor="orc-addr-confirm"
+                    className={`mt-2 rounded-md border px-3 py-2.5 flex items-center gap-3 text-xs cursor-pointer select-none transition-colors ${
+                      addressConfirmed
+                        ? "border-green-600 bg-green-50 dark:bg-green-950/30 text-green-900 dark:text-green-100"
+                        : "border-amber-500 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-100"
+                    }`}
+                  >
+                    <Checkbox
+                      id="orc-addr-confirm"
+                      checked={addressConfirmed}
+                      onCheckedChange={(v) => setAddressConfirmed(!!v)}
+                      className="h-5 w-5 border-2 data-[state=checked]:bg-green-600 data-[state=checked]:border-green-600 data-[state=checked]:text-white"
+                    />
+                    <span className="flex-1 leading-snug font-medium">
+                      Confirmo que cidade, bairro e endereço estão corretos.
+                    </span>
+                  </label>
+                  </>
                 )}
               </section>
             )}

@@ -761,7 +761,7 @@ const WhatsAppQuizDialog = ({
     name: name.trim().length >= 2,
     phone: phone.trim().length >= 8,
     accepted: accepted,
-    addressConfirmed: !address.trim() || addressConfirmed,
+    addressConfirmed: address.trim().length >= 5 && addressConfirmed,
     photosOk: failedUploads.length === 0 && !uploading,
   };
 
@@ -998,11 +998,21 @@ const WhatsAppQuizDialog = ({
       toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
       return;
     }
-    if (!valid.addressConfirmed) {
-      toast.error("Confirme o endereço completo antes de enviar.");
+    if (!valid.city || !valid.neighborhood) {
+      toast.error("Informe cidade e bairro antes de enviar.");
+      return;
+    }
+    if (address.trim().length < 5) {
+      toast.error("Informe o endereço (rua e número) antes de enviar.");
       const el = document.getElementById("endereco");
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       el?.focus();
+      return;
+    }
+    if (!addressConfirmed) {
+      toast.error("Confirme que o endereço está correto antes de enviar.");
+      const el = document.getElementById("addr-confirm");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (focusFirstInvalid(["name", "phone", "accepted"])) return;
