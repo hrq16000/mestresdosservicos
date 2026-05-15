@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -78,6 +79,7 @@ const OrcamentoQuiz = () => {
   const [loading, setLoading] = useState(false);
   const [endereco, setEndereco] = useState("");
   const [complemento, setComplemento] = useState("");
+  const [addressConfirmed, setAddressConfirmed] = useState(false);
   const [geoLoading, setGeoLoading] = useState(false);
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   const navigate = useNavigate();
@@ -119,6 +121,24 @@ const OrcamentoQuiz = () => {
     if (nome.trim().length < 2 || telefone.replace(/\D/g, "").length < 10) {
       toast.error("Preencha nome e WhatsApp para continuar.");
       return;
+    }
+    if (cta === "whatsapp") {
+      if (!city) {
+        toast.error("Selecione a cidade antes de enviar.");
+        return;
+      }
+      if (bairro.trim().length < 2) {
+        toast.error("Informe o bairro antes de enviar.");
+        return;
+      }
+      if (endereco.trim().length < 5) {
+        toast.error("Informe o endereço (rua e número) antes de enviar.");
+        return;
+      }
+      if (!addressConfirmed) {
+        toast.error("Confirme que o endereço está correto antes de enviar.");
+        return;
+      }
     }
     setLoading(true);
     const desc = `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Urgência: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`;
