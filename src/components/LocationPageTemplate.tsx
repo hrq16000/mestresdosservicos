@@ -1,5 +1,6 @@
-import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair, Star, ShieldCheck, Clock, BadgeCheck, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -7,6 +8,7 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import type { NicheKey } from "@/data/brandsByNiche";
+import { getCityProfile } from "@/data/cityProfiles";
 
 interface NeighborhoodLink {
   name: string;
@@ -30,6 +32,7 @@ const LocationPageTemplate = ({
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+  const profile = getCityProfile(city);
   const allNiches: NicheKey[] = [
     "eletrica", "hidraulica", "pintura", "marido-aluguel",
     "informatica", "cftv", "seguranca", "interfonia", "alarmes",
@@ -121,8 +124,42 @@ const LocationPageTemplate = ({
 
   const cityMontagemLinks = montagemMoveisLinks[city] || [];
 
+  // bairro slug helper para gerar links /tecnicos/marido/<bairro>-<cidade>
+  const bairroSlug = (b: string) =>
+    b.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+  const canonical = `https://www.mestredosservicos.com.br/${citySlug}`;
+
+  // JSON-LD: Breadcrumb + FAQPage
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Cobertura", item: "https://www.mestredosservicos.com.br/locais" },
+      { "@type": "ListItem", position: 3, name: city, item: canonical },
+    ],
+  };
+  const faqLd = profile?.faq?.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: profile.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  } : null;
+
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
+        {faqLd && (
+          <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
+        )}
+      </Helmet>
       <LocalBusinessSchema
         name={`Mestre dos Serviços em ${city}`}
         description={`Serviços de elétrica, hidráulica, pintura, marido de aluguel, informática, CFTV, alarmes e interfonia em ${city} e região metropolitana de Curitiba.`}
@@ -132,23 +169,44 @@ const LocationPageTemplate = ({
       />
       <Header />
       <main className="flex-1">
+        {/* Breadcrumb visível */}
+        <nav aria-label="Breadcrumb" className="container pt-4">
+          <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <li><Link to="/" className="hover:underline">Início</Link></li>
+            <li><ChevronRight className="h-3 w-3" /></li>
+            <li><Link to="/locais" className="hover:underline">Cobertura</Link></li>
+            <li><ChevronRight className="h-3 w-3" /></li>
+            <li className="text-foreground font-medium">{city}</li>
+          </ol>
+        </nav>
+
         {/* Hero */}
-        <section className="bg-hero py-16 md:py-24">
+        <section className="bg-hero py-12 md:py-20">
           <div className="container">
             <div className="max-w-3xl mx-auto text-center">
               <div className="w-16 h-16 mx-auto mb-6 bg-secondary/20 rounded-2xl flex items-center justify-center">
                 <MapPin className="h-8 w-8 text-secondary" />
               </div>
-              <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-4">
-                Marido de Aluguel em {city}
+              <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">
+                {profile?.introTitle || `Marido de Aluguel em ${city}`}
               </h1>
               <p className="text-secondary text-xl font-semibold mb-4">
-                Mestre dos Serviços
+                Mestre dos Serviços — atendimento desde 1999
               </p>
-              <p className="text-primary-foreground/80 text-lg mb-8">
-                Serviços profissionais de elétrica, hidráulica, pintura, montagem de móveis, 
-                informática e segurança eletrônica em {city} e região.
+              <p className="text-primary-foreground/80 text-base md:text-lg mb-6">
+                Eletricista, encanador, pintor, montagem de móveis, CFTV, TI e conserto de eletrônicos em {city} e
+                bairros vizinhos. A partir de <strong>R$ 99,99</strong>, com nota fiscal e garantia mínima de 90 dias.
               </p>
+              {profile?.highlights && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6 text-left">
+                  {profile.highlights.map((h) => (
+                    <div key={h.label} className="rounded-lg bg-primary-foreground/10 border border-primary-foreground/15 p-2.5">
+                      <div className="text-[10px] uppercase tracking-wide text-secondary font-semibold">{h.label}</div>
+                      <div className="text-sm font-bold text-primary-foreground leading-tight">{h.value}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <WhatsAppCTAButton
                   defaultCity={city}
@@ -162,24 +220,93 @@ const LocationPageTemplate = ({
           </div>
         </section>
 
+        {/* Intro / texto longo (SEO) */}
+        {profile?.introBody && (
+          <section className="py-10 md:py-14 bg-background">
+            <div className="container max-w-3xl">
+              <div className="prose prose-neutral dark:prose-invert max-w-none">
+                {profile.introBody.map((p, i) => (
+                  <p key={i} className="text-foreground/85 leading-relaxed mb-4 text-[15px] md:text-base">{p}</p>
+                ))}
+              </div>
+              <div className="grid sm:grid-cols-3 gap-3 mt-6">
+                <div className="rounded-xl border border-border bg-muted/40 p-4">
+                  <ShieldCheck className="h-5 w-5 text-primary mb-2" />
+                  <p className="text-sm font-semibold">Garantia 90 dias</p>
+                  <p className="text-xs text-muted-foreground">Conforme CDC, em toda mão-de-obra.</p>
+                </div>
+                <div className="rounded-xl border border-border bg-muted/40 p-4">
+                  <Clock className="h-5 w-5 text-primary mb-2" />
+                  <p className="text-sm font-semibold">Mesmo dia ou 24h</p>
+                  <p className="text-xs text-muted-foreground">Conforme demanda e localização.</p>
+                </div>
+                <div className="rounded-xl border border-border bg-muted/40 p-4">
+                  <BadgeCheck className="h-5 w-5 text-primary mb-2" />
+                  <p className="text-sm font-semibold">Nota fiscal</p>
+                  <p className="text-xs text-muted-foreground">PF, PJ e faturamento corporativo.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Services */}
         <section className="py-16 bg-background">
           <div className="container">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
               Serviços Disponíveis em {city}
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
-              {services.map((service) => (
-                <Link
-                  key={service.href}
-                  to={service.href}
-                  className="flex flex-col items-center gap-3 bg-muted/50 rounded-xl p-6 border border-border/50 hover:border-secondary/50 hover:shadow-card transition-all"
-                >
-                  <service.icon className="h-8 w-8 text-primary" />
-                  <span className="font-medium text-foreground">{service.title}</span>
-                </Link>
+            {profile?.topServices ? (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                {profile.topServices.map((s) => (
+                  <Link
+                    key={s.href + s.title}
+                    to={s.href}
+                    className="bg-muted/40 rounded-xl p-4 border border-border/50 hover:border-primary/50 hover:shadow-card transition-all flex flex-col"
+                  >
+                    <div className="text-sm font-semibold text-foreground mb-1">{s.title}</div>
+                    <div className="text-xs text-muted-foreground mb-2 flex-1">{s.note}</div>
+                    <div className="text-xs font-bold text-primary">a partir de {s.from}</div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-4xl mx-auto">
+                {services.map((service) => (
+                  <Link
+                    key={service.href}
+                    to={service.href}
+                    className="flex flex-col items-center gap-3 bg-muted/50 rounded-xl p-6 border border-border/50 hover:border-secondary/50 hover:shadow-card transition-all"
+                  >
+                    <service.icon className="h-8 w-8 text-primary" />
+                    <span className="font-medium text-foreground">{service.title}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        {/* Como funciona */}
+        <section className="py-12 bg-muted/40">
+          <div className="container max-w-4xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+              Como funciona o atendimento em {city}
+            </h2>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { n: 1, t: "Conte pelo WhatsApp", d: "Descreva o problema com fotos. Respondemos em minutos com a faixa de preço." },
+                { n: 2, t: "Agende ou peça emergência", d: "Para o mesmo dia ou data combinada. Visita técnica R$ 90 (abatido se aprovado)." },
+                { n: 3, t: "Orçamento aprovado", d: "Diagnóstico no local, escopo e preço fechado. Você aprova antes de começar." },
+                { n: 4, t: "Execução e garantia", d: "Serviço concluído, recibo/NF, 90 dias de garantia em mão-de-obra." },
+              ].map((s) => (
+                <li key={s.n} className="rounded-xl bg-card border border-border p-4">
+                  <div className="w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold flex items-center justify-center mb-2">{s.n}</div>
+                  <div className="font-semibold text-foreground text-sm mb-1">{s.t}</div>
+                  <div className="text-xs text-muted-foreground leading-relaxed">{s.d}</div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -189,15 +316,19 @@ const LocationPageTemplate = ({
             <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
               Bairros Atendidos em {city}
             </h2>
-            <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+            <p className="text-center text-sm text-muted-foreground max-w-2xl mx-auto mb-6">
+              Toque no bairro para ver o eletricista, encanador, marido de aluguel e mais perto de você.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2 max-w-5xl mx-auto">
               {neighborhoods.map((neighborhood, index) => (
-                <div
+                <Link
                   key={index}
-                  className="flex items-center gap-2 bg-card rounded-lg px-4 py-2 border border-border/50"
+                  to={`/tecnicos/marido-de-aluguel/${bairroSlug(neighborhood)}`}
+                  className="flex items-center gap-1.5 bg-card rounded-full px-3 py-1.5 border border-border hover:border-primary hover:bg-primary/5 transition-colors text-xs font-medium"
                 >
-                  <Check className="h-4 w-4 text-secondary" />
-                  <span className="text-sm text-foreground">{neighborhood}</span>
-                </div>
+                  <Check className="h-3 w-3 text-secondary" />
+                  <span className="text-foreground">{neighborhood}</span>
+                </Link>
               ))}
             </div>
             {/* CTA do meio: convida para WhatsApp após mostrar bairros */}
@@ -212,6 +343,34 @@ const LocationPageTemplate = ({
             </div>
           </div>
         </section>
+
+        {/* Depoimentos */}
+        {profile?.testimonials && profile.testimonials.length > 0 && (
+          <section className="py-14 bg-background">
+            <div className="container max-w-5xl">
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
+                O que dizem nossos clientes em {city}
+              </h2>
+              <div className="flex items-center justify-center gap-1 mb-8 text-secondary">
+                {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}
+                <span className="text-xs text-muted-foreground ml-2">Avaliação média 4,9/5</span>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {profile.testimonials.map((t, i) => (
+                  <figure key={i} className="rounded-xl border border-border bg-card p-5">
+                    <div className="flex gap-0.5 mb-2 text-secondary">
+                      {[1,2,3,4,5].map(j => <Star key={j} className="h-3.5 w-3.5 fill-current" />)}
+                    </div>
+                    <blockquote className="text-sm text-foreground/85 leading-relaxed">"{t.quote}"</blockquote>
+                    <figcaption className="mt-3 text-xs text-muted-foreground">
+                      <strong className="text-foreground">{t.name}</strong> — {t.neighborhood} · {t.service}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Montagem de Móveis por Bairro */}
         {cityMontagemLinks.length > 0 && (
@@ -247,6 +406,51 @@ const LocationPageTemplate = ({
                     Ver todos os serviços de montagem de móveis →
                   </Link>
                 </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* FAQ */}
+        {profile?.faq && profile.faq.length > 0 && (
+          <section className="py-14 bg-muted/40">
+            <div className="container max-w-3xl">
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+                Perguntas frequentes — {city}
+              </h2>
+              <div className="space-y-3">
+                {profile.faq.map((f, i) => (
+                  <details key={i} className="group rounded-xl border border-border bg-card p-4 open:shadow-card">
+                    <summary className="font-semibold text-foreground cursor-pointer text-sm md:text-base flex items-center justify-between gap-2">
+                      {f.q}
+                      <ChevronRight className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-90" />
+                    </summary>
+                    <p className="mt-3 text-sm text-foreground/80 leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Cidades vizinhas */}
+        {profile?.nearby && profile.nearby.length > 0 && (
+          <section className="py-12 bg-background">
+            <div className="container max-w-4xl">
+              <h2 className="font-display text-xl md:text-2xl font-bold text-center mb-6">
+                Atendemos também na Região Metropolitana
+              </h2>
+              <div className="flex flex-wrap justify-center gap-2">
+                {profile.nearby.map((n) => (
+                  <Link
+                    key={n.href}
+                    to={n.href}
+                    className="inline-flex items-center gap-1.5 bg-muted/50 rounded-full px-4 py-2 border border-border hover:border-primary hover:bg-primary/5 transition-colors text-sm font-medium"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-primary" />
+                    {n.city}
+                  </Link>
+                ))}
               </div>
             </div>
           </section>
