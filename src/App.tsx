@@ -20,6 +20,10 @@ import Pintura from "./pages/Pintura";
 import MaridoDeAluguel from "./pages/MaridoDeAluguel";
 import Informatica from "./pages/Informatica";
 import CFTV from "./pages/CFTV";
+import Fechaduras from "./pages/Fechaduras";
+import ArCondicionado from "./pages/ArCondicionado";
+import Drywall from "./pages/Drywall";
+import AlarmesPilar from "./pages/AlarmesPilar";
 import AssistenciaTecnica from "./pages/AssistenciaTecnica";
 import Locais from "./pages/Locais";
 import Curitiba from "./pages/Curitiba";
@@ -328,6 +332,10 @@ const App = () => (
             <Route path="/marido-de-aluguel" element={<MaridoDeAluguel />} />
             <Route path="/informatica" element={<Informatica />} />
             <Route path="/cftv" element={<CFTV />} />
+            <Route path="/fechaduras" element={<Fechaduras />} />
+            <Route path="/ar-condicionado" element={<ArCondicionado />} />
+            <Route path="/drywall" element={<Drywall />} />
+            <Route path="/alarmes-pilar" element={<AlarmesPilar />} />
             <Route path="/assistencia-tecnica" element={<AssistenciaTecnica />} />
             
             {/* FAQ Pages */}
