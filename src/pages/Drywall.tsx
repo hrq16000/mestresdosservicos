@@ -33,6 +33,19 @@ const Drywall = () => {
         <title>Drywall em Curitiba: Divisórias, Forro e Sancas | Mestre dos Serviços</title>
         <meta name="description" content="Instalação de drywall em Curitiba e RM: divisórias, forro rebaixado, sancas de LED, painéis ripados e isolamento acústico. Knauf, Placo, Gypsum. WhatsApp (41) 99745-2053." />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/drywall" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Drywall em Curitiba: Divisórias, Forro e Sancas" />
+        <meta property="og:description" content="Drywall residencial e comercial em Curitiba e RM: divisórias, forro rebaixado, sancas de LED, isolamento acústico. Knauf, Placo, Gypsum." />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/drywall" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+            { "@type": "ListItem", position: 2, name: "Serviços", item: "https://www.mestredosservicos.com.br/servicos" },
+            { "@type": "ListItem", position: 3, name: "Drywall", item: "https://www.mestredosservicos.com.br/drywall" },
+          ],
+        })}</script>
       </Helmet>
       <ServicePageTemplate
         title="Drywall: Divisórias, Forro e Sancas em Curitiba"

@@ -56,6 +56,11 @@ const Footer = () => {
     { href: "/marido-de-aluguel", label: "Marido de Aluguel" },
     { href: "/informatica", label: "TI & Informática" },
     { href: "/cftv", label: "CFTV & Segurança" },
+    { href: "/alarmes-pilar", label: "Alarmes" },
+    { href: "/interfones", label: "Interfones" },
+    { href: "/drywall", label: "Drywall" },
+    { href: "/fechaduras", label: "Fechaduras" },
+    { href: "/ar-condicionado", label: "Ar-condicionado" },
     { href: "/comunidade", label: "Faça parte da comunidade" },
     { href: "/contato", label: "Agendar Serviço" },
   ];

@@ -44,6 +44,19 @@ const Interfones = () => {
           content="Instalação e conserto de interfones em Curitiba e RM: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco, Thevear. Plantão 24h. WhatsApp (41) 99745-2053."
         />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/interfones" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Interfones em Curitiba: Instalação, Conserto e Manutenção" />
+        <meta property="og:description" content="Conserto e instalação de interfones em Curitiba e RM: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco, Thevear. Plantão 24h." />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/interfones" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+            { "@type": "ListItem", position: 2, name: "Serviços", item: "https://www.mestredosservicos.com.br/servicos" },
+            { "@type": "ListItem", position: 3, name: "Interfones", item: "https://www.mestredosservicos.com.br/interfones" },
+          ],
+        })}</script>
       </Helmet>
       <ServicePageTemplate
         title="Interfones: Instalação, Conserto e Manutenção em Curitiba"
