@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Wrench } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
+import { pillarContent } from "@/data/pillarServices";
 
 const MaridoDeAluguel = () => {
   const services = [
@@ -17,6 +18,8 @@ const MaridoDeAluguel = () => {
     "Instalação de acessórios de banheiro",
     "Soluções rápidas e práticas",
   ];
+
+  const rich = pillarContent["marido-de-aluguel"];
 
   const relatedLinks = [
     { label: "FAQ - Marido de Aluguel", href: "/faq-marido-de-aluguel" },
@@ -44,6 +47,13 @@ const MaridoDeAluguel = () => {
         icon={Wrench}
         services={services}
         relatedLinks={relatedLinks}
+        longIntro={rich.longIntro}
+        howToSteps={rich.howToSteps}
+        included={rich.included}
+        notIncluded={rich.notIncluded}
+        priceTable={rich.priceTable}
+        faqs={rich.faqs}
+        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Marido de Aluguel",
           serviceDescription: "Marido de aluguel em Curitiba e região. Montagem de móveis, fixação de TVs, pequenos consertos.",

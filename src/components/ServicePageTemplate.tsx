@@ -1,4 +1,4 @@
-import { LucideIcon, Check, Phone } from "lucide-react";
+import { LucideIcon, Check, X, Star, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,27 @@ interface RelatedLink {
   href: string;
 }
 
+export interface HowToStep {
+  title: string;
+  description: string;
+}
+
+export interface PriceRow {
+  item: string;
+  price: string;
+  note?: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface AggregateRatingData {
+  ratingValue: number;
+  reviewCount: number;
+}
+
 interface ServicePageTemplateProps {
   title: string;
   subtitle: string;
@@ -31,6 +52,20 @@ interface ServicePageTemplateProps {
   metaDescription?: string;
   schemaData?: ServiceSchemaData;
   relatedLinks?: RelatedLink[];
+  /** Long-form intro (250–400 words) for SEO depth. Rendered as paragraphs. */
+  longIntro?: string | string[];
+  /** Step-by-step "Como funciona" — also rendered as HowTo schema. */
+  howToSteps?: HowToStep[];
+  /** What's included in the service. */
+  included?: string[];
+  /** What's NOT included (manage expectations + reduce churn). */
+  notIncluded?: string[];
+  /** Reference price table. */
+  priceTable?: PriceRow[];
+  /** FAQ list — rendered visually + as FAQPage schema. */
+  faqs?: FaqItem[];
+  /** Aggregate rating injected into Service schema. */
+  aggregateRating?: AggregateRatingData;
   /** Slot rendered between the Services list and the Benefits sections.
    *  Use it for banners that should sit visually in the middle of the page. */
   midSlot?: ReactNode;
@@ -49,6 +84,13 @@ const ServicePageTemplate = ({
   metaDescription,
   schemaData,
   relatedLinks,
+  longIntro,
+  howToSteps,
+  included,
+  notIncluded,
+  priceTable,
+  faqs,
+  aggregateRating,
   midSlot,
   extraSections,
 }: ServicePageTemplateProps) => {
@@ -110,7 +152,18 @@ const ServicePageTemplate = ({
         },
         "position": index + 1
       }))
-    }
+    },
+    ...(aggregateRating
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: aggregateRating.ratingValue.toFixed(1),
+            reviewCount: aggregateRating.reviewCount,
+            bestRating: "5",
+            worstRating: "1",
+          },
+        }
+      : {}),
   } : null;
 
   const breadcrumbSchema = schemaData ? {
@@ -138,6 +191,42 @@ const ServicePageTemplate = ({
     ]
   } : null;
 
+  const howToSchema = howToSteps && howToSteps.length > 0 && schemaData
+    ? {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        name: `Como contratar ${schemaData.serviceName}`,
+        description: `Passo a passo para contratar ${schemaData.serviceName} com a Mestre dos Serviços.`,
+        step: howToSteps.map((s, i) => ({
+          "@type": "HowToStep",
+          position: i + 1,
+          name: s.title,
+          text: s.description,
+        })),
+      }
+    : null;
+
+  const faqSchema = faqs && faqs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.answer,
+          },
+        })),
+      }
+    : null;
+
+  const introParagraphs = Array.isArray(longIntro)
+    ? longIntro
+    : longIntro
+    ? longIntro.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+    : [];
+
   return (
     <>
       {schemaData && (
@@ -151,6 +240,12 @@ const ServicePageTemplate = ({
           <script type="application/ld+json">
             {JSON.stringify(breadcrumbSchema)}
           </script>
+          {howToSchema && (
+            <script type="application/ld+json">{JSON.stringify(howToSchema)}</script>
+          )}
+          {faqSchema && (
+            <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+          )}
         </Helmet>
       )}
       <div className="min-h-screen flex flex-col">
@@ -181,6 +276,21 @@ const ServicePageTemplate = ({
             </div>
           </section>
 
+          {/* Long-form intro for SEO depth */}
+          {introParagraphs.length > 0 && (
+            <section className="py-12 bg-background">
+              <div className="container">
+                <div className="max-w-3xl mx-auto prose prose-neutral dark:prose-invert">
+                  {introParagraphs.map((p, i) => (
+                    <p key={i} className="text-foreground/80 leading-relaxed mb-4 text-base md:text-lg">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
           {/* Services List */}
           <section className="py-16 bg-background">
             <div className="container">
@@ -204,6 +314,142 @@ const ServicePageTemplate = ({
               </div>
             </div>
           </section>
+
+          {/* Como funciona — HowTo */}
+          {howToSteps && howToSteps.length > 0 && (
+            <section className="py-16 bg-muted/30">
+              <div className="container">
+                <div className="max-w-4xl mx-auto">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-10">
+                    Como funciona
+                  </h2>
+                  <ol className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {howToSteps.map((step, i) => (
+                      <li
+                        key={i}
+                        className="bg-card rounded-xl p-6 border border-border/50 shadow-card"
+                      >
+                        <div className="flex items-start gap-4">
+                          <div className="w-10 h-10 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center font-bold flex-shrink-0">
+                            {i + 1}
+                          </div>
+                          <div>
+                            <h3 className="font-semibold text-foreground mb-2">{step.title}</h3>
+                            <p className="text-foreground/70 text-sm leading-relaxed">{step.description}</p>
+                          </div>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Incluso / Não incluso */}
+          {(included || notIncluded) && (
+            <section className="py-16 bg-background">
+              <div className="container">
+                <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {included && included.length > 0 && (
+                    <div className="rounded-xl border border-border/50 p-6 bg-card">
+                      <h3 className="font-display text-xl font-bold mb-4 flex items-center gap-2 text-foreground">
+                        <Check className="h-5 w-5 text-secondary" /> Incluso no serviço
+                      </h3>
+                      <ul className="space-y-2">
+                        {included.map((it, i) => (
+                          <li key={i} className="flex items-start gap-2 text-foreground/80">
+                            <Check className="h-4 w-4 text-secondary mt-1 flex-shrink-0" />
+                            <span>{it}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {notIncluded && notIncluded.length > 0 && (
+                    <div className="rounded-xl border border-border/50 p-6 bg-card">
+                      <h3 className="font-display text-xl font-bold mb-4 flex items-center gap-2 text-foreground">
+                        <X className="h-5 w-5 text-destructive" /> Não incluso
+                      </h3>
+                      <ul className="space-y-2">
+                        {notIncluded.map((it, i) => (
+                          <li key={i} className="flex items-start gap-2 text-foreground/80">
+                            <X className="h-4 w-4 text-destructive mt-1 flex-shrink-0" />
+                            <span>{it}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Tabela de preços de referência */}
+          {priceTable && priceTable.length > 0 && (
+            <section className="py-16 bg-muted/30">
+              <div className="container">
+                <div className="max-w-4xl mx-auto">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
+                    Preços de referência
+                  </h2>
+                  <p className="text-center text-foreground/60 mb-8 text-sm">
+                    Valores a partir de R$ 99,99 (até 30 min). Orçamento final após diagnóstico — sem obrigação.
+                  </p>
+                  <div className="overflow-hidden rounded-xl border border-border/50 bg-card">
+                    <table className="w-full text-left">
+                      <thead className="bg-muted/50">
+                        <tr>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground">Serviço</th>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-right">A partir de</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {priceTable.map((row, i) => (
+                          <tr key={i} className="border-t border-border/50">
+                            <td className="px-4 py-3 text-foreground/90">
+                              <div className="font-medium">{row.item}</div>
+                              {row.note && (
+                                <div className="text-xs text-foreground/60 mt-0.5">{row.note}</div>
+                              )}
+                            </td>
+                            <td className="px-4 py-3 text-right font-semibold text-foreground">{row.price}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* Aggregate rating visual */}
+          {aggregateRating && (
+            <section className="py-8 bg-background">
+              <div className="container">
+                <div className="max-w-3xl mx-auto flex items-center justify-center gap-3 text-foreground/80">
+                  <div className="flex">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={
+                          i < Math.round(aggregateRating.ratingValue)
+                            ? "h-5 w-5 fill-secondary text-secondary"
+                            : "h-5 w-5 text-muted-foreground"
+                        }
+                      />
+                    ))}
+                  </div>
+                  <span className="text-sm">
+                    <strong>{aggregateRating.ratingValue.toFixed(1)}/5</strong> com base em{" "}
+                    {aggregateRating.reviewCount} avaliações
+                  </span>
+                </div>
+              </div>
+            </section>
+          )}
 
           {midSlot && (
             <section className="bg-background">
@@ -232,6 +478,33 @@ const ServicePageTemplate = ({
               </div>
             </div>
           </section>
+
+          {/* FAQ */}
+          {faqs && faqs.length > 0 && (
+            <section className="py-16 bg-background">
+              <div className="container">
+                <div className="max-w-3xl mx-auto">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+                    Perguntas frequentes
+                  </h2>
+                  <div className="space-y-3">
+                    {faqs.map((f, i) => (
+                      <details
+                        key={i}
+                        className="group rounded-xl border border-border/50 bg-card p-4 [&_summary::-webkit-details-marker]:hidden"
+                      >
+                        <summary className="cursor-pointer font-semibold text-foreground flex items-center justify-between gap-4">
+                          <span>{f.question}</span>
+                          <ChevronRight className="h-5 w-5 transition-transform group-open:rotate-90 text-foreground/60" />
+                        </summary>
+                        <p className="mt-3 text-foreground/80 leading-relaxed">{f.answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
 
           {extraSections}
 

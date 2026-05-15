@@ -5,6 +5,7 @@ Objetivo: disputar a 1ª posição no Google em Curitiba e RM (e expandir a capi
 ## 1. Auditoria competitiva (base de tudo)
 
 Análise via Semrush dos concorrentes top:
+
 - gba.com.br, fortaleza-servicos.com.br, maridodealuguel.com (SP), habitissimo.com.br, getninjas.com.br, triider.com.br, ondeconsertar.com.br
 - Extrair: top 25 keywords orgânicas, top pages, gaps de keywords vs nosso domínio, padrão de title/H1, profundidade de conteúdo, schema usado.
 - Saída: planilha de **gap keywords** (o que eles rankeiam e nós não) priorizada por volume × dificuldade × intenção comercial.
@@ -28,6 +29,7 @@ Padrão obrigatório para cada página de serviço, cidade, bairro e categoria:
 ```
 
 Páginas a enriquecer (55 rotas hoje):
+
 - **Serviços-pilar**: Marido de Aluguel, Elétrica, Hidráulica, Pintura, Drywall, Ar-condicionado, Fechaduras, Montagem de móveis, Assistência técnica, Eletrodomésticos, CFTV, Alarmes, Interfonia, Pasta térmica.
 - **Cidades**: Curitiba, SJP, Pinhais, Colombo, Araucária, Campo Largo, Piraquara + 27 capitais (CapitalPage).
 - **Bairros**: usar `bairroServicos.ts` para gerar página única por bairro × serviço (silo local).
@@ -74,29 +76,25 @@ Cada artigo: 1.200–1.800 palavras, schema `Article`, autor real, imagem origin
 ## Roadmap de execução (ordem que eu sigo se aprovar)
 
 1. **Sprint 1 — Base técnica** (1 etapa)
-   - Sitemap dinâmico completo + robots + canonicals em todas as rotas
-   - Schema LocalBusiness/Service/FAQ em todos os templates
-   - Auditoria Semrush dos 7 concorrentes → planilha de gaps
-
+  - Sitemap dinâmico completo + robots + canonicals em todas as rotas
+  - Schema LocalBusiness/Service/FAQ em todos os templates
+  - Auditoria Semrush dos 7 concorrentes → planilha de gaps
 2. **Sprint 2 — Enriquecimento dos pilares** (1 etapa)
-   - Reescrever as 14 páginas-pilar de serviço com o padrão da seção 2
-   - Adicionar HowTo, AggregateRating, "incluso/não incluso", tabela de preços
-
+  - Reescrever as 14 páginas-pilar de serviço com o padrão da seção 2
+  - Adicionar HowTo, AggregateRating, "incluso/não incluso", tabela de preços
 3. **Sprint 3 — Silo cidade × serviço** (1 etapa)
-   - Criar rota `/[cidade]/[servico]` com template enriquecido por dados locais
-   - Gerar conteúdo único por combinação (intro local + FAQ local + bairros)
-
+  - Criar rota `/[cidade]/[servico]` com template enriquecido por dados locais
+  - Gerar conteúdo único por combinação (intro local + FAQ local + bairros)
 4. **Sprint 4 — Silo bairro** (1 etapa)
-   - Rota `/[cidade]/[servico]/[bairro]` cobrindo top bairros por cidade
-   - Cross-links e breadcrumbs
-
+  - Rota `/[cidade]/[servico]/[bairro]` cobrindo top bairros por cidade
+  - Cross-links e breadcrumbs
 5. **Sprint 5 — Blog editorial** (contínuo)
-   - Primeiros 10 artigos de maior volume
-   - Fluxo de publicação semanal
+  - Primeiros 10 artigos de maior volume
+  - Fluxo de publicação semanal
 
 ## Perguntas antes de começar
 
-1. **Escopo geográfico inicial**: foco só em Curitiba+RM (mais profundo) ou já abrir as 27 capitais com conteúdo enxuto desde o sprint 1?
-2. **Geração de conteúdo dos silos**: posso usar Lovable AI (Gemini 2.5 Pro) para gerar as ~1.500 variações únicas a partir de templates + dados locais, ou prefere conteúdo 100% escrito à mão (mais lento, menos URLs)?
-3. **Search Console**: tenho permissão para verificar o domínio www.mestredosservicos.com.br via meta-tag e enviar o sitemap automaticamente?
-4. **Blog**: começo já no Sprint 1 em paralelo, ou só depois dos pilares?
+1. **Escopo geográfico inicial**: foco só em Curitiba+RM (mais profundo) ou já abrir as 27 capitais com conteúdo enxuto desde o sprint 1?  Foca em Curitiba, em seguida prepare um plano pra Já pode abrir pra 27 capitais. Com conteúdos extremamente ricos 
+2. **Geração de conteúdo dos silos**: posso usar Lovable AI (Gemini 2.5 Pro) para gerar as ~1.500 variações únicas a partir de templates + dados locais, ou prefere conteúdo 100% escrito à mão (mais lento, menos URLs)? Pode gerar as 1500 variações únicas ricos Apartir do template.
+3. **Search Console**: tenho permissão para verificar o domínio [www.mestredosservicos.com.br](http://www.mestredosservicos.com.br) via meta-tag e enviar o sitemap automaticamente? Já foi verificado!  Mas qualquer coisa vejo isso depois.
+4. **Blog**: começo já no Sprint 1 em paralelo, ou só depois dos pilares? 1 por 1. Pra ser bem feito. 
