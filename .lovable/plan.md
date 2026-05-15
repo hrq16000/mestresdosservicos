@@ -1,43 +1,102 @@
-## Plano de ação — itens pendentes (priorizados)
+# Plano agressivo de SEO orgânico — Mestre dos Serviços
 
-A lista é grande e tem dependências (ex.: GSC Service Account exige escolha de auth + secret novo; testes E2E exigem decisão sobre runner). Proponho entregar em **4 ondas**, começando pelas que não bloqueiam nada e dão valor imediato.
+Objetivo: disputar a 1ª posição no Google em Curitiba e RM (e expandir a capitais) para os termos que GBA, Fortaleza Serviços, Marido de Aluguel SP, Habitissimo, GetNinjas e Triider dominam hoje. Plano em 5 frentes paralelas, com prioridade do que mais move ranking primeiro.
 
----
+## 1. Auditoria competitiva (base de tudo)
 
-### Onda 1 — Quiz, endereço e UX (frontend, sem novos secrets)
-Foco: completar dados do WhatsApp + corrigir GPS mobile.
+Análise via Semrush dos concorrentes top:
+- gba.com.br, fortaleza-servicos.com.br, maridodealuguel.com (SP), habitissimo.com.br, getninjas.com.br, triider.com.br, ondeconsertar.com.br
+- Extrair: top 25 keywords orgânicas, top pages, gaps de keywords vs nosso domínio, padrão de title/H1, profundidade de conteúdo, schema usado.
+- Saída: planilha de **gap keywords** (o que eles rankeiam e nós não) priorizada por volume × dificuldade × intenção comercial.
 
-1. **Complemento de endereço** (apto/bloco/sala/referência) no `WhatsAppQuizDialog` e `OrcamentoQuiz`, aparecendo só quando `numero` for preenchido. Texto incluído no `buildMessage`.
-2. **Sugestões de bairro pós-GPS**: chips clicáveis com 3–5 bairros próximos da cidade detectada, antes da confirmação.
-3. **Auto-preenchimento por GPS/IP no OrcamentoQuiz** (espelhar lógica que já existe no `WhatsAppQuizDialog` via `userLocation.ts`).
-4. **Coleta/entrega para TV, Som, Placa**: nova etapa opcional ("Levar à oficina" / "Coleta agendada R$ X / Retirada após reparo") incluída no preview e na mensagem.
-5. **GPS prompt mobile**: trocar `pointerdown` por `{ once: true, passive: true, capture: true }` e mover toast de fallback para usar `sonner` já existente; respeitar `prefers-reduced-motion`.
-6. **Condições de atendimento** no bloco de Garantia das páginas de Placa/TV/Som e mesmo texto refletido no WhatsApp (`buildMessage` quando categoria ∈ {placa, tv, som}).
+## 2. Enriquecimento de conteúdo (todas as páginas)
 
-### Onda 2 — Testes (vitest + Playwright)
-7. Unit: `isWarrantyEligible`, `buildMessage` (com/sem modalidade, fallback "sem compromisso", coleta).
-8. Unit: `resolveServiceKey` + invariantes de âncoras (`#cidade-*`, `#bairros`, `#garantia`) — falha CI se template divergir do mapa.
-9. E2E Playwright: fluxo completo serviço→subserviço→quiz→deep link WhatsApp, validando params e texto final para Placa, TV, Som.
-10. E2E: amostragem de combinações bairro×serviço do sitemap (10 rotas) verificando render da seção correta + `og:image` + `<h1>`.
+Padrão obrigatório para cada página de serviço, cidade, bairro e categoria:
 
-### Onda 3 — SEO infra (precisa de decisão sua)
-11. **Social report v2**: resumo apex vs www, contagem de divergências por tag, top 20 problemas. (Sem dependência — posso fazer já.)
-12. **Validação de redirects www/apex + canonical/og em todas as rotas do sitemap** como script CI.
-13. **Submissão autenticada do sitemap-index ao GSC**:
-    - Opção A: **Service Account** (precisa subir JSON como secret `GSC_SERVICE_ACCOUNT_JSON` + adicionar SA como owner verificado da propriedade).
-    - Opção B: **OAuth via connector Google Search Console** já listado (mais simples, sem JSON; mas requer conexão sua via `standard_connectors--connect`).
-    - **⚠ preciso da sua escolha A ou B antes de implementar.**
+```text
+[H1 com keyword principal + cidade]
+[Intro 250–400 palavras: contexto local, dor, prova de autoridade]
+[Bloco de preços "a partir de R$ 99,99" + tabela]
+[Como funciona — 4 passos com schema HowTo]
+[O que está incluso / não incluso]
+[Bairros atendidos — links internos crawláveis]
+[Casos reais / depoimentos com bairro + serviço (E-E-A-T)]
+[FAQ 8–12 perguntas com schema FAQPage]
+[CTA WhatsApp + Quiz + Orçamento]
+[Cross-link para serviços relacionados e cidades vizinhas]
+[Schema: LocalBusiness + Service + BreadcrumbList + FAQPage + AggregateRating]
+```
 
-### Onda 4 — Analytics
-14. Auditar eventos do dataLayer no quiz: garantir disparo único por abertura para `quiz_open`, `quiz_step_skipped`, `quiz_fast_path`, `whatsapp_submit`. Adicionar payload padronizado (`service`, `cidade`, `bairro`, `step`, `equipmentType`, `placement`).
-15. Documentar em `/admin/conversoes` os novos campos disponíveis.
+Páginas a enriquecer (55 rotas hoje):
+- **Serviços-pilar**: Marido de Aluguel, Elétrica, Hidráulica, Pintura, Drywall, Ar-condicionado, Fechaduras, Montagem de móveis, Assistência técnica, Eletrodomésticos, CFTV, Alarmes, Interfonia, Pasta térmica.
+- **Cidades**: Curitiba, SJP, Pinhais, Colombo, Araucária, Campo Largo, Piraquara + 27 capitais (CapitalPage).
+- **Bairros**: usar `bairroServicos.ts` para gerar página única por bairro × serviço (silo local).
+- **Marca × cidade**: `BrandCityPageTemplate` para "assistência [marca] em [cidade]".
 
----
+## 3. Arquitetura de silo local (escala massiva de URLs)
 
-### Perguntas antes de começar a Onda 1
+```text
+/                              → home, hub nacional
+/[cidade]                      → hub da cidade (já existe)
+/[cidade]/[servico]            → NOVO: serviço × cidade
+/[cidade]/[servico]/[bairro]   → NOVO: serviço × cidade × bairro
+/servicos/[servico]            → pilar nacional do serviço
+/tecnicos/[categoria]/[bairro] → já existe, padronizar
+/marca/[marca]/[cidade]        → já existe
+```
 
-1. **Coleta/entrega** — qual estimativa de custo usar? (sugestão: "Coleta + entrega na região metropolitana a partir de R$ 30, sob consulta". Confirma ou prefere outro texto/valor?)
-2. **GSC (item 13)** — Service Account (A) ou connector OAuth (B)?
-3. Posso seguir direto Onda 1 + 2 + item 11 (que não dependem de você) enquanto aguardo respostas para 1 e 2? 
+Cada nível faz link para o nível acima e abaixo + 3 vizinhos (breadcrumb + sidebar de bairros). Estimativa: 7 cidades × 14 serviços × ~15 bairros relevantes = ~1.500 URLs de cauda longa, todas com conteúdo único gerado a partir de templates + dados locais (não duplicado).
 
-Se você só responder "vai", eu sigo com o default: Onda 1 (texto de coleta = sugestão acima) → Onda 2 → item 11, e paro antes do GSC esperando sua escolha A/B.
+## 4. SEO técnico
+
+- **Sitemap dinâmico** em `scripts/generate-sitemap.ts` cobrindo todas as rotas dinâmicas (cidade, bairro, marca, capital, blog).
+- **Canonical** auto-referencial por rota via `react-helmet-async`.
+- **Schema.org** em todas as páginas: `LocalBusiness` com `areaServed` por cidade, `Service` com `priceRange`, `FAQPage`, `BreadcrumbList`, `Review`/`AggregateRating` (a partir dos depoimentos), `HowTo` no "como funciona".
+- **Core Web Vitals**: lazy-load imagens, preconnect ao Supabase, `font-display: swap`, code-split das páginas pesadas (já parcial).
+- **Internal linking**: componente `RelatedHubsSection` em todas as páginas + footer com top 20 cidades/bairros.
+- **robots.txt** liberando tudo exceto `/admin`, `/auth`, `/social-debug`.
+- Verificação Google Search Console + envio do sitemap.
+
+## 5. Conteúdo editorial (Blog) — ataque a long-tail
+
+Pauta inicial de 30 artigos baseada nas perguntas que aparecem no "People also ask" dos concorrentes:
+
+- "Quanto custa trocar uma fechadura em Curitiba em 2026"
+- "Como saber se preciso trocar disjuntor ou só resetar"
+- "Vazamento na parede: como identificar sem quebrar tudo"
+- "Ar-condicionado pingando água: 7 causas e quando chamar técnico"
+- "Drywall vs alvenaria: prós, contras e preço por m² em Curitiba"
+- "Montagem de cozinha planejada: o que o montador precisa receber pronto"
+- ... (lista completa gerada após Semrush)
+
+Cada artigo: 1.200–1.800 palavras, schema `Article`, autor real, imagem original, CTA contextual para o serviço relacionado, links internos para bairro + serviço.
+
+## Roadmap de execução (ordem que eu sigo se aprovar)
+
+1. **Sprint 1 — Base técnica** (1 etapa)
+   - Sitemap dinâmico completo + robots + canonicals em todas as rotas
+   - Schema LocalBusiness/Service/FAQ em todos os templates
+   - Auditoria Semrush dos 7 concorrentes → planilha de gaps
+
+2. **Sprint 2 — Enriquecimento dos pilares** (1 etapa)
+   - Reescrever as 14 páginas-pilar de serviço com o padrão da seção 2
+   - Adicionar HowTo, AggregateRating, "incluso/não incluso", tabela de preços
+
+3. **Sprint 3 — Silo cidade × serviço** (1 etapa)
+   - Criar rota `/[cidade]/[servico]` com template enriquecido por dados locais
+   - Gerar conteúdo único por combinação (intro local + FAQ local + bairros)
+
+4. **Sprint 4 — Silo bairro** (1 etapa)
+   - Rota `/[cidade]/[servico]/[bairro]` cobrindo top bairros por cidade
+   - Cross-links e breadcrumbs
+
+5. **Sprint 5 — Blog editorial** (contínuo)
+   - Primeiros 10 artigos de maior volume
+   - Fluxo de publicação semanal
+
+## Perguntas antes de começar
+
+1. **Escopo geográfico inicial**: foco só em Curitiba+RM (mais profundo) ou já abrir as 27 capitais com conteúdo enxuto desde o sprint 1?
+2. **Geração de conteúdo dos silos**: posso usar Lovable AI (Gemini 2.5 Pro) para gerar as ~1.500 variações únicas a partir de templates + dados locais, ou prefere conteúdo 100% escrito à mão (mais lento, menos URLs)?
+3. **Search Console**: tenho permissão para verificar o domínio www.mestredosservicos.com.br via meta-tag e enviar o sitemap automaticamente?
+4. **Blog**: começo já no Sprint 1 em paralelo, ou só depois dos pilares?
