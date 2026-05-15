@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Zap } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
+import { pillarContent } from "@/data/pillarServices";
 
 const Eletrica = () => {
   const services = [
@@ -17,6 +18,8 @@ const Eletrica = () => {
     "Aterramento elétrico",
     "Manutenção preventiva",
   ];
+
+  const rich = pillarContent["eletrica"];
 
   const relatedLinks = [
     { label: "FAQ - Eletricista", href: "/faq-eletrica" },
@@ -50,6 +53,13 @@ const Eletrica = () => {
         icon={Zap}
         services={services}
         relatedLinks={relatedLinks}
+        longIntro={rich.longIntro}
+        howToSteps={rich.howToSteps}
+        included={rich.included}
+        notIncluded={rich.notIncluded}
+        priceTable={rich.priceTable}
+        faqs={rich.faqs}
+        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Eletricista Profissional",
           serviceDescription: "Serviços de elétrica profissional em Curitiba e região. Instalações, reparos, quadros elétricos e laudos.",
