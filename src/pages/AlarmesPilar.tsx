@@ -33,6 +33,19 @@ const AlarmesPilar = () => {
         <title>Alarmes Residenciais e Comerciais em Curitiba | Mestre dos Serviços</title>
         <meta name="description" content="Instalação de alarmes Intelbras e JFL em Curitiba e RM: sensores, sirenes, app no celular e monitoramento 24h. Residências, comércio e condomínios. WhatsApp (41) 99745-2053." />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/alarmes-pilar" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Alarmes Residenciais e Comerciais em Curitiba" />
+        <meta property="og:description" content="Instalação de alarmes Intelbras e JFL em Curitiba e RM: sensores, sirenes, app no celular e monitoramento 24h." />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/alarmes-pilar" />
+        <script type="application/ld+json">{JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+            { "@type": "ListItem", position: 2, name: "Serviços", item: "https://www.mestredosservicos.com.br/servicos" },
+            { "@type": "ListItem", position: 3, name: "Alarmes", item: "https://www.mestredosservicos.com.br/alarmes-pilar" },
+          ],
+        })}</script>
       </Helmet>
       <ServicePageTemplate
         title="Alarmes: Segurança Eletrônica em Curitiba"
