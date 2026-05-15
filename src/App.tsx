@@ -24,6 +24,7 @@ import Fechaduras from "./pages/Fechaduras";
 import ArCondicionado from "./pages/ArCondicionado";
 import Drywall from "./pages/Drywall";
 import AlarmesPilar from "./pages/AlarmesPilar";
+import Interfones from "./pages/Interfones";
 import AssistenciaTecnica from "./pages/AssistenciaTecnica";
 import Locais from "./pages/Locais";
 import Curitiba from "./pages/Curitiba";
@@ -336,6 +337,7 @@ const App = () => (
             <Route path="/ar-condicionado" element={<ArCondicionado />} />
             <Route path="/drywall" element={<Drywall />} />
             <Route path="/alarmes-pilar" element={<AlarmesPilar />} />
+            <Route path="/interfones" element={<Interfones />} />
             <Route path="/assistencia-tecnica" element={<AssistenciaTecnica />} />
             
             {/* FAQ Pages */}
