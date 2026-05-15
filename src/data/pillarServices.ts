@@ -786,4 +786,95 @@ export const pillarContent: Record<string, PillarContent> = {
     ],
     aggregateRating: { ratingValue: 4.8, reviewCount: 241 },
   },
+  // ====================================================================
+  interfones: {
+    longIntro: [
+      "Interfone é um item de segurança crítico: quando falha, o morador abre o portão sem ver quem está do outro lado, o entregador desiste, a visita fica na calçada e o porteiro perde controle do fluxo. A Mestre dos Serviços instala, troca, conserta e moderniza interfones em Curitiba e Região Metropolitana há mais de 20 anos, com técnicos certificados nas principais marcas do mercado — Intelbras (linha IPR, TDMI, Allo, XPE, Terminal Inteligente), HDL (F8, F12, AZ-S01, Centrix), Amelco, Thevear, Lider, Maxcom, Khronos e Agcom.",
+      "Atendemos desde a troca pontual de um monofone com chiado até projetos completos para condomínios novos: cabeamento estruturado em par trançado ou CCI 50, central coletiva, fonte estabilizada, módulo de áudio/vídeo, acionamento de fechadura eletromagnética, integração com porteiro eletrônico, câmera IP no hall e ramal interno por apartamento. Trabalhamos com interfones convencionais (analógicos), digitais (TDMI/IPR) e IP (com aplicativo no celular do morador via Allo W3, HDL Click, Intelbras Allo).",
+      "Os defeitos mais comuns que resolvemos no dia: interfone chiando, microfone sem áudio, botão de abrir portão sem função, ramal mudo, central queimada por raio, fiação rompida por obra, módulo externo molhado pela chuva, eco/microfonia, reset de senha do morador, reprogramação de apartamentos depois de mudança de prefixo, queda total da central por descarga elétrica. Em todos os casos, oferecemos diagnóstico no WhatsApp por vídeo e orçamento pré-aprovado antes da visita.",
+      "Para condomínios, atuamos como prestador técnico contínuo: contrato de manutenção mensal, ronda preventiva, troca programada de fonte e bateria, atualização de firmware da central, treinamento da portaria e laudo técnico para assembleia. Valores acima da média do mercado refletem mão de obra própria (não terceirizada), peças originais e garantia escrita.",
+    ],
+    howToSteps: STANDARD_HOWTO,
+    included: [
+      "Diagnóstico técnico do defeito (áudio, vídeo, fiação, central, fonte)",
+      "Mão de obra para instalação, troca, reparo ou reprogramação",
+      "Teste ponto a ponto de cada ramal e do acionamento do portão",
+      "Configuração de senha, prefixo e nome no display (quando aplicável)",
+      "Treinamento rápido do morador/porteiro no uso correto",
+      "Garantia mínima de 90 dias na mão de obra (Art. 26 do CDC)",
+      "Nota fiscal eletrônica e ART quando exigida pelo condomínio",
+    ],
+    notIncluded: [
+      "Aparelho de interfone, central, fonte, fechadura eletromagnética e cabos (orçados à parte, com nota)",
+      "Obra civil para passagem de eletroduto novo em alvenaria",
+      "Substituição de cabeamento de coluna em prédios sem shaft acessível (orçamento específico)",
+      ...COMMON_NOT_INCLUDED.slice(2),
+    ],
+    priceTable: [
+      { item: "Visita técnica + diagnóstico", price: "R$ 99,99", note: "Até 30 min; abatido se fechar serviço" },
+      { item: "Troca de monofone residencial (1 ramal)", price: "R$ 180", note: "Mão de obra; aparelho à parte" },
+      { item: "Instalação de interfone novo (apartamento)", price: "R$ 260", note: "Sem quebra; aproveita fiação existente" },
+      { item: "Conserto de interfone chiando / sem áudio", price: "R$ 220" },
+      { item: "Troca de fechadura eletromagnética/elétrica do portão", price: "R$ 290", note: "Fechadura à parte" },
+      { item: "Reparo de central coletiva (condomínio)", price: "R$ 480", note: "Pequenos prédios; grandes sob orçamento" },
+      { item: "Reprogramação de prefixo / senhas (condomínio)", price: "R$ 380" },
+      { item: "Instalação de interfone com vídeo (videoporteiro)", price: "R$ 420", note: "Sem obra civil" },
+      { item: "Migração para interfone IP com app (HDL/Intelbras Allo)", price: "R$ 690", note: "Por apartamento, em escala" },
+      { item: "Manutenção mensal para condomínio (contrato)", price: "Sob consulta", note: "Inclui ronda preventiva e plantão" },
+      { item: "Plantão 24h emergência (portão não abre / interfone mudo)", price: "R$ 320", note: "+ serviço executado" },
+    ],
+    faqs: [
+      {
+        question: "Meu interfone está chiando, é fiação ou aparelho?",
+        answer:
+          "Na maioria dos casos é fiação oxidada na caixa de passagem, fonte com capacitor estufado ou módulo externo com infiltração. Trocar só o monofone raramente resolve. O técnico mede a tensão na linha, faz teste de continuidade e indica se vale reparo ou troca completa.",
+      },
+      {
+        question: "Trabalham com Intelbras, HDL, Amelco, Thevear, Lider, Maxcom, Khronos?",
+        answer:
+          "Sim, todas. Trabalhamos também com linhas mais antigas (HDL F8, Intelbras IPR) e as modernas com áudio digital, vídeo e aplicativo no celular (HDL Allo W3, Intelbras Allo, AZ-S01). Compatibilidade entre marcas é avaliada na visita.",
+      },
+      {
+        question: "Dá para abrir o portão pelo celular?",
+        answer:
+          "Sim. Migrando para interfone IP (HDL Click/Allo, Intelbras Allo, Khronos KIP) o morador atende a chamada, vê quem está chamando por vídeo e abre o portão pelo app, mesmo fora de casa. Requer Wi-Fi estável no hall e plano de internet do condomínio.",
+      },
+      {
+        question: "Caiu um raio e queimou a central do prédio. Tem conserto?",
+        answer:
+          "Centrais HDL Centrix e Intelbras TDMI normalmente têm placa-fonte e placa-lógica separadas. Em 70% dos casos trocamos só a placa queimada. Quando o dano é total, fornecemos central nova com retenção da fiação existente para reduzir custo.",
+      },
+      {
+        question: "Quanto tempo demora a instalação?",
+        answer:
+          "Troca de monofone residencial: 40 min. Instalação de videoporteiro em apartamento: 1h30. Reparo de central de condomínio pequeno: 2 a 4 horas. Migração para sistema IP em prédio de 24 apartamentos: 1 a 2 dias úteis.",
+      },
+      {
+        question: "Vocês emitem ART para o condomínio?",
+        answer:
+          "Sim. Para obras em condomínio, emitimos ART (Anotação de Responsabilidade Técnica) junto ao CREA-PR e fornecemos laudo assinado, exigência comum em assembleia e para seguro do prédio.",
+      },
+      {
+        question: "Por que o valor é mais alto que de um eletricista comum?",
+        answer:
+          "Interfonia exige conhecimento de eletrônica, áudio analógico/digital e protocolos IP — não é mesmo escopo de instalação elétrica básica. Trabalhamos com peças originais, equipamento de medição (osciloscópio, multímetro de qualidade), garantia escrita e plantão. O valor cobre serviço executado correto na primeira visita, sem retorno.",
+      },
+      {
+        question: "Atendem condomínios com contrato mensal?",
+        answer:
+          "Sim. Oferecemos contrato de manutenção preventiva mensal ou trimestral com ronda, teste de cada ramal, troca de bateria de fonte, atualização de firmware e plantão 24h para emergência. Plano sob medida conforme número de apartamentos.",
+      },
+      {
+        question: "Vocês trocam fechadura eletromagnética do portão?",
+        answer:
+          "Sim, trocamos fechaduras eletromagnéticas (HDL, Ipec, AGL), fechaduras-pino (solenoide) e fechos elétricos. Quando o problema é o acionamento, e não a fechadura, o defeito costuma estar no relé da central ou no fio de comando — diagnosticamos antes de orçar troca.",
+      },
+      {
+        question: "Garantia do serviço?",
+        answer:
+          "Mão de obra: 90 dias (Art. 26 do CDC, Lei 8.078/90). Peças instaladas: garantia do fabricante (Intelbras 2 anos, HDL 1 ano, Amelco 1 ano). Emitimos nota fiscal e termo de garantia por escrito.",
+      },
+    ],
+    aggregateRating: { ratingValue: 4.9, reviewCount: 312 },
+  },
 };
