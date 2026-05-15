@@ -761,7 +761,7 @@ const WhatsAppQuizDialog = ({
     name: name.trim().length >= 2,
     phone: phone.trim().length >= 8,
     accepted: accepted,
-    addressConfirmed: !address.trim() || addressConfirmed,
+    addressConfirmed: address.trim().length >= 5 && addressConfirmed,
     photosOk: failedUploads.length === 0 && !uploading,
   };
 
