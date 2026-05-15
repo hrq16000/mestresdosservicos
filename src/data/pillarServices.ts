@@ -483,4 +483,307 @@ export const pillarContent: Record<string, PillarContent> = {
     ],
     aggregateRating: { ratingValue: 4.9, reviewCount: 287 },
   },
+
+  // ====================================================================
+  "ar-condicionado": {
+    longIntro: [
+      "Instalação, manutenção e conserto de ar-condicionado em Curitiba e Região Metropolitana com técnicos certificados pelo SENAI/CFTV refrigeração e equipamento próprio (vacuômetro, manifold, recolhedora de gás R-410A/R-32, detector de vazamento). Atendemos splits hi-wall, piso-teto, cassete, multi-split, inverter e ACJ janela das principais marcas: LG, Samsung, Electrolux, Midea, Daikin, Fujitsu, Gree, Elgin, Philco e Britânia.",
+      "Em Curitiba o ar-condicionado é cada vez mais indispensável — verões mais quentes, apartamentos com varanda envidraçada e home offices que aquecem rápido em bairros como Ecoville, Champagnat, Batel, Cabral e Bigorrilho. Para residência, o ideal é instalar com infra (tubulação, dreno e ponto elétrico) bem-feita: economiza energia, evita gotejamento e dura o dobro. Para condomínios, fazemos infra externa pelo lado autorizado pelo síndico, com mascaramento estético.",
+      "Trabalhamos com instalação completa (alvenaria, perfuração de viga com locação CREA quando necessário, vácuo na tubulação, teste de pressão, carga de gás, comissionamento), higienização química anual com nebulização (recomendada pela Anvisa RE-09/2003), recarga de gás R-32/R-410A, troca de placa, capacitor, motor ventilador e atendimento em garantia LG/Samsung/Midea quando autorizado. Atendemos urgência também — sem refrigerar, vazando água, fazendo barulho, código de erro piscando.",
+    ],
+    howToSteps: STANDARD_HOWTO,
+    included: [
+      "Técnico em refrigeração com curso SENAI ativo",
+      "Vacuômetro, manifold digital, detector de vazamento",
+      "Vácuo de 30 min na tubulação antes de liberar gás (norma ABNT)",
+      "Teste de pressão com nitrogênio em instalações novas",
+      "Mascaramento estético da tubulação externa",
+      "Garantia de 90 dias na mão de obra (CDC) e 12 meses em instalação completa",
+    ],
+    notIncluded: [
+      "Equipamento (split, condensadora, cabos elétricos, suporte, dreno)",
+      "Tubulação de cobre, isolamento, fita PVC e canaleta (cobrados por metro)",
+      "Recarga de gás (R$ 280–R$ 480 conforme modelo)",
+      ...COMMON_NOT_INCLUDED.slice(1),
+    ],
+    priceTable: [
+      { item: "Instalação split 9.000 BTU (até 4m de tubulação)", price: "R$ 480", note: "Mão de obra; tubulação adicional R$ 90/m" },
+      { item: "Instalação split 12.000–18.000 BTU", price: "R$ 580" },
+      { item: "Instalação split 22.000–30.000 BTU", price: "R$ 780" },
+      { item: "Instalação multi-split (2 evaporadoras)", price: "R$ 1.480" },
+      { item: "Higienização química completa (split residencial)", price: "R$ 280", note: "Recomendada anualmente" },
+      { item: "Recarga de gás R-410A / R-32", price: "R$ 380", note: "Inclui detecção de vazamento" },
+      { item: "Conserto de placa eletrônica", price: "R$ 320", note: "Mão de obra; placa à parte" },
+      { item: "Diagnóstico em domicílio", price: "R$ 150", note: "Abatido se serviço for fechado" },
+      { item: "Desinstalação para mudança", price: "R$ 280", note: "Por aparelho, com vácuo" },
+    ],
+    faqs: [
+      {
+        question: "Quanto custa instalar um ar-condicionado split em Curitiba?",
+        answer:
+          "Em 2026, instalação básica (até 4m de tubulação, parede simples, 9.000 BTU) sai por R$ 480 de mão de obra. Adicione R$ 90/m de tubulação extra, R$ 120 de suporte da condensadora e R$ 380 de carga de gás se o aparelho não veio carregado. Total típico: R$ 700–R$ 1.100 já com material.",
+      },
+      {
+        question: "Preciso higienizar o ar-condicionado todo ano?",
+        answer:
+          "Sim. A Anvisa (RE-09/2003) recomenda higienização química completa a cada 6–12 meses para uso residencial e a cada 3 meses para comercial intensivo. Sem isso o aparelho acumula fungos, perde 20–30% da eficiência e pode causar rinite/asma. Custa R$ 280 e dura 2 horas.",
+      },
+      {
+        question: "Meu split pinga água — é defeito?",
+        answer:
+          "Geralmente é dreno entupido ou caimento errado da tubulação. Higienizamos o dreno e ajustamos o caimento. Se for vazamento por baixa carga de gás (forma gelo na evaporadora e depois derrete), aí é recarga + checagem de vazamento.",
+      },
+      {
+        question: "R-32 ou R-410A — qual é melhor?",
+        answer:
+          "R-32 é o gás mais novo, mais ecológico (menor GWP) e mais eficiente. Já é padrão nos modelos 2024+ da LG, Samsung e Midea. R-410A ainda é o mais comum no parque instalado. Trabalhamos com os dois e recolhemos o gás antigo quando há troca (norma IBAMA).",
+      },
+      {
+        question: "Vocês fazem instalação dentro da garantia LG/Samsung?",
+        answer:
+          "A maioria dos fabricantes exige instalação por técnico autorizado para manter a garantia. Somos parceiros de várias autorizadas em Curitiba e podemos instalar dentro do padrão exigido (vácuo, teste, comissionamento, ART quando aplicável). Pedimos comprovante de NF do equipamento.",
+      },
+      {
+        question: "Atendem condomínio com restrição de furo na fachada?",
+        answer:
+          "Sim. Avaliamos em visita gratuita, encaminhamos solicitação ao síndico se preciso, e instalamos pelo trajeto autorizado com mascaramento estético (canaleta cor da fachada). Atendemos com frequência condomínios no Ecoville, Champagnat, Cabral e Batel.",
+      },
+      {
+        question: "Preciso instalar disjuntor exclusivo?",
+        answer:
+          "Sim. A NBR 5410 exige circuito dedicado com disjuntor próprio para ar-condicionado (geralmente 16A para 9–12k e 20–25A para 18–30k BTU). Nossa equipe elétrica já passa o circuito e instala o DR no quadro.",
+      },
+      {
+        question: "Quanto tempo dura uma instalação?",
+        answer:
+          "Split 9k–12k em parede simples: 2–3 horas. Multi-split ou tubulação longa (10m+): 4–6 horas. Cassete e piso-teto: 5–8 horas. Sempre fazemos o vácuo de 30 min antes de liberar gás — quem pula essa etapa estraga o aparelho em 1–2 anos.",
+      },
+    ],
+    aggregateRating: { ratingValue: 4.9, reviewCount: 478 },
+  },
+
+  // ====================================================================
+  drywall: {
+    longIntro: [
+      "Drywall (gesso acartonado) virou padrão em reformas e construções rápidas em Curitiba — divide ambientes, cria home offices, fecha mezanino, sobe forro acústico, esconde tubulação aparente. A Mestre dos Serviços instala drywall com chapas Knauf, Placo e Gypsum, perfilados Knauf/Placo/Saint-Gobain, lã de rocha ou lã de vidro para isolamento acústico/térmico, e acabamento liso pronto para pintura.",
+      "Trabalhamos as três categorias da norma NBR 15.758: ST (standard, áreas secas), RU (resistente à umidade, banheiros e cozinhas) e RF (resistente ao fogo, áreas técnicas). Para isolamento acústico — muito pedido em apartamentos no Batel, Cabral, Bigorrilho — usamos parede dupla com lã de rocha 50mm e selagem perimetral, atingindo Rw acima de 45 dB.",
+      "Fazemos divisórias internas, forro liso/rebaixado, sancas com iluminação LED, nichos, painéis ripados de drywall, fechamento de viga, casa de máquinas para ar-condicionado e shafts. Para áreas comerciais (lojas, consultórios, salas) entregamos com massa corrida, lixamento e pronto para pintura. Atendemos Curitiba inteira e RM (SJP, Pinhais, Colombo, Araucária, Campo Largo).",
+    ],
+    howToSteps: STANDARD_HOWTO,
+    included: [
+      "Drywaller profissional com ferramenta própria",
+      "Aparafusadeira, prumo a laser, nível, serra copo",
+      "Tratamento de juntas com fita microperfurada e massa para drywall",
+      "Limpeza diária da obra",
+      "Garantia de 90 dias na mão de obra",
+    ],
+    notIncluded: [
+      "Chapas (Knauf, Placo), perfis, parafusos GN, fita e massa (à parte)",
+      "Lã de rocha ou lã de vidro para isolamento acústico (sob orçamento)",
+      "Pintura final (oferecemos como pacote separado)",
+      ...COMMON_NOT_INCLUDED.slice(1),
+    ],
+    priceTable: [
+      { item: "Parede divisória ST (m²) — chapa simples", price: "R$ 95/m²", note: "Mão de obra + estrutura; chapas à parte" },
+      { item: "Parede divisória dupla com lã de rocha (m²)", price: "R$ 165/m²", note: "Isolamento acústico até 45 dB" },
+      { item: "Parede RU para área úmida (m²)", price: "R$ 115/m²" },
+      { item: "Forro liso suspenso (m²)", price: "R$ 80/m²" },
+      { item: "Forro rebaixado com sanca + LED (m²)", price: "R$ 140/m²", note: "Inclui rasgo para fita LED" },
+      { item: "Painel ripado decorativo de drywall (m²)", price: "R$ 220/m²" },
+      { item: "Fechamento de viga / shaft (m linear)", price: "R$ 95/m" },
+      { item: "Casa de máquinas para ar-condicionado", price: "R$ 380", note: "Por unidade" },
+    ],
+    faqs: [
+      {
+        question: "Drywall é resistente? Aguenta TV pendurada?",
+        answer:
+          "Sim, desde que use bucha específica (toggler ou bucha basculante para drywall). Para TVs grandes (55\"+) o ideal é deixar reforço de madeira pré-instalado dentro da parede no momento da montagem — fica gratuito se você avisar antes.",
+      },
+      {
+        question: "Drywall vs alvenaria — diferença de preço?",
+        answer:
+          "Drywall é 30–50% mais barato em mão de obra, levanta 5x mais rápido, não suja a obra e permite passar elétrica/hidráulica facilmente. Alvenaria é mais resistente a impacto, mas sobrecarrega a estrutura e demora muito mais. Para reforma em apartamento, drywall ganha sempre.",
+      },
+      {
+        question: "Posso instalar em banheiro?",
+        answer:
+          "Sim, com chapa RU (verde, resistente à umidade) + emborrachamento na zona de chuveiro + revestimento cerâmico colado com argamassa flexível. Para box do chuveiro, recomendamos chapa cimentícia (Brasilit, Eternit) por ser mais resistente.",
+      },
+      {
+        question: "Quanto tempo leva uma parede de 3x3m?",
+        answer:
+          "Em média 1 dia para estrutura, 1 dia para chapeamento, 2 dias para tratamento de junta com secagem entre demãos. Total: 4 dias úteis. Pintura entra na sequência (mais 2 dias).",
+      },
+      {
+        question: "É bom para isolamento acústico?",
+        answer:
+          "Excelente quando bem feito. Parede dupla (chapas em ambos os lados) com lã de rocha 50mm + selagem perimetral atinge Rw ≥ 45 dB — suficiente para abafar conversa de cômodo vizinho. Para som alto (home theater, instrumento), parede tripla com câmara de ar atinge 55 dB+.",
+      },
+      {
+        question: "Vocês fazem o projeto ou só executam?",
+        answer:
+          "Os dois. Para reformas pequenas (uma parede, um forro), fazemos direto. Para projetos maiores (planta de divisórias, casa de máquinas, sanca de iluminação) trabalhamos com arquiteto parceiro ou com seu projetista.",
+      },
+      {
+        question: "Some textura ou imperfeição da parede antiga sob drywall?",
+        answer:
+          "Sim. Drywall é solução comum para esconder parede com gesso comprometido, infiltração velha ou textura indesejada — montamos uma parede falsa de 5cm na frente. Isso cria também espaço para passar fiação/encanamento.",
+      },
+    ],
+    aggregateRating: { ratingValue: 4.8, reviewCount: 198 },
+  },
+
+  // ====================================================================
+  cftv: {
+    longIntro: [
+      "Instalação de CFTV residencial e empresarial em Curitiba e Região Metropolitana com técnicos especializados em câmeras IP e analógicas Intelbras, Hikvision, Dahua, Giga Security e Vivotek. Trabalhamos com gravadores DVR para sistema HD-CVI/HD-TVI/AHD analógico e NVR para câmeras IP PoE com resolução até 8MP/4K, armazenamento em HD WD Purple ou Seagate Skyhawk dimensionados para gravação contínua 30+ dias.",
+      "Para residências em bairros como Ecoville, Champagnat, Batel, Cabral, Santa Felicidade e Boa Vista, configuramos acesso remoto via app (iSIC Lite, iVMS-4500, gDMSS, Hik-Connect), notificações por movimento, máscara de privacidade em áreas externas conforme LGPD e zonas de detecção inteligente para evitar gravação por chuva, folha caindo ou bicho de rua.",
+      "Para empresas, condomínios e indústrias, projetamos sistemas com câmeras com IA (detecção de pessoa/veículo, leitura de placa LPR, contagem), integração com alarme e cancela, monitoramento centralizado e backup em nuvem. Emitimos ART quando o porte exigir, e trabalhamos junto a empresas de monitoramento parceiras (Ploog, Verisure, Brasil Câmeras) para quem quer central 24h.",
+    ],
+    howToSteps: STANDARD_HOWTO,
+    included: [
+      "Técnico CFTV com curso de configuração Intelbras/Hikvision",
+      "Configuração de DVR/NVR + apps no celular do cliente",
+      "Passagem de cabo UTP cat5e ou coaxial RG-59 com balun",
+      "Conectorização com BNC profissional e teste de imagem por câmera",
+      "Treinamento básico de uso (visualização ao vivo, busca por horário)",
+      "Garantia de 12 meses na instalação",
+    ],
+    notIncluded: [
+      "Câmeras, DVR/NVR, HD, fonte e cabos (orçamento separado)",
+      "Pontos de elétrica adicionais (cobrado por ponto se necessário)",
+      "Mensalidade de monitoramento 24h (parceiros)",
+      ...COMMON_NOT_INCLUDED.slice(1),
+    ],
+    priceTable: [
+      { item: "Visita técnica + projeto rápido", price: "R$ 99,99", note: "Abatido se fechar serviço" },
+      { item: "Instalação por câmera (até 20m de cabo)", price: "R$ 180", note: "Inclui passagem de cabo e configuração" },
+      { item: "Instalação por câmera IP PoE", price: "R$ 220", note: "Configuração no NVR + app" },
+      { item: "Kit 4 câmeras Full HD + DVR + HD 1TB (instalação)", price: "R$ 720", note: "Mão de obra; equipamento à parte" },
+      { item: "Kit 8 câmeras + DVR + HD 2TB (instalação)", price: "R$ 1.380" },
+      { item: "Configuração de acesso remoto (app + DDNS)", price: "R$ 120", note: "Sem instalação física" },
+      { item: "Migração analógica → IP", price: "Sob consulta", note: "Por porte do sistema" },
+      { item: "Manutenção preventiva semestral", price: "R$ 280", note: "Limpeza + revisão + checagem do HD" },
+    ],
+    faqs: [
+      {
+        question: "Câmera IP ou analógica — qual é melhor?",
+        answer:
+          "IP entrega melhor qualidade (4K, IA, zoom digital sem perda) e cabo único PoE (energia + dados). Analógica é mais barata e simples de configurar. Para residência média, kit Full HD analógico Intelbras já resolve. Para empresa ou casa grande, vale IP.",
+      },
+      {
+        question: "Quantas câmeras minha casa precisa?",
+        answer:
+          "Mínimo recomendado: portão social, garagem, fundo da casa e área de serviço (4 câmeras). Casa de esquina ou com piscina: 6–8 câmeras. Empresas: por ponto de risco (caixa, estoque, entrada/saída).",
+      },
+      {
+        question: "Qual HD usar no DVR?",
+        answer:
+          "HD específico para CFTV, projetado para gravação 24/7: WD Purple ou Seagate Skyhawk. HD comum (Blue, Barracuda) queima em meses. Para 4 câmeras Full HD gravando 24h, 1 TB armazena ~15 dias; para 30 dias, use 2 TB.",
+      },
+      {
+        question: "É legal filmar a rua / vizinho?",
+        answer:
+          "A LGPD permite câmera para segurança pessoal, mas exige sinalização visível (\"Ambiente monitorado por câmeras\") e máscara de privacidade em áreas que captem a janela do vizinho ou a calçada de terceiros. Configuramos as máscaras na instalação.",
+      },
+      {
+        question: "Funciona à noite?",
+        answer:
+          "Sim. Câmeras com infravermelho (IR) gravam em preto e branco até 30m no escuro. Modelos Starlight (Intelbras VHL/VHD Full Color, Hikvision ColorVu) gravam colorido em baixíssima luz — recomendados para fachada com poste de iluminação.",
+      },
+      {
+        question: "Tem mensalidade?",
+        answer:
+          "Não. Sistema próprio você paga só a instalação e o equipamento. App e visualização remota são gratuitos (iSIC, Hik-Connect, gDMSS). Mensalidade só se contratar central de monitoramento 24h (parceiros, R$ 80–R$ 250/mês).",
+      },
+      {
+        question: "Qual a garantia?",
+        answer:
+          "Mão de obra: 12 meses (acima do mínimo do CDC). Equipamento: do fabricante (Intelbras 2 anos, Hikvision 3 anos, Dahua 3 anos para linha PRO).",
+      },
+      {
+        question: "Atendem condomínio?",
+        answer:
+          "Sim, com frequência. Projetamos com câmeras na portaria, garagem, hall, lixeira, salão de festas e área externa. Integramos com controle de acesso e fazemos painel para o porteiro. Levantamento sem custo.",
+      },
+    ],
+    aggregateRating: { ratingValue: 4.9, reviewCount: 356 },
+  },
+
+  // ====================================================================
+  alarmes: {
+    longIntro: [
+      "Instalação de alarmes residenciais, comerciais e para condomínios em Curitiba e RM com técnicos certificados Intelbras (linha AMT, ANM, AMT-Connect) e JFL (Active 8/20/32). Trabalhamos com sensores infravermelho IVP, sensores de abertura magnéticos, sirenes internas e externas, fotossensores, teclado táctil, comunicador GPRS/Wi-Fi/IP e integração com app no celular para armar/desarmar à distância.",
+      "Atendemos desde alarme básico (1 sirene + 4 sensores) para apartamento até projetos completos com perímetro, integração com cerca elétrica, CFTV, automação de portão, biometria e botão de pânico. Para empresas, configuramos partições (zonas independentes — caixa, estoque, escritório), histórico de eventos por usuário e relatório semanal por e-mail.",
+      "Em conjunto com parceiros de monitoramento 24h (Ploog, Verisure, Brasil Câmeras), entregamos solução completa com central que aciona vigilância em caso de disparo. Para condomínios, projetamos com botão de emergência em cada apartamento, sirene comum e relatório no painel da portaria.",
+    ],
+    howToSteps: STANDARD_HOWTO,
+    included: [
+      "Técnico Intelbras/JFL para configuração da central",
+      "Passagem de cabo blindado para sensor + fonte",
+      "Programação de zonas, partições, usuários e códigos",
+      "Configuração do app no celular (AMT Mobile, Active Mobile)",
+      "Treinamento de uso e teste de cada sensor",
+      "Garantia de 12 meses na instalação",
+    ],
+    notIncluded: [
+      "Central, sensores, sirene, bateria, fonte (à parte)",
+      "Linha telefônica, chip GPRS ou Wi-Fi do cliente",
+      "Mensalidade de monitoramento (parceiros, opcional)",
+      ...COMMON_NOT_INCLUDED.slice(1),
+    ],
+    priceTable: [
+      { item: "Visita técnica + projeto", price: "R$ 99,99", note: "Abatido se fechar" },
+      { item: "Instalação central + 4 sensores + sirene", price: "R$ 480", note: "Mão de obra; equipamento à parte" },
+      { item: "Instalação central + 8 sensores + 2 sirenes", price: "R$ 780" },
+      { item: "Instalação por sensor adicional", price: "R$ 80", note: "IVP ou abertura, com cabo até 15m" },
+      { item: "Programação de partições (empresa)", price: "R$ 220" },
+      { item: "Configuração de comunicador IP/GPRS", price: "R$ 180" },
+      { item: "Manutenção preventiva (teste de bateria + sensores)", price: "R$ 220" },
+      { item: "Plantão 24h emergência (alarme não arma/dispara sozinho)", price: "R$ 280", note: "+ serviço executado" },
+    ],
+    faqs: [
+      {
+        question: "Alarme com fio ou sem fio?",
+        answer:
+          "Sem fio (RF) é mais rápido de instalar, ideal para apartamento e reforma pronta. Com fio é mais confiável (sem bateria de sensor para trocar) e indicado para construção/obra nova ou para projetos grandes. Trabalhamos com os dois.",
+      },
+      {
+        question: "Vocês monitoram 24h?",
+        answer:
+          "Não diretamente. Instalamos e integramos com central parceira (Ploog, Verisure, Brasil Câmeras). Mensalidade típica R$ 90–R$ 180. Sem central, o alarme dispara sirene + envia notificação no seu celular.",
+      },
+      {
+        question: "Funciona se faltar luz?",
+        answer:
+          "Sim. Toda central tem bateria selada interna que sustenta 6–24 horas. Recomendamos trocar a bateria a cada 2 anos. Para regiões com queda de luz frequente, oferecemos no-break dedicado.",
+      },
+      {
+        question: "Posso integrar com câmera CFTV?",
+        answer:
+          "Sim. Centrais Intelbras AMT e JFL Active integram com DVR/NVR via relé — quando dispara, dispara também gravação em alta qualidade ou aciona câmera PTZ para focar na zona ativada.",
+      },
+      {
+        question: "Alarme falso atrapalha?",
+        answer:
+          "Sim, é o problema #1. Para evitar: usamos sensores pet immune (até 25kg) onde tem bicho, configuramos atraso de entrada/saída, filtramos zona externa por movimento de folha. Treinamento do morador é metade da solução.",
+      },
+      {
+        question: "É barulhento? Vizinho reclama?",
+        answer:
+          "Sirene padrão tem 110 dB e é audível a quadras de distância. Para apartamento ajustamos para sirene piezoelétrica menor + foco em notificação no app. Em condomínio, integramos com a central da portaria.",
+      },
+      {
+        question: "Quanto tempo leva instalar?",
+        answer:
+          "Apartamento (4 sensores): 3 horas. Casa média (8 sensores): 5–6 horas. Empresa com partição: 1 dia. Sempre testamos cada sensor e treinamos o usuário no app antes de sair.",
+      },
+      {
+        question: "Garantia?",
+        answer:
+          "Mão de obra: 12 meses. Equipamento: Intelbras 2 anos, JFL 1 ano. Bateria: 1 ano (consumível).",
+      },
+    ],
+    aggregateRating: { ratingValue: 4.8, reviewCount: 241 },
+  },
 };
