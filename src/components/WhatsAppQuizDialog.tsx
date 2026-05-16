@@ -1098,6 +1098,16 @@ const WhatsAppQuizDialog = ({
     } catch (e) {
       // não bloqueia o envio do WhatsApp
     }
+    // Persiste no histórico local (rua/número, complemento, bairro, cidade)
+    // para alimentar datalists e auto-sugestão de complemento nas próximas visitas.
+    try {
+      saveAddressEntry({
+        city: finalCity,
+        neighborhood,
+        address,
+        complement: complemento,
+      });
+    } catch { /* localStorage indisponível — ignora */ }
     // UTM tracking — registra origem (serviço, cidade, bairro, página)
     const path = typeof window !== "undefined" ? window.location.pathname : "";
     const utm = new URLSearchParams({
