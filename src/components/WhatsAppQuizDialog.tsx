@@ -1700,6 +1700,9 @@ const WhatsAppQuizDialog = ({
                 {addressSuggestions.map((a) => (
                   <option key={a} value={a} />
                 ))}
+                {historyAddresses.map((a) => (
+                  <option key={`h-${a}`} value={a} />
+                ))}
               </datalist>
               <p className="text-[10px] text-muted-foreground mt-0.5">
                 {locationSource === "gps"
