@@ -61,6 +61,43 @@ const Interfones = () => {
           </p>
         </div>
 
+        <div className="mb-6">
+          <p className="text-center text-xs uppercase tracking-wide font-semibold text-foreground/60 mb-3">
+            Tipo de problema mais comum
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {[
+              "Instalação do zero",
+              "Sem áudio / chiado",
+              "Portão não abre",
+              "Vídeo sem imagem",
+              "Migrar para IP / app",
+              "Manutenção condomínio",
+              "Troca de monofone",
+              "Reparo de fiação",
+            ].map((p) => (
+              <a
+                key={p}
+                href={`https://wa.me/5541997452053?text=${encodeURIComponent(
+                  `Olá! Preciso de interfone em Curitiba/RM — problema: ${p}.`,
+                )}`}
+                target="_blank"
+                rel="noopener"
+                onClick={() =>
+                  (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
+                    event: "interfones_problem_chip",
+                    label: p,
+                    surface: "interfones_pillar",
+                  })
+                }
+                className="text-xs rounded-full px-3 py-1.5 border border-border bg-card hover:border-secondary hover:bg-secondary/10 transition-colors font-medium"
+              >
+                {p}
+              </a>
+            ))}
+          </div>
+        </div>
+
         <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 mb-8 text-center shadow-card">
           <WhatsAppCTAButton
             defaultService="Interfones"
