@@ -339,6 +339,8 @@ const App = () => (
             <Route path="/drywall" element={<Drywall />} />
             <Route path="/alarmes-pilar" element={<AlarmesPilar />} />
             <Route path="/interfones" element={<Interfones />} />
+            <Route path="/interfones/:citySlug" element={<InterfonesLocal />} />
+            <Route path="/interfones/:citySlug/:bairroSlug" element={<InterfonesLocal />} />
             <Route path="/assistencia-tecnica" element={<AssistenciaTecnica />} />
             
             {/* FAQ Pages */}
