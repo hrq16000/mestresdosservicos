@@ -168,6 +168,7 @@ import AssistenciaPremium from "./pages/AssistenciaPremium";
 import AdminPanel from "./pages/AdminPanel";
 import AdminLeads from "./pages/AdminLeads";
 import SeoPanel from "./pages/admin/SeoPanel";
+import SeoStatusPanel from "./pages/admin/SeoStatusPanel";
 import ConversoesPanel from "./pages/admin/ConversoesPanel";
 import ParceirosPanel from "./pages/admin/ParceirosPanel";
 import SolicitacoesPanel from "./pages/admin/SolicitacoesPanel";
@@ -468,6 +469,7 @@ const App = () => (
             <Route path="/admin" element={<AdminPanel />} />
             <Route path="/admin/leads" element={<AdminLeads />} />
             <Route path="/admin/seo" element={<SeoPanel />} />
+            <Route path="/admin/seo-status" element={<SeoStatusPanel />} />
             <Route path="/admin/conversoes" element={<ConversoesPanel />} />
             <Route path="/admin/parceiros" element={<ParceirosPanel />} />
             <Route path="/admin/solicitacoes" element={<SolicitacoesPanel />} />
