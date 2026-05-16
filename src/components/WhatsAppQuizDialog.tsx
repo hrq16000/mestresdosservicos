@@ -1519,6 +1519,9 @@ const WhatsAppQuizDialog = ({
                   {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
                     <option key={b} value={b} />
                   ))}
+                  {historyBairros.map((b) => (
+                    <option key={`h-${b}`} value={b} />
+                  ))}
                 </datalist>
                 {bairroSuggestions.length > 0 && (
                   <div className="mt-1.5 flex flex-wrap gap-1" role="group" aria-label="Sugestões de bairro">
