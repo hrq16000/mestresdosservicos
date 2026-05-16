@@ -14,6 +14,7 @@
     "check:schemas": "bunx tsx scripts/validate-schemas.ts",
     "check:social-previews": "bunx tsx scripts/validate-social-previews.ts",
     "report:social": "bunx tsx scripts/social-report.ts",
+    "report:social:v2": "bunx tsx scripts/social-report-v2.ts",
     "check:redirects": "bunx tsx scripts/validate-redirects.ts",
     "check:bairro-schemas": "bunx tsx scripts/validate-bairro-schemas.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
