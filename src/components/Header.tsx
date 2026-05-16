@@ -104,14 +104,23 @@ const Header = () => {
         <div className="container flex items-center gap-1 overflow-x-auto">
           {MACRO_NAV.map((macro) => {
             const isCur = visibleMacro === macro.key;
+            const MacroIcon = macro.icon;
             const content = (
               <span
-                className={`inline-flex items-center gap-1 px-3 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors ${
+                className={`group inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-all ${
                   isCur
                     ? "border-secondary text-foreground"
                     : "border-transparent text-foreground/70 hover:text-foreground hover:border-border"
                 }`}
               >
+                {MacroIcon && (
+                  <MacroIcon
+                    className={`h-4 w-4 transition-colors ${
+                      isCur ? "text-secondary" : "text-foreground/55 group-hover:text-secondary"
+                    }`}
+                    aria-hidden="true"
+                  />
+                )}
                 {macro.label}
                 <ChevronDown className="h-3.5 w-3.5 opacity-60" />
               </span>
@@ -155,7 +164,9 @@ const Header = () => {
       {/* Linha 3: sub-bar horizontal de subcategorias */}
       <nav className="hidden md:block border-t border-border/30 bg-muted/40">
         <div className="container flex items-center gap-1 overflow-x-auto py-1.5">
-          {subItems.map((it) => (
+          {subItems.map((it) => {
+            const ItemIcon = it.icon;
+            return (
             <Link
               key={`${visibleMacro}-${it.href}-${it.label}`}
               to={it.href}
@@ -166,15 +177,17 @@ const Header = () => {
                   service: it.label,
                 })
               }
-              className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all hover:-translate-y-0.5 ${
                 isActive(it.href)
                   ? "bg-secondary text-secondary-foreground"
                   : "text-foreground/75 hover:text-foreground hover:bg-background"
               }`}
             >
+              {ItemIcon && <ItemIcon className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />}
               {it.label}
             </Link>
-          ))}
+            );
+          })}
         </div>
       </nav>
 
@@ -198,6 +211,7 @@ const Header = () => {
 
             {MACRO_NAV.map((macro) => {
               const opened = openMobileMacro === macro.key;
+              const MacroIcon = macro.icon;
               return (
                 <div key={macro.key} className="border-b border-border/40 last:border-b-0">
                   <button
@@ -206,7 +220,10 @@ const Header = () => {
                     onClick={() => setOpenMobileMacro(opened ? null : macro.key)}
                     aria-expanded={opened}
                   >
-                    <span>{macro.label}</span>
+                    <span className="inline-flex items-center gap-2">
+                      {MacroIcon && <MacroIcon className="h-4 w-4 text-secondary" aria-hidden="true" />}
+                      {macro.label}
+                    </span>
                     <ChevronDown
                       className={`h-4 w-4 transition-transform ${opened ? "rotate-180" : ""}`}
                     />
@@ -222,25 +239,31 @@ const Header = () => {
                           Ver {macro.label.toLowerCase()} →
                         </Link>
                       )}
-                      {macro.items.map((it) => (
+                      {macro.items.map((it) => {
+                        const ItemIcon = it.icon;
+                        return (
                         <Link
                           key={`m-${macro.key}-${it.href}-${it.label}`}
                           to={it.href}
                           onClick={() => setIsMenuOpen(false)}
-                          className={`block px-3 py-2 rounded-md text-sm ${
+                          className={`flex items-start gap-2 px-3 py-2 rounded-md text-sm ${
                             isActive(it.href)
                               ? "bg-secondary text-secondary-foreground"
                               : "text-foreground/80 hover:bg-muted"
                           }`}
                         >
-                          {it.label}
-                          {it.description && (
-                            <span className="block text-xs text-foreground/55 font-normal mt-0.5">
-                              {it.description}
-                            </span>
-                          )}
+                          {ItemIcon && <ItemIcon className="h-4 w-4 mt-0.5 shrink-0 text-secondary/80" aria-hidden="true" />}
+                          <span className="flex-1">
+                            {it.label}
+                            {it.description && (
+                              <span className="block text-xs text-foreground/55 font-normal mt-0.5">
+                                {it.description}
+                              </span>
+                            )}
+                          </span>
                         </Link>
-                      ))}
+                        );
+                      })}
                     </div>
                   )}
                 </div>
