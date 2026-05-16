@@ -155,3 +155,11 @@ export const trackLocation = (
     label: outcome,
     ...extra,
   });
+
+/** Clique nos itens do menu (macro categorias e subcategorias). */
+export const trackNav = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "nav_click", category: "navigation", ...extra });
+
+/** Uso da busca global (Cmd+K) e da página /buscar. */
+export const trackSearch = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "search_use", category: "engagement", ...extra });
