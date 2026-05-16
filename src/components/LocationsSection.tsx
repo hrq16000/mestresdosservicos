@@ -202,8 +202,20 @@ const LocationsSection = () => {
                     Cobertura
                   </p>
                   <h2 className="font-display text-xl md:text-2xl font-bold text-foreground leading-tight">
-                    Detectando sua região…
+                    <span className="inline-flex items-center gap-2">
+                      <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                      Detectando sua região…
+                    </span>
                   </h2>
+                  <div className="mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <span
+                        key={i}
+                        className="inline-block h-7 rounded-full bg-muted/70 animate-pulse"
+                        style={{ width: `${64 + (i * 13) % 70}px` }}
+                      />
+                    ))}
+                  </div>
                 </>
               )}
             </div>
@@ -241,13 +253,12 @@ const LocationsSection = () => {
                   {c.nome}
                 </button>
               ))}
-              <button
-                type="button"
-                onClick={() => openQuizFor("Outra")}
+              <Link
+                to="/outra-cidade"
                 className="text-xs rounded-full px-3 py-1.5 border border-border bg-background hover:border-primary hover:bg-primary/5 transition-colors font-medium text-muted-foreground"
               >
                 Outra cidade
-              </button>
+              </Link>
             </div>
           )}
 
