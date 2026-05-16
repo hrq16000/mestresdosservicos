@@ -1,6 +1,8 @@
 import { Helmet } from "react-helmet-async";
-import { PhoneCall } from "lucide-react";
+import { Link } from "react-router-dom";
+import { PhoneCall, MapPin } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { pillarContent } from "@/data/pillarServices";
 
 const Interfones = () => {
@@ -34,6 +36,83 @@ const Interfones = () => {
   ];
 
   const rich = pillarContent["interfones"];
+
+  const bairrosCuritiba = [
+    { label: "Batel", slug: "batel" },
+    { label: "Água Verde", slug: "agua-verde" },
+    { label: "Centro", slug: "centro" },
+    { label: "Cabral", slug: "cabral" },
+    { label: "Boa Vista", slug: "boa-vista" },
+    { label: "Bigorrilho", slug: "bigorrilho" },
+    { label: "Juvevê", slug: "juveve" },
+    { label: "Portão", slug: "portao" },
+  ];
+
+  const interfonesBairroSection = (
+    <section className="py-12 bg-muted/30">
+      <div className="container max-w-4xl">
+        <div className="text-center mb-8">
+          <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
+            Onde precisa de interfone?
+          </h2>
+          <p className="text-foreground/70">
+            Mande no WhatsApp o <strong>bairro</strong> e o <strong>tipo de problema</strong> (sem áudio,
+            portão não abre, vídeo sem imagem, instalar do zero…). Diagnóstico inicial em poucos minutos.
+          </p>
+        </div>
+
+        <div className="bg-card border border-border/60 rounded-2xl p-6 md:p-8 mb-8 text-center shadow-card">
+          <WhatsAppCTAButton
+            defaultService="Interfones"
+            defaultCity="Curitiba"
+            surface="interfones_pillar"
+            placement="mid"
+            label="Falar sobre meu interfone no WhatsApp"
+            variant="whatsapp"
+            size="xl"
+          />
+        </div>
+
+        <h3 className="font-display text-lg md:text-xl font-bold mb-3 text-center">
+          Atendimento por bairro em Curitiba
+        </h3>
+        <div className="flex flex-wrap justify-center gap-2 mb-6">
+          {bairrosCuritiba.map((b) => (
+            <Link
+              key={b.slug}
+              to={`/interfones/curitiba/${b.slug}`}
+              className="inline-flex items-center gap-1.5 bg-card border border-border/50 px-3 py-2 rounded-lg text-sm hover:border-secondary/60 hover:bg-secondary/5 transition-colors"
+            >
+              <MapPin className="h-3.5 w-3.5 text-secondary" />
+              Interfones em {b.label}
+            </Link>
+          ))}
+        </div>
+
+        <h3 className="font-display text-lg md:text-xl font-bold mb-3 text-center">
+          Atendimento por cidade
+        </h3>
+        <div className="flex flex-wrap justify-center gap-2">
+          {[
+            { label: "Curitiba", slug: "curitiba" },
+            { label: "São José dos Pinhais", slug: "sao-jose-dos-pinhais" },
+            { label: "Pinhais", slug: "pinhais" },
+            { label: "Colombo", slug: "colombo" },
+            { label: "Araucária", slug: "araucaria" },
+            { label: "Campo Largo", slug: "campo-largo" },
+          ].map((c) => (
+            <Link
+              key={c.slug}
+              to={`/interfones/${c.slug}`}
+              className="bg-card border border-border/50 px-3 py-2 rounded-lg text-sm hover:border-secondary/60"
+            >
+              Interfones em {c.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 
   return (
     <>
@@ -79,6 +158,7 @@ const Interfones = () => {
           serviceUrl: "https://www.mestredosservicos.com.br/interfones",
           serviceType: "HomeAndConstructionBusiness",
         }}
+        extraSections={interfonesBairroSection}
       />
     </>
   );
