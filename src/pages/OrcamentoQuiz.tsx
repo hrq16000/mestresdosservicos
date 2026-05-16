@@ -17,7 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQuizSubmit } from "@/lib/track";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
-import { detectByGPS, detectByIP } from "@/lib/userLocation";
+import { detectByGPS, detectByIP, setUserLocation, getUserLocation } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
 
 const SITE = "https://mestredosservicos.com.br";
@@ -88,6 +88,32 @@ const OrcamentoQuiz = () => {
   useEffect(() => {
     trackQuizOpen({ surface: "orcamento_page" });
   }, []);
+
+  // Hidrata cidade/bairro a partir do localStorage (mantém escolha entre visitas).
+  useEffect(() => {
+    const saved = getUserLocation();
+    if (!saved) return;
+    const matched = CITIES.find((c) => c.toLowerCase() === (saved.city || "").toLowerCase());
+    if (matched) setCity(matched);
+    if (saved.neighborhood) setBairro((b) => b || saved.neighborhood!);
+    if (matched) {
+      setBairroSuggestions(
+        BAIRROS_TOP.filter((b) => b.cidade === matched).slice(0, 6).map((b) => b.bairro),
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Persiste a escolha manual de cidade/bairro no localStorage para reaproveitamento global.
+  useEffect(() => {
+    if (!city) return;
+    const trimmed = bairro.trim();
+    setUserLocation({
+      city,
+      neighborhood: trimmed || undefined,
+      source: "manual",
+    });
+  }, [city, bairro]);
 
   const result = useMemo(() => {
     const svc = SERVICES.find((s) => s.slug === serviceSlug) ?? SERVICES[0];

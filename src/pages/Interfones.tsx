@@ -108,6 +108,25 @@ const Interfones = () => {
             variant="whatsapp"
             size="xl"
           />
+          <div className="mt-3 text-xs text-foreground/60">
+            Prefere mandar mensagem direta sem o quiz?{" "}
+            <a
+              href={`https://wa.me/5541997452053?text=${encodeURIComponent(
+                "Olá! Preciso de atendimento para interfone em Curitiba/RM. Pode me ajudar?",
+              )}`}
+              target="_blank"
+              rel="noopener"
+              onClick={() =>
+                (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({
+                  event: "interfones_wa_direct",
+                  surface: "interfones_pillar",
+                })
+              }
+              className="underline font-semibold text-secondary hover:text-secondary/80"
+            >
+              Abrir WhatsApp com mensagem pronta →
+            </a>
+          </div>
         </div>
 
         <h3 className="font-display text-lg md:text-xl font-bold mb-3 text-center">
