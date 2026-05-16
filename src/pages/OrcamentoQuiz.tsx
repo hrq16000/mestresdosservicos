@@ -19,6 +19,12 @@ import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQui
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 import { detectByGPS, detectByIP, setUserLocation, getUserLocation } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
+import {
+  getNeighborhoodHistory,
+  getAddressLineHistory,
+  suggestComplementFor,
+  saveAddressEntry,
+} from "@/lib/addressHistory";
 
 const SITE = "https://mestredosservicos.com.br";
 const PHONE = "5541997452053";
@@ -82,6 +88,22 @@ const OrcamentoQuiz = () => {
   const [addressConfirmed, setAddressConfirmed] = useState(false);
   const [geoLoading, setGeoLoading] = useState(false);
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
+  const [historyBairros, setHistoryBairros] = useState<string[]>([]);
+  const [historyAddresses, setHistoryAddresses] = useState<string[]>([]);
+
+  // Recarrega sugestões do histórico local quando a cidade muda.
+  useEffect(() => {
+    setHistoryBairros(getNeighborhoodHistory(city));
+    setHistoryAddresses(getAddressLineHistory(city));
+  }, [city]);
+
+  // Auto-preenche complemento quando a rua bate com uma já usada antes.
+  useEffect(() => {
+    if (!endereco.trim() || complemento.trim()) return;
+    const sug = suggestComplementFor(endereco, city);
+    if (sug) setComplemento(sug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [endereco]);
   const navigate = useNavigate();
 
   // Marca abertura da página /orcamento como "quiz aberto" para comparar com o modal.
