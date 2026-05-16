@@ -26,6 +26,9 @@ import Drywall from "./pages/Drywall";
 import AlarmesPilar from "./pages/AlarmesPilar";
 import Interfones from "./pages/Interfones";
 import InterfonesLocal from "./pages/InterfonesLocal";
+import OutraCidade from "./pages/OutraCidade";
+import Buscar from "./pages/Buscar";
+import TecnicosBairro from "./pages/TecnicosBairro";
 import AssistenciaTecnica from "./pages/AssistenciaTecnica";
 import Locais from "./pages/Locais";
 import Curitiba from "./pages/Curitiba";
@@ -341,6 +344,9 @@ const App = () => (
             <Route path="/interfones" element={<Interfones />} />
             <Route path="/interfones/:citySlug" element={<InterfonesLocal />} />
             <Route path="/interfones/:citySlug/:bairroSlug" element={<InterfonesLocal />} />
+            <Route path="/outra-cidade" element={<OutraCidade />} />
+            <Route path="/buscar" element={<Buscar />} />
+            <Route path="/tecnicos/:servicoSlug/:bairroCidadeSlug" element={<TecnicosBairro />} />
             <Route path="/assistencia-tecnica" element={<AssistenciaTecnica />} />
             
             {/* FAQ Pages */}
