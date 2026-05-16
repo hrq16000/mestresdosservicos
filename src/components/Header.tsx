@@ -7,6 +7,7 @@ import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import LocationSelector from "./LocationSelector";
 import GlobalSearch from "./GlobalSearch";
 import { MACRO_NAV } from "@/data/macroNav";
+import { trackNav } from "@/lib/track";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -122,9 +123,26 @@ const Header = () => {
                 onFocus={() => setActiveMacro(macro.key)}
               >
                 {macro.href ? (
-                  <Link to={macro.href}>{content}</Link>
+                  <Link
+                    to={macro.href}
+                    onClick={() =>
+                      trackNav({
+                        surface: "header_macro",
+                        label: macro.label,
+                        category: "navigation",
+                      })
+                    }
+                  >
+                    {content}
+                  </Link>
                 ) : (
-                  <button type="button" onClick={() => setActiveMacro(macro.key)}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveMacro(macro.key);
+                      trackNav({ surface: "header_macro_open", label: macro.label });
+                    }}
+                  >
                     {content}
                   </button>
                 )}
@@ -141,6 +159,13 @@ const Header = () => {
             <Link
               key={`${visibleMacro}-${it.href}-${it.label}`}
               to={it.href}
+              onClick={() =>
+                trackNav({
+                  surface: "header_subnav",
+                  label: it.label,
+                  service: it.label,
+                })
+              }
               className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
                 isActive(it.href)
                   ? "bg-secondary text-secondary-foreground"
