@@ -342,7 +342,18 @@ const OrcamentoQuiz = () => {
                 </div>
                 <div className="space-y-1">
                   <Label>Bairro (opcional)</Label>
-                  <Input value={bairro} onChange={(e) => { setBairro(e.target.value); setAddressConfirmed(false); }} maxLength={80} placeholder="Ex.: Batel, Afonso Pena, Centro…" />
+                  <Input
+                    list="orc-bairros-history"
+                    value={bairro}
+                    onChange={(e) => { setBairro(e.target.value); setAddressConfirmed(false); }}
+                    maxLength={80}
+                    placeholder="Ex.: Batel, Afonso Pena, Centro…"
+                  />
+                  <datalist id="orc-bairros-history">
+                    {Array.from(new Set([...historyBairros, ...bairroSuggestions])).map((b) => (
+                      <option key={b} value={b} />
+                    ))}
+                  </datalist>
                   {bairroSuggestions.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1.5">
                        {bairroSuggestions.map((b) => (
@@ -365,11 +376,17 @@ const OrcamentoQuiz = () => {
                 <div className="space-y-1">
                   <Label>Endereço (opcional)</Label>
                   <Input
+                    list="orc-enderecos-history"
                     value={endereco}
                     onChange={(e) => { setEndereco(e.target.value); setAddressConfirmed(false); }}
                     maxLength={200}
                     placeholder="Rua, número"
                   />
+                  <datalist id="orc-enderecos-history">
+                    {historyAddresses.map((a) => (
+                      <option key={a} value={a} />
+                    ))}
+                  </datalist>
                 </div>
                 {endereco.trim().length > 0 && (
                   <>
