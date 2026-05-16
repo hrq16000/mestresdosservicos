@@ -61,6 +61,8 @@ interface WhatsAppCTAButtonProps {
   placement?: CTAPlacement;
   /** Sobrescreve manualmente a cor de glow. Se ausente, é inferido pela rota. */
   pageGlow?: string;
+  /** Sobrescreve a "surface" usada nos eventos de tracking. Default: "cta_button". */
+  surface?: string;
 }
 
 /**
@@ -86,6 +88,7 @@ const WhatsAppCTAButton = ({
   fullWidth = false,
   placement = "hero",
   pageGlow,
+  surface = "cta_button",
 }: WhatsAppCTAButtonProps) => {
   const [open, setOpen] = useState(false);
   const resolvedLabel = label ?? PLACEMENT_DEFAULTS[placement].label;
@@ -113,7 +116,7 @@ const WhatsAppCTAButton = ({
         )}
         onClick={() => {
           trackWhatsApp({
-            surface: "cta_button",
+            surface,
             label: resolvedLabel,
             service: defaultService,
             city: defaultCity,
@@ -122,7 +125,7 @@ const WhatsAppCTAButton = ({
             placement,
           });
           trackQuizOpen({
-            surface: "cta_button",
+            surface,
             label: resolvedLabel,
             service: defaultService,
             city: defaultCity,
