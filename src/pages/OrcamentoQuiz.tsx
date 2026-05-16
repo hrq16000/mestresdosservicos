@@ -19,6 +19,12 @@ import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQui
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 import { detectByGPS, detectByIP, setUserLocation, getUserLocation } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
+import {
+  getNeighborhoodHistory,
+  getAddressLineHistory,
+  suggestComplementFor,
+  saveAddressEntry,
+} from "@/lib/addressHistory";
 
 const SITE = "https://mestredosservicos.com.br";
 const PHONE = "5541997452053";
@@ -82,6 +88,22 @@ const OrcamentoQuiz = () => {
   const [addressConfirmed, setAddressConfirmed] = useState(false);
   const [geoLoading, setGeoLoading] = useState(false);
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
+  const [historyBairros, setHistoryBairros] = useState<string[]>([]);
+  const [historyAddresses, setHistoryAddresses] = useState<string[]>([]);
+
+  // Recarrega sugestões do histórico local quando a cidade muda.
+  useEffect(() => {
+    setHistoryBairros(getNeighborhoodHistory(city));
+    setHistoryAddresses(getAddressLineHistory(city));
+  }, [city]);
+
+  // Auto-preenche complemento quando a rua bate com uma já usada antes.
+  useEffect(() => {
+    if (!endereco.trim() || complemento.trim()) return;
+    const sug = suggestComplementFor(endereco, city);
+    if (sug) setComplemento(sug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [endereco]);
   const navigate = useNavigate();
 
   // Marca abertura da página /orcamento como "quiz aberto" para comparar com o modal.
@@ -192,6 +214,13 @@ const OrcamentoQuiz = () => {
       city,
       neighborhood: bairro,
       address: endereco,
+    });
+    // Persiste no histórico local para alimentar o datalist nas próximas visitas.
+    saveAddressEntry({
+      city,
+      neighborhood: bairro,
+      address: endereco,
+      complement: complemento,
     });
     if (cta === "whatsapp") {
       trackWhatsApp({ surface: "orcamento_quiz", service: result.svc.label, city });
@@ -320,7 +349,18 @@ const OrcamentoQuiz = () => {
                 </div>
                 <div className="space-y-1">
                   <Label>Bairro (opcional)</Label>
-                  <Input value={bairro} onChange={(e) => { setBairro(e.target.value); setAddressConfirmed(false); }} maxLength={80} placeholder="Ex.: Batel, Afonso Pena, Centro…" />
+                  <Input
+                    list="orc-bairros-history"
+                    value={bairro}
+                    onChange={(e) => { setBairro(e.target.value); setAddressConfirmed(false); }}
+                    maxLength={80}
+                    placeholder="Ex.: Batel, Afonso Pena, Centro…"
+                  />
+                  <datalist id="orc-bairros-history">
+                    {Array.from(new Set([...historyBairros, ...bairroSuggestions])).map((b) => (
+                      <option key={b} value={b} />
+                    ))}
+                  </datalist>
                   {bairroSuggestions.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1.5">
                        {bairroSuggestions.map((b) => (
@@ -343,11 +383,17 @@ const OrcamentoQuiz = () => {
                 <div className="space-y-1">
                   <Label>Endereço (opcional)</Label>
                   <Input
+                    list="orc-enderecos-history"
                     value={endereco}
                     onChange={(e) => { setEndereco(e.target.value); setAddressConfirmed(false); }}
                     maxLength={200}
                     placeholder="Rua, número"
                   />
+                  <datalist id="orc-enderecos-history">
+                    {historyAddresses.map((a) => (
+                      <option key={a} value={a} />
+                    ))}
+                  </datalist>
                 </div>
                 {endereco.trim().length > 0 && (
                   <>

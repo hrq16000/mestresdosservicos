@@ -26,6 +26,12 @@ import QuizPhotoThumb from "./QuizPhotoThumb";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
 import { findCanonicalBairro } from "@/lib/bairroMatch";
+import {
+  getNeighborhoodHistory,
+  getAddressLineHistory,
+  suggestComplementFor,
+  saveAddressEntry,
+} from "@/lib/addressHistory";
 import { INFORMATICA_PACKAGES, type InformaticaPackageId } from "@/data/informaticaPackages";
 
 // Re-export para compatibilidade com imports legados.
@@ -503,6 +509,9 @@ const WhatsAppQuizDialog = ({
   // "" = não escolheu · "levar" = cliente leva à oficina · "coletar" = pedir coleta agendada
   // Sugestões de bairro pós-GPS para correção rápida (3-6 vizinhos da cidade).
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
+  // Histórico local de endereços (rua/número, complemento) por cidade — alimenta datalists.
+  const [historyBairros, setHistoryBairros] = useState<string[]>([]);
+  const [historyAddresses, setHistoryAddresses] = useState<string[]>([]);
   // Pacote pré-selecionado para serviços de Informática.
   // Padrão: "Orçamento via WhatsApp sem compromisso" (foco em confiabilidade,
   // sem pressão de preço).
@@ -702,6 +711,23 @@ const WhatsAppQuizDialog = ({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [city, customCity, open]);
+
+  // Recarrega sugestões do histórico local de endereço quando cidade muda ou o quiz abre.
+  useEffect(() => {
+    if (!open) return;
+    const eff = city === "Outra" ? customCity : city;
+    setHistoryBairros(getNeighborhoodHistory(eff));
+    setHistoryAddresses(getAddressLineHistory(eff));
+  }, [open, city, customCity]);
+
+  // Auto-preenche complemento quando a rua bate com uma já usada antes (e o campo está vazio).
+  useEffect(() => {
+    if (!open || !address.trim() || complemento.trim()) return;
+    const eff = city === "Outra" ? customCity : city;
+    const sug = suggestComplementFor(address, eff);
+    if (sug) setComplemento(sug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [address, open]);
 
   // Auto-sugere bairro + endereço via GPS assim que o quiz abre.
   // Dispara apenas se ainda não houver bairro OU endereço preenchidos
@@ -1072,6 +1098,16 @@ const WhatsAppQuizDialog = ({
     } catch (e) {
       // não bloqueia o envio do WhatsApp
     }
+    // Persiste no histórico local (rua/número, complemento, bairro, cidade)
+    // para alimentar datalists e auto-sugestão de complemento nas próximas visitas.
+    try {
+      saveAddressEntry({
+        city: finalCity,
+        neighborhood,
+        address,
+        complement: complemento,
+      });
+    } catch { /* localStorage indisponível — ignora */ }
     // UTM tracking — registra origem (serviço, cidade, bairro, página)
     const path = typeof window !== "undefined" ? window.location.pathname : "";
     const utm = new URLSearchParams({
@@ -1375,6 +1411,9 @@ const WhatsAppQuizDialog = ({
                           {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
                             <option key={b} value={b} />
                           ))}
+                          {historyBairros.map((b) => (
+                            <option key={`h-${b}`} value={b} />
+                          ))}
                         </datalist>
                       </div>
                     </div>
@@ -1492,6 +1531,9 @@ const WhatsAppQuizDialog = ({
                 <datalist id="mds-bairros-sugestoes">
                   {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
                     <option key={b} value={b} />
+                  ))}
+                  {historyBairros.map((b) => (
+                    <option key={`h-${b}`} value={b} />
                   ))}
                 </datalist>
                 {bairroSuggestions.length > 0 && (
@@ -1667,6 +1709,9 @@ const WhatsAppQuizDialog = ({
               <datalist id="mds-enderecos-sugestoes">
                 {addressSuggestions.map((a) => (
                   <option key={a} value={a} />
+                ))}
+                {historyAddresses.map((a) => (
+                  <option key={`h-${a}`} value={a} />
                 ))}
               </datalist>
               <p className="text-[10px] text-muted-foreground mt-0.5">
