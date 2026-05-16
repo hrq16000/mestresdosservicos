@@ -215,6 +215,13 @@ const OrcamentoQuiz = () => {
       neighborhood: bairro,
       address: endereco,
     });
+    // Persiste no histórico local para alimentar o datalist nas próximas visitas.
+    saveAddressEntry({
+      city,
+      neighborhood: bairro,
+      address: endereco,
+      complement: complemento,
+    });
     if (cta === "whatsapp") {
       trackWhatsApp({ surface: "orcamento_quiz", service: result.svc.label, city });
       window.open(`https://wa.me/${PHONE}?text=${buildMessage()}`, "_blank", "noopener");
