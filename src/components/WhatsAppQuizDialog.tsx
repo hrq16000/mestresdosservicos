@@ -1401,6 +1401,9 @@ const WhatsAppQuizDialog = ({
                           {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
                             <option key={b} value={b} />
                           ))}
+                          {historyBairros.map((b) => (
+                            <option key={`h-${b}`} value={b} />
+                          ))}
                         </datalist>
                       </div>
                     </div>
