@@ -712,6 +712,23 @@ const WhatsAppQuizDialog = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [city, customCity, open]);
 
+  // Recarrega sugestões do histórico local de endereço quando cidade muda ou o quiz abre.
+  useEffect(() => {
+    if (!open) return;
+    const eff = city === "Outra" ? customCity : city;
+    setHistoryBairros(getNeighborhoodHistory(eff));
+    setHistoryAddresses(getAddressLineHistory(eff));
+  }, [open, city, customCity]);
+
+  // Auto-preenche complemento quando a rua bate com uma já usada antes (e o campo está vazio).
+  useEffect(() => {
+    if (!open || !address.trim() || complemento.trim()) return;
+    const eff = city === "Outra" ? customCity : city;
+    const sug = suggestComplementFor(address, eff);
+    if (sug) setComplemento(sug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [address, open]);
+
   // Auto-sugere bairro + endereço via GPS assim que o quiz abre.
   // Dispara apenas se ainda não houver bairro OU endereço preenchidos
   // e respeita "uma vez por abertura" via autoGeoTriedRef.
