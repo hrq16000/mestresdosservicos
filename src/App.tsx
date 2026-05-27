@@ -170,6 +170,7 @@ import AdminLeads from "./pages/AdminLeads";
 import SeoPanel from "./pages/admin/SeoPanel";
 import SeoStatusPanel from "./pages/admin/SeoStatusPanel";
 import ConversoesPanel from "./pages/admin/ConversoesPanel";
+import QuizVsModalPanel from "./pages/admin/QuizVsModalPanel";
 import ParceirosPanel from "./pages/admin/ParceirosPanel";
 import SolicitacoesPanel from "./pages/admin/SolicitacoesPanel";
 import MetricasPanel from "./pages/admin/MetricasPanel";
@@ -471,6 +472,7 @@ const App = () => (
             <Route path="/admin/seo" element={<SeoPanel />} />
             <Route path="/admin/seo-status" element={<SeoStatusPanel />} />
             <Route path="/admin/conversoes" element={<ConversoesPanel />} />
+            <Route path="/admin/quiz-vs-modal" element={<QuizVsModalPanel />} />
             <Route path="/admin/parceiros" element={<ParceirosPanel />} />
             <Route path="/admin/solicitacoes" element={<SolicitacoesPanel />} />
             <Route path="/admin/metricas" element={<MetricasPanel />} />
