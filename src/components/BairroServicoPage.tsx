@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import PriceWhatsAppCTA from "./PriceWhatsAppCTA";
 import Testimonials from "./Testimonials";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
 import { BAIRRO_SERVICOS, SERVICOS_BAIRRO } from "@/data/bairroServicos";
@@ -252,6 +253,15 @@ const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
             <span className="text-foreground">{data.servicoLabel} - {data.bairro}</span>
           </div>
         </nav>
+
+        {/* CTA direto: preço fixo R$ 99,99 + até 30 min — logo abaixo do hero */}
+        <PriceWhatsAppCTA
+          service={data.servicoLabel}
+          city={data.cidade}
+          neighborhood={data.bairro}
+          surface="bairro_servico_price_cta"
+          heading={`${data.servicoLabel} no ${data.bairro} — orçamento agora`}
+        />
 
         {/* Âncoras de navegação rápida dentro da página */}
         <nav
