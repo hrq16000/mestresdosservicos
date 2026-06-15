@@ -11,6 +11,7 @@ type Ev = {
   city?: string;
   neighborhood?: string;
   address?: string;
+  label?: string;
   page_path?: string;
   timestamp: number;
 };
@@ -26,6 +27,31 @@ const MODAL_SURFACES = new Set([
   "modal",
 ]);
 const PAGE_SURFACES = new Set(["orcamento_page", "orcamento_quiz"]);
+
+type GeoOutcome = "gps" | "ip" | "manual" | "denied" | "unavailable";
+const GEO_COLORS: Record<GeoOutcome, string> = {
+  gps: "bg-emerald-500",
+  ip: "bg-sky-500",
+  manual: "bg-amber-500",
+  denied: "bg-rose-500",
+  unavailable: "bg-muted-foreground",
+};
+const GEO_LABELS: Record<GeoOutcome, string> = {
+  gps: "GPS aceito",
+  ip: "IP (fallback)",
+  manual: "Preenchimento manual",
+  denied: "GPS negado",
+  unavailable: "GPS indisponível",
+};
+const classifyGeo = (label?: string): GeoOutcome | null => {
+  if (!label) return null;
+  if (label.startsWith("gps_accepted")) return "gps";
+  if (label.startsWith("ip_used")) return "ip";
+  if (label.startsWith("manual_")) return "manual";
+  if (label.startsWith("gps_denied")) return "denied";
+  if (label.startsWith("gps_unavailable")) return "unavailable";
+  return null;
+};
 
 type Bucket = {
   opens: number;
@@ -102,7 +128,70 @@ const QuizVsModalPanel = () => {
     return { modal: m, page: p };
   }, [events]);
 
+  const geo = useMemo(() => {
+    const buckets = {
+      orcamento: { gps: 0, ip: 0, manual: 0, denied: 0, unavailable: 0 } as Record<GeoOutcome, number>,
+      other: { gps: 0, ip: 0, manual: 0, denied: 0, unavailable: 0 } as Record<GeoOutcome, number>,
+    };
+    for (const e of events) {
+      if (e.event !== "location_outcome") continue;
+      const out = classifyGeo(e.label);
+      if (!out) continue;
+      const k = e.surface === "orcamento_page" ? "orcamento" : "other";
+      buckets[k][out] += 1;
+    }
+    const totalOrc = Object.values(buckets.orcamento).reduce((a, b) => a + b, 0);
+    const totalOther = Object.values(buckets.other).reduce((a, b) => a + b, 0);
+    return { ...buckets, totalOrc, totalOther };
+  }, [events]);
+
   const total = events.length;
+
+  const GeoBar = ({
+    title,
+    data,
+    total,
+  }: {
+    title: string;
+    data: Record<GeoOutcome, number>;
+    total: number;
+  }) => (
+    <div className="space-y-3">
+      <div className="flex items-baseline justify-between">
+        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        <span className="text-xs text-muted-foreground">{total} eventos</span>
+      </div>
+      {total === 0 ? (
+        <p className="text-xs text-muted-foreground italic">Sem eventos registrados ainda.</p>
+      ) : (
+        <>
+          <div className="flex h-4 w-full overflow-hidden rounded-full bg-muted">
+            {(Object.keys(data) as GeoOutcome[]).map((k) =>
+              data[k] > 0 ? (
+                <div
+                  key={k}
+                  className={`${GEO_COLORS[k]} h-full transition-all`}
+                  style={{ width: `${(data[k] / total) * 100}%` }}
+                  title={`${GEO_LABELS[k]}: ${data[k]}`}
+                />
+              ) : null,
+            )}
+          </div>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+            {(Object.keys(data) as GeoOutcome[]).map((k) => (
+              <li key={k} className="flex items-center gap-2">
+                <span className={`inline-block h-2 w-2 rounded-full ${GEO_COLORS[k]}`} />
+                <span className="text-muted-foreground">{GEO_LABELS[k]}</span>
+                <span className="ml-auto font-medium text-foreground">
+                  {data[k]} ({pct(data[k], total)})
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -155,6 +244,29 @@ const QuizVsModalPanel = () => {
               label="Envios com bairro/GPS confirmado"
               modal={`${modal.gpsConfirmed} (${pct(modal.gpsConfirmed, modal.submits)})`}
               page={`${page.gpsConfirmed} (${pct(page.gpsConfirmed, page.submits)})`}
+            />
+          </CardContent>
+        </Card>
+
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle className="text-base">Proporção de origem do endereço (quiz_geo_*)</CardTitle>
+            <p className="text-xs text-muted-foreground">
+              Como o cliente preencheu cidade/bairro: GPS aceito, fallback por IP, ou digitação
+              manual. Quanto mais GPS/IP, menos atrito no funil.
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <GeoBar
+              title="OrcamentoQuiz (/orcamento)"
+              data={geo.orcamento}
+              total={geo.totalOrc}
+            />
+            <div className="border-t border-border/40" />
+            <GeoBar
+              title="Demais superfícies (modal, hero, banner)"
+              data={geo.other}
+              total={geo.totalOther}
             />
           </CardContent>
         </Card>
