@@ -396,6 +396,41 @@ ${summary.ok} ok · ${summary.warn} warn · ${summary.error} error · ${summary.
 
 await fs.writeFile(path.join(REPORTS, "social-report-v2.html"), html);
 
+// ---------- slim JSON + thumbs para o painel /admin/seo-status ----------
+const PUBLIC_REPORTS = path.resolve("public/reports");
+const PUBLIC_THUMBS = path.join(PUBLIC_REPORTS, "og-thumbs-v2");
+await fs.mkdir(PUBLIC_THUMBS, { recursive: true });
+const slim = {
+  summary,
+  rows: rows.map((r) => ({
+    path: r.path,
+    status: r.status,
+    title: r.meta["og:title"] || r.meta["title"] || "",
+    description: r.meta["og:description"] || r.meta["description"] || "",
+    ogImage: r.meta["og:image"] || "",
+    twitterImage: r.meta["twitter:image"] || "",
+    twitterCard: r.meta["twitter:card"] || "",
+    canonical: r.links.find((l) => l.rel === "canonical")?.href || "",
+    ogUrl: r.meta["og:url"] || "",
+    ogAlt: r.meta["og:image:alt"] || "",
+    width: r.ogProbe?.width,
+    height: r.ogProbe?.height,
+    bytes: r.ogProbe?.bytes,
+    thumb: r.ogProbe?.thumbPath || "",
+    issues: r.issues,
+  })),
+};
+await fs.writeFile(
+  path.join(PUBLIC_REPORTS, "social-report-v2.json"),
+  JSON.stringify(slim),
+);
+try {
+  const thumbs = await fs.readdir(OG_THUMBS_DIR);
+  for (const t of thumbs) {
+    await fs.copyFile(path.join(OG_THUMBS_DIR, t), path.join(PUBLIC_THUMBS, t));
+  }
+} catch {}
+
 console.log(
   `social-report v2: ${summary.ok} ok / ${summary.warn} warn / ${summary.error} error / ${summary.missingHtml} sem-html (de ${summary.total}); og únicos=${summary.uniqueOgImages}`,
 );
