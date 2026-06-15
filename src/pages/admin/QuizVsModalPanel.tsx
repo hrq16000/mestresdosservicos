@@ -248,6 +248,29 @@ const QuizVsModalPanel = () => {
           </CardContent>
         </Card>
 
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle className="text-base">Proporção de origem do endereço (quiz_geo_*)</CardTitle>
+            <p className="text-xs text-muted-foreground">
+              Como o cliente preencheu cidade/bairro: GPS aceito, fallback por IP, ou digitação
+              manual. Quanto mais GPS/IP, menos atrito no funil.
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <GeoBar
+              title="OrcamentoQuiz (/orcamento)"
+              data={geo.orcamento}
+              total={geo.totalOrc}
+            />
+            <div className="border-t border-border/40" />
+            <GeoBar
+              title="Demais superfícies (modal, hero, banner)"
+              data={geo.other}
+              total={geo.totalOther}
+            />
+          </CardContent>
+        </Card>
+
         <p className="text-xs text-muted-foreground mt-4">
           Observação: dados são locais por dispositivo. Para visão global, cruzar
           com GA4 (eventos <code>whatsapp_quiz_open</code> e <code>whatsapp_quiz_submit</code>)
