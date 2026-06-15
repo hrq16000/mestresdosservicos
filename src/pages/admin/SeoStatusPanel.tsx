@@ -513,6 +513,9 @@ const SeoStatusPanel = () => {
           </CardContent>
         </Card>
 
+        {/* Previews sociais (social-report v2) */}
+        <SocialPreviewsSection />
+
         {/* JSON-LD */}
         <Card>
           <CardHeader>
