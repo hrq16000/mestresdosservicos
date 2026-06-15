@@ -1,0 +1,569 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { z } from "zod";
+import {
+  ShieldCheck,
+  Truck,
+  CheckCircle2,
+  AlertTriangle,
+  Video,
+  Loader2,
+  ArrowRight,
+  ArrowLeft,
+  XCircle,
+  Sparkles,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Card, CardContent } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
+import { trackClick, trackWhatsApp } from "@/lib/track";
+
+/**
+ * Fluxo de triagem premium:
+ * 1. Gate de Coleta (R$ 300–500, modalidade coleta e entrega)
+ * 2a. Aceito → Instruções de Upload de Mídia (com aviso vermelho)
+ * 2b. Recusou → Tela de Abandono
+ * 3. Dados + 3 checkboxes obrigatórios (persistidos em terms_acceptance)
+ * 4. Redirecionamento WhatsApp com mensagem estruturada
+ */
+
+const WHATSAPP_NUMBER = "5541997452053";
+const TERMS_VERSION = "triage-v1";
+
+type Step = "gate" | "abandono" | "upload" | "aceite" | "enviando" | "ok";
+
+const triageSchema = z.object({
+  nome: z.string().trim().min(2, "Informe seu nome").max(120),
+  telefone: z
+    .string()
+    .trim()
+    .min(8, "Telefone inválido")
+    .max(30, "Telefone inválido"),
+  equipamento: z.string().trim().min(2, "Informe o equipamento").max(120),
+  defeito: z.string().trim().min(10, "Descreva o defeito (mín. 10 caracteres)").max(800),
+});
+
+const StepBadge = ({ step, total }: { step: number; total: number }) => (
+  <div className="flex items-center gap-1.5" aria-label={`Etapa ${step} de ${total}`}>
+    {Array.from({ length: total }).map((_, i) => (
+      <span
+        key={i}
+        className={`h-1.5 rounded-full transition-all duration-500 ${
+          i + 1 === step
+            ? "w-8 bg-primary"
+            : i + 1 < step
+              ? "w-4 bg-primary/60"
+              : "w-4 bg-border"
+        }`}
+      />
+    ))}
+  </div>
+);
+
+const StepShell = ({
+  children,
+  step,
+  total,
+  eyebrow,
+}: {
+  children: React.ReactNode;
+  step: number;
+  total: number;
+  eyebrow: string;
+}) => (
+  <div
+    className="animate-in fade-in slide-in-from-bottom-2 duration-500"
+    key={step}
+  >
+    <div className="flex items-center justify-between mb-5">
+      <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <Sparkles className="h-3.5 w-3.5 text-primary" /> {eyebrow}
+      </div>
+      <StepBadge step={step} total={total} />
+    </div>
+    {children}
+  </div>
+);
+
+export const TriagemFlow = () => {
+  const { toast } = useToast();
+  const [step, setStep] = useState<Step>("gate");
+  const [submitting, setSubmitting] = useState(false);
+  const [form, setForm] = useState({
+    nome: "",
+    telefone: "",
+    equipamento: "",
+    defeito: "",
+  });
+  const [accept1, setAccept1] = useState(false);
+  const [accept2, setAccept2] = useState(false);
+  const [accept3, setAccept3] = useState(false);
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const allAccepted = accept1 && accept2 && accept3;
+
+  // Scroll suave ao topo entre etapas (UX mobile)
+  useEffect(() => {
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    trackClick({
+      event: "triagem_step",
+      category: "triage",
+      label: step,
+      surface: "triagem_preview",
+    });
+  }, [step]);
+
+  const handleAbandono = () => {
+    trackClick({
+      event: "triagem_exit",
+      category: "triage",
+      surface: "triagem_preview",
+    });
+    setStep("abandono");
+  };
+
+  const handleSubmit = async () => {
+    const parsed = triageSchema.safeParse(form);
+    if (!parsed.success) {
+      toast({
+        title: "Verifique os dados",
+        description: parsed.error.errors[0]?.message ?? "Campos inválidos.",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (!allAccepted) {
+      toast({
+        title: "Aceite os 3 termos para continuar",
+        variant: "destructive",
+      });
+      return;
+    }
+    setSubmitting(true);
+    setStep("enviando");
+    try {
+      const { error } = await supabase.from("terms_acceptance").insert({
+        nome: parsed.data.nome,
+        telefone: parsed.data.telefone,
+        servico: `[TRIAGEM] ${parsed.data.equipamento} — ${parsed.data.defeito.slice(0, 200)}`,
+        terms_version: TERMS_VERSION,
+      });
+      if (error) throw error;
+
+      trackClick({
+        event: "triagem_submit",
+        category: "conversion",
+        surface: "triagem_preview",
+        service: parsed.data.equipamento,
+      });
+
+      // Monta mensagem WhatsApp
+      const msg = [
+        "*Solicitação de Triagem Premium — Mestre dos Serviços*",
+        "",
+        `*Cliente:* ${parsed.data.nome}`,
+        `*Telefone:* ${parsed.data.telefone}`,
+        `*Equipamento:* ${parsed.data.equipamento}`,
+        `*Defeito relatado:* ${parsed.data.defeito}`,
+        "",
+        "*Termos aceitos (v" + TERMS_VERSION + "):*",
+        "✅ Taxa R$ 90 (bancada) ou R$ 99,99 (visita técnica em até 30 min)",
+        "✅ Prazos: 1–3 dias úteis (celular) / 15–60 dias úteis (TV, som, placas)",
+        "✅ Termos e Condições de Serviço e Garantia",
+        "",
+        "Aguardo orientação para coleta e início do diagnóstico.",
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      trackWhatsApp({
+        surface: "triagem_preview",
+        service: parsed.data.equipamento,
+        label: "triagem_complete",
+      });
+      setStep("ok");
+      // Pequeno delay para o usuário ver a confirmação
+      setTimeout(() => {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }, 600);
+    } catch (e) {
+      console.error("[triagem] submit failed", e);
+      toast({
+        title: "Não foi possível registrar agora",
+        description: "Tente novamente ou fale direto pelo WhatsApp.",
+        variant: "destructive",
+      });
+      setStep("aceite");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const totalSteps = 4;
+  const stepIndex = useMemo(() => {
+    switch (step) {
+      case "gate":
+        return 1;
+      case "upload":
+        return 2;
+      case "aceite":
+      case "enviando":
+        return 3;
+      case "ok":
+        return 4;
+      default:
+        return 1;
+    }
+  }, [step]);
+
+  return (
+    <div ref={topRef} className="w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <Card className="overflow-hidden border-border/60 shadow-xl shadow-primary/5">
+        <CardContent className="p-5 sm:p-8">
+          {step === "gate" && (
+            <StepShell step={stepIndex} total={totalSteps} eyebrow="Diagnóstico Premium">
+              <div className="space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                  <ShieldCheck className="h-3.5 w-3.5" /> Análise em laboratório
+                </div>
+                <h1 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-foreground">
+                  Diagnóstico Transparente: Foco na Solução.
+                </h1>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Identificamos que o sintoma do seu equipamento requer{" "}
+                  <strong className="text-foreground">análise profunda em laboratório</strong>. Não
+                  trabalhamos com especulações rápidas ou achismos que não resolvem o problema.{" "}
+                  <strong className="text-foreground">
+                    Nosso compromisso é entregar o equipamento funcionando.
+                  </strong>
+                </p>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
+                    <div className="flex items-center gap-2 text-primary text-xs font-semibold uppercase tracking-wider mb-1">
+                      <Truck className="h-4 w-4" /> Modalidade exclusiva
+                    </div>
+                    <p className="text-sm font-semibold text-foreground">Coleta e Entrega</p>
+                  </div>
+                  <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+                    <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-1">
+                      <CheckCircle2 className="h-4 w-4" /> Orçamento pré-aprovado
+                    </div>
+                    <p className="text-sm font-semibold text-foreground">R$ 300 a R$ 500</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Só cobramos o reparo se houver solução.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-3 pt-2">
+                  <Button
+                    size="lg"
+                    className="w-full h-14 text-base font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20"
+                    onClick={() => setStep("upload")}
+                  >
+                    Entendi, quero uma solução definitiva
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="lg"
+                    className="w-full h-12 text-muted-foreground hover:text-foreground"
+                    onClick={handleAbandono}
+                  >
+                    Não tenho interesse no momento
+                  </Button>
+                </div>
+              </div>
+            </StepShell>
+          )}
+
+          {step === "abandono" && (
+            <StepShell step={1} total={totalSteps} eyebrow="Até breve">
+              <div className="space-y-5 text-center sm:text-left">
+                <div className="mx-auto sm:mx-0 inline-flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+                  <XCircle className="h-6 w-6 text-muted-foreground" />
+                </div>
+                <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
+                  Agradecemos o seu tempo.
+                </h1>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Nosso foco é oferecer um serviço técnico{" "}
+                  <strong className="text-foreground">
+                    definitivo, transparente e de altíssima qualidade
+                  </strong>
+                  . Entendemos que este pode não ser o seu momento. Sempre que pensar{" "}
+                  <em>"preciso de uma solução"</em> altamente qualificado para resolver problemas
+                  sem dor de cabeça, acesse:{" "}
+                  <a
+                    href="https://www.mestredosservicos.com.br"
+                    className="text-primary font-semibold underline-offset-4 hover:underline"
+                  >
+                    www.mestredosservicos.com.br
+                  </a>
+                  . Estaremos de portas abertas.
+                </p>
+                <Button
+                  variant="outline"
+                  className="w-full sm:w-auto"
+                  onClick={() => setStep("gate")}
+                >
+                  <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
+                </Button>
+              </div>
+            </StepShell>
+          )}
+
+          {step === "upload" && (
+            <StepShell step={stepIndex} total={totalSteps} eyebrow="Envio de mídia">
+              <div className="space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                  <Video className="h-3.5 w-3.5" /> Vídeo obrigatório
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
+                  Como gravar o vídeo de diagnóstico
+                </h2>
+
+                <div className="rounded-xl border-2 border-destructive/40 bg-destructive/5 p-4 sm:p-5">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="h-5 w-5 text-destructive flex-shrink-0 mt-0.5" />
+                    <div className="space-y-2 text-sm leading-relaxed">
+                      <p className="font-bold text-destructive uppercase tracking-wide">
+                        ⚠️ Atenção
+                      </p>
+                      <p className="text-foreground">
+                        Faça um vídeo nítido mostrando o aparelho por completo, o dano e a{" "}
+                        <strong>etiqueta traseira</strong>. Não envie vídeos com barulho de fundo.{" "}
+                        <strong className="text-destructive">
+                          ÁUDIOS SERÃO IGNORADOS E O ATENDIMENTO CANCELADO.
+                        </strong>{" "}
+                        Relate o problema apenas por escrito na próxima etapa.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <ul className="space-y-2 text-sm text-muted-foreground">
+                  {[
+                    "Boa iluminação — evite contraluz",
+                    "Foco no defeito (tela, conector, marca de queda)",
+                    "Plano fechado na etiqueta com modelo e número de série",
+                    "Vídeo de até 60 segundos é suficiente",
+                  ].map((tip) => (
+                    <li key={tip} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className="sm:w-auto"
+                    onClick={() => setStep("gate")}
+                  >
+                    <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
+                  </Button>
+                  <Button
+                    size="lg"
+                    className="flex-1 h-14 text-base font-semibold"
+                    onClick={() => setStep("aceite")}
+                  >
+                    Já vou gravar — continuar
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
+              </div>
+            </StepShell>
+          )}
+
+          {(step === "aceite" || step === "enviando") && (
+            <StepShell step={3} total={totalSteps} eyebrow="Confirmação final">
+              <div className="space-y-5">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
+                  Confirme seus dados e os termos
+                </h2>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="nome">Nome completo</Label>
+                    <Input
+                      id="nome"
+                      autoComplete="name"
+                      value={form.nome}
+                      onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                      placeholder="Como podemos te chamar"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="telefone">WhatsApp</Label>
+                    <Input
+                      id="telefone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      value={form.telefone}
+                      onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
+                      placeholder="(41) 9 9999-9999"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="equip">Equipamento</Label>
+                  <Input
+                    id="equip"
+                    value={form.equipamento}
+                    onChange={(e) => setForm((f) => ({ ...f, equipamento: e.target.value }))}
+                    placeholder="Ex.: TV Samsung 55'' QN90A"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="defeito">Descrição do defeito (apenas texto)</Label>
+                  <Textarea
+                    id="defeito"
+                    rows={4}
+                    value={form.defeito}
+                    onChange={(e) => setForm((f) => ({ ...f, defeito: e.target.value }))}
+                    placeholder="Descreva quando começou, o que acontece e se já tentou algo."
+                  />
+                </div>
+
+                <div className="space-y-3 rounded-xl bg-muted/40 border border-border/60 p-4">
+                  {[
+                    {
+                      id: "c1",
+                      checked: accept1,
+                      set: setAccept1,
+                      text: (
+                        <>
+                          Estou ciente de que o <strong>atendimento presencial sem compromisso</strong>{" "}
+                          possui uma taxa de <strong>R$ 90 (bancada)</strong> ou{" "}
+                          <strong>R$ 99,99 (visita técnica com laudo em até 30 min)</strong>.
+                        </>
+                      ),
+                    },
+                    {
+                      id: "c2",
+                      checked: accept2,
+                      set: setAccept2,
+                      text: (
+                        <>
+                          Compreendo e aceito os <strong>prazos técnicos</strong> estipulados para a
+                          solução definitiva: <strong>1 a 3 dias úteis</strong> para celulares e{" "}
+                          <strong>15 a 60 dias úteis</strong> para TVs, Som ou Placas.
+                        </>
+                      ),
+                    },
+                    {
+                      id: "c3",
+                      checked: accept3,
+                      set: setAccept3,
+                      text: (
+                        <>
+                          Li e concordo com os{" "}
+                          <a
+                            href="/termos-orcamento"
+                            target="_blank"
+                            rel="noopener"
+                            className="text-primary underline-offset-4 hover:underline font-medium"
+                          >
+                            Termos e Condições de Serviço e Garantia
+                          </a>
+                          .
+                        </>
+                      ),
+                    },
+                  ].map((c) => (
+                    <label
+                      key={c.id}
+                      htmlFor={c.id}
+                      className="flex items-start gap-3 cursor-pointer group"
+                    >
+                      <Checkbox
+                        id={c.id}
+                        checked={c.checked}
+                        onCheckedChange={(v) => c.set(Boolean(v))}
+                        className="mt-0.5"
+                      />
+                      <span className="text-sm leading-relaxed text-foreground/90 group-hover:text-foreground">
+                        {c.text}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setStep("upload")}
+                    disabled={submitting}
+                  >
+                    <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
+                  </Button>
+                  <Button
+                    size="lg"
+                    className="flex-1 h-14 text-base font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20"
+                    onClick={handleSubmit}
+                    disabled={submitting || !allAccepted}
+                    aria-busy={submitting}
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Registrando…
+                      </>
+                    ) : (
+                      <>
+                        Confirmar e abrir WhatsApp
+                        <ArrowRight className="ml-2 h-5 w-5" />
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </StepShell>
+          )}
+
+          {step === "ok" && (
+            <StepShell step={4} total={totalSteps} eyebrow="Pronto">
+              <div className="space-y-5 text-center">
+                <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15">
+                  <CheckCircle2 className="h-8 w-8 text-emerald-600" />
+                </div>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground">
+                  Triagem registrada com sucesso
+                </h2>
+                <p className="text-sm sm:text-base text-muted-foreground">
+                  Estamos abrindo o WhatsApp com sua solicitação pré-preenchida. Se não abrir
+                  automaticamente,{" "}
+                  <button
+                    onClick={() => {
+                      const url = `https://wa.me/${WHATSAPP_NUMBER}`;
+                      window.open(url, "_blank", "noopener,noreferrer");
+                    }}
+                    className="text-primary font-semibold underline-offset-4 hover:underline"
+                  >
+                    toque aqui
+                  </button>
+                  .
+                </p>
+              </div>
+            </StepShell>
+          )}
+        </CardContent>
+      </Card>
+
+      <p className="text-center text-xs text-muted-foreground mt-4">
+        Atendimento conforme CDC. Termos versão{" "}
+        <code className="text-[10px]">{TERMS_VERSION}</code>.
+      </p>
+    </div>
+  );
+};
+
+export default TriagemFlow;
