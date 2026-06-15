@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
@@ -15,15 +15,18 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, ShieldCheck, Loader2, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQuizSubmit } from "@/lib/track";
+import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQuizSubmit, trackLocation } from "@/lib/track";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
-import { detectByGPS, detectByIP, setUserLocation, getUserLocation } from "@/lib/userLocation";
+import { detectByGPSDetailed, detectByIP, setUserLocation, getUserLocation, getGeoPermissionState } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
+import { findCanonicalBairro } from "@/lib/bairroMatch";
 import {
   getNeighborhoodHistory,
   getAddressLineHistory,
   suggestComplementFor,
   saveAddressEntry,
+  getLastConfirmedAddress,
+  setLastConfirmedAddress,
 } from "@/lib/addressHistory";
 
 const SITE = "https://mestredosservicos.com.br";
@@ -90,6 +93,11 @@ const OrcamentoQuiz = () => {
   const [bairroSuggestions, setBairroSuggestions] = useState<string[]>([]);
   const [historyBairros, setHistoryBairros] = useState<string[]>([]);
   const [historyAddresses, setHistoryAddresses] = useState<string[]>([]);
+  const [cityTouched, setCityTouched] = useState(false);
+  const [bairroTouched, setBairroTouched] = useState(false);
+  const [geoNotice, setGeoNotice] = useState<string>("");
+  const bairroInputRef = useRef<HTMLInputElement | null>(null);
+  const ipAutoFiredRef = useRef(false);
 
   // Recarrega sugestões do histórico local quando a cidade muda.
   useEffect(() => {
@@ -112,12 +120,15 @@ const OrcamentoQuiz = () => {
   }, []);
 
   // Hidrata cidade/bairro a partir do localStorage (mantém escolha entre visitas).
+  // Prioriza o último endereço *confirmado* (checkbox marcado em visita anterior).
   useEffect(() => {
+    const last = getLastConfirmedAddress();
     const saved = getUserLocation();
-    if (!saved) return;
-    const matched = CITIES.find((c) => c.toLowerCase() === (saved.city || "").toLowerCase());
+    const cityCandidate = last?.city || saved?.city || "";
+    const matched = CITIES.find((c) => c.toLowerCase() === cityCandidate.toLowerCase());
     if (matched) setCity(matched);
-    if (saved.neighborhood) setBairro((b) => b || saved.neighborhood!);
+    const nb = last?.neighborhood || saved?.neighborhood;
+    if (nb) setBairro((b) => b || nb);
     if (matched) {
       setBairroSuggestions(
         BAIRROS_TOP.filter((b) => b.cidade === matched).slice(0, 6).map((b) => b.bairro),
@@ -125,6 +136,76 @@ const OrcamentoQuiz = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Auto-preenchimento silencioso ao entrar no Step 1:
+  //   - se permissão de GPS já é "granted", dispara GPS sem ruído
+  //   - se "denied", cai direto para IP com aviso discreto
+  //   - se "prompt"/desconhecido, dispara IP em background (não chama GPS sem clique)
+  // Nunca sobrescreve campos que o usuário já tocou.
+  useEffect(() => {
+    if (step !== 1 || ipAutoFiredRef.current) return;
+    ipAutoFiredRef.current = true;
+    let cancelled = false;
+
+    (async () => {
+      const perm = await getGeoPermissionState();
+      if (cancelled) return;
+
+      const applyLoc = (loc: { city?: string; neighborhood?: string } | null, src: "gps" | "ip") => {
+        if (!loc?.city) return;
+        const matched = CITIES.find((c) => c.toLowerCase() === loc.city!.toLowerCase());
+        if (matched && !cityTouched) setCity(matched);
+        if (loc.neighborhood && !bairroTouched) setBairro((prev) => prev || loc.neighborhood!);
+        if (matched) {
+          setBairroSuggestions(
+            BAIRROS_TOP.filter((b) => b.cidade === matched).slice(0, 6).map((b) => b.bairro),
+          );
+        }
+        trackLocation(src === "gps" ? "gps_accepted" : "ip_used", {
+          surface: "orcamento_page",
+          city: matched || loc.city,
+          neighborhood: loc.neighborhood,
+        });
+      };
+
+      if (perm === "granted") {
+        const { loc } = await detectByGPSDetailed();
+        if (cancelled) return;
+        if (loc) {
+          applyLoc(loc, "gps");
+          return;
+        }
+      }
+      if (perm === "denied") {
+        setGeoNotice("Permissão de localização bloqueada — usando localização aproximada por rede.");
+        trackLocation("gps_denied", { surface: "orcamento_page" });
+      }
+      const ip = await detectByIP();
+      if (cancelled) return;
+      if (ip) applyLoc(ip, "ip");
+    })();
+
+    return () => { cancelled = true; };
+  }, [step, cityTouched, bairroTouched]);
+
+  // Validação cruzada cidade x bairro: se o que foi digitado pertence a outra cidade
+  // do atendimento, sugere trocar (sem bloquear o envio — CDC-friendly).
+  const crossCitySuggestion = useMemo(() => {
+    const value = bairro.trim();
+    if (value.length < 3) return null;
+    const inSelected = findCanonicalBairro(
+      value,
+      BAIRROS_TOP.filter((b) => b.cidade === city).map((b) => b.bairro),
+    );
+    if (inSelected) return null;
+    for (const c of CITIES) {
+      if (c === city) continue;
+      const list = BAIRROS_TOP.filter((b) => b.cidade === c).map((b) => b.bairro);
+      const canon = findCanonicalBairro(value, list);
+      if (canon) return { city: c, bairro: canon };
+    }
+    return null;
+  }, [bairro, city]);
 
   // Persiste a escolha manual de cidade/bairro no localStorage para reaproveitamento global.
   useEffect(() => {
@@ -136,6 +217,18 @@ const OrcamentoQuiz = () => {
       source: "manual",
     });
   }, [city, bairro]);
+
+  // Quando o usuário confirma o endereço, guarda como "último confirmado".
+  useEffect(() => {
+    if (!addressConfirmed) return;
+    setLastConfirmedAddress({ city, neighborhood: bairro });
+    trackLocation("manual_set", {
+      surface: "orcamento_page",
+      city,
+      neighborhood: bairro,
+      label: "address_confirmed",
+    });
+  }, [addressConfirmed, city, bairro]);
 
   const result = useMemo(() => {
     const svc = SERVICES.find((s) => s.slug === serviceSlug) ?? SERVICES[0];
@@ -302,13 +395,25 @@ const OrcamentoQuiz = () => {
                   variant="outline"
                   size="sm"
                   disabled={geoLoading}
+                  aria-busy={geoLoading}
                   onClick={async () => {
                     setGeoLoading(true);
+                    setGeoNotice("");
+                    trackLocation("gps_accepted", { surface: "orcamento_page", label: "attempt" });
                     try {
-                      const gps = await detectByGPS();
+                      const { loc: gps, error } = await detectByGPSDetailed();
+                      if (!gps) {
+                        if (error === "denied") {
+                          trackLocation("gps_denied", { surface: "orcamento_page" });
+                          setGeoNotice("Permissão de localização bloqueada — usando rede.");
+                        } else if (error === "timeout" || error === "unavailable" || error === "unsupported") {
+                          trackLocation("gps_unavailable", { surface: "orcamento_page", label: error });
+                          setGeoNotice("GPS indisponível — usando localização aproximada por rede.");
+                        }
+                      }
                       const loc = gps || (await detectByIP());
                       if (!loc?.city) {
-                        toast.error("Não consegui detectar sua localização. Selecione manualmente.");
+                        toast.error("Não consegui detectar sua localização. Selecione cidade e bairro abaixo.");
                         return;
                       }
                       const matched = CITIES.find(
@@ -321,6 +426,15 @@ const OrcamentoQuiz = () => {
                         .slice(0, 6)
                         .map((b) => b.bairro);
                       setBairroSuggestions(sugs);
+                      if (gps) {
+                        trackLocation("gps_accepted", { surface: "orcamento_page", city: matched || loc.city, neighborhood: loc.neighborhood });
+                      } else {
+                        trackLocation("ip_used", { surface: "orcamento_page", city: matched || loc.city });
+                      }
+                      // Foca o bairro se ainda estiver vazio
+                      if (!loc.neighborhood) {
+                        setTimeout(() => bairroInputRef.current?.focus(), 100);
+                      }
                       toast.success(
                         `Localização: ${matched || loc.city}${loc.neighborhood ? " — " + loc.neighborhood : ""}`,
                       );
@@ -338,9 +452,13 @@ const OrcamentoQuiz = () => {
                 <p className="text-[11px] text-muted-foreground -mt-2">
                   Sem GPS? Sem problema — escolha a cidade e o bairro manualmente que o orçamento segue normal.
                 </p>
+                <div aria-live="polite" className="sr-only">{geoNotice}</div>
+                {geoNotice && (
+                  <p className="text-[11px] text-muted-foreground -mt-3">{geoNotice}</p>
+                )}
                 <div className="space-y-1">
                   <Label>Cidade</Label>
-                  <Select value={city} onValueChange={(v) => { setCity(v); setAddressConfirmed(false); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
+                  <Select value={city} onValueChange={(v) => { setCity(v); setCityTouched(true); setAddressConfirmed(false); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent className="bg-background z-50">
                       {CITIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
@@ -350,9 +468,10 @@ const OrcamentoQuiz = () => {
                 <div className="space-y-1">
                   <Label>Bairro (opcional)</Label>
                   <Input
+                    ref={bairroInputRef}
                     list="orc-bairros-history"
                     value={bairro}
-                    onChange={(e) => { setBairro(e.target.value); setAddressConfirmed(false); }}
+                    onChange={(e) => { setBairro(e.target.value); setBairroTouched(true); setAddressConfirmed(false); }}
                     maxLength={80}
                     placeholder="Ex.: Batel, Afonso Pena, Centro…"
                   />
@@ -361,13 +480,34 @@ const OrcamentoQuiz = () => {
                       <option key={b} value={b} />
                     ))}
                   </datalist>
+                  {crossCitySuggestion && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCity(crossCitySuggestion.city);
+                        setBairro(crossCitySuggestion.bairro);
+                        setCityTouched(true);
+                        setBairroTouched(true);
+                        setAddressConfirmed(false);
+                        trackLocation("manual_corrected", {
+                          surface: "orcamento_page",
+                          city: crossCitySuggestion.city,
+                          neighborhood: crossCitySuggestion.bairro,
+                          label: "cross_city_suggestion",
+                        });
+                      }}
+                      className="text-[11px] rounded-full px-2.5 py-1 border border-amber-500/60 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 hover:border-amber-600 mt-1.5"
+                    >
+                      Esse bairro fica em <strong>{crossCitySuggestion.city}</strong> — trocar?
+                    </button>
+                  )}
                   {bairroSuggestions.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 pt-1.5">
                        {bairroSuggestions.map((b) => (
                         <button
                           key={b}
                           type="button"
-                          onClick={() => { setBairro(b); setAddressConfirmed(false); }}
+                          onClick={() => { setBairro(b); setBairroTouched(true); setAddressConfirmed(false); }}
                           className={`text-[11px] rounded-full px-2.5 py-1 border transition-colors ${
                             bairro === b
                               ? "bg-primary text-primary-foreground border-primary"
