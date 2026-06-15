@@ -27,8 +27,9 @@ export type GeoErrorCode = "denied" | "unavailable" | "timeout" | "unsupported" 
 export const getGeoPermissionState = async (): Promise<PermissionState | null> => {
   try {
     if (typeof navigator === "undefined" || !("permissions" in navigator)) return null;
-    // @ts-expect-error — TS lib pode não tipar "geolocation" em todos os browsers
-    const status: PermissionStatus = await navigator.permissions.query({ name: "geolocation" });
+    const status: PermissionStatus = await navigator.permissions.query({
+      name: "geolocation" as PermissionName,
+    });
     return status?.state ?? null;
   } catch {
     return null;
