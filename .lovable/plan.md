@@ -1,100 +1,72 @@
-# Plano agressivo de SEO orgânico — Mestre dos Serviços
+# Plano — Melhorias no GPS + Fallback do OrçamentoQuiz
 
-Objetivo: disputar a 1ª posição no Google em Curitiba e RM (e expandir a capitais) para os termos que GBA, Fortaleza Serviços, Marido de Aluguel SP, Habitissimo, GetNinjas e Triider dominam hoje. Plano em 5 frentes paralelas, com prioridade do que mais move ranking primeiro.
+Base atual já implementada: GPS → IP → manual + datalist. Este plano adiciona **resiliência, silêncio e memória** sem quebrar o fluxo existente.
 
-## 1. Auditoria competitiva (base de tudo)
+---
 
-Análise via Semrush dos concorrentes top:
+## a. Detecção silenciosa de permissão de geolocalização
 
-- gba.com.br, fortaleza-servicos.com.br, maridodealuguel.com (SP), habitissimo.com.br, getninjas.com.br, triider.com.br, ondeconsertar.com.br
-- Extrair: top 25 keywords orgânicas, top pages, gaps de keywords vs nosso domínio, padrão de title/H1, profundidade de conteúdo, schema usado.
-- Saída: planilha de **gap keywords** (o que eles rankeiam e nós não) priorizada por volume × dificuldade × intenção comercial.
+- Usar `navigator.permissions.query({ name: "geolocation" })` para saber, **antes** de pedir o GPS, se está `granted`, `prompt` ou `denied`.
+- Se `denied`: pular GPS direto para IP, sem toast vermelho (apenas info discreta: "Usando localização aproximada por rede").
+- Se `granted`: chamar GPS sem mostrar spinner longo.
+- Se `prompt`: comportamento atual (clique do usuário dispara).
 
-## 2. Enriquecimento de conteúdo (todas as páginas)
+## b. Auto-preenchimento invisível por IP ao entrar no Step 1
 
-Padrão obrigatório para cada página de serviço, cidade, bairro e categoria:
+- Quando o usuário avançar para o passo "Onde será o atendimento?", disparar `detectByIP()` em background (sem toast, sem spinner bloqueante).
+- Se a cidade detectada bater com `CITIES`, pré-selecionar **sem sobrescrever** se o usuário já tocou no campo (flag `cityTouched`).
+- Sugestões de bairro (`BAIRROS_TOP` da cidade) já ficam visíveis no `datalist`.
 
-```text
-[H1 com keyword principal + cidade]
-[Intro 250–400 palavras: contexto local, dor, prova de autoridade]
-[Bloco de preços "a partir de R$ 99,99" + tabela]
-[Como funciona — 4 passos com schema HowTo]
-[O que está incluso / não incluso]
-[Bairros atendidos — links internos crawláveis]
-[Casos reais / depoimentos com bairro + serviço (E-E-A-T)]
-[FAQ 8–12 perguntas com schema FAQPage]
-[CTA WhatsApp + Quiz + Orçamento]
-[Cross-link para serviços relacionados e cidades vizinhas]
-[Schema: LocalBusiness + Service + BreadcrumbList + FAQPage + AggregateRating]
-```
+## c. Timeout + retry inteligente do GPS
 
-Páginas a enriquecer (55 rotas hoje):
+- Adicionar `timeout: 8000` e `maximumAge: 60000` em `getCurrentPosition` (revisar `detectByGPS`).
+- Em caso de `TIMEOUT` ou `POSITION_UNAVAILABLE`, **cair silenciosamente** para IP em vez de mostrar erro.
+- Apenas `PERMISSION_DENIED` mostra mensagem amigável ("Sem problema — selecione cidade e bairro abaixo").
 
-- **Serviços-pilar**: Marido de Aluguel, Elétrica, Hidráulica, Pintura, Drywall, Ar-condicionado, Fechaduras, Montagem de móveis, Assistência técnica, Eletrodomésticos, CFTV, Alarmes, Interfonia, Pasta térmica.
-- **Cidades**: Curitiba, SJP, Pinhais, Colombo, Araucária, Campo Largo, Piraquara + 27 capitais (CapitalPage).
-- **Bairros**: usar `bairroServicos.ts` para gerar página única por bairro × serviço (silo local).
-- **Marca × cidade**: `BrandCityPageTemplate` para "assistência [marca] em [cidade]".
+## d. Memória da última localização confirmada
 
-## 3. Arquitetura de silo local (escala massiva de URLs)
+- Estender `src/lib/addressHistory.ts` com `getLastConfirmedAddress()` / `setLastConfirmedAddress({city, bairro})`.
+- Ao montar o Step 1, se houver último endereço confirmado **e** nenhum valor detectado ainda, pré-preencher cidade + bairro.
+- Gravar quando o usuário clica em "Confirmar endereço" (`addressConfirmed = true`).
 
-```text
-/                              → home, hub nacional
-/[cidade]                      → hub da cidade (já existe)
-/[cidade]/[servico]            → NOVO: serviço × cidade
-/[cidade]/[servico]/[bairro]   → NOVO: serviço × cidade × bairro
-/servicos/[servico]            → pilar nacional do serviço
-/tecnicos/[categoria]/[bairro] → já existe, padronizar
-/marca/[marca]/[cidade]        → já existe
-```
+## e. Validação cruzada cidade × bairro
 
-Cada nível faz link para o nível acima e abaixo + 3 vizinhos (breadcrumb + sidebar de bairros). Estimativa: 7 cidades × 14 serviços × ~15 bairros relevantes = ~1.500 URLs de cauda longa, todas com conteúdo único gerado a partir de templates + dados locais (não duplicado).
+- Quando o usuário digita um bairro, verificar via `bairroMatch.ts` se ele pertence à cidade selecionada.
+- Se pertencer a outra cidade do atendimento, sugerir trocar: chip discreto "Esse bairro fica em **São José dos Pinhais** — trocar?".
+- Sem bloquear envio; apenas sugestão (CDC-friendly).
 
-## 4. SEO técnico
+## f. Telemetria do funil GPS (alimenta painel Quiz vs Modal)
 
-- **Sitemap dinâmico** em `scripts/generate-sitemap.ts` cobrindo todas as rotas dinâmicas (cidade, bairro, marca, capital, blog).
-- **Canonical** auto-referencial por rota via `react-helmet-async`.
-- **Schema.org** em todas as páginas: `LocalBusiness` com `areaServed` por cidade, `Service` com `priceRange`, `FAQPage`, `BreadcrumbList`, `Review`/`AggregateRating` (a partir dos depoimentos), `HowTo` no "como funciona".
-- **Core Web Vitals**: lazy-load imagens, preconnect ao Supabase, `font-display: swap`, code-split das páginas pesadas (já parcial).
-- **Internal linking**: componente `RelatedHubsSection` em todas as páginas + footer com top 20 cidades/bairros.
-- **robots.txt** liberando tudo exceto `/admin`, `/auth`, `/social-debug`.
-- Verificação Google Search Console + envio do sitemap.
+- Disparar `track()` com eventos:
+  - `quiz_geo_attempt` (clicou em "Usar minha localização")
+  - `quiz_geo_success` (com `source: "gps" | "ip"`)
+  - `quiz_geo_denied` / `quiz_geo_timeout` / `quiz_geo_unavailable`
+  - `quiz_address_confirmed` (já existe? validar)
+- Permite medir no `/admin/quiz-vs-modal` a taxa real de sucesso do GPS vs IP vs manual.
 
-## 5. Conteúdo editorial (Blog) — ataque a long-tail
+## g. Acessibilidade e UX final
 
-Pauta inicial de 30 artigos baseada nas perguntas que aparecem no "People also ask" dos concorrentes:
+- `aria-live="polite"` no bloco de feedback de localização (toast + texto inline).
+- Botão "Usar minha localização" com `aria-busy={geoLoading}`.
+- Foco automático no campo "Bairro" quando GPS/IP preenchem a cidade mas não o bairro.
 
-- "Quanto custa trocar uma fechadura em Curitiba em 2026"
-- "Como saber se preciso trocar disjuntor ou só resetar"
-- "Vazamento na parede: como identificar sem quebrar tudo"
-- "Ar-condicionado pingando água: 7 causas e quando chamar técnico"
-- "Drywall vs alvenaria: prós, contras e preço por m² em Curitiba"
-- "Montagem de cozinha planejada: o que o montador precisa receber pronto"
-- ... (lista completa gerada após Semrush)
+---
 
-Cada artigo: 1.200–1.800 palavras, schema `Article`, autor real, imagem original, CTA contextual para o serviço relacionado, links internos para bairro + serviço.
+## Arquivos previstos
 
-## Roadmap de execução (ordem que eu sigo se aprovar)
+- `src/lib/userLocation.ts` — timeout/retry, classificação de erro GPS
+- `src/lib/addressHistory.ts` — `getLastConfirmedAddress` / `setLastConfirmedAddress`
+- `src/lib/bairroMatch.ts` — helper de cidade × bairro (provavelmente já existe; só consumir)
+- `src/pages/OrcamentoQuiz.tsx` — orquestração silenciosa (a, b, d, e, f, g)
+- `src/lib/track.ts` — confirmar eventos (sem schema novo)
 
-1. **Sprint 1 — Base técnica** (1 etapa)
-  - Sitemap dinâmico completo + robots + canonicals em todas as rotas
-  - Schema LocalBusiness/Service/FAQ em todos os templates
-  - Auditoria Semrush dos 7 concorrentes → planilha de gaps
-2. **Sprint 2 — Enriquecimento dos pilares** (1 etapa)
-  - Reescrever as 14 páginas-pilar de serviço com o padrão da seção 2
-  - Adicionar HowTo, AggregateRating, "incluso/não incluso", tabela de preços
-3. **Sprint 3 — Silo cidade × serviço** (1 etapa)
-  - Criar rota `/[cidade]/[servico]` com template enriquecido por dados locais
-  - Gerar conteúdo único por combinação (intro local + FAQ local + bairros)
-4. **Sprint 4 — Silo bairro** (1 etapa)
-  - Rota `/[cidade]/[servico]/[bairro]` cobrindo top bairros por cidade
-  - Cross-links e breadcrumbs
-5. **Sprint 5 — Blog editorial** (contínuo)
-  - Primeiros 10 artigos de maior volume
-  - Fluxo de publicação semanal
+## Garantias de não-regressão
 
-## Perguntas antes de começar
+- Nenhum campo obrigatório novo.
+- Fluxo manual continua idêntico (Select cidade + Input bairro com datalist).
+- Sem novas dependências.
+- Sem mudanças em rotas, sitemap, schemas JSON-LD ou Supabase.
 
-1. **Escopo geográfico inicial**: foco só em Curitiba+RM (mais profundo) ou já abrir as 27 capitais com conteúdo enxuto desde o sprint 1?  Foca em Curitiba, em seguida prepare um plano pra Já pode abrir pra 27 capitais. Com conteúdos extremamente ricos 
-2. **Geração de conteúdo dos silos**: posso usar Lovable AI (Gemini 2.5 Pro) para gerar as ~1.500 variações únicas a partir de templates + dados locais, ou prefere conteúdo 100% escrito à mão (mais lento, menos URLs)? Pode gerar as 1500 variações únicas ricos Apartir do template.
-3. **Search Console**: tenho permissão para verificar o domínio [www.mestredosservicos.com.br](http://www.mestredosservicos.com.br) via meta-tag e enviar o sitemap automaticamente? Já foi verificado!  Mas qualquer coisa vejo isso depois.
-4. **Blog**: começo já no Sprint 1 em paralelo, ou só depois dos pilares? 1 por 1. Pra ser bem feito. 
+---
+
+Posso seguir com **a → g** em ordem, ou prefere priorizar um subconjunto (ex.: só **a, b, c, d** que dão maior ganho com menor risco)?
