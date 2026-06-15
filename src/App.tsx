@@ -13,6 +13,7 @@ import AlarmesPage from "./pages/AlarmesPage";
 
 // Pages
 import Index from "./pages/Index";
+import TriagemPreview from "./pages/TriagemPreview";
 import Servicos from "./pages/Servicos";
 import Eletrica from "./pages/Eletrica";
 import Hidraulica from "./pages/Hidraulica";
@@ -333,6 +334,7 @@ const App = () => (
           <GlobalLocationPrompt />
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/triagem-preview" element={<TriagemPreview />} />
             <Route path="/servicos" element={<Servicos />} />
             <Route path="/eletrica" element={<Eletrica />} />
             <Route path="/hidraulica" element={<Hidraulica />} />
