@@ -8,6 +8,7 @@
 
 const KEY = "mds:addressHistory:v1";
 const MAX = 8;
+const LAST_KEY = "mds:lastConfirmedAddress:v1";
 
 export type AddressEntry = {
   city?: string;
@@ -102,4 +103,38 @@ export function saveAddressEntry(entry: Omit<AddressEntry, "updatedAt">) {
 export function clearAddressHistory() {
   if (typeof window === "undefined") return;
   try { window.localStorage.removeItem(KEY); } catch { /* noop */ }
+}
+
+/**
+ * Última cidade/bairro confirmados pelo usuário (checkbox "endereço correto").
+ * Usado para pré-preencher o quiz numa visita futura, mesmo se o GPS/IP falharem.
+ */
+export type LastConfirmedAddress = {
+  city?: string;
+  neighborhood?: string;
+  updatedAt: number;
+};
+
+export function getLastConfirmedAddress(): LastConfirmedAddress | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(LAST_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (!obj || typeof obj !== "object") return null;
+    return obj as LastConfirmedAddress;
+  } catch {
+    return null;
+  }
+}
+
+export function setLastConfirmedAddress(v: Omit<LastConfirmedAddress, "updatedAt">) {
+  if (typeof window === "undefined") return;
+  const clean: LastConfirmedAddress = {
+    city: v.city?.trim() || undefined,
+    neighborhood: v.neighborhood?.trim() || undefined,
+    updatedAt: Date.now(),
+  };
+  if (!clean.city && !clean.neighborhood) return;
+  try { window.localStorage.setItem(LAST_KEY, JSON.stringify(clean)); } catch { /* noop */ }
 }

@@ -18,6 +18,23 @@ const REVERSE_CACHE_MAX = 30;
 
 type ReverseGeocodeResult = { city: string; neighborhood?: string };
 
+export type GeoErrorCode = "denied" | "unavailable" | "timeout" | "unsupported" | "other";
+
+/**
+ * Consulta silenciosa do estado da permissão de geolocalização, sem disparar prompt.
+ * Retorna null quando a Permissions API não está disponível (alguns navegadores).
+ */
+export const getGeoPermissionState = async (): Promise<PermissionState | null> => {
+  try {
+    if (typeof navigator === "undefined" || !("permissions" in navigator)) return null;
+    // @ts-expect-error — TS lib pode não tipar "geolocation" em todos os browsers
+    const status: PermissionStatus = await navigator.permissions.query({ name: "geolocation" });
+    return status?.state ?? null;
+  } catch {
+    return null;
+  }
+};
+
 /**
  * Cache local de reverse-geocode para evitar refazer chamadas ao Nominatim
  * quando o usuário volta atrás, troca a cidade ou reabre o quiz.
@@ -163,9 +180,17 @@ export const detectByIP = async (): Promise<UserLocation | null> => {
 
 // GPS + reverse geocode via OpenStreetMap (Nominatim). Returns city + neighborhood when available.
 export const detectByGPS = (): Promise<UserLocation | null> =>
+  detectByGPSDetailed().then((r) => r.loc);
+
+/**
+ * Versão detalhada do detectByGPS — devolve também o motivo da falha
+ * (`denied`, `timeout`, `unavailable`, `unsupported`) para que a UI
+ * possa decidir entre cair silenciosamente para IP ou mostrar mensagem.
+ */
+export const detectByGPSDetailed = (): Promise<{ loc: UserLocation | null; error?: GeoErrorCode }> =>
   new Promise((resolve) => {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
-      resolve(null);
+      resolve({ loc: null, error: "unsupported" });
       return;
     }
     navigator.geolocation.getCurrentPosition(
@@ -175,39 +200,45 @@ export const detectByGPS = (): Promise<UserLocation | null> =>
           // Cache hit?
           const cached = getCachedReverseGeocode(latitude, longitude);
           if (cached) {
-            return resolve(
-              setUserLocation({
+            return resolve({
+              loc: setUserLocation({
                 city: cached.city || "",
                 neighborhood: cached.neighborhood,
                 provider: "nominatim-cache",
                 source: "gps",
               }),
-            );
+            });
           }
           const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}&accept-language=pt-BR&zoom=16`;
           const res = await fetch(url, { headers: { Accept: "application/json" } });
-          if (!res.ok) return resolve(null);
+          if (!res.ok) return resolve({ loc: null, error: "other" });
           const data = await res.json();
           const a = data?.address || {};
           const city =
             a.city || a.town || a.village || a.municipality || a.county || "";
           const neighborhood =
             a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
-          if (!city && !neighborhood) return resolve(null);
+          if (!city && !neighborhood) return resolve({ loc: null, error: "other" });
           setCachedReverseGeocode(latitude, longitude, { city, neighborhood: neighborhood || undefined });
-          resolve(
-            setUserLocation({
+          resolve({
+            loc: setUserLocation({
               city: city || "",
               neighborhood: neighborhood || undefined,
               provider: "nominatim",
               source: "gps",
-            })
-          );
+            }),
+          });
         } catch {
-          resolve(null);
+          resolve({ loc: null, error: "other" });
         }
       },
-      () => resolve(null),
-      { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+      (err) => {
+        const code =
+          err?.code === 1 ? "denied" :
+          err?.code === 2 ? "unavailable" :
+          err?.code === 3 ? "timeout" : "other";
+        resolve({ loc: null, error: code });
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
     );
   });
