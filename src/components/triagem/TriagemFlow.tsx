@@ -11,6 +11,9 @@ import {
   ArrowLeft,
   XCircle,
   Sparkles,
+  Upload,
+  Trash2,
+  RotateCcw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +24,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { trackClick, trackWhatsApp } from "@/lib/track";
+import {
+  clearTriagemDraft,
+  inferPrazo,
+  loadTriagemDraft,
+  saveTriagemDraft,
+  type TriagemMedia,
+  type TriagemStep,
+} from "@/lib/triagemDraft";
 
 /**
  * Fluxo de triagem premium:
@@ -33,8 +44,21 @@ import { trackClick, trackWhatsApp } from "@/lib/track";
 
 const WHATSAPP_NUMBER = "5541997452053";
 const TERMS_VERSION = "triage-v1";
+const MAX_MEDIA = 4;
+const MAX_MEDIA_BYTES = 50 * 1024 * 1024;
+const ALLOWED_MEDIA = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/heic",
+  "image/heif",
+  "video/mp4",
+  "video/quicktime",
+  "video/webm",
+  "video/3gpp",
+];
 
-type Step = "gate" | "abandono" | "upload" | "aceite" | "enviando" | "ok";
+type Step = TriagemStep;
 
 const triageSchema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome").max(120),
@@ -91,18 +115,18 @@ const StepShell = ({
 
 export const TriagemFlow = () => {
   const { toast } = useToast();
-  const [step, setStep] = useState<Step>("gate");
+  const initial = useMemo(() => loadTriagemDraft(), []);
+  const [step, setStep] = useState<Step>(initial.step);
   const [submitting, setSubmitting] = useState(false);
-  const [form, setForm] = useState({
-    nome: "",
-    telefone: "",
-    equipamento: "",
-    defeito: "",
-  });
-  const [accept1, setAccept1] = useState(false);
-  const [accept2, setAccept2] = useState(false);
-  const [accept3, setAccept3] = useState(false);
+  const [form, setForm] = useState(initial.form);
+  const [accept1, setAccept1] = useState(initial.accept1);
+  const [accept2, setAccept2] = useState(initial.accept2);
+  const [accept3, setAccept3] = useState(initial.accept3);
+  const [media, setMedia] = useState<TriagemMedia[]>(initial.media);
+  const [uploading, setUploading] = useState(false);
+  const [resumed, setResumed] = useState(initial.updatedAt > 0 && initial.step !== "gate");
   const topRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const allAccepted = accept1 && accept2 && accept3;
 
@@ -117,6 +141,25 @@ export const TriagemFlow = () => {
     });
   }, [step]);
 
+  // Persistência do rascunho (debounce simples).
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      saveTriagemDraft({ step, form, accept1, accept2, accept3, media });
+    }, 250);
+    return () => window.clearTimeout(t);
+  }, [step, form, accept1, accept2, accept3, media]);
+
+  const restart = () => {
+    clearTriagemDraft();
+    setStep("gate");
+    setForm({ nome: "", telefone: "", equipamento: "", defeito: "" });
+    setAccept1(false);
+    setAccept2(false);
+    setAccept3(false);
+    setMedia([]);
+    setResumed(false);
+  };
+
   const handleAbandono = () => {
     trackClick({
       event: "triagem_exit",
@@ -125,6 +168,69 @@ export const TriagemFlow = () => {
     });
     setStep("abandono");
   };
+
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const pending = Array.from(files);
+    if (media.length + pending.length > MAX_MEDIA) {
+      toast({
+        title: `Máximo de ${MAX_MEDIA} arquivos`,
+        description: "Remova algum arquivo antes de enviar outro.",
+        variant: "destructive",
+      });
+      return;
+    }
+    setUploading(true);
+    try {
+      for (const file of pending) {
+        if (!ALLOWED_MEDIA.includes(file.type)) {
+          toast({
+            title: "Formato não suportado",
+            description: `"${file.name}" — envie vídeo (MP4/MOV/WebM) ou imagem (JPG/PNG/WebP/HEIC).`,
+            variant: "destructive",
+          });
+          continue;
+        }
+        if (file.size > MAX_MEDIA_BYTES) {
+          toast({
+            title: "Arquivo muito grande",
+            description: `"${file.name}" excede 50 MB. Reduza o vídeo e tente novamente.`,
+            variant: "destructive",
+          });
+          continue;
+        }
+        const fd = new FormData();
+        fd.append("file", file);
+        const { data, error } = await supabase.functions.invoke("quiz-upload", {
+          body: fd,
+        });
+        if (error || !data?.url) {
+          toast({
+            title: "Falha no upload",
+            description: error?.message ?? "Tente novamente em instantes.",
+            variant: "destructive",
+          });
+          continue;
+        }
+        setMedia((m) => [
+          ...m,
+          {
+            url: data.url as string,
+            path: data.path as string | undefined,
+            name: file.name,
+            size: file.size,
+            type: file.type,
+          },
+        ]);
+      }
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
+
+  const removeMedia = (url: string) =>
+    setMedia((m) => m.filter((x) => x.url !== url));
 
   const handleSubmit = async () => {
     const parsed = triageSchema.safeParse(form);
@@ -146,12 +252,20 @@ export const TriagemFlow = () => {
     setSubmitting(true);
     setStep("enviando");
     try {
-      const { error } = await supabase.from("terms_acceptance").insert({
-        nome: parsed.data.nome,
-        telefone: parsed.data.telefone,
-        servico: `[TRIAGEM] ${parsed.data.equipamento} — ${parsed.data.defeito.slice(0, 200)}`,
-        terms_version: TERMS_VERSION,
-      });
+      const { data: inserted, error } = await supabase
+        .from("terms_acceptance")
+        .insert({
+          nome: parsed.data.nome,
+          telefone: parsed.data.telefone,
+          servico: `[TRIAGEM] ${parsed.data.equipamento} — ${parsed.data.defeito.slice(0, 200)}`,
+          equipamento: parsed.data.equipamento,
+          defeito: parsed.data.defeito,
+          step_reached: "ok",
+          media_urls: media.map((m) => m.url),
+          terms_version: TERMS_VERSION,
+        } as never)
+        .select("id")
+        .single();
       if (error) throw error;
 
       trackClick({
@@ -162,6 +276,10 @@ export const TriagemFlow = () => {
       });
 
       // Monta mensagem WhatsApp
+      const prazo = inferPrazo(parsed.data.equipamento);
+      const mediaBlock = media.length
+        ? ["", "*Mídia anexada:*", ...media.map((m, i) => `${i + 1}. ${m.url}`)]
+        : ["", "*Mídia:* enviarei o vídeo na sequência desta conversa."];
       const msg = [
         "*Solicitação de Triagem Premium — Mestre dos Serviços*",
         "",
@@ -169,6 +287,8 @@ export const TriagemFlow = () => {
         `*Telefone:* ${parsed.data.telefone}`,
         `*Equipamento:* ${parsed.data.equipamento}`,
         `*Defeito relatado:* ${parsed.data.defeito}`,
+        `*Prazo previsto:* ${prazo}`,
+        ...mediaBlock,
         "",
         "*Termos aceitos (v" + TERMS_VERSION + "):*",
         "✅ Taxa R$ 90 (bancada) ou R$ 99,99 (visita técnica em até 30 min)",
@@ -185,6 +305,15 @@ export const TriagemFlow = () => {
         label: "triagem_complete",
       });
       setStep("ok");
+      // Marca envio do WhatsApp (best-effort) e limpa rascunho.
+      if (inserted?.id) {
+        supabase
+          .from("terms_acceptance")
+          .update({ whatsapp_sent_at: new Date().toISOString() } as never)
+          .eq("id", inserted.id)
+          .then(() => undefined);
+      }
+      clearTriagemDraft();
       // Pequeno delay para o usuário ver a confirmação
       setTimeout(() => {
         window.open(url, "_blank", "noopener,noreferrer");
@@ -221,6 +350,23 @@ export const TriagemFlow = () => {
 
   return (
     <div ref={topRef} className="w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      {resumed && step !== "gate" && step !== "ok" && (
+        <div
+          role="status"
+          className="mb-4 flex items-start gap-3 rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm"
+        >
+          <RotateCcw className="h-4 w-4 text-primary mt-0.5" />
+          <div className="flex-1">
+            <p className="font-medium text-foreground">Retomamos seu progresso</p>
+            <p className="text-muted-foreground">
+              Continue de onde parou ou recomece do zero.
+            </p>
+          </div>
+          <Button size="sm" variant="ghost" onClick={restart}>
+            Recomeçar
+          </Button>
+        </div>
+      )}
       <Card className="overflow-hidden border-border/60 shadow-xl shadow-primary/5">
         <CardContent className="p-5 sm:p-8">
           {step === "gate" && (
@@ -360,12 +506,73 @@ export const TriagemFlow = () => {
                   ))}
                 </ul>
 
+                <div className="space-y-3">
+                  <div className="rounded-xl border border-dashed border-border bg-muted/30 p-4">
+                    <label
+                      htmlFor="triagem-media"
+                      className="flex flex-col items-center justify-center gap-2 cursor-pointer text-center py-4"
+                    >
+                      <Upload className="h-6 w-6 text-primary" aria-hidden="true" />
+                      <span className="text-sm font-semibold text-foreground">
+                        {uploading ? "Enviando..." : "Anexar vídeo ou foto (opcional)"}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        MP4, MOV, WebM ou JPG/PNG/HEIC — até 50 MB, máximo {MAX_MEDIA} arquivos
+                      </span>
+                      <input
+                        id="triagem-media"
+                        ref={fileRef}
+                        type="file"
+                        accept="video/*,image/*"
+                        multiple
+                        className="sr-only"
+                        disabled={uploading || media.length >= MAX_MEDIA}
+                        onChange={(e) => handleFiles(e.target.files)}
+                      />
+                    </label>
+                  </div>
+                  {media.length > 0 && (
+                    <ul className="space-y-2" aria-label="Mídias anexadas">
+                      {media.map((m) => (
+                        <li
+                          key={m.url}
+                          className="flex items-center gap-3 rounded-lg border border-border bg-background p-2.5"
+                        >
+                          {m.type.startsWith("video") ? (
+                            <Video className="h-4 w-4 text-primary" aria-hidden="true" />
+                          ) : (
+                            <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <p className="truncate text-sm font-medium text-foreground">
+                              {m.name}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {(m.size / 1024 / 1024).toFixed(2)} MB
+                            </p>
+                          </div>
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            aria-label={`Remover ${m.name}`}
+                            onClick={() => removeMedia(m.url)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <Button
                     variant="outline"
                     size="lg"
                     className="sm:w-auto"
                     onClick={() => setStep("gate")}
+                    disabled={uploading}
                   >
                     <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
                   </Button>
@@ -373,8 +580,9 @@ export const TriagemFlow = () => {
                     size="lg"
                     className="flex-1 h-14 text-base font-semibold"
                     onClick={() => setStep("aceite")}
+                    disabled={uploading}
                   >
-                    Já vou gravar — continuar
+                    {media.length > 0 ? "Continuar" : "Já vou gravar — continuar"}
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </div>

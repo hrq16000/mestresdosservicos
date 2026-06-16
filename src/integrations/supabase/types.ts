@@ -634,33 +634,48 @@ export type Database = {
       terms_acceptance: {
         Row: {
           accepted_at: string
+          defeito: string | null
           email: string | null
+          equipamento: string | null
           id: string
           ip_address: string | null
+          media_urls: Json
           nome: string
           servico: string | null
+          step_reached: string | null
           telefone: string
           terms_version: string
+          whatsapp_sent_at: string | null
         }
         Insert: {
           accepted_at?: string
+          defeito?: string | null
           email?: string | null
+          equipamento?: string | null
           id?: string
           ip_address?: string | null
+          media_urls?: Json
           nome: string
           servico?: string | null
+          step_reached?: string | null
           telefone: string
           terms_version?: string
+          whatsapp_sent_at?: string | null
         }
         Update: {
           accepted_at?: string
+          defeito?: string | null
           email?: string | null
+          equipamento?: string | null
           id?: string
           ip_address?: string | null
+          media_urls?: Json
           nome?: string
           servico?: string | null
+          step_reached?: string | null
           telefone?: string
           terms_version?: string
+          whatsapp_sent_at?: string | null
         }
         Relationships: []
       }
