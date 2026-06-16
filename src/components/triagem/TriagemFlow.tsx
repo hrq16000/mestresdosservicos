@@ -506,12 +506,73 @@ export const TriagemFlow = () => {
                   ))}
                 </ul>
 
+                <div className="space-y-3">
+                  <div className="rounded-xl border border-dashed border-border bg-muted/30 p-4">
+                    <label
+                      htmlFor="triagem-media"
+                      className="flex flex-col items-center justify-center gap-2 cursor-pointer text-center py-4"
+                    >
+                      <Upload className="h-6 w-6 text-primary" aria-hidden="true" />
+                      <span className="text-sm font-semibold text-foreground">
+                        {uploading ? "Enviando..." : "Anexar vídeo ou foto (opcional)"}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        MP4, MOV, WebM ou JPG/PNG/HEIC — até 50 MB, máximo {MAX_MEDIA} arquivos
+                      </span>
+                      <input
+                        id="triagem-media"
+                        ref={fileRef}
+                        type="file"
+                        accept="video/*,image/*"
+                        multiple
+                        className="sr-only"
+                        disabled={uploading || media.length >= MAX_MEDIA}
+                        onChange={(e) => handleFiles(e.target.files)}
+                      />
+                    </label>
+                  </div>
+                  {media.length > 0 && (
+                    <ul className="space-y-2" aria-label="Mídias anexadas">
+                      {media.map((m) => (
+                        <li
+                          key={m.url}
+                          className="flex items-center gap-3 rounded-lg border border-border bg-background p-2.5"
+                        >
+                          {m.type.startsWith("video") ? (
+                            <Video className="h-4 w-4 text-primary" aria-hidden="true" />
+                          ) : (
+                            <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <p className="truncate text-sm font-medium text-foreground">
+                              {m.name}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {(m.size / 1024 / 1024).toFixed(2)} MB
+                            </p>
+                          </div>
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            aria-label={`Remover ${m.name}`}
+                            onClick={() => removeMedia(m.url)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <Button
                     variant="outline"
                     size="lg"
                     className="sm:w-auto"
                     onClick={() => setStep("gate")}
+                    disabled={uploading}
                   >
                     <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
                   </Button>
@@ -519,8 +580,9 @@ export const TriagemFlow = () => {
                     size="lg"
                     className="flex-1 h-14 text-base font-semibold"
                     onClick={() => setStep("aceite")}
+                    disabled={uploading}
                   >
-                    Já vou gravar — continuar
+                    {media.length > 0 ? "Continuar" : "Já vou gravar — continuar"}
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </div>
