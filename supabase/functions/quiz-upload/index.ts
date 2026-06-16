@@ -6,8 +6,11 @@ const corsHeaders = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
-const ALLOWED = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif']
-const MAX_BYTES = 10 * 1024 * 1024 // 10MB
+const ALLOWED = [
+  'image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif',
+  'video/mp4', 'video/quicktime', 'video/webm', 'video/x-matroska', 'video/3gpp',
+]
+const MAX_BYTES = 50 * 1024 * 1024 // 50MB (acomoda vídeos curtos da triagem)
 const SIGNED_URL_TTL = 60 * 60 * 24 * 7 // 7 days
 
 Deno.serve(async (req) => {
