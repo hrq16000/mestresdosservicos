@@ -310,6 +310,9 @@ const AdminPanel = () => {
                 <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/depoimentos"><Star className="h-4 w-4" /> Depoimentos</a>
                 </Button>
+                <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a href="/admin/triagem"><FileText className="h-4 w-4" /> Triagens Premium</a>
+                </Button>
                 <Button variant="outline" size="sm" onClick={() => setSpecOpen(true)} className="gap-2" title="Pré-visualizar e baixar spec do projeto em Markdown">
                   <Download className="h-4 w-4" /> Exportar Spec (.md)
                 </Button>
