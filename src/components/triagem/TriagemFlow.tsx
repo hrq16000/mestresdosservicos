@@ -710,54 +710,50 @@ export const TriagemFlow = () => {
           )}
 
           {(step === "aceite" || step === "enviando") && (
-            <StepShell step={3} total={totalSteps} eyebrow="Confirmação final">
+            <StepShell step={stepIndex} total={totalSteps} eyebrow="Confirmação final">
               <div className="space-y-5">
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
-                  Confirme seus dados e os termos
+                  Revise e confirme os termos
                 </h2>
 
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="nome">Nome completo</Label>
-                    <Input
-                      id="nome"
-                      autoComplete="name"
-                      value={form.nome}
-                      onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
-                      placeholder="Como podemos te chamar"
-                    />
+                <div className="rounded-xl border border-border/60 bg-muted/30 p-4 space-y-2 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                      Resumo da solicitação
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setStep("dados")}
+                      className="text-xs font-semibold text-primary underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      aria-label="Editar dados da solicitação"
+                    >
+                      Editar dados
+                    </button>
                   </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="telefone">WhatsApp</Label>
-                    <Input
-                      id="telefone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      value={form.telefone}
-                      onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
-                      placeholder="(41) 9 9999-9999"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="equip">Equipamento</Label>
-                  <Input
-                    id="equip"
-                    value={form.equipamento}
-                    onChange={(e) => setForm((f) => ({ ...f, equipamento: e.target.value }))}
-                    placeholder="Ex.: TV Samsung 55'' QN90A"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="defeito">Descrição do defeito (apenas texto)</Label>
-                  <Textarea
-                    id="defeito"
-                    rows={4}
-                    value={form.defeito}
-                    onChange={(e) => setForm((f) => ({ ...f, defeito: e.target.value }))}
-                    placeholder="Descreva quando começou, o que acontece e se já tentou algo."
-                  />
+                  <dl className="grid sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Nome</dt>
+                      <dd className="font-medium text-foreground">{form.nome || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-muted-foreground">WhatsApp</dt>
+                      <dd className="font-medium text-foreground">{form.telefone || "—"}</dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-muted-foreground">Equipamento</dt>
+                      <dd className="font-medium text-foreground">{form.equipamento || "—"}</dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-muted-foreground">Defeito</dt>
+                      <dd className="text-foreground whitespace-pre-line">{form.defeito || "—"}</dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-muted-foreground">Mídias anexadas</dt>
+                      <dd className="text-foreground">
+                        {media.length === 0 ? "Nenhuma (enviarei pelo WhatsApp)" : `${media.length} arquivo(s)`}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
                 <div className="space-y-3 rounded-xl bg-muted/40 border border-border/60 p-4">
