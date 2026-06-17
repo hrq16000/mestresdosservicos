@@ -1020,7 +1020,7 @@ const WhatsAppQuizDialog = ({
   };
 
   const handleSubmit = async () => {
-    setAttempted((a) => ({ ...a, 3: true }));
+    setAttempted((a) => ({ ...a, 4: true }));
     if (!valid.photosOk) {
       toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
       return;
