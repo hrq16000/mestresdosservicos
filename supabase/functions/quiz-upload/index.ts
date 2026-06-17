@@ -11,38 +11,64 @@ const ALLOWED = [
   'video/mp4', 'video/quicktime', 'video/webm', 'video/x-matroska', 'video/3gpp',
 ]
 const MAX_BYTES = 50 * 1024 * 1024 // 50MB (acomoda vídeos curtos da triagem)
+const MAX_NAME_LEN = 180
 const SIGNED_URL_TTL = 60 * 60 * 24 * 7 // 7 days
+
+type FailCode =
+  | 'method_not_allowed'
+  | 'missing_file'
+  | 'invalid_type'
+  | 'file_too_large'
+  | 'name_too_long'
+  | 'upload_failed'
+  | 'internal_error'
+
+const fail = (code: FailCode, message: string, status: number, step: string = 'upload') =>
+  new Response(
+    JSON.stringify({ error: message, code, step }),
+    { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+  )
+
+const humanSize = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   try {
     if (req.method !== 'POST') {
-      return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-        status: 405,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+      return fail('method_not_allowed', 'Método não suportado.', 405)
     }
 
-    const form = await req.formData()
+    let form: FormData
+    try {
+      form = await req.formData()
+    } catch {
+      return fail('missing_file', 'Não foi possível ler o arquivo enviado.', 400)
+    }
     const file = form.get('file')
     if (!(file instanceof File)) {
-      return new Response(JSON.stringify({ error: 'Missing file' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+      return fail('missing_file', 'Anexe um arquivo (vídeo ou imagem) para enviar.', 400)
+    }
+    if (file.name.length > MAX_NAME_LEN) {
+      return fail(
+        'name_too_long',
+        'Nome do arquivo é muito longo. Renomeie e tente novamente.',
+        400,
+      )
     }
     if (!ALLOWED.includes(file.type)) {
-      return new Response(JSON.stringify({ error: 'Invalid file type' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+      return fail(
+        'invalid_type',
+        `Formato "${file.type || 'desconhecido'}" não suportado. Envie MP4, MOV, WebM, JPG, PNG, WebP ou HEIC.`,
+        415,
+      )
     }
     if (file.size > MAX_BYTES) {
-      return new Response(JSON.stringify({ error: 'File too large (max 10MB)' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+      return fail(
+        'file_too_large',
+        `Arquivo de ${humanSize(file.size)} excede o limite de ${humanSize(MAX_BYTES)}. Reduza o vídeo e tente novamente.`,
+        413,
+      )
     }
 
     const url = Deno.env.get('SUPABASE_URL')!
@@ -57,10 +83,7 @@ Deno.serve(async (req) => {
       .from('quiz-photos')
       .upload(path, file, { contentType: file.type, upsert: false })
     if (upErr) {
-      return new Response(JSON.stringify({ error: upErr.message }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+      return fail('upload_failed', `Falha no envio: ${upErr.message}`, 500)
     }
 
     // URL pública permanente (bucket é público; path tem UUID aleatório).
@@ -70,9 +93,6 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
   } catch (e) {
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    })
+    return fail('internal_error', (e as Error).message || 'Erro interno.', 500)
   }
 })

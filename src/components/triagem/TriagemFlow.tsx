@@ -26,12 +26,18 @@ import { supabase } from "@/integrations/supabase/client";
 import { trackClick, trackWhatsApp } from "@/lib/track";
 import {
   clearTriagemDraft,
-  inferPrazo,
   loadTriagemDraft,
   saveTriagemDraft,
   type TriagemMedia,
   type TriagemStep,
 } from "@/lib/triagemDraft";
+import {
+  buildTriagemMessage,
+  hashTriagemPayload,
+  TERMS_VERSION,
+  WHATSAPP_NUMBER,
+} from "@/lib/triagemMessage";
+import { WhatsAppMessagePreview } from "@/components/triagem/WhatsAppMessagePreview";
 
 /**
  * Fluxo de triagem premium:
@@ -42,8 +48,6 @@ import {
  * 4. Redirecionamento WhatsApp com mensagem estruturada
  */
 
-const WHATSAPP_NUMBER = "5541997452053";
-const TERMS_VERSION = "triage-v1";
 const MAX_MEDIA = 4;
 const MAX_MEDIA_BYTES = 50 * 1024 * 1024;
 const ALLOWED_MEDIA = [
@@ -131,6 +135,19 @@ export const TriagemFlow = () => {
 
   const allAccepted = accept1 && accept2 && accept3 && accept4;
 
+  // Prévia ao vivo da mensagem do WhatsApp (etapa de aceite).
+  const livePreview = useMemo(
+    () =>
+      buildTriagemMessage({
+        nome: form.nome,
+        telefone: form.telefone,
+        equipamento: form.equipamento,
+        defeito: form.defeito,
+        media,
+      }),
+    [form, media],
+  );
+
   // Scroll suave ao topo entre etapas (UX mobile)
   useEffect(() => {
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -206,10 +223,16 @@ export const TriagemFlow = () => {
         const { data, error } = await supabase.functions.invoke("quiz-upload", {
           body: fd,
         });
+        const serverMsg =
+          (data && typeof data === "object" && "error" in data
+            ? String((data as { error?: string }).error ?? "")
+            : "") || error?.message;
         if (error || !data?.url) {
           toast({
             title: "Falha no upload",
-            description: error?.message ?? "Tente novamente em instantes.",
+            description:
+              serverMsg ||
+              `"${file.name}" não pôde ser enviado. Tente novamente em instantes.`,
             variant: "destructive",
           });
           continue;
@@ -277,51 +300,36 @@ export const TriagemFlow = () => {
         service: parsed.data.equipamento,
       });
 
-      // Monta mensagem WhatsApp
-      const prazo = inferPrazo(parsed.data.equipamento);
-      const mediaBlock = media.length
-        ? ["", "*Mídia anexada:*", ...media.map((m, i) => `${i + 1}. ${m.url}`)]
-        : ["", "*Mídia:* enviarei o vídeo na sequência desta conversa."];
-      const msg = [
-        "*Solicitação de Triagem Premium — Mestre dos Serviços*",
-        "",
-        `*Cliente:* ${parsed.data.nome}`,
-        `*Telefone:* ${parsed.data.telefone}`,
-        `*Equipamento:* ${parsed.data.equipamento}`,
-        `*Defeito relatado:* ${parsed.data.defeito}`,
-        `*Prazo previsto:* ${prazo}`,
-        ...mediaBlock,
-        "",
-        "*Termos aceitos (v" + TERMS_VERSION + "):*",
-        "✅ Taxa R$ 90 (bancada) ou R$ 99,99 (visita técnica em até 30 min)",
-        "✅ Prazos: 1–3 dias úteis (celular) / 15–60 dias úteis (TV, som, placas)",
-        "✅ Termos e Condições de Serviço e Garantia",
-        "✅ Orçamento WhatsApp grátis · Visita R$ 99,99 (abatida 100% se fechar)",
-        "",
-        "*Política comercial:* Orçamento por WhatsApp é 100% gratuito. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final caso o serviço seja aprovado.",
-        "",
-        "Aguardo orientação para coleta e início do diagnóstico.",
-      ].join("\n");
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const built = buildTriagemMessage({
+        nome: parsed.data.nome,
+        telefone: parsed.data.telefone,
+        equipamento: parsed.data.equipamento,
+        defeito: parsed.data.defeito,
+        media,
+      });
+      const payloadHash = await hashTriagemPayload(built.text);
       trackWhatsApp({
         surface: "triagem_preview",
         service: parsed.data.equipamento,
         label: "triagem_complete",
       });
       setStep("ok");
-      // Marca envio do WhatsApp (best-effort) e limpa rascunho.
+      // Marca envio do WhatsApp (best-effort) + hash/tamanho do payload p/ auditoria.
       if (inserted?.id) {
         supabase
           .from("terms_acceptance")
-          .update({ whatsapp_sent_at: new Date().toISOString() } as never)
+          .update({
+            whatsapp_sent_at: new Date().toISOString(),
+            whatsapp_payload_hash: payloadHash,
+            whatsapp_payload_length: built.text.length,
+          } as never)
           .eq("id", inserted.id)
           .then(() => undefined);
       }
       clearTriagemDraft();
       // Pequeno delay para o usuário ver a confirmação
       setTimeout(() => {
-        window.open(url, "_blank", "noopener,noreferrer");
+        window.open(built.url, "_blank", "noopener,noreferrer");
       }, 600);
     } catch (e) {
       console.error("[triagem] submit failed", e);
@@ -735,6 +743,8 @@ export const TriagemFlow = () => {
                   ))}
                 </div>
 
+                <WhatsAppMessagePreview built={livePreview} mediaCount={media.length} />
+
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <Button
                     variant="outline"
@@ -784,7 +794,7 @@ export const TriagemFlow = () => {
                       const url = `https://wa.me/${WHATSAPP_NUMBER}`;
                       window.open(url, "_blank", "noopener,noreferrer");
                     }}
-                    className="text-primary font-semibold underline-offset-4 hover:underline"
+                    className="text-primary font-semibold underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
                     toque aqui
                   </button>
