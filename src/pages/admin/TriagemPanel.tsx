@@ -40,6 +40,8 @@ interface TriagemRow {
   accepted_at: string;
   terms_version: string;
   servico: string | null;
+  whatsapp_payload_hash?: string | null;
+  whatsapp_payload_length?: number | null;
 }
 
 type WaFilter = "all" | "sent" | "pending";
@@ -67,6 +69,8 @@ const downloadCsv = (rows: TriagemRow[]) => {
     "defeito",
     "step_reached",
     "whatsapp_sent_at",
+    "whatsapp_payload_hash",
+    "whatsapp_payload_length",
     "terms_version",
     "media_urls",
   ];
@@ -82,6 +86,8 @@ const downloadCsv = (rows: TriagemRow[]) => {
         r.defeito,
         r.step_reached,
         r.whatsapp_sent_at,
+        r.whatsapp_payload_hash ?? "",
+        r.whatsapp_payload_length ?? "",
         r.terms_version,
         (r.media_urls ?? []).join(" | "),
       ]
@@ -117,7 +123,7 @@ const TriagemPanel = () => {
     const { data, error } = await supabase
       .from("terms_acceptance")
       .select(
-        "id, nome, telefone, equipamento, defeito, step_reached, media_urls, whatsapp_sent_at, accepted_at, terms_version, servico",
+        "id, nome, telefone, equipamento, defeito, step_reached, media_urls, whatsapp_sent_at, accepted_at, terms_version, servico, whatsapp_payload_hash, whatsapp_payload_length",
       )
       .like("terms_version", "triage-%")
       .order("accepted_at", { ascending: false })
