@@ -296,6 +296,9 @@ export const TriagemFlow = () => {
         "✅ Taxa R$ 90 (bancada) ou R$ 99,99 (visita técnica em até 30 min)",
         "✅ Prazos: 1–3 dias úteis (celular) / 15–60 dias úteis (TV, som, placas)",
         "✅ Termos e Condições de Serviço e Garantia",
+        "✅ Orçamento WhatsApp grátis · Visita R$ 99,99 (abatida 100% se fechar)",
+        "",
+        "*Política comercial:* Orçamento por WhatsApp é 100% gratuito. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final caso o serviço seja aprovado.",
         "",
         "Aguardo orientação para coleta e início do diagnóstico.",
       ].join("\n");
@@ -698,6 +701,18 @@ export const TriagemFlow = () => {
                             Termos e Condições de Serviço e Garantia
                           </a>
                           .
+                        </>
+                      ),
+                    },
+                    {
+                      id: "c4",
+                      checked: accept4,
+                      set: setAccept4,
+                      text: (
+                        <>
+                          Entendi que o <strong>orçamento por WhatsApp é gratuito</strong> e que
+                          a <strong>visita técnica presencial custa R$ 99,99</strong>, valor{" "}
+                          <strong>100% abatido</strong> do serviço caso eu aprove a execução.
                         </>
                       ),
                     },

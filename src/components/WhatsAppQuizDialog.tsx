@@ -977,7 +977,7 @@ const WhatsAppQuizDialog = ({
       : "";
     const fallbackModality =
       !pkgChosen && !showWarranty
-        ? "*Modalidade:* Orçamento sem compromisso — valores, prazos e visita técnica alinhados pelo WhatsApp antes de qualquer execução."
+        ? "*Modalidade:* Orçamento sem compromisso — alinhamos tudo pelo WhatsApp antes de qualquer execução.\n*Política:* Orçamento por WhatsApp é *100% grátis*. Visita técnica presencial = *R$ 99,99* (até 30 min), *abatidos integralmente* do orçamento final se o serviço for aprovado."
         : "";
     // Condições de atendimento detalhadas para placa/TV/som.
     const warrantyConditions = showWarranty
