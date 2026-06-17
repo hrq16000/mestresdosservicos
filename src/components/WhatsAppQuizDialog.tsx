@@ -830,7 +830,8 @@ const WhatsAppQuizDialog = ({
     if (step === 1) {
       if (focusFirstInvalid(["service", "problem"])) return;
       if (isFastPath) {
-        // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto
+        // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto;
+        // vai direto para a etapa de conscientização (3) e depois contato (4).
         trackQuizStepSkipped(1, 3, {
           service,
           city: city === "Outra" ? customCity : city,
@@ -1019,7 +1020,7 @@ const WhatsAppQuizDialog = ({
   };
 
   const handleSubmit = async () => {
-    setAttempted((a) => ({ ...a, 3: true }));
+    setAttempted((a) => ({ ...a, 4: true }));
     if (!valid.photosOk) {
       toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
       return;
@@ -1136,9 +1137,24 @@ const WhatsAppQuizDialog = ({
   const allValid2 = valid.urgency && valid.propertyType && valid.city && valid.neighborhood;
   const allValid3 = valid.name && valid.phone && valid.accepted && valid.addressConfirmed && valid.photosOk;
 
-  const TOTAL_STEPS = isFastPath ? 2 : 3;
-  const stepIndex = isFastPath && step === 3 ? 2 : step;
-  const stepCompletion = step === 1 ? (allValid1 ? 1 : 0) : step === 2 ? (allValid2 ? 1 : 0) : (allValid3 ? 1 : 0);
+  // 4 etapas: 1) Serviço/problema, 2) Urgência/local, 3) Conscientização de custos, 4) Contato.
+  // Fast path pula etapa 2 — fica com 3 etapas visíveis.
+  const TOTAL_STEPS = isFastPath ? 3 : 4;
+  const stepIndex = isFastPath && step > 1 ? step - 1 : step;
+  const stepCompletion =
+    step === 1
+      ? allValid1
+        ? 1
+        : 0
+      : step === 2
+        ? allValid2
+          ? 1
+          : 0
+        : step === 3
+          ? 1
+          : allValid3
+            ? 1
+            : 0;
   const progressPct = Math.round(((stepIndex - 1 + stepCompletion) / TOTAL_STEPS) * 100);
 
   return (
@@ -1969,6 +1985,52 @@ const WhatsAppQuizDialog = ({
         )}
 
         {step === 3 && (
+          <div className="space-y-3">
+            <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-3">
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold text-foreground">
+                    Orçamento via WhatsApp: 100% grátis
+                  </p>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">
+                    Conversa, fotos, vídeos e estimativa por mensagem não têm
+                    custo. Você só decide o próximo passo depois de receber a
+                    proposta.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3">
+              <div className="flex items-start gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-foreground">
+                    Visita técnica presencial: R$ 99,99 (até 30 min)
+                  </p>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    Cobre deslocamento, tempo do técnico e o laudo de
+                    diagnóstico no local. Esse valor é{" "}
+                    <strong className="text-foreground">
+                      100% abatido do orçamento final
+                    </strong>{" "}
+                    se você aprovar a execução do serviço — ou seja, fechando
+                    com a gente a visita sai de graça.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
+              Na próxima etapa você confirma seu contato e nós retornamos pelo
+              WhatsApp para combinar o melhor caminho — orçamento por mensagem
+              ou agendamento da visita.
+            </p>
+          </div>
+        )}
+
+        {step === 4 && (
           <div className="space-y-2.5">
             {/* Garantia & Condições — somente para placa de vídeo, TV e som.
                 Define a modalidade ("orçamento sem compromisso" vs "conserto
@@ -2045,7 +2107,7 @@ const WhatsAppQuizDialog = ({
               <div>
                 <Label htmlFor="nome" className="text-xs">Nome</Label>
                 <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name", "h-9")} />
-                {attempted[3] && !valid.name && (
+                {attempted[4] && !valid.name && (
                   <p className="text-[11px] text-red-600">Mín. 2 caracteres.</p>
                 )}
               </div>
@@ -2063,13 +2125,13 @@ const WhatsAppQuizDialog = ({
                   placeholder="(41) 9 9999-9999"
                   className={fieldClass("phone", "h-9")}
                 />
-                {attempted[3] && !valid.phone && (
+                {attempted[4] && !valid.phone && (
                   <p className="text-[11px] text-red-600">Telefone inválido.</p>
                 )}
               </div>
             </div>
 
-            <div ref={refs.accepted} className={`bg-muted/40 border rounded-lg px-2.5 py-2 ${attempted[3] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
+            <div ref={refs.accepted} className={`bg-muted/40 border rounded-lg px-2.5 py-2 ${attempted[4] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
               <Label className="flex items-start gap-2 cursor-pointer text-[11px] leading-snug">
                 <Checkbox checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} className="mt-0.5" />
                 <span>
@@ -2080,7 +2142,7 @@ const WhatsAppQuizDialog = ({
                   {" "}— {getTermsCopy(service, informaticaPkg).title.toLowerCase()}.
                 </span>
               </Label>
-              {attempted[3] && !valid.accepted && (
+              {attempted[4] && !valid.accepted && (
                 <p className="text-xs text-red-600 mt-1">Você precisa aceitar os termos.</p>
               )}
             </div>
@@ -2097,15 +2159,20 @@ const WhatsAppQuizDialog = ({
               <ArrowLeft className="h-4 w-4" /> Voltar
             </Button>
           )}
-          {step < 3 && (
+          {step < 4 && (
             <Button
               onClick={handleNext}
               className="gap-2"
             >
-              {isFastPath && step === 1 ? "Ir para contato" : "Continuar"} <ArrowRight className="h-4 w-4" />
+              {isFastPath && step === 1
+                ? "Ver custos e continuar"
+                : step === 3
+                  ? "Ir para contato"
+                  : "Continuar"}{" "}
+              <ArrowRight className="h-4 w-4" />
             </Button>
           )}
-          {step === 3 && (
+          {step === 4 && (
             <Button
               onClick={handleSubmit}
               className="gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white"
