@@ -5,8 +5,15 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ServicesSection from "@/components/ServicesSection";
 import PriceSection from "@/components/PriceSection";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
-import { Accessibility, MessageCircle } from "lucide-react";
-import { CheckCircle2, AlertTriangle, MessageSquare, ShieldCheck, ClipboardCheck } from "lucide-react";
+import {
+  Accessibility,
+  MessageCircle,
+  CheckCircle2,
+  AlertTriangle,
+  MessageSquare,
+  ShieldCheck,
+  ClipboardCheck,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Servicos = () => {
