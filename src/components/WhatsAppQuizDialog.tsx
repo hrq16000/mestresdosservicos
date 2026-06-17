@@ -2159,7 +2159,7 @@ const WhatsAppQuizDialog = ({
               <ArrowLeft className="h-4 w-4" /> Voltar
             </Button>
           )}
-          {step < 3 && (
+          {step < 4 && (
             <Button
               onClick={handleNext}
               className="gap-2"
@@ -2167,7 +2167,7 @@ const WhatsAppQuizDialog = ({
               {isFastPath && step === 1 ? "Ir para contato" : "Continuar"} <ArrowRight className="h-4 w-4" />
             </Button>
           )}
-          {step === 3 && (
+          {step === 4 && (
             <Button
               onClick={handleSubmit}
               className="gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white"
