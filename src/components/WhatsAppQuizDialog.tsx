@@ -2107,7 +2107,7 @@ const WhatsAppQuizDialog = ({
               <div>
                 <Label htmlFor="nome" className="text-xs">Nome</Label>
                 <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name", "h-9")} />
-                {attempted[3] && !valid.name && (
+                {attempted[4] && !valid.name && (
                   <p className="text-[11px] text-red-600">Mín. 2 caracteres.</p>
                 )}
               </div>
@@ -2125,13 +2125,13 @@ const WhatsAppQuizDialog = ({
                   placeholder="(41) 9 9999-9999"
                   className={fieldClass("phone", "h-9")}
                 />
-                {attempted[3] && !valid.phone && (
+                {attempted[4] && !valid.phone && (
                   <p className="text-[11px] text-red-600">Telefone inválido.</p>
                 )}
               </div>
             </div>
 
-            <div ref={refs.accepted} className={`bg-muted/40 border rounded-lg px-2.5 py-2 ${attempted[3] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
+            <div ref={refs.accepted} className={`bg-muted/40 border rounded-lg px-2.5 py-2 ${attempted[4] ? (valid.accepted ? "border-green-500" : "border-red-500") : "border-border"}`}>
               <Label className="flex items-start gap-2 cursor-pointer text-[11px] leading-snug">
                 <Checkbox checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} className="mt-0.5" />
                 <span>
@@ -2142,7 +2142,7 @@ const WhatsAppQuizDialog = ({
                   {" "}— {getTermsCopy(service, informaticaPkg).title.toLowerCase()}.
                 </span>
               </Label>
-              {attempted[3] && !valid.accepted && (
+              {attempted[4] && !valid.accepted && (
                 <p className="text-xs text-red-600 mt-1">Você precisa aceitar os termos.</p>
               )}
             </div>
