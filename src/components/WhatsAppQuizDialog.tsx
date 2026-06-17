@@ -1985,6 +1985,52 @@ const WhatsAppQuizDialog = ({
         )}
 
         {step === 3 && (
+          <div className="space-y-3">
+            <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/5 p-3">
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="h-4 w-4 text-emerald-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <div>
+                  <p className="text-xs font-semibold text-foreground">
+                    Orçamento via WhatsApp: 100% grátis
+                  </p>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">
+                    Conversa, fotos, vídeos e estimativa por mensagem não têm
+                    custo. Você só decide o próximo passo depois de receber a
+                    proposta.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3">
+              <div className="flex items-start gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-foreground">
+                    Visita técnica presencial: R$ 99,99 (até 30 min)
+                  </p>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    Cobre deslocamento, tempo do técnico e o laudo de
+                    diagnóstico no local. Esse valor é{" "}
+                    <strong className="text-foreground">
+                      100% abatido do orçamento final
+                    </strong>{" "}
+                    se você aprovar a execução do serviço — ou seja, fechando
+                    com a gente a visita sai de graça.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
+              Na próxima etapa você confirma seu contato e nós retornamos pelo
+              WhatsApp para combinar o melhor caminho — orçamento por mensagem
+              ou agendamento da visita.
+            </p>
+          </div>
+        )}
+
+        {step === 4 && (
           <div className="space-y-2.5">
             {/* Garantia & Condições — somente para placa de vídeo, TV e som.
                 Define a modalidade ("orçamento sem compromisso" vs "conserto
