@@ -447,7 +447,7 @@ export const TriagemFlow = () => {
                   <Button
                     size="lg"
                     className="w-full h-14 text-base font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20"
-                    onClick={() => setStep("upload")}
+                    onClick={() => setStep("dados")}
                   >
                     Entendi, quero uma solução definitiva
                     <ArrowRight className="ml-2 h-5 w-5" />
