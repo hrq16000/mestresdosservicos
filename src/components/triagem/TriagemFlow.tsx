@@ -281,7 +281,13 @@ export const TriagemFlow = () => {
         service: parsed.data.equipamento,
       });
 
-      const built = buildTriagemMessage({ ...parsed.data, media });
+      const built = buildTriagemMessage({
+        nome: parsed.data.nome,
+        telefone: parsed.data.telefone,
+        equipamento: parsed.data.equipamento,
+        defeito: parsed.data.defeito,
+        media,
+      });
       const payloadHash = await hashTriagemPayload(built.text);
       trackWhatsApp({
         surface: "triagem_preview",
