@@ -645,6 +645,8 @@ export type Database = {
           step_reached: string | null
           telefone: string
           terms_version: string
+          whatsapp_payload_hash: string | null
+          whatsapp_payload_length: number | null
           whatsapp_sent_at: string | null
         }
         Insert: {
@@ -660,6 +662,8 @@ export type Database = {
           step_reached?: string | null
           telefone: string
           terms_version?: string
+          whatsapp_payload_hash?: string | null
+          whatsapp_payload_length?: number | null
           whatsapp_sent_at?: string | null
         }
         Update: {
@@ -675,6 +679,8 @@ export type Database = {
           step_reached?: string | null
           telefone?: string
           terms_version?: string
+          whatsapp_payload_hash?: string | null
+          whatsapp_payload_length?: number | null
           whatsapp_sent_at?: string | null
         }
         Relationships: []
