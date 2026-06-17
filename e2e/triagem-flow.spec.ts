@@ -175,11 +175,11 @@ test.describe("Triagem Preview", () => {
 
   test("upload: limite de 4 arquivos bloqueia o 5º", async ({ page }) => {
     await irParaUpload(page);
-    // Injeta 4 mídias no rascunho para simular o limite atingido
+    // Pré-popula 3 mídias e tenta enviar mais 2 de uma vez (3 + 2 > 4).
     await page.evaluate(() => {
       const raw = window.localStorage.getItem("mds_triagem_draft_v1");
       const draft = raw ? JSON.parse(raw) : {};
-      draft.media = Array.from({ length: 4 }).map((_, i) => ({
+      draft.media = Array.from({ length: 3 }).map((_, i) => ({
         url: `https://example.com/m${i}.jpg`,
         name: `m${i}.jpg`,
         size: 1000,
@@ -193,12 +193,18 @@ test.describe("Triagem Preview", () => {
     await expect(
       page.getByRole("heading", { name: /Como gravar o vídeo/i }),
     ).toBeVisible();
-    // O input fica disabled quando media.length >= MAX_MEDIA — força a chamada via handler
-    await page.setInputFiles("#triagem-media", {
-      name: "extra.jpg",
-      mimeType: "image/jpeg",
-      buffer: Buffer.from([0, 1, 2, 3]),
-    });
+    await page.setInputFiles("#triagem-media", [
+      {
+        name: "extra-1.jpg",
+        mimeType: "image/jpeg",
+        buffer: Buffer.from([0, 1, 2, 3]),
+      },
+      {
+        name: "extra-2.jpg",
+        mimeType: "image/jpeg",
+        buffer: Buffer.from([0, 1, 2, 3]),
+      },
+    ]);
     await expect(page.getByText(/Máximo de 4 arquivos/i)).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /Como gravar o vídeo/i }),
