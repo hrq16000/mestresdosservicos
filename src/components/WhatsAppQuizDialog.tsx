@@ -2164,7 +2164,12 @@ const WhatsAppQuizDialog = ({
               onClick={handleNext}
               className="gap-2"
             >
-              {isFastPath && step === 1 ? "Ir para contato" : "Continuar"} <ArrowRight className="h-4 w-4" />
+              {isFastPath && step === 1
+                ? "Ver custos e continuar"
+                : step === 3
+                  ? "Ir para contato"
+                  : "Continuar"}{" "}
+              <ArrowRight className="h-4 w-4" />
             </Button>
           )}
           {step === 4 && (
