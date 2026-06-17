@@ -21,6 +21,10 @@ import {
   ExternalLink,
   MessageCircle,
   Image as ImageIcon,
+  ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
+  Download,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -40,8 +44,63 @@ interface TriagemRow {
 
 type WaFilter = "all" | "sent" | "pending";
 type StepFilter = "all" | "gate" | "upload" | "aceite" | "ok";
+type SortKey = "accepted_at" | "nome" | "equipamento" | "step_reached" | "whatsapp_sent_at";
+type SortDir = "asc" | "desc";
+
+const PAGE_SIZE = 20;
 
 const fmt = (iso: string) => new Date(iso).toLocaleString("pt-BR");
+
+const csvEscape = (val: unknown) => {
+  const s = val == null ? "" : String(val);
+  if (/[",\n;]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+};
+
+const downloadCsv = (rows: TriagemRow[]) => {
+  const header = [
+    "id",
+    "accepted_at",
+    "nome",
+    "telefone",
+    "equipamento",
+    "defeito",
+    "step_reached",
+    "whatsapp_sent_at",
+    "terms_version",
+    "media_urls",
+  ];
+  const lines = [header.join(",")];
+  for (const r of rows) {
+    lines.push(
+      [
+        r.id,
+        r.accepted_at,
+        r.nome,
+        r.telefone,
+        r.equipamento,
+        r.defeito,
+        r.step_reached,
+        r.whatsapp_sent_at,
+        r.terms_version,
+        (r.media_urls ?? []).join(" | "),
+      ]
+        .map(csvEscape)
+        .join(","),
+    );
+  }
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], {
+    type: "text/csv;charset=utf-8",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `triagens-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+};
 
 const TriagemPanel = () => {
   const [loading, setLoading] = useState(true);
@@ -49,6 +108,9 @@ const TriagemPanel = () => {
   const [q, setQ] = useState("");
   const [stepFilter, setStepFilter] = useState<StepFilter>("all");
   const [waFilter, setWaFilter] = useState<WaFilter>("all");
+  const [sortKey, setSortKey] = useState<SortKey>("accepted_at");
+  const [sortDir, setSortDir] = useState<SortDir>("desc");
+  const [page, setPage] = useState(1);
 
   const load = async () => {
     setLoading(true);
@@ -75,7 +137,7 @@ const TriagemPanel = () => {
 
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return rows.filter((r) => {
+    const list = rows.filter((r) => {
       if (stepFilter !== "all" && (r.step_reached ?? "") !== stepFilter) return false;
       if (waFilter === "sent" && !r.whatsapp_sent_at) return false;
       if (waFilter === "pending" && r.whatsapp_sent_at) return false;
@@ -91,7 +153,34 @@ const TriagemPanel = () => {
         .toLowerCase();
       return hay.includes(term);
     });
-  }, [rows, q, stepFilter, waFilter]);
+    const dir = sortDir === "asc" ? 1 : -1;
+    return [...list].sort((a, b) => {
+      const av = (a[sortKey] ?? "") as string;
+      const bv = (b[sortKey] ?? "") as string;
+      if (av === bv) return 0;
+      return av > bv ? dir : -dir;
+    });
+  }, [rows, q, stepFilter, waFilter, sortKey, sortDir]);
+
+  // Reset paginação ao mudar filtros/ordem
+  useEffect(() => {
+    setPage(1);
+  }, [q, stepFilter, waFilter, sortKey, sortDir]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const pageRows = useMemo(
+    () => filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
+    [filtered, page],
+  );
+
+  const toggleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDir((d) => (d === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(key);
+      setSortDir("desc");
+    }
+  };
 
   const counts = useMemo(() => {
     const total = rows.length;
@@ -122,17 +211,27 @@ const TriagemPanel = () => {
                 no total · {counts.sent} enviadas ao WhatsApp · {counts.pending} pendentes).
               </p>
             </div>
-            <Button onClick={load} variant="outline" disabled={loading}>
-              {loading ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              ) : (
-                <RefreshCw className="h-4 w-4 mr-2" />
-              )}
-              Atualizar
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                onClick={() => downloadCsv(filtered)}
+                variant="outline"
+                disabled={loading || filtered.length === 0}
+                aria-label={`Exportar ${filtered.length} triagens para CSV`}
+              >
+                <Download className="h-4 w-4 mr-2" /> CSV ({filtered.length})
+              </Button>
+              <Button onClick={load} variant="outline" disabled={loading}>
+                {loading ? (
+                  <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-4 w-4 mr-2" />
+                )}
+                Atualizar
+              </Button>
+            </div>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-3 mb-6">
+          <div className="grid sm:grid-cols-4 gap-3 mb-4">
             <Input
               placeholder="Buscar por nome, equipamento ou defeito..."
               value={q}
@@ -161,6 +260,38 @@ const TriagemPanel = () => {
                 <SelectItem value="pending">Pendente WhatsApp</SelectItem>
               </SelectContent>
             </Select>
+            <Select
+              value={`${sortKey}:${sortDir}`}
+              onValueChange={(v) => {
+                const [k, d] = v.split(":") as [SortKey, SortDir];
+                setSortKey(k);
+                setSortDir(d);
+              }}
+            >
+              <SelectTrigger aria-label="Ordenar por">
+                <SelectValue placeholder="Ordenar" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="accepted_at:desc">Mais recentes</SelectItem>
+                <SelectItem value="accepted_at:asc">Mais antigas</SelectItem>
+                <SelectItem value="nome:asc">Nome (A→Z)</SelectItem>
+                <SelectItem value="nome:desc">Nome (Z→A)</SelectItem>
+                <SelectItem value="equipamento:asc">Equipamento (A→Z)</SelectItem>
+                <SelectItem value="step_reached:asc">Etapa</SelectItem>
+                <SelectItem value="whatsapp_sent_at:desc">WhatsApp (recente)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 mb-4 text-xs text-muted-foreground">
+            <ArrowUpDown className="h-3 w-3" />
+            <span>
+              Ordenado por <strong className="text-foreground">{sortKey}</strong> ({sortDir})
+            </span>
+            <span>·</span>
+            <span>
+              Página {page} de {totalPages} · {filtered.length} resultado(s)
+            </span>
           </div>
 
           {loading ? (
@@ -172,8 +303,9 @@ const TriagemPanel = () => {
               Nenhuma triagem encontrada com os filtros atuais.
             </div>
           ) : (
+            <>
             <ul className="space-y-3">
-              {filtered.map((r) => {
+              {pageRows.map((r) => {
                 const phone = r.telefone.replace(/\D/g, "");
                 const wa = `https://wa.me/${phone.startsWith("55") ? phone : "55" + phone}`;
                 return (
@@ -253,6 +385,30 @@ const TriagemPanel = () => {
                 );
               })}
             </ul>
+            <div className="flex items-center justify-between gap-3 mt-6">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={page <= 1}
+                aria-label="Página anterior"
+              >
+                <ChevronLeft className="h-4 w-4 mr-1" /> Anterior
+              </Button>
+              <span className="text-xs text-muted-foreground" aria-live="polite">
+                {page} / {totalPages}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={page >= totalPages}
+                aria-label="Próxima página"
+              >
+                Próxima <ChevronRight className="h-4 w-4 ml-1" />
+              </Button>
+            </div>
+            </>
           )}
         </div>
       </main>
