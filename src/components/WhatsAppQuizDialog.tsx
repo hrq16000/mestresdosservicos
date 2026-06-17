@@ -830,7 +830,8 @@ const WhatsAppQuizDialog = ({
     if (step === 1) {
       if (focusFirstInvalid(["service", "problem"])) return;
       if (isFastPath) {
-        // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto
+        // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto;
+        // vai direto para a etapa de conscientização (3) e depois contato (4).
         trackQuizStepSkipped(1, 3, {
           service,
           city: city === "Outra" ? customCity : city,
