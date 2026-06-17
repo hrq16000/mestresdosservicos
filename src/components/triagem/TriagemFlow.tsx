@@ -737,6 +737,8 @@ export const TriagemFlow = () => {
                   ))}
                 </div>
 
+                <WhatsAppMessagePreview built={livePreview} mediaCount={media.length} />
+
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <Button
                     variant="outline"
@@ -786,7 +788,7 @@ export const TriagemFlow = () => {
                       const url = `https://wa.me/${WHATSAPP_NUMBER}`;
                       window.open(url, "_blank", "noopener,noreferrer");
                     }}
-                    className="text-primary font-semibold underline-offset-4 hover:underline"
+                    className="text-primary font-semibold underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
                     toque aqui
                   </button>
