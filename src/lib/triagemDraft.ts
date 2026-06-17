@@ -3,6 +3,7 @@ const KEY = "mds_triagem_draft_v1";
 export type TriagemStep =
   | "gate"
   | "abandono"
+  | "dados"
   | "upload"
   | "aceite"
   | "enviando"

@@ -344,22 +344,34 @@ export const TriagemFlow = () => {
     }
   };
 
-  const totalSteps = 4;
+  const totalSteps = 5;
   const stepIndex = useMemo(() => {
     switch (step) {
       case "gate":
         return 1;
-      case "upload":
+      case "dados":
         return 2;
+      case "upload":
+        return 3;
       case "aceite":
       case "enviando":
-        return 3;
-      case "ok":
         return 4;
+      case "ok":
+        return 5;
       default:
         return 1;
     }
   }, [step]);
+
+  // Validação leve do passo "Dados" (nome, telefone, equipamento, defeito)
+  const dadosValidos = useMemo(() => {
+    return (
+      form.nome.trim().length >= 2 &&
+      form.telefone.trim().length >= 8 &&
+      form.equipamento.trim().length >= 2 &&
+      form.defeito.trim().length >= 10
+    );
+  }, [form]);
 
   return (
     <div ref={topRef} className="w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
@@ -435,7 +447,7 @@ export const TriagemFlow = () => {
                   <Button
                     size="lg"
                     className="w-full h-14 text-base font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/20"
-                    onClick={() => setStep("upload")}
+                    onClick={() => setStep("dados")}
                   >
                     Entendi, quero uma solução definitiva
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -485,6 +497,87 @@ export const TriagemFlow = () => {
                 >
                   <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
                 </Button>
+              </div>
+            </StepShell>
+          )}
+
+          {step === "dados" && (
+            <StepShell step={stepIndex} total={totalSteps} eyebrow="Seus dados">
+              <div className="space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                  <Sparkles className="h-3.5 w-3.5" /> Etapa rápida (1 min)
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
+                  Conte sobre você e o equipamento
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Com esses dados o técnico já chega na próxima etapa com o contexto certo
+                  para você gravar o vídeo correto.
+                </p>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="dados-nome">Nome completo</Label>
+                    <Input
+                      id="dados-nome"
+                      autoComplete="name"
+                      value={form.nome}
+                      onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                      placeholder="Como podemos te chamar"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="dados-telefone">WhatsApp</Label>
+                    <Input
+                      id="dados-telefone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      value={form.telefone}
+                      onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
+                      placeholder="(41) 9 9999-9999"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="dados-equip">Equipamento</Label>
+                  <Input
+                    id="dados-equip"
+                    value={form.equipamento}
+                    onChange={(e) => setForm((f) => ({ ...f, equipamento: e.target.value }))}
+                    placeholder="Ex.: TV Samsung 55'' QN90A"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="dados-defeito">Descrição do defeito (apenas texto)</Label>
+                  <Textarea
+                    id="dados-defeito"
+                    rows={4}
+                    value={form.defeito}
+                    onChange={(e) => setForm((f) => ({ ...f, defeito: e.target.value }))}
+                    placeholder="Descreva quando começou, o que acontece e se já tentou algo."
+                  />
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setStep("gate")}
+                  >
+                    <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
+                  </Button>
+                  <Button
+                    size="lg"
+                    className="flex-1 h-14 text-base font-semibold"
+                    onClick={() => setStep("upload")}
+                    disabled={!dadosValidos}
+                    aria-disabled={!dadosValidos}
+                  >
+                    Continuar para o vídeo
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
               </div>
             </StepShell>
           )}
@@ -597,7 +690,7 @@ export const TriagemFlow = () => {
                     variant="outline"
                     size="lg"
                     className="sm:w-auto"
-                    onClick={() => setStep("gate")}
+                    onClick={() => setStep("dados")}
                     disabled={uploading}
                   >
                     <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
@@ -617,54 +710,50 @@ export const TriagemFlow = () => {
           )}
 
           {(step === "aceite" || step === "enviando") && (
-            <StepShell step={3} total={totalSteps} eyebrow="Confirmação final">
+            <StepShell step={stepIndex} total={totalSteps} eyebrow="Confirmação final">
               <div className="space-y-5">
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
-                  Confirme seus dados e os termos
+                  Revise e confirme os termos
                 </h2>
 
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="nome">Nome completo</Label>
-                    <Input
-                      id="nome"
-                      autoComplete="name"
-                      value={form.nome}
-                      onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
-                      placeholder="Como podemos te chamar"
-                    />
+                <div className="rounded-xl border border-border/60 bg-muted/30 p-4 space-y-2 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                      Resumo da solicitação
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setStep("dados")}
+                      className="text-xs font-semibold text-primary underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      aria-label="Editar dados da solicitação"
+                    >
+                      Editar dados
+                    </button>
                   </div>
-                  <div className="space-y-1.5">
-                    <Label htmlFor="telefone">WhatsApp</Label>
-                    <Input
-                      id="telefone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      value={form.telefone}
-                      onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
-                      placeholder="(41) 9 9999-9999"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="equip">Equipamento</Label>
-                  <Input
-                    id="equip"
-                    value={form.equipamento}
-                    onChange={(e) => setForm((f) => ({ ...f, equipamento: e.target.value }))}
-                    placeholder="Ex.: TV Samsung 55'' QN90A"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="defeito">Descrição do defeito (apenas texto)</Label>
-                  <Textarea
-                    id="defeito"
-                    rows={4}
-                    value={form.defeito}
-                    onChange={(e) => setForm((f) => ({ ...f, defeito: e.target.value }))}
-                    placeholder="Descreva quando começou, o que acontece e se já tentou algo."
-                  />
+                  <dl className="grid sm:grid-cols-2 gap-x-4 gap-y-1.5">
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Nome</dt>
+                      <dd className="font-medium text-foreground">{form.nome || "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-muted-foreground">WhatsApp</dt>
+                      <dd className="font-medium text-foreground">{form.telefone || "—"}</dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-muted-foreground">Equipamento</dt>
+                      <dd className="font-medium text-foreground">{form.equipamento || "—"}</dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-muted-foreground">Defeito</dt>
+                      <dd className="text-foreground whitespace-pre-line">{form.defeito || "—"}</dd>
+                    </div>
+                    <div className="sm:col-span-2">
+                      <dt className="text-xs text-muted-foreground">Mídias anexadas</dt>
+                      <dd className="text-foreground">
+                        {media.length === 0 ? "Nenhuma (enviarei pelo WhatsApp)" : `${media.length} arquivo(s)`}
+                      </dd>
+                    </div>
+                  </dl>
                 </div>
 
                 <div className="space-y-3 rounded-xl bg-muted/40 border border-border/60 p-4">
