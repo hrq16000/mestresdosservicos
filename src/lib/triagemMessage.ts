@@ -27,6 +27,9 @@ export const buildTriagemMessage = (input: TriagemMessageInput): TriagemMessageB
   const text = [
     "*Solicitação de Triagem Premium — Mestre dos Serviços*",
     "",
+    "💬 *Orçamento via WhatsApp: 100% grátis*",
+    "🛠️ *Visita técnica presencial: R$ 99,99 (até 30 min) — abatidos 100% se você aprovar o serviço.*",
+    "",
     `*Cliente:* ${input.nome || "—"}`,
     `*Telefone:* ${input.telefone || "—"}`,
     `*Equipamento:* ${input.equipamento || "—"}`,
