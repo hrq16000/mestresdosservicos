@@ -135,6 +135,19 @@ export const TriagemFlow = () => {
 
   const allAccepted = accept1 && accept2 && accept3 && accept4;
 
+  // Prévia ao vivo da mensagem do WhatsApp (etapa de aceite).
+  const livePreview = useMemo(
+    () =>
+      buildTriagemMessage({
+        nome: form.nome,
+        telefone: form.telefone,
+        equipamento: form.equipamento,
+        defeito: form.defeito,
+        media,
+      }),
+    [form, media],
+  );
+
   // Scroll suave ao topo entre etapas (UX mobile)
   useEffect(() => {
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
