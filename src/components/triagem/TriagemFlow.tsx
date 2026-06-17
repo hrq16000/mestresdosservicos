@@ -344,22 +344,34 @@ export const TriagemFlow = () => {
     }
   };
 
-  const totalSteps = 4;
+  const totalSteps = 5;
   const stepIndex = useMemo(() => {
     switch (step) {
       case "gate":
         return 1;
-      case "upload":
+      case "dados":
         return 2;
+      case "upload":
+        return 3;
       case "aceite":
       case "enviando":
-        return 3;
-      case "ok":
         return 4;
+      case "ok":
+        return 5;
       default:
         return 1;
     }
   }, [step]);
+
+  // Validação leve do passo "Dados" (nome, telefone, equipamento, defeito)
+  const dadosValidos = useMemo(() => {
+    return (
+      form.nome.trim().length >= 2 &&
+      form.telefone.trim().length >= 8 &&
+      form.equipamento.trim().length >= 2 &&
+      form.defeito.trim().length >= 10
+    );
+  }, [form]);
 
   return (
     <div ref={topRef} className="w-full max-w-2xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
