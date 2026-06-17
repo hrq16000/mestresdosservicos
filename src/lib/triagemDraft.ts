@@ -27,6 +27,7 @@ export interface TriagemDraft {
   accept1: boolean;
   accept2: boolean;
   accept3: boolean;
+  accept4: boolean;
   media: TriagemMedia[];
   updatedAt: number;
 }
@@ -37,6 +38,7 @@ const EMPTY: TriagemDraft = {
   accept1: false,
   accept2: false,
   accept3: false,
+  accept4: false,
   media: [],
   updatedAt: 0,
 };
