@@ -223,10 +223,16 @@ export const TriagemFlow = () => {
         const { data, error } = await supabase.functions.invoke("quiz-upload", {
           body: fd,
         });
+        const serverMsg =
+          (data && typeof data === "object" && "error" in data
+            ? String((data as { error?: string }).error ?? "")
+            : "") || error?.message;
         if (error || !data?.url) {
           toast({
             title: "Falha no upload",
-            description: error?.message ?? "Tente novamente em instantes.",
+            description:
+              serverMsg ||
+              `"${file.name}" não pôde ser enviado. Tente novamente em instantes.`,
             variant: "destructive",
           });
           continue;
