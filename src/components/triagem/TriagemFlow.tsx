@@ -501,6 +501,87 @@ export const TriagemFlow = () => {
             </StepShell>
           )}
 
+          {step === "dados" && (
+            <StepShell step={stepIndex} total={totalSteps} eyebrow="Seus dados">
+              <div className="space-y-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
+                  <Sparkles className="h-3.5 w-3.5" /> Etapa rápida (1 min)
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-foreground">
+                  Conte sobre você e o equipamento
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  Com esses dados o técnico já chega na próxima etapa com o contexto certo
+                  para você gravar o vídeo correto.
+                </p>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="dados-nome">Nome completo</Label>
+                    <Input
+                      id="dados-nome"
+                      autoComplete="name"
+                      value={form.nome}
+                      onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                      placeholder="Como podemos te chamar"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="dados-telefone">WhatsApp</Label>
+                    <Input
+                      id="dados-telefone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      value={form.telefone}
+                      onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
+                      placeholder="(41) 9 9999-9999"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="dados-equip">Equipamento</Label>
+                  <Input
+                    id="dados-equip"
+                    value={form.equipamento}
+                    onChange={(e) => setForm((f) => ({ ...f, equipamento: e.target.value }))}
+                    placeholder="Ex.: TV Samsung 55'' QN90A"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="dados-defeito">Descrição do defeito (apenas texto)</Label>
+                  <Textarea
+                    id="dados-defeito"
+                    rows={4}
+                    value={form.defeito}
+                    onChange={(e) => setForm((f) => ({ ...f, defeito: e.target.value }))}
+                    placeholder="Descreva quando começou, o que acontece e se já tentou algo."
+                  />
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={() => setStep("gate")}
+                  >
+                    <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
+                  </Button>
+                  <Button
+                    size="lg"
+                    className="flex-1 h-14 text-base font-semibold"
+                    onClick={() => setStep("upload")}
+                    disabled={!dadosValidos}
+                    aria-disabled={!dadosValidos}
+                  >
+                    Continuar para o vídeo
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </div>
+              </div>
+            </StepShell>
+          )}
+
           {step === "upload" && (
             <StepShell step={stepIndex} total={totalSteps} eyebrow="Envio de mídia">
               <div className="space-y-5">
@@ -609,7 +690,7 @@ export const TriagemFlow = () => {
                     variant="outline"
                     size="lg"
                     className="sm:w-auto"
-                    onClick={() => setStep("gate")}
+                    onClick={() => setStep("dados")}
                     disabled={uploading}
                   >
                     <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
