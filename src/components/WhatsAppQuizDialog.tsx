@@ -1137,9 +1137,24 @@ const WhatsAppQuizDialog = ({
   const allValid2 = valid.urgency && valid.propertyType && valid.city && valid.neighborhood;
   const allValid3 = valid.name && valid.phone && valid.accepted && valid.addressConfirmed && valid.photosOk;
 
-  const TOTAL_STEPS = isFastPath ? 2 : 3;
-  const stepIndex = isFastPath && step === 3 ? 2 : step;
-  const stepCompletion = step === 1 ? (allValid1 ? 1 : 0) : step === 2 ? (allValid2 ? 1 : 0) : (allValid3 ? 1 : 0);
+  // 4 etapas: 1) Serviço/problema, 2) Urgência/local, 3) Conscientização de custos, 4) Contato.
+  // Fast path pula etapa 2 — fica com 3 etapas visíveis.
+  const TOTAL_STEPS = isFastPath ? 3 : 4;
+  const stepIndex = isFastPath && step > 1 ? step - 1 : step;
+  const stepCompletion =
+    step === 1
+      ? allValid1
+        ? 1
+        : 0
+      : step === 2
+        ? allValid2
+          ? 1
+          : 0
+        : step === 3
+          ? 1
+          : allValid3
+            ? 1
+            : 0;
   const progressPct = Math.round(((stepIndex - 1 + stepCompletion) / TOTAL_STEPS) * 100);
 
   return (
