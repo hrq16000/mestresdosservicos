@@ -59,4 +59,49 @@ test.describe("Triagem Preview", () => {
       page.getByRole("heading", { name: /Diagnóstico Transparente/i }),
     ).toBeVisible();
   });
+
+  test("draft expirado (>24h) é descartado e volta ao gate", async ({ page }) => {
+    await page.addInitScript(() => {
+      const oldDraft = {
+        step: "aceite",
+        form: {
+          nome: "Antigo",
+          telefone: "41999999999",
+          equipamento: "TV antiga",
+          defeito: "Defeito antigo qualquer",
+        },
+        accept1: true,
+        accept2: true,
+        accept3: true,
+        accept4: true,
+        media: [],
+        updatedAt: Date.now() - 25 * 60 * 60 * 1000, // 25h atrás
+      };
+      window.localStorage.setItem("mds_triagem_draft_v1", JSON.stringify(oldDraft));
+    });
+    await page.goto("/triagem-preview");
+    await expect(
+      page.getByRole("heading", { name: /Diagnóstico Transparente/i }),
+    ).toBeVisible();
+    await expect(page.getByText(/Retomamos seu progresso/i)).not.toBeVisible();
+  });
+
+  test("4 checkboxes obrigatórios habilitam o submit", async ({ page }) => {
+    await page.goto("/triagem-preview");
+    await page.getByRole("button", { name: /quero uma solução definitiva/i }).click();
+    await page.getByRole("button", { name: /continuar/i }).click();
+    await page.getByLabel("Nome completo").fill("Cliente Teste");
+    await page.getByLabel("WhatsApp").fill("41997452053");
+    await page.getByLabel("Equipamento").fill("iPhone 12");
+    await page
+      .getByLabel(/Descrição do defeito/i)
+      .fill("Tela sem imagem após queda, áudio funcionando.");
+    const submit = page.getByRole("button", { name: /Confirmar e abrir WhatsApp/i });
+    await expect(submit).toBeDisabled();
+    // Marca os 4 checkboxes
+    const checks = page.locator('button[role="checkbox"]');
+    await expect(checks).toHaveCount(4);
+    for (let i = 0; i < 4; i++) await checks.nth(i).click();
+    await expect(submit).toBeEnabled();
+  });
 });

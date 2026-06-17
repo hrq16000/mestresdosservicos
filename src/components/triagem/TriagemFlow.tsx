@@ -122,7 +122,7 @@ export const TriagemFlow = () => {
   const [accept1, setAccept1] = useState(initial.accept1);
   const [accept2, setAccept2] = useState(initial.accept2);
   const [accept3, setAccept3] = useState(initial.accept3);
-  const [accept4, setAccept4] = useState(false);
+  const [accept4, setAccept4] = useState(initial.accept4);
   const [media, setMedia] = useState<TriagemMedia[]>(initial.media);
   const [uploading, setUploading] = useState(false);
   const [resumed, setResumed] = useState(initial.updatedAt > 0 && initial.step !== "gate");
@@ -145,10 +145,10 @@ export const TriagemFlow = () => {
   // Persistência do rascunho (debounce simples).
   useEffect(() => {
     const t = window.setTimeout(() => {
-      saveTriagemDraft({ step, form, accept1, accept2, accept3, media });
+      saveTriagemDraft({ step, form, accept1, accept2, accept3, accept4, media });
     }, 250);
     return () => window.clearTimeout(t);
-  }, [step, form, accept1, accept2, accept3, media]);
+  }, [step, form, accept1, accept2, accept3, accept4, media]);
 
   const restart = () => {
     clearTriagemDraft();
