@@ -122,13 +122,14 @@ export const TriagemFlow = () => {
   const [accept1, setAccept1] = useState(initial.accept1);
   const [accept2, setAccept2] = useState(initial.accept2);
   const [accept3, setAccept3] = useState(initial.accept3);
+  const [accept4, setAccept4] = useState(false);
   const [media, setMedia] = useState<TriagemMedia[]>(initial.media);
   const [uploading, setUploading] = useState(false);
   const [resumed, setResumed] = useState(initial.updatedAt > 0 && initial.step !== "gate");
   const topRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const allAccepted = accept1 && accept2 && accept3;
+  const allAccepted = accept1 && accept2 && accept3 && accept4;
 
   // Scroll suave ao topo entre etapas (UX mobile)
   useEffect(() => {
@@ -156,6 +157,7 @@ export const TriagemFlow = () => {
     setAccept1(false);
     setAccept2(false);
     setAccept3(false);
+    setAccept4(false);
     setMedia([]);
     setResumed(false);
   };
@@ -294,6 +296,9 @@ export const TriagemFlow = () => {
         "✅ Taxa R$ 90 (bancada) ou R$ 99,99 (visita técnica em até 30 min)",
         "✅ Prazos: 1–3 dias úteis (celular) / 15–60 dias úteis (TV, som, placas)",
         "✅ Termos e Condições de Serviço e Garantia",
+        "✅ Orçamento WhatsApp grátis · Visita R$ 99,99 (abatida 100% se fechar)",
+        "",
+        "*Política comercial:* Orçamento por WhatsApp é 100% gratuito. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final caso o serviço seja aprovado.",
         "",
         "Aguardo orientação para coleta e início do diagnóstico.",
       ].join("\n");
@@ -403,6 +408,19 @@ export const TriagemFlow = () => {
                       Só cobramos o reparo se houver solução.
                     </p>
                   </div>
+                </div>
+
+                <div className="rounded-xl border border-amber-500/40 bg-amber-500/5 p-4 text-sm leading-relaxed">
+                  <p className="font-semibold text-foreground mb-1">
+                    💬 Orçamento por WhatsApp é 100% grátis
+                  </p>
+                  <p className="text-muted-foreground">
+                    A <strong className="text-foreground">visita técnica presencial</strong>{" "}
+                    tem taxa fixa de <strong className="text-foreground">R$ 99,99</strong> (até
+                    30 min). Esse valor é{" "}
+                    <strong className="text-foreground">100% abatido</strong> do orçamento final
+                    se você aprovar o serviço — ou seja, fechando conosco a visita sai de graça.
+                  </p>
                 </div>
 
                 <div className="flex flex-col gap-3 pt-2">
@@ -683,6 +701,18 @@ export const TriagemFlow = () => {
                             Termos e Condições de Serviço e Garantia
                           </a>
                           .
+                        </>
+                      ),
+                    },
+                    {
+                      id: "c4",
+                      checked: accept4,
+                      set: setAccept4,
+                      text: (
+                        <>
+                          Entendi que o <strong>orçamento por WhatsApp é gratuito</strong> e que
+                          a <strong>visita técnica presencial custa R$ 99,99</strong>, valor{" "}
+                          <strong>100% abatido</strong> do serviço caso eu aprove a execução.
                         </>
                       ),
                     },

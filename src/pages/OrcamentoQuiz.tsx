@@ -254,6 +254,7 @@ const OrcamentoQuiz = () => {
       `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}%0A%0A` +
       (nome ? `*Nome:* ${nome}%0A` : "") +
       (telefone ? `*WhatsApp:* ${telefone}%0A` : "") +
+      `%0A*Política comercial:* Orçamento por WhatsApp é *100%25 grátis*. Visita técnica presencial = *R$ 99,99* (até 30 min), *abatidos integralmente* do orçamento final se o serviço for aprovado.` +
       `%0AConfirmo a *política de diagnóstico R$ 90,00*: cobrado apenas se eu cancelar ou não aprovar o orçamento. Se aprovado, é abatido do total.`
     );
   };
