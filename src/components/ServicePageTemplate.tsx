@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import CategoryPricingBlock from "./CategoryPricingBlock";
 
 interface ServiceSchemaData {
   serviceName: string;
@@ -275,6 +276,9 @@ const ServicePageTemplate = ({
               </div>
             </div>
           </section>
+
+          {/* Bloco padronizado de pricing + custos */}
+          <CategoryPricingBlock category={title} />
 
           {/* Long-form intro for SEO depth */}
           {introParagraphs.length > 0 && (
