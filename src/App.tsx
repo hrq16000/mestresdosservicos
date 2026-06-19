@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
@@ -33,6 +33,8 @@ import Buscar from "./pages/Buscar";
 import TecnicosBairro from "./pages/TecnicosBairro";
 import AssistenciaTecnica from "./pages/AssistenciaTecnica";
 import Locais from "./pages/Locais";
+import CidadesAtendidas from "./pages/CidadesAtendidas";
+import BairrosAtendidos from "./pages/BairrosAtendidos";
 import Curitiba from "./pages/Curitiba";
 import SaoJoseDosPinhais from "./pages/SaoJoseDosPinhais";
 import Pinhais from "./pages/Pinhais";
@@ -631,6 +633,9 @@ const App = () => (
             ))}
 
             <Route path="/locais" element={<Locais />} />
+            <Route path="/cidades-atendidas" element={<CidadesAtendidas />} />
+            <Route path="/cidades-atendidos" element={<Navigate to="/cidades-atendidas" replace />} />
+            <Route path="/bairros-atendidos" element={<BairrosAtendidos />} />
             <Route path="/curitiba" element={<Curitiba />} />
             <Route path="/sao-jose-dos-pinhais" element={<SaoJoseDosPinhais />} />
             <Route path="/pinhais" element={<Pinhais />} />
