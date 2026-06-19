@@ -129,7 +129,13 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <Link to="/" className="flex items-center gap-3 mb-3">
-              <img src={logo} alt="Mestre dos Serviços" className="h-14 w-14 object-contain" />
+              <img
+                src={logo}
+                alt="Mestre dos Serviços"
+                className="h-20 md:h-24 w-auto object-contain"
+                width={280}
+                height={96}
+              />
             </Link>
             <p className="text-primary-foreground/80 text-sm mb-3">
               Sua casa e sua empresa nas mãos dos melhores profissionais. Qualidade, segurança e atendimento rápido.

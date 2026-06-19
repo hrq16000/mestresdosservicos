@@ -58,11 +58,11 @@ const Header = () => {
           <img
             src={logo}
             alt="Mestre dos Serviços"
-            className={`object-contain transition-all duration-300 ${
-              scrolled ? "h-10 w-10" : "h-12 w-12 md:h-16 md:w-16"
+            className={`object-contain w-auto transition-all duration-300 ${
+              scrolled ? "h-10" : "h-14 md:h-20"
             }`}
-            width={64}
-            height={64}
+            width={240}
+            height={80}
             decoding="async"
           />
           <span className="sr-only">Mestre dos Serviços</span>
