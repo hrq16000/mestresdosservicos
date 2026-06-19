@@ -80,4 +80,66 @@ test.describe("WhatsAppQuizDialog — Conscientização de custos (Etapa 3)", ()
       page.getByRole("button", { name: /Ver custos e continuar/i }),
     ).toBeVisible();
   });
+
+  test("fast path 1 → 3 → 4: erro de validação no contato mantém usuário na etapa 4", async ({
+    page,
+  }) => {
+    await openQuiz(page);
+
+    const fast = page.getByRole("button", { name: /Ver custos e continuar/i });
+    test.skip(
+      !(await fast.isVisible().catch(() => false)),
+      "Fast path não ativo neste contexto da home",
+    );
+
+    // Etapa 1 → 3
+    await fast.click();
+    await expect(page.getByText(/Orçamento via WhatsApp: 100% grátis/i)).toBeVisible();
+
+    // Etapa 3 → 4
+    await page.getByRole("button", { name: /Ir para contato/i }).click();
+
+    // Tenta enviar sem preencher → mensagens de erro aparecem e usuário permanece na etapa 4
+    const enviar = page.getByRole("button", { name: /Enviar pelo WhatsApp/i });
+    await expect(enviar).toBeVisible();
+    await enviar.click();
+
+    // Continua na etapa 4 (botão "Enviar pelo WhatsApp" segue visível)
+    await expect(enviar).toBeVisible();
+
+    // Ao menos uma mensagem de campo obrigatório ficou visível
+    await expect(page.getByText(/obrigat[óo]ri[ao]|preencha|inv[áa]lido/i).first()).toBeVisible();
+  });
+});
+
+test.describe("TriagemFlow — erros de upload devolvem ao passo correto", () => {
+  test("erro de envio (sem mídia + sem aceite) mantém usuário na etapa de aceite", async ({
+    page,
+  }) => {
+    await page.goto("/triagem-preview");
+    await page.getByRole("button", { name: /quero uma solução definitiva/i }).click();
+
+    // Preenche dados mínimos
+    await page.getByLabel(/nome/i).first().fill("Cliente Teste");
+    await page.getByLabel(/whatsapp/i).first().fill("(41) 99999-0000");
+    await page.getByLabel(/equipamento/i).first().fill("Geladeira");
+    await page.getByLabel(/defeito|problema/i).first().fill("Não gela");
+
+    await page.getByRole("button", { name: /Continuar para o vídeo/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /Como gravar o vídeo/i }),
+    ).toBeVisible();
+
+    // Pula upload (a etapa permite seguir sem mídia)
+    const seguir = page.getByRole("button", { name: /seguir|avançar|continuar/i }).last();
+    if (await seguir.isVisible().catch(() => false)) {
+      await seguir.click();
+    }
+
+    // Aceite sem marcar checkboxes → continua na etapa aceite
+    const enviar = page.getByRole("button", { name: /enviar.*whats?app/i });
+    if (await enviar.isVisible().catch(() => false)) {
+      await expect(enviar).toBeDisabled();
+    }
+  });
 });

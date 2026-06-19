@@ -1,5 +1,6 @@
 import { Check, MessageCircle, Clock, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { trackClick } from "@/lib/track";
 
 /**
  * Bloco padronizado de pricing + conscientização de custos para landings de categoria.
@@ -11,12 +12,20 @@ interface CategoryPricingBlockProps {
   category: string;
 }
 
-const openQuiz = () => {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent("mds-open-quiz"));
-};
-
 const CategoryPricingBlock = ({ category }: CategoryPricingBlockProps) => {
+  const openQuiz = () => {
+    if (typeof window === "undefined") return;
+    trackClick({
+      event: "agendar_whatsapp_click",
+      category: "conversion",
+      label: category,
+      placement: "category_pricing_block",
+      surface: "landing_category",
+      service: category,
+    });
+    window.dispatchEvent(new CustomEvent("mds-open-quiz"));
+  };
+
   return (
     <section
       className="py-10 md:py-14 bg-muted/40 border-y border-border"

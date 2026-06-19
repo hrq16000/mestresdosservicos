@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { trackClick } from "@/lib/track";
 
 type CityCard = {
   name: string;
@@ -17,6 +18,7 @@ type CityCard = {
   seo: string;
   highlights: string[];
   topNeighborhoods: string[];
+  faq?: { q: string; a: string }[];
 };
 
 const CITIES: CityCard[] = [
@@ -30,6 +32,10 @@ const CITIES: CityCard[] = [
       "Atendimento técnico em Curitiba desde 1999: eletricista, encanador, marido de aluguel, pintor, TI e CFTV nos 75 bairros oficiais, do Centro ao Tatuquara, do Batel ao CIC, da Santa Felicidade ao Boqueirão. Equipe própria com nota fiscal, garantia de 90 dias e atendimento no mesmo dia para emergências (vazamento, queda de energia, porta travada).",
     highlights: ["75 bairros oficiais", "Plantão 24h em emergências", "Convênio com condomínios"],
     topNeighborhoods: ["Batel", "Água Verde", "Centro", "Boqueirão", "Santa Felicidade", "Portão", "Cajuru", "Bigorrilho"],
+    faq: [
+      { q: "Vocês atendem em quais bairros de Curitiba?", a: "Atendemos todos os 75 bairros oficiais de Curitiba, com prioridade para Batel, Água Verde, Centro, Boqueirão, Santa Felicidade, Portão e CIC." },
+      { q: "Qual o tempo de atendimento em Curitiba?", a: "Para emergências (vazamento, queda de energia) atendemos no mesmo dia. Para serviços agendados, normalmente em até 24 horas." },
+    ],
   },
   {
     name: "São José dos Pinhais",
@@ -41,6 +47,9 @@ const CITIES: CityCard[] = [
       "Serviços técnicos em São José dos Pinhais (SJP) com atendimento rápido no Centro, Afonso Pena, Guatupê, Cidade Jardim, Borda do Campo, Aeroporto e bairros próximos ao Contorno Sul. Eletricista, encanador, marido de aluguel, pintor, suporte de TI e instalação de CFTV com orçamento sem custo pelo WhatsApp e visita técnica abatida 100% se o serviço for aprovado.",
     highlights: ["Cobertura SJP + região do Aeroporto", "Atendimento empresarial e residencial", "Rota integrada com Curitiba"],
     topNeighborhoods: ["Centro SJP", "Afonso Pena", "Guatupê", "Cidade Jardim", "Borda do Campo", "Boqueirão SJP"],
+    faq: [
+      { q: "Atendem o entorno do Aeroporto Afonso Pena?", a: "Sim. Cobrimos Afonso Pena, Cidade Jardim, Borda do Campo e bairros próximos ao Contorno Sul e ao Aeroporto." },
+    ],
   },
   {
     name: "Pinhais",
@@ -52,6 +61,9 @@ const CITIES: CityCard[] = [
       "Em Pinhais atendemos Centro, Weissópolis, Atuba, Jardim Karla, Maria Antonieta e Vila Amélia com a mesma equipe que cobre Curitiba e Colombo. Reparos elétricos, hidráulica, instalação de chuveiros, troca de disjuntores, CFTV e pequenos serviços residenciais (marido de aluguel) para casas, sobrados e condomínios, com garantia de 90 dias.",
     highlights: ["Resposta em até 24h", "Equipe que cobre toda a região", "Pacotes para condomínios"],
     topNeighborhoods: ["Centro Pinhais", "Weissópolis", "Atuba", "Jardim Karla", "Maria Antonieta"],
+    faq: [
+      { q: "O atendimento em Pinhais é o mesmo de Curitiba?", a: "Sim, a mesma equipe atende Curitiba, Pinhais e Colombo — sem cobrança adicional de deslocamento para os bairros centrais." },
+    ],
   },
   {
     name: "Colombo",
@@ -99,10 +111,17 @@ const CITIES: CityCard[] = [
   },
 ];
 
-const openQuiz = () => {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("mds-open-quiz"));
-  }
+const openQuiz = (cityName: string, placement: string) => {
+  if (typeof window === "undefined") return;
+  trackClick({
+    event: "agendar_whatsapp_click",
+    category: "conversion",
+    label: cityName,
+    placement,
+    surface: "cidades_atendidas",
+    city: cityName,
+  });
+  window.dispatchEvent(new CustomEvent("mds-open-quiz"));
 };
 
 const CHIPS = ["Todas", "Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"];
@@ -139,8 +158,25 @@ const CidadesAtendidas = () => {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
-      { "@type": "ListItem", position: 2, name: "Cidades atendidas", item: canonical },
+      { "@type": "ListItem", position: 2, name: "Atendimento", item: "https://www.mestredosservicos.com.br/locais" },
+      { "@type": "ListItem", position: 3, name: "Cidades atendidas", item: canonical },
     ],
+  };
+
+  const allFaqs = CITIES.flatMap((c) =>
+    (c.faq ?? []).map((f) => ({
+      q: `${f.q.replace(/\?$/, "")} (${c.name})?`,
+      a: f.a,
+    })),
+  );
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: allFaqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
   };
 
   return (
@@ -159,6 +195,7 @@ const CidadesAtendidas = () => {
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -257,18 +294,39 @@ const CidadesAtendidas = () => {
                     </div>
 
                     <div className="mt-auto flex flex-wrap gap-2">
-                      <Button onClick={openQuiz} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                      <Button onClick={() => openQuiz(c.name, "city_card")} className="bg-primary hover:bg-primary/90 text-primary-foreground min-h-11">
                         <MessageCircle className="w-4 h-4 mr-2" aria-hidden="true" />
                         Agendar via WhatsApp
                       </Button>
                       <Button asChild variant="outline">
-                        <Link to={c.href}>Ver página de {c.name}</Link>
+                        <Link to={c.href} aria-label={`Abrir página da cidade de ${c.name}`}>Ver página de {c.name}</Link>
                       </Button>
                     </div>
                   </article>
                 ))}
               </div>
             )}
+          </div>
+        </section>
+
+        <section className="py-12 bg-muted/20" aria-labelledby="faq-title">
+          <div className="container max-w-3xl">
+            <h2 id="faq-title" className="font-display text-2xl md:text-3xl font-bold text-center mb-6">
+              Perguntas frequentes por cidade
+            </h2>
+            <div className="space-y-3">
+              {allFaqs.map((f, i) => (
+                <details
+                  key={i}
+                  className="rounded-lg border border-border bg-card p-4 group open:shadow-sm"
+                >
+                  <summary className="cursor-pointer font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+                    {f.q}
+                  </summary>
+                  <p className="mt-2 text-sm text-foreground/75 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

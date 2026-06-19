@@ -33,8 +33,9 @@ import Buscar from "./pages/Buscar";
 import TecnicosBairro from "./pages/TecnicosBairro";
 import AssistenciaTecnica from "./pages/AssistenciaTecnica";
 import Locais from "./pages/Locais";
-import CidadesAtendidas from "./pages/CidadesAtendidas";
-import BairrosAtendidos from "./pages/BairrosAtendidos";
+import { lazy, Suspense } from "react";
+const CidadesAtendidas = lazy(() => import("./pages/CidadesAtendidas"));
+const BairrosAtendidos = lazy(() => import("./pages/BairrosAtendidos"));
 import Curitiba from "./pages/Curitiba";
 import SaoJoseDosPinhais from "./pages/SaoJoseDosPinhais";
 import Pinhais from "./pages/Pinhais";
@@ -633,9 +634,23 @@ const App = () => (
             ))}
 
             <Route path="/locais" element={<Locais />} />
-            <Route path="/cidades-atendidas" element={<CidadesAtendidas />} />
+            <Route
+              path="/cidades-atendidas"
+              element={
+                <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+                  <CidadesAtendidas />
+                </Suspense>
+              }
+            />
             <Route path="/cidades-atendidos" element={<Navigate to="/cidades-atendidas" replace />} />
-            <Route path="/bairros-atendidos" element={<BairrosAtendidos />} />
+            <Route
+              path="/bairros-atendidos"
+              element={
+                <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+                  <BairrosAtendidos />
+                </Suspense>
+              }
+            />
             <Route path="/curitiba" element={<Curitiba />} />
             <Route path="/sao-jose-dos-pinhais" element={<SaoJoseDosPinhais />} />
             <Route path="/pinhais" element={<Pinhais />} />
