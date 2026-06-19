@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackCommunity } from "@/lib/track";
 
@@ -135,6 +135,8 @@ const Footer = () => {
                 className="h-20 md:h-24 w-auto object-contain"
                 width={280}
                 height={96}
+                loading="lazy"
+                decoding="async"
               />
             </Link>
             <p className="text-primary-foreground/80 text-sm mb-3">

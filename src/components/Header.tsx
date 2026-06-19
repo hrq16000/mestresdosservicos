@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, MessageCircle, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import LocationSelector from "./LocationSelector";
 import GlobalSearch from "./GlobalSearch";
@@ -64,6 +64,8 @@ const Header = () => {
             width={240}
             height={80}
             decoding="async"
+            // LCP candidate no topo da página: prioriza o download
+            fetchPriority="high"
           />
           <span className="sr-only">Mestre dos Serviços</span>
         </Link>
