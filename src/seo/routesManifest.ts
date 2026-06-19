@@ -1,6 +1,15 @@
 import { ARTICLES, TODAY_ISO, getCategories, type BlogFAQ } from "../data/blogArticles";
 import { BAIRRO_SERVICOS } from "../data/bairroServicos";
 import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
+import { CIDADES_ATENDIDAS } from "../data/cidadesAtendidas";
+import {
+  buildCidadesBreadcrumb,
+  buildCidadesFaqSchema,
+  buildCidadesItemList,
+  buildBairrosBreadcrumb,
+  buildBairrosFaqSchema,
+  buildBairrosItemList,
+} from "../lib/locationSchemas";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const DEFAULT_OG = `${SITE}/og-image.jpg`;
