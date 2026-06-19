@@ -135,6 +135,8 @@ const Footer = () => {
                 className="h-20 md:h-24 w-auto object-contain"
                 width={280}
                 height={96}
+                loading="lazy"
+                decoding="async"
               />
             </Link>
             <p className="text-primary-foreground/80 text-sm mb-3">
