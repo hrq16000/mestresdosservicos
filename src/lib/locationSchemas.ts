@@ -3,7 +3,7 @@
  * Extraídos para módulo puro de modo a permitir validação automática (vitest)
  * de invariantes de Rich Results — duplicatas, numberOfItems, URLs/âncoras únicas.
  */
-import { BAIRROS_TOP } from "@/data/bairroServicos";
+import { BAIRROS_TOP } from "../data/bairroServicos";
 
 export const SITE_ORIGIN = "https://www.mestredosservicos.com.br";
 
