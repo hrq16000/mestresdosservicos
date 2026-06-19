@@ -8,6 +8,12 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { trackClick } from "@/lib/track";
+import {
+  buildCidadesBreadcrumb,
+  buildCidadesFaqSchema,
+  buildCidadesFaqs,
+  buildCidadesItemList,
+} from "@/lib/locationSchemas";
 
 type CityCard = {
   name: string;
@@ -141,43 +147,10 @@ const CidadesAtendidas = () => {
 
   const canonical = "https://www.mestredosservicos.com.br/cidades-atendidas";
 
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Cidades atendidas — Mestre dos Serviços",
-    itemListElement: CITIES.map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      url: `https://www.mestredosservicos.com.br${c.href}`,
-      name: `${c.name} — ${c.state}`,
-    })),
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
-      { "@type": "ListItem", position: 2, name: "Atendimento", item: "https://www.mestredosservicos.com.br/locais" },
-      { "@type": "ListItem", position: 3, name: "Cidades atendidas", item: canonical },
-    ],
-  };
-
-  const allFaqs = CITIES.flatMap((c) =>
-    (c.faq ?? []).map((f) => ({
-      q: `${f.q.replace(/\?$/, "")} (${c.name})?`,
-      a: f.a,
-    })),
-  );
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: allFaqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
+  const itemListSchema = buildCidadesItemList(CITIES);
+  const breadcrumbSchema = buildCidadesBreadcrumb();
+  const allFaqs = buildCidadesFaqs(CITIES);
+  const faqSchema = buildCidadesFaqSchema(CITIES);
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
