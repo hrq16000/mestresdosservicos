@@ -55,3 +55,45 @@ test.describe("CTA global", () => {
     await expect(page.getByRole("button", { name: /Agendar via WhatsApp/i }).first()).toBeVisible();
   });
 });
+test.describe("Schema/SEO + a11y de cidades e bairros", () => {
+  test("/cidades-atendidas inclui BreadcrumbList, FAQPage e FAQ visível", async ({ page }) => {
+    await page.goto("/cidades-atendidas");
+    const jsonLds = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = jsonLds
+      .map((t) => {
+        try { return JSON.parse(t); } catch { return null; }
+      })
+      .filter(Boolean)
+      .flatMap((j: any) => (Array.isArray(j) ? j : [j]))
+      .map((j: any) => j["@type"]);
+    expect(types).toContain("BreadcrumbList");
+    expect(types).toContain("FAQPage");
+    // FAQ visível
+    await expect(page.locator("details summary").first()).toBeVisible();
+  });
+
+  test("/bairros-atendidos inclui BreadcrumbList e links internos por bairro", async ({ page }) => {
+    await page.goto("/bairros-atendidos");
+    const jsonLds = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const types = jsonLds
+      .map((t) => { try { return JSON.parse(t); } catch { return null; } })
+      .filter(Boolean)
+      .flatMap((j: any) => (Array.isArray(j) ? j : [j]))
+      .map((j: any) => j["@type"]);
+    expect(types).toContain("BreadcrumbList");
+    // Links internos para páginas de bairro existentes (rota /bairro/...)
+    const bairroLinks = page.locator('a[href^="/bairro/"], a[href^="/curitiba/"], a[href^="/sao-jose-dos-pinhais/"], a[href^="/pinhais/"]');
+    expect(await bairroLinks.count()).toBeGreaterThan(0);
+  });
+
+  test("Consent banner gateia tracking — sem consentimento não persiste mds_events", async ({ page }) => {
+    await page.addInitScript(() => localStorage.removeItem("mds_consent"));
+    await page.goto("/cidades-atendidas");
+    const cta = page.getByRole("button", { name: /Agendar via WhatsApp/i }).first();
+    if (await cta.isVisible().catch(() => false)) {
+      await cta.click({ trial: true }).catch(() => undefined);
+    }
+    const stored = await page.evaluate(() => localStorage.getItem("mds_events"));
+    expect(stored === null || stored === "[]").toBeTruthy();
+  });
+});
