@@ -62,6 +62,8 @@ import { lazy, Suspense } from "react";
 
 // Lazy-loaded pages (code-split per route to keep index.js small)
 const MarcaCidade = lazy(() => import("./pages/MarcaCidade"));
+const CidadesAtendidas = lazy(() => import("./pages/CidadesAtendidas"));
+const BairrosAtendidos = lazy(() => import("./pages/BairrosAtendidos"));
 const InterfoniaPage = lazy(() => import("./pages/InterfoniaPage"));
 const AlarmesPage = lazy(() => import("./pages/AlarmesPage"));
 const TriagemPreview = lazy(() => import("./pages/TriagemPreview"));
