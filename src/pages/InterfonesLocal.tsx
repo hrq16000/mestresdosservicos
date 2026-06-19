@@ -240,7 +240,7 @@ const InterfonesLocal = () => {
                 defaultCity={city.name}
                 defaultNeighborhood={bairro?.name}
                 surface={bairro ? "interfones_bairro_final" : "interfones_cidade_final"}
-                label="Chamar no WhatsApp"
+                label="Agendar via WhatsApp"
                 variant="default"
                 size="xl"
                 placement="final"

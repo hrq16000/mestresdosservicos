@@ -63,7 +63,7 @@ const PriceWhatsAppCTA = ({
       >
         <Button variant="hero" size="lg" className="cta-shine gap-2">
           <MessageCircle className="h-5 w-5" />
-          Chamar no WhatsApp
+          Agendar via WhatsApp
         </Button>
       </a>
     </div>
