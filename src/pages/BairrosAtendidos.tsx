@@ -9,6 +9,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
 import { trackClick } from "@/lib/track";
+import {
+  BAIRROS_FAQS,
+  buildBairrosBreadcrumb,
+  buildBairrosFaqSchema,
+  buildBairrosItemList,
+  dedupedBairros,
+} from "@/lib/locationSchemas";
 
 const CHIPS = ["Todas", "Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo", "Piraquara"];
 
@@ -26,16 +33,7 @@ const openQuiz = (placement: string, city?: string, neighborhood?: string) => {
   window.dispatchEvent(new CustomEvent("mds-open-quiz"));
 };
 
-// dedupe pelo par bairroSlug+citySlug
-const allBairros = (() => {
-  const seen = new Set<string>();
-  return BAIRROS_TOP.filter((b) => {
-    const key = `${b.citySlug}:${b.bairroSlug}`;
-    if (seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
-})();
+const allBairros = dedupedBairros;
 
 const BairrosAtendidos = () => {
   const [query, setQuery] = useState("");
@@ -62,64 +60,10 @@ const BairrosAtendidos = () => {
 
   const canonical = "https://www.mestredosservicos.com.br/bairros-atendidos";
 
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: "Bairros atendidos — Curitiba e Região Metropolitana",
-    numberOfItems: allBairros.length,
-    itemListElement: allBairros.slice(0, 100).map((b, i) => {
-      const slug = b.bairro
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "");
-      return {
-        "@type": "ListItem",
-        position: i + 1,
-        name: `${b.bairro} — ${b.cidade}`,
-        url: `https://www.mestredosservicos.com.br/${b.citySlug}#bairro-${slug}`,
-      };
-    }),
-  };
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
-      { "@type": "ListItem", position: 2, name: "Atendimento", item: "https://www.mestredosservicos.com.br/locais" },
-      { "@type": "ListItem", position: 3, name: "Bairros atendidos", item: canonical },
-    ],
-  };
-
-  const faqs = [
-    {
-      q: "Vocês cobram taxa de deslocamento por bairro?",
-      a: "Não. Para bairros de Curitiba, Pinhais, Colombo, São José dos Pinhais, Araucária e Campo Largo já incluímos o deslocamento. A visita técnica é R$ 99,99 (até 30 min) e é 100% abatida do valor final se o serviço for aprovado.",
-    },
-    {
-      q: "Como faço para confirmar se atendem meu bairro?",
-      a: "Use a busca acima ou filtre pela cidade. Se seu bairro não aparecer na lista, envie uma mensagem pelo WhatsApp — temos rotas conjuntas que cobrem áreas próximas mesmo sem página dedicada.",
-    },
-    {
-      q: "Quais serviços estão disponíveis em todos os bairros?",
-      a: "Eletricista, encanador, marido de aluguel, pintor, suporte de TI/informática e instalação de CFTV. Para serviços maiores (reformas, projetos elétricos) fazemos orçamento sob medida via WhatsApp.",
-    },
-    {
-      q: "Atendem condomínios e empresas no bairro?",
-      a: "Sim. Temos rotina com síndicos e gestores prediais em diversos bairros, com plantão, manutenção preventiva e contrato anual. Solicite uma proposta sob medida.",
-    },
-  ];
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
+  const itemListSchema = buildBairrosItemList(allBairros);
+  const breadcrumbSchema = buildBairrosBreadcrumb();
+  const faqs = BAIRROS_FAQS;
+  const faqSchema = buildBairrosFaqSchema();
 
   return (
     <div className="min-h-screen flex flex-col bg-background">

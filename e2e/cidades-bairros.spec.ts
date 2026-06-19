@@ -96,4 +96,25 @@ test.describe("Schema/SEO + a11y de cidades e bairros", () => {
     const stored = await page.evaluate(() => localStorage.getItem("mds_events"));
     expect(stored === null || stored === "[]").toBeTruthy();
   });
+
+  test("Consent granted: clique em Agendar persiste evento em mds_events", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("mds_consent", "granted"));
+    await page.goto("/cidades-atendidas");
+    const cta = page.getByRole("button", { name: /Agendar via WhatsApp/i }).first();
+    await cta.click().catch(() => undefined);
+    const stored = await page.evaluate(() => localStorage.getItem("mds_events"));
+    expect(stored).not.toBeNull();
+    const arr = JSON.parse(stored ?? "[]");
+    expect(Array.isArray(arr)).toBeTruthy();
+    expect(arr.some((e: any) => e.event === "agendar_whatsapp_click")).toBeTruthy();
+  });
+
+  test("Consent denied: clique em Agendar NÃO persiste evento", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("mds_consent", "denied"));
+    await page.goto("/cidades-atendidas");
+    const cta = page.getByRole("button", { name: /Agendar via WhatsApp/i }).first();
+    await cta.click().catch(() => undefined);
+    const stored = await page.evaluate(() => localStorage.getItem("mds_events"));
+    expect(stored === null || stored === "[]").toBeTruthy();
+  });
 });
