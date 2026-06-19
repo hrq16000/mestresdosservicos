@@ -1,0 +1,96 @@
+import { Link } from "react-router-dom";
+import {
+  Zap,
+  Droplet,
+  Wrench,
+  PaintRoller,
+  Monitor,
+  Camera,
+  Armchair,
+  MapPin,
+  Building2,
+  Sparkles,
+  HelpCircle,
+  BookOpen,
+} from "lucide-react";
+
+/**
+ * Bloco de navegação cruzada ("Facilities") que interliga todas as
+ * páginas-pilares: serviços, cidades, bairros, premium, FAQ e blog.
+ * Renderizado em /cidades-atendidas, /bairros-atendidos e em outros
+ * hubs para criar uma rede densa de links internos (SEO + UX).
+ */
+type FacilityLink = {
+  to: string;
+  label: string;
+  desc: string;
+  Icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+};
+
+const FACILITIES: FacilityLink[] = [
+  { to: "/eletrica", label: "Eletricista", desc: "Disjuntores, tomadas, quadros e emergência 24h", Icon: Zap },
+  { to: "/hidraulica", label: "Hidráulica", desc: "Vazamentos, desentupimento, caixas d'água", Icon: Droplet },
+  { to: "/marido-de-aluguel", label: "Marido de aluguel", desc: "Pequenos reparos e manutenção residencial", Icon: Wrench },
+  { to: "/pintura", label: "Pintura", desc: "Internas, externas e retoques", Icon: PaintRoller },
+  { to: "/informatica", label: "Informática / TI", desc: "Computadores, redes, suporte empresarial", Icon: Monitor },
+  { to: "/cftv", label: "CFTV / Câmeras", desc: "Instalação e manutenção de câmeras de segurança", Icon: Camera },
+  { to: "/montagem-moveis", label: "Montagem de móveis", desc: "Guarda-roupas, camas, planejados", Icon: Armchair },
+  { to: "/assistencia-premium", label: "Assistência Premium", desc: "Reparos avançados de Apple e GPUs", Icon: Sparkles },
+  { to: "/cidades-atendidas", label: "Cidades atendidas", desc: "Curitiba, SJP, Pinhais, Colombo, Araucária…", Icon: MapPin },
+  { to: "/bairros-atendidos", label: "Bairros atendidos", desc: "Mais de 100 bairros da RMC", Icon: Building2 },
+  { to: "/blog", label: "Blog técnico", desc: "Guias, dicas e tutoriais", Icon: BookOpen },
+  { to: "/contato", label: "FAQ e contato", desc: "Tire dúvidas e fale com a equipe", Icon: HelpCircle },
+];
+
+type Props = {
+  /** Rota atual — omitida da grade para evitar auto-link redundante. */
+  currentPath?: string;
+  title?: string;
+  subtitle?: string;
+};
+
+const FacilitiesNav = ({
+  currentPath,
+  title = "Explore todos os serviços e atendimentos",
+  subtitle = "Navegue rapidamente entre nossos pilares, cidades e bairros — tudo conectado para você encontrar o atendimento certo em segundos.",
+}: Props) => {
+  const items = FACILITIES.filter((f) => f.to !== currentPath);
+
+  return (
+    <section className="py-12 bg-background border-t border-border/60" aria-labelledby="facilities-nav-title">
+      <div className="container">
+        <header className="text-center max-w-2xl mx-auto mb-8">
+          <h2 id="facilities-nav-title" className="font-display text-2xl md:text-3xl font-bold mb-2">
+            {title}
+          </h2>
+          <p className="text-sm md:text-base text-foreground/70">{subtitle}</p>
+        </header>
+
+        <nav aria-label="Mapa de serviços e atendimentos">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            {items.map(({ to, label, desc, Icon }) => (
+              <li key={to}>
+                <Link
+                  to={to}
+                  className="group flex h-full flex-col gap-1 rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="flex items-center gap-2">
+                    <span className="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-secondary/15 text-primary">
+                      <Icon className="w-4 h-4" aria-hidden={true} />
+                    </span>
+                    <span className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                      {label}
+                    </span>
+                  </span>
+                  <span className="text-xs text-foreground/65 leading-snug">{desc}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+  );
+};
+
+export default FacilitiesNav;
