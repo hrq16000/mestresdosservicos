@@ -3,7 +3,7 @@
  * Extraídos para módulo puro de modo a permitir validação automática (vitest)
  * de invariantes de Rich Results — duplicatas, numberOfItems, URLs/âncoras únicas.
  */
-import { BAIRROS_TOP } from "@/data/bairroServicos";
+import { BAIRROS_TOP } from "../data/bairroServicos";
 
 export const SITE_ORIGIN = "https://www.mestredosservicos.com.br";
 
@@ -72,9 +72,10 @@ const slugify = (s: string) =>
     .replace(/(^-|-$)/g, "");
 
 /** Lista deduplicada (citySlug + bairroSlug) usada pela página e pelo schema. */
-export const dedupedBairros = (() => {
+type BairroTop = (typeof BAIRROS_TOP)[number];
+export const dedupedBairros: BairroTop[] = (() => {
   const seen = new Set<string>();
-  return BAIRROS_TOP.filter((b) => {
+  return BAIRROS_TOP.filter((b: BairroTop) => {
     const key = `${b.citySlug}:${b.bairroSlug}`;
     if (seen.has(key)) return false;
     seen.add(key);
