@@ -8,13 +8,22 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
+import { trackClick } from "@/lib/track";
 
 const CHIPS = ["Todas", "Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo", "Piraquara"];
 
-const openQuiz = () => {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("mds-open-quiz"));
-  }
+const openQuiz = (placement: string, city?: string, neighborhood?: string) => {
+  if (typeof window === "undefined") return;
+  trackClick({
+    event: "agendar_whatsapp_click",
+    category: "conversion",
+    label: neighborhood ? `${neighborhood} - ${city}` : city ?? "geral",
+    placement,
+    surface: "bairros_atendidos",
+    city,
+    neighborhood,
+  });
+  window.dispatchEvent(new CustomEvent("mds-open-quiz"));
 };
 
 // dedupe pelo par bairroSlug+citySlug
@@ -65,6 +74,44 @@ const BairrosAtendidos = () => {
     })),
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Atendimento", item: "https://www.mestredosservicos.com.br/locais" },
+      { "@type": "ListItem", position: 3, name: "Bairros atendidos", item: canonical },
+    ],
+  };
+
+  const faqs = [
+    {
+      q: "Vocês cobram taxa de deslocamento por bairro?",
+      a: "Não. Para bairros de Curitiba, Pinhais, Colombo, São José dos Pinhais, Araucária e Campo Largo já incluímos o deslocamento. A visita técnica é R$ 99,99 (até 30 min) e é 100% abatida do valor final se o serviço for aprovado.",
+    },
+    {
+      q: "Como faço para confirmar se atendem meu bairro?",
+      a: "Use a busca acima ou filtre pela cidade. Se seu bairro não aparecer na lista, envie uma mensagem pelo WhatsApp — temos rotas conjuntas que cobrem áreas próximas mesmo sem página dedicada.",
+    },
+    {
+      q: "Quais serviços estão disponíveis em todos os bairros?",
+      a: "Eletricista, encanador, marido de aluguel, pintor, suporte de TI/informática e instalação de CFTV. Para serviços maiores (reformas, projetos elétricos) fazemos orçamento sob medida via WhatsApp.",
+    },
+    {
+      q: "Atendem condomínios e empresas no bairro?",
+      a: "Sim. Temos rotina com síndicos e gestores prediais em diversos bairros, com plantão, manutenção preventiva e contrato anual. Solicite uma proposta sob medida.",
+    },
+  ];
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Helmet>
@@ -80,6 +127,8 @@ const BairrosAtendidos = () => {
         <meta property="og:url" content={canonical} />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -142,7 +191,7 @@ const BairrosAtendidos = () => {
                         {cidade}
                         <span className="text-foreground/50 text-sm font-normal">({lista.length} bairros)</span>
                       </h2>
-                      <Button size="sm" onClick={openQuiz} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                      <Button size="sm" onClick={() => openQuiz("city_section", cidade)} className="bg-primary hover:bg-primary/90 text-primary-foreground min-h-11">
                         <MessageCircle className="w-4 h-4 mr-1" aria-hidden="true" />
                         Agendar via WhatsApp
                       </Button>
@@ -169,13 +218,31 @@ const BairrosAtendidos = () => {
           </div>
         </section>
 
+        <section className="py-12 bg-muted/20" aria-labelledby="bairros-faq-title">
+          <div className="container max-w-3xl">
+            <h2 id="bairros-faq-title" className="font-display text-2xl md:text-3xl font-bold text-center mb-6">
+              Perguntas frequentes — atendimento por bairro
+            </h2>
+            <div className="space-y-3">
+              {faqs.map((f, i) => (
+                <details key={i} className="rounded-lg border border-border bg-card p-4 open:shadow-sm">
+                  <summary className="cursor-pointer font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+                    {f.q}
+                  </summary>
+                  <p className="mt-2 text-sm text-foreground/75 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="py-10 bg-muted/30">
           <div className="container max-w-3xl text-center">
             <h2 className="font-display text-xl md:text-2xl font-bold mb-3">Atendimento em todo seu bairro</h2>
             <p className="text-foreground/75 text-sm md:text-base mb-4">
               Eletricista, encanador, marido de aluguel, pintor, suporte de TI e CFTV em mais de {allBairros.length} bairros de Curitiba e Região. Orçamento grátis pelo WhatsApp, visita técnica R$ 99,99 (até 30 min) abatida 100% se o serviço for aprovado.
             </p>
-            <Button size="lg" onClick={openQuiz} className="bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button size="lg" onClick={() => openQuiz("final_cta")} className="bg-primary hover:bg-primary/90 text-primary-foreground min-h-11">
               <MessageCircle className="w-5 h-5 mr-2" aria-hidden="true" />
               Agendar via WhatsApp
             </Button>
