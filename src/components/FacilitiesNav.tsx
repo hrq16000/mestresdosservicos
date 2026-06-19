@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import type { LucideIcon } from "lucide-react";
 import {
   Zap,
   Droplet,
@@ -24,7 +25,7 @@ type FacilityLink = {
   to: string;
   label: string;
   desc: string;
-  Icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+  Icon: LucideIcon;
 };
 
 const FACILITIES: FacilityLink[] = [
