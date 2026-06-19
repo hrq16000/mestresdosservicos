@@ -7,323 +7,327 @@ import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
 import GlobalLocationPrompt from "./components/GlobalLocationPrompt";
-import MarcaCidade from "./pages/MarcaCidade";
-import InterfoniaPage from "./pages/InterfoniaPage";
-import AlarmesPage from "./pages/AlarmesPage";
 
 // Pages
 import Index from "./pages/Index";
-import TriagemPreview from "./pages/TriagemPreview";
-import Servicos from "./pages/Servicos";
-import Eletrica from "./pages/Eletrica";
-import Hidraulica from "./pages/Hidraulica";
-import HidraulicaLocal from "./pages/HidraulicaLocal";
-import Pintura from "./pages/Pintura";
-import MaridoDeAluguel from "./pages/MaridoDeAluguel";
-import Informatica from "./pages/Informatica";
-import CFTV from "./pages/CFTV";
-import Fechaduras from "./pages/Fechaduras";
-import ArCondicionado from "./pages/ArCondicionado";
-import Drywall from "./pages/Drywall";
-import AlarmesPilar from "./pages/AlarmesPilar";
-import Interfones from "./pages/Interfones";
-import InterfonesLocal from "./pages/InterfonesLocal";
-import OutraCidade from "./pages/OutraCidade";
-import Buscar from "./pages/Buscar";
-import TecnicosBairro from "./pages/TecnicosBairro";
-import AssistenciaTecnica from "./pages/AssistenciaTecnica";
-import Locais from "./pages/Locais";
-import { lazy, Suspense } from "react";
-const CidadesAtendidas = lazy(() => import("./pages/CidadesAtendidas"));
-const BairrosAtendidos = lazy(() => import("./pages/BairrosAtendidos"));
-import Curitiba from "./pages/Curitiba";
-import SaoJoseDosPinhais from "./pages/SaoJoseDosPinhais";
-import Pinhais from "./pages/Pinhais";
-import Colombo from "./pages/Colombo";
-import Araucaria from "./pages/Araucaria";
-import CampoLargo from "./pages/CampoLargo";
-import Piraquara from "./pages/Piraquara";
-import CapitalPage from "./pages/CapitalPage";
-import Contato from "./pages/Contato";
 import NotFound from "./pages/NotFound";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import Auth from "./pages/Auth";
-import Construcao from "./pages/Construcao";
-import ConstrucaoCategoria from "./pages/ConstrucaoCategoria";
-import Eletronicos from "./pages/Eletronicos";
-import EletronicosCategoria from "./pages/EletronicosCategoria";
-import EletronicosCategoriaBairro from "./pages/EletronicosCategoriaBairro";
-import Tecnicos from "./pages/Tecnicos";
-import TecnicosCategoria from "./pages/TecnicosCategoria";
-import TecnicosCategoriaBairro from "./pages/TecnicosCategoriaBairro";
 
 // FAQ Pages
-import FAQInformatica from "./pages/faq/FAQInformatica";
-import FAQAssistenciaTecnica from "./pages/faq/FAQAssistenciaTecnica";
-import FAQEletrica from "./pages/faq/FAQEletrica";
-import FAQHidraulica from "./pages/faq/FAQHidraulica";
-import FAQPintura from "./pages/faq/FAQPintura";
-import FAQMaridoAluguel from "./pages/faq/FAQMaridoAluguel";
-import FAQCFTV from "./pages/faq/FAQCFTV";
-import FAQMontagemMoveis from "./pages/faq/FAQMontagemMoveis";
 
 // About Service Pages
-import SobreInformatica from "./pages/sobre/SobreInformatica";
-import SobreAssistenciaTecnica from "./pages/sobre/SobreAssistenciaTecnica";
-import SobreEletrica from "./pages/sobre/SobreEletrica";
-import SobreHidraulica from "./pages/sobre/SobreHidraulica";
-import SobrePintura from "./pages/sobre/SobrePintura";
-import SobreMaridoAluguel from "./pages/sobre/SobreMaridoAluguel";
-import SobreCFTV from "./pages/sobre/SobreCFTV";
 
 // Specific Service Pages
-import FormatacaoComputador from "./pages/servicos/FormatacaoComputador";
-import ManutencaoNotebook from "./pages/servicos/ManutencaoNotebook";
-import SuporteTecnico from "./pages/servicos/SuporteTecnico";
-import RedeWifi from "./pages/servicos/RedeWifi";
-import BackupDados from "./pages/servicos/BackupDados";
-import RecuperacaoDados from "./pages/servicos/RecuperacaoDados";
-import LimpezaVirus from "./pages/servicos/LimpezaVirus";
-import UpgradeHardware from "./pages/servicos/UpgradeHardware";
-import MontagemMoveis from "./pages/servicos/MontagemMoveis";
-import MontagemMoveisCuritiba from "./pages/servicos/MontagemMoveisCuritiba";
-import MontagemMoveisSaoJose from "./pages/servicos/MontagemMoveisSaoJose";
-import MontagemMoveisPinhais from "./pages/servicos/MontagemMoveisPinhais";
-import MontagemMoveisColombo from "./pages/servicos/MontagemMoveisColombo";
-import MontagemMoveisAraucaria from "./pages/servicos/MontagemMoveisAraucaria";
-import MontagemMoveisCampoLargo from "./pages/servicos/MontagemMoveisCampoLargo";
 
 // Montagem de Móveis - Bairros Curitiba
-import MontagemMoveisBatel from "./pages/bairros/MontagemMoveisBatel";
-import MontagemMoveisAguaVerde from "./pages/bairros/MontagemMoveisAguaVerde";
-import MontagemMoveisCentroCuritiba from "./pages/bairros/MontagemMoveisCentroCuritiba";
-import MontagemMoveisPortao from "./pages/bairros/MontagemMoveisPortao";
-import MontagemMoveisBoqueiraoCtba from "./pages/bairros/MontagemMoveisBoqueiraoCtba";
-import MontagemMoveisSantaFelicidade from "./pages/bairros/MontagemMoveisSantaFelicidade";
-import MontagemMoveisXaxim from "./pages/bairros/MontagemMoveisXaxim";
-import MontagemMoveisCajuru from "./pages/bairros/MontagemMoveisCajuru";
-import MontagemMoveisBoaVista from "./pages/bairros/MontagemMoveisBoaVista";
-import MontagemMoveisBacacheri from "./pages/bairros/MontagemMoveisBacacheri";
-import MontagemMoveisNovoMundo from "./pages/bairros/MontagemMoveisNovoMundo";
-import MontagemMoveisPinheirinho from "./pages/bairros/MontagemMoveisPinheirinho";
-import MontagemMoveisCapaoRaso from "./pages/bairros/MontagemMoveisCapaoRaso";
-import MontagemMoveisSitioCercado from "./pages/bairros/MontagemMoveisSitioCercado";
-import MontagemMoveisCIC from "./pages/bairros/MontagemMoveisCIC";
-import MontagemMoveisTatuquara from "./pages/bairros/MontagemMoveisTatuquara";
-import MontagemMoveisUberaba from "./pages/bairros/MontagemMoveisUberaba";
-import MontagemMoveisBigorrilho from "./pages/bairros/MontagemMoveisBigorrilho";
-import MontagemMoveisCristoRei from "./pages/bairros/MontagemMoveisCristoRei";
-import MontagemMoveisMerces from "./pages/bairros/MontagemMoveisMerces";
-import MontagemMoveisJardimBotanico from "./pages/bairros/MontagemMoveisJardimBotanico";
-import MontagemMoveisCabral from "./pages/bairros/MontagemMoveisCabral";
-import MontagemMoveisJuveve from "./pages/bairros/MontagemMoveisJuveve";
 
 // Montagem de Móveis - Bairros São José dos Pinhais
-import MontagemMoveisCentroSaoJose from "./pages/bairros/MontagemMoveisCentroSaoJose";
-import MontagemMoveisAfonsoPena from "./pages/bairros/MontagemMoveisAfonsoPena";
-import MontagemMoveisGuatupe from "./pages/bairros/MontagemMoveisGuatupe";
-import MontagemMoveisCidadeJardim from "./pages/bairros/MontagemMoveisCidadeJardim";
-import MontagemMoveisBoqueiraoSaoJose from "./pages/bairros/MontagemMoveisBoqueiraoSaoJose";
-import MontagemMoveisCruzeiro from "./pages/bairros/MontagemMoveisCruzeiro";
-import MontagemMoveisPedroMoro from "./pages/bairros/MontagemMoveisPedroMoro";
-import MontagemMoveisIPE from "./pages/bairros/MontagemMoveisIPE";
-import MontagemMoveisColoniaRioGrande from "./pages/bairros/MontagemMoveisColoniaRioGrande";
-import MontagemMoveisAristocrata from "./pages/bairros/MontagemMoveisAristocrata";
 
 // Montagem de Móveis - Bairros Colombo
-import MontagemMoveisCentroColombo from "./pages/bairros/MontagemMoveisCentroColombo";
-import MontagemMoveisMaracana from "./pages/bairros/MontagemMoveisMaracana";
-import MontagemMoveisAtubaColombo from "./pages/bairros/MontagemMoveisAtubaColombo";
-import MontagemMoveisRocaGrande from "./pages/bairros/MontagemMoveisRocaGrande";
-import MontagemMoveisOsasco from "./pages/bairros/MontagemMoveisOsasco";
-import MontagemMoveisPalmital from "./pages/bairros/MontagemMoveisPalmital";
-import MontagemMoveisGuaraituba from "./pages/bairros/MontagemMoveisGuaraituba";
-import MontagemMoveisAltoMaracana from "./pages/bairros/MontagemMoveisAltoMaracana";
 
 // Montagem de Móveis - Bairros Pinhais
-import MontagemMoveisCentroPinhais from "./pages/bairros/MontagemMoveisCentroPinhais";
-import MontagemMoveisVargemGrande from "./pages/bairros/MontagemMoveisVargemGrande";
-import MontagemMoveisWeissopolis from "./pages/bairros/MontagemMoveisWeissopolis";
-import MontagemMoveisEmilianoPerneta from "./pages/bairros/MontagemMoveisEmilianoPerneta";
-import MontagemMoveisEstanciaPinhais from "./pages/bairros/MontagemMoveisEstanciaPinhais";
-import MontagemMoveisMariaAntonieta from "./pages/bairros/MontagemMoveisMariaAntonieta";
-import MontagemMoveisVilaTaruma from "./pages/bairros/MontagemMoveisVilaTaruma";
 
 // Montagem de Móveis - Bairros Araucária
-import MontagemMoveisCentroAraucaria from "./pages/bairros/MontagemMoveisCentroAraucaria";
-import MontagemMoveisChapada from "./pages/bairros/MontagemMoveisChapada";
-import MontagemMoveisIguacu from "./pages/bairros/MontagemMoveisIguacu";
-import MontagemMoveisCosteira from "./pages/bairros/MontagemMoveisCosteira";
-import MontagemMoveisThomazCoelho from "./pages/bairros/MontagemMoveisThomazCoelho";
-import MontagemMoveisCachoeira from "./pages/bairros/MontagemMoveisCachoeira";
 
 // Montagem de Móveis - Bairros Campo Largo
-import MontagemMoveisCentroCampoLargo from "./pages/bairros/MontagemMoveisCentroCampoLargo";
-import MontagemMoveisFerraria from "./pages/bairros/MontagemMoveisFerraria";
-import MontagemMoveisRondinha from "./pages/bairros/MontagemMoveisRondinha";
-import MontagemMoveisSaoSilvestre from "./pages/bairros/MontagemMoveisSaoSilvestre";
-import MontagemMoveisJardimBomPastor from "./pages/bairros/MontagemMoveisJardimBomPastor";
 
 // Assistência Premium
-import AssistenciaPremium from "./pages/AssistenciaPremium";
 
 // Admin Panel
-import AdminPanel from "./pages/AdminPanel";
-import AdminLeads from "./pages/AdminLeads";
-import SeoPanel from "./pages/admin/SeoPanel";
-import SeoStatusPanel from "./pages/admin/SeoStatusPanel";
-import ConversoesPanel from "./pages/admin/ConversoesPanel";
-import QuizVsModalPanel from "./pages/admin/QuizVsModalPanel";
-import ParceirosPanel from "./pages/admin/ParceirosPanel";
-import SolicitacoesPanel from "./pages/admin/SolicitacoesPanel";
-import MetricasPanel from "./pages/admin/MetricasPanel";
-import WebVitalsPanel from "./pages/admin/WebVitalsPanel";
-import AgendarDiagnostico from "./pages/AgendarDiagnostico";
-import OrcamentoQuiz from "./pages/OrcamentoQuiz";
-import PastaTermica from "./pages/PastaTermica";
-import DiagnosticosPanel from "./pages/admin/DiagnosticosPanel";
-import LocalizacaoPanel from "./pages/admin/LocalizacaoPanel";
-import ArticleAssetsPanel from "./pages/admin/ArticleAssetsPanel";
-import QuizPhotosPanel from "./pages/admin/QuizPhotosPanel";
-import FotosBairroPanel from "./pages/admin/FotosBairroPanel";
-import TestimonialsPanel from "./pages/admin/TestimonialsPanel";
-import TriagemPanel from "./pages/admin/TriagemPanel";
 
 // Bairro x Serviço (72 páginas locais geradas dinamicamente)
 import BairroServicoPage from "./components/BairroServicoPage";
 import { BAIRRO_SERVICOS } from "./data/bairroServicos";
 
 // Bairros principais (Marido de Aluguel)
-import CentroCuritibaB from "./pages/bairros/CentroCuritiba";
-import BatelCuritibaB from "./pages/bairros/BatelCuritiba";
-import AguaVerdeCuritibaB from "./pages/bairros/AguaVerdeCuritiba";
-import BoaVistaCuritibaB from "./pages/bairros/BoaVistaCuritiba";
-import BoqueiraoCuritibaB from "./pages/bairros/BoqueirãoCuritiba";
-import CajuruCuritibaB from "./pages/bairros/CajuruCuritiba";
-import PortaoCuritibaB from "./pages/bairros/PortaoCuritiba";
-import SantaFelicidadeCuritibaB from "./pages/bairros/SantaFelicidadeCuritiba";
-import XaximCuritibaB from "./pages/bairros/XaximCuritiba";
-import CentroSaoJoseB from "./pages/bairros/BoqueiraoSaoJose";
-import AfonsoPenaSaoJoseB from "./pages/bairros/AfonsoPenaSaoJose";
-import CentroPinhaisB from "./pages/bairros/CentroPinhais";
-import CentroColomboB from "./pages/bairros/CentroColombo";
-import CentroAraucariaB from "./pages/bairros/CentroAraucaria";
-import CentroCampoLargoB from "./pages/bairros/CentroCampoLargo";
 
 // Termos
-import TermosOrcamento from "./pages/TermosOrcamento";
-import Precos from "./pages/Precos";
-import Comunidade from "./pages/Comunidade";
-import CadastroPrestador from "./pages/CadastroPrestador";
-import MeuCadastroPrestador from "./pages/MeuCadastroPrestador";
-import HubPrestadores from "./pages/HubPrestadores";
-import SocialDebug from "./pages/SocialDebug";
 
 // Premium Repair Pages - MacBook
-import ReparoMacBookCuritiba from "./pages/premium/ReparoMacBookCuritiba";
-import ReparoMacBookSaoJose from "./pages/premium/ReparoMacBookSaoJose";
-import ReparoMacBookPinhais from "./pages/premium/ReparoMacBookPinhais";
-import ReparoMacBookColombo from "./pages/premium/ReparoMacBookColombo";
-import ReparoMacBookAraucaria from "./pages/premium/ReparoMacBookAraucaria";
-import ReparoMacBookCampoLargo from "./pages/premium/ReparoMacBookCampoLargo";
 
 // Premium Repair Pages - iPhone
-import ReparoiPhoneCuritiba from "./pages/premium/ReparoiPhoneCuritiba";
-import ReparoiPhoneSaoJose from "./pages/premium/ReparoiPhoneSaoJose";
-import ReparoiPhonePinhais from "./pages/premium/ReparoiPhonePinhais";
-import ReparoiPhoneColombo from "./pages/premium/ReparoiPhoneColombo";
-import ReparoiPhoneAraucaria from "./pages/premium/ReparoiPhoneAraucaria";
-import ReparoiPhoneCampoLargo from "./pages/premium/ReparoiPhoneCampoLargo";
 
 // Premium Repair Pages - Placa de Vídeo
-import ReparoPlacaVideoCuritiba from "./pages/premium/ReparoPlacaVideoCuritiba";
-import ReparoPlacaVideoSaoJose from "./pages/premium/ReparoPlacaVideoSaoJose";
-import ReparoPlacaVideoPinhais from "./pages/premium/ReparoPlacaVideoPinhais";
-import ReparoPlacaVideoColombo from "./pages/premium/ReparoPlacaVideoColombo";
-import ReparoPlacaVideoAraucaria from "./pages/premium/ReparoPlacaVideoAraucaria";
-import ReparoPlacaVideoCampoLargo from "./pages/premium/ReparoPlacaVideoCampoLargo";
 // Service + Location Pages - Assistência Técnica
-import AssistenciaTecnicaCuritiba from "./pages/servicos/AssistenciaTecnicaCuritiba";
-import AssistenciaTecnicaSaoJose from "./pages/servicos/AssistenciaTecnicaSaoJose";
-import AssistenciaTecnicaPinhais from "./pages/servicos/AssistenciaTecnicaPinhais";
-import AssistenciaTecnicaColombo from "./pages/servicos/AssistenciaTecnicaColombo";
-import AssistenciaTecnicaAraucaria from "./pages/servicos/AssistenciaTecnicaAraucaria";
-import AssistenciaTecnicaCampoLargo from "./pages/servicos/AssistenciaTecnicaCampoLargo";
 
 // Service + Location Pages - Informática
-import InformaticaCuritiba from "./pages/servicos/InformaticaCuritiba";
-import InformaticaSaoJose from "./pages/servicos/InformaticaSaoJose";
-import InformaticaColombo from "./pages/servicos/InformaticaColombo";
-import InformaticaPinhais from "./pages/servicos/InformaticaPinhais";
-import InformaticaAraucaria from "./pages/servicos/InformaticaAraucaria";
-import InformaticaCampoLargo from "./pages/servicos/InformaticaCampoLargo";
 
 // Service + Location Pages - Eletricista, Encanador, Pintor, Marido, CFTV
-import EletricistaCuritiba from "./pages/servicos/EletricistaCuritiba";
-import EletricistaSaoJose from "./pages/servicos/EletricistaSaoJose";
-import EletricistaPinhais from "./pages/servicos/EletricistaPinhais";
-import EletricistaColombo from "./pages/servicos/EletricistaColombo";
-import EletricistaAraucaria from "./pages/servicos/EletricsistaAraucaria";
-import EletricistaCampoLargo from "./pages/servicos/EletricistaCampoLargo";
-import EncanadorCuritiba from "./pages/servicos/EncanadorCuritiba";
-import EncanadorSaoJose from "./pages/servicos/EncanadorSaoJose";
-import EncanadorPinhais from "./pages/servicos/EncanadorPinhais";
-import EncanadorColombo from "./pages/servicos/EncanadorColombo";
-import EncanadorAraucaria from "./pages/servicos/EncanadorAraucaria";
-import EncanadorCampoLargo from "./pages/servicos/EncanadorCampoLargo";
-import PintorCuritiba from "./pages/servicos/PintorCuritiba";
-import PintorSaoJose from "./pages/servicos/PintorSaoJose";
-import PintorPinhais from "./pages/servicos/PintorPinhais";
-import PintorColombo from "./pages/servicos/PintorColombo";
-import PintorAraucaria from "./pages/servicos/PintorAraucaria";
-import PintorCampoLargo from "./pages/servicos/PintorCampoLargo";
-import MaridoAluguelCuritiba from "./pages/servicos/MaridoAluguelCuritiba";
-import MaridoAluguelSaoJose from "./pages/servicos/MaridoAluguelSaoJose";
-import MaridoAluguelPinhais from "./pages/servicos/MaridoAluguelPinhais";
-import MaridoAluguelColombo from "./pages/servicos/MaridoAluguelColombo";
-import MaridoAluguelAraucaria from "./pages/servicos/MaridoAluguelAraucaria";
-import MaridoAluguelCampoLargo from "./pages/servicos/MaridoAluguelCampoLargo";
-import CFTVCuritibaPage from "./pages/servicos/CFTVCuritiba";
-import CFTVSaoJose from "./pages/servicos/CFTVSaoJose";
-import CFTVPinhais from "./pages/servicos/CFTVPinhais";
-import CFTVColombo from "./pages/servicos/CFTVColombo";
-import CFTVAraucariaPage from "./pages/servicos/CFTVAraucaria";
-import CFTVCampoLargoPage from "./pages/servicos/CFTVCampoLargo";
 
 // Equipment Pages - Main
-import ConsertoGeladeira from "./pages/equipamentos/ConsertoGeladeira";
-import ConsertoMaquinaLavar from "./pages/equipamentos/ConsertoMaquinaLavar";
-import ConsertoMicroondas from "./pages/equipamentos/ConsertoMicroondas";
-import ConsertoTV from "./pages/equipamentos/ConsertoTV";
-import ConsertoTelaTV from "./pages/equipamentos/ConsertoTelaTV";
-import ConsertoVideoGame from "./pages/equipamentos/ConsertoVideoGame";
-import TrocaHDSSDConsole from "./pages/equipamentos/TrocaHDSSDConsole";
-import ConsertoVideoGameBairro from "./pages/equipamentos/ConsertoVideoGameBairro";
-import ConsertoTVTCLRoku from "./pages/equipamentos/ConsertoTVTCLRoku";
-import ConstrucaoCategoriaBairro from "./pages/ConstrucaoCategoriaBairro";
-import ConsertoArCondicionado from "./pages/equipamentos/ConsertoArCondicionado";
-import ConsertoFogao from "./pages/equipamentos/ConsertoFogao";
-import ConsertoFerramentas from "./pages/equipamentos/ConsertoFerramentas";
 
 // Equipment Pages - By City
-import ConsertoGeladeiraCuritiba from "./pages/equipamentos/ConsertoGeladeiraCuritiba";
-import ConsertoGeladeiraSaoJose from "./pages/equipamentos/ConsertoGeladeiraSaoJose";
-import ConsertoGeladeiraPinhais from "./pages/equipamentos/ConsertoGeladeiraPinhais";
-import ConsertoGeladeiraColombo from "./pages/equipamentos/ConsertoGeladeiraColombo";
-import ConsertoMaquinaLavarCuritiba from "./pages/equipamentos/ConsertoMaquinaLavarCuritiba";
-import ConsertoMaquinaLavarSaoJose from "./pages/equipamentos/ConsertoMaquinaLavarSaoJose";
-import ConsertoMaquinaLavarPinhais from "./pages/equipamentos/ConsertoMaquinaLavarPinhais";
-import ConsertoMaquinaLavarColombo from "./pages/equipamentos/ConsertoMaquinaLavarColombo";
-import ConsertoTVCuritiba from "./pages/equipamentos/ConsertoTVCuritiba";
-import ConsertoTVSaoJose from "./pages/equipamentos/ConsertoTVSaoJose";
-import ConsertoTVPinhais from "./pages/equipamentos/ConsertoTVPinhais";
-import ConsertoTVColombo from "./pages/equipamentos/ConsertoTVColombo";
-import ConsertoArCondicionadoCuritiba from "./pages/equipamentos/ConsertoArCondicionadoCuritiba";
-import ConsertoArCondicionadoSaoJose from "./pages/equipamentos/ConsertoArCondicionadoSaoJose";
-import ConsertoArCondicionadoPinhais from "./pages/equipamentos/ConsertoArCondicionadoPinhais";
-import ConsertoArCondicionadoColombo from "./pages/equipamentos/ConsertoArCondicionadoColombo";
 import CookieConsent from "./components/CookieConsent";
+
+import { lazy, Suspense } from "react";
+
+// Lazy-loaded pages (code-split per route to keep index.js small)
+const MarcaCidade = lazy(() => import("./pages/MarcaCidade"));
+const CidadesAtendidas = lazy(() => import("./pages/CidadesAtendidas"));
+const BairrosAtendidos = lazy(() => import("./pages/BairrosAtendidos"));
+const InterfoniaPage = lazy(() => import("./pages/InterfoniaPage"));
+const AlarmesPage = lazy(() => import("./pages/AlarmesPage"));
+const TriagemPreview = lazy(() => import("./pages/TriagemPreview"));
+const Servicos = lazy(() => import("./pages/Servicos"));
+const Eletrica = lazy(() => import("./pages/Eletrica"));
+const Hidraulica = lazy(() => import("./pages/Hidraulica"));
+const HidraulicaLocal = lazy(() => import("./pages/HidraulicaLocal"));
+const Pintura = lazy(() => import("./pages/Pintura"));
+const MaridoDeAluguel = lazy(() => import("./pages/MaridoDeAluguel"));
+const Informatica = lazy(() => import("./pages/Informatica"));
+const CFTV = lazy(() => import("./pages/CFTV"));
+const Fechaduras = lazy(() => import("./pages/Fechaduras"));
+const ArCondicionado = lazy(() => import("./pages/ArCondicionado"));
+const Drywall = lazy(() => import("./pages/Drywall"));
+const AlarmesPilar = lazy(() => import("./pages/AlarmesPilar"));
+const Interfones = lazy(() => import("./pages/Interfones"));
+const InterfonesLocal = lazy(() => import("./pages/InterfonesLocal"));
+const OutraCidade = lazy(() => import("./pages/OutraCidade"));
+const Buscar = lazy(() => import("./pages/Buscar"));
+const TecnicosBairro = lazy(() => import("./pages/TecnicosBairro"));
+const AssistenciaTecnica = lazy(() => import("./pages/AssistenciaTecnica"));
+const Locais = lazy(() => import("./pages/Locais"));
+const Curitiba = lazy(() => import("./pages/Curitiba"));
+const SaoJoseDosPinhais = lazy(() => import("./pages/SaoJoseDosPinhais"));
+const Pinhais = lazy(() => import("./pages/Pinhais"));
+const Colombo = lazy(() => import("./pages/Colombo"));
+const Araucaria = lazy(() => import("./pages/Araucaria"));
+const CampoLargo = lazy(() => import("./pages/CampoLargo"));
+const Piraquara = lazy(() => import("./pages/Piraquara"));
+const CapitalPage = lazy(() => import("./pages/CapitalPage"));
+const Contato = lazy(() => import("./pages/Contato"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Auth = lazy(() => import("./pages/Auth"));
+const Construcao = lazy(() => import("./pages/Construcao"));
+const ConstrucaoCategoria = lazy(() => import("./pages/ConstrucaoCategoria"));
+const Eletronicos = lazy(() => import("./pages/Eletronicos"));
+const EletronicosCategoria = lazy(() => import("./pages/EletronicosCategoria"));
+const EletronicosCategoriaBairro = lazy(() => import("./pages/EletronicosCategoriaBairro"));
+const Tecnicos = lazy(() => import("./pages/Tecnicos"));
+const TecnicosCategoria = lazy(() => import("./pages/TecnicosCategoria"));
+const TecnicosCategoriaBairro = lazy(() => import("./pages/TecnicosCategoriaBairro"));
+const FAQInformatica = lazy(() => import("./pages/faq/FAQInformatica"));
+const FAQAssistenciaTecnica = lazy(() => import("./pages/faq/FAQAssistenciaTecnica"));
+const FAQEletrica = lazy(() => import("./pages/faq/FAQEletrica"));
+const FAQHidraulica = lazy(() => import("./pages/faq/FAQHidraulica"));
+const FAQPintura = lazy(() => import("./pages/faq/FAQPintura"));
+const FAQMaridoAluguel = lazy(() => import("./pages/faq/FAQMaridoAluguel"));
+const FAQCFTV = lazy(() => import("./pages/faq/FAQCFTV"));
+const FAQMontagemMoveis = lazy(() => import("./pages/faq/FAQMontagemMoveis"));
+const SobreInformatica = lazy(() => import("./pages/sobre/SobreInformatica"));
+const SobreAssistenciaTecnica = lazy(() => import("./pages/sobre/SobreAssistenciaTecnica"));
+const SobreEletrica = lazy(() => import("./pages/sobre/SobreEletrica"));
+const SobreHidraulica = lazy(() => import("./pages/sobre/SobreHidraulica"));
+const SobrePintura = lazy(() => import("./pages/sobre/SobrePintura"));
+const SobreMaridoAluguel = lazy(() => import("./pages/sobre/SobreMaridoAluguel"));
+const SobreCFTV = lazy(() => import("./pages/sobre/SobreCFTV"));
+const FormatacaoComputador = lazy(() => import("./pages/servicos/FormatacaoComputador"));
+const ManutencaoNotebook = lazy(() => import("./pages/servicos/ManutencaoNotebook"));
+const SuporteTecnico = lazy(() => import("./pages/servicos/SuporteTecnico"));
+const RedeWifi = lazy(() => import("./pages/servicos/RedeWifi"));
+const BackupDados = lazy(() => import("./pages/servicos/BackupDados"));
+const RecuperacaoDados = lazy(() => import("./pages/servicos/RecuperacaoDados"));
+const LimpezaVirus = lazy(() => import("./pages/servicos/LimpezaVirus"));
+const UpgradeHardware = lazy(() => import("./pages/servicos/UpgradeHardware"));
+const MontagemMoveis = lazy(() => import("./pages/servicos/MontagemMoveis"));
+const MontagemMoveisCuritiba = lazy(() => import("./pages/servicos/MontagemMoveisCuritiba"));
+const MontagemMoveisSaoJose = lazy(() => import("./pages/servicos/MontagemMoveisSaoJose"));
+const MontagemMoveisPinhais = lazy(() => import("./pages/servicos/MontagemMoveisPinhais"));
+const MontagemMoveisColombo = lazy(() => import("./pages/servicos/MontagemMoveisColombo"));
+const MontagemMoveisAraucaria = lazy(() => import("./pages/servicos/MontagemMoveisAraucaria"));
+const MontagemMoveisCampoLargo = lazy(() => import("./pages/servicos/MontagemMoveisCampoLargo"));
+const MontagemMoveisBatel = lazy(() => import("./pages/bairros/MontagemMoveisBatel"));
+const MontagemMoveisAguaVerde = lazy(() => import("./pages/bairros/MontagemMoveisAguaVerde"));
+const MontagemMoveisCentroCuritiba = lazy(() => import("./pages/bairros/MontagemMoveisCentroCuritiba"));
+const MontagemMoveisPortao = lazy(() => import("./pages/bairros/MontagemMoveisPortao"));
+const MontagemMoveisBoqueiraoCtba = lazy(() => import("./pages/bairros/MontagemMoveisBoqueiraoCtba"));
+const MontagemMoveisSantaFelicidade = lazy(() => import("./pages/bairros/MontagemMoveisSantaFelicidade"));
+const MontagemMoveisXaxim = lazy(() => import("./pages/bairros/MontagemMoveisXaxim"));
+const MontagemMoveisCajuru = lazy(() => import("./pages/bairros/MontagemMoveisCajuru"));
+const MontagemMoveisBoaVista = lazy(() => import("./pages/bairros/MontagemMoveisBoaVista"));
+const MontagemMoveisBacacheri = lazy(() => import("./pages/bairros/MontagemMoveisBacacheri"));
+const MontagemMoveisNovoMundo = lazy(() => import("./pages/bairros/MontagemMoveisNovoMundo"));
+const MontagemMoveisPinheirinho = lazy(() => import("./pages/bairros/MontagemMoveisPinheirinho"));
+const MontagemMoveisCapaoRaso = lazy(() => import("./pages/bairros/MontagemMoveisCapaoRaso"));
+const MontagemMoveisSitioCercado = lazy(() => import("./pages/bairros/MontagemMoveisSitioCercado"));
+const MontagemMoveisCIC = lazy(() => import("./pages/bairros/MontagemMoveisCIC"));
+const MontagemMoveisTatuquara = lazy(() => import("./pages/bairros/MontagemMoveisTatuquara"));
+const MontagemMoveisUberaba = lazy(() => import("./pages/bairros/MontagemMoveisUberaba"));
+const MontagemMoveisBigorrilho = lazy(() => import("./pages/bairros/MontagemMoveisBigorrilho"));
+const MontagemMoveisCristoRei = lazy(() => import("./pages/bairros/MontagemMoveisCristoRei"));
+const MontagemMoveisMerces = lazy(() => import("./pages/bairros/MontagemMoveisMerces"));
+const MontagemMoveisJardimBotanico = lazy(() => import("./pages/bairros/MontagemMoveisJardimBotanico"));
+const MontagemMoveisCabral = lazy(() => import("./pages/bairros/MontagemMoveisCabral"));
+const MontagemMoveisJuveve = lazy(() => import("./pages/bairros/MontagemMoveisJuveve"));
+const MontagemMoveisCentroSaoJose = lazy(() => import("./pages/bairros/MontagemMoveisCentroSaoJose"));
+const MontagemMoveisAfonsoPena = lazy(() => import("./pages/bairros/MontagemMoveisAfonsoPena"));
+const MontagemMoveisGuatupe = lazy(() => import("./pages/bairros/MontagemMoveisGuatupe"));
+const MontagemMoveisCidadeJardim = lazy(() => import("./pages/bairros/MontagemMoveisCidadeJardim"));
+const MontagemMoveisBoqueiraoSaoJose = lazy(() => import("./pages/bairros/MontagemMoveisBoqueiraoSaoJose"));
+const MontagemMoveisCruzeiro = lazy(() => import("./pages/bairros/MontagemMoveisCruzeiro"));
+const MontagemMoveisPedroMoro = lazy(() => import("./pages/bairros/MontagemMoveisPedroMoro"));
+const MontagemMoveisIPE = lazy(() => import("./pages/bairros/MontagemMoveisIPE"));
+const MontagemMoveisColoniaRioGrande = lazy(() => import("./pages/bairros/MontagemMoveisColoniaRioGrande"));
+const MontagemMoveisAristocrata = lazy(() => import("./pages/bairros/MontagemMoveisAristocrata"));
+const MontagemMoveisCentroColombo = lazy(() => import("./pages/bairros/MontagemMoveisCentroColombo"));
+const MontagemMoveisMaracana = lazy(() => import("./pages/bairros/MontagemMoveisMaracana"));
+const MontagemMoveisAtubaColombo = lazy(() => import("./pages/bairros/MontagemMoveisAtubaColombo"));
+const MontagemMoveisRocaGrande = lazy(() => import("./pages/bairros/MontagemMoveisRocaGrande"));
+const MontagemMoveisOsasco = lazy(() => import("./pages/bairros/MontagemMoveisOsasco"));
+const MontagemMoveisPalmital = lazy(() => import("./pages/bairros/MontagemMoveisPalmital"));
+const MontagemMoveisGuaraituba = lazy(() => import("./pages/bairros/MontagemMoveisGuaraituba"));
+const MontagemMoveisAltoMaracana = lazy(() => import("./pages/bairros/MontagemMoveisAltoMaracana"));
+const MontagemMoveisCentroPinhais = lazy(() => import("./pages/bairros/MontagemMoveisCentroPinhais"));
+const MontagemMoveisVargemGrande = lazy(() => import("./pages/bairros/MontagemMoveisVargemGrande"));
+const MontagemMoveisWeissopolis = lazy(() => import("./pages/bairros/MontagemMoveisWeissopolis"));
+const MontagemMoveisEmilianoPerneta = lazy(() => import("./pages/bairros/MontagemMoveisEmilianoPerneta"));
+const MontagemMoveisEstanciaPinhais = lazy(() => import("./pages/bairros/MontagemMoveisEstanciaPinhais"));
+const MontagemMoveisMariaAntonieta = lazy(() => import("./pages/bairros/MontagemMoveisMariaAntonieta"));
+const MontagemMoveisVilaTaruma = lazy(() => import("./pages/bairros/MontagemMoveisVilaTaruma"));
+const MontagemMoveisCentroAraucaria = lazy(() => import("./pages/bairros/MontagemMoveisCentroAraucaria"));
+const MontagemMoveisChapada = lazy(() => import("./pages/bairros/MontagemMoveisChapada"));
+const MontagemMoveisIguacu = lazy(() => import("./pages/bairros/MontagemMoveisIguacu"));
+const MontagemMoveisCosteira = lazy(() => import("./pages/bairros/MontagemMoveisCosteira"));
+const MontagemMoveisThomazCoelho = lazy(() => import("./pages/bairros/MontagemMoveisThomazCoelho"));
+const MontagemMoveisCachoeira = lazy(() => import("./pages/bairros/MontagemMoveisCachoeira"));
+const MontagemMoveisCentroCampoLargo = lazy(() => import("./pages/bairros/MontagemMoveisCentroCampoLargo"));
+const MontagemMoveisFerraria = lazy(() => import("./pages/bairros/MontagemMoveisFerraria"));
+const MontagemMoveisRondinha = lazy(() => import("./pages/bairros/MontagemMoveisRondinha"));
+const MontagemMoveisSaoSilvestre = lazy(() => import("./pages/bairros/MontagemMoveisSaoSilvestre"));
+const MontagemMoveisJardimBomPastor = lazy(() => import("./pages/bairros/MontagemMoveisJardimBomPastor"));
+const AssistenciaPremium = lazy(() => import("./pages/AssistenciaPremium"));
+const AdminPanel = lazy(() => import("./pages/AdminPanel"));
+const AdminLeads = lazy(() => import("./pages/AdminLeads"));
+const SeoPanel = lazy(() => import("./pages/admin/SeoPanel"));
+const SeoStatusPanel = lazy(() => import("./pages/admin/SeoStatusPanel"));
+const ConversoesPanel = lazy(() => import("./pages/admin/ConversoesPanel"));
+const QuizVsModalPanel = lazy(() => import("./pages/admin/QuizVsModalPanel"));
+const ParceirosPanel = lazy(() => import("./pages/admin/ParceirosPanel"));
+const SolicitacoesPanel = lazy(() => import("./pages/admin/SolicitacoesPanel"));
+const MetricasPanel = lazy(() => import("./pages/admin/MetricasPanel"));
+const WebVitalsPanel = lazy(() => import("./pages/admin/WebVitalsPanel"));
+const AgendarDiagnostico = lazy(() => import("./pages/AgendarDiagnostico"));
+const OrcamentoQuiz = lazy(() => import("./pages/OrcamentoQuiz"));
+const PastaTermica = lazy(() => import("./pages/PastaTermica"));
+const DiagnosticosPanel = lazy(() => import("./pages/admin/DiagnosticosPanel"));
+const LocalizacaoPanel = lazy(() => import("./pages/admin/LocalizacaoPanel"));
+const ArticleAssetsPanel = lazy(() => import("./pages/admin/ArticleAssetsPanel"));
+const QuizPhotosPanel = lazy(() => import("./pages/admin/QuizPhotosPanel"));
+const FotosBairroPanel = lazy(() => import("./pages/admin/FotosBairroPanel"));
+const TestimonialsPanel = lazy(() => import("./pages/admin/TestimonialsPanel"));
+const TriagemPanel = lazy(() => import("./pages/admin/TriagemPanel"));
+const CentroCuritibaB = lazy(() => import("./pages/bairros/CentroCuritiba"));
+const BatelCuritibaB = lazy(() => import("./pages/bairros/BatelCuritiba"));
+const AguaVerdeCuritibaB = lazy(() => import("./pages/bairros/AguaVerdeCuritiba"));
+const BoaVistaCuritibaB = lazy(() => import("./pages/bairros/BoaVistaCuritiba"));
+const BoqueiraoCuritibaB = lazy(() => import("./pages/bairros/BoqueirãoCuritiba"));
+const CajuruCuritibaB = lazy(() => import("./pages/bairros/CajuruCuritiba"));
+const PortaoCuritibaB = lazy(() => import("./pages/bairros/PortaoCuritiba"));
+const SantaFelicidadeCuritibaB = lazy(() => import("./pages/bairros/SantaFelicidadeCuritiba"));
+const XaximCuritibaB = lazy(() => import("./pages/bairros/XaximCuritiba"));
+const CentroSaoJoseB = lazy(() => import("./pages/bairros/BoqueiraoSaoJose"));
+const AfonsoPenaSaoJoseB = lazy(() => import("./pages/bairros/AfonsoPenaSaoJose"));
+const CentroPinhaisB = lazy(() => import("./pages/bairros/CentroPinhais"));
+const CentroColomboB = lazy(() => import("./pages/bairros/CentroColombo"));
+const CentroAraucariaB = lazy(() => import("./pages/bairros/CentroAraucaria"));
+const CentroCampoLargoB = lazy(() => import("./pages/bairros/CentroCampoLargo"));
+const TermosOrcamento = lazy(() => import("./pages/TermosOrcamento"));
+const Precos = lazy(() => import("./pages/Precos"));
+const Comunidade = lazy(() => import("./pages/Comunidade"));
+const CadastroPrestador = lazy(() => import("./pages/CadastroPrestador"));
+const MeuCadastroPrestador = lazy(() => import("./pages/MeuCadastroPrestador"));
+const HubPrestadores = lazy(() => import("./pages/HubPrestadores"));
+const SocialDebug = lazy(() => import("./pages/SocialDebug"));
+const ReparoMacBookCuritiba = lazy(() => import("./pages/premium/ReparoMacBookCuritiba"));
+const ReparoMacBookSaoJose = lazy(() => import("./pages/premium/ReparoMacBookSaoJose"));
+const ReparoMacBookPinhais = lazy(() => import("./pages/premium/ReparoMacBookPinhais"));
+const ReparoMacBookColombo = lazy(() => import("./pages/premium/ReparoMacBookColombo"));
+const ReparoMacBookAraucaria = lazy(() => import("./pages/premium/ReparoMacBookAraucaria"));
+const ReparoMacBookCampoLargo = lazy(() => import("./pages/premium/ReparoMacBookCampoLargo"));
+const ReparoiPhoneCuritiba = lazy(() => import("./pages/premium/ReparoiPhoneCuritiba"));
+const ReparoiPhoneSaoJose = lazy(() => import("./pages/premium/ReparoiPhoneSaoJose"));
+const ReparoiPhonePinhais = lazy(() => import("./pages/premium/ReparoiPhonePinhais"));
+const ReparoiPhoneColombo = lazy(() => import("./pages/premium/ReparoiPhoneColombo"));
+const ReparoiPhoneAraucaria = lazy(() => import("./pages/premium/ReparoiPhoneAraucaria"));
+const ReparoiPhoneCampoLargo = lazy(() => import("./pages/premium/ReparoiPhoneCampoLargo"));
+const ReparoPlacaVideoCuritiba = lazy(() => import("./pages/premium/ReparoPlacaVideoCuritiba"));
+const ReparoPlacaVideoSaoJose = lazy(() => import("./pages/premium/ReparoPlacaVideoSaoJose"));
+const ReparoPlacaVideoPinhais = lazy(() => import("./pages/premium/ReparoPlacaVideoPinhais"));
+const ReparoPlacaVideoColombo = lazy(() => import("./pages/premium/ReparoPlacaVideoColombo"));
+const ReparoPlacaVideoAraucaria = lazy(() => import("./pages/premium/ReparoPlacaVideoAraucaria"));
+const ReparoPlacaVideoCampoLargo = lazy(() => import("./pages/premium/ReparoPlacaVideoCampoLargo"));
+const AssistenciaTecnicaCuritiba = lazy(() => import("./pages/servicos/AssistenciaTecnicaCuritiba"));
+const AssistenciaTecnicaSaoJose = lazy(() => import("./pages/servicos/AssistenciaTecnicaSaoJose"));
+const AssistenciaTecnicaPinhais = lazy(() => import("./pages/servicos/AssistenciaTecnicaPinhais"));
+const AssistenciaTecnicaColombo = lazy(() => import("./pages/servicos/AssistenciaTecnicaColombo"));
+const AssistenciaTecnicaAraucaria = lazy(() => import("./pages/servicos/AssistenciaTecnicaAraucaria"));
+const AssistenciaTecnicaCampoLargo = lazy(() => import("./pages/servicos/AssistenciaTecnicaCampoLargo"));
+const InformaticaCuritiba = lazy(() => import("./pages/servicos/InformaticaCuritiba"));
+const InformaticaSaoJose = lazy(() => import("./pages/servicos/InformaticaSaoJose"));
+const InformaticaColombo = lazy(() => import("./pages/servicos/InformaticaColombo"));
+const InformaticaPinhais = lazy(() => import("./pages/servicos/InformaticaPinhais"));
+const InformaticaAraucaria = lazy(() => import("./pages/servicos/InformaticaAraucaria"));
+const InformaticaCampoLargo = lazy(() => import("./pages/servicos/InformaticaCampoLargo"));
+const EletricistaCuritiba = lazy(() => import("./pages/servicos/EletricistaCuritiba"));
+const EletricistaSaoJose = lazy(() => import("./pages/servicos/EletricistaSaoJose"));
+const EletricistaPinhais = lazy(() => import("./pages/servicos/EletricistaPinhais"));
+const EletricistaColombo = lazy(() => import("./pages/servicos/EletricistaColombo"));
+const EletricistaAraucaria = lazy(() => import("./pages/servicos/EletricsistaAraucaria"));
+const EletricistaCampoLargo = lazy(() => import("./pages/servicos/EletricistaCampoLargo"));
+const EncanadorCuritiba = lazy(() => import("./pages/servicos/EncanadorCuritiba"));
+const EncanadorSaoJose = lazy(() => import("./pages/servicos/EncanadorSaoJose"));
+const EncanadorPinhais = lazy(() => import("./pages/servicos/EncanadorPinhais"));
+const EncanadorColombo = lazy(() => import("./pages/servicos/EncanadorColombo"));
+const EncanadorAraucaria = lazy(() => import("./pages/servicos/EncanadorAraucaria"));
+const EncanadorCampoLargo = lazy(() => import("./pages/servicos/EncanadorCampoLargo"));
+const PintorCuritiba = lazy(() => import("./pages/servicos/PintorCuritiba"));
+const PintorSaoJose = lazy(() => import("./pages/servicos/PintorSaoJose"));
+const PintorPinhais = lazy(() => import("./pages/servicos/PintorPinhais"));
+const PintorColombo = lazy(() => import("./pages/servicos/PintorColombo"));
+const PintorAraucaria = lazy(() => import("./pages/servicos/PintorAraucaria"));
+const PintorCampoLargo = lazy(() => import("./pages/servicos/PintorCampoLargo"));
+const MaridoAluguelCuritiba = lazy(() => import("./pages/servicos/MaridoAluguelCuritiba"));
+const MaridoAluguelSaoJose = lazy(() => import("./pages/servicos/MaridoAluguelSaoJose"));
+const MaridoAluguelPinhais = lazy(() => import("./pages/servicos/MaridoAluguelPinhais"));
+const MaridoAluguelColombo = lazy(() => import("./pages/servicos/MaridoAluguelColombo"));
+const MaridoAluguelAraucaria = lazy(() => import("./pages/servicos/MaridoAluguelAraucaria"));
+const MaridoAluguelCampoLargo = lazy(() => import("./pages/servicos/MaridoAluguelCampoLargo"));
+const CFTVCuritibaPage = lazy(() => import("./pages/servicos/CFTVCuritiba"));
+const CFTVSaoJose = lazy(() => import("./pages/servicos/CFTVSaoJose"));
+const CFTVPinhais = lazy(() => import("./pages/servicos/CFTVPinhais"));
+const CFTVColombo = lazy(() => import("./pages/servicos/CFTVColombo"));
+const CFTVAraucariaPage = lazy(() => import("./pages/servicos/CFTVAraucaria"));
+const CFTVCampoLargoPage = lazy(() => import("./pages/servicos/CFTVCampoLargo"));
+const ConsertoGeladeira = lazy(() => import("./pages/equipamentos/ConsertoGeladeira"));
+const ConsertoMaquinaLavar = lazy(() => import("./pages/equipamentos/ConsertoMaquinaLavar"));
+const ConsertoMicroondas = lazy(() => import("./pages/equipamentos/ConsertoMicroondas"));
+const ConsertoTV = lazy(() => import("./pages/equipamentos/ConsertoTV"));
+const ConsertoTelaTV = lazy(() => import("./pages/equipamentos/ConsertoTelaTV"));
+const ConsertoVideoGame = lazy(() => import("./pages/equipamentos/ConsertoVideoGame"));
+const TrocaHDSSDConsole = lazy(() => import("./pages/equipamentos/TrocaHDSSDConsole"));
+const ConsertoVideoGameBairro = lazy(() => import("./pages/equipamentos/ConsertoVideoGameBairro"));
+const ConsertoTVTCLRoku = lazy(() => import("./pages/equipamentos/ConsertoTVTCLRoku"));
+const ConstrucaoCategoriaBairro = lazy(() => import("./pages/ConstrucaoCategoriaBairro"));
+const ConsertoArCondicionado = lazy(() => import("./pages/equipamentos/ConsertoArCondicionado"));
+const ConsertoFogao = lazy(() => import("./pages/equipamentos/ConsertoFogao"));
+const ConsertoFerramentas = lazy(() => import("./pages/equipamentos/ConsertoFerramentas"));
+const ConsertoGeladeiraCuritiba = lazy(() => import("./pages/equipamentos/ConsertoGeladeiraCuritiba"));
+const ConsertoGeladeiraSaoJose = lazy(() => import("./pages/equipamentos/ConsertoGeladeiraSaoJose"));
+const ConsertoGeladeiraPinhais = lazy(() => import("./pages/equipamentos/ConsertoGeladeiraPinhais"));
+const ConsertoGeladeiraColombo = lazy(() => import("./pages/equipamentos/ConsertoGeladeiraColombo"));
+const ConsertoMaquinaLavarCuritiba = lazy(() => import("./pages/equipamentos/ConsertoMaquinaLavarCuritiba"));
+const ConsertoMaquinaLavarSaoJose = lazy(() => import("./pages/equipamentos/ConsertoMaquinaLavarSaoJose"));
+const ConsertoMaquinaLavarPinhais = lazy(() => import("./pages/equipamentos/ConsertoMaquinaLavarPinhais"));
+const ConsertoMaquinaLavarColombo = lazy(() => import("./pages/equipamentos/ConsertoMaquinaLavarColombo"));
+const ConsertoTVCuritiba = lazy(() => import("./pages/equipamentos/ConsertoTVCuritiba"));
+const ConsertoTVSaoJose = lazy(() => import("./pages/equipamentos/ConsertoTVSaoJose"));
+const ConsertoTVPinhais = lazy(() => import("./pages/equipamentos/ConsertoTVPinhais"));
+const ConsertoTVColombo = lazy(() => import("./pages/equipamentos/ConsertoTVColombo"));
+const ConsertoArCondicionadoCuritiba = lazy(() => import("./pages/equipamentos/ConsertoArCondicionadoCuritiba"));
+const ConsertoArCondicionadoSaoJose = lazy(() => import("./pages/equipamentos/ConsertoArCondicionadoSaoJose"));
+const ConsertoArCondicionadoPinhais = lazy(() => import("./pages/equipamentos/ConsertoArCondicionadoPinhais"));
+const ConsertoArCondicionadoColombo = lazy(() => import("./pages/equipamentos/ConsertoArCondicionadoColombo"));
+
 
 const queryClient = new QueryClient();
 
@@ -338,7 +342,8 @@ const App = () => (
           <GlobalWhatsAppQuizInterceptor />
           <GlobalLocationPrompt />
           <CookieConsent />
-          <Routes>
+          <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+            <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/triagem-preview" element={<TriagemPreview />} />
             <Route path="/servicos" element={<Servicos />} />
@@ -693,6 +698,7 @@ const App = () => (
             <Route path="/alarmes-:citySlug" element={<AlarmesPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
