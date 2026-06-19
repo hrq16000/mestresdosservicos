@@ -323,6 +323,7 @@ import ConsertoArCondicionadoCuritiba from "./pages/equipamentos/ConsertoArCondi
 import ConsertoArCondicionadoSaoJose from "./pages/equipamentos/ConsertoArCondicionadoSaoJose";
 import ConsertoArCondicionadoPinhais from "./pages/equipamentos/ConsertoArCondicionadoPinhais";
 import ConsertoArCondicionadoColombo from "./pages/equipamentos/ConsertoArCondicionadoColombo";
+import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -336,6 +337,7 @@ const App = () => (
           <ScrollToTop />
           <GlobalWhatsAppQuizInterceptor />
           <GlobalLocationPrompt />
+          <CookieConsent />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/triagem-preview" element={<TriagemPreview />} />

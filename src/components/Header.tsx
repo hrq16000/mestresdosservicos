@@ -52,26 +52,20 @@ const Header = () => {
       >
         <Link
           to="/"
-          className="flex items-center gap-2 transition-transform hover:scale-105"
+          className="flex items-center gap-2 transition-transform hover:scale-105 shrink-0"
           aria-label="Mestre dos Serviços — início"
         >
           <img
             src={logo}
             alt="Mestre dos Serviços"
-            className={`rounded-lg object-cover transition-all duration-300 ${
-              scrolled ? "h-9 w-9" : "h-12 w-12 md:h-14 md:w-14"
+            className={`object-contain transition-all duration-300 ${
+              scrolled ? "h-10 w-10" : "h-12 w-12 md:h-16 md:w-16"
             }`}
-            width={56}
-            height={56}
+            width={64}
+            height={64}
+            decoding="async"
           />
-          <div className="hidden sm:block leading-tight">
-            <span className="block font-display text-base md:text-lg font-bold text-primary">
-              Mestre
-            </span>
-            <span className="block font-display text-xs md:text-sm text-primary/80 -mt-0.5">
-              dos Serviços
-            </span>
-          </div>
+          <span className="sr-only">Mestre dos Serviços</span>
         </Link>
 
         <div className="flex-1 max-w-xl hidden md:block">

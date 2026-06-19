@@ -1,6 +1,5 @@
 # Robots.txt - Mestre dos Serviços
 # Otimizado para Google, Bing, Yahoo, Yandex, DuckDuckGo e outros buscadores
-# Última atualização: 2026-05-09
 
 # Configuração padrão para todos os bots
 User-agent: *

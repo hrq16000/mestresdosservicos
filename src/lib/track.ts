@@ -29,6 +29,18 @@ declare global {
 export function trackClick(params: TrackParams) {
   try {
     if (typeof window === "undefined") return;
+    // LGPD/GDPR: só dispara se o usuário consentiu com cookies de analytics.
+    // Eventos essenciais (whatsapp_quiz_submit) seguem mesmo sem consentimento
+    // para fins de comprovação de pedido — apenas no localStorage do próprio usuário.
+    const consentRaw =
+      typeof localStorage !== "undefined"
+        ? localStorage.getItem("mds_consent")
+        : null;
+    const consent = consentRaw === "granted";
+    const isEssential = params.event === "whatsapp_quiz_submit";
+    if (!consent && !isEssential) {
+      return;
+    }
     const payload = {
       event: params.event,
       event_category: params.category ?? "engagement",
