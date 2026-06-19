@@ -183,7 +183,7 @@ const SiloLocalTemplate = ({ silo, city, citySlug }: Props) => {
             <div className="flex justify-center">
               <WhatsAppCTAButton
                 defaultCity={city || "Curitiba"}
-                label="Chamar no WhatsApp"
+                label="Agendar via WhatsApp"
                 variant="default"
                 size="xl"
                 noticeClassName="text-secondary-foreground/80"

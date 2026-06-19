@@ -186,7 +186,7 @@ const TecnicosBairro = () => {
                 defaultCity={bairro.cityName}
                 defaultNeighborhood={bairro.name}
                 surface={`tecnicos_${servico.slug}_bairro_final`}
-                label="Chamar no WhatsApp"
+                label="Agendar via WhatsApp"
                 variant="default"
                 size="xl"
                 placement="final"

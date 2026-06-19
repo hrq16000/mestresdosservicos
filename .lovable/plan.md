@@ -1,72 +1,43 @@
-# Plano — Melhorias no GPS + Fallback do OrçamentoQuiz
+## Escopo aprovado
 
-Base atual já implementada: GPS → IP → manual + datalist. Este plano adiciona **resiliência, silêncio e memória** sem quebrar o fluxo existente.
+### 1. Nova rota `/cidades-atendidas`
+- `src/pages/CidadesAtendidas.tsx` com `<Helmet>` (title/desc/canonical/og:* + JSON-LD `ItemList` + `BreadcrumbList`).
+- Busca por nome (input controlado) + chips (Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo).
+- Para cada cidade: card com H2, parágrafo SEO único (300–400 chars com bairros-âncora, serviços-chave, gatilho local), faixa "a partir de R$ 99,99 / até 30 min", bloco custos (orçamento grátis × visita R$ 99,99 abatida 100%), CTA "Agendar via WhatsApp" linkando para a página da cidade existente.
+- Reaproveita `src/data/cityProfiles.ts` quando disponível.
+- Registrar rota em `src/App.tsx`. Adicionar `/cidades-atendidos` como redirect 301 lógico (Navigate).
 
----
+### 2. Nova rota `/bairros-atendidos`
+- `src/pages/BairrosAtendidos.tsx` com `<Helmet>` SEO + JSON-LD `ItemList`.
+- Busca por nome + chips (Curitiba, SJP, Pinhais).
+- Lista todos os bairros já cadastrados (varre `src/data/bairroServicos.ts`, `videogameBairros.ts`, `constructionBairros.ts` e o diretório `src/pages/bairros/`).
+- Conforme decidido: reaproveita os bairros existentes sem gerar parágrafo SEO por bairro nesta página (apenas chip de cidade + nome + link). SEO da página vem da meta description, H1/H2, FAQ resumido e schema.
+- Linka cada bairro para a página existente em `/bairros/<slug>` quando houver; senão para a página da cidade.
 
-## a. Detecção silenciosa de permissão de geolocalização
+### 3. Padronização das 6 landings
+- Novo componente compartilhado `src/components/CategoryPricingBlock.tsx` com: faixa "a partir de R$ 99,99 · até 30 min", bloco custos (orçamento grátis × visita R$ 99,99 com abatimento 100%), CTA "Agendar via WhatsApp" (dispara evento `mds-open-quiz`).
+- Inserir em `Eletrica.tsx`, `Hidraulica.tsx`, `Pintura.tsx`, `MaridoDeAluguel.tsx`, `Informatica.tsx`, `CFTV.tsx` logo após o Hero, sem remover seções existentes.
 
-- Usar `navigator.permissions.query({ name: "geolocation" })` para saber, **antes** de pedir o GPS, se está `granted`, `prompt` ou `denied`.
-- Se `denied`: pular GPS direto para IP, sem toast vermelho (apenas info discreta: "Usando localização aproximada por rede").
-- Se `granted`: chamar GPS sem mostrar spinner longo.
-- Se `prompt`: comportamento atual (clique do usuário dispara).
+### 4. Troca global do CTA "Chamar no WhatsApp" → "Agendar via WhatsApp"
+- Arquivos atingidos: `Hero.tsx`, `WhatsAppCTAButton.tsx`, `PriceWhatsAppCTA.tsx`, `BrandCityPageTemplate.tsx`, `SiloLocalTemplate.tsx`, `HidraulicaLocal.tsx`, `InterfonesLocal.tsx`, `TecnicosBairro.tsx`, `AssistenciaPremium.tsx`.
+- Exceções (mantêm texto curto): `WhatsAppFloat.tsx` e `MobileStickyCTA.tsx` continuam com label compacto ("WhatsApp" + ícone) — confirmado pelo usuário.
+- Fluxo de clique e tracking inalterados.
 
-## b. Auto-preenchimento invisível por IP ao entrar no Step 1
+### 5. E2E
+- Em `e2e/triagem-flow.spec.ts`, adicionar cenários: cada erro de upload (HEIC, tipo, tamanho, quantidade) e o erro de envio retornam ao passo correto também no fast path `1 → 3 → 4`.
+- Em `e2e/quiz-awareness.spec.ts`, validar label "Agendar via WhatsApp" presente no Hero e nas landings padronizadas.
 
-- Quando o usuário avançar para o passo "Onde será o atendimento?", disparar `detectByIP()` em background (sem toast, sem spinner bloqueante).
-- Se a cidade detectada bater com `CITIES`, pré-selecionar **sem sobrescrever** se o usuário já tocou no campo (flag `cityTouched`).
-- Sugestões de bairro (`BAIRROS_TOP` da cidade) já ficam visíveis no `datalist`.
+### 6. SEO operacional
+- Adicionar `/cidades-atendidas` e `/bairros-atendidos` ao `src/seo/routesManifest.ts` e ao sitemap apropriado (`public/sitemap-locations.xml` ou novo bloco no `sitemap-index.xml`, dependendo do que já existe).
+- Atualizar `public/llms.txt` com as duas novas rotas.
 
-## c. Timeout + retry inteligente do GPS
+## Detalhes técnicos
+- Sem alteração de banco. Sem nova dependência.
+- Todos os textos PT-BR; código/identificadores em inglês.
+- CTAs continuam emitindo `window.dispatchEvent(new CustomEvent("mds-open-quiz"))` para abrir o `WhatsAppQuizDialog`.
+- Acessibilidade: chips com `role="tab"`/`aria-pressed`, input com `<label>` visível, foco visível com `focus-visible:ring`.
 
-- Adicionar `timeout: 8000` e `maximumAge: 60000` em `getCurrentPosition` (revisar `detectByGPS`).
-- Em caso de `TIMEOUT` ou `POSITION_UNAVAILABLE`, **cair silenciosamente** para IP em vez de mostrar erro.
-- Apenas `PERMISSION_DENIED` mostra mensagem amigável ("Sem problema — selecione cidade e bairro abaixo").
-
-## d. Memória da última localização confirmada
-
-- Estender `src/lib/addressHistory.ts` com `getLastConfirmedAddress()` / `setLastConfirmedAddress({city, bairro})`.
-- Ao montar o Step 1, se houver último endereço confirmado **e** nenhum valor detectado ainda, pré-preencher cidade + bairro.
-- Gravar quando o usuário clica em "Confirmar endereço" (`addressConfirmed = true`).
-
-## e. Validação cruzada cidade × bairro
-
-- Quando o usuário digita um bairro, verificar via `bairroMatch.ts` se ele pertence à cidade selecionada.
-- Se pertencer a outra cidade do atendimento, sugerir trocar: chip discreto "Esse bairro fica em **São José dos Pinhais** — trocar?".
-- Sem bloquear envio; apenas sugestão (CDC-friendly).
-
-## f. Telemetria do funil GPS (alimenta painel Quiz vs Modal)
-
-- Disparar `track()` com eventos:
-  - `quiz_geo_attempt` (clicou em "Usar minha localização")
-  - `quiz_geo_success` (com `source: "gps" | "ip"`)
-  - `quiz_geo_denied` / `quiz_geo_timeout` / `quiz_geo_unavailable`
-  - `quiz_address_confirmed` (já existe? validar)
-- Permite medir no `/admin/quiz-vs-modal` a taxa real de sucesso do GPS vs IP vs manual.
-
-## g. Acessibilidade e UX final
-
-- `aria-live="polite"` no bloco de feedback de localização (toast + texto inline).
-- Botão "Usar minha localização" com `aria-busy={geoLoading}`.
-- Foco automático no campo "Bairro" quando GPS/IP preenchem a cidade mas não o bairro.
-
----
-
-## Arquivos previstos
-
-- `src/lib/userLocation.ts` — timeout/retry, classificação de erro GPS
-- `src/lib/addressHistory.ts` — `getLastConfirmedAddress` / `setLastConfirmedAddress`
-- `src/lib/bairroMatch.ts` — helper de cidade × bairro (provavelmente já existe; só consumir)
-- `src/pages/OrcamentoQuiz.tsx` — orquestração silenciosa (a, b, d, e, f, g)
-- `src/lib/track.ts` — confirmar eventos (sem schema novo)
-
-## Garantias de não-regressão
-
-- Nenhum campo obrigatório novo.
-- Fluxo manual continua idêntico (Select cidade + Input bairro com datalist).
-- Sem novas dependências.
-- Sem mudanças em rotas, sitemap, schemas JSON-LD ou Supabase.
-
----
-
-Posso seguir com **a → g** em ordem, ou prefere priorizar um subconjunto (ex.: só **a, b, c, d** que dão maior ganho com menor risco)?
+## Fora do escopo (não tocar agora)
+- Geração de parágrafo SEO por bairro individual (decisão pendente do usuário; lista já fica útil sem isso).
+- Mudança do texto do botão flutuante e do mobile sticky.
+- Qualquer alteração no banco, no fluxo do `TriagemFlow` ou no template da mensagem.

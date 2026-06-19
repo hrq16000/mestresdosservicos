@@ -164,7 +164,7 @@ const BrandCityPageTemplate = ({
             <div className="flex justify-center">
               <WhatsAppCTAButton
                 defaultCity={city}
-                label="Chamar no WhatsApp"
+                label="Agendar via WhatsApp"
                 variant="default"
                 size="xl"
                 noticeClassName="text-secondary-foreground/80"

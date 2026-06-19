@@ -19,7 +19,7 @@ export type CTAPlacement = "hero" | "mid" | "final";
 
 const PLACEMENT_DEFAULTS: Record<CTAPlacement, { label: string }> = {
   hero:  { label: "Solicitar contato pelo WhatsApp" },
-  mid:   { label: "Chamar no WhatsApp" },
+  mid:   { label: "Agendar via WhatsApp" },
   final: { label: "Solicitar contato pelo WhatsApp" },
 };
 

@@ -81,7 +81,7 @@ const Hero = () => {
           animationDelay: "0.4s"
         }}>
             <WhatsAppCTAButton
-              label="Chamar no WhatsApp"
+              label="Agendar via WhatsApp"
               variant="hero"
               size="xl"
               className="w-full sm:w-auto"
