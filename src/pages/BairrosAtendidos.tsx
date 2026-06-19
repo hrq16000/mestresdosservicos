@@ -5,6 +5,7 @@ import { Search, MapPin, MessageCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import FacilitiesNav from "@/components/FacilitiesNav";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
@@ -201,6 +202,8 @@ const BairrosAtendidos = () => {
             </Button>
           </div>
         </section>
+
+        <FacilitiesNav currentPath="/bairros-atendidos" />
       </main>
 
       <Footer />
