@@ -5,6 +5,7 @@ import { Search, MapPin, MessageCircle, Clock, Wallet, Check } from "lucide-reac
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import FacilitiesNav from "@/components/FacilitiesNav";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { trackClick } from "@/lib/track";
@@ -213,6 +214,8 @@ const CidadesAtendidas = () => {
             </p>
           </div>
         </section>
+
+        <FacilitiesNav currentPath="/cidades-atendidas" />
       </main>
 
       <Footer />
