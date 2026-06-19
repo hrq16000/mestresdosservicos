@@ -66,12 +66,21 @@ const BairrosAtendidos = () => {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Bairros atendidos — Curitiba e Região Metropolitana",
-    itemListElement: allBairros.slice(0, 100).map((b, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: `${b.bairro} — ${b.cidade}`,
-      url: `https://www.mestredosservicos.com.br/${b.citySlug}`,
-    })),
+    numberOfItems: allBairros.length,
+    itemListElement: allBairros.slice(0, 100).map((b, i) => {
+      const slug = b.bairro
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        name: `${b.bairro} — ${b.cidade}`,
+        url: `https://www.mestredosservicos.com.br/${b.citySlug}#bairro-${slug}`,
+      };
+    }),
   };
 
   const breadcrumbSchema = {
