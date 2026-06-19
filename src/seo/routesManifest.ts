@@ -524,6 +524,40 @@ PRERENDER_ROUTES.push(
   },
 );
 
+// ---- Cidades e Bairros atendidos (SSG com BreadcrumbList + FAQPage + ItemList) ----
+// Garante que Rich Results Test e crawlers que não executam JS leiam os schemas
+// de cidades/bairros diretamente do HTML inicial.
+PRERENDER_ROUTES.push(
+  {
+    path: "/cidades-atendidas",
+    title: "Cidades atendidas em Curitiba e Região | Mestre dos Serviços",
+    description:
+      "Lista oficial das cidades atendidas por Mestre dos Serviços: Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara, com FAQ por região.",
+    keywords:
+      "cidades atendidas curitiba, região metropolitana, sao jose dos pinhais, pinhais, colombo, araucaria, campo largo",
+    schemas: [
+      localBusiness,
+      buildCidadesBreadcrumb(),
+      buildCidadesItemList(CIDADES_ATENDIDAS),
+      buildCidadesFaqSchema(CIDADES_ATENDIDAS),
+    ],
+  },
+  {
+    path: "/bairros-atendidos",
+    title: "Bairros atendidos em Curitiba e Região Metropolitana | Mestre dos Serviços",
+    description:
+      "Lista de bairros atendidos por Mestre dos Serviços em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara, com âncora única por bairro.",
+    keywords:
+      "bairros atendidos curitiba, bairros sao jose dos pinhais, bairros pinhais, bairros colombo",
+    schemas: [
+      localBusiness,
+      buildBairrosBreadcrumb(),
+      buildBairrosItemList(),
+      buildBairrosFaqSchema(),
+    ],
+  },
+);
+
 // ---- Hub Nacional de Prestadores ----
 PRERENDER_ROUTES.push({
   path: "/hub-prestadores",
