@@ -606,6 +606,14 @@ PRERENDER_ROUTES.push(
     keywords: "abrir chamado b2b, funil manutenção predial curitiba, ticket b2b condomínio, imobiliária facilities",
     schemas: [localBusiness],
   },
+  {
+    path: "/chamado/consulta",
+    title: "Consultar Status do Chamado B2B | Mestre dos Serviços Curitiba",
+    description:
+      "Consulte o status do seu chamado B2B com o número de protocolo e o e-mail cadastrado. Atendimento de manutenção predial em Curitiba e RMC.",
+    keywords: "consultar protocolo b2b, status chamado curitiba, suporte facilities",
+    schemas: [localBusiness],
+  },
 );
 
 // ---- Bairros de Montagem de Móveis (rotas /montagem-moveis-<bairro>-<cidade>) ----

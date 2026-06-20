@@ -216,6 +216,8 @@ const QuizPhotosPanel = lazy(() => import("./pages/admin/QuizPhotosPanel"));
 const FotosBairroPanel = lazy(() => import("./pages/admin/FotosBairroPanel"));
 const TestimonialsPanel = lazy(() => import("./pages/admin/TestimonialsPanel"));
 const TriagemPanel = lazy(() => import("./pages/admin/TriagemPanel"));
+const LeadsB2BPanel = lazy(() => import("./pages/admin/LeadsB2BPanel"));
+const ChamadoConsulta = lazy(() => import("./pages/ChamadoConsulta"));
 const CentroCuritibaB = lazy(() => import("./pages/bairros/CentroCuritiba"));
 const BatelCuritibaB = lazy(() => import("./pages/bairros/BatelCuritiba"));
 const AguaVerdeCuritibaB = lazy(() => import("./pages/bairros/AguaVerdeCuritiba"));
@@ -510,6 +512,8 @@ const App = () => (
             <Route path="/admin/fotos-bairro" element={<FotosBairroPanel />} />
             <Route path="/admin/depoimentos" element={<TestimonialsPanel />} />
             <Route path="/admin/triagem" element={<TriagemPanel />} />
+            <Route path="/admin/leads-b2b" element={<LeadsB2BPanel />} />
+            <Route path="/chamado/consulta" element={<ChamadoConsulta />} />
             <Route path="/agendar-diagnostico" element={<AgendarDiagnostico />} />
             <Route path="/orcamento-quiz" element={<OrcamentoQuiz />} />
             <Route path="/pasta-termica" element={<PastaTermica />} />

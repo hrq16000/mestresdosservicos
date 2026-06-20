@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
-import { BellRing, CheckCircle2, ClipboardList, ShieldCheck, MessageCircle } from "lucide-react";
+import { BellRing, CheckCircle2, ClipboardList, ShieldCheck, MessageCircle, Download } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
+import { downloadPmocPreviewPdf } from "@/lib/pmocChecklistPdf";
+import { trackB2B } from "@/lib/trackB2B";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities/checklist-pmoc";
@@ -50,7 +52,12 @@ const BREADCRUMB = {
 const LeadMagnetPMOC = () => {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitted, setSubmitted] = useState<null | {
+    nome: string;
+    organizacao: string | null;
+    cidade: string | null;
+    unidades: number | null;
+  }>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -98,10 +105,21 @@ const LeadMagnetPMOC = () => {
         user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 400) : null,
       });
       if (error) throw error;
-      setSubmitted(true);
+      const payload = {
+        nome: parsed.data.nome,
+        organizacao: parsed.data.organizacao || null,
+        cidade: parsed.data.cidade || null,
+        unidades: parsed.data.unidades ?? null,
+      };
+      setSubmitted(payload);
+      trackB2B({
+        event: "pmoc_signup",
+        segment: "condominio",
+        metadata: { city: payload.cidade, units: payload.unidades },
+      });
       toast({
         title: "Pré-cadastro confirmado!",
-        description: "Avisaremos você assim que o checklist for liberado.",
+        description: "Baixe a prévia parcial do checklist agora. O completo chega por e-mail no lançamento.",
       });
     } catch (err) {
       console.error("[lead-magnet-pmoc] insert failed", err);
@@ -152,14 +170,31 @@ const LeadMagnetPMOC = () => {
                   <CheckCircle2 className="h-5 w-5" /> Pré-cadastro confirmado
                 </div>
                 <p className="text-sm text-foreground/85 mb-4">
-                  Você está na lista. Assim que o checklist sair, enviamos para o seu e-mail.
-                  Se precisar de atendimento agora, abra um chamado B2B com escopo detalhado.
+                  Você está na lista. Baixe agora a <strong>prévia parcial</strong> do checklist (1 página, gerado com seu nome e
+                  organização). O <strong>checklist completo</strong> chega por e-mail no lançamento (Fase 3).
                 </p>
-                <Button asChild variant="hero" size="lg" className="gap-2">
-                  <Link to="/facilities/abrir-chamado?segment=condominio&scroll=1">
-                    <MessageCircle className="h-5 w-5" /> Abrir chamado B2B agora
-                  </Link>
-                </Button>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Button
+                    type="button"
+                    variant="hero"
+                    size="lg"
+                    className="gap-2"
+                    onClick={() => {
+                      downloadPmocPreviewPdf({ ...submitted, policyVersion: POLICY_VERSION });
+                      trackB2B({ event: "pmoc_pdf_download", segment: "condominio" });
+                    }}
+                  >
+                    <Download className="h-5 w-5" /> Baixar prévia do checklist (PDF)
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="gap-2">
+                    <Link to="/facilities/abrir-chamado?segment=condominio&scroll=1">
+                      <MessageCircle className="h-5 w-5" /> Abrir chamado B2B
+                    </Link>
+                  </Button>
+                </div>
+                <p className="text-[11px] text-foreground/60 mt-3">
+                  Consentimento LGPD registrado (versão {POLICY_VERSION}) em {new Date().toLocaleString("pt-BR")}.
+                </p>
               </div>
             ) : (
               <form onSubmit={onSubmit} className="space-y-4" noValidate>

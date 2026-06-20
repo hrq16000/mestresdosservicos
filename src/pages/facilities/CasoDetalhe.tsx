@@ -1,8 +1,9 @@
 import { Link, useParams, Navigate } from "react-router-dom";
-import { MapPin, Clock, ShieldCheck, Check, X, ArrowRight } from "lucide-react";
+import { MapPin, Clock, ShieldCheck, Check, X, ArrowRight, ClipboardList } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
 import GarantiaBadge from "@/components/GarantiaBadge";
+import { Button } from "@/components/ui/button";
 import { getCasoBySlug } from "@/data/casesPrediais";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -108,10 +109,27 @@ const CasoDetalhe = () => {
             Tem um cenário parecido em {caso.cidade}?
           </h2>
           <p className="text-secondary-foreground/85 mb-5">
-            Receba uma proposta com escopo, prazo e garantia escrita pelo WhatsApp B2B.
+            Abra um chamado já pré-preenchido com base neste case (segmento, bairro e escopo) — geramos um protocolo e
+            seguimos no WhatsApp B2B.
           </p>
-          <div className="flex justify-center">
-            <B2BWhatsAppCTA segment={caso.segmento === "alto_padrao" ? "alto_padrao" : caso.segmento === "imobiliaria" ? "imobiliaria" : "condominio"} city={`${caso.bairro}, ${caso.cidade}`} noticeClassName="text-secondary-foreground/80" />
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Button asChild variant="hero" size="lg" className="gap-2">
+              <Link
+                to={`/facilities/abrir-chamado?${new URLSearchParams({
+                  segment: caso.segmento === "alto_padrao" ? "alto_padrao" : caso.segmento === "imobiliaria" ? "imobiliaria" : "condominio",
+                  city: `${caso.bairro}, ${caso.cidade}`,
+                  fromCase: caso.slug,
+                  scroll: "1",
+                }).toString()}`}
+              >
+                <ClipboardList className="h-5 w-5" /> Abrir chamado com base neste case
+              </Link>
+            </Button>
+            <B2BWhatsAppCTA
+              segment={caso.segmento === "alto_padrao" ? "alto_padrao" : caso.segmento === "imobiliaria" ? "imobiliaria" : "condominio"}
+              city={`${caso.bairro}, ${caso.cidade}`}
+              noticeClassName="text-secondary-foreground/80"
+            />
           </div>
         </div>
       </section>

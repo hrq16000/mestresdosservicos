@@ -27,6 +27,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { buildB2BWhatsAppLink, type B2BSegment } from "@/lib/whatsappB2B";
+import { trackB2B } from "@/lib/trackB2B";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities/abrir-chamado";
@@ -72,10 +73,16 @@ const ESCOPOS = [
 ] as const;
 
 const URGENCIAS = [
-  { value: "emergencia", label: "Emergência (24h)" },
-  { value: "esta_semana", label: "Esta semana" },
-  { value: "ate_30_dias", label: "Até 30 dias" },
-  { value: "planejamento", label: "Planejamento / contrato" },
+  { value: "emergencia", label: "Emergência (24h)", sla: "Resposta em até 30 min · visita em até 24h" },
+  { value: "esta_semana", label: "Esta semana", sla: "Resposta em até 2h · visita em 48–72h" },
+  { value: "ate_30_dias", label: "Até 30 dias", sla: "Resposta no mesmo dia útil · agenda no calendário" },
+  { value: "planejamento", label: "Planejamento / contrato", sla: "Resposta em até 1 dia útil · reunião com gestor" },
+] as const;
+
+const FUNNEL_STEPS = [
+  { n: 1, t: "Análise do escopo", d: "Engenheiro de plantão revisa categorias e urgência." },
+  { n: 2, t: "Visita / Orçamento", d: "Visita técnica ou orçamento remoto com fotos." },
+  { n: 3, t: "Agendamento", d: "Plano de execução + janela e responsável técnico." },
 ] as const;
 
 const Schema = z.object({
@@ -90,6 +97,7 @@ const Schema = z.object({
   urgencia: z.enum(["emergencia", "esta_semana", "ate_30_dias", "planejamento"]),
   escopos: z.array(z.string()).min(1, "Selecione pelo menos uma categoria"),
   mensagem: z.string().trim().min(10, "Descreva o escopo (mínimo 10 caracteres)").max(2000),
+  has_preventive_contract: z.enum(["sim", "nao", "nao_sei"]),
   lgpd_consent: z.literal(true, { errorMap: () => ({ message: "É necessário aceitar a LGPD" }) }),
 });
 
@@ -135,11 +143,16 @@ const B2BIntake = () => {
   );
   const [urgencia, setUrgencia] = useState<string>("esta_semana");
   const [escopos, setEscopos] = useState<string[]>([]);
+  const [preventivo, setPreventivo] = useState<"sim" | "nao" | "nao_sei">("nao_sei");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState<{
     protocol: string;
     whatsappUrl: string;
+    urgenciaLabel: string;
+    slaLabel: string;
+    showWarrantyRecommendation: boolean;
+    email: string;
   } | null>(null);
 
   useEffect(() => {
@@ -169,6 +182,7 @@ const B2BIntake = () => {
       urgencia,
       escopos,
       mensagem: String(fd.get("mensagem") || ""),
+      has_preventive_contract: preventivo,
       lgpd_consent: fd.get("lgpd_consent") === "on",
     };
     const parsed = Schema.safeParse(raw);
@@ -185,14 +199,20 @@ const B2BIntake = () => {
     setLoading(true);
     const protocol = buildProtocol(parsed.data.email);
 
-    const urgenciaLabel = URGENCIAS.find((u) => u.value === parsed.data.urgencia)?.label ?? parsed.data.urgencia;
+    const urgenciaObj = URGENCIAS.find((u) => u.value === parsed.data.urgencia);
+    const urgenciaLabel = urgenciaObj?.label ?? parsed.data.urgencia;
+    const slaLabel = urgenciaObj?.sla ?? "";
+    const hasPreventiveBool = parsed.data.has_preventive_contract === "sim";
+    const showWarrantyRecommendation = parsed.data.has_preventive_contract !== "sim";
     const escoposLine = parsed.data.escopos.join(", ");
     const mensagemCompleta = [
       `Protocolo: ${protocol}`,
       `Segmento: ${SEGMENT_LABEL[segmento]}`,
       `Urgência: ${urgenciaLabel}`,
+      slaLabel ? `SLA estimado: ${slaLabel}` : null,
       `Categorias: ${escoposLine}`,
       parsed.data.unidades ? `Unidades/itens: ${parsed.data.unidades}` : null,
+      `Contrato preventivo ativo: ${parsed.data.has_preventive_contract === "sim" ? "Sim" : parsed.data.has_preventive_contract === "nao" ? "Não" : "Não sei"}`,
       "",
       "Descrição:",
       parsed.data.mensagem,
@@ -213,6 +233,11 @@ const B2BIntake = () => {
         mensagem: mensagemCompleta,
         origem: `intake:${segmento}`,
         lead_magnet: null,
+        protocol,
+        urgencia: parsed.data.urgencia,
+        sla_label: slaLabel,
+        escopos: parsed.data.escopos,
+        has_preventive_contract: parsed.data.has_preventive_contract === "nao_sei" ? null : hasPreventiveBool,
         lgpd_consent: true,
         lgpd_consent_at: new Date().toISOString(),
         lgpd_policy_version: POLICY_VERSION,
@@ -227,7 +252,47 @@ const B2BIntake = () => {
         extra: `Protocolo ${protocol} — ${urgenciaLabel}. Categorias: ${escoposLine}.\n\n${parsed.data.mensagem}`,
       });
 
-      setSubmitted({ protocol, whatsappUrl });
+      // Tracking + notificação ao admin (best-effort, não bloqueia UI).
+      trackB2B({
+        event: "b2b_intake_submit",
+        segment: SEGMENT_TO_DB[segmento],
+        protocol,
+        metadata: {
+          urgencia: parsed.data.urgencia,
+          escopos: parsed.data.escopos,
+          unidades: parsed.data.unidades ?? null,
+          has_preventive_contract: parsed.data.has_preventive_contract,
+          fromCase: params.get("fromCase") ?? null,
+        },
+      });
+      void supabase.functions.invoke("notify-b2b-lead", {
+        body: {
+          protocol,
+          segmento: SEGMENT_TO_DB[segmento],
+          nome: parsed.data.nome,
+          email: parsed.data.email,
+          telefone: parsed.data.telefone,
+          organizacao: parsed.data.organizacao || null,
+          cidade: parsed.data.cidade || null,
+          unidades: parsed.data.unidades ?? null,
+          urgencia: urgenciaLabel,
+          sla_label: slaLabel,
+          escopos: parsed.data.escopos,
+          mensagem: parsed.data.mensagem,
+          has_preventive_contract:
+            parsed.data.has_preventive_contract === "nao_sei" ? null : hasPreventiveBool,
+          origem: `intake:${segmento}`,
+        },
+      });
+
+      setSubmitted({
+        protocol,
+        whatsappUrl,
+        urgenciaLabel,
+        slaLabel,
+        showWarrantyRecommendation,
+        email: parsed.data.email,
+      });
       toast({
         title: `Chamado ${protocol} aberto`,
         description: "Continue no WhatsApp para falar com um especialista B2B agora.",
@@ -284,6 +349,22 @@ const B2BIntake = () => {
             <strong> escopo</strong>, <strong>urgência</strong> e
             <strong> contato</strong> — geramos um <strong>protocolo único</strong> e seguimos no WhatsApp B2B.
           </p>
+          <ol className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-3xl mx-auto">
+            {FUNNEL_STEPS.map((s) => (
+              <li
+                key={s.n}
+                className="rounded-lg bg-primary-foreground/5 border border-primary-foreground/15 p-3"
+              >
+                <div className="flex items-center gap-2 text-secondary font-semibold text-sm mb-1">
+                  <span className="w-6 h-6 rounded-full bg-secondary/20 flex items-center justify-center text-xs">
+                    {s.n}
+                  </span>
+                  {s.t}
+                </div>
+                <p className="text-xs text-primary-foreground/70 leading-snug">{s.d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -295,10 +376,32 @@ const B2BIntake = () => {
               <h2 className="font-display text-2xl font-bold mb-1">
                 Chamado {submitted.protocol} registrado
               </h2>
-              <p className="text-foreground/80 mb-5">
-                Em horário comercial respondemos em minutos. Continue no WhatsApp B2B
-                com o protocolo já preenchido para acelerar o atendimento.
+              <p className="text-foreground/80 mb-3">
+                {submitted.urgenciaLabel}
+                {submitted.slaLabel ? ` — ${submitted.slaLabel}` : ""}.
+                Continue no WhatsApp B2B com o protocolo já preenchido.
               </p>
+              <p className="text-xs text-foreground/60 mb-5">
+                Guarde seu protocolo <strong>{submitted.protocol}</strong>. Você pode acompanhar o
+                status em{" "}
+                <Link to={`/chamado/consulta?protocol=${submitted.protocol}`} className="underline text-primary">
+                  /chamado/consulta
+                </Link>{" "}
+                informando o protocolo + o e-mail cadastrado.
+              </p>
+              {submitted.showWarrantyRecommendation && (
+                <div className="text-left rounded-lg border border-primary/30 bg-primary/5 p-4 mb-5">
+                  <div className="flex items-center gap-2 mb-1 text-primary font-semibold">
+                    <ShieldCheck className="h-4 w-4" /> Recomendação de garantia
+                  </div>
+                  <p className="text-xs text-foreground/80 leading-snug">
+                    Como você ainda não tem contrato de manutenção preventiva, a garantia estendida de 15 ou 30 anos
+                    não se aplica. Para este escopo recomendamos as garantias padrão de{" "}
+                    <strong>1, 3 ou 5 anos</strong> conforme o serviço.{" "}
+                    <Link to="/garantias" className="underline text-primary">Veja a matriz de garantias.</Link>
+                  </p>
+                </div>
+              )}
               <Button asChild variant="whatsapp" size="xl" className="gap-2">
                 <a href={submitted.whatsappUrl} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-5 w-5" /> Continuar no WhatsApp B2B
@@ -308,7 +411,8 @@ const B2BIntake = () => {
                 Ou explore outras opções:&nbsp;
                 <Link to="/facilities" className="underline text-primary">Facilities</Link> ·{" "}
                 <Link to="/facilities/cases" className="underline text-primary">Cases</Link> ·{" "}
-                <Link to="/garantias" className="underline text-primary">Garantias</Link>
+                <Link to="/garantias" className="underline text-primary">Garantias</Link> ·{" "}
+                <Link to="/chamado/consulta" className="underline text-primary">Consultar status</Link>
               </div>
             </div>
           ) : (
@@ -376,6 +480,10 @@ const B2BIntake = () => {
                     ))}
                   </SelectContent>
                 </Select>
+                <div className="mt-2 text-xs text-foreground/70 rounded-md border border-border/60 bg-muted/30 p-2">
+                  <strong>SLA estimado:</strong>{" "}
+                  {URGENCIAS.find((u) => u.value === urgencia)?.sla}
+                </div>
                 {urgencia === "emergencia" && (
                   <div className="flex items-center gap-2 mt-2 text-xs text-destructive">
                     <AlertTriangle className="h-3.5 w-3.5" />
@@ -384,9 +492,47 @@ const B2BIntake = () => {
                 )}
               </div>
 
+              {/* Contrato preventivo */}
+              <div>
+                <Label className="text-base font-semibold">
+                  4. Já tem contrato de manutenção preventiva ativo?
+                </Label>
+                <p className="text-xs text-foreground/65 mb-2">
+                  Garantias estendidas de 15 e 30 anos exigem contrato preventivo. Sem ele,
+                  recomendamos garantias de 1, 3 ou 5 anos.
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { v: "sim", l: "Sim, tenho" },
+                    { v: "nao", l: "Não tenho" },
+                    { v: "nao_sei", l: "Não sei ainda" },
+                  ].map((opt) => (
+                    <button
+                      type="button"
+                      key={opt.v}
+                      onClick={() => setPreventivo(opt.v as "sim" | "nao" | "nao_sei")}
+                      className={`rounded-md border text-xs px-3 py-2 transition ${
+                        preventivo === opt.v
+                          ? "border-primary bg-primary/10 text-primary font-semibold"
+                          : "border-border hover:border-primary/40"
+                      }`}
+                    >
+                      {opt.l}
+                    </button>
+                  ))}
+                </div>
+                {preventivo === "nao" && (
+                  <div className="mt-2 text-xs text-foreground/75 rounded-md border border-primary/30 bg-primary/5 p-2">
+                    Sem contrato preventivo, vamos recomendar garantia de <strong>1, 3 ou 5 anos</strong>{" "}
+                    para este escopo (conforme NBR 15575 e o tipo de serviço). Você poderá contratar a
+                    manutenção preventiva depois para estender a garantia.
+                  </div>
+                )}
+              </div>
+
               {/* Descrição */}
               <div>
-                <Label htmlFor="mensagem" className="text-base font-semibold">4. Descreva o escopo *</Label>
+                <Label htmlFor="mensagem" className="text-base font-semibold">5. Descreva o escopo *</Label>
                 <Textarea
                   id="mensagem"
                   name="mensagem"
@@ -401,7 +547,7 @@ const B2BIntake = () => {
 
               {/* Identificação */}
               <div>
-                <Label className="text-base font-semibold">5. Seus dados</Label>
+                <Label className="text-base font-semibold">6. Seus dados</Label>
                 <div className="grid sm:grid-cols-2 gap-3 mt-2">
                   <div>
                     <Label htmlFor="nome" className="text-xs">Nome completo *</Label>

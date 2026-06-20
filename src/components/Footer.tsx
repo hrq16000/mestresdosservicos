@@ -79,6 +79,9 @@ const Footer = () => {
     { href: "/facilities/imobiliarias", label: "Imobiliárias" },
     { href: "/facilities/alto-padrao", label: "Alto padrão" },
     { href: "/garantias", label: "Garantias 1–30 anos" },
+    { href: "/facilities/cases", label: "Cases prediais" },
+    { href: "/facilities/abrir-chamado", label: "Abrir chamado B2B" },
+    { href: "/chamado/consulta", label: "Consultar status" },
   ];
 
   return (
