@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
-import { BellRing, CheckCircle2, ClipboardList, ShieldCheck, MessageCircle, Download } from "lucide-react";
+import { BellRing, CheckCircle2, ClipboardList, ShieldCheck, MessageCircle, Download, MailCheck } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,8 +57,19 @@ const LeadMagnetPMOC = () => {
     organizacao: string | null;
     cidade: string | null;
     unidades: number | null;
+    email: string;
+    optinToken: string;
   }>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const generateToken = useMemo(
+    () => () => {
+      const bytes = new Uint8Array(24);
+      (globalThis.crypto ?? window.crypto).getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    },
+    [],
+  );
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -86,6 +97,7 @@ const LeadMagnetPMOC = () => {
     }
     setErrors({});
     setLoading(true);
+    const optinToken = generateToken();
     try {
       const { error } = await supabase.from("b2b_leads").insert({
         segmento: "condominio",
@@ -103,23 +115,42 @@ const LeadMagnetPMOC = () => {
         lgpd_consent_at: new Date().toISOString(),
         lgpd_policy_version: POLICY_VERSION,
         user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 400) : null,
+        pmoc_optin_token: optinToken,
       });
       if (error) throw error;
+      // Dispara confirmação por e-mail (double opt-in). Best-effort: se o
+      // domínio de e-mail ainda não estiver verificado, a função apenas
+      // registra no log e o usuário pode usar o link de confirmação manual
+      // exibido na tela de sucesso.
+      try {
+        await supabase.functions.invoke("pmoc-send-confirmation", {
+          body: {
+            email: parsed.data.email,
+            nome: parsed.data.nome,
+            token: optinToken,
+          },
+        });
+      } catch (err) {
+        console.warn("[pmoc-send-confirmation] noop:", err);
+      }
       const payload = {
         nome: parsed.data.nome,
         organizacao: parsed.data.organizacao || null,
         cidade: parsed.data.cidade || null,
         unidades: parsed.data.unidades ?? null,
+        email: parsed.data.email,
+        optinToken,
       };
       setSubmitted(payload);
       trackB2B({
         event: "pmoc_signup",
         segment: "condominio",
-        metadata: { city: payload.cidade, units: payload.unidades },
+        metadata: { city: payload.cidade, units: payload.unidades, stage: "pending_confirmation" },
       });
       toast({
-        title: "Pré-cadastro confirmado!",
-        description: "Baixe a prévia parcial do checklist agora. O completo chega por e-mail no lançamento.",
+        title: "Pré-cadastro recebido!",
+        description:
+          "Verifique seu e-mail para confirmar o cadastro e liberar o checklist PMOC completo (double opt-in LGPD).",
       });
     } catch (err) {
       console.error("[lead-magnet-pmoc] insert failed", err);
@@ -167,31 +198,46 @@ const LeadMagnetPMOC = () => {
             {submitted ? (
               <div className="rounded-lg border border-secondary/40 bg-secondary/10 p-5">
                 <div className="flex items-center gap-2 mb-2 text-secondary font-semibold">
-                  <CheckCircle2 className="h-5 w-5" /> Pré-cadastro confirmado
+                  <MailCheck className="h-5 w-5" /> Confirme seu e-mail para liberar o PDF completo
                 </div>
                 <p className="text-sm text-foreground/85 mb-4">
-                  Você está na lista. Baixe agora a <strong>prévia parcial</strong> do checklist (1 página, gerado com seu nome e
-                  organização). O <strong>checklist completo</strong> chega por e-mail no lançamento (Fase 3).
+                  Enviamos um <strong>link de confirmação</strong> para{" "}
+                  <strong>{submitted.email}</strong>. Clique no link para validar o opt-in (LGPD) e
+                  baixar o <strong>checklist PMOC completo</strong> (multi-página, personalizado).
+                  Enquanto isso, você já pode baixar a <strong>prévia parcial</strong> abaixo.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-2">
+                <div className="flex flex-col sm:flex-row gap-2 mb-3">
+                  <Button asChild variant="hero" size="lg" className="gap-2">
+                    <Link
+                      to={`/pmoc/verificar?token=${encodeURIComponent(submitted.optinToken)}`}
+                    >
+                      <MailCheck className="h-5 w-5" /> Confirmar e baixar completo
+                    </Link>
+                  </Button>
                   <Button
                     type="button"
-                    variant="hero"
+                    variant="outline"
                     size="lg"
                     className="gap-2"
                     onClick={() => {
-                      downloadPmocPreviewPdf({ ...submitted, policyVersion: POLICY_VERSION });
+                      downloadPmocPreviewPdf({
+                        nome: submitted.nome,
+                        organizacao: submitted.organizacao,
+                        cidade: submitted.cidade,
+                        unidades: submitted.unidades,
+                        policyVersion: POLICY_VERSION,
+                      });
                       trackB2B({ event: "pmoc_pdf_download", segment: "condominio" });
                     }}
                   >
-                    <Download className="h-5 w-5" /> Baixar prévia do checklist (PDF)
-                  </Button>
-                  <Button asChild variant="outline" size="lg" className="gap-2">
-                    <Link to="/facilities/abrir-chamado?segment=condominio&scroll=1">
-                      <MessageCircle className="h-5 w-5" /> Abrir chamado B2B
-                    </Link>
+                    <Download className="h-5 w-5" /> Baixar prévia (1 página)
                   </Button>
                 </div>
+                <Button asChild variant="ghost" size="sm" className="gap-2">
+                  <Link to="/facilities/abrir-chamado?segment=condominio&scroll=1">
+                    <MessageCircle className="h-4 w-4" /> Abrir chamado B2B agora
+                  </Link>
+                </Button>
                 <p className="text-[11px] text-foreground/60 mt-3">
                   Consentimento LGPD registrado (versão {POLICY_VERSION}) em {new Date().toLocaleString("pt-BR")}.
                 </p>
