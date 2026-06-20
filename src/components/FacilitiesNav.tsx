@@ -35,6 +35,9 @@ type FacilityLink = {
 const FACILITIES: FacilityLink[] = [
   // Hubs B2B / Facilities (prioridade comercial)
   { to: "/facilities", label: "Facilities (B2B)", desc: "Manutenção predial, PMOC e gestão de serviços", Icon: Briefcase },
+  { to: "/facilities/o-que-e-facilities", label: "O que é Facilities", desc: "Guia 2026: hard, soft, contrato e garantias", Icon: HelpCircle },
+  { to: "/facilities/manutencao-predial-curitiba", label: "Manutenção predial Curitiba", desc: "Corretiva, preventiva e preditiva", Icon: Wrench },
+  { to: "/facilities/zeladoria-predial-curitiba", label: "Zeladoria predial", desc: "Rotina, pequenos reparos e relatório", Icon: Sparkles },
   { to: "/facilities/condominios", label: "Condomínios", desc: "Síndicos, PMOC, plantão 24h e laudos", Icon: Building2 },
   { to: "/facilities/imobiliarias", label: "Imobiliárias", desc: "Vistoria, reparos e chave em mãos", Icon: Briefcase },
   { to: "/facilities/alto-padrao", label: "Alto padrão", desc: "Premium, sigilo e garantia estendida", Icon: Home },

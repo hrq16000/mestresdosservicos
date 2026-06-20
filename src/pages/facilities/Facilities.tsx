@@ -7,6 +7,7 @@ import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import GarantiaBadge from "@/components/GarantiaBadge";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
+import B2BCnpjQuickForm from "@/components/facilities/B2BCnpjQuickForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities";
@@ -287,6 +288,28 @@ const Facilities = () => (
             </details>
           ))}
         </div>
+      </div>
+    </section>
+
+    {/* Form B2B com CNPJ + links de pilares */}
+    <section className="py-12 bg-muted/30" id="orcamento-cnpj">
+      <div className="container max-w-5xl grid lg:grid-cols-2 gap-8 items-start">
+        <div>
+          <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+            Solicite um orçamento B2B com CNPJ
+          </h2>
+          <p className="text-foreground/80 mb-4">
+            Preencha os dados da sua empresa, condomínio ou administradora e nós abrimos o WhatsApp
+            B2B com seu protocolo já gerado. Resposta humana em minutos, das 8h às 22h.
+          </p>
+          <ul className="space-y-2 text-sm text-foreground/80">
+            <li>• <Link to="/facilities/o-que-e-facilities" className="underline text-primary">O que é facilities?</Link> — guia completo</li>
+            <li>• <Link to="/facilities/manutencao-predial-curitiba" className="underline text-primary">Manutenção predial em Curitiba</Link> — corretiva, preventiva e preditiva</li>
+            <li>• <Link to="/facilities/zeladoria-predial-curitiba" className="underline text-primary">Zeladoria predial</Link> — rotina operacional e relatório</li>
+            <li>• <Link to="/facilities/abrir-chamado" className="underline text-primary">Funil estruturado B2B</Link> — chamado com SLA e protocolo</li>
+          </ul>
+        </div>
+        <B2BCnpjQuickForm segment="condominio" surface="facilities_hub" />
       </div>
     </section>
 

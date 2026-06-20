@@ -495,6 +495,63 @@ PRERENDER_ROUTES.push(
     ],
   },
   {
+    path: "/facilities/o-que-e-facilities",
+    title: "O que é Facilities (Facility Management)? Guia 2026 | Mestre dos Serviços",
+    description:
+      "Entenda o que é facilities (facility management), diferença entre hard e soft services, vantagens para condomínios, imobiliárias e empresas em Curitiba e RMC, e como contratar.",
+    keywords: "o que é facilities, facility management, hard services, soft services, manutenção predial curitiba",
+    ogType: "website",
+    schemas: [
+      {
+        ...serviceSchema(
+          "O que é Facilities (Facility Management)",
+          "/facilities/o-que-e-facilities",
+          "Guia completo sobre facilities: definição, hard e soft services, contratos e garantias para Curitiba e RMC."
+        ),
+        serviceType: "Facility Management",
+      },
+      localBusiness,
+    ],
+  },
+  {
+    path: "/facilities/manutencao-predial-curitiba",
+    title: "Manutenção Predial em Curitiba | Corretiva, Preventiva e Preditiva",
+    description:
+      "Manutenção predial em Curitiba e RMC para condomínios, imobiliárias e empresas. Elétrica, hidráulica, AC, CFTV, pintura e drywall com contrato mensal, NFS-e e garantia escrita.",
+    keywords: "manutenção predial curitiba, manutenção predial preventiva, manutenção corretiva curitiba, empresa de manutenção predial",
+    ogType: "website",
+    schemas: [
+      {
+        ...serviceSchema(
+          "Manutenção Predial em Curitiba",
+          "/facilities/manutencao-predial-curitiba",
+          "Manutenção predial corretiva, preventiva e preditiva em Curitiba e RMC com SLA, NFS-e e garantia escrita."
+        ),
+        serviceType: "Building Maintenance",
+      },
+      localBusiness,
+    ],
+  },
+  {
+    path: "/facilities/zeladoria-predial-curitiba",
+    title: "Zeladoria Predial em Curitiba | Rotina, Pequenos Reparos e Relatório",
+    description:
+      "Zeladoria predial em Curitiba e RMC: inspeção diária, pequenos reparos, gestão de prestadores e relatório ao síndico. Pacotes flexíveis, NFS-e e SLA.",
+    keywords: "zeladoria predial curitiba, zeladoria condomínio, zelador parceiro, gestão predial curitiba",
+    ogType: "website",
+    schemas: [
+      {
+        ...serviceSchema(
+          "Zeladoria Predial em Curitiba",
+          "/facilities/zeladoria-predial-curitiba",
+          "Zeladoria predial em Curitiba e RMC com rotina operacional, pequenos reparos e relatório mensal ao síndico."
+        ),
+        serviceType: "Building Concierge and Caretaking",
+      },
+      localBusiness,
+    ],
+  },
+  {
     path: "/garantias",
     title: "Garantias de 1, 3, 5, 10, 15 e 30 anos | Mestre dos Serviços Curitiba",
     description:
