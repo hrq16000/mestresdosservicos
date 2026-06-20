@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { trackWhatsApp } from "@/lib/track";
+import { trackB2B } from "@/lib/trackB2B";
 import { buildB2BWhatsAppLink, type B2BSegment } from "@/lib/whatsappB2B";
 
 interface Props {
@@ -72,14 +73,19 @@ const B2BWhatsAppCTA = ({
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() =>
+            onClick={() => {
               trackWhatsApp({
                 surface: `${surface}_direct`,
                 label: resolvedLabel,
                 service: `B2B:${segment}`,
                 city,
-              })
-            }
+              });
+              trackB2B({
+                event: "b2b_whatsapp_click",
+                segment,
+                metadata: { surface: `${surface}_direct`, city, organization },
+              });
+            }}
           >
             <MessageCircle className="h-5 w-5" />
             {resolvedLabel}
@@ -87,14 +93,19 @@ const B2BWhatsAppCTA = ({
         ) : (
           <Link
             to={funnelHref}
-            onClick={() =>
+            onClick={() => {
               trackWhatsApp({
                 surface: `${surface}_funnel`,
                 label: resolvedLabel,
                 service: `B2B:${segment}`,
                 city,
-              })
-            }
+              });
+              trackB2B({
+                event: "b2b_intake_open",
+                segment,
+                metadata: { surface: `${surface}_funnel`, city, organization },
+              });
+            }}
           >
             <MessageCircle className="h-5 w-5" />
             {resolvedLabel}
