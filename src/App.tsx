@@ -334,6 +334,11 @@ const FacilitiesCondominios = lazy(() => import("./pages/facilities/FacilitiesCo
 const FacilitiesImobiliarias = lazy(() => import("./pages/facilities/FacilitiesImobiliarias"));
 const FacilitiesAltoPadrao = lazy(() => import("./pages/facilities/FacilitiesAltoPadrao"));
 const Garantias = lazy(() => import("./pages/Garantias"));
+const CasosPrediais = lazy(() => import("./pages/facilities/CasosPrediais"));
+const CasoDetalhe = lazy(() => import("./pages/facilities/CasoDetalhe"));
+const Garantia15Anos = lazy(() => import("./pages/facilities/Garantia15Anos"));
+const Garantia30Anos = lazy(() => import("./pages/facilities/Garantia30Anos"));
+const LeadMagnetPMOC = lazy(() => import("./pages/facilities/LeadMagnetPMOC"));
 
 
 const queryClient = new QueryClient();
@@ -709,6 +714,11 @@ const App = () => (
             <Route path="/facilities/imobiliarias" element={<FacilitiesImobiliarias />} />
             <Route path="/facilities/alto-padrao" element={<FacilitiesAltoPadrao />} />
             <Route path="/garantias" element={<Garantias />} />
+            <Route path="/facilities/cases" element={<CasosPrediais />} />
+            <Route path="/facilities/cases/:slug" element={<CasoDetalhe />} />
+            <Route path="/facilities/garantia-15-anos" element={<Garantia15Anos />} />
+            <Route path="/facilities/garantia-30-anos" element={<Garantia30Anos />} />
+            <Route path="/facilities/checklist-pmoc" element={<LeadMagnetPMOC />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>

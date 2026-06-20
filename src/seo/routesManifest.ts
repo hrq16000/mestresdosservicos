@@ -2,6 +2,7 @@ import { ARTICLES, TODAY_ISO, getCategories, type BlogFAQ } from "../data/blogAr
 import { BAIRRO_SERVICOS } from "../data/bairroServicos";
 import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
 import { CIDADES_ATENDIDAS } from "../data/cidadesAtendidas";
+import { CASES_PREDIAIS } from "../data/casesPrediais";
 import {
   buildCidadesBreadcrumb,
   buildCidadesFaqSchema,
@@ -501,6 +502,100 @@ PRERENDER_ROUTES.push(
     keywords:
       "garantia de serviço, garantia eletricista curitiba, NBR 15575, garantia impermeabilização",
     ogType: "website",
+    schemas: [localBusiness],
+  },
+);
+
+// ---- Cases prediais (lista + páginas individuais) ----
+PRERENDER_ROUTES.push({
+  path: "/facilities/cases",
+  title: "Cases de Manutenção Predial em Curitiba e São José dos Pinhais | Mestre dos Serviços",
+  description:
+    "Casos reais (antes/depois) de PMOC, impermeabilização, CFTV e reforma alto padrão em Curitiba e São José dos Pinhais. Escopo, prazo e garantia escrita.",
+  keywords:
+    "cases manutenção predial curitiba, antes e depois condomínio, PMOC sao jose dos pinhais",
+  ogType: "website",
+  schemas: [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+        { "@type": "ListItem", position: 2, name: "Facilities", item: `${SITE}/facilities` },
+        { "@type": "ListItem", position: 3, name: "Cases prediais", item: `${SITE}/facilities/cases` },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      itemListElement: CASES_PREDIAIS.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        url: `${SITE}/facilities/cases/${c.slug}`,
+        name: c.titulo,
+      })),
+    },
+    localBusiness,
+  ],
+});
+for (const c of CASES_PREDIAIS) {
+  const path = `/facilities/cases/${c.slug}`;
+  PRERENDER_ROUTES.push({
+    path,
+    title: `${c.titulo} | Case Mestre dos Serviços`,
+    description: c.resumo,
+    keywords: `case ${c.cidade.toLowerCase()}, manutenção predial ${c.bairro.toLowerCase()}, ${c.segmento}`,
+    ogType: "article",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+          { "@type": "ListItem", position: 2, name: "Facilities", item: `${SITE}/facilities` },
+          { "@type": "ListItem", position: 3, name: "Cases", item: `${SITE}/facilities/cases` },
+          { "@type": "ListItem", position: 4, name: c.titulo, item: `${SITE}${path}` },
+        ],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: c.titulo,
+        description: c.resumo,
+        mainEntityOfPage: `${SITE}${path}`,
+        author: { "@type": "Organization", name: "Mestre dos Serviços" },
+        publisher: { "@id": `${SITE}/#organization` },
+        locationCreated: { "@type": "Place", name: `${c.bairro}, ${c.cidade}` },
+      },
+      localBusiness,
+    ],
+  });
+}
+
+// ---- Garantias 15 / 30 anos + lead magnet PMOC ----
+PRERENDER_ROUTES.push(
+  {
+    path: "/facilities/garantia-15-anos",
+    title: "Garantia de 15 Anos (Impermeabilização NBR 15575) | Mestre dos Serviços Curitiba",
+    description:
+      "Garantia estendida de 15 anos para impermeabilização de lajes, terraços e revestimentos em Curitiba e RMC, conforme NBR 15575. Critérios, escopo por especialidade e FAQ — depende de contrato de manutenção preventiva.",
+    keywords: "garantia 15 anos impermeabilização, NBR 15575, manutenção preventiva condomínio",
+    schemas: [localBusiness],
+  },
+  {
+    path: "/facilities/garantia-30-anos",
+    title: "Garantia Estrutural de 30 Anos (NBR 15575) | Mestre dos Serviços Curitiba",
+    description:
+      "Garantia estrutural estendida de 30 anos via engenheiro civil parceiro (CREA-PR) com ART em Curitiba e RMC. Critérios, escopo e FAQ — exige contrato de manutenção preventiva ativo.",
+    keywords: "garantia 30 anos estrutural, NBR 15575, ART engenheiro curitiba, reforço estrutural",
+    schemas: [localBusiness],
+  },
+  {
+    path: "/facilities/checklist-pmoc",
+    title: "Checklist PMOC + Orçamento Rápido para Condomínios | Mestre dos Serviços",
+    description:
+      "Baixe o checklist de PMOC (Lei 13.589/2018) para condomínios em Curitiba e receba orçamento rápido de manutenção predial. Formulário com consentimento LGPD.",
+    keywords: "checklist pmoc, lead magnet condomínio, pmoc curitiba, orçamento manutenção predial",
     schemas: [localBusiness],
   },
 );

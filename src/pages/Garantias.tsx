@@ -7,6 +7,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import FacilitiesNav from "@/components/FacilitiesNav";
 import GarantiaBadge from "@/components/GarantiaBadge";
+import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/garantias`;
@@ -160,6 +161,13 @@ const Garantias = () => (
                 <GarantiaBadge key={t.anos} anos={t.anos} cobertura={t.titulo} />
               ))}
             </div>
+            <div className="mt-6 rounded-xl border border-secondary/40 bg-secondary/10 p-4 text-sm text-foreground/85 max-w-3xl mx-auto">
+              <strong>Importante:</strong> as garantias estendidas (5, 15 e 30 anos) são válidas
+              <strong> somente com contrato de manutenção preventiva</strong> ativo no escopo correspondente
+              (inspeção fotográfica, limpeza, termografia e/ou laudo estrutural anual). Detalhes em
+              {" "}<Link to="/facilities/garantia-15-anos" className="underline text-primary">15 anos (impermeabilização)</Link>
+              {" "}e <Link to="/facilities/garantia-30-anos" className="underline text-primary">30 anos (estrutural)</Link>.
+            </div>
           </div>
         </section>
 
@@ -212,8 +220,9 @@ const Garantias = () => (
               A partir de <strong>R$ 99,99</strong> (até 30 min). Visita técnica: R$ 99,99 mínimo + valor do serviço.{" "}
               <Link to="/termos-orcamento-pre-aprovado" className="underline">Veja os termos</Link>.
             </p>
-            <div className="flex justify-center">
+            <div className="flex flex-col items-center gap-3">
               <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
+              <B2BWhatsAppCTA segment="garantia" label="WhatsApp B2B (garantia estendida)" variant="outline" size="default" noticeClassName="text-secondary-foreground/80" />
             </div>
           </div>
         </section>

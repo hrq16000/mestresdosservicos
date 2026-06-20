@@ -6,7 +6,6 @@ import {
   Wrench,
   PaintRoller,
   Monitor,
-  Camera,
   Armchair,
   MapPin,
   Building2,
@@ -16,6 +15,8 @@ import {
   Briefcase,
   Home,
   ShieldCheck,
+  Camera,
+  ClipboardList,
 } from "lucide-react";
 
 /**
@@ -37,6 +38,10 @@ const FACILITIES: FacilityLink[] = [
   { to: "/facilities/condominios", label: "Condomínios", desc: "Síndicos, PMOC, plantão 24h e laudos", Icon: Building2 },
   { to: "/facilities/imobiliarias", label: "Imobiliárias", desc: "Vistoria, reparos e chave em mãos", Icon: Briefcase },
   { to: "/facilities/alto-padrao", label: "Alto padrão", desc: "Premium, sigilo e garantia estendida", Icon: Home },
+  { to: "/facilities/cases", label: "Cases (antes/depois)", desc: "Casos reais em Curitiba e São José dos Pinhais", Icon: Camera },
+  { to: "/facilities/checklist-pmoc", label: "Checklist PMOC", desc: "Lead magnet: checklist + orçamento rápido", Icon: ClipboardList },
+  { to: "/facilities/garantia-15-anos", label: "Garantia 15 anos", desc: "Impermeabilização NBR 15575 — escopo e critérios", Icon: ShieldCheck },
+  { to: "/facilities/garantia-30-anos", label: "Garantia 30 anos", desc: "Estrutural via engenheiro CREA-PR + ART", Icon: ShieldCheck },
   { to: "/garantias", label: "Garantias 1–30 anos", desc: "Tabela CDC + NBR 15575 por categoria", Icon: ShieldCheck },
   { to: "/eletrica", label: "Eletricista", desc: "Disjuntores, tomadas, quadros e emergência 24h", Icon: Zap },
   { to: "/hidraulica", label: "Hidráulica", desc: "Vazamentos, desentupimento, caixas d'água", Icon: Droplet },

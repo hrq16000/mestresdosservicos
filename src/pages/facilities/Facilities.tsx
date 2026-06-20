@@ -6,6 +6,7 @@ import {
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import GarantiaBadge from "@/components/GarantiaBadge";
+import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities";
@@ -151,6 +152,15 @@ const Facilities = () => (
             noticeClassName="text-primary-foreground/70"
           />
         </div>
+        <div className="mt-4 flex justify-center">
+          <B2BWhatsAppCTA
+            segment="condominio"
+            label="WhatsApp B2B (síndicos e imobiliárias)"
+            variant="outline"
+            size="default"
+            noticeClassName="text-primary-foreground/70"
+          />
+        </div>
       </div>
     </section>
 
@@ -257,6 +267,11 @@ const Facilities = () => (
           <GarantiaBadge anos={15} cobertura="Impermeabilização" />
           <GarantiaBadge anos={30} cobertura="Estrutural via engenheiro" />
         </div>
+        <p className="text-center text-xs text-foreground/65 mt-4 max-w-3xl mx-auto">
+          <strong>Importante:</strong> garantias estendidas (5, 15 e 30 anos) são válidas
+          somente com <Link to="/facilities/checklist-pmoc" className="underline text-primary">contrato de manutenção preventiva</Link> ativo,
+          conforme termo entregue ao cliente. <Link to="/facilities/garantia-15-anos" className="underline text-primary">15 anos</Link> · <Link to="/facilities/garantia-30-anos" className="underline text-primary">30 anos</Link>.
+        </p>
       </div>
     </section>
 
@@ -284,14 +299,11 @@ const Facilities = () => (
         <p className="text-secondary-foreground/85 mb-5">
           Fale com um especialista B2B agora e receba uma proposta personalizada.
         </p>
-        <div className="flex justify-center">
-          <WhatsAppCTAButton
-            defaultService="Facilities / Manutenção Predial B2B"
-            placement="final"
-            variant="default"
-            size="xl"
-            noticeClassName="text-secondary-foreground/80"
-          />
+        <div className="flex flex-col items-center gap-3">
+          <B2BWhatsAppCTA segment="condominio" size="xl" noticeClassName="text-secondary-foreground/80" />
+          <Link to="/facilities/checklist-pmoc" className="text-sm text-secondary-foreground/90 underline">
+            Ou baixe o checklist PMOC + orçamento rápido →
+          </Link>
         </div>
       </div>
     </section>
