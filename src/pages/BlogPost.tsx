@@ -46,6 +46,13 @@ const CATEGORY_LINKS: Record<string, { to: string; label: string }[]> = {
     { to: "/cftv", label: "Instalação de CFTV" },
   ],
   "Pintura": [{ to: "/pintura", label: "Serviços de Pintura" }],
+  "Facilities": [
+    { to: "/facilities", label: "Facilities B2B" },
+    { to: "/facilities/manutencao-predial-curitiba", label: "Manutenção predial em Curitiba" },
+    { to: "/facilities/zeladoria-predial-curitiba", label: "Zeladoria predial" },
+    { to: "/facilities/condominios", label: "Facilities para condomínios" },
+    { to: "/garantias", label: "Garantias 1–30 anos" },
+  ],
   "Informática": [
     { to: "/informatica", label: "TI & Informática" },
     { to: "/assistencia-tecnica", label: "Assistência Técnica" },
