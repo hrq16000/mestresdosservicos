@@ -1,0 +1,468 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { z } from "zod";
+import {
+  CheckCircle2,
+  ClipboardList,
+  MessageCircle,
+  ShieldCheck,
+  Building2,
+  Briefcase,
+  Home,
+  AlertTriangle,
+} from "lucide-react";
+import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { buildB2BWhatsAppLink, type B2BSegment } from "@/lib/whatsappB2B";
+
+const SITE = "https://www.mestredosservicos.com.br";
+const PATH = "/facilities/abrir-chamado";
+const POLICY_VERSION = "2026-06-20";
+
+/**
+ * Mapeia o segmento do CTA -> valor permitido pelo CHECK da tabela b2b_leads
+ * (condominio | imobiliaria | empresa | alto_padrao | outro).
+ */
+const SEGMENT_TO_DB: Record<B2BSegment, "condominio" | "imobiliaria" | "empresa" | "alto_padrao" | "outro"> = {
+  condominio: "condominio",
+  imobiliaria: "imobiliaria",
+  empresa: "empresa",
+  alto_padrao: "alto_padrao",
+  garantia: "outro",
+  lead_magnet_pmoc: "condominio",
+};
+
+const SEGMENT_LABEL: Record<B2BSegment, string> = {
+  condominio: "Condomínio",
+  imobiliaria: "Imobiliária",
+  empresa: "Empresa / Clínica",
+  alto_padrao: "Alto padrão",
+  garantia: "Garantia estendida",
+  lead_magnet_pmoc: "Checklist PMOC",
+};
+
+const ESCOPOS = [
+  "Elétrica",
+  "Hidráulica",
+  "Impermeabilização",
+  "Pintura",
+  "Gesso / Drywall",
+  "Pedreiro / Reformas",
+  "Montagem de móveis",
+  "Ar-condicionado / PMOC",
+  "CFTV / Câmeras",
+  "Interfone / Portaria",
+  "Fechaduras / Controle de acesso",
+  "Informática / Redes",
+  "Laudo técnico / ART",
+  "Plantão 24h emergencial",
+] as const;
+
+const URGENCIAS = [
+  { value: "emergencia", label: "Emergência (24h)" },
+  { value: "esta_semana", label: "Esta semana" },
+  { value: "ate_30_dias", label: "Até 30 dias" },
+  { value: "planejamento", label: "Planejamento / contrato" },
+] as const;
+
+const Schema = z.object({
+  segmento: z.enum(["condominio", "imobiliaria", "empresa", "alto_padrao", "garantia", "lead_magnet_pmoc"]),
+  nome: z.string().trim().min(2, "Informe seu nome").max(120),
+  cargo: z.string().trim().max(80).optional().or(z.literal("")),
+  organizacao: z.string().trim().max(160).optional().or(z.literal("")),
+  email: z.string().trim().email("E-mail inválido").max(160),
+  telefone: z.string().trim().min(10, "Telefone inválido").max(20),
+  cidade: z.string().trim().max(80).optional().or(z.literal("")),
+  unidades: z.coerce.number().int().min(1).max(5000).optional(),
+  urgencia: z.enum(["emergencia", "esta_semana", "ate_30_dias", "planejamento"]),
+  escopos: z.array(z.string()).min(1, "Selecione pelo menos uma categoria"),
+  mensagem: z.string().trim().min(10, "Descreva o escopo (mínimo 10 caracteres)").max(2000),
+  lgpd_consent: z.literal(true, { errorMap: () => ({ message: "É necessário aceitar a LGPD" }) }),
+});
+
+const SEG_ICON = {
+  condominio: Building2,
+  imobiliaria: Briefcase,
+  empresa: Briefcase,
+  alto_padrao: Home,
+  garantia: ShieldCheck,
+  lead_magnet_pmoc: ClipboardList,
+} as const;
+
+/** Gera um número de protocolo curto baseado em timestamp + hash do email. */
+const buildProtocol = (email: string) => {
+  const ts = Date.now().toString(36).toUpperCase().slice(-6);
+  let hash = 0;
+  for (let i = 0; i < email.length; i++) hash = (hash * 31 + email.charCodeAt(i)) >>> 0;
+  const suffix = hash.toString(36).toUpperCase().slice(0, 3);
+  return `B2B-${ts}-${suffix}`;
+};
+
+const BREADCRUMB = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+    { "@type": "ListItem", position: 2, name: "Facilities", item: `${SITE}/facilities` },
+    { "@type": "ListItem", position: 3, name: "Abrir chamado B2B", item: `${SITE}${PATH}` },
+  ],
+};
+
+const B2BIntake = () => {
+  const { toast } = useToast();
+  const [params] = useSearchParams();
+  const initialSegment = (params.get("segment") as B2BSegment) || "condominio";
+  const initialCity = params.get("city") || "";
+  const initialOrg = params.get("org") || "";
+
+  const [segmento, setSegmento] = useState<B2BSegment>(
+    (["condominio", "imobiliaria", "empresa", "alto_padrao", "garantia", "lead_magnet_pmoc"] as B2BSegment[]).includes(initialSegment)
+      ? initialSegment
+      : "condominio",
+  );
+  const [urgencia, setUrgencia] = useState<string>("esta_semana");
+  const [escopos, setEscopos] = useState<string[]>([]);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState<{
+    protocol: string;
+    whatsappUrl: string;
+  } | null>(null);
+
+  useEffect(() => {
+    // Scroll suave para o formulário quando vier de CTA externo
+    if (typeof window !== "undefined" && params.get("scroll") === "1") {
+      window.scrollTo({ top: 320, behavior: "smooth" });
+    }
+  }, [params]);
+
+  const SegIcon = SEG_ICON[segmento];
+
+  const toggleEscopo = (e: string) =>
+    setEscopos((prev) => (prev.includes(e) ? prev.filter((x) => x !== e) : [...prev, e]));
+
+  const onSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
+    ev.preventDefault();
+    const fd = new FormData(ev.currentTarget);
+    const raw = {
+      segmento,
+      nome: String(fd.get("nome") || ""),
+      cargo: String(fd.get("cargo") || ""),
+      organizacao: String(fd.get("organizacao") || ""),
+      email: String(fd.get("email") || ""),
+      telefone: String(fd.get("telefone") || ""),
+      cidade: String(fd.get("cidade") || ""),
+      unidades: fd.get("unidades") ? Number(fd.get("unidades")) : undefined,
+      urgencia,
+      escopos,
+      mensagem: String(fd.get("mensagem") || ""),
+      lgpd_consent: fd.get("lgpd_consent") === "on",
+    };
+    const parsed = Schema.safeParse(raw);
+    if (!parsed.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const [k, v] of Object.entries(parsed.error.flatten().fieldErrors)) {
+        if (v && v[0]) fieldErrors[k] = v[0];
+      }
+      setErrors(fieldErrors);
+      toast({ title: "Revise os campos", description: "Alguns dados precisam de atenção.", variant: "destructive" });
+      return;
+    }
+    setErrors({});
+    setLoading(true);
+    const protocol = buildProtocol(parsed.data.email);
+
+    const urgenciaLabel = URGENCIAS.find((u) => u.value === parsed.data.urgencia)?.label ?? parsed.data.urgencia;
+    const escoposLine = parsed.data.escopos.join(", ");
+    const mensagemCompleta = [
+      `Protocolo: ${protocol}`,
+      `Segmento: ${SEGMENT_LABEL[segmento]}`,
+      `Urgência: ${urgenciaLabel}`,
+      `Categorias: ${escoposLine}`,
+      parsed.data.unidades ? `Unidades/itens: ${parsed.data.unidades}` : null,
+      "",
+      "Descrição:",
+      parsed.data.mensagem,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      const { error } = await supabase.from("b2b_leads").insert({
+        segmento: SEGMENT_TO_DB[segmento],
+        nome: parsed.data.nome,
+        cargo: parsed.data.cargo || null,
+        organizacao: parsed.data.organizacao || null,
+        email: parsed.data.email,
+        telefone: parsed.data.telefone,
+        cidade: parsed.data.cidade || null,
+        unidades: parsed.data.unidades ?? null,
+        mensagem: mensagemCompleta,
+        origem: `intake:${segmento}`,
+        lead_magnet: null,
+        lgpd_consent: true,
+        lgpd_consent_at: new Date().toISOString(),
+        lgpd_policy_version: POLICY_VERSION,
+        user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 400) : null,
+      });
+      if (error) throw error;
+
+      const whatsappUrl = buildB2BWhatsAppLink({
+        segment: segmento,
+        city: parsed.data.cidade,
+        organization: parsed.data.organizacao,
+        extra: `Protocolo ${protocol} — ${urgenciaLabel}. Categorias: ${escoposLine}.\n\n${parsed.data.mensagem}`,
+      });
+
+      setSubmitted({ protocol, whatsappUrl });
+      toast({
+        title: `Chamado ${protocol} aberto`,
+        description: "Continue no WhatsApp para falar com um especialista B2B agora.",
+      });
+    } catch (err) {
+      console.error("[b2b-intake] insert failed", err);
+      toast({
+        title: "Não foi possível abrir o chamado",
+        description: "Tente novamente em alguns instantes.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const headerCopy = useMemo(() => {
+    switch (segmento) {
+      case "condominio":
+        return "Abertura de chamado para síndicos e administradoras";
+      case "imobiliaria":
+        return "Abertura de chamado para imobiliárias";
+      case "alto_padrao":
+        return "Abertura de chamado de alto padrão (sigilo e premium)";
+      case "empresa":
+        return "Abertura de chamado para empresas e clínicas";
+      case "garantia":
+        return "Abertura de chamado de garantia estendida";
+      case "lead_magnet_pmoc":
+        return "Pré-cadastro: checklist PMOC + diagnóstico";
+      default:
+        return "Abertura de chamado B2B";
+    }
+  }, [segmento]);
+
+  return (
+    <FacilitiesPageShell
+      path={PATH}
+      title="Abrir Chamado B2B (Condomínio, Imobiliária, Empresa) | Mestre dos Serviços Curitiba"
+      description="Abra um chamado B2B detalhado para manutenção predial, PMOC, garantia estendida ou serviços recorrentes em Curitiba e RMC. Funil rápido com escopo, urgência e protocolo único."
+      keywords="abrir chamado, manutenção predial curitiba, b2b facilities, condomínio, imobiliária, garantia estendida"
+      schemas={[BREADCRUMB]}
+    >
+      <section className="bg-hero py-12 md:py-16">
+        <div className="container max-w-4xl text-center">
+          <div className="w-14 h-14 mx-auto mb-3 bg-secondary/20 rounded-2xl flex items-center justify-center">
+            <SegIcon className="h-7 w-7 text-secondary" />
+          </div>
+          <h1 className="font-display text-3xl md:text-4xl font-bold text-primary-foreground mb-2">
+            {headerCopy}
+          </h1>
+          <p className="text-primary-foreground/85 text-base md:text-lg">
+            Funil B2B dedicado, igual ao fluxo de abertura de ticket: nos conte
+            <strong> escopo</strong>, <strong>urgência</strong> e
+            <strong> contato</strong> — geramos um <strong>protocolo único</strong> e seguimos no WhatsApp B2B.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-10 bg-background">
+        <div className="container max-w-3xl">
+          {submitted ? (
+            <div className="rounded-xl border border-secondary/40 bg-secondary/10 p-6 text-center">
+              <CheckCircle2 className="h-10 w-10 text-secondary mx-auto mb-3" />
+              <h2 className="font-display text-2xl font-bold mb-1">
+                Chamado {submitted.protocol} registrado
+              </h2>
+              <p className="text-foreground/80 mb-5">
+                Em horário comercial respondemos em minutos. Continue no WhatsApp B2B
+                com o protocolo já preenchido para acelerar o atendimento.
+              </p>
+              <Button asChild variant="whatsapp" size="xl" className="gap-2">
+                <a href={submitted.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-5 w-5" /> Continuar no WhatsApp B2B
+                </a>
+              </Button>
+              <div className="mt-6 text-sm text-foreground/65">
+                Ou explore outras opções:&nbsp;
+                <Link to="/facilities" className="underline text-primary">Facilities</Link> ·{" "}
+                <Link to="/facilities/cases" className="underline text-primary">Cases</Link> ·{" "}
+                <Link to="/garantias" className="underline text-primary">Garantias</Link>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit} className="space-y-6 rounded-xl border border-border bg-card p-6 shadow-card" noValidate>
+              {/* Segmento */}
+              <div>
+                <Label className="text-base font-semibold">1. Qual é o seu perfil?</Label>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2 mt-2">
+                  {(Object.keys(SEGMENT_LABEL) as B2BSegment[])
+                    .filter((s) => s !== "lead_magnet_pmoc")
+                    .map((s) => {
+                    const Icon = SEG_ICON[s];
+                    const active = segmento === s;
+                    return (
+                      <button
+                        type="button"
+                        key={s}
+                        onClick={() => setSegmento(s)}
+                        className={`rounded-lg border p-3 text-left transition flex items-start gap-2 ${
+                          active ? "border-primary bg-primary/5" : "border-border hover:border-primary/40"
+                        }`}
+                      >
+                        <Icon className={`h-4 w-4 mt-0.5 ${active ? "text-primary" : "text-foreground/60"}`} />
+                        <span className="text-sm font-medium">{SEGMENT_LABEL[s]}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Escopo */}
+              <div>
+                <Label className="text-base font-semibold">2. Categorias do escopo *</Label>
+                <p className="text-xs text-foreground/65 mb-2">Selecione tudo que se aplica.</p>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                  {ESCOPOS.map((e) => {
+                    const active = escopos.includes(e);
+                    return (
+                      <button
+                        type="button"
+                        key={e}
+                        onClick={() => toggleEscopo(e)}
+                        className={`rounded-md border text-xs px-3 py-2 text-left transition ${
+                          active
+                            ? "border-secondary bg-secondary/15 text-secondary-foreground font-medium"
+                            : "border-border hover:border-secondary/50"
+                        }`}
+                      >
+                        {e}
+                      </button>
+                    );
+                  })}
+                </div>
+                {errors.escopos && <p className="text-xs text-destructive mt-1">{errors.escopos}</p>}
+              </div>
+
+              {/* Urgência */}
+              <div>
+                <Label className="text-base font-semibold">3. Urgência / SLA *</Label>
+                <Select value={urgencia} onValueChange={setUrgencia}>
+                  <SelectTrigger className="mt-2"><SelectValue placeholder="Selecione a urgência" /></SelectTrigger>
+                  <SelectContent>
+                    {URGENCIAS.map((u) => (
+                      <SelectItem key={u.value} value={u.value}>{u.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {urgencia === "emergencia" && (
+                  <div className="flex items-center gap-2 mt-2 text-xs text-destructive">
+                    <AlertTriangle className="h-3.5 w-3.5" />
+                    Atendimento emergencial: confirmaremos disponibilidade imediata por WhatsApp.
+                  </div>
+                )}
+              </div>
+
+              {/* Descrição */}
+              <div>
+                <Label htmlFor="mensagem" className="text-base font-semibold">4. Descreva o escopo *</Label>
+                <Textarea
+                  id="mensagem"
+                  name="mensagem"
+                  rows={5}
+                  maxLength={2000}
+                  placeholder="Ex: Condomínio residencial com 14 splits, vazamento na garagem, troca de 2 quadros elétricos e plantão 24h aos finais de semana."
+                  className="mt-2"
+                  aria-invalid={!!errors.mensagem}
+                />
+                {errors.mensagem && <p className="text-xs text-destructive mt-1">{errors.mensagem}</p>}
+              </div>
+
+              {/* Identificação */}
+              <div>
+                <Label className="text-base font-semibold">5. Seus dados</Label>
+                <div className="grid sm:grid-cols-2 gap-3 mt-2">
+                  <div>
+                    <Label htmlFor="nome" className="text-xs">Nome completo *</Label>
+                    <Input id="nome" name="nome" required maxLength={120} aria-invalid={!!errors.nome} />
+                    {errors.nome && <p className="text-xs text-destructive mt-1">{errors.nome}</p>}
+                  </div>
+                  <div>
+                    <Label htmlFor="cargo" className="text-xs">Cargo</Label>
+                    <Input id="cargo" name="cargo" placeholder="Síndico, gestora, diretor…" maxLength={80} />
+                  </div>
+                  <div>
+                    <Label htmlFor="organizacao" className="text-xs">Organização</Label>
+                    <Input id="organizacao" name="organizacao" maxLength={160} defaultValue={initialOrg} />
+                  </div>
+                  <div>
+                    <Label htmlFor="cidade" className="text-xs">Cidade / bairro</Label>
+                    <Input id="cidade" name="cidade" maxLength={80} defaultValue={initialCity} placeholder="Curitiba — Batel" />
+                  </div>
+                  <div>
+                    <Label htmlFor="email" className="text-xs">E-mail *</Label>
+                    <Input id="email" name="email" type="email" required maxLength={160} aria-invalid={!!errors.email} />
+                    {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
+                  </div>
+                  <div>
+                    <Label htmlFor="telefone" className="text-xs">WhatsApp *</Label>
+                    <Input id="telefone" name="telefone" required maxLength={20} placeholder="(41) 9 9999-9999" aria-invalid={!!errors.telefone} />
+                    {errors.telefone && <p className="text-xs text-destructive mt-1">{errors.telefone}</p>}
+                  </div>
+                  <div>
+                    <Label htmlFor="unidades" className="text-xs">Nº de unidades / itens</Label>
+                    <Input id="unidades" name="unidades" type="number" min={1} max={5000} placeholder="Ex: 48" />
+                  </div>
+                </div>
+              </div>
+
+              {/* LGPD */}
+              <div className="rounded-lg border border-border/60 bg-muted/30 p-3 flex items-start gap-3">
+                <Checkbox id="lgpd_consent" name="lgpd_consent" required />
+                <Label htmlFor="lgpd_consent" className="text-xs font-normal leading-snug">
+                  Li e aceito os{" "}
+                  <Link to="/termos-orcamento-pre-aprovado" className="underline text-primary">Termos e a Política de Privacidade (LGPD)</Link>
+                  , autorizando o contato pelo WhatsApp/e-mail para tratativa deste chamado.
+                </Label>
+              </div>
+              {errors.lgpd_consent && <p className="text-xs text-destructive">{errors.lgpd_consent}</p>}
+
+              <Button type="submit" variant="hero" size="xl" disabled={loading} className="w-full gap-2">
+                <MessageCircle className="h-5 w-5" />
+                {loading ? "Abrindo chamado…" : "Abrir chamado e seguir no WhatsApp B2B"}
+              </Button>
+
+              <p className="text-[11px] text-foreground/60 text-center">
+                Valor mínimo: <strong>R$ 99,99 por até 30 minutos</strong>. Garantias estendidas (15–30 anos)
+                sujeitas a contrato de manutenção preventiva.
+              </p>
+            </form>
+          )}
+        </div>
+      </section>
+    </FacilitiesPageShell>
+  );
+};
+
+export default B2BIntake;
