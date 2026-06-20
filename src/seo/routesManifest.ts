@@ -598,6 +598,14 @@ PRERENDER_ROUTES.push(
     keywords: "checklist pmoc, lead magnet condomínio, pmoc curitiba, orçamento manutenção predial",
     schemas: [localBusiness],
   },
+  {
+    path: "/facilities/abrir-chamado",
+    title: "Abrir Chamado B2B (Condomínio, Imobiliária, Empresa) | Mestre dos Serviços Curitiba",
+    description:
+      "Funil estruturado para abertura de chamado B2B em Curitiba e RMC: escopo, urgência, protocolo único e continuação no WhatsApp B2B dedicado. Para síndicos, imobiliárias, empresas e alto padrão.",
+    keywords: "abrir chamado b2b, funil manutenção predial curitiba, ticket b2b condomínio, imobiliária facilities",
+    schemas: [localBusiness],
+  },
 );
 
 // ---- Bairros de Montagem de Móveis (rotas /montagem-moveis-<bairro>-<cidade>) ----
