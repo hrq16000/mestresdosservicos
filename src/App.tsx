@@ -328,6 +328,13 @@ const ConsertoArCondicionadoSaoJose = lazy(() => import("./pages/equipamentos/Co
 const ConsertoArCondicionadoPinhais = lazy(() => import("./pages/equipamentos/ConsertoArCondicionadoPinhais"));
 const ConsertoArCondicionadoColombo = lazy(() => import("./pages/equipamentos/ConsertoArCondicionadoColombo"));
 
+// Facilities (B2B) + Garantias
+const Facilities = lazy(() => import("./pages/facilities/Facilities"));
+const FacilitiesCondominios = lazy(() => import("./pages/facilities/FacilitiesCondominios"));
+const FacilitiesImobiliarias = lazy(() => import("./pages/facilities/FacilitiesImobiliarias"));
+const FacilitiesAltoPadrao = lazy(() => import("./pages/facilities/FacilitiesAltoPadrao"));
+const Garantias = lazy(() => import("./pages/Garantias"));
+
 
 const queryClient = new QueryClient();
 
@@ -696,6 +703,12 @@ const App = () => (
             {/* Silos locais — Alarmes */}
             <Route path="/alarmes" element={<AlarmesPage />} />
             <Route path="/alarmes-:citySlug" element={<AlarmesPage />} />
+            {/* Facilities (B2B) + Garantias */}
+            <Route path="/facilities" element={<Facilities />} />
+            <Route path="/facilities/condominios" element={<FacilitiesCondominios />} />
+            <Route path="/facilities/imobiliarias" element={<FacilitiesImobiliarias />} />
+            <Route path="/facilities/alto-padrao" element={<FacilitiesAltoPadrao />} />
+            <Route path="/garantias" element={<Garantias />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>

@@ -395,6 +395,116 @@ for (const b of BAIRROS_PRINCIPAIS) {
   );
 }
 
+// ---- Facilities (B2B) + Garantias ----
+PRERENDER_ROUTES.push(
+  {
+    path: "/facilities",
+    title: "Facilities, Manutenção Predial e Gestão de Serviços em Curitiba | Mestre dos Serviços",
+    description:
+      "Empresa de facilities em Curitiba e RMC: manutenção predial, PMOC, zeladoria, plantão 24h e laudos para condomínios, imobiliárias e empresas. Hard + Soft Services com SLA, CNPJ e garantia escrita.",
+    keywords:
+      "facilities curitiba, manutenção predial curitiba, empresa de facilities, gestão predial, zeladoria, PMOC",
+    ogType: "website",
+    schemas: [
+      {
+        ...serviceSchema(
+          "Facilities, Manutenção Predial e Gestão de Serviços",
+          "/facilities",
+          "Facilities, manutenção predial e gestão de serviços em Curitiba e RMC para condomínios, imobiliárias e empresas. Hard + Soft Services, SLA, CNPJ, NFS-e e garantia escrita."
+        ),
+        serviceType: "Facility Management",
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: "Síndicos, administradoras, imobiliárias e empresas",
+        },
+      },
+      localBusiness,
+    ],
+  },
+  {
+    path: "/facilities/condominios",
+    title: "Facilities para Condomínios em Curitiba | PMOC, Plantão 24h e Manutenção",
+    description:
+      "Manutenção predial e facilities para condomínios em Curitiba e RMC: PMOC, elétrica, hidráulica, CFTV, plantão 24h, laudos NR-10 e SPDA. Contrato mensal flexível com NFS-e e SLA.",
+    keywords:
+      "facilities condomínio curitiba, PMOC curitiba, plantão 24h condomínio, manutenção predial",
+    ogType: "website",
+    schemas: [
+      {
+        ...serviceSchema(
+          "Facilities para Condomínios",
+          "/facilities/condominios",
+          "Manutenção predial e facilities para condomínios em Curitiba e RMC com PMOC, plantão 24h, laudos NR-10/SPDA e SLA mensal."
+        ),
+        serviceType: "Facility Management para Condomínios",
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: "Síndicos e administradoras de condomínio",
+        },
+      },
+      localBusiness,
+    ],
+  },
+  {
+    path: "/facilities/imobiliarias",
+    title: "Facilities para Imobiliárias em Curitiba | Vistoria, Reparos e Chave em Mãos",
+    description:
+      "Vistoria de entrada/saída, reparos pré-locação, pintura de retorno e troca de fechadura para imobiliárias em Curitiba e RMC. Imóvel pronto para nova locação em até 3 dias úteis.",
+    keywords:
+      "vistoria imóvel curitiba, reparos pré-locação, manutenção imobiliária, laudo fotográfico imóvel",
+    ogType: "website",
+    schemas: [
+      {
+        ...serviceSchema(
+          "Facilities para Imobiliárias",
+          "/facilities/imobiliarias",
+          "Vistoria, reparos pré-locação, pintura de retorno e chave em mãos para imobiliárias em Curitiba e RMC com NFS-e mensal consolidada."
+        ),
+        serviceType: "Property Maintenance",
+        audience: {
+          "@type": "BusinessAudience",
+          audienceType: "Imobiliárias e administradores de locação",
+        },
+      },
+      localBusiness,
+    ],
+  },
+  {
+    path: "/facilities/alto-padrao",
+    title: "Manutenção e Facilities Alto Padrão em Curitiba | Sigilo e Garantia Estendida",
+    description:
+      "Serviços alto padrão em Curitiba para residências e coberturas premium: elétrica, hidráulica, pintura e reformas com acabamento top-tier, sigilo, NDA e garantia estendida de 1 a 30 anos.",
+    keywords:
+      "reforma alto padrão curitiba, manutenção alto padrão, marido de aluguel premium",
+    ogType: "website",
+    schemas: [
+      {
+        ...serviceSchema(
+          "Manutenção e Reformas Alto Padrão",
+          "/facilities/alto-padrao",
+          "Serviços alto padrão em Curitiba para residências e coberturas premium com sigilo, NDA, materiais top-tier e garantia estendida."
+        ),
+        serviceType: "Luxury Home Maintenance",
+        audience: {
+          "@type": "Audience",
+          audienceType: "Residências e coberturas alto padrão",
+        },
+      },
+      localBusiness,
+    ],
+  },
+  {
+    path: "/garantias",
+    title: "Garantias de 1, 5, 15 e 30 anos | Mestre dos Serviços Curitiba",
+    description:
+      "Tabela completa de garantias por categoria: reparos (1 ano), serviços técnicos (3 anos), instalações novas (5 anos), impermeabilização NBR 15575 (15 anos) e estrutural (30 anos).",
+    keywords:
+      "garantia de serviço, garantia eletricista curitiba, NBR 15575, garantia impermeabilização",
+    ogType: "website",
+    schemas: [localBusiness],
+  },
+);
+
 // ---- Bairros de Montagem de Móveis (rotas /montagem-moveis-<bairro>-<cidade>) ----
 const MONTAGEM_BAIRROS: { bairro: string; cityName: string; citySlug: string; slug: string }[] = [
   // Curitiba

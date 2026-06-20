@@ -13,6 +13,9 @@ import {
   Sparkles,
   HelpCircle,
   BookOpen,
+  Briefcase,
+  Home,
+  ShieldCheck,
 } from "lucide-react";
 
 /**
@@ -29,6 +32,12 @@ type FacilityLink = {
 };
 
 const FACILITIES: FacilityLink[] = [
+  // Hubs B2B / Facilities (prioridade comercial)
+  { to: "/facilities", label: "Facilities (B2B)", desc: "Manutenção predial, PMOC e gestão de serviços", Icon: Briefcase },
+  { to: "/facilities/condominios", label: "Condomínios", desc: "Síndicos, PMOC, plantão 24h e laudos", Icon: Building2 },
+  { to: "/facilities/imobiliarias", label: "Imobiliárias", desc: "Vistoria, reparos e chave em mãos", Icon: Briefcase },
+  { to: "/facilities/alto-padrao", label: "Alto padrão", desc: "Premium, sigilo e garantia estendida", Icon: Home },
+  { to: "/garantias", label: "Garantias 1–30 anos", desc: "Tabela CDC + NBR 15575 por categoria", Icon: ShieldCheck },
   { to: "/eletrica", label: "Eletricista", desc: "Disjuntores, tomadas, quadros e emergência 24h", Icon: Zap },
   { to: "/hidraulica", label: "Hidráulica", desc: "Vazamentos, desentupimento, caixas d'água", Icon: Droplet },
   { to: "/marido-de-aluguel", label: "Marido de aluguel", desc: "Pequenos reparos e manutenção residencial", Icon: Wrench },
