@@ -48,15 +48,17 @@ export const trackB2B = async (e: B2BEventInput) => {
     });
     // 2) Persiste em b2b_events (best-effort, não bloqueia UI)
     if (typeof window === "undefined") return;
-    await supabase.from("b2b_events").insert({
-      event_name: e.event,
-      segment: e.segment ?? null,
-      protocol: e.protocol ?? null,
-      page_path: window.location.pathname,
-      session_id: getSessionId(),
-      user_agent: navigator.userAgent.slice(0, 300),
-      metadata: e.metadata ?? {},
-    });
+    await supabase.from("b2b_events").insert([
+      {
+        event_name: e.event as string,
+        segment: e.segment ?? null,
+        protocol: e.protocol ?? null,
+        page_path: window.location.pathname,
+        session_id: getSessionId(),
+        user_agent: navigator.userAgent.slice(0, 300),
+        metadata: (e.metadata ?? {}) as unknown as never,
+      },
+    ]);
   } catch {
     /* noop — tracking nunca quebra UX */
   }
