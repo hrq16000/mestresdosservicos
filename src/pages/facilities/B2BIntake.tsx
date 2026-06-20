@@ -27,6 +27,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { buildB2BWhatsAppLink, type B2BSegment } from "@/lib/whatsappB2B";
+import { trackB2B } from "@/lib/trackB2B";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities/abrir-chamado";
@@ -72,10 +73,16 @@ const ESCOPOS = [
 ] as const;
 
 const URGENCIAS = [
-  { value: "emergencia", label: "Emergência (24h)" },
-  { value: "esta_semana", label: "Esta semana" },
-  { value: "ate_30_dias", label: "Até 30 dias" },
-  { value: "planejamento", label: "Planejamento / contrato" },
+  { value: "emergencia", label: "Emergência (24h)", sla: "Resposta em até 30 min · visita em até 24h" },
+  { value: "esta_semana", label: "Esta semana", sla: "Resposta em até 2h · visita em 48–72h" },
+  { value: "ate_30_dias", label: "Até 30 dias", sla: "Resposta no mesmo dia útil · agenda no calendário" },
+  { value: "planejamento", label: "Planejamento / contrato", sla: "Resposta em até 1 dia útil · reunião com gestor" },
+] as const;
+
+const FUNNEL_STEPS = [
+  { n: 1, t: "Análise do escopo", d: "Engenheiro de plantão revisa categorias e urgência." },
+  { n: 2, t: "Visita / Orçamento", d: "Visita técnica ou orçamento remoto com fotos." },
+  { n: 3, t: "Agendamento", d: "Plano de execução + janela e responsável técnico." },
 ] as const;
 
 const Schema = z.object({
@@ -90,6 +97,7 @@ const Schema = z.object({
   urgencia: z.enum(["emergencia", "esta_semana", "ate_30_dias", "planejamento"]),
   escopos: z.array(z.string()).min(1, "Selecione pelo menos uma categoria"),
   mensagem: z.string().trim().min(10, "Descreva o escopo (mínimo 10 caracteres)").max(2000),
+  has_preventive_contract: z.enum(["sim", "nao", "nao_sei"]),
   lgpd_consent: z.literal(true, { errorMap: () => ({ message: "É necessário aceitar a LGPD" }) }),
 });
 
@@ -135,11 +143,16 @@ const B2BIntake = () => {
   );
   const [urgencia, setUrgencia] = useState<string>("esta_semana");
   const [escopos, setEscopos] = useState<string[]>([]);
+  const [preventivo, setPreventivo] = useState<"sim" | "nao" | "nao_sei">("nao_sei");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState<{
     protocol: string;
     whatsappUrl: string;
+    urgenciaLabel: string;
+    slaLabel: string;
+    showWarrantyRecommendation: boolean;
+    email: string;
   } | null>(null);
 
   useEffect(() => {
@@ -169,6 +182,7 @@ const B2BIntake = () => {
       urgencia,
       escopos,
       mensagem: String(fd.get("mensagem") || ""),
+      has_preventive_contract: preventivo,
       lgpd_consent: fd.get("lgpd_consent") === "on",
     };
     const parsed = Schema.safeParse(raw);
@@ -185,14 +199,20 @@ const B2BIntake = () => {
     setLoading(true);
     const protocol = buildProtocol(parsed.data.email);
 
-    const urgenciaLabel = URGENCIAS.find((u) => u.value === parsed.data.urgencia)?.label ?? parsed.data.urgencia;
+    const urgenciaObj = URGENCIAS.find((u) => u.value === parsed.data.urgencia);
+    const urgenciaLabel = urgenciaObj?.label ?? parsed.data.urgencia;
+    const slaLabel = urgenciaObj?.sla ?? "";
+    const hasPreventiveBool = parsed.data.has_preventive_contract === "sim";
+    const showWarrantyRecommendation = parsed.data.has_preventive_contract !== "sim";
     const escoposLine = parsed.data.escopos.join(", ");
     const mensagemCompleta = [
       `Protocolo: ${protocol}`,
       `Segmento: ${SEGMENT_LABEL[segmento]}`,
       `Urgência: ${urgenciaLabel}`,
+      slaLabel ? `SLA estimado: ${slaLabel}` : null,
       `Categorias: ${escoposLine}`,
       parsed.data.unidades ? `Unidades/itens: ${parsed.data.unidades}` : null,
+      `Contrato preventivo ativo: ${parsed.data.has_preventive_contract === "sim" ? "Sim" : parsed.data.has_preventive_contract === "nao" ? "Não" : "Não sei"}`,
       "",
       "Descrição:",
       parsed.data.mensagem,
@@ -213,6 +233,11 @@ const B2BIntake = () => {
         mensagem: mensagemCompleta,
         origem: `intake:${segmento}`,
         lead_magnet: null,
+        protocol,
+        urgencia: parsed.data.urgencia,
+        sla_label: slaLabel,
+        escopos: parsed.data.escopos,
+        has_preventive_contract: parsed.data.has_preventive_contract === "nao_sei" ? null : hasPreventiveBool,
         lgpd_consent: true,
         lgpd_consent_at: new Date().toISOString(),
         lgpd_policy_version: POLICY_VERSION,
@@ -227,7 +252,47 @@ const B2BIntake = () => {
         extra: `Protocolo ${protocol} — ${urgenciaLabel}. Categorias: ${escoposLine}.\n\n${parsed.data.mensagem}`,
       });
 
-      setSubmitted({ protocol, whatsappUrl });
+      // Tracking + notificação ao admin (best-effort, não bloqueia UI).
+      trackB2B({
+        event: "b2b_intake_submit",
+        segment: SEGMENT_TO_DB[segmento],
+        protocol,
+        metadata: {
+          urgencia: parsed.data.urgencia,
+          escopos: parsed.data.escopos,
+          unidades: parsed.data.unidades ?? null,
+          has_preventive_contract: parsed.data.has_preventive_contract,
+          fromCase: params.get("fromCase") ?? null,
+        },
+      });
+      void supabase.functions.invoke("notify-b2b-lead", {
+        body: {
+          protocol,
+          segmento: SEGMENT_TO_DB[segmento],
+          nome: parsed.data.nome,
+          email: parsed.data.email,
+          telefone: parsed.data.telefone,
+          organizacao: parsed.data.organizacao || null,
+          cidade: parsed.data.cidade || null,
+          unidades: parsed.data.unidades ?? null,
+          urgencia: urgenciaLabel,
+          sla_label: slaLabel,
+          escopos: parsed.data.escopos,
+          mensagem: parsed.data.mensagem,
+          has_preventive_contract:
+            parsed.data.has_preventive_contract === "nao_sei" ? null : hasPreventiveBool,
+          origem: `intake:${segmento}`,
+        },
+      });
+
+      setSubmitted({
+        protocol,
+        whatsappUrl,
+        urgenciaLabel,
+        slaLabel,
+        showWarrantyRecommendation,
+        email: parsed.data.email,
+      });
       toast({
         title: `Chamado ${protocol} aberto`,
         description: "Continue no WhatsApp para falar com um especialista B2B agora.",
