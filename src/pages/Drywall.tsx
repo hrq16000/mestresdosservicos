@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Layers } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import { pillarContent } from "@/data/pillarServices";
+import CasesRelacionadosBlock from "@/components/CasesRelacionadosBlock";
 
 const Drywall = () => {
   const services = [
@@ -61,6 +62,7 @@ const Drywall = () => {
         priceTable={rich.priceTable}
         faqs={rich.faqs}
         aggregateRating={rich.aggregateRating}
+        extraSections={<CasesRelacionadosBlock service="/drywall" />}
         schemaData={{
           serviceName: "Drywall",
           serviceDescription: "Instalação de drywall, forro, sancas e painéis ripados em Curitiba e RM.",

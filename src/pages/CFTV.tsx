@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Camera } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import { pillarContent } from "@/data/pillarServices";
+import CasesRelacionadosBlock from "@/components/CasesRelacionadosBlock";
 
 const CFTV = () => {
   const services = [
@@ -60,6 +61,7 @@ const CFTV = () => {
         priceTable={rich.priceTable}
         faqs={rich.faqs}
         aggregateRating={rich.aggregateRating}
+        extraSections={<CasesRelacionadosBlock service="/cftv" />}
         schemaData={{
           serviceName: "CFTV e Segurança Eletrônica",
           serviceDescription: "Instalação de câmeras de segurança e CFTV em Curitiba e região. DVR, NVR, alarmes, fechaduras digitais.",

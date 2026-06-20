@@ -26,6 +26,18 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import type { Session } from "@supabase/supabase-js";
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip as RTooltip,
+  CartesianGrid,
+  Legend,
+  BarChart,
+  Bar,
+} from "recharts";
 
 interface Lead {
   id: string;
@@ -91,6 +103,22 @@ const MSG_TEMPLATES: { id: string; label: string; body: (l: Lead) => string }[] 
 
 const PAGE_SIZE = 25;
 
+type Period = 7 | 14 | 30 | 90;
+
+interface DailyPoint {
+  date: string;
+  whatsapp: number;
+  intake_open: number;
+  intake_submit: number;
+  pmoc_signup: number;
+  pmoc_download: number;
+}
+
+interface SurfacePoint {
+  surface: string;
+  total: number;
+}
+
 const LeadsB2BPanel = () => {
   const navigate = useNavigate();
   const [session, setSession] = useState<Session | null>(null);
@@ -104,6 +132,9 @@ const LeadsB2BPanel = () => {
   const [page, setPage] = useState(0);
   const [total, setTotal] = useState(0);
   const [eventsStats, setEventsStats] = useState<Record<string, number>>({});
+  const [period, setPeriod] = useState<Period>(30);
+  const [dailySeries, setDailySeries] = useState<DailyPoint[]>([]);
+  const [surfaceBreakdown, setSurfaceBreakdown] = useState<SurfacePoint[]>([]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -137,17 +168,54 @@ const LeadsB2BPanel = () => {
       if (error) throw error;
       setLeads((data ?? []) as Lead[]);
       setTotal(count ?? 0);
-      // métricas de eventos B2B (últimos 30 dias)
-      const since = new Date(Date.now() - 30 * 86400000).toISOString();
+      // métricas de eventos B2B no período selecionado
+      const sinceDate = new Date(Date.now() - period * 86400000);
+      const since = sinceDate.toISOString();
       const { data: ev } = await supabase
         .from("b2b_events")
-        .select("event_name")
+        .select("event_name, created_at, metadata")
         .gte("created_at", since);
       const counts: Record<string, number> = {};
+      const dayMap = new Map<string, DailyPoint>();
+      const surfaceMap = new Map<string, number>();
+      // Inicializa cada dia do período com zeros
+      for (let d = new Date(sinceDate); d <= new Date(); d.setDate(d.getDate() + 1)) {
+        const key = d.toISOString().slice(0, 10);
+        dayMap.set(key, {
+          date: key,
+          whatsapp: 0,
+          intake_open: 0,
+          intake_submit: 0,
+          pmoc_signup: 0,
+          pmoc_download: 0,
+        });
+      }
       (ev ?? []).forEach((r) => {
         counts[r.event_name] = (counts[r.event_name] ?? 0) + 1;
+        const key = (r.created_at as string).slice(0, 10);
+        const point = dayMap.get(key);
+        if (point) {
+          if (r.event_name === "b2b_whatsapp_click") point.whatsapp++;
+          else if (r.event_name === "b2b_intake_open") point.intake_open++;
+          else if (r.event_name === "b2b_intake_submit") point.intake_submit++;
+          else if (r.event_name === "pmoc_signup") point.pmoc_signup++;
+          else if (r.event_name === "pmoc_pdf_download") point.pmoc_download++;
+        }
+        // Breakdown por surface (origem)
+        const meta = (r.metadata ?? {}) as Record<string, unknown>;
+        const surface = (meta.surface as string) ?? (meta.stage as string) ?? "outro";
+        if (r.event_name === "b2b_whatsapp_click" || r.event_name === "pmoc_signup") {
+          surfaceMap.set(surface, (surfaceMap.get(surface) ?? 0) + 1);
+        }
       });
       setEventsStats(counts);
+      setDailySeries(Array.from(dayMap.values()));
+      setSurfaceBreakdown(
+        Array.from(surfaceMap.entries())
+          .map(([surface, total]) => ({ surface, total }))
+          .sort((a, b) => b.total - a.total)
+          .slice(0, 8),
+      );
     } catch (err) {
       console.error(err);
       toast.error("Falha ao carregar leads B2B");
@@ -159,7 +227,7 @@ const LeadsB2BPanel = () => {
   useEffect(() => {
     if (isAdmin) load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAdmin, page, statusFilter, segmentFilter]);
+  }, [isAdmin, page, statusFilter, segmentFilter, period]);
 
   const markContacted = async (id: string) => {
     const { error } = await supabase
@@ -262,6 +330,15 @@ const LeadsB2BPanel = () => {
               </p>
             </div>
             <div className="flex gap-2">
+              <Select value={String(period)} onValueChange={(v) => setPeriod(Number(v) as Period)}>
+                <SelectTrigger className="w-[130px]"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="7">Últimos 7 dias</SelectItem>
+                  <SelectItem value="14">Últimos 14 dias</SelectItem>
+                  <SelectItem value="30">Últimos 30 dias</SelectItem>
+                  <SelectItem value="90">Últimos 90 dias</SelectItem>
+                </SelectContent>
+              </Select>
               <Button asChild variant="ghost" size="sm"><Link to="/admin"><ArrowLeft className="h-4 w-4 mr-1" /> Admin</Link></Button>
               <Button variant="outline" size="sm" onClick={load} disabled={loading}>
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
@@ -280,10 +357,61 @@ const LeadsB2BPanel = () => {
               { k: "pmoc_pdf_download", l: "Downloads PDF prévia" },
             ].map((m) => (
               <div key={m.k} className="rounded-lg border border-border bg-card p-3">
-                <div className="text-xs text-foreground/60">{m.l} (30d)</div>
+                <div className="text-xs text-foreground/60">{m.l} ({period}d)</div>
                 <div className="text-xl font-bold text-primary">{eventsStats[m.k] ?? 0}</div>
               </div>
             ))}
+          </div>
+
+          {/* Gráficos */}
+          <div className="grid lg:grid-cols-3 gap-3 mb-6">
+            <div className="lg:col-span-2 rounded-xl border border-border bg-card p-4">
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="font-display text-sm font-bold">Eventos B2B por dia ({period}d)</h2>
+                <span className="text-[11px] text-foreground/55">fonte: b2b_events (interno)</span>
+              </div>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={dailySeries} margin={{ top: 5, right: 8, left: -10, bottom: 0 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis dataKey="date" tickFormatter={(d) => d.slice(5)} fontSize={10} />
+                    <YAxis fontSize={10} allowDecimals={false} />
+                    <RTooltip />
+                    <Legend wrapperStyle={{ fontSize: 11 }} />
+                    <Line type="monotone" dataKey="whatsapp" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} name="WhatsApp B2B" />
+                    <Line type="monotone" dataKey="intake_open" stroke="hsl(var(--secondary))" strokeWidth={2} dot={false} name="Abertura funil" />
+                    <Line type="monotone" dataKey="intake_submit" stroke="#16a34a" strokeWidth={2} dot={false} name="Chamados" />
+                    <Line type="monotone" dataKey="pmoc_signup" stroke="#f59e0b" strokeWidth={2} dot={false} name="PMOC signup" />
+                    <Line type="monotone" dataKey="pmoc_download" stroke="#9333ea" strokeWidth={2} dot={false} name="PMOC PDF" />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-4">
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="font-display text-sm font-bold">Origem (surface) — top 8</h2>
+                <span className="text-[11px] text-foreground/55">{period}d</span>
+              </div>
+              <div className="h-64">
+                {surfaceBreakdown.length === 0 ? (
+                  <p className="text-xs text-foreground/55 text-center mt-20">Sem dados no período.</p>
+                ) : (
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={surfaceBreakdown} layout="vertical" margin={{ top: 5, right: 8, left: 20, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                      <XAxis type="number" fontSize={10} allowDecimals={false} />
+                      <YAxis dataKey="surface" type="category" fontSize={10} width={90} />
+                      <RTooltip />
+                      <Bar dataKey="total" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                )}
+              </div>
+              <p className="text-[10px] text-foreground/55 mt-2">
+                Para cross-check GA4, configure o Measurement ID e Service Account no painel de Integrações
+                (próxima fase).
+              </p>
+            </div>
           </div>
 
           {/* Filtros */}

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Droplets } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import CasesRelacionadosBlock from "@/components/CasesRelacionadosBlock";
 
 const Hidraulica = () => {
   const services = [
@@ -184,7 +185,12 @@ const Hidraulica = () => {
           serviceUrl: "https://mestredosservicos.com.br/hidraulica",
           serviceType: "Plumber"
         }}
-        extraSections={hidraulicaBairroSection}
+        extraSections={
+          <>
+            {hidraulicaBairroSection}
+            <CasesRelacionadosBlock service="/hidraulica" />
+          </>
+        }
       />
     </>
   );

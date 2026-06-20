@@ -496,15 +496,37 @@ PRERENDER_ROUTES.push(
   },
   {
     path: "/garantias",
-    title: "Garantias de 1, 5, 15 e 30 anos | Mestre dos Serviços Curitiba",
+    title: "Garantias de 1, 3, 5, 10, 15 e 30 anos | Mestre dos Serviços Curitiba",
     description:
-      "Tabela completa de garantias por categoria: reparos (1 ano), serviços técnicos (3 anos), instalações novas (5 anos), impermeabilização NBR 15575 (15 anos) e estrutural (30 anos).",
+      "Tabela completa de garantias por categoria: reparos (1 ano), serviços técnicos (3 anos), instalações novas NBR 5410 (5 anos), revestimentos e climatização comercial (10 anos), impermeabilização NBR 15575 (15 anos) e estrutural com ART (30 anos). Inclui cláusula de manutenção preventiva.",
     keywords:
-      "garantia de serviço, garantia eletricista curitiba, NBR 15575, garantia impermeabilização",
+      "garantia de serviço, garantia eletricista curitiba, NBR 15575, garantia impermeabilização, garantia 10 anos comercial, manutenção preventiva obrigatória",
     ogType: "website",
     schemas: [localBusiness],
   },
 );
+
+// ---- Landing pública /cases-b2b (anonimizado por bairro + tipo) ----
+PRERENDER_ROUTES.push({
+  path: "/cases-b2b",
+  title: "Cases B2B Anonimizados — Condomínios, Imobiliárias e Alto Padrão | Curitiba e SJP",
+  description:
+    "Cases B2B reais anonimizados por bairro e tipo de ativo: manutenção predial, PMOC, impermeabilização e reforma alto padrão em Curitiba e São José dos Pinhais. Filtre e abra chamado pré-preenchido.",
+  keywords:
+    "cases b2b curitiba, manutenção predial condomínio anonimizado, PMOC cases, imobiliária reforma",
+  ogType: "website",
+  schemas: [localBusiness],
+});
+
+// ---- Confirmação PMOC (noindex via manifest somente como rota conhecida) ----
+PRERENDER_ROUTES.push({
+  path: "/pmoc/verificar",
+  title: "Confirmação do checklist PMOC | Mestre dos Serviços",
+  description:
+    "Confirme o opt-in (LGPD) e baixe o checklist PMOC completo (Lei 13.589/2018) para condomínios em Curitiba e RMC.",
+  ogType: "website",
+  schemas: [localBusiness],
+});
 
 // ---- Cases prediais (lista + páginas individuais) ----
 PRERENDER_ROUTES.push({

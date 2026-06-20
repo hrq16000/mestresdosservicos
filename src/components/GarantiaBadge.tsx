@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * Usado em páginas de serviço, /garantias e nas páginas de Facilities/B2B
  * para reforçar credibilidade e atender ao CDC (transparência de garantia).
  */
-export type GarantiaAnos = 1 | 3 | 5 | 15 | 30;
+export type GarantiaAnos = 1 | 3 | 5 | 10 | 15 | 30;
 
 interface Props {
   anos: GarantiaAnos;
@@ -19,6 +19,7 @@ const TONE: Record<GarantiaAnos, string> = {
   1: "bg-secondary/15 text-primary border-secondary/40",
   3: "bg-secondary/20 text-primary border-secondary/50",
   5: "bg-primary/10 text-primary border-primary/30",
+  10: "bg-primary/12 text-primary border-primary/35",
   15: "bg-primary/15 text-primary border-primary/40",
   30: "bg-primary text-primary-foreground border-primary",
 };

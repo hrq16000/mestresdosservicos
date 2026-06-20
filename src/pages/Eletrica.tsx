@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Zap } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import { pillarContent } from "@/data/pillarServices";
+import CasesRelacionadosBlock from "@/components/CasesRelacionadosBlock";
 
 const Eletrica = () => {
   const services = [
@@ -60,6 +61,7 @@ const Eletrica = () => {
         priceTable={rich.priceTable}
         faqs={rich.faqs}
         aggregateRating={rich.aggregateRating}
+        extraSections={<CasesRelacionadosBlock service="/eletrica" />}
         schemaData={{
           serviceName: "Eletricista Profissional",
           serviceDescription: "Serviços de elétrica profissional em Curitiba e região. Instalações, reparos, quadros elétricos e laudos.",

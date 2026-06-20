@@ -114,6 +114,9 @@ export type Database = {
           nome: string
           organizacao: string | null
           origem: string
+          pmoc_full_sent_at: string | null
+          pmoc_optin_confirmed_at: string | null
+          pmoc_optin_token: string | null
           protocol: string | null
           segmento: string
           sla_label: string | null
@@ -143,6 +146,9 @@ export type Database = {
           nome: string
           organizacao?: string | null
           origem?: string
+          pmoc_full_sent_at?: string | null
+          pmoc_optin_confirmed_at?: string | null
+          pmoc_optin_token?: string | null
           protocol?: string | null
           segmento: string
           sla_label?: string | null
@@ -172,6 +178,9 @@ export type Database = {
           nome?: string
           organizacao?: string | null
           origem?: string
+          pmoc_full_sent_at?: string | null
+          pmoc_optin_confirmed_at?: string | null
+          pmoc_optin_token?: string | null
           protocol?: string | null
           segmento?: string
           sla_label?: string | null
@@ -927,6 +936,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      confirm_pmoc_optin: {
+        Args: { _token: string }
+        Returns: {
+          already_confirmed: boolean
+          cidade: string
+          confirmed_at: string
+          email: string
+          id: string
+          lgpd_policy_version: string
+          nome: string
+          organizacao: string
+          unidades: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
