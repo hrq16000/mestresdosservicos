@@ -2,6 +2,7 @@ import { ARTICLES, TODAY_ISO, getCategories, type BlogFAQ } from "../data/blogAr
 import { BAIRRO_SERVICOS } from "../data/bairroServicos";
 import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
 import { CIDADES_ATENDIDAS } from "../data/cidadesAtendidas";
+import { CASES_PREDIAIS } from "../data/casesPrediais";
 import {
   buildCidadesBreadcrumb,
   buildCidadesFaqSchema,
@@ -506,7 +507,6 @@ PRERENDER_ROUTES.push(
 );
 
 // ---- Cases prediais (lista + páginas individuais) ----
-import { CASES_PREDIAIS } from "../data/casesPrediais";
 PRERENDER_ROUTES.push({
   path: "/facilities/cases",
   title: "Cases de Manutenção Predial em Curitiba e São José dos Pinhais | Mestre dos Serviços",
