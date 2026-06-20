@@ -12,6 +12,14 @@ Atendimento presencial em Curitiba, São José dos Pinhais, Pinhais, Colombo, Ar
 - [Termos de Orçamento](/termos-orcamento): Política de diagnóstico e orçamento pré-aprovado (CDC).
 - [Contato](/contato): WhatsApp, telefone e formulário.
 - [Solicitar orçamento](/orcamento): Quiz inteligente com fotos e estimativa.
+- [Garantias](/garantias): Garantias por categoria (1, 3, 5, 15 e 30 anos) conforme CDC e NBR 15575.
+
+## Facilities (B2B)
+
+- [Facilities](/facilities): Hub B2B de manutenção predial e gestão de serviços (hard + soft) para Curitiba e RMC.
+- [Condomínios](/facilities/condominios): PMOC, plantão 24h, laudos NR-10/SPDA, contrato mensal com SLA e NFS-e.
+- [Imobiliárias](/facilities/imobiliarias): Vistoria, laudo fotográfico, reparos pré-locação e chave em mãos.
+- [Alto padrão](/facilities/alto-padrao): Residências e coberturas premium com sigilo, NDA e garantia estendida.
 
 ## Serviços
 
