@@ -26,6 +26,18 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import type { Session } from "@supabase/supabase-js";
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip as RTooltip,
+  CartesianGrid,
+  Legend,
+  BarChart,
+  Bar,
+} from "recharts";
 
 interface Lead {
   id: string;
@@ -91,6 +103,22 @@ const MSG_TEMPLATES: { id: string; label: string; body: (l: Lead) => string }[] 
 
 const PAGE_SIZE = 25;
 
+type Period = 7 | 14 | 30 | 90;
+
+interface DailyPoint {
+  date: string;
+  whatsapp: number;
+  intake_open: number;
+  intake_submit: number;
+  pmoc_signup: number;
+  pmoc_download: number;
+}
+
+interface SurfacePoint {
+  surface: string;
+  total: number;
+}
+
 const LeadsB2BPanel = () => {
   const navigate = useNavigate();
   const [session, setSession] = useState<Session | null>(null);
@@ -104,6 +132,9 @@ const LeadsB2BPanel = () => {
   const [page, setPage] = useState(0);
   const [total, setTotal] = useState(0);
   const [eventsStats, setEventsStats] = useState<Record<string, number>>({});
+  const [period, setPeriod] = useState<Period>(30);
+  const [dailySeries, setDailySeries] = useState<DailyPoint[]>([]);
+  const [surfaceBreakdown, setSurfaceBreakdown] = useState<SurfacePoint[]>([]);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
@@ -137,17 +168,54 @@ const LeadsB2BPanel = () => {
       if (error) throw error;
       setLeads((data ?? []) as Lead[]);
       setTotal(count ?? 0);
-      // métricas de eventos B2B (últimos 30 dias)
-      const since = new Date(Date.now() - 30 * 86400000).toISOString();
+      // métricas de eventos B2B no período selecionado
+      const sinceDate = new Date(Date.now() - period * 86400000);
+      const since = sinceDate.toISOString();
       const { data: ev } = await supabase
         .from("b2b_events")
-        .select("event_name")
+        .select("event_name, created_at, metadata")
         .gte("created_at", since);
       const counts: Record<string, number> = {};
+      const dayMap = new Map<string, DailyPoint>();
+      const surfaceMap = new Map<string, number>();
+      // Inicializa cada dia do período com zeros
+      for (let d = new Date(sinceDate); d <= new Date(); d.setDate(d.getDate() + 1)) {
+        const key = d.toISOString().slice(0, 10);
+        dayMap.set(key, {
+          date: key,
+          whatsapp: 0,
+          intake_open: 0,
+          intake_submit: 0,
+          pmoc_signup: 0,
+          pmoc_download: 0,
+        });
+      }
       (ev ?? []).forEach((r) => {
         counts[r.event_name] = (counts[r.event_name] ?? 0) + 1;
+        const key = (r.created_at as string).slice(0, 10);
+        const point = dayMap.get(key);
+        if (point) {
+          if (r.event_name === "b2b_whatsapp_click") point.whatsapp++;
+          else if (r.event_name === "b2b_intake_open") point.intake_open++;
+          else if (r.event_name === "b2b_intake_submit") point.intake_submit++;
+          else if (r.event_name === "pmoc_signup") point.pmoc_signup++;
+          else if (r.event_name === "pmoc_pdf_download") point.pmoc_download++;
+        }
+        // Breakdown por surface (origem)
+        const meta = (r.metadata ?? {}) as Record<string, unknown>;
+        const surface = (meta.surface as string) ?? (meta.stage as string) ?? "outro";
+        if (r.event_name === "b2b_whatsapp_click" || r.event_name === "pmoc_signup") {
+          surfaceMap.set(surface, (surfaceMap.get(surface) ?? 0) + 1);
+        }
       });
       setEventsStats(counts);
+      setDailySeries(Array.from(dayMap.values()));
+      setSurfaceBreakdown(
+        Array.from(surfaceMap.entries())
+          .map(([surface, total]) => ({ surface, total }))
+          .sort((a, b) => b.total - a.total)
+          .slice(0, 8),
+      );
     } catch (err) {
       console.error(err);
       toast.error("Falha ao carregar leads B2B");
@@ -159,7 +227,7 @@ const LeadsB2BPanel = () => {
   useEffect(() => {
     if (isAdmin) load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAdmin, page, statusFilter, segmentFilter]);
+  }, [isAdmin, page, statusFilter, segmentFilter, period]);
 
   const markContacted = async (id: string) => {
     const { error } = await supabase
