@@ -343,6 +343,9 @@ const Garantia30Anos = lazy(() => import("./pages/facilities/Garantia30Anos"));
 const LeadMagnetPMOC = lazy(() => import("./pages/facilities/LeadMagnetPMOC"));
 const B2BIntake = lazy(() => import("./pages/facilities/B2BIntake"));
 const PmocVerificar = lazy(() => import("./pages/facilities/PmocVerificar"));
+const OQueEFacilities = lazy(() => import("./pages/facilities/OQueEFacilities"));
+const ManutencaoPredialCuritiba = lazy(() => import("./pages/facilities/ManutencaoPredialCuritiba"));
+const ZeladoriaPredialCuritiba = lazy(() => import("./pages/facilities/ZeladoriaPredialCuritiba"));
 const CasosB2B = lazy(() => import("./pages/CasosB2B"));
 
 
@@ -728,6 +731,9 @@ const App = () => (
             <Route path="/facilities/checklist-pmoc" element={<LeadMagnetPMOC />} />
             <Route path="/facilities/abrir-chamado" element={<B2BIntake />} />
             <Route path="/pmoc/verificar" element={<PmocVerificar />} />
+            <Route path="/facilities/o-que-e-facilities" element={<OQueEFacilities />} />
+            <Route path="/facilities/manutencao-predial-curitiba" element={<ManutencaoPredialCuritiba />} />
+            <Route path="/facilities/zeladoria-predial-curitiba" element={<ZeladoriaPredialCuritiba />} />
             <Route path="/cases-b2b" element={<CasosB2B />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

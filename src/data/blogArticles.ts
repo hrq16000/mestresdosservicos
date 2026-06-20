@@ -1498,6 +1498,95 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Tem garantia para o conserto?", a: "Sim, 90 dias por escrito conforme CDC, sobre o serviço executado e a peça trocada." },
     ],
   },
+  {
+    slug: "o-que-e-facilities-guia-completo",
+    title: "O que é facilities? Guia completo para condomínios e empresas em 2026",
+    excerpt:
+      "Definição, diferença entre hard e soft services, benefícios para condomínios e empresas e como avaliar uma empresa de facilities em Curitiba.",
+    keywords: "o que é facilities, facility management, manutenção predial, hard services, soft services",
+    category: "Facilities",
+    readTime: "8 min",
+    contentHtml: `
+      <p><strong>Facilities</strong> (ou <em>facility management</em>) é a gestão integrada de tudo o que mantém um imóvel funcionando: elétrica, hidráulica, ar-condicionado, CFTV, pintura, limpeza técnica, montagens e laudos legais. Em vez de o síndico ou gerente administrar 6 fornecedores diferentes, contrata um único parceiro com SLA, relatório mensal e garantia escrita.</p>
+      <h2>Hard services x Soft services</h2>
+      <p><strong>Hard services</strong> são as intervenções técnicas em sistemas físicos do imóvel — elétrica, hidráulica, ar-condicionado, CFTV, drywall, pintura técnica. <strong>Soft services</strong> são os serviços de apoio que mantêm a operação fluida — limpeza pós-obra, jardinagem, recepção, montagens internas e gestão de prestadores externos.</p>
+      <h2>Por que contratar facilities em Curitiba</h2>
+      <ul>
+        <li>Redução de 20% a 35% no custo total quando comparado a fornecedores avulsos.</li>
+        <li>Menos tempo do síndico/gerente em compras e cotações.</li>
+        <li>Padronização de qualidade, NBRs e garantia escrita.</li>
+        <li>Plantão 24h sob contrato (apenas onde aplicável).</li>
+        <li>NFS-e consolidada mensal e relatório de chamados.</li>
+      </ul>
+      <h2>Modelos de contrato</h2>
+      <ul>
+        <li><strong>Avulso</strong>: visita técnica a partir de R$ 99,99 (até 30 min) + execução pré-aprovada.</li>
+        <li><strong>Pacote mensal</strong>: horas + plantão + manutenção preventiva, renovação automática mensal sem fidelidade.</li>
+        <li><strong>Full BPO</strong>: terceirização completa com técnico residente, para condomínios alto padrão.</li>
+      </ul>
+      <h2>Como avaliar uma empresa de facilities</h2>
+      <ol>
+        <li>CNPJ ativo, emissão de NFS-e e equipe própria com CTPS.</li>
+        <li>NR-10 para elétrica, NR-35 para altura e NBR 5410/5626/15575 documentadas.</li>
+        <li>Garantia escrita por categoria (1 a 30 anos) — veja a nossa <a href="/garantias">tabela de garantias</a>.</li>
+        <li>SLA por gravidade (crítica/alta/média/baixa) com indicadores mensais.</li>
+        <li>Cláusula clara de orçamento pré-aprovado, conforme <a href="/termos-orcamento">CDC</a>.</li>
+      </ol>
+      <h2>Próximos passos</h2>
+      <p>Explore nosso hub <a href="/facilities">Facilities B2B</a>, conheça os pacotes para <a href="/facilities/condominios">condomínios</a>, <a href="/facilities/imobiliarias">imobiliárias</a> e <a href="/facilities/alto-padrao">alto padrão</a>, ou abra um <a href="/facilities/abrir-chamado">chamado estruturado</a> agora.</p>
+    `,
+    faq: [
+      { q: "Facilities é a mesma coisa que terceirização?", a: "Não. Terceirização tradicional aloca mão de obra; facilities entrega resultado e indicadores (SLA, MTTR, disponibilidade) com gestão integrada de todos os ofícios." },
+      { q: "Vale a pena para condomínios pequenos?", a: "Sim. Condomínios com 20 a 40 unidades também se beneficiam de pacotes mensais enxutos, com plantão e relatório padronizado." },
+      { q: "Como funciona o plantão 24h?", a: "Disponível em contratos mensais, com tempo de resposta por gravidade. Crítica (sem energia, alagamento) em até 2h em Curitiba e até 4h na RMC." },
+    ],
+  },
+  {
+    slug: "como-contratar-empresa-de-facilities-em-curitiba",
+    title: "Como contratar uma empresa de facilities em Curitiba: checklist 2026",
+    excerpt:
+      "Checklist prático para síndicos, administradoras e gestores prediais escolherem a empresa certa de manutenção predial em Curitiba sem cair em armadilhas.",
+    keywords: "como contratar empresa de facilities curitiba, empresa de manutenção predial curitiba, facilities curitiba",
+    category: "Facilities",
+    readTime: "7 min",
+    contentHtml: `
+      <p>Escolher uma <strong>empresa de facilities em Curitiba</strong> sem critério gera contratos caros, com retrabalho e disputas no fim do mês. Este checklist resume o que validar antes de assinar.</p>
+      <h2>1. Documentação e formalidade</h2>
+      <ul>
+        <li>CNPJ ativo, NFS-e e situação regular no município.</li>
+        <li>Equipe própria com CTPS e ASOs em dia.</li>
+        <li>Seguro de responsabilidade civil (RC profissional).</li>
+      </ul>
+      <h2>2. Conformidade técnica</h2>
+      <ul>
+        <li>NR-10 (elétrica), NR-35 (altura) e NR-12 (máquinas) documentadas.</li>
+        <li>Atendimento conforme NBR 5410, 5626 e 15575.</li>
+        <li>ART/RRT emitida para projetos e laudos.</li>
+      </ul>
+      <h2>3. Escopo e SLA</h2>
+      <p>O contrato deve descrever <strong>escopo, frequência, SLA por gravidade, métricas e relatório mensal</strong>. Fuja de propostas com "manutenção geral" sem detalhamento.</p>
+      <h2>4. Modelo comercial transparente</h2>
+      <p>Pacote de horas com franquia mensal + tabela de horas excedentes + materiais com nota fiscal é o modelo mais saudável. Atenção a contratos com franquia infinita e materiais "à parte" sem teto.</p>
+      <h2>5. Garantias por escrito</h2>
+      <p>Exija <a href="/garantias">tabela de garantias por categoria</a> (1, 3, 5, 10, 15 e 30 anos). Garantias estendidas devem deixar claro que dependem de <strong>contrato de manutenção preventiva ativo</strong>.</p>
+      <h2>6. Cláusulas anti-armadilha</h2>
+      <ul>
+        <li>Sem fidelidade obrigatória ou multa abusiva.</li>
+        <li>Orçamento pré-aprovado por escrito antes de cada execução acima da franquia.</li>
+        <li>Cláusula de proteção de dados (LGPD) e sigilo.</li>
+      </ul>
+      <h2>7. Provas sociais e cases</h2>
+      <p>Peça referências recentes na mesma cidade e segmento. Veja nossos <a href="/cases-b2b">cases B2B em Curitiba e RMC</a> com antes/depois.</p>
+      <h2>Como o Mestre dos Serviços se enquadra</h2>
+      <p>Atendemos <a href="/facilities/condominios">condomínios</a>, <a href="/facilities/imobiliarias">imobiliárias</a>, <a href="/facilities/alto-padrao">alto padrão</a> e empresas em Curitiba e RMC, com contrato mensal flexível, NFS-e, plantão sob contrato e garantia escrita. Saiba mais em <a href="/facilities/manutencao-predial-curitiba">manutenção predial em Curitiba</a>, <a href="/facilities/zeladoria-predial-curitiba">zeladoria predial</a> ou abra um <a href="/facilities/abrir-chamado">chamado estruturado</a>.</p>
+    `,
+    faq: [
+      { q: "Qual o prazo para receber uma proposta?", a: "Após o briefing via WhatsApp B2B ou formulário com CNPJ, enviamos a proposta detalhada em até 2 dias úteis." },
+      { q: "Vocês fazem visita técnica antes de propor contrato?", a: "Sim. Para contratos mensais fazemos visita técnica de diagnóstico para dimensionar pacote de horas e plantão." },
+      { q: "Tem fidelidade?", a: "Não. Contratos mensais renovam automaticamente e podem ser cancelados com aviso de 30 dias, sem multa." },
+      { q: "Atendem fora de Curitiba?", a: "Atendemos toda a RMC (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara). Outras capitais via parceiros." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);

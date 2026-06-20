@@ -17,6 +17,9 @@ Atendimento presencial em Curitiba, São José dos Pinhais, Pinhais, Colombo, Ar
 ## Facilities (B2B)
 
 - [Facilities](/facilities): Hub B2B de manutenção predial e gestão de serviços (hard + soft) para Curitiba e RMC.
+- [O que é Facilities](/facilities/o-que-e-facilities): Guia 2026 com definição, hard x soft services, contrato e garantias.
+- [Manutenção predial em Curitiba](/facilities/manutencao-predial-curitiba): Corretiva, preventiva e preditiva para condomínios, imobiliárias e empresas.
+- [Zeladoria predial em Curitiba](/facilities/zeladoria-predial-curitiba): Rotina operacional, pequenos reparos e relatório ao síndico.
 - [Condomínios](/facilities/condominios): PMOC, plantão 24h, laudos NR-10/SPDA, contrato mensal com SLA e NFS-e.
 - [Imobiliárias](/facilities/imobiliarias): Vistoria, laudo fotográfico, reparos pré-locação e chave em mãos.
 - [Alto padrão](/facilities/alto-padrao): Residências e coberturas premium com sigilo, NDA e garantia estendida.

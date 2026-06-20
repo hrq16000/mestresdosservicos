@@ -32,6 +32,9 @@ export const MACRO_NAV: MacroCategory[] = [
     icon: Briefcase,
     items: [
       { label: "Visão geral Facilities", href: "/facilities", description: "Manutenção predial e gestão de serviços", icon: Briefcase },
+      { label: "O que é Facilities", href: "/facilities/o-que-e-facilities", description: "Guia 2026: hard, soft, contrato e garantias", icon: FileText },
+      { label: "Manutenção predial Curitiba", href: "/facilities/manutencao-predial-curitiba", description: "Corretiva, preventiva e preditiva", icon: Wrench },
+      { label: "Zeladoria predial Curitiba", href: "/facilities/zeladoria-predial-curitiba", description: "Rotina e pequenos reparos", icon: Sparkles },
       { label: "Condomínios", href: "/facilities/condominios", description: "PMOC, plantão 24h, laudos e SLA", icon: Building2 },
       { label: "Imobiliárias", href: "/facilities/imobiliarias", description: "Vistoria, reparos e chave em mãos", icon: Briefcase },
       { label: "Alto padrão", href: "/facilities/alto-padrao", description: "Sigilo, NDA e garantia estendida", icon: Home },
