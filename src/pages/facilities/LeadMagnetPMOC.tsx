@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { z } from "zod";
-import { Download, CheckCircle2, ClipboardList, ShieldCheck, MessageCircle } from "lucide-react";
+import { BellRing, CheckCircle2, ClipboardList, ShieldCheck, MessageCircle } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,7 +10,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
-import { buildB2BWhatsAppLink } from "@/lib/whatsappB2B";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -30,14 +29,12 @@ const LeadSchema = z.object({
 });
 
 const CHECKLIST = [
-  "Cadastro técnico de todos os splits e centrais (marca, modelo, capacidade BTU/h, ano)",
-  "Mapa de localização das máquinas e dos pontos de tomada de ar exterior",
-  "Inspeção trimestral: filtros, serpentina, bandejas e drenos",
+  "Cadastro técnico de splits e centrais (marca, modelo, BTU/h, ano)",
+  "Inspeções trimestrais com relatório fotográfico",
   "Higienização anual com produto registrado na Anvisa",
-  "Verificação de pressão de gás e correntes elétricas",
-  "Análise da qualidade do ar interior (PMV/IAQ) — quando aplicável",
-  "Relatório fotográfico + planilha mensal entregue ao síndico",
-  "Responsável técnico designado e cronograma assinado",
+  "Verificações elétricas e de pressão de gás",
+  "Análise de qualidade do ar interior (IAQ) — quando aplicável",
+  "Plano mensal entregue ao síndico + responsável técnico designado",
 ];
 
 const BREADCRUMB = {
@@ -93,8 +90,8 @@ const LeadMagnetPMOC = () => {
         cidade: parsed.data.cidade || null,
         unidades: parsed.data.unidades ?? null,
         mensagem: parsed.data.mensagem || null,
-        origem: "lead_magnet_pmoc",
-        lead_magnet: "checklist-pmoc-v1",
+        origem: "pre_cadastro_pmoc",
+        lead_magnet: "checklist-pmoc-prelaunch",
         lgpd_consent: true,
         lgpd_consent_at: new Date().toISOString(),
         lgpd_policy_version: POLICY_VERSION,
@@ -102,7 +99,10 @@ const LeadMagnetPMOC = () => {
       });
       if (error) throw error;
       setSubmitted(true);
-      toast({ title: "Tudo certo!", description: "Checklist liberado abaixo. Em breve entramos em contato." });
+      toast({
+        title: "Pré-cadastro confirmado!",
+        description: "Avisaremos você assim que o checklist for liberado.",
+      });
     } catch (err) {
       console.error("[lead-magnet-pmoc] insert failed", err);
       toast({
@@ -118,9 +118,9 @@ const LeadMagnetPMOC = () => {
   return (
     <FacilitiesPageShell
       path={PATH}
-      title="Checklist PMOC + Orçamento Rápido para Condomínios | Mestre dos Serviços"
-      description="Baixe o checklist de PMOC (Lei 13.589/2018) para condomínios em Curitiba e receba um orçamento rápido de manutenção predial. Formulário com consentimento LGPD e atendimento B2B dedicado."
-      keywords="checklist PMOC, lead magnet condomínio, PMOC curitiba, orçamento manutenção predial"
+      title="Checklist PMOC para Condomínios — Pré-cadastro | Mestre dos Serviços"
+      description="Pré-cadastro para receber o checklist de PMOC (Lei 13.589/2018) para condomínios em Curitiba. Lançamento em breve — atendimento B2B dedicado com consentimento LGPD."
+      keywords="checklist PMOC, pré-cadastro condomínio, PMOC curitiba, manutenção predial"
       schemas={[BREADCRUMB]}
     >
       <section className="bg-hero py-14 md:py-20">
@@ -129,39 +129,36 @@ const LeadMagnetPMOC = () => {
             <ClipboardList className="h-8 w-8 text-secondary" />
           </div>
           <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-3">
-            Checklist PMOC + Orçamento rápido para o seu condomínio
+            Checklist PMOC para condomínios — entre na lista de pré-cadastro
           </h1>
           <p className="text-primary-foreground/85 text-lg">
-            Receba o nosso <strong>checklist de inspeção PMOC</strong> (Lei 13.589/2018) — o mesmo que entregamos
-            aos síndicos atendidos — e um <strong>orçamento rápido</strong> de manutenção predial em até 24h.
+            Estamos finalizando o nosso <strong>checklist de PMOC</strong> (Lei 13.589/2018).
+            Faça o <strong>pré-cadastro</strong> e seja avisado(a) no lançamento.
+            Precisa de orçamento agora? Abra um chamado B2B no nosso funil.
           </p>
         </div>
       </section>
 
       <section className="py-10 bg-background">
         <div className="container max-w-5xl grid lg:grid-cols-[1.1fr_1fr] gap-8">
-          {/* Formulário */}
+          {/* Formulário de pré-cadastro */}
           <div className="rounded-xl border border-border bg-card p-6 shadow-card">
-            <h2 className="font-display text-xl md:text-2xl font-bold mb-1">Preencha para receber</h2>
-            <p className="text-sm text-foreground/65 mb-5">Atendimento B2B dedicado, sem spam.</p>
+            <h2 className="font-display text-xl md:text-2xl font-bold mb-1">Pré-cadastro</h2>
+            <p className="text-sm text-foreground/65 mb-5">Sem download agora — avisamos por e-mail no lançamento. Sem spam.</p>
 
             {submitted ? (
               <div className="rounded-lg border border-secondary/40 bg-secondary/10 p-5">
                 <div className="flex items-center gap-2 mb-2 text-secondary font-semibold">
-                  <CheckCircle2 className="h-5 w-5" /> Checklist liberado!
+                  <CheckCircle2 className="h-5 w-5" /> Pré-cadastro confirmado
                 </div>
                 <p className="text-sm text-foreground/85 mb-4">
-                  Os critérios completos estão à direita. Em breve um especialista B2B
-                  entra em contato com o orçamento personalizado para o seu condomínio.
+                  Você está na lista. Assim que o checklist sair, enviamos para o seu e-mail.
+                  Se precisar de atendimento agora, abra um chamado B2B com escopo detalhado.
                 </p>
-                <Button asChild variant="whatsapp" size="lg" className="gap-2">
-                  <a
-                    href={buildB2BWhatsAppLink({ segment: "lead_magnet_pmoc", extra: "Já preenchi o formulário do checklist PMOC no site." })}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <MessageCircle className="h-5 w-5" /> Falar agora no WhatsApp B2B
-                  </a>
+                <Button asChild variant="hero" size="lg" className="gap-2">
+                  <Link to="/facilities/abrir-chamado?segment=condominio&scroll=1">
+                    <MessageCircle className="h-5 w-5" /> Abrir chamado B2B agora
+                  </Link>
                 </Button>
               </div>
             ) : (
@@ -219,7 +216,7 @@ const LeadMagnetPMOC = () => {
                 {errors.lgpd_consent && <p className="text-xs text-destructive">{errors.lgpd_consent}</p>}
 
                 <Button type="submit" variant="hero" size="lg" disabled={loading} className="w-full gap-2">
-                  <Download className="h-4 w-4" /> {loading ? "Enviando…" : "Liberar checklist + orçamento"}
+                  <BellRing className="h-4 w-4" /> {loading ? "Enviando…" : "Quero ser avisado(a) no lançamento"}
                 </Button>
               </form>
             )}
@@ -229,9 +226,9 @@ const LeadMagnetPMOC = () => {
           <div className="rounded-xl border border-border bg-card p-6">
             <div className="flex items-center gap-2 mb-3">
               <ShieldCheck className="h-5 w-5 text-primary" />
-              <h2 className="font-display text-xl font-bold">O que vai no checklist</h2>
+              <h2 className="font-display text-xl font-bold">Prévia do que virá no checklist</h2>
             </div>
-            <ul className={`space-y-2 text-sm ${submitted ? "" : "blur-sm select-none"}`}>
+            <ul className="space-y-2 text-sm">
               {CHECKLIST.map((c, i) => (
                 <li key={c} className="flex items-start gap-2 text-foreground/85">
                   <span className="flex w-5 h-5 items-center justify-center rounded-full bg-secondary/15 text-primary text-xs font-bold flex-shrink-0">{i + 1}</span>
@@ -239,11 +236,9 @@ const LeadMagnetPMOC = () => {
                 </li>
               ))}
             </ul>
-            {!submitted && (
-              <p className="text-xs text-foreground/65 mt-4">
-                Conteúdo liberado após o envio do formulário.
-              </p>
-            )}
+            <p className="text-xs text-foreground/65 mt-4">
+              Versão final será enviada por e-mail no lançamento (próxima fase).
+            </p>
           </div>
         </div>
       </section>
@@ -251,7 +246,7 @@ const LeadMagnetPMOC = () => {
       <section className="py-10 bg-muted/30">
         <div className="container max-w-3xl text-center">
           <p className="text-sm text-foreground/70 mb-4">
-            Prefere falar agora? Atendimento B2B dedicado no WhatsApp.
+            Precisa atender um caso urgente? Abra um chamado no funil B2B.
           </p>
           <div className="flex justify-center">
             <B2BWhatsAppCTA segment="lead_magnet_pmoc" />

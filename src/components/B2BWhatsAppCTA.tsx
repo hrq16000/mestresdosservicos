@@ -1,4 +1,5 @@
 import { MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { trackWhatsApp } from "@/lib/track";
@@ -16,6 +17,13 @@ interface Props {
   noticeClassName?: string;
   /** Identificador de superfície para tracking. */
   surface?: string;
+  /**
+   * Por padrão (false), o CTA encaminha o usuário ao funil estruturado
+   * "/facilities/abrir-chamado" (estilo ServiceNow). Defina como `true`
+   * APENAS em telas onde o lead já preencheu o funil (ex: tela de sucesso),
+   * para abrir o WhatsApp direto com a mensagem pré-preenchida.
+   */
+  directWhatsApp?: boolean;
 }
 
 /**
@@ -35,9 +43,20 @@ const B2BWhatsAppCTA = ({
   variant = "whatsapp",
   noticeClassName,
   surface = "b2b_cta",
+  directWhatsApp = false,
 }: Props) => {
-  const href = buildB2BWhatsAppLink({ segment, city, organization, extra });
-  const resolvedLabel = label ?? "Falar com especialista B2B no WhatsApp";
+  const resolvedLabel =
+    label ?? (directWhatsApp ? "Falar agora no WhatsApp B2B" : "Abrir chamado B2B (com escopo)");
+
+  const funnelHref = (() => {
+    const params = new URLSearchParams({ segment });
+    if (city) params.set("city", city);
+    if (organization) params.set("org", organization);
+    params.set("scroll", "1");
+    return `/facilities/abrir-chamado?${params.toString()}`;
+  })();
+
+  const waHref = buildB2BWhatsAppLink({ segment, city, organization, extra });
 
   return (
     <div className={cn("flex flex-col items-center gap-1.5", className)}>
@@ -48,22 +67,39 @@ const B2BWhatsAppCTA = ({
         className="gap-2 cta-shine cta-glow"
         data-testid="b2b-whatsapp-cta"
       >
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() =>
-            trackWhatsApp({
-              surface,
-              label: resolvedLabel,
-              service: `B2B:${segment}`,
-              city,
-            })
-          }
-        >
-          <MessageCircle className="h-5 w-5" />
-          {resolvedLabel}
-        </a>
+        {directWhatsApp ? (
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsApp({
+                surface: `${surface}_direct`,
+                label: resolvedLabel,
+                service: `B2B:${segment}`,
+                city,
+              })
+            }
+          >
+            <MessageCircle className="h-5 w-5" />
+            {resolvedLabel}
+          </a>
+        ) : (
+          <Link
+            to={funnelHref}
+            onClick={() =>
+              trackWhatsApp({
+                surface: `${surface}_funnel`,
+                label: resolvedLabel,
+                service: `B2B:${segment}`,
+                city,
+              })
+            }
+          >
+            <MessageCircle className="h-5 w-5" />
+            {resolvedLabel}
+          </Link>
+        )}
       </Button>
       <p
         className={cn(
@@ -71,7 +107,9 @@ const B2BWhatsAppCTA = ({
           noticeClassName,
         )}
       >
-        Atendimento B2B dedicado · respostas em minutos em horário comercial.
+        {directWhatsApp
+          ? "Atendimento B2B dedicado · respostas em minutos em horário comercial."
+          : "Funil rápido com escopo e protocolo · seguimos no WhatsApp B2B."}
       </p>
     </div>
   );
