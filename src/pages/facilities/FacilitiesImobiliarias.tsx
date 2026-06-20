@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Briefcase, Camera, ClipboardCheck, Key, PaintBucket, Wrench, CheckCircle2 } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
 import GarantiaBadge from "@/components/GarantiaBadge";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -68,6 +69,9 @@ const FacilitiesImobiliarias = () => (
         </p>
         <div className="flex justify-center">
           <WhatsAppCTAButton defaultService="Facilities Imobiliária" placement="hero" variant="hero" size="lg" noticeClassName="text-primary-foreground/70" />
+        </div>
+        <div className="mt-4 flex justify-center">
+          <B2BWhatsAppCTA segment="imobiliaria" label="WhatsApp B2B (imobiliárias)" variant="outline" size="default" noticeClassName="text-primary-foreground/70" />
         </div>
       </div>
     </section>
@@ -149,7 +153,7 @@ const FacilitiesImobiliarias = () => (
           A partir de R$ 99,99 a visita técnica. Pacotes mensais para imobiliárias.
         </p>
         <div className="flex justify-center">
-          <WhatsAppCTAButton defaultService="Facilities Imobiliária" placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
+          <B2BWhatsAppCTA segment="imobiliaria" size="xl" noticeClassName="text-secondary-foreground/80" />
         </div>
       </div>
     </section>
