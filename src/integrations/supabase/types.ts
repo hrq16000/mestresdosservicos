@@ -59,13 +59,53 @@ export type Database = {
         }
         Relationships: []
       }
+      b2b_events: {
+        Row: {
+          created_at: string
+          event_name: string
+          id: string
+          metadata: Json | null
+          page_path: string | null
+          protocol: string | null
+          segment: string | null
+          session_id: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          created_at?: string
+          event_name: string
+          id?: string
+          metadata?: Json | null
+          page_path?: string | null
+          protocol?: string | null
+          segment?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          event_name?: string
+          id?: string
+          metadata?: Json | null
+          page_path?: string | null
+          protocol?: string | null
+          segment?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       b2b_leads: {
         Row: {
           cargo: string | null
           cidade: string | null
+          contacted_at: string | null
           created_at: string
           email: string
+          escopos: string[] | null
+          has_preventive_contract: boolean | null
           id: string
+          internal_notes: string | null
           lead_magnet: string | null
           lgpd_consent: boolean
           lgpd_consent_at: string | null
@@ -74,19 +114,27 @@ export type Database = {
           nome: string
           organizacao: string | null
           origem: string
+          protocol: string | null
           segmento: string
+          sla_label: string | null
           status: string
+          tags: string[] | null
           telefone: string
           unidades: number | null
           updated_at: string
+          urgencia: string | null
           user_agent: string | null
         }
         Insert: {
           cargo?: string | null
           cidade?: string | null
+          contacted_at?: string | null
           created_at?: string
           email: string
+          escopos?: string[] | null
+          has_preventive_contract?: boolean | null
           id?: string
+          internal_notes?: string | null
           lead_magnet?: string | null
           lgpd_consent?: boolean
           lgpd_consent_at?: string | null
@@ -95,19 +143,27 @@ export type Database = {
           nome: string
           organizacao?: string | null
           origem?: string
+          protocol?: string | null
           segmento: string
+          sla_label?: string | null
           status?: string
+          tags?: string[] | null
           telefone: string
           unidades?: number | null
           updated_at?: string
+          urgencia?: string | null
           user_agent?: string | null
         }
         Update: {
           cargo?: string | null
           cidade?: string | null
+          contacted_at?: string | null
           created_at?: string
           email?: string
+          escopos?: string[] | null
+          has_preventive_contract?: boolean | null
           id?: string
+          internal_notes?: string | null
           lead_magnet?: string | null
           lgpd_consent?: boolean
           lgpd_consent_at?: string | null
@@ -116,11 +172,15 @@ export type Database = {
           nome?: string
           organizacao?: string | null
           origem?: string
+          protocol?: string | null
           segmento?: string
+          sla_label?: string | null
           status?: string
+          tags?: string[] | null
           telefone?: string
           unidades?: number | null
           updated_at?: string
+          urgencia?: string | null
           user_agent?: string | null
         }
         Relationships: []
@@ -873,6 +933,18 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      lookup_b2b_lead_status: {
+        Args: { _email: string; _protocol: string }
+        Returns: {
+          contacted_at: string
+          created_at: string
+          protocol: string
+          segmento: string
+          sla_label: string
+          status: string
+          urgencia: string
+        }[]
       }
       partner_coverage_stats: {
         Args: never
