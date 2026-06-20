@@ -21,25 +21,8 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    // Code-splitting agressivo para reduzir o tamanho do entry (index.js).
-    // Mantém o caminho crítico do TTI enxuto e melhora cache entre deploys
-    // (vendor chunks raramente mudam).
-    rollupOptions: {
-      output: {
-        manualChunks(id: string) {
-          if (!id.includes("node_modules")) return undefined;
-          if (id.includes("react-router")) return "vendor-router";
-          if (id.includes("@supabase") || id.includes("supabase-js")) return "vendor-supabase";
-          if (id.includes("lucide-react")) return "vendor-icons";
-          if (id.includes("@radix-ui")) return "vendor-radix";
-          if (id.includes("@tanstack")) return "vendor-tanstack";
-          if (id.includes("react-helmet")) return "vendor-helmet";
-          if (id.includes("/react/") || id.includes("/react-dom/") || id.includes("scheduler"))
-            return "vendor-react";
-          return "vendor";
-        },
-      },
-    },
-    chunkSizeWarningLimit: 800,
+    // Evita separar React/Radix em chunks manuais: essa divisão gerava ciclo ESM
+    // no deploy publicado e quebrava a hidratação com React.forwardRef indefinido.
+    chunkSizeWarningLimit: 1200,
   },
 }));
