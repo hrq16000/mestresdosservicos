@@ -6,7 +6,6 @@ import {
   Wrench,
   PaintRoller,
   Monitor,
-  Camera,
   Armchair,
   MapPin,
   Building2,
