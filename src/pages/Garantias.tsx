@@ -216,10 +216,10 @@ const SCHEMAS = [
 const Garantias = () => (
   <>
     <Helmet>
-      <title>Garantias de 1, 5, 15 e 30 anos | Mestre dos Serviços Curitiba</title>
+      <title>Garantias de 1, 3, 5, 10, 15 e 30 anos | Mestre dos Serviços Curitiba</title>
       <meta
         name="description"
-        content="Conheça nossas garantias por categoria: 1 ano (reparos), 5 anos (instalações novas), 15 anos (impermeabilização NBR 15575) e 30 anos (estrutural com engenheiro parceiro). Tudo por escrito, com nota fiscal."
+        content="Garantias por categoria: 1 ano (reparos), 3 anos (técnica), 5 anos (instalação nova NBR 5410), 10 anos (revestimentos e climatização comercial), 15 anos (impermeabilização NBR 15575) e 30 anos (estrutural com ART). Tudo por escrito, com manutenção preventiva."
       />
       <meta name="keywords" content="garantia de serviço, garantia eletricista curitiba, garantia obra, NBR 15575, garantia impermeabilização" />
       <link rel="canonical" href={URL} />

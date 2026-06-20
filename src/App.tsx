@@ -342,6 +342,8 @@ const Garantia15Anos = lazy(() => import("./pages/facilities/Garantia15Anos"));
 const Garantia30Anos = lazy(() => import("./pages/facilities/Garantia30Anos"));
 const LeadMagnetPMOC = lazy(() => import("./pages/facilities/LeadMagnetPMOC"));
 const B2BIntake = lazy(() => import("./pages/facilities/B2BIntake"));
+const PmocVerificar = lazy(() => import("./pages/facilities/PmocVerificar"));
+const CasosB2B = lazy(() => import("./pages/CasosB2B"));
 
 
 const queryClient = new QueryClient();
@@ -725,6 +727,8 @@ const App = () => (
             <Route path="/facilities/garantia-30-anos" element={<Garantia30Anos />} />
             <Route path="/facilities/checklist-pmoc" element={<LeadMagnetPMOC />} />
             <Route path="/facilities/abrir-chamado" element={<B2BIntake />} />
+            <Route path="/pmoc/verificar" element={<PmocVerificar />} />
+            <Route path="/cases-b2b" element={<CasosB2B />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
           </Suspense>
