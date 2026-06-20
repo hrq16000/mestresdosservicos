@@ -59,6 +59,72 @@ export type Database = {
         }
         Relationships: []
       }
+      b2b_leads: {
+        Row: {
+          cargo: string | null
+          cidade: string | null
+          created_at: string
+          email: string
+          id: string
+          lead_magnet: string | null
+          lgpd_consent: boolean
+          lgpd_consent_at: string | null
+          lgpd_policy_version: string
+          mensagem: string | null
+          nome: string
+          organizacao: string | null
+          origem: string
+          segmento: string
+          status: string
+          telefone: string
+          unidades: number | null
+          updated_at: string
+          user_agent: string | null
+        }
+        Insert: {
+          cargo?: string | null
+          cidade?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          lead_magnet?: string | null
+          lgpd_consent?: boolean
+          lgpd_consent_at?: string | null
+          lgpd_policy_version?: string
+          mensagem?: string | null
+          nome: string
+          organizacao?: string | null
+          origem?: string
+          segmento: string
+          status?: string
+          telefone: string
+          unidades?: number | null
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          cargo?: string | null
+          cidade?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          lead_magnet?: string | null
+          lgpd_consent?: boolean
+          lgpd_consent_at?: string | null
+          lgpd_policy_version?: string
+          mensagem?: string | null
+          nome?: string
+          organizacao?: string | null
+          origem?: string
+          segmento?: string
+          status?: string
+          telefone?: string
+          unidades?: number | null
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       construction_reviews: {
         Row: {
           author_name: string
