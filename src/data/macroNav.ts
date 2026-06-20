@@ -6,6 +6,7 @@ import {
   Cpu, Laptop, Tv, Sparkles, Thermometer,
   MapPin, Building2, Map,
   Newspaper, FileText, DollarSign, Mail, Users,
+  Briefcase, Home,
 } from "lucide-react";
 
 export interface SubItem {
@@ -24,6 +25,19 @@ export interface MacroCategory {
 }
 
 export const MACRO_NAV: MacroCategory[] = [
+  {
+    key: "facilities",
+    label: "Facilities (B2B)",
+    href: "/facilities",
+    icon: Briefcase,
+    items: [
+      { label: "Visão geral Facilities", href: "/facilities", description: "Manutenção predial e gestão de serviços", icon: Briefcase },
+      { label: "Condomínios", href: "/facilities/condominios", description: "PMOC, plantão 24h, laudos e SLA", icon: Building2 },
+      { label: "Imobiliárias", href: "/facilities/imobiliarias", description: "Vistoria, reparos e chave em mãos", icon: Briefcase },
+      { label: "Alto padrão", href: "/facilities/alto-padrao", description: "Sigilo, NDA e garantia estendida", icon: Home },
+      { label: "Garantias 1–30 anos", href: "/garantias", description: "Tabela conforme CDC e NBR 15575", icon: ShieldCheck },
+    ],
+  },
   {
     key: "reparos",
     label: "Reparos",
