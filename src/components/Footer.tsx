@@ -73,6 +73,14 @@ const Footer = () => {
     { href: "/araucaria", label: "Araucária" },
   ];
 
+  const b2b = [
+    { href: "/facilities", label: "Facilities (B2B)" },
+    { href: "/facilities/condominios", label: "Condomínios" },
+    { href: "/facilities/imobiliarias", label: "Imobiliárias" },
+    { href: "/facilities/alto-padrao", label: "Alto padrão" },
+    { href: "/garantias", label: "Garantias 1–30 anos" },
+  ];
+
   return (
     <footer className="bg-primary text-primary-foreground">
       {/* CTA Section */}
@@ -125,7 +133,7 @@ const Footer = () => {
 
       {/* Main Footer */}
       <div className="container py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
           {/* Brand */}
           <div>
             <Link to="/" className="flex items-center gap-3 mb-3">
@@ -209,6 +217,23 @@ const Footer = () => {
                     className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm"
                   >
                     {location.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* B2B / Facilities */}
+          <div>
+            <h4 className="font-display font-bold text-lg mb-4">Para Empresas</h4>
+            <ul className="space-y-2">
+              {b2b.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    to={item.href}
+                    className="text-primary-foreground/80 hover:text-secondary transition-colors text-sm"
+                  >
+                    {item.label}
                   </Link>
                 </li>
               ))}
