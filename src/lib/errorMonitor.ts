@@ -48,6 +48,28 @@ const MAX_RECORDS = 25;
 let notified = false;
 let cachedUser: { id: string; email: string | null } | null = null;
 
+// Anti-spam: 3 ocorrências do MESMO type em 5 min escalam alerta; demais
+// dentro da janela ficam registradas mas não disparam WhatsApp/e-mail.
+const ESCALATION_THRESHOLD = 3;
+const ESCALATION_WINDOW_MS = 5 * 60 * 1000;
+const ALERT_COOLDOWN_MS = 30 * 60 * 1000;
+const recentByType = new Map<FrontendErrorType, number[]>();
+const lastAlertByType = new Map<FrontendErrorType, number>();
+
+function shouldEscalate(type: FrontendErrorType): boolean {
+  const now = Date.now();
+  const arr = (recentByType.get(type) ?? []).filter(
+    (t) => now - t < ESCALATION_WINDOW_MS,
+  );
+  arr.push(now);
+  recentByType.set(type, arr);
+  if (arr.length < ESCALATION_THRESHOLD) return false;
+  const last = lastAlertByType.get(type) ?? 0;
+  if (now - last < ALERT_COOLDOWN_MS) return false;
+  lastAlertByType.set(type, now);
+  return true;
+}
+
 const RELEASE =
   (typeof import.meta !== "undefined" &&
     (import.meta as unknown as { env?: Record<string, string> }).env
@@ -196,12 +218,20 @@ export function logFrontendError(
 async function sendToBackend(record: FrontendErrorRecord) {
   try {
     const critical = CRITICAL_TYPES.includes(record.type);
+    const escalate = critical && shouldEscalate(record.type);
     await supabase.functions.invoke("notify-admin", {
       body: {
         type: "frontend_error",
         kind: "frontend_error",
-        alertEmail: critical,
-        alertWhatsApp: critical,
+        alertEmail: escalate,
+        alertWhatsApp: escalate,
+        escalation: escalate
+          ? {
+              threshold: ESCALATION_THRESHOLD,
+              windowMinutes: ESCALATION_WINDOW_MS / 60000,
+              occurrences: recentByType.get(record.type)?.length ?? 1,
+            }
+          : undefined,
         record,
       },
     });

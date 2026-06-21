@@ -3,7 +3,10 @@ import App from "./App.tsx";
 import "./index.css";
 import { initWebVitals } from "./lib/webVitals";
 import { initErrorMonitor } from "./lib/errorMonitor";
+import { initSentry } from "./lib/sentry";
 
+// Sentry (se houver DSN configurado em VITE_SENTRY_DSN). É no-op caso contrário.
+initSentry();
 // Monitoramento global de erros (window/promise/blank-screen) antes do render
 initErrorMonitor();
 
