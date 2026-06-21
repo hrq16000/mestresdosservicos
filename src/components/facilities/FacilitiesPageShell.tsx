@@ -32,6 +32,29 @@ const FacilitiesPageShell = ({
   children,
 }: Props) => {
   const url = `${SITE}${path}`;
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE}/#organization`,
+    name: "Mestre dos Serviços",
+    url: SITE,
+    logo: `${SITE}/og-image.jpg`,
+    telephone: "+5541997452053",
+    areaServed: "Curitiba e Região Metropolitana",
+    sameAs: ["https://wa.me/5541997452053"],
+  };
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: "pt-BR",
+    isPartOf: { "@id": `${SITE}/#website` },
+    publisher: { "@id": `${SITE}/#organization` },
+    primaryImageOfPage: `${SITE}/og-image.jpg`,
+  };
   return (
     <>
       <Helmet>
@@ -43,6 +66,8 @@ const FacilitiesPageShell = ({
         <meta property="og:description" content={description} />
         <meta property="og:url" content={url} />
         <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
         {schemas?.map((s, i) => (
           <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
         ))}

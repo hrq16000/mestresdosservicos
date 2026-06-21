@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackWhatsApp } from "@/lib/track";
@@ -36,10 +35,6 @@ const WhatsAppFloat = () => {
           <MessageCircle className="h-6 w-6" />
           <span className="hidden sm:inline font-semibold">Fale agora</span>
         </button>
-        <p className="text-[10px] leading-tight text-foreground/70 bg-background/90 backdrop-blur px-2 py-0.5 rounded shadow-sm max-w-[180px] text-right">
-          Ao prosseguir você aceita os{" "}
-          <Link to="/termos-orcamento-pre-aprovado" className="underline font-medium">Termos</Link>.
-        </p>
       </div>
       <WhatsAppQuizDialog open={open} onOpenChange={setOpen} />
     </>
