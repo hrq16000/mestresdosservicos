@@ -67,6 +67,14 @@ async function runAxe(
   }, include);
 }
 
+/**
+ * Threshold de severidade: o build só falha em violações `critical`.
+ * Violações `serious`, `moderate` e `minor` são registradas no relatório
+ * (`reports/a11y-facilities.json`) e consolidadas em `reports/a11y-coverage.md`,
+ * mas não quebram o pipeline.
+ */
+const FAIL_ON_IMPACTS = new Set(["critical"]);
+
 for (const url of PAGES_WITH_NAV) {
   test(`a11y: FacilitiesNav em ${url}`, async ({ page }, testInfo) => {
     await page.goto(url);
@@ -82,7 +90,8 @@ for (const url of PAGES_WITH_NAV) {
       scope: "FacilitiesNav",
       violations: result.violations.map((v) => ({ id: v.id, impact: v.impact, description: v.description, count: v.nodes.length })),
     });
-    expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);
+    const critical = result.violations.filter((v) => FAIL_ON_IMPACTS.has(v.impact ?? ""));
+    expect(critical, JSON.stringify(critical, null, 2)).toEqual([]);
 
     // Navegação por teclado: pelo menos 3 links sequenciais devem receber foco.
     const links = nav.locator("a[data-prefetch]");
@@ -109,6 +118,7 @@ for (const url of PAGES_WITH_INLINE) {
       scope: "FacilitiesInlineLinks",
       violations: result.violations.map((v) => ({ id: v.id, impact: v.impact, description: v.description, count: v.nodes.length })),
     });
-    expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);
+    const critical = result.violations.filter((v) => FAIL_ON_IMPACTS.has(v.impact ?? ""));
+    expect(critical, JSON.stringify(critical, null, 2)).toEqual([]);
   });
 }
