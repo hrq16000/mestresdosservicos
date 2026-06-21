@@ -12,6 +12,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { useToast } from "@/hooks/use-toast";
+import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 
 const Contato = () => {
   const { toast } = useToast();
@@ -115,7 +116,9 @@ const Contato = () => {
                   <h2 className="font-display text-2xl font-bold text-foreground mb-6">
                     Formulário de Agendamento
                   </h2>
-                  
+
+                  <MediaRequiredNotice step="contato" className="mb-5" />
+
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div className="space-y-2">
                       <Label htmlFor="nome">Nome completo *</Label>
