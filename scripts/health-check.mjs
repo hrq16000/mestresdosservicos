@@ -6,10 +6,12 @@
  *
  * Exit code != 0 falha o pipeline.
  */
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(process.cwd(), "dist");
+const BACKUP_ROOT = resolve(process.cwd(), ".lovable/last-good-build");
+const MANIFEST_PATH = resolve(process.cwd(), ".lovable/last-good-build.json");
 const errors = [];
 const warns = [];
 
@@ -72,6 +74,41 @@ if (warns.length) {
 if (errors.length) {
   console.error("❌ Health-check FALHOU:");
   errors.forEach((e) => console.error("  - " + e));
+  // Tenta rollback automático para a última build verde, se houver
+  if (existsSync(BACKUP_ROOT) && existsSync(MANIFEST_PATH)) {
+    try {
+      console.error("↩️  Restaurando última build estável a partir de .lovable/last-good-build…");
+      rmSync(ROOT, { recursive: true, force: true });
+      cpSync(BACKUP_ROOT, ROOT, { recursive: true });
+      const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+      console.error(`✅ Rollback aplicado para release ${manifest.release} (${manifest.timestamp}). Publicação bloqueada — investigue o erro acima antes de tentar de novo.`);
+    } catch (e) {
+      console.error("⚠️  Rollback automático falhou: " + (e?.message || e));
+      console.error("    Restaure manualmente com: node scripts/rollback.mjs");
+    }
+  } else {
+    console.error("ℹ️  Nenhuma build estável anterior gravada — rollback automático indisponível.");
+    console.error("    Publicação bloqueada pelo health-check.");
+  }
   process.exit(1);
 }
 console.log("✅ Health-check OK — build apta para deploy");
+
+// Salva snapshot desta build como "última boa" para rollback futuro
+try {
+  mkdirSync(resolve(process.cwd(), ".lovable"), { recursive: true });
+  rmSync(BACKUP_ROOT, { recursive: true, force: true });
+  cpSync(ROOT, BACKUP_ROOT, { recursive: true });
+  const release =
+    process.env.LOVABLE_BUILD_SHA ||
+    process.env.VERCEL_GIT_COMMIT_SHA ||
+    process.env.GITHUB_SHA ||
+    new Date().toISOString();
+  writeFileSync(
+    MANIFEST_PATH,
+    JSON.stringify({ release, timestamp: new Date().toISOString() }, null, 2),
+  );
+  console.log("💾 Snapshot da build salvo em .lovable/last-good-build (rollback disponível)");
+} catch (e) {
+  console.warn("⚠️  Não foi possível salvar snapshot da última build: " + (e?.message || e));
+}
