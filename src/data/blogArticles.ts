@@ -1587,6 +1587,160 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Atendem fora de Curitiba?", a: "Atendemos toda a RMC (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara). Outras capitais via parceiros." },
     ],
   },
+  {
+    slug: "pmoc-ar-condicionado-curitiba-guia",
+    title: "PMOC de ar-condicionado em Curitiba: o que diz a Lei 13.589 e como cumprir em 2026",
+    excerpt:
+      "Plano de Manutenção, Operação e Controle (PMOC) é obrigatório para edifícios coletivos. Veja escopo, periodicidade, registros mínimos e como implantar sem dor.",
+    keywords: "pmoc curitiba, pmoc ar condicionado, lei 13589, manutenção predial curitiba",
+    category: "Facilities",
+    readTime: "8 min",
+    contentHtml: `
+      <p>A <strong>Lei Federal 13.589/2018</strong> tornou obrigatória a implantação de <strong>PMOC</strong> (Plano de Manutenção, Operação e Controle) para todos os ambientes climatizados de uso coletivo. Em Curitiba isso atinge condomínios comerciais, escolas, clínicas, lojas, prédios públicos e edifícios residenciais com áreas comuns climatizadas (academia, salão de festas, coworking).</p>
+      <h2>O que o PMOC exige</h2>
+      <ul>
+        <li>Responsável técnico habilitado (engenheiro mecânico ou técnico em refrigeração) com ART.</li>
+        <li>Plano escrito por equipamento, com periodicidade e procedimentos.</li>
+        <li>Registro datado de cada intervenção (filtros, bandejas, drenagem, gás, elétrica).</li>
+        <li>Disponibilidade do plano para fiscalização da vigilância sanitária.</li>
+      </ul>
+      <h2>Periodicidade mínima recomendada</h2>
+      <p>Inspeção e limpeza de filtros: <strong>mensal</strong>. Higienização de serpentina e bandeja: <strong>trimestral</strong>. Verificação elétrica e de gás: <strong>semestral</strong>. Laudo consolidado: <strong>anual</strong>.</p>
+      <h2>Checklist enxuto para síndicos</h2>
+      <p>Baixe o <a href="/facilities/checklist-pmoc">checklist PMOC pronto</a> que entregamos para clientes B2B — ele já vem com tabela de periodicidade e campos de evidência fotográfica.</p>
+      <h2>Por que contratar um único fornecedor</h2>
+      <p>Concentrar PMOC, elétrica preventiva, hidráulica e CFTV em uma <a href="/facilities/manutencao-predial-curitiba">empresa de manutenção predial em Curitiba</a> reduz custo administrativo, cruza dados de defeitos recorrentes e dá ao síndico um único relatório mensal. Veja como estruturamos isso para <a href="/facilities/condominios">condomínios</a> e <a href="/facilities/imobiliarias">imobiliárias</a>.</p>
+      <h2>Multas e responsabilidade</h2>
+      <p>A não implantação do PMOC expõe o síndico, administradora e responsável legal a autuações sanitárias e responsabilização civil em caso de surto respiratório atribuído à climatização.</p>
+      <p>Precisa implantar agora? <a href="/facilities/abrir-chamado">Abra um chamado B2B</a> ou fale com nosso comercial via WhatsApp.</p>
+    `,
+    faq: [
+      { q: "PMOC é obrigatório para condomínio residencial?", a: "Sim, quando há equipamentos de climatização em áreas comuns (salão de festas, academia, hall, coworking, sala de jogos)." },
+      { q: "Qual o custo de implantar PMOC em Curitiba?", a: "Depende da quantidade de equipamentos. Trabalhamos com pacotes mensais a partir de planos enxutos para condomínios pequenos — orçamento gratuito após visita técnica." },
+      { q: "Vocês emitem ART do PMOC?", a: "Sim, todo PMOC é assinado por responsável técnico habilitado com ART registrada no CREA-PR." },
+      { q: "PMOC substitui a manutenção preventiva?", a: "Não. O PMOC formaliza e documenta; a manutenção preventiva é executada conforme o plano." },
+    ],
+  },
+  {
+    slug: "manutencao-predial-preventiva-corretiva-curitiba",
+    title: "Manutenção predial preventiva x corretiva: como equilibrar custo e risco em Curitiba",
+    excerpt:
+      "Quanto investir em preventiva, quando aceitar corretiva e como montar um plano anual realista para condomínios e empresas em Curitiba e RMC.",
+    keywords: "manutenção predial curitiba, preventiva corretiva, gestão facilities, plano manutenção predial",
+    category: "Facilities",
+    readTime: "7 min",
+    contentHtml: `
+      <p>Toda gestão predial vive a mesma tensão: economizar agora e pagar caro depois (modo só corretivo) ou superinvestir em preventiva e estourar o orçamento. Em 2026, com inflação de mão de obra técnica e câmbio pressionando peças importadas, o equilíbrio ficou ainda mais sensível.</p>
+      <h2>O que é preventiva, preditiva e corretiva</h2>
+      <ul>
+        <li><strong>Preventiva:</strong> intervenções planejadas em datas fixas (limpeza de calhas antes do verão, troca de gaxetas de bombas).</li>
+        <li><strong>Preditiva:</strong> baseada em medições (termografia em quadros elétricos, vibração em motores).</li>
+        <li><strong>Corretiva:</strong> reparo após a falha — sempre mais cara em ativos críticos.</li>
+      </ul>
+      <h2>Regra prática 70/20/10</h2>
+      <p>Para condomínios e prédios comerciais médios em Curitiba, recomendamos: <strong>70%</strong> do orçamento técnico em preventiva planejada, <strong>20%</strong> em preditiva (termografia anual, análise de água, inspeção de para-raios) e <strong>10%</strong> reservado para corretiva inevitável.</p>
+      <h2>Onde a corretiva continua valendo a pena</h2>
+      <p>Em ativos não críticos e de baixo custo (lâmpadas, torneiras de área comum), pagar pela falha é mais barato que rondas mensais. O critério: o custo de uma falha deve ser menor que 3× o custo da inspeção que a evitaria.</p>
+      <h2>Itens críticos que NÃO podem ser corretivos</h2>
+      <ul>
+        <li>Bombas de recalque e pressurização (sem água = SLA 4h).</li>
+        <li>Para-raios SPDA (Norma NBR 5419).</li>
+        <li>Quadros elétricos com cargas acima de 32A.</li>
+        <li>Sistemas de combate a incêndio (extintores, hidrantes, mangueiras).</li>
+        <li>Elevadores (norma RTQ + contrato obrigatório).</li>
+      </ul>
+      <h2>Como montamos o plano anual</h2>
+      <p>Em <a href="/facilities/manutencao-predial-curitiba">manutenção predial em Curitiba</a> mapeamos os ativos, classificamos por criticidade e geramos um calendário 12 meses com janelas, responsáveis e SLA por chamado. O síndico recebe um relatório mensal único com indicadores. Veja casos reais em <a href="/cases-b2b">cases B2B</a>.</p>
+      <h2>Como começar</h2>
+      <p>Faça um diagnóstico técnico inicial — em geral de 2 a 4 horas — e receba uma proposta segmentada por pacote (PMOC, hidráulica, elétrica, civil). <a href="/facilities/abrir-chamado">Abra um chamado</a> com seu CNPJ ou fale por WhatsApp.</p>
+    `,
+    faq: [
+      { q: "Quanto custa um contrato de manutenção predial em Curitiba?", a: "Depende do tamanho do condomínio/prédio e dos pacotes contratados. Trabalhamos com pacotes mensais flexíveis e sem fidelidade." },
+      { q: "Vocês fazem termografia?", a: "Sim, termografia de quadros elétricos é parte do pacote preditivo anual." },
+      { q: "Qual o SLA de atendimento de emergência?", a: "Bombas, esgoto e curto-circuito têm SLA contratual de 4 horas em horário comercial e 8 horas fora dele em Curitiba e RMC." },
+      { q: "Tem fidelidade no contrato?", a: "Não. Aviso prévio de 30 dias, sem multa." },
+    ],
+  },
+  {
+    slug: "como-contratar-empresa-facilities-curitiba-checklist",
+    title: "Como contratar uma empresa de facilities em Curitiba: checklist de seleção em 10 critérios",
+    excerpt:
+      "Antes de assinar contrato com qualquer empresa de facilities em Curitiba, valide CNPJ, ART, NR-10, NR-35, NFS-e, SLA escrito e cobertura de seguro.",
+    keywords: "empresa de facilities curitiba, contratar facility management, gestão predial curitiba",
+    category: "Facilities",
+    readTime: "7 min",
+    contentHtml: `
+      <p>O mercado de facilities em Curitiba cresceu e a oferta ficou heterogênea: empresas sérias dividem espaço com prestadores informais que apenas terceirizam diaristas. Para síndicos, gerentes prediais e administradoras, este checklist filtra propostas em 10 minutos.</p>
+      <h2>1. CNPJ ativo e CNAE compatível</h2>
+      <p>Verifique no Receita: o CNAE principal deve mencionar manutenção predial, instalação ou serviços técnicos. Empresa sem CNAE compatível não emite NFS-e do serviço corretamente.</p>
+      <h2>2. ART / TRT por responsável técnico</h2>
+      <p>Para serviços de engenharia (elétrica de média, SPDA, PMOC) exija ART (engenheiro) ou TRT (técnico) emitida especificamente para o contrato.</p>
+      <h2>3. NR-10 e NR-35 vigentes</h2>
+      <p>Trabalho em painéis elétricos energizados (NR-10) e altura acima de 2m (NR-35) só pode ser feito por equipe com treinamento válido e ASO em dia.</p>
+      <h2>4. NFS-e e retenções corretas</h2>
+      <p>Toda fatura deve vir com NFS-e da prefeitura de origem do serviço e retenções de ISS/INSS/IRRF quando aplicáveis.</p>
+      <h2>5. Seguro de responsabilidade civil</h2>
+      <p>Apólice mínima de R$ 200 mil cobre danos a terceiros (vazamento que atinge unidade do andar de baixo, queda de material).</p>
+      <h2>6. SLA escrito e medido</h2>
+      <p>Proposta sem SLA é proposta vazia. Exija: tempo de resposta inicial, tempo de chegada para emergência, prazo de execução por categoria e penalidade por descumprimento.</p>
+      <h2>7. Indicadores mensais</h2>
+      <p>Boa empresa entrega relatório mensal com chamados abertos, fechados, MTTR (tempo médio de reparo), reincidência e fotos.</p>
+      <h2>8. Equipe própria + parceiros homologados</h2>
+      <p>Equipe própria garante qualidade média; parceiros homologados (com mesmo treinamento e fardamento) cobrem picos sem subir custo fixo.</p>
+      <h2>9. Garantia escrita por serviço</h2>
+      <p>Mínimo 90 dias (CDC) — empresas sérias oferecem 6 a 12 meses em hidráulica e elétrica. Veja nossas <a href="/garantias">garantias</a> e os planos de <a href="/facilities/garantia-15-anos">15 anos</a> e <a href="/facilities/garantia-30-anos">30 anos</a> para obras estruturais.</p>
+      <h2>10. Cases verificáveis</h2>
+      <p>Peça contatos de 2 clientes ativos da mesma categoria. Veja nossos <a href="/cases-b2b">cases B2B</a> antes de bater o martelo.</p>
+      <h2>Próximo passo</h2>
+      <p>Já tem os 10 critérios na mão? <a href="/facilities/abrir-chamado">Abra um chamado estruturado</a> com seu CNPJ e receba uma proposta em até 2 dias úteis. Para entender o escopo, leia também <a href="/facilities/o-que-e-facilities">o que é facility management</a>.</p>
+    `,
+    faq: [
+      { q: "Quanto tempo demora para receber a proposta?", a: "Após o briefing via WhatsApp B2B ou formulário com CNPJ, enviamos proposta detalhada em até 2 dias úteis." },
+      { q: "Vocês atendem fora de Curitiba?", a: "Atendemos toda a RMC (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara). Outras capitais via parceiros homologados." },
+      { q: "É possível contratar serviços avulsos sem contrato mensal?", a: "Sim, atendimentos avulsos a partir de R$ 99,99 (até 30 min) com mesma qualidade técnica e garantia." },
+      { q: "Vocês emitem NFS-e?", a: "Sim, NFS-e de Curitiba para todos os serviços executados na capital, e NFS-e do município de origem para serviços executados na RMC." },
+    ],
+  },
+  {
+    slug: "zeladoria-predial-curitiba-o-que-faz",
+    title: "Zeladoria predial em Curitiba: o que faz, quanto custa e como medir qualidade",
+    excerpt:
+      "Zelador, porteiro e auxiliar de manutenção têm escopos diferentes. Entenda o que esperar, custo médio e KPIs para avaliar a zeladoria do seu condomínio.",
+    keywords: "zeladoria predial curitiba, zelador condomínio, manutenção predial",
+    category: "Facilities",
+    readTime: "6 min",
+    contentHtml: `
+      <p>"Zeladoria" virou guarda-chuva para várias funções. Em condomínios pequenos um único profissional faz portaria, limpeza e pequenos reparos. Em prédios maiores, separar funções aumenta produtividade e reduz risco trabalhista.</p>
+      <h2>O que está dentro do escopo</h2>
+      <ul>
+        <li>Pequenos reparos elétricos (lâmpadas, tomadas, reatores).</li>
+        <li>Pequenos reparos hidráulicos (torneiras, descargas, válvulas).</li>
+        <li>Inspeção visual diária de bombas, gerador e caixa d'água.</li>
+        <li>Recebimento de fornecedores e acompanhamento de prestadores.</li>
+        <li>Limpeza técnica leve (sala de bombas, casa de máquinas).</li>
+      </ul>
+      <h2>O que NÃO é zeladoria</h2>
+      <p>Trabalho em painel elétrico energizado, em altura acima de 2m, intervenção em sistemas de combate a incêndio e qualquer serviço que exija ART. Isso é manutenção técnica — vai para a equipe especializada da <a href="/facilities/manutencao-predial-curitiba">manutenção predial</a>.</p>
+      <h2>Custo médio em Curitiba (2026)</h2>
+      <p>Zelador CLT 44h + encargos: R$ 3.800 a R$ 4.600/mês. Modelo terceirizado (responsabilidade trabalhista no fornecedor): R$ 4.500 a R$ 5.800. Para condomínios pequenos vale considerar zeladoria compartilhada com vizinhos ou pacote part-time.</p>
+      <h2>KPIs para medir qualidade</h2>
+      <ul>
+        <li>Chamados abertos × resolvidos no mês.</li>
+        <li>Tempo médio de resposta a chamado interno (meta &lt; 4h).</li>
+        <li>Reincidência (mesmo defeito em &lt; 30 dias).</li>
+        <li>Aderência ao checklist diário (sala de bombas, gerador, caixa d'água).</li>
+      </ul>
+      <h2>Quando contratar zeladoria como serviço</h2>
+      <p>Em vez de CLT, alguns condomínios contratam <a href="/facilities/zeladoria-predial-curitiba">zeladoria predial como serviço</a> — equipe rotativa, cobertura de férias e atestado já incluídos, sem passivo trabalhista. Vale a pena quando o condomínio tem menos de 60 unidades ou quando a folha está apertada.</p>
+      <p>Quer comparar modelos para o seu caso? <a href="/facilities/abrir-chamado">Abra um chamado</a> com seu CNPJ e nosso comercial monta um comparativo CLT × terceirizado × híbrido para o seu prédio.</p>
+    `,
+    faq: [
+      { q: "Vocês fornecem zelador CLT ou só terceirizado?", a: "Trabalhamos com modelo terceirizado de zeladoria como serviço — sem passivo trabalhista para o condomínio e com cobertura de férias e atestados." },
+      { q: "O zelador pode mexer no quadro elétrico?", a: "Não. Quadro energizado exige NR-10 — esse serviço vai para a equipe técnica especializada com ART quando aplicável." },
+      { q: "Como funciona a cobertura em férias?", a: "A escala é nossa — você nunca fica sem profissional. Substituição inclusa no contrato mensal." },
+      { q: "Atende condomínio pequeno?", a: "Sim, temos pacote part-time (4h ou 6h/dia) para condomínios com menos de 40 unidades." },
+    ],
+  },
 ];
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
