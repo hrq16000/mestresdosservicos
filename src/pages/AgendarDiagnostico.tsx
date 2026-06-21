@@ -17,6 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 import ServicePriceEstimator from "@/components/ServicePriceEstimator";
+import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
@@ -143,6 +144,10 @@ const AgendarDiagnostico = () => {
               Diagnóstico claro, fotos e orçamento escrito por etapas.
             </p>
           </header>
+
+          <div className="max-w-3xl mx-auto mb-4">
+            <MediaRequiredNotice step="agendamento" />
+          </div>
 
           <div className="max-w-3xl mx-auto grid md:grid-cols-3 gap-3 mb-6 text-sm">
             <Card className="p-3 flex items-start gap-2 border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20">
