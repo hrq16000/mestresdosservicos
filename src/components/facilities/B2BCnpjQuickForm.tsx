@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { trackB2B } from "@/lib/trackB2B";
 import { buildB2BWhatsAppLink } from "@/lib/whatsappB2B";
+import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 
 /**
  * Formulário enxuto de orçamento B2B com CNPJ.
@@ -144,6 +145,7 @@ const B2BCnpjQuickForm = ({
       className={`rounded-2xl border border-border bg-card p-6 shadow-sm ${className}`}
       aria-label="Formulário de orçamento B2B com CNPJ"
     >
+      <MediaRequiredNotice step="contato" className="mb-4" />
       <div className="flex items-center gap-2 mb-4">
         <div className="w-9 h-9 rounded-lg bg-secondary/15 text-primary flex items-center justify-center">
           <Building2 className="h-5 w-5" />
