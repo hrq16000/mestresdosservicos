@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { ArrowLeft, ArrowRight, Gamepad2, MessageCircle } from "lucide-react";
+import MediaRequiredNotice from "./MediaRequiredNotice";
 
 interface Props {
   open: boolean;
@@ -96,6 +97,8 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
             3 passos para já enviar a mensagem certa no WhatsApp. Diagnóstico R$ 90, reparo a partir de R$ 300.
           </DialogDescription>
         </DialogHeader>
+
+        <MediaRequiredNotice step="quiz" />
 
         {/* progress */}
         <div className="flex gap-1 mb-2">
