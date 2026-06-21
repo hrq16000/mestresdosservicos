@@ -531,6 +531,18 @@ const ServicePageTemplate = ({
 
           {extraSections}
 
+          {/* Malha interna contextual: bairros, cidades e hubs B2B (Facilities). */}
+          {inlineLinks.length > 0 && (
+            <section className="py-8 bg-background">
+              <div className="container max-w-4xl">
+                <FacilitiesInlineLinks
+                  title={`${title} também em bairros, cidades e Facilities`}
+                  links={inlineLinks}
+                />
+              </div>
+            </section>
+          )}
+
           {/* Related Links */}
           {relatedLinks && relatedLinks.length > 0 && (
             <section className="py-16 bg-background">
