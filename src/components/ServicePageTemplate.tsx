@@ -579,6 +579,7 @@ const ServicePageTemplate = ({
             </div>
           </section>
         </main>
+        <FacilitiesNav currentPath={pathname} />
         <Footer />
         <WhatsAppFloat />
       </div>
