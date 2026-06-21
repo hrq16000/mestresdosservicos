@@ -11,6 +11,7 @@ import { MessageCircle, Building2 } from "lucide-react";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { trackWhatsApp } from "@/lib/track";
 import { validateAttempt, markRateLimit, honeypotStyle } from "@/lib/antiSpam";
+import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 
 const SERVICES = [
   "Elétrica",
