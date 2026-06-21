@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
@@ -52,8 +51,7 @@ const MobileStickyCTA = () => {
             Falar no WhatsApp
           </button>
           <p className="text-[10px] leading-tight text-muted-foreground text-center mt-1">
-            Resposta em minutos • Aceito{" "}
-            <Link to="/termos-orcamento-pre-aprovado" className="underline">Termos</Link>
+            Resposta em minutos • orçamento sem compromisso
           </p>
         </div>
       </div>

@@ -33,5 +33,9 @@ export default defineConfig(({ mode }) => ({
     // Evita separar React/Radix em chunks manuais: essa divisão gerava ciclo ESM
     // no deploy publicado e quebrava a hidratação com React.forwardRef indefinido.
     chunkSizeWarningLimit: 1200,
+    // Source maps habilitados para que o Sentry (quando DSN/auth token estiverem
+    // configurados) consiga simbolicar stack traces com trechos exatos do código
+    // por release. O arquivo .map é gerado mas não referenciado no HTML público.
+    sourcemap: true,
   },
 }));

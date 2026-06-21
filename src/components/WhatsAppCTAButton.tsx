@@ -84,7 +84,7 @@ const WhatsAppCTAButton = ({
   noticeClassName,
   containerClassName,
   icon,
-  showNotice = true,
+  showNotice = false,
   fullWidth = false,
   placement = "hero",
   pageGlow,
