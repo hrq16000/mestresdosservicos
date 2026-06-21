@@ -95,6 +95,7 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
 
   return (
     <Card className={`p-5 md:p-6 ${className}`}>
+      <MediaRequiredNotice step="contato" className="mb-4" />
       <div className="flex items-center gap-3 mb-4">
         <div className="bg-primary/10 rounded-xl p-3">
           <Building2 className="h-6 w-6 text-primary" />
