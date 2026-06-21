@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import type { Session } from "@supabase/supabase-js";
 import ReviewsAdmin from "@/components/admin/ReviewsAdmin";
 import TermsStats from "@/components/admin/TermsStats";
+import FrontendErrorsPanel from "@/components/admin/FrontendErrorsPanel";
 import SpecPreviewDialog from "@/components/admin/SpecPreviewDialog";
 import { Star } from "lucide-react";
 
@@ -350,6 +351,9 @@ const AdminPanel = () => {
               )}
               {/* Resumo com gráficos */}
               <TermsStats />
+
+              {/* Monitoramento de erros do frontend */}
+              <FrontendErrorsPanel />
 
               {/* Registros de Aceite */}
               <div className="bg-card border border-border rounded-xl p-6">
