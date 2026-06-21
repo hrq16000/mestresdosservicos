@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link, useParams, useSearchParams, Navigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FacilitiesNav from "@/components/FacilitiesNav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -531,6 +532,7 @@ const Blog = () => {
             </p>
           </section>
         </main>
+        <FacilitiesNav currentPath="/blog" />
         <Footer />
         <WhatsAppFloat />
       </div>
