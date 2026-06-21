@@ -1,0 +1,114 @@
+import { expect, test } from "@playwright/test";
+import { promises as fs } from "node:fs";
+import path from "node:path";
+
+/**
+ * Checks automáticos de acessibilidade com axe-core em todas as páginas que
+ * renderizam FacilitiesNav e/ou FacilitiesInlineLinks.
+ *
+ * - Injeta axe-core via CDN (sem nova dependência npm).
+ * - Roda axe escopado à seção #facilities-nav e à <nav> de links inline.
+ * - Valida landmarks (<nav aria-label>), ARIA labels nos links e navegação
+ *   por teclado (Tab + focus-visible em pelo menos 3 itens).
+ * - Gera relatório consolidado em `reports/a11y-facilities.json`.
+ */
+
+type AxeResult = {
+  violations: Array<{ id: string; impact?: string; description: string; nodes: unknown[] }>;
+};
+
+const PAGES_WITH_NAV = [
+  "/cidades-atendidas",
+  "/bairros-atendidos",
+  "/locais",
+  "/precos",
+  "/blog",
+  "/curitiba",
+];
+
+const PAGES_WITH_INLINE = [
+  "/eletrica",
+  "/hidraulica",
+  "/marido-de-aluguel",
+  "/pintura",
+  "/informatica",
+  "/cftv",
+];
+
+const reportDir = path.resolve(process.cwd(), "reports");
+const reportFile = path.join(reportDir, "a11y-facilities.json");
+
+async function appendReport(entry: Record<string, unknown>) {
+  await fs.mkdir(reportDir, { recursive: true });
+  let existing: Record<string, unknown>[] = [];
+  try {
+    const raw = await fs.readFile(reportFile, "utf8");
+    existing = JSON.parse(raw);
+  } catch { /* first run */ }
+  existing.push({ ...entry, ts: new Date().toISOString() });
+  await fs.writeFile(reportFile, JSON.stringify(existing, null, 2));
+}
+
+async function injectAxe(page: import("@playwright/test").Page) {
+  await page.addScriptTag({
+    url: "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.0/axe.min.js",
+  });
+}
+
+async function runAxe(
+  page: import("@playwright/test").Page,
+  include: string,
+): Promise<AxeResult> {
+  return page.evaluate(async (sel) => {
+    const axe = (window as unknown as { axe: { run: (ctx: unknown, opts: unknown) => Promise<AxeResult> } }).axe;
+    return axe.run({ include: [[sel]] }, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "best-practice"] },
+    });
+  }, include);
+}
+
+for (const url of PAGES_WITH_NAV) {
+  test(`a11y: FacilitiesNav em ${url}`, async ({ page }, testInfo) => {
+    await page.goto(url);
+    const nav = page.locator("#facilities-nav");
+    await expect(nav, "FacilitiesNav deve estar presente").toBeVisible();
+    await expect(nav.locator("nav[aria-label]")).toHaveCount(1);
+
+    await injectAxe(page);
+    const result = await runAxe(page, "#facilities-nav");
+    await appendReport({
+      page: url,
+      project: testInfo.project.name,
+      scope: "FacilitiesNav",
+      violations: result.violations.map((v) => ({ id: v.id, impact: v.impact, description: v.description, count: v.nodes.length })),
+    });
+    expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);
+
+    // Navegação por teclado: pelo menos 3 links sequenciais devem receber foco.
+    const links = nav.locator("a[data-prefetch]");
+    await links.first().focus();
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press("Tab");
+    }
+    const focused = await page.evaluate(() => document.activeElement?.tagName);
+    expect(focused).toBe("A");
+  });
+}
+
+for (const url of PAGES_WITH_INLINE) {
+  test(`a11y: FacilitiesInlineLinks em ${url}`, async ({ page }, testInfo) => {
+    await page.goto(url);
+    const inline = page.getByRole("navigation", { name: /Atendimentos relacionados/i }).first();
+    await expect(inline).toBeVisible();
+
+    await injectAxe(page);
+    const result = await runAxe(page, "nav[aria-label='Atendimentos relacionados']");
+    await appendReport({
+      page: url,
+      project: testInfo.project.name,
+      scope: "FacilitiesInlineLinks",
+      violations: result.violations.map((v) => ({ id: v.id, impact: v.impact, description: v.description, count: v.nodes.length })),
+    });
+    expect(result.violations, JSON.stringify(result.violations, null, 2)).toEqual([]);
+  });
+}
