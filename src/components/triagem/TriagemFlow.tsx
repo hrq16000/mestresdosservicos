@@ -394,6 +394,7 @@ export const TriagemFlow = () => {
       )}
       <Card className="overflow-hidden border-border/60 shadow-xl shadow-primary/5">
         <CardContent className="p-5 sm:p-8">
+          <MediaRequiredNotice step="quiz" className="mb-5" />
           {step === "gate" && (
             <StepShell step={stepIndex} total={totalSteps} eyebrow="Diagnóstico Premium">
               <div className="space-y-5">
