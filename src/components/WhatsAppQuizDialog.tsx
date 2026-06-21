@@ -23,6 +23,7 @@ import { trackWhatsApp, trackQuizSubmit, trackQuizFastPath, trackQuizStepSkipped
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
+import MediaRequiredNotice from "./MediaRequiredNotice";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
 import { findCanonicalBairro } from "@/lib/bairroMatch";
