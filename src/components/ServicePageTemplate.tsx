@@ -1,6 +1,7 @@
 import { LucideIcon, Check, X, Star, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -8,6 +9,8 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import CategoryPricingBlock from "./CategoryPricingBlock";
+import FacilitiesNav from "./FacilitiesNav";
+import FacilitiesInlineLinks from "./FacilitiesInlineLinks";
 
 interface ServiceSchemaData {
   serviceName: string;
