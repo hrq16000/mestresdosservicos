@@ -1,0 +1,73 @@
+name: Facilities E2E + A11y
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    # Diariamente às 06:00 UTC (03:00 BRT)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  facilities:
+    name: test:e2e:facilities + report:a11y
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      - name: Build (necessário para vite preview)
+        run: bun run build
+
+      - name: Prepare reports dir
+        run: mkdir -p reports
+
+      - name: Vitest com cobertura (componentes alvo)
+        run: bunx vitest run --coverage --reporter=json --outputFile=reports/vitest.json || true
+
+      - name: E2E Facilities (prefetch + a11y)
+        run: bun run test:e2e:facilities
+
+      - name: Consolida relatório A11y + cobertura
+        if: always()
+        run: bun run report:a11y
+
+      - name: Publicar resumo no Job Summary
+        if: always()
+        run: |
+          if [ -f reports/a11y-coverage.md ]; then
+            cat reports/a11y-coverage.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload relatórios (md + json)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facilities-a11y-reports
+          path: |
+            reports/a11y-facilities.json
+            reports/a11y-coverage.md
+            reports/vitest.json
+            reports/README.md
+          retention-days: 30
+
+      - name: Upload Playwright report (screenshots/videos/trace)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-facilities
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
