@@ -98,6 +98,22 @@ const ServicePageTemplate = ({
   midSlot,
   extraSections,
 }: ServicePageTemplateProps) => {
+  const { pathname } = useLocation();
+  // Bairros/cidades-âncora para malha interna contextual em cada serviço.
+  const inlineLinks = [
+    { to: "/cidades-atendidas", label: "Todas as cidades" },
+    { to: "/bairros-atendidos", label: "Bairros atendidos" },
+    { to: "/curitiba", label: "Curitiba" },
+    { to: "/sao-jose-dos-pinhais", label: "São José dos Pinhais" },
+    { to: "/pinhais", label: "Pinhais" },
+    { to: "/colombo", label: "Colombo" },
+    { to: "/araucaria", label: "Araucária" },
+    { to: "/facilities", label: "Facilities (B2B)" },
+    { to: "/facilities/condominios", label: "Condomínios" },
+    { to: "/facilities/imobiliarias", label: "Imobiliárias" },
+    { to: "/garantias", label: "Garantias 1–30 anos" },
+  ].filter((l) => l.to !== pathname);
+
   const defaultBenefits = [
     "Profissionais qualificados",
     "Garantia no serviço",
