@@ -9,6 +9,7 @@ import { CheckCircle2, Phone, Clock, User, MessageCircle, Loader2 } from "lucide
 import { Link } from "react-router-dom";
 import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
 import { validateAttempt, markRateLimit, honeypotStyle } from "@/lib/antiSpam";
+import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 
 const phoneRe = /^[0-9()+\-.\s]{8,20}$/;
 
@@ -141,6 +142,7 @@ const LeadCaptureForm = ({
 
   return (
     <Card className={`p-5 md:p-6 ${className}`}>
+      <MediaRequiredNotice step="contato" className="mb-4" />
       <h3 className="font-display text-xl font-bold text-primary mb-1">{title}</h3>
       <p className="text-sm text-muted-foreground mb-4">{description}</p>
       {contextLines.length > 0 && (

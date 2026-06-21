@@ -23,6 +23,7 @@ import { trackWhatsApp, trackQuizSubmit, trackQuizFastPath, trackQuizStepSkipped
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
+import MediaRequiredNotice from "./MediaRequiredNotice";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
 import { findCanonicalBairro } from "@/lib/bairroMatch";
@@ -1167,6 +1168,7 @@ const WhatsAppQuizDialog = ({
           <DialogDescription>
             Responda 30 segundos para que o técnico já chegue com o contexto certo.
           </DialogDescription>
+          <MediaRequiredNotice step="quiz" className="mt-2" />
           <div className="mt-2 inline-flex items-center gap-1.5 self-start text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 rounded-full px-2.5 py-1">
             <CheckCircle2 className="h-3 w-3" />
             Orçamento via WhatsApp sem compromisso

@@ -20,6 +20,7 @@ import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 import { detectByGPSDetailed, detectByIP, setUserLocation, getUserLocation, getGeoPermissionState } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
 import { findCanonicalBairro } from "@/lib/bairroMatch";
+import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 import {
   getNeighborhoodHistory,
   getAddressLineHistory,
@@ -369,6 +370,7 @@ const OrcamentoQuiz = () => {
           </div>
 
           <Card className="max-w-2xl mx-auto p-5 md:p-7">
+            <MediaRequiredNotice step="orcamento" className="mb-5" />
             {step === 0 && (
               <section>
                 <h2 className="font-display text-xl font-bold mb-3">Que tipo de serviço você precisa?</h2>
