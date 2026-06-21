@@ -25,7 +25,9 @@
     "check:anchors": "node scripts/check-anchors.mjs",
     "gen:sitemap-bairros": "bunx tsx scripts/gen-sitemap-bairros.ts",
     "preview": "vite preview",
-    "check:content": "node scripts/check-content-consistency.mjs"
+    "check:content": "node scripts/check-content-consistency.mjs",
+    "check:health": "node scripts/health-check.mjs",
+    "postbuild": "node scripts/health-check.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
