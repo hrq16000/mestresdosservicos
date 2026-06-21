@@ -1,5 +1,7 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
+import { prefetchRoute } from "@/lib/routePrefetch";
 import {
   Zap,
   Droplet,
@@ -74,9 +76,34 @@ const FacilitiesNav = ({
   subtitle = "Navegue rapidamente entre nossos pilares, cidades e bairros — tudo conectado para você encontrar o atendimento certo em segundos.",
 }: Props) => {
   const items = FACILITIES.filter((f) => f.to !== currentPath);
+  const containerRef = useRef<HTMLElement | null>(null);
+
+  // Prefetch dos chunks das rotas visíveis (IntersectionObserver) — warmup leve
+  // que reduz o tempo até a próxima rota sem custo no carregamento inicial.
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined" || !containerRef.current) return;
+    const root = containerRef.current;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const path = (entry.target as HTMLElement).dataset.prefetch;
+          if (path) prefetchRoute(path);
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    root.querySelectorAll<HTMLElement>("[data-prefetch]").forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [items.length]);
 
   return (
-    <section className="py-12 bg-background border-t border-border/60" aria-labelledby="facilities-nav-title">
+    <section
+      ref={containerRef as unknown as React.RefObject<HTMLElement>}
+      className="py-12 bg-background border-t border-border/60"
+      aria-labelledby="facilities-nav-title"
+      id="facilities-nav"
+    >
       <div className="container">
         <header className="text-center max-w-2xl mx-auto mb-8">
           <h2 id="facilities-nav-title" className="font-display text-2xl md:text-3xl font-bold mb-2">
@@ -85,12 +112,17 @@ const FacilitiesNav = ({
           <p className="text-sm md:text-base text-foreground/70">{subtitle}</p>
         </header>
 
-        <nav aria-label="Mapa de serviços e atendimentos">
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <nav aria-label="Mapa de serviços, cidades e atendimentos">
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" role="list">
             {items.map(({ to, label, desc, Icon }) => (
               <li key={to}>
                 <Link
                   to={to}
+                  data-prefetch={to}
+                  onMouseEnter={() => prefetchRoute(to)}
+                  onFocus={() => prefetchRoute(to)}
+                  onTouchStart={() => prefetchRoute(to)}
+                  aria-label={`${label} — ${desc}`}
                   className="group flex h-full flex-col gap-1 rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className="flex items-center gap-2">

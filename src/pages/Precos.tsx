@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Check, Clock, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FacilitiesNav from "@/components/FacilitiesNav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceSection from "@/components/PriceSection";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
@@ -145,6 +146,7 @@ const Precos = () => {
 
           <PriceSection />
         </main>
+        <FacilitiesNav currentPath="/precos" />
         <Footer />
         <WhatsAppFloat />
       </div>

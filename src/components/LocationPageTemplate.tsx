@@ -1,5 +1,5 @@
 import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair, Star, ShieldCheck, Clock, BadgeCheck, ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import LocalBusinessSchema from "./LocalBusinessSchema";
+import FacilitiesNav from "./FacilitiesNav";
 import type { NicheKey } from "@/data/brandsByNiche";
 import { getCityProfile } from "@/data/cityProfiles";
 
@@ -26,6 +27,7 @@ const LocationPageTemplate = ({
   city,
   neighborhoods,
 }: LocationPageTemplateProps) => {
+  const { pathname } = useLocation();
   const citySlug = city
     .toLowerCase()
     .normalize("NFD")
@@ -477,6 +479,7 @@ const LocationPageTemplate = ({
           </div>
         </section>
       </main>
+      <FacilitiesNav currentPath={pathname} />
       <Footer />
       <WhatsAppFloat />
     </div>

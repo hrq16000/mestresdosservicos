@@ -1,6 +1,7 @@
 import { LucideIcon, Check, X, Star, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -8,6 +9,8 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import CategoryPricingBlock from "./CategoryPricingBlock";
+import FacilitiesNav from "./FacilitiesNav";
+import FacilitiesInlineLinks from "./FacilitiesInlineLinks";
 
 interface ServiceSchemaData {
   serviceName: string;
@@ -95,6 +98,22 @@ const ServicePageTemplate = ({
   midSlot,
   extraSections,
 }: ServicePageTemplateProps) => {
+  const { pathname } = useLocation();
+  // Bairros/cidades-âncora para malha interna contextual em cada serviço.
+  const inlineLinks = [
+    { to: "/cidades-atendidas", label: "Todas as cidades" },
+    { to: "/bairros-atendidos", label: "Bairros atendidos" },
+    { to: "/curitiba", label: "Curitiba" },
+    { to: "/sao-jose-dos-pinhais", label: "São José dos Pinhais" },
+    { to: "/pinhais", label: "Pinhais" },
+    { to: "/colombo", label: "Colombo" },
+    { to: "/araucaria", label: "Araucária" },
+    { to: "/facilities", label: "Facilities (B2B)" },
+    { to: "/facilities/condominios", label: "Condomínios" },
+    { to: "/facilities/imobiliarias", label: "Imobiliárias" },
+    { to: "/garantias", label: "Garantias 1–30 anos" },
+  ].filter((l) => l.to !== pathname);
+
   const defaultBenefits = [
     "Profissionais qualificados",
     "Garantia no serviço",
@@ -512,6 +531,18 @@ const ServicePageTemplate = ({
 
           {extraSections}
 
+          {/* Malha interna contextual: bairros, cidades e hubs B2B (Facilities). */}
+          {inlineLinks.length > 0 && (
+            <section className="py-8 bg-background">
+              <div className="container max-w-4xl">
+                <FacilitiesInlineLinks
+                  title={`${title} também em bairros, cidades e Facilities`}
+                  links={inlineLinks}
+                />
+              </div>
+            </section>
+          )}
+
           {/* Related Links */}
           {relatedLinks && relatedLinks.length > 0 && (
             <section className="py-16 bg-background">
@@ -560,6 +591,7 @@ const ServicePageTemplate = ({
             </div>
           </section>
         </main>
+        <FacilitiesNav currentPath={pathname} />
         <Footer />
         <WhatsAppFloat />
       </div>

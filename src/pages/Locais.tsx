@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Footer from "@/components/Footer";
+import FacilitiesNav from "@/components/FacilitiesNav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import LocationCard from "@/components/LocationCard";
 import { MapPin, MessageCircle } from "lucide-react";
@@ -94,6 +95,7 @@ const Locais = () => {
             </div>
           </section>
         </main>
+        <FacilitiesNav currentPath="/locais" />
         <Footer />
         <WhatsAppFloat />
       </div>
