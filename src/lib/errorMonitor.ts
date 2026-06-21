@@ -24,11 +24,76 @@ export interface FrontendErrorRecord {
   url: string;
   userAgent?: string;
   timestamp: string;
+  release?: string;
+  route?: string;
+  userId?: string | null;
+  userEmail?: string | null;
+  device?: {
+    platform?: string;
+    viewport?: string;
+    dpr?: number;
+    online?: boolean;
+    connection?: string;
+  };
+  prefs?: {
+    lang?: string;
+    timezone?: string;
+    reducedMotion?: boolean;
+    colorScheme?: "light" | "dark";
+  };
 }
 
 const STORAGE_KEY = "mds:frontend-errors";
 const MAX_RECORDS = 25;
 let notified = false;
+let cachedUser: { id: string; email: string | null } | null = null;
+
+const RELEASE =
+  (typeof import.meta !== "undefined" &&
+    (import.meta as unknown as { env?: Record<string, string> }).env
+      ?.VITE_APP_RELEASE) ||
+  "dev";
+
+const CRITICAL_TYPES: FrontendErrorType[] = ["render", "blank-screen", "chunk-load"];
+
+function collectDevice(): FrontendErrorRecord["device"] {
+  if (typeof window === "undefined") return undefined;
+  const nav = navigator as Navigator & {
+    connection?: { effectiveType?: string };
+  };
+  return {
+    platform: nav.platform,
+    viewport: `${window.innerWidth}x${window.innerHeight}`,
+    dpr: window.devicePixelRatio,
+    online: nav.onLine,
+    connection: nav.connection?.effectiveType,
+  };
+}
+
+function collectPrefs(): FrontendErrorRecord["prefs"] {
+  if (typeof window === "undefined") return undefined;
+  return {
+    lang: navigator.language,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    reducedMotion: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+    colorScheme: window.matchMedia?.("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light",
+  };
+}
+
+async function refreshCachedUser() {
+  try {
+    const { data } = await supabase.auth.getUser();
+    if (data?.user) {
+      cachedUser = { id: data.user.id, email: data.user.email ?? null };
+    } else {
+      cachedUser = null;
+    }
+  } catch {
+    /* noop */
+  }
+}
 
 function readRecords(): FrontendErrorRecord[] {
   if (typeof window === "undefined") return [];
@@ -83,6 +148,16 @@ export function logFrontendError(
     stack: partial.stack?.slice(0, 4000),
     componentStack: partial.componentStack?.slice(0, 4000),
     url: partial.url,
+    release: partial.release ?? RELEASE,
+    route:
+      partial.route ??
+      (typeof window !== "undefined"
+        ? window.location.pathname + window.location.search
+        : ""),
+    userId: partial.userId ?? cachedUser?.id ?? null,
+    userEmail: partial.userEmail ?? cachedUser?.email ?? null,
+    device: partial.device ?? collectDevice(),
+    prefs: partial.prefs ?? collectPrefs(),
   };
 
   // Console
@@ -94,15 +169,39 @@ export function logFrontendError(
   records.push(record);
   writeRecords(records);
 
+  // Sentry shim — se houver SDK carregado no window, encaminha. Mantém código
+  // pronto para plugar @sentry/react no futuro sem refator.
+  try {
+    const w = window as unknown as {
+      Sentry?: {
+        captureException?: (e: unknown, ctx?: unknown) => void;
+        captureMessage?: (m: string, ctx?: unknown) => void;
+      };
+    };
+    if (w.Sentry?.captureMessage) {
+      w.Sentry.captureMessage(`[${record.type}] ${record.message}`, {
+        level: CRITICAL_TYPES.includes(record.type) ? "error" : "warning",
+        tags: { release: record.release, route: record.route },
+        extra: record,
+      });
+    }
+  } catch {
+    /* noop */
+  }
+
   // Best-effort backend (não bloqueia / não estoura erros)
   void sendToBackend(record);
 }
 
 async function sendToBackend(record: FrontendErrorRecord) {
   try {
+    const critical = CRITICAL_TYPES.includes(record.type);
     await supabase.functions.invoke("notify-admin", {
       body: {
+        type: "frontend_error",
         kind: "frontend_error",
+        alertEmail: critical,
+        alertWhatsApp: critical,
         record,
       },
     });
@@ -118,6 +217,12 @@ export function initErrorMonitor() {
   if (typeof window === "undefined") return;
   if ((window as unknown as { __mdsErrorMonitor?: boolean }).__mdsErrorMonitor) return;
   (window as unknown as { __mdsErrorMonitor?: boolean }).__mdsErrorMonitor = true;
+
+  // Captura usuário corrente (best-effort) e reativa em mudanças de auth
+  void refreshCachedUser();
+  supabase.auth.onAuthStateChange(() => {
+    void refreshCachedUser();
+  });
 
   window.addEventListener("error", (event) => {
     const message = event.message || "window error";
