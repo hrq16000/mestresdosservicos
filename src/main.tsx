@@ -2,6 +2,10 @@ import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 import { initWebVitals } from "./lib/webVitals";
+import { initErrorMonitor } from "./lib/errorMonitor";
+
+// Monitoramento global de erros (window/promise/blank-screen) antes do render
+initErrorMonitor();
 
 createRoot(document.getElementById("root")!).render(<App />);
 
