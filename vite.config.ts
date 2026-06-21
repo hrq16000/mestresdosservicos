@@ -4,6 +4,12 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { seoPrerender } from "./vite-plugin-seo-prerender";
 
+const buildRelease =
+  process.env.LOVABLE_BUILD_SHA ||
+  process.env.VERCEL_GIT_COMMIT_SHA ||
+  process.env.GITHUB_SHA ||
+  new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
+
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
   server: {
@@ -19,6 +25,9 @@ export default defineConfig(({ mode }) => ({
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+  },
+  define: {
+    "import.meta.env.VITE_APP_RELEASE": JSON.stringify(buildRelease),
   },
   build: {
     // Evita separar React/Radix em chunks manuais: essa divisão gerava ciclo ESM
