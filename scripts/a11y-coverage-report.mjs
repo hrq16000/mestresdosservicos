@@ -29,17 +29,31 @@ async function readJsonSafe(file) {
 
 function summarizeA11y(entries) {
   if (!entries?.length) return "_Nenhum relatório de a11y encontrado. Rode `bunx playwright test e2e/facilities-a11y.spec.ts` primeiro._";
-  const byPage = new Map();
+  const totals = { critical: 0, serious: 0, moderate: 0, minor: 0, unknown: 0 };
   for (const e of entries) {
-    const key = `${e.scope} — ${e.page} (${e.project})`;
-    byPage.set(key, e.violations || []);
+    for (const v of e.violations || []) {
+      const k = (v.impact || "unknown");
+      totals[k] = (totals[k] || 0) + 1;
+    }
   }
-  const lines = ["| Página | Escopo | Projeto | Violações | Top regras |", "|---|---|---|---:|---|"];
+  const summary = [
+    "### Resumo por severidade",
+    "",
+    "| Critical | Serious | Moderate | Minor | Unknown |",
+    "|---:|---:|---:|---:|---:|",
+    `| ${totals.critical} | ${totals.serious} | ${totals.moderate} | ${totals.minor} | ${totals.unknown} |`,
+    "",
+    totals.critical > 0
+      ? "> ⛔ Existem violações **critical** — o build E2E falhou. Corrija antes do merge."
+      : "> ✅ Nenhuma violação **critical**. Severidades menores são informativas e não quebram o build.",
+    "",
+  ].join("\n");
+  const lines = ["### Detalhes por página", "", "| Página | Escopo | Projeto | Violações | Top regras |", "|---|---|---|---:|---|"];
   for (const e of entries) {
     const top = (e.violations || []).slice(0, 3).map((v) => `\`${v.id}\` (${v.impact || "?"} ×${v.count})`).join(", ") || "—";
     lines.push(`| ${e.page} | ${e.scope} | ${e.project} | ${(e.violations || []).length} | ${top} |`);
   }
-  return lines.join("\n");
+  return summary + "\n" + lines.join("\n");
 }
 
 function summarizeCoverage(vitest) {
