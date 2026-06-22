@@ -182,6 +182,13 @@ const Hidraulica = () => {
         icon={Droplets}
         services={services}
         relatedLinks={relatedLinks}
+        longIntro={rich.longIntro}
+        howToSteps={rich.howToSteps}
+        included={rich.included}
+        notIncluded={rich.notIncluded}
+        priceTable={rich.priceTable}
+        faqs={rich.faqs}
+        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Encanador / Hidráulica",
           serviceDescription: "Serviços de hidráulica em Curitiba e região. Vazamentos, instalação de louças, chuveiros, torneiras.",
@@ -190,6 +197,13 @@ const Hidraulica = () => {
         }}
         extraSections={
           <>
+            <LocalBusinessSchema
+              name="Mestre dos Serviços — Hidráulica"
+              description="Encanador 24h em Curitiba e RM. Vazamentos, desentupimento, aquecedores e troca de louças."
+              city="Curitiba"
+              url="https://mestredosservicos.com.br/hidraulica"
+              service="Hidráulica e Encanador"
+            />
             {hidraulicaBairroSection}
             <CasesRelacionadosBlock service="/hidraulica" />
           </>
