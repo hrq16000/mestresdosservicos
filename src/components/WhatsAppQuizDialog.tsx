@@ -448,6 +448,9 @@ const WhatsAppQuizDialog = ({
     (!!inferredNeighborhood || !!inferredSubService);
 
   const [step, setStep] = useState(1);
+  // Etapa 0: card explicando que o orçamento WhatsApp já é o agendamento.
+  // Mostrado uma vez por abertura — voltar leva de volta a esta tela.
+  const [introSeen, setIntroSeen] = useState(false);
   const [service, setService] = useState(inferredService || "");
   const [problem, setProblem] = useState("");
   const [subService, setSubService] = useState<string>("");
