@@ -58,7 +58,7 @@ jobs:
         run: bun run build
 
       - name: Prepare reports dir
-        run: mkdir -p reports
+        run: mkdir -p reports playwright-artifacts
 
       - name: Vitest com cobertura (componentes alvo)
         run: bunx vitest run --coverage --reporter=json --outputFile=reports/vitest.json || true
@@ -66,7 +66,46 @@ jobs:
       - name: E2E Facilities (prefetch + a11y) — shard ${{ matrix.shard }}
         env:
           PLAYWRIGHT_HTML_REPORT: playwright-report
-        run: bunx playwright test e2e/facilities-prefetch.spec.ts e2e/facilities-a11y.spec.ts --reporter=html,list --shard=${{ matrix.shard }}
+          PLAYWRIGHT_JSON_OUTPUT_NAME: reports/playwright-shard.json
+        run: |
+          START_TS=$(date +%s)
+          set +e
+          bunx playwright test e2e/facilities-prefetch.spec.ts e2e/facilities-a11y.spec.ts \
+            --reporter=html,list,json --shard=${{ matrix.shard }}
+          PW_EXIT=$?
+          set -e
+          END_TS=$(date +%s)
+          DURATION=$((END_TS - START_TS))
+          # Conta passes/falhas a partir do JSON do Playwright (fallback se ausente)
+          PASSED=0; FAILED=0; FLAKY=0; SKIPPED=0
+          if [ -f reports/playwright-shard.json ]; then
+            PASSED=$(jq '[.. | objects | select(.status=="passed" or .status=="expected")] | length' reports/playwright-shard.json 2>/dev/null || echo 0)
+            FAILED=$(jq '[.. | objects | select(.status=="failed" or .status=="unexpected" or .status=="timedOut")] | length' reports/playwright-shard.json 2>/dev/null || echo 0)
+            FLAKY=$(jq  '[.. | objects | select(.status=="flaky")] | length' reports/playwright-shard.json 2>/dev/null || echo 0)
+            SKIPPED=$(jq '[.. | objects | select(.status=="skipped")] | length' reports/playwright-shard.json 2>/dev/null || echo 0)
+          fi
+          STATUS="success"; [ "$PW_EXIT" != "0" ] && STATUS="failure"
+          SHARD_ID="${{ matrix.shard }}"
+          SHARD_SLUG=$(echo "$SHARD_ID" | tr '/' '-')
+          cat > reports/shard-summary.json <<EOF
+          {
+            "shard": "$SHARD_ID",
+            "shard_slug": "$SHARD_SLUG",
+            "node": "${{ matrix.node }}",
+            "browser": "${{ matrix.browser }}",
+            "status": "$STATUS",
+            "exit_code": $PW_EXIT,
+            "duration_seconds": $DURATION,
+            "passed": $PASSED,
+            "failed": $FAILED,
+            "flaky": $FLAKY,
+            "skipped": $SKIPPED,
+            "run_id": "${{ github.run_id }}",
+            "run_attempt": "${{ github.run_attempt }}",
+            "html_report_artifact": "playwright-html-report__node${{ matrix.node }}-${{ matrix.browser }}-shard${{ strategy.job-index }}__${{ env.ARTIFACT_TAG }}"
+          }
+          EOF
+          exit $PW_EXIT
 
       - name: Consolida relatório A11y + cobertura
         if: always()
@@ -90,6 +129,16 @@ jobs:
             reports/a11y-coverage.md
             reports/vitest.json
             reports/README.md
+            reports/playwright-shard.json
+          retention-days: 60
+          if-no-files-found: warn
+
+      - name: Upload shard summary (agregação no pr-comment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facilities-shard-summary__node${{ matrix.node }}-${{ matrix.browser }}-shard${{ strategy.job-index }}__${{ env.ARTIFACT_TAG }}
+          path: reports/shard-summary.json
           retention-days: 60
           if-no-files-found: warn
 
@@ -123,11 +172,19 @@ jobs:
       issues: write
     steps:
       - name: Baixar relatórios consolidados
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           pattern: facilities-a11y-reports__*
           path: downloaded-reports
           merge-multiple: true
+
+      - name: Baixar summaries por shard
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: facilities-shard-summary__*
+          path: shard-summaries
 
       - name: Montar corpo do comentário
         id: body
@@ -135,13 +192,43 @@ jobs:
           STATUS="${{ needs.facilities.result }}"
           ICON="✅"
           if [ "$STATUS" != "success" ]; then ICON="⛔"; fi
+          ARTIFACTS_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}#artifacts"
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           {
             echo "## $ICON Facilities E2E + A11y — \`$STATUS\`"
             echo ""
-            echo "- Run: [#${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo "- Run: [#${{ github.run_id }}]($RUN_URL)"
             echo "- Commit: \`${{ github.event.pull_request.head.sha }}\`"
-            echo "- Artefatos: \`facilities-a11y-reports__*\`, \`playwright-html-report__*\`, \`playwright-traces__*\`"
+            echo "- 📦 [Baixar artefatos do run]($ARTIFACTS_URL) — \`facilities-a11y-reports__*\`, \`playwright-html-report__*\`, \`playwright-traces__*\`"
             echo ""
+            # ---------- Resumo por shard ----------
+            echo "### 🧩 Resumo por shard"
+            if compgen -G "shard-summaries/*/shard-summary.json" > /dev/null; then
+              echo ""
+              echo "| Shard | Node | Browser | Status | ✅ | ❌ | ⚠️ flaky | ⏭ skip | ⏱ duração | HTML report |"
+              echo "|---|---|---|---|---:|---:|---:|---:|---:|---|"
+              for f in shard-summaries/*/shard-summary.json; do
+                SH=$(jq -r '.shard' "$f")
+                ND=$(jq -r '.node' "$f")
+                BR=$(jq -r '.browser' "$f")
+                ST=$(jq -r '.status' "$f")
+                PA=$(jq -r '.passed' "$f")
+                FA=$(jq -r '.failed' "$f")
+                FL=$(jq -r '.flaky' "$f")
+                SK=$(jq -r '.skipped' "$f")
+                DU=$(jq -r '.duration_seconds' "$f")
+                HR=$(jq -r '.html_report_artifact' "$f")
+                EMOJI="✅"; [ "$ST" != "success" ] && EMOJI="❌"
+                echo "| \`$SH\` | $ND | $BR | $EMOJI $ST | $PA | $FA | $FL | $SK | ${DU}s | [$HR]($ARTIFACTS_URL) |"
+              done
+              echo ""
+              echo "> Abra a página de artefatos do run e baixe o \`playwright-html-report__*\` do shard com falha para inspecionar visualmente (trace, screenshots, vídeos)."
+            else
+              echo ""
+              echo "_Nenhum \`shard-summary.json\` encontrado — provável falha antes da execução dos testes. Veja [logs do run]($RUN_URL)._"
+            fi
+            echo ""
+            # ---------- Cobertura A11y ----------
             if [ -f downloaded-reports/a11y-coverage.md ]; then
               echo "<details><summary>📊 Resumo do <code>a11y-coverage.md</code></summary>"
               echo ""
@@ -149,12 +236,17 @@ jobs:
               echo ""
               echo "</details>"
             else
-              echo "_Sem \`a11y-coverage.md\` disponível neste run._"
+              echo "> ⚠️ **\`reports/a11y-coverage.md\` não foi gerado** (upload parcial ou falha antes do \`report:a11y\`)."
+              echo "> Verifique os [logs do run]($RUN_URL) e o artefato \`facilities-a11y-reports__*\` se disponível."
+              echo "> _Este comentário continua publicado mesmo sem o relatório consolidado, para não bloquear o PR._"
             fi
           } > comment.md
           echo "path=comment.md" >> "$GITHUB_OUTPUT"
+        # Garante que o pr-comment NUNCA quebra o workflow por causa de upload parcial.
+        continue-on-error: true
 
       - name: Publicar/atualizar comentário no PR
+        if: always()
         uses: marocchino/sticky-pull-request-comment@v2
         with:
           header: facilities-e2e-a11y
