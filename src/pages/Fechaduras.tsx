@@ -2,6 +2,8 @@ import { Helmet } from "react-helmet-async";
 import { Lock } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import { pillarContent } from "@/data/pillarServices";
+import NeighborhoodWhatsAppCTA from "@/components/NeighborhoodWhatsAppCTA";
+import ServiceTestimonials, { type ServiceReview } from "@/components/ServiceTestimonials";
 
 const Fechaduras = () => {
   const services = [
@@ -29,6 +31,72 @@ const Fechaduras = () => {
   ];
 
   const rich = pillarContent["fechaduras"];
+
+  const bairros = [
+    "Centro",
+    "Batel",
+    "Água Verde",
+    "Portão",
+    "Santa Felicidade",
+    "Boa Vista",
+    "Cajuru",
+    "Boqueirão",
+    "Xaxim",
+    "Pinheirinho",
+    "Bacacheri",
+    "Bigorrilho",
+  ];
+
+  const reviews: ServiceReview[] = [
+    {
+      author: "Mariana R.",
+      neighborhood: "Batel",
+      city: "Curitiba",
+      rating: 5,
+      date: "2026-04-12",
+      text: "Fiquei trancada para fora à noite. Em 25 minutos o chaveiro chegou e abriu a porta sem nenhum dano. Atendimento educado e preço justo.",
+    },
+    {
+      author: "Eduardo L.",
+      neighborhood: "São José dos Pinhais",
+      city: "São José dos Pinhais",
+      rating: 5,
+      date: "2026-03-28",
+      text: "Troquei a fechadura comum por uma digital biométrica Yale. Configuraram o app, ensinaram a família toda. Recomendo demais.",
+    },
+    {
+      author: "Síndico — Edifício Solar",
+      neighborhood: "Cabral",
+      city: "Curitiba",
+      rating: 5,
+      date: "2026-02-14",
+      text: "Atenderam emergência de portaria às 23h. Troca de segredo no mesmo dia e relatório por escrito para a assembleia. Profissionalismo total.",
+    },
+    {
+      author: "Patrícia S.",
+      neighborhood: "Pinhais",
+      city: "Pinhais",
+      rating: 5,
+      date: "2026-01-30",
+      text: "Fechadura tetra emperrada. Resolveram sem precisar trocar, só com manutenção e segredo novo. Honestidade no orçamento.",
+    },
+    {
+      author: "Rafael M.",
+      neighborhood: "Boqueirão",
+      city: "Curitiba",
+      rating: 4,
+      date: "2026-05-05",
+      text: "Instalação de fechadura elétrica no portão. Chegou no horário, instalação caprichada e teste com controle.",
+    },
+    {
+      author: "Juliana T.",
+      neighborhood: "Centro",
+      city: "Curitiba",
+      rating: 5,
+      date: "2026-05-18",
+      text: "Perdi as chaves do escritório. Em menos de 30 minutos abriram a porta e já fizeram cópia tetra. Salvaram meu dia.",
+    },
+  ];
 
   return (
     <>
@@ -61,6 +129,21 @@ const Fechaduras = () => {
         priceTable={rich.priceTable}
         faqs={rich.faqs}
         aggregateRating={rich.aggregateRating}
+        extraSections={
+          <>
+            <NeighborhoodWhatsAppCTA
+              service="Chaveiro e Fechaduras"
+              city="Curitiba"
+              neighborhoods={bairros}
+              subtitle="Plantão 24h com tempo médio de até 30 minutos para abertura sem dano. Toque no seu bairro e fale com o chaveiro responsável."
+            />
+            <ServiceTestimonials
+              service="Chaveiro e Fechaduras"
+              reviews={reviews}
+              pageUrl="https://www.mestredosservicos.com.br/fechaduras"
+            />
+          </>
+        }
         schemaData={{
           serviceName: "Chaveiro e Fechaduras",
           serviceDescription:
