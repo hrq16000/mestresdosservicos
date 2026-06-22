@@ -3,6 +3,14 @@ import { logFrontendError } from "@/lib/errorMonitor";
 
 interface Props {
   children: ReactNode;
+  /**
+   * Fallback opcional. Quando informado, substitui a UI padrão de "Ops!"
+   * — útil para boundaries internos (ex.: TooltipProvider) onde queremos
+   * degradar silenciosamente sem quebrar o restante da página.
+   */
+  fallback?: ReactNode | ((error: Error) => ReactNode);
+  /** Rótulo opcional para identificar o boundary no log. */
+  boundary?: string;
 }
 interface State {
   hasError: boolean;
@@ -24,7 +32,7 @@ export class ErrorBoundary extends Component<Props, State> {
   componentDidCatch(error: Error, info: ErrorInfo) {
     logFrontendError({
       type: "render",
-      message: error.message,
+      message: `${this.props.boundary ? `[${this.props.boundary}] ` : ""}${error.message}`,
       stack: error.stack,
       componentStack: info.componentStack ?? undefined,
       url: typeof window !== "undefined" ? window.location.href : "",
@@ -41,6 +49,11 @@ export class ErrorBoundary extends Component<Props, State> {
 
   render() {
     if (!this.state.hasError) return this.props.children;
+    if (this.props.fallback !== undefined) {
+      return typeof this.props.fallback === "function"
+        ? (this.props.fallback as (e: Error) => ReactNode)(this.state.error ?? new Error("render error"))
+        : this.props.fallback;
+    }
     return (
       <div
         role="alert"
