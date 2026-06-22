@@ -2245,10 +2245,26 @@ const WhatsAppQuizDialog = ({
             </Button>
           ) : (
             <>
-          {step > 1 && (
+          {(step > 1 || (step === 2 && step2Sub > 0)) && (
             <Button
               variant="outline"
-              onClick={() => setStep(isFastPath && step === 3 ? 1 : step - 1)}
+              onClick={() => {
+                if (step === 2 && step2Sub > 0) {
+                  setStep2Sub(step2Sub - 1);
+                  return;
+                }
+                if (isFastPath && step === 3) {
+                  setStep(1);
+                  return;
+                }
+                if (step === 3) {
+                  // voltar de step3 cai na última microetapa da step2
+                  setStep(2);
+                  setStep2Sub(2);
+                  return;
+                }
+                setStep(step - 1);
+              }}
               className="gap-2"
             >
               <ArrowLeft className="h-4 w-4" /> Voltar
