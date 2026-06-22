@@ -462,6 +462,9 @@ const WhatsAppQuizDialog = ({
     (!!inferredNeighborhood || !!inferredSubService);
 
   const [step, setStep] = useState(1);
+  // Microetapas dentro de cada macroetapa para o padrão "1 pergunta por tela".
+  // step2Sub: 0 = urgência, 1 = tipo de imóvel + cidade/bairro, 2 = endereço + complemento + fotos.
+  const [step2Sub, setStep2Sub] = useState(0);
   // Etapa 0: card explicando que o orçamento WhatsApp já é o agendamento.
   // Mostrado uma vez por abertura — voltar leva de volta a esta tela.
   const [introSeen, setIntroSeen] = useState(false);
@@ -860,13 +863,26 @@ const WhatsAppQuizDialog = ({
         return;
       }
     } else if (step === 2) {
-      if (focusFirstInvalid(["urgency", "propertyType", "city", "neighborhood"])) return;
+      // Microetapas: 0 urgência → 1 imóvel+cidade+bairro → 2 endereço+fotos → step 3
+      if (step2Sub === 0) {
+        if (focusFirstInvalid(["urgency"])) return;
+        setStep2Sub(1);
+        return;
+      }
+      if (step2Sub === 1) {
+        if (focusFirstInvalid(["propertyType", "city", "neighborhood"])) return;
+        setStep2Sub(2);
+        return;
+      }
+      // step2Sub === 2: endereço/fotos são opcionais — segue para step 3
+      setStep2Sub(0);
     }
     setStep(step + 1);
   };
 
   const reset = () => {
     setStep(1);
+    setStep2Sub(0);
     setIntroSeen(false);
     setService(defaultService || "");
     setProblem("");
@@ -1182,7 +1198,7 @@ const WhatsAppQuizDialog = ({
         <DialogHeader className="space-y-1">
           <DialogTitle className="font-display text-lg">
             {introSeen ? (
-              <>Atendimento via WhatsApp — {stepIndex}/{TOTAL_STEPS}</>
+              <>Atendimento via WhatsApp — {stepIndex}{step === 2 ? `.${step2Sub + 1}` : ""}/{TOTAL_STEPS}</>
             ) : (
               <>Como funciona o atendimento</>
             )}
@@ -1502,6 +1518,7 @@ const WhatsAppQuizDialog = ({
 
         {step === 2 && (
           <div className="space-y-2.5">
+            {step2Sub === 0 && (
             <div ref={refs.urgency}>
               <Label className="mb-1.5 block text-xs">Qual a urgência?</Label>
               <RadioGroup value={urgency} onValueChange={setUrgency} className={fieldClass("urgency", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
@@ -1516,6 +1533,9 @@ const WhatsAppQuizDialog = ({
                 <p className="text-[11px] text-red-600 mt-1">Selecione a urgência.</p>
               )}
             </div>
+            )}
+            {step2Sub === 1 && (
+            <>
             <div ref={refs.propertyType}>
               <Label className="mb-1.5 block text-xs">Tipo de imóvel</Label>
               <RadioGroup value={propertyType} onValueChange={setPropertyType} className={fieldClass("propertyType", "flex flex-wrap gap-1.5 rounded-lg p-0.5")}>
@@ -1632,6 +1652,10 @@ const WhatsAppQuizDialog = ({
                 )}
               </div>
             </div>
+            </>
+            )}
+            {step2Sub === 2 && (
+            <>
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
                 <Label htmlFor="endereco" className="text-xs">Endereço (rua, número)</Label>
@@ -2037,6 +2061,8 @@ const WhatsAppQuizDialog = ({
                 </div>
               )}
             </div>
+            </>
+            )}
           </div>
         )}
 
@@ -2219,10 +2245,26 @@ const WhatsAppQuizDialog = ({
             </Button>
           ) : (
             <>
-          {step > 1 && (
+          {(step > 1 || (step === 2 && step2Sub > 0)) && (
             <Button
               variant="outline"
-              onClick={() => setStep(isFastPath && step === 3 ? 1 : step - 1)}
+              onClick={() => {
+                if (step === 2 && step2Sub > 0) {
+                  setStep2Sub(step2Sub - 1);
+                  return;
+                }
+                if (isFastPath && step === 3) {
+                  setStep(1);
+                  return;
+                }
+                if (step === 3) {
+                  // voltar de step3 cai na última microetapa da step2
+                  setStep(2);
+                  setStep2Sub(2);
+                  return;
+                }
+                setStep(step - 1);
+              }}
               className="gap-2"
             >
               <ArrowLeft className="h-4 w-4" /> Voltar
