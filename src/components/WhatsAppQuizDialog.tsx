@@ -1652,6 +1652,10 @@ const WhatsAppQuizDialog = ({
                 )}
               </div>
             </div>
+            </>
+            )}
+            {step2Sub === 2 && (
+            <>
             <div>
               <div className="flex items-center justify-between gap-2 mb-1">
                 <Label htmlFor="endereco" className="text-xs">Endereço (rua, número)</Label>
