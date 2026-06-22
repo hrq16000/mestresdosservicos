@@ -6,15 +6,15 @@
 export const INFORMATICA_PACKAGES = [
   {
     id: "orcamento-wpp",
-    label: "Orçamento via WhatsApp sem compromisso",
+    label: "Orçamento + agendamento pelo WhatsApp (grátis)",
     body:
-      "Atendimento direto com o técnico pelo WhatsApp. Você descreve o que precisa, recebe o orçamento e só fecha se concordar — confiabilidade e clareza, sem pressão.",
+      "Atendimento direto com o técnico pelo WhatsApp: você descreve o que precisa com fotos/vídeo, recebe a faixa de preço e já combina dia e horário no mesmo chat. O orçamento é 100% gratuito e sem compromisso — só fecha se concordar.",
   },
   {
     id: "avulso",
-    label: "Avulso — R$ 100,00 a cada 30 minutos",
+    label: "Avulso — a partir de R$ 99,99 (até 30 minutos)",
     body:
-      "Atendimento avulso: visita técnica com cobrança a cada 30 minutos a partir de R$ 100,00. Você só paga o tempo realmente trabalhado.",
+      "Atendimento avulso: visita técnica a partir de R$ 99,99 por até 30 minutos. Tempo adicional cobrado proporcionalmente. Ideal para tarefas pontuais (instalação de programa, configuração rápida, ajuste de rede).",
   },
   {
     id: "pack2h",

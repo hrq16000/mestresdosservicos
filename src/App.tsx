@@ -77,6 +77,7 @@ const MaridoDeAluguel = lazy(() => import("./pages/MaridoDeAluguel"));
 const Informatica = lazy(() => import("./pages/Informatica"));
 const CFTV = lazy(() => import("./pages/CFTV"));
 const Fechaduras = lazy(() => import("./pages/Fechaduras"));
+const Guincho = lazy(() => import("./pages/Guincho"));
 const ArCondicionado = lazy(() => import("./pages/ArCondicionado"));
 const Drywall = lazy(() => import("./pages/Drywall"));
 const AlarmesPilar = lazy(() => import("./pages/AlarmesPilar"));
@@ -378,6 +379,8 @@ const App = () => (
             <Route path="/informatica" element={<Informatica />} />
             <Route path="/cftv" element={<CFTV />} />
             <Route path="/fechaduras" element={<Fechaduras />} />
+            <Route path="/chaveiro" element={<Navigate to="/fechaduras" replace />} />
+            <Route path="/guincho" element={<Guincho />} />
             <Route path="/ar-condicionado" element={<ArCondicionado />} />
             <Route path="/drywall" element={<Drywall />} />
             <Route path="/alarmes-pilar" element={<AlarmesPilar />} />

@@ -448,6 +448,9 @@ const WhatsAppQuizDialog = ({
     (!!inferredNeighborhood || !!inferredSubService);
 
   const [step, setStep] = useState(1);
+  // Etapa 0: card explicando que o orçamento WhatsApp já é o agendamento.
+  // Mostrado uma vez por abertura — voltar leva de volta a esta tela.
+  const [introSeen, setIntroSeen] = useState(false);
   const [service, setService] = useState(inferredService || "");
   const [problem, setProblem] = useState("");
   const [subService, setSubService] = useState<string>("");
@@ -850,6 +853,7 @@ const WhatsAppQuizDialog = ({
 
   const reset = () => {
     setStep(1);
+    setIntroSeen(false);
     setService(defaultService || "");
     setProblem("");
     setUrgency("");
@@ -1160,19 +1164,27 @@ const WhatsAppQuizDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="font-display text-xl">
-            Atendimento via WhatsApp — Etapa {stepIndex} de {TOTAL_STEPS}
+      <DialogContent className="max-w-lg max-h-[90vh] grid grid-rows-[auto_1fr_auto] gap-2 overflow-hidden">
+        <DialogHeader className="space-y-1">
+          <DialogTitle className="font-display text-lg">
+            {introSeen ? (
+              <>Atendimento via WhatsApp — {stepIndex}/{TOTAL_STEPS}</>
+            ) : (
+              <>Como funciona o atendimento</>
+            )}
           </DialogTitle>
-          <DialogDescription>
-            Responda 30 segundos para que o técnico já chegue com o contexto certo.
+          <DialogDescription className="text-xs">
+            {introSeen
+              ? "Responda 30s para o técnico já chegar com o contexto certo."
+              : "Leia em 10 segundos antes de começar."}
           </DialogDescription>
-          <MediaRequiredNotice step="quiz" className="mt-2" />
-          <div className="mt-2 inline-flex items-center gap-1.5 self-start text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 rounded-full px-2.5 py-1">
-            <CheckCircle2 className="h-3 w-3" />
-            Orçamento via WhatsApp sem compromisso
-          </div>
+          {introSeen && <MediaRequiredNotice step="quiz" className="mt-1" />}
+          {introSeen && (
+            <div className="mt-1 inline-flex items-center gap-1.5 self-start text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 rounded-full px-2.5 py-1">
+              <CheckCircle2 className="h-3 w-3" />
+              Orçamento via WhatsApp = já é seu agendamento
+            </div>
+          )}
           {step === 1 && (inferredService || inferredCity || inferredNeighborhood) && (
             <div className="mt-2 flex items-start gap-2 text-xs bg-secondary/15 border border-secondary/30 rounded-lg p-2">
               <CheckCircle2 className="h-3.5 w-3.5 text-secondary shrink-0 mt-0.5" />
@@ -1185,19 +1197,47 @@ const WhatsAppQuizDialog = ({
               </span>
             </div>
           )}
-          <div className="mt-2">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
-              <span>Progresso</span>
-              <span className="font-semibold">{progressPct}%</span>
+          {introSeen && (
+            <div className="mt-1">
+              <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
+                <div
+                  className="h-full bg-primary transition-all duration-300"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
             </div>
-            <div className="h-2 w-full bg-muted rounded-full overflow-hidden" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
-              <div
-                className="h-full bg-primary transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-          </div>
+          )}
         </DialogHeader>
+
+        <div className="min-h-0 overflow-y-auto pr-1 -mr-1 space-y-3">
+        {!introSeen && (
+          <div className="space-y-3">
+            <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 space-y-2">
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                <div>
+                  <p className="font-semibold text-foreground text-sm">
+                    O orçamento pelo WhatsApp <span className="text-primary">já é o seu agendamento</span>.
+                  </p>
+                  <p className="text-xs text-foreground/80 mt-1">
+                    Você manda fotos/vídeo, o técnico responde com a faixa de preço e <strong>combina dia e horário no mesmo chat</strong>. Sem retorno por e-mail, sem fila, sem ligação.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <ul className="text-sm text-foreground/85 space-y-1.5">
+              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Resposta humana em minutos — técnico responsável pela rota.</li>
+              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Orçamento por WhatsApp: <strong>100% grátis</strong> e sem compromisso.</li>
+              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Visita técnica presencial: <strong>R$ 99,99</strong> (até 30 min) — <strong>abatida 100%</strong> se fechar o serviço.</li>
+              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Curitiba é uma cidade <strong>cara</strong>: entregamos qualidade com garantia, não preço de marketplace.</li>
+            </ul>
+            <p className="text-[11px] text-muted-foreground">
+              Próximas etapas: serviço → fotos → contato. Você pode voltar nesta tela a qualquer momento.
+            </p>
+          </div>
+        )}
+        {introSeen && (
+          <>
 
         {detectedHint && !detectedHint.dismissed && step === 1 && (
           <div
@@ -2151,7 +2191,20 @@ const WhatsAppQuizDialog = ({
           </div>
         )}
 
-        <DialogFooter className="flex-col sm:flex-row gap-2">
+          </>
+        )}
+        </div>
+
+        <DialogFooter className="flex-col sm:flex-row gap-2 border-t pt-3 bg-background">
+          {!introSeen ? (
+            <Button
+              onClick={() => setIntroSeen(true)}
+              className="gap-2 w-full sm:w-auto"
+            >
+              Entendi, começar <ArrowRight className="h-4 w-4" />
+            </Button>
+          ) : (
+            <>
           {step > 1 && (
             <Button
               variant="outline"
@@ -2159,6 +2212,16 @@ const WhatsAppQuizDialog = ({
               className="gap-2"
             >
               <ArrowLeft className="h-4 w-4" /> Voltar
+            </Button>
+          )}
+          {step === 1 && (
+            <Button
+              variant="ghost"
+              onClick={() => setIntroSeen(false)}
+              className="gap-2 text-xs text-muted-foreground"
+              size="sm"
+            >
+              <ArrowLeft className="h-3 w-3" /> Ver como funciona
             </Button>
           )}
           {step < 4 && (
@@ -2181,6 +2244,8 @@ const WhatsAppQuizDialog = ({
             >
               <MessageCircle className="h-4 w-4" /> Enviar pelo WhatsApp
             </Button>
+          )}
+            </>
           )}
         </DialogFooter>
       </DialogContent>
