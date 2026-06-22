@@ -52,7 +52,6 @@ const ChamadoRecebido = () => {
       title="Chamado B2B recebido | Mestre dos Serviços"
       description="Seu chamado B2B foi registrado. Continue o atendimento no WhatsApp B2B com o protocolo único."
       keywords="protocolo chamado b2b, facilities curitiba, manutenção predial"
-      noindex
     >
       <Helmet>
         <meta name="robots" content="noindex,nofollow" />
