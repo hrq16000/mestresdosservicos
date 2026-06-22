@@ -462,6 +462,9 @@ const WhatsAppQuizDialog = ({
     (!!inferredNeighborhood || !!inferredSubService);
 
   const [step, setStep] = useState(1);
+  // Microetapas dentro de cada macroetapa para o padrão "1 pergunta por tela".
+  // step2Sub: 0 = urgência, 1 = tipo de imóvel + cidade/bairro, 2 = endereço + complemento + fotos.
+  const [step2Sub, setStep2Sub] = useState(0);
   // Etapa 0: card explicando que o orçamento WhatsApp já é o agendamento.
   // Mostrado uma vez por abertura — voltar leva de volta a esta tela.
   const [introSeen, setIntroSeen] = useState(false);
