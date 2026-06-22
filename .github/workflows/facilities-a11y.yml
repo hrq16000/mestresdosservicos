@@ -8,13 +8,40 @@ on:
     - cron: "0 6 * * *"
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+# Identificadores reutilizáveis para nomes de artefatos versionados por
+# data, SHA curto e shard da matriz — facilita downloads históricos.
+env:
+  ARTIFACT_TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+
 jobs:
   facilities:
-    name: test:e2e:facilities + report:a11y
+    name: e2e+a11y (node ${{ matrix.node }} · ${{ matrix.browser }})
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22"]
+        browser: ["chromium"]
+        include:
+          - node: "20"
+            browser: "chromium"
+            shard: "1/2"
+          - node: "22"
+            browser: "chromium"
+            shard: "2/2"
     steps:
       - uses: actions/checkout@v4
+
+      - name: Setup Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -24,8 +51,8 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Install Playwright Chromium
-        run: bunx playwright install --with-deps chromium
+      - name: Install Playwright (${{ matrix.browser }})
+        run: bunx playwright install --with-deps ${{ matrix.browser }}
 
       - name: Build (necessário para vite preview)
         run: bun run build
@@ -36,8 +63,10 @@ jobs:
       - name: Vitest com cobertura (componentes alvo)
         run: bunx vitest run --coverage --reporter=json --outputFile=reports/vitest.json || true
 
-      - name: E2E Facilities (prefetch + a11y)
-        run: bun run test:e2e:facilities
+      - name: E2E Facilities (prefetch + a11y) — shard ${{ matrix.shard }}
+        env:
+          PLAYWRIGHT_HTML_REPORT: playwright-report
+        run: bunx playwright test e2e/facilities-prefetch.spec.ts e2e/facilities-a11y.spec.ts --reporter=html,list --shard=${{ matrix.shard }}
 
       - name: Consolida relatório A11y + cobertura
         if: always()
@@ -47,27 +76,86 @@ jobs:
         if: always()
         run: |
           if [ -f reports/a11y-coverage.md ]; then
+            echo "### Shard ${{ matrix.shard }} · node ${{ matrix.node }} · ${{ matrix.browser }}" >> "$GITHUB_STEP_SUMMARY"
             cat reports/a11y-coverage.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Upload relatórios (md + json)
+      - name: Upload relatórios (md + json) — node ${{ matrix.node }} / ${{ matrix.browser }}
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: facilities-a11y-reports
+          name: facilities-a11y-reports__node${{ matrix.node }}-${{ matrix.browser }}-shard${{ strategy.job-index }}__${{ env.ARTIFACT_TAG }}
           path: |
             reports/a11y-facilities.json
             reports/a11y-coverage.md
             reports/vitest.json
             reports/README.md
-          retention-days: 30
+          retention-days: 60
+          if-no-files-found: warn
 
-      - name: Upload Playwright report (screenshots/videos/trace)
+      - name: Upload Playwright HTML report (visual)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-facilities
+          name: playwright-html-report__node${{ matrix.node }}-${{ matrix.browser }}-shard${{ strategy.job-index }}__${{ env.ARTIFACT_TAG }}
           path: |
             playwright-report/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Upload Playwright traces/videos/screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces__node${{ matrix.node }}-${{ matrix.browser }}-shard${{ strategy.job-index }}__${{ env.ARTIFACT_TAG }}
+          path: |
             test-results/
           retention-days: 14
+          if-no-files-found: ignore
+
+  pr-comment:
+    name: Comentário do PR (resumo a11y + status)
+    needs: facilities
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Baixar relatórios consolidados
+        uses: actions/download-artifact@v4
+        with:
+          pattern: facilities-a11y-reports__*
+          path: downloaded-reports
+          merge-multiple: true
+
+      - name: Montar corpo do comentário
+        id: body
+        run: |
+          STATUS="${{ needs.facilities.result }}"
+          ICON="✅"
+          if [ "$STATUS" != "success" ]; then ICON="⛔"; fi
+          {
+            echo "## $ICON Facilities E2E + A11y — \`$STATUS\`"
+            echo ""
+            echo "- Run: [#${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo "- Commit: \`${{ github.event.pull_request.head.sha }}\`"
+            echo "- Artefatos: \`facilities-a11y-reports__*\`, \`playwright-html-report__*\`, \`playwright-traces__*\`"
+            echo ""
+            if [ -f downloaded-reports/a11y-coverage.md ]; then
+              echo "<details><summary>📊 Resumo do <code>a11y-coverage.md</code></summary>"
+              echo ""
+              cat downloaded-reports/a11y-coverage.md
+              echo ""
+              echo "</details>"
+            else
+              echo "_Sem \`a11y-coverage.md\` disponível neste run._"
+            fi
+          } > comment.md
+          echo "path=comment.md" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar/atualizar comentário no PR
+        uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: facilities-e2e-a11y
+          path: ${{ steps.body.outputs.path }}
