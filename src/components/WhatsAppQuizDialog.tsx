@@ -863,13 +863,26 @@ const WhatsAppQuizDialog = ({
         return;
       }
     } else if (step === 2) {
-      if (focusFirstInvalid(["urgency", "propertyType", "city", "neighborhood"])) return;
+      // Microetapas: 0 urgência → 1 imóvel+cidade+bairro → 2 endereço+fotos → step 3
+      if (step2Sub === 0) {
+        if (focusFirstInvalid(["urgency"])) return;
+        setStep2Sub(1);
+        return;
+      }
+      if (step2Sub === 1) {
+        if (focusFirstInvalid(["propertyType", "city", "neighborhood"])) return;
+        setStep2Sub(2);
+        return;
+      }
+      // step2Sub === 2: endereço/fotos são opcionais — segue para step 3
+      setStep2Sub(0);
     }
     setStep(step + 1);
   };
 
   const reset = () => {
     setStep(1);
+    setStep2Sub(0);
     setIntroSeen(false);
     setService(defaultService || "");
     setProblem("");
