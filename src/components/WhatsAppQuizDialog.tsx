@@ -853,6 +853,7 @@ const WhatsAppQuizDialog = ({
 
   const reset = () => {
     setStep(1);
+    setIntroSeen(false);
     setService(defaultService || "");
     setProblem("");
     setUrgency("");
