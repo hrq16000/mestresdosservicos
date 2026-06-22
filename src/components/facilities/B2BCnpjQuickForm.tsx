@@ -75,42 +75,52 @@ const B2BCnpjQuickForm = ({
     setLoading(true);
 
     const data = parsed.data;
-    const protocol = `MS-${Date.now().toString(36).toUpperCase()}`;
 
     try {
-      await supabase.from("b2b_leads").insert({
-        protocol,
-        segmento: segment,
-        nome: data.nome,
-        organizacao: `${data.organizacao} (CNPJ ${data.cnpj})`,
-        email: data.email,
-        telefone: data.telefone,
-        mensagem: data.mensagem || `Solicitação rápida via ${surface}`,
-        cidade: "Curitiba",
-        consent_lgpd: true,
-        consent_lgpd_at: new Date().toISOString(),
-        surface,
-      } as never);
+      const { data: resp, error } = await supabase.functions.invoke("b2b-intake", {
+        body: {
+          nome: data.nome,
+          organizacao: data.organizacao,
+          cnpj: data.cnpj,
+          email: data.email,
+          telefone: data.telefone,
+          mensagem: data.mensagem || null,
+          segmento: segment,
+          cidade: "Curitiba",
+          origem: surface,
+        },
+      });
+      if (error || !resp?.ok || !resp?.protocol) {
+        throw error ?? new Error("intake_failed");
+      }
+      const protocol: string = resp.protocol;
+      const waUrl: string = resp.waUrl ?? buildB2BWhatsAppLink({
+        segment,
+        organization: `${data.organizacao} (CNPJ ${data.cnpj})`,
+        extra: `Protocolo: ${protocol}.`,
+      });
 
       trackB2B({
         event: "b2b_intake_submit",
         segment,
         protocol,
-        metadata: { surface, source: "quick_cnpj_form" },
-      });
-
-      const whatsappUrl = buildB2BWhatsAppLink({
-        segment,
-        organization: `${data.organizacao} (CNPJ ${data.cnpj})`,
-        extra: `Protocolo: ${protocol}.\n${data.mensagem || "Gostaria de receber um orçamento B2B de manutenção predial."}`,
+        metadata: { surface, source: "quick_cnpj_form", origin: "b2b-intake" },
       });
 
       toast({
         title: "Solicitação recebida ✅",
         description: `Protocolo ${protocol}. Abrindo WhatsApp B2B…`,
       });
-      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      const params = new URLSearchParams({
+        protocol,
+        segment,
+        surface,
+        org: data.organizacao,
+      });
+      navigate(`/facilities/chamado-recebido?${params.toString()}`);
     } catch (err) {
+      console.warn("b2b-intake fallback", err);
       // Fallback: navega para o funil completo com prefill
       toast({
         title: "Vamos continuar no funil completo",
