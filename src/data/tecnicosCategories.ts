@@ -296,4 +296,40 @@ export const tecnicosCategories: TecnicoCategory[] = [
       { q: "Cópia de controle?", a: "Sim, fazemos cópia/programação de controles 433MHz e Code Learning na hora." },
     ],
   },
+  {
+    slug: "tecnico-em-fechaduras-e-chaveiro",
+    serviceName: "Chaveiro e Técnico em Fechaduras",
+    title: "Chaveiro e Técnico em Fechaduras em Curitiba | Digital, Tetra e Abertura",
+    h1: "Chaveiro e Técnico em Fechaduras em Curitiba e Região",
+    subtitle: "Abertura sem dano, troca de segredo, fechadura digital e biométrica",
+    description:
+      "Serviço técnico de chaveiro 24h em Curitiba: abertura de portas residenciais e veiculares sem dano, troca e instalação de fechaduras tetra, multiponto, digital, biométrica e Wi-Fi, cópia de chaves codificadas e troca de segredo.",
+    metaDescription:
+      "Chaveiro em Curitiba: abertura sem dano, fechadura digital, biométrica, tetra e multiponto. Atendimento 24h em residências, comércios e veículos.",
+    heroImage: u("photo-1558002038-1055907df827"),
+    galleryImages: [
+      { src: u("photo-1558002038-1055907df827", 800), alt: "Técnico instalando fechadura digital" },
+      { src: u("photo-1505691938895-1758d7feb511", 800), alt: "Porta de entrada com fechadura moderna" },
+      { src: u("photo-1600585154340-be6161a56a0c", 800), alt: "Casa moderna com fechadura eletrônica" },
+      { src: u("photo-1556909114-f6e7ad7d3136", 800), alt: "Detalhe de fechadura cromada" },
+      { src: u("photo-1571055107559-3e67626fa8be", 800), alt: "Entrada residencial com porta blindada" },
+      { src: u("photo-1592595896616-c37162298647", 800), alt: "Fechadura digital biométrica" },
+    ],
+    services: [
+      "Abertura de porta sem dano (residencial e comercial)",
+      "Abertura de veículo sem quebra de vidro",
+      "Troca de segredo de fechadura (após perda de chaves)",
+      "Instalação de fechadura digital e biométrica",
+      "Fechaduras tetra, multiponto e de alta segurança",
+      "Cópia de chaves codificadas e tetra",
+      "Manutenção de fechaduras eletrônicas e Wi-Fi",
+      "Atendimento 24h emergencial em Curitiba e região",
+    ],
+    faqs: [
+      { q: "Vocês atendem 24 horas?", a: "Sim, atendimento emergencial 24h em Curitiba e região metropolitana. Confirme disponibilidade pelo WhatsApp." },
+      { q: "A abertura danifica a fechadura?", a: "Na maioria dos casos não — usamos técnicas de impressionamento e ferramentas específicas. Em fechaduras travadas por defeito grave, avaliamos antes e informamos o cliente." },
+      { q: "Instalam fechadura digital comprada por mim?", a: "Sim, instalamos fechaduras digitais e biométricas adquiridas pelo cliente, com garantia de mão de obra." },
+      { q: "Fazem troca de segredo?", a: "Sim, fazemos troca de segredo (rekey) preservando a fechadura original, ideal após perda de chaves ou saída de inquilino." },
+    ],
+  },
 ];
