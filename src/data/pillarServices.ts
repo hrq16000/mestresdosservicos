@@ -151,6 +151,9 @@ export const pillarContent: Record<string, PillarContent> = {
     ],
     priceTable: [
       { item: "Visita técnica + 30 min", price: "R$ 99,99" },
+      { item: "Serviço rápido elétrico (até 30 min)", price: "R$ 149,99", note: "Tomada, interruptor, troca de disjuntor simples" },
+      { item: "Visita técnica eletrônica (até 2h)", price: "R$ 299", note: "Diagnóstico completo com multímetro e termografia" },
+      { item: "Emergência 24h (sem luz / curto / cheiro de queimado)", price: "R$ 400", note: "Plantão noturno, fim de semana e feriado" },
       { item: "Troca de tomada / interruptor", price: "R$ 80", note: "Por ponto, mão de obra" },
       { item: "Instalação de chuveiro / torneira elétrica", price: "R$ 140", note: "Inclui teste de aterramento" },
       { item: "Instalação de ventilador de teto", price: "R$ 180" },
@@ -301,6 +304,7 @@ export const pillarContent: Record<string, PillarContent> = {
     ],
     priceTable: [
       { item: "Visita + orçamento detalhado", price: "Grátis", note: "Em Curitiba e RM" },
+      { item: "Pintura lisa simples (m² por demão)", price: "R$ 19,99/m²", note: "Promocional — paredes em bom estado, sem massa, látex econômico" },
       { item: "Pintura interna (m²) — látex 2 demãos", price: "R$ 18/m²", note: "Mão de obra; tinta à parte" },
       { item: "Pintura interna (m²) — acrílico premium 2 demãos", price: "R$ 24/m²" },
       { item: "Massa corrida + lixamento (m²)", price: "R$ 16/m²", note: "Adicional ao valor de pintura" },
