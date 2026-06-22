@@ -2061,6 +2061,8 @@ const WhatsAppQuizDialog = ({
                 </div>
               )}
             </div>
+            </>
+            )}
           </div>
         )}
 
