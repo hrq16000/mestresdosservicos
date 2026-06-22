@@ -4,8 +4,11 @@ import { Droplets } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import CasesRelacionadosBlock from "@/components/CasesRelacionadosBlock";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import { pillarContent } from "@/data/pillarServices";
 
 const Hidraulica = () => {
+  const rich = pillarContent["hidraulica"];
   const services = [
     "Conserto de vazamentos",
     "Instalação de louças sanitárias",
