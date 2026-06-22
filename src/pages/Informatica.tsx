@@ -2,8 +2,11 @@ import { Helmet } from "react-helmet-async";
 import { Monitor } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import { pillarContent } from "@/data/pillarServices";
 
 const Informatica = () => {
+  const rich = pillarContent["informatica"];
   const services = [
     "Formatação e otimização",
     "Limpeza de computadores",
@@ -62,6 +65,22 @@ const Informatica = () => {
         services={services}
         relatedLinks={relatedLinks}
         midSlot={<PrecisoTecnicoBanner variant="informatica" />}
+        longIntro={rich.longIntro}
+        howToSteps={rich.howToSteps}
+        included={rich.included}
+        notIncluded={rich.notIncluded}
+        priceTable={rich.priceTable}
+        faqs={rich.faqs}
+        aggregateRating={rich.aggregateRating}
+        extraSections={
+          <LocalBusinessSchema
+            name="Mestre dos Serviços — TI e Informática"
+            description="Assistência técnica de informática em Curitiba e RM. Avulso R$ 99,99/30min, pacote 2h R$ 299, diagnóstico com coleta a partir de R$ 360."
+            city="Curitiba"
+            url="https://mestredosservicos.com.br/informatica"
+            service="TI e Informática"
+          />
+        }
         schemaData={{
           serviceName: "TI e Informática",
           serviceDescription: "Assistência técnica em informática em Curitiba e região. Formatação, upgrades, redes Wi-Fi, suporte técnico.",
