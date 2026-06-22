@@ -881,4 +881,64 @@ export const pillarContent: Record<string, PillarContent> = {
     ],
     aggregateRating: { ratingValue: 4.9, reviewCount: 312 },
   },
+
+  // ====================================================================
+  informatica: {
+    longIntro: [
+      "Atendimento de TI presencial e remoto em Curitiba e RM com técnicos próprios: formatação, otimização, upgrade de SSD/RAM, recuperação de dados, configuração de Wi-Fi mesh, suporte para Windows, macOS e Linux, instalação de impressoras em rede, backup automatizado e atendimento corporativo recorrente.",
+      "Trabalhamos com componentes de marcas referência (SSD Kingston/Crucial/Samsung, memória Corsair/Kingston Fury, roteadores TP-Link/Asus/Intelbras) e suporte para notebooks Dell, Lenovo, HP, Acer, Asus, Samsung e Apple. Para empresas em Batel, Centro, Ecoville e Cabral atendemos contratos de manutenção mensal com SLA definido.",
+      "Para atendimento avulso o preço começa em R$ 99,99 por até 30 minutos no local. Para serviços mais longos oferecemos o pacote fechado de 2 horas por R$ 299,00 (cobre formatação, upgrade simples ou configuração de rede) e o diagnóstico com coleta a partir de R$ 360,00 para casos que exigem bancada.",
+    ],
+    howToSteps: STANDARD_HOWTO,
+    included: [
+      "Técnico de TI próprio, identificado e uniformizado",
+      "Ferramenta antiestática e kit de diagnóstico",
+      "Pendrive bootável Windows/Linux atualizado",
+      "Suporte remoto via AnyDesk/TeamViewer quando aplicável",
+      "Garantia de 90 dias na mão de obra",
+    ],
+    notIncluded: [
+      "Peças (SSD, memória, fonte, bateria) — repasse com nota fiscal",
+      "Licenças de software (Windows, Office, antivírus)",
+      ...COMMON_NOT_INCLUDED.slice(1),
+    ],
+    priceTable: [
+      { item: "Avulso — até 30 min no local", price: "R$ 99,99", note: "Visita técnica + serviço rápido" },
+      { item: "Pacote fechado — até 2 horas", price: "R$ 299", note: "Formatação completa, upgrade simples ou rede" },
+      { item: "Diagnóstico com coleta em bancada", price: "A partir de R$ 360", note: "Equipamento recolhido e devolvido" },
+      { item: "Formatação com backup e instalação de programas", price: "R$ 280" },
+      { item: "Upgrade de SSD ou memória RAM", price: "R$ 180", note: "Mão de obra; peça à parte" },
+      { item: "Configuração de Wi-Fi mesh (até 3 pontos)", price: "R$ 320" },
+      { item: "Recuperação de dados de HD/SSD com falha lógica", price: "A partir de R$ 360" },
+      { item: "Suporte corporativo mensal (até 8h)", price: "R$ 1.480", note: "Atendimento presencial + remoto" },
+    ],
+    faqs: [
+      {
+        question: "Quanto tempo leva uma formatação?",
+        answer:
+          "Em média 2 horas no local: backup dos seus arquivos, instalação do Windows + drivers + Office + antivírus, configuração de e-mail e impressora. Cabe no pacote fechado de R$ 299.",
+      },
+      {
+        question: "Vocês fazem suporte remoto?",
+        answer:
+          "Sim, via AnyDesk ou TeamViewer. Para tarefas rápidas (instalar programa, configurar e-mail, resolver erro de Office) o suporte remoto custa R$ 99,99 por até 30 minutos e dispensa deslocamento.",
+      },
+      {
+        question: "Recuperam dados de HD que parou de funcionar?",
+        answer:
+          "Sim, com taxa de sucesso elevada em falhas lógicas (partição corrompida, formatação acidental, arquivos apagados). Falhas físicas (HD batendo, queimado) exigem sala limpa — encaminhamos a parceiro especializado com orçamento prévio.",
+      },
+      {
+        question: "Atendem empresas com contrato mensal?",
+        answer:
+          "Sim. Temos planos a partir de R$ 1.480/mês com até 8 horas de atendimento presencial + remoto ilimitado, monitoramento de backup e relatório mensal. Atendemos escritórios, consultórios e comércio em Curitiba e RM.",
+      },
+      {
+        question: "Qual a garantia do serviço?",
+        answer:
+          "90 dias na mão de obra (CDC Art. 26). Se o problema voltar dentro desse prazo, voltamos sem cobrar. Peças seguem garantia do fabricante (Kingston/Crucial/Samsung normalmente 3–5 anos).",
+      },
+    ],
+    aggregateRating: { ratingValue: 4.9, reviewCount: 421 },
+  },
 };
