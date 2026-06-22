@@ -25,6 +25,14 @@ export default defineConfig(({ mode }) => ({
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
+    // Garante uma única instância de React/ReactDOM no bundle. Sem isso, o
+    // optimizer do Vite pode gerar dois chunks pré-bundled (versões distintas)
+    // e quebrar hooks (`useRef`/`useState` lendo dispatcher null) — visto em
+    // TooltipProvider e outros providers Radix em modo de preview.
+    dedupe: ["react", "react-dom", "react/jsx-runtime"],
+  },
+  optimizeDeps: {
+    include: ["react", "react-dom", "react/jsx-runtime"],
   },
   define: {
     "import.meta.env.VITE_APP_RELEASE": JSON.stringify(buildRelease),
