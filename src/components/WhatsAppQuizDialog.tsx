@@ -212,7 +212,21 @@ const getTermsCopy = (
         "CFTV/câmeras: visita técnica para levantamento e orçamento a partir de R$ 120,00, abatida do total se o projeto for aprovado.",
     };
   }
-  // Elétrica, Hidráulica, Pintura, Marido de Aluguel, Montagem etc.
+  if (s.includes("elétric") || s.includes("eletric")) {
+    return {
+      title: "Como funciona o atendimento de Elétrica",
+      body:
+        "Serviço rápido (até 30 min) a partir de R$ 149,99. Visita técnica eletrônica com diagnóstico completo (até 2h) a partir de R$ 299. Emergência 24h (sem luz, curto, cheiro de queimado) a partir de R$ 400. Tudo combinado no WhatsApp antes do deslocamento — você só aprova o que for fechado.",
+    };
+  }
+  if (s.includes("pintura") || s.includes("pintor")) {
+    return {
+      title: "Como funciona o orçamento de Pintura",
+      body:
+        "Pintura lisa simples a partir de R$ 19,99/m² por demão (paredes em bom estado, látex econômico). Pintura interna premium e fachadas com orçamento por m² após medição. Visita e orçamento detalhado grátis em Curitiba e RM — você só aprova o que for fechado.",
+    };
+  }
+  // Hidráulica, Marido de Aluguel, Montagem etc.
   return {
     title: "Antes de prosseguir",
     body:
