@@ -1518,6 +1518,7 @@ const WhatsAppQuizDialog = ({
 
         {step === 2 && (
           <div className="space-y-2.5">
+            {step2Sub === 0 && (
             <div ref={refs.urgency}>
               <Label className="mb-1.5 block text-xs">Qual a urgência?</Label>
               <RadioGroup value={urgency} onValueChange={setUrgency} className={fieldClass("urgency", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
@@ -1532,6 +1533,9 @@ const WhatsAppQuizDialog = ({
                 <p className="text-[11px] text-red-600 mt-1">Selecione a urgência.</p>
               )}
             </div>
+            )}
+            {step2Sub === 1 && (
+            <>
             <div ref={refs.propertyType}>
               <Label className="mb-1.5 block text-xs">Tipo de imóvel</Label>
               <RadioGroup value={propertyType} onValueChange={setPropertyType} className={fieldClass("propertyType", "flex flex-wrap gap-1.5 rounded-lg p-0.5")}>
