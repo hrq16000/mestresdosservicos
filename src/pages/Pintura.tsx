@@ -1,8 +1,11 @@
 import { Helmet } from "react-helmet-async";
 import { PaintBucket } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import { pillarContent } from "@/data/pillarServices";
 
 const Pintura = () => {
+  const rich = pillarContent["pintura"];
   const services = [
     "Pintura residencial",
     "Pintura comercial",
@@ -29,6 +32,13 @@ const Pintura = () => {
 
   return (
     <>
+      <LocalBusinessSchema
+        name="Mestre dos Serviços — Pintura"
+        description="Pintura residencial, comercial e predial em Curitiba e RM. Pintura lisa a partir de R$ 19,99/m² por demão. Tintas Suvinil, Coral e Sherwin-Williams."
+        city="Curitiba"
+        url="https://mestredosservicos.com.br/pintura"
+        service="Pintura Residencial e Comercial"
+      />
       <Helmet>
         <title>Pintor Residencial e Predial em Curitiba e Região | Mestre dos Serviços</title>
         <meta
@@ -46,10 +56,17 @@ const Pintura = () => {
       <ServicePageTemplate
         title="Pintura Residencial e Comercial"
         subtitle="Acabamento de alto padrão"
-        description="Pintura decorativa, pós-obra, ambientes internos e externos com profissionais especializados."
+        description="Pintura decorativa, pós-obra, ambientes internos e externos. Pintura lisa simples a partir de R$ 19,99/m² por demão."
         icon={PaintBucket}
         services={services}
         relatedLinks={relatedLinks}
+        longIntro={rich.longIntro}
+        howToSteps={rich.howToSteps}
+        included={rich.included}
+        notIncluded={rich.notIncluded}
+        priceTable={rich.priceTable}
+        faqs={rich.faqs}
+        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Pintura Residencial e Comercial",
           serviceDescription: "Serviços de pintura residencial e comercial em Curitiba e região. Acabamento de alto padrão.",

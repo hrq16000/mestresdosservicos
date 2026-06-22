@@ -4,8 +4,11 @@ import { Droplets } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import CasesRelacionadosBlock from "@/components/CasesRelacionadosBlock";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import { pillarContent } from "@/data/pillarServices";
 
 const Hidraulica = () => {
+  const rich = pillarContent["hidraulica"];
   const services = [
     "Conserto de vazamentos",
     "Instalação de louças sanitárias",
@@ -179,6 +182,13 @@ const Hidraulica = () => {
         icon={Droplets}
         services={services}
         relatedLinks={relatedLinks}
+        longIntro={rich.longIntro}
+        howToSteps={rich.howToSteps}
+        included={rich.included}
+        notIncluded={rich.notIncluded}
+        priceTable={rich.priceTable}
+        faqs={rich.faqs}
+        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Encanador / Hidráulica",
           serviceDescription: "Serviços de hidráulica em Curitiba e região. Vazamentos, instalação de louças, chuveiros, torneiras.",
@@ -187,6 +197,13 @@ const Hidraulica = () => {
         }}
         extraSections={
           <>
+            <LocalBusinessSchema
+              name="Mestre dos Serviços — Hidráulica"
+              description="Encanador 24h em Curitiba e RM. Vazamentos, desentupimento, aquecedores e troca de louças."
+              city="Curitiba"
+              url="https://mestredosservicos.com.br/hidraulica"
+              service="Hidráulica e Encanador"
+            />
             {hidraulicaBairroSection}
             <CasesRelacionadosBlock service="/hidraulica" />
           </>

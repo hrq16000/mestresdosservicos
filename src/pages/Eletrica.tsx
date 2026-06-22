@@ -3,6 +3,7 @@ import { Zap } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import { pillarContent } from "@/data/pillarServices";
 import CasesRelacionadosBlock from "@/components/CasesRelacionadosBlock";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
 
 const Eletrica = () => {
   const services = [
@@ -61,7 +62,18 @@ const Eletrica = () => {
         priceTable={rich.priceTable}
         faqs={rich.faqs}
         aggregateRating={rich.aggregateRating}
-        extraSections={<CasesRelacionadosBlock service="/eletrica" />}
+        extraSections={
+          <>
+            <LocalBusinessSchema
+              name="Mestre dos Serviços — Elétrica"
+              description="Eletricista NR-10 em Curitiba e RM. Serviço rápido a partir de R$ 149,99, visita técnica eletrônica R$ 299 (até 2h), emergência 24h a partir de R$ 400."
+              city="Curitiba"
+              url="https://mestredosservicos.com.br/eletrica"
+              service="Eletricista Profissional"
+            />
+            <CasesRelacionadosBlock service="/eletrica" />
+          </>
+        }
         schemaData={{
           serviceName: "Eletricista Profissional",
           serviceDescription: "Serviços de elétrica profissional em Curitiba e região. Instalações, reparos, quadros elétricos e laudos.",

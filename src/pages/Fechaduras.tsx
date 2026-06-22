@@ -4,6 +4,7 @@ import ServicePageTemplate from "@/components/ServicePageTemplate";
 import { pillarContent } from "@/data/pillarServices";
 import NeighborhoodWhatsAppCTA from "@/components/NeighborhoodWhatsAppCTA";
 import ServiceTestimonials, { type ServiceReview } from "@/components/ServiceTestimonials";
+import LocalBusinessSchema from "@/components/LocalBusinessSchema";
 
 const Fechaduras = () => {
   const services = [
@@ -131,6 +132,13 @@ const Fechaduras = () => {
         aggregateRating={rich.aggregateRating}
         extraSections={
           <>
+            <LocalBusinessSchema
+              name="Mestre dos Serviços — Chaveiro 24h"
+              description="Chaveiro 24h em Curitiba e RM. Abertura sem dano, troca de fechadura e fechaduras digitais Yale, Intelbras e Tedge."
+              city="Curitiba"
+              url="https://www.mestredosservicos.com.br/fechaduras"
+              service="Chaveiro e Fechaduras"
+            />
             <NeighborhoodWhatsAppCTA
               service="Chaveiro e Fechaduras"
               city="Curitiba"
