@@ -2191,7 +2191,20 @@ const WhatsAppQuizDialog = ({
           </div>
         )}
 
-        <DialogFooter className="flex-col sm:flex-row gap-2">
+          </>
+        )}
+        </div>
+
+        <DialogFooter className="flex-col sm:flex-row gap-2 border-t pt-3 bg-background">
+          {!introSeen ? (
+            <Button
+              onClick={() => setIntroSeen(true)}
+              className="gap-2 w-full sm:w-auto"
+            >
+              Entendi, começar <ArrowRight className="h-4 w-4" />
+            </Button>
+          ) : (
+            <>
           {step > 1 && (
             <Button
               variant="outline"
@@ -2199,6 +2212,16 @@ const WhatsAppQuizDialog = ({
               className="gap-2"
             >
               <ArrowLeft className="h-4 w-4" /> Voltar
+            </Button>
+          )}
+          {step === 1 && (
+            <Button
+              variant="ghost"
+              onClick={() => setIntroSeen(false)}
+              className="gap-2 text-xs text-muted-foreground"
+              size="sm"
+            >
+              <ArrowLeft className="h-3 w-3" /> Ver como funciona
             </Button>
           )}
           {step < 4 && (
@@ -2221,6 +2244,8 @@ const WhatsAppQuizDialog = ({
             >
               <MessageCircle className="h-4 w-4" /> Enviar pelo WhatsApp
             </Button>
+          )}
+            </>
           )}
         </DialogFooter>
       </DialogContent>
