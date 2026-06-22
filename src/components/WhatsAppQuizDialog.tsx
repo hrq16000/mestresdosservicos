@@ -1198,7 +1198,7 @@ const WhatsAppQuizDialog = ({
         <DialogHeader className="space-y-1">
           <DialogTitle className="font-display text-lg">
             {introSeen ? (
-              <>Atendimento via WhatsApp — {stepIndex}/{TOTAL_STEPS}</>
+              <>Atendimento via WhatsApp — {stepIndex}{step === 2 ? `.${step2Sub + 1}` : ""}/{TOTAL_STEPS}</>
             ) : (
               <>Como funciona o atendimento</>
             )}
