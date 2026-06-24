@@ -5,15 +5,45 @@ import { initWebVitals } from "./lib/webVitals";
 import { initErrorMonitor } from "./lib/errorMonitor";
 import { initSentry } from "./lib/sentry";
 
-// Sentry (se houver DSN configurado em VITE_SENTRY_DSN). É no-op caso contrário.
-initSentry();
 // Monitoramento global de erros (window/promise/blank-screen) antes do render
 initErrorMonitor();
 
+// Sentry: depende de DSN e n\u00e3o \u00e9 cr\u00edtico para a primeira dobra \u2192 idle.
+const ric =
+  (window as unknown as { requestIdleCallback?: (cb: () => void) => number })
+    .requestIdleCallback || ((cb: () => void) => setTimeout(cb, 250));
+ric(() => initSentry());
+
+/**
+ * Recupera\u00e7\u00e3o de chunks inv\u00e1lidos ap\u00f3s deploy novo.
+ * Quando o servidor invalida os JS antigos, qualquer rota lazy lan\u00e7a
+ * `vite:preloadError` / `ChunkLoadError`. Recarregamos a p\u00e1gina UMA \u00fanica vez
+ * (flag em sessionStorage) para baixar os assets novos sem entrar em loop.
+ */
+const RELOAD_FLAG = "__chunk_reloaded__";
+const onChunkError = (err?: unknown) => {
+  const msg = err instanceof Error ? err.message : String(err ?? "");
+  if (!/chunk|preload|dynamic|importing/i.test(msg)) return;
+  if (sessionStorage.getItem(RELOAD_FLAG)) return;
+  sessionStorage.setItem(RELOAD_FLAG, "1");
+  window.location.reload();
+};
+window.addEventListener("vite:preloadError", (e: Event) => {
+  e.preventDefault();
+  onChunkError((e as unknown as { payload?: unknown }).payload);
+});
+window.addEventListener("error", (e) => {
+  if (e?.error?.name === "ChunkLoadError") onChunkError(e.error);
+});
+// Limpa o flag ap\u00f3s carga bem-sucedida
+window.addEventListener("load", () => {
+  setTimeout(() => sessionStorage.removeItem(RELOAD_FLAG), 2000);
+});
+
 createRoot(document.getElementById("root")!).render(<App />);
 
-// Coleta CLS/LCP por rota (persistido em localStorage para o painel admin).
-initWebVitals();
+// Coleta CLS/LCP por rota — n\u00e3o cr\u00edtico, adia para idle.
+ric(() => initWebVitals());
 
 /**
  * Scroll-reveal global: marca toda <section> com [data-reveal] e revela
