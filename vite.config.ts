@@ -52,10 +52,10 @@ export default defineConfig(({ mode }) => ({
     cssCodeSplit: true,
     reportCompressedSize: false,
     target: "es2020",
-    // Source maps habilitados para que o Sentry (quando DSN/auth token estiverem
-    // configurados) consiga simbolicar stack traces com trechos exatos do código
-    // por release. O arquivo .map é gerado mas não referenciado no HTML público.
-    sourcemap: true,
+    // Sourcemaps desabilitados em produção para reduzir ~10MB do deploy. Para
+    // simbolicar releases no Sentry, gere os mapas em pipeline separado e
+    // faça upload sem publicar os .map junto com os assets.
+    sourcemap: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
