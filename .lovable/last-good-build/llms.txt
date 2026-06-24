@@ -1,0 +1,62 @@
+# Mestre dos Serviços
+
+> Serviços técnicos, reparos rápidos e projetos completos em Curitiba e Região Metropolitana. A partir de R$ 99,99 por até 30 minutos. WhatsApp (41) 99745-2053.
+
+Atendimento presencial em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara. Suporte remoto e parceiros para outras capitais.
+
+## Páginas principais
+
+- [Início](/): Visão geral dos serviços e atendimento.
+- [Serviços](/servicos): Catálogo completo de serviços.
+- [Preços](/precos): Tabela e política de preços (a partir de R$ 99,99).
+- [Termos de Orçamento](/termos-orcamento): Política de diagnóstico e orçamento pré-aprovado (CDC).
+- [Contato](/contato): WhatsApp, telefone e formulário.
+- [Solicitar orçamento](/orcamento): Quiz inteligente com fotos e estimativa.
+- [Garantias](/garantias): Garantias por categoria (1, 3, 5, 15 e 30 anos) conforme CDC e NBR 15575.
+
+## Facilities (B2B)
+
+- [Facilities](/facilities): Hub B2B de manutenção predial e gestão de serviços (hard + soft) para Curitiba e RMC.
+- [O que é Facilities](/facilities/o-que-e-facilities): Guia 2026 com definição, hard x soft services, contrato e garantias.
+- [Manutenção predial em Curitiba](/facilities/manutencao-predial-curitiba): Corretiva, preventiva e preditiva para condomínios, imobiliárias e empresas.
+- [Zeladoria predial em Curitiba](/facilities/zeladoria-predial-curitiba): Rotina operacional, pequenos reparos e relatório ao síndico.
+- [Condomínios](/facilities/condominios): PMOC, plantão 24h, laudos NR-10/SPDA, contrato mensal com SLA e NFS-e.
+- [Imobiliárias](/facilities/imobiliarias): Vistoria, laudo fotográfico, reparos pré-locação e chave em mãos.
+- [Alto padrão](/facilities/alto-padrao): Residências e coberturas premium com sigilo, NDA e garantia estendida.
+
+## Serviços
+
+- [Marido de Aluguel](/marido-de-aluguel): Pequenos reparos residenciais.
+- [Elétrica](/eletrica): Instalações, reparos e laudos.
+- [Hidráulica](/hidraulica): Vazamentos, desentupimento e instalações.
+- [Pintura](/pintura): Residencial e comercial.
+- [Informática / TI](/informatica): Suporte, redes e manutenção.
+- [Assistência Técnica](/assistencia-tecnica): Eletrodomésticos e eletrônicos.
+- [Assistência Premium](/assistencia-premium): Reparo Apple, MacBook, iPhone e GPU.
+- [CFTV](/cftv): Câmeras de segurança.
+- [Alarmes](/alarmes): Sistemas de alarme residencial e comercial.
+- [Interfonia](/interfonia): Porteiro eletrônico e interfones.
+- [Construção](/construcao): Pequenas obras e reformas.
+- [Eletrônicos](/eletronicos): Categorias de reparo eletrônico.
+- [Técnicos](/tecnicos): Especialidades técnicas (som automotivo, portões eletrônicos etc.).
+
+## Cidades atendidas
+
+- [Curitiba](/curitiba)
+- [São José dos Pinhais](/sao-jose-dos-pinhais)
+- [Pinhais](/pinhais)
+- [Colombo](/colombo)
+- [Araucária](/araucaria)
+- [Campo Largo](/campo-largo)
+- [Piraquara](/piraquara)
+
+## Conteúdo
+
+- [Blog](/blog): Artigos sobre manutenção, reparos e dicas.
+- [Comunidade](/comunidade): Fórum e ajuda mútua.
+- [Cadastro de Prestador](/cadastro-prestador): Para profissionais que querem se cadastrar.
+
+## Optional
+
+- [Sitemap](/sitemap.xml)
+- [Sitemap Index](/sitemap-index.xml)

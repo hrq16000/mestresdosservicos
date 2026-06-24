@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-06-24T17:07:48.107Z",
+  "totalRoutes": 1147,
+  "totalSchemas": 2428,
+  "issues": [
+    {
+      "path": "/facilities/cases/infiltracao-laje-condominio-batel-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"image\""
+    },
+    {
+      "path": "/facilities/cases/infiltracao-laje-condominio-batel-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"datePublished\""
+    },
+    {
+      "path": "/facilities/cases/modernizacao-quadro-eletrico-condominio-portao-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"image\""
+    },
+    {
+      "path": "/facilities/cases/modernizacao-quadro-eletrico-condominio-portao-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"datePublished\""
+    },
+    {
+      "path": "/facilities/cases/pmoc-condominio-afonso-pena-sao-jose-dos-pinhais",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"image\""
+    },
+    {
+      "path": "/facilities/cases/pmoc-condominio-afonso-pena-sao-jose-dos-pinhais",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"datePublished\""
+    },
+    {
+      "path": "/facilities/cases/vistoria-reparos-pre-locacao-imobiliaria-agua-verde-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"image\""
+    },
+    {
+      "path": "/facilities/cases/vistoria-reparos-pre-locacao-imobiliaria-agua-verde-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"datePublished\""
+    },
+    {
+      "path": "/facilities/cases/cftv-portaria-remota-condominio-centro-sao-jose-dos-pinhais",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"image\""
+    },
+    {
+      "path": "/facilities/cases/cftv-portaria-remota-condominio-centro-sao-jose-dos-pinhais",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"datePublished\""
+    },
+    {
+      "path": "/facilities/cases/reforma-cobertura-alto-padrao-ecoville-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"image\""
+    },
+    {
+      "path": "/facilities/cases/reforma-cobertura-alto-padrao-ecoville-curitiba",
+      "type": "Article",
+      "level": "error",
+      "message": "falta \"datePublished\""
+    }
+  ]
+}

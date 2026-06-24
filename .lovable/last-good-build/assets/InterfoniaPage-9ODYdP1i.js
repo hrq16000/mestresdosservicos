@@ -1,0 +1,2 @@
+import{y as n,j as o}from"./vendor-react-CSmhiZrB.js";import{N as m}from"./index-mplMISZ5.js";import{S as s,a as c,b as e}from"./SiloLocalTemplate-BFFI82g-.js";import"./vendor-ui-Clwo-OGK.js";import"./vendor-supabase-DSrfl2nY.js";import"./vendor-query-C0-P3waN.js";import"./LocalBusinessSchema-BRg690rI.js";const g=()=>{const{citySlug:i}=n(),r=e.interfonia;if(!i)return o.jsx(s,{silo:r});const t=c.find(a=>a.citySlug===i);return t?o.jsx(s,{silo:r,city:t.city,citySlug:t.citySlug}):o.jsx(m,{})};export{g as default};
+//# sourceMappingURL=InterfoniaPage-9ODYdP1i.js.map
