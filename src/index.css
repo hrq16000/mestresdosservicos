@@ -509,3 +509,17 @@
   70%  { box-shadow: 0 0 0 10px hsl(var(--secondary) / 0); }
   100% { box-shadow: 0 0 0 0 hsl(var(--secondary) / 0); }
 }
+
+/* RouteLoader pulse animation (mesma identidade do shell est\u00e1tico em index.html) */
+@keyframes route-loader-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.route-loader-pulse {
+  animation: route-loader-pulse 720ms ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-loader-pulse { animation: none; }
+}
+/* Some o shell est\u00e1tico assim que o React hidrata */
+:where([data-app-shell]) { display: none !important; }
