@@ -8,6 +8,8 @@ import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
 import GlobalLocationPrompt from "./components/GlobalLocationPrompt";
 import ErrorBoundary from "./components/ErrorBoundary";
+import RouteLoader from "./components/RouteLoader";
+import InstantNavBridge from "./components/InstantNavBridge";
 
 // Pages
 import Index from "./pages/Index";
@@ -363,10 +365,11 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToTop />
+          <InstantNavBridge />
           <GlobalWhatsAppQuizInterceptor />
           <GlobalLocationPrompt />
           <CookieConsent />
-          <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+          <Suspense fallback={<RouteLoader />}>
             <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/triagem-preview" element={<TriagemPreview />} />
@@ -672,7 +675,7 @@ const App = () => (
             <Route
               path="/cidades-atendidas"
               element={
-                <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+                <Suspense fallback={<RouteLoader />}>
                   <CidadesAtendidas />
                 </Suspense>
               }
@@ -681,7 +684,7 @@ const App = () => (
             <Route
               path="/bairros-atendidos"
               element={
-                <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+                <Suspense fallback={<RouteLoader />}>
                   <BairrosAtendidos />
                 </Suspense>
               }
