@@ -1,0 +1,2 @@
+import{j as o}from"./vendor-react-CSmhiZrB.js";import{P as i}from"./PremiumRepairPageTemplate-BQmm_q-j.js";import"./index-mplMISZ5.js";import"./vendor-ui-Clwo-OGK.js";import"./vendor-supabase-DSrfl2nY.js";import"./vendor-query-C0-P3waN.js";const m=()=>o.jsx(i,{city:"São José dos Pinhais",citySlug:"sao-jose-dos-pinhais",type:"iphone"});export{m as default};
+//# sourceMappingURL=ReparoiPhoneSaoJose-Bo6JB0G8.js.map

@@ -1,0 +1,2 @@
+import{y as m,j as o}from"./vendor-react-CSmhiZrB.js";import{N as c}from"./index-mplMISZ5.js";import{S as i,a as e,b as l}from"./SiloLocalTemplate-BFFI82g-.js";import"./vendor-ui-Clwo-OGK.js";import"./vendor-supabase-DSrfl2nY.js";import"./vendor-query-C0-P3waN.js";import"./LocalBusinessSchema-BRg690rI.js";const g=()=>{const{citySlug:r}=m(),s=l.alarmes;if(!r)return o.jsx(i,{silo:s});const t=e.find(a=>a.citySlug===r);return t?o.jsx(i,{silo:s,city:t.city,citySlug:t.citySlug}):o.jsx(c,{})};export{g as default};
+//# sourceMappingURL=AlarmesPage-DITixOVi.js.map
