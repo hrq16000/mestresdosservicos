@@ -675,7 +675,7 @@ const App = () => (
             <Route
               path="/cidades-atendidas"
               element={
-                <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+                <Suspense fallback={<RouteLoader />}>
                   <CidadesAtendidas />
                 </Suspense>
               }
@@ -684,7 +684,7 @@ const App = () => (
             <Route
               path="/bairros-atendidos"
               element={
-                <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+                <Suspense fallback={<RouteLoader />}>
                   <BairrosAtendidos />
                 </Suspense>
               }
