@@ -17,7 +17,12 @@
     <link rel="dns-prefetch" href="https://wa.me" />
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-    <link rel="preload" as="image" href="/og-image.jpg" fetchpriority="high" media="(max-width: 0px)" />
+    <!-- Preloads de fontes cr\u00edticas (latin) para eliminar cascata do CSS -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin-600-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/montserrat-latin-700-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-400-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-500-normal.woff2" crossorigin />
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
