@@ -14,8 +14,8 @@ import {
   ResponsiveContainer,
   CartesianGrid,
 } from "recharts";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
+// jspdf e jspdf-autotable são importados sob demanda dentro de exportPdf()
+// para não engordar o bundle do painel admin.
 
 /**
  * Painel admin para inspecionar erros de frontend capturados
@@ -123,8 +123,12 @@ export default function FrontendErrorsPanel() {
     downloadFile(`mds-frontend-errors-${Date.now()}.csv`, blob);
   };
 
-  const exportPdf = () => {
-    const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
+  const exportPdf = async () => {
+    const [{ default: JsPDF }, { default: autoTable }] = await Promise.all([
+      import("jspdf"),
+      import("jspdf-autotable"),
+    ]);
+    const doc = new JsPDF({ orientation: "landscape", unit: "pt", format: "a4" });
     doc.setFontSize(14);
     doc.text("Mestre dos Serviços — Erros de Frontend", 40, 36);
     doc.setFontSize(9);
