@@ -107,7 +107,7 @@ const ATA_MODELO = [
 const FOOTER_TEXT =
   "Mestre dos Serviços • www.mestredosservicos.com.br • WhatsApp B2B (41) 9 9745-2053";
 
-const renderHeader = (doc: jsPDF, titulo: string) => {
+const renderHeader = (doc: JsPDFType, titulo: string) => {
   const pageW = doc.internal.pageSize.getWidth();
   doc.setFillColor(...COR_PRIMARIA);
   doc.rect(0, 0, pageW, 22, "F");
@@ -120,7 +120,7 @@ const renderHeader = (doc: jsPDF, titulo: string) => {
   doc.text(titulo, 14, 17);
 };
 
-const renderFooter = (doc: jsPDF, page: number, total: number) => {
+const renderFooter = (doc: JsPDFType, page: number, total: number) => {
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
   doc.setFillColor(...COR_PRIMARIA);
