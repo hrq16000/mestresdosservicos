@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useParams, Navigate } from "react-router-dom";
 import { MapPin, Check, Star, Clock, Shield } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -121,7 +121,20 @@ const serviceSchema = (data: BairroServicoEntry) => ({
   },
 });
 
-const BairroServicoPage = ({ data }: { data: BairroServicoEntry }) => {
+interface BairroServicoPageProps {
+  data?: BairroServicoEntry;
+}
+
+const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
+  const params = useParams<{ slug?: string }>();
+  // Quando a página é montada via rota wildcard `/local/:slug`, resolvemos
+  // a entrada a partir do dataset BAIRRO_SERVICOS (carregado neste chunk).
+  const data =
+    dataProp ??
+    BAIRRO_SERVICOS.find((e) => e.path === `/local/${params.slug ?? ""}`);
+  if (!data) {
+    return <Navigate to="/404" replace />;
+  }
   const c = SERVICO_CONTEUDO[data.servicoKey];
   const title = `${data.servicoLabel} no ${data.bairro} - ${data.cidade} | Mestre dos Serviços`;
   const description = `${data.servicoLabel} no bairro ${data.bairro}, ${data.cidade}: ${c.intro.slice(0, 100)} A partir de R$ 99,99.`;
