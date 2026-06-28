@@ -1,4 +1,15 @@
-import { jsPDF } from "jspdf";
+import type { jsPDF as JsPDFType } from "jspdf";
+
+// Lazy import: o bundle do jspdf (~415 KB) só é baixado quando o usuário
+// clica para gerar/baixar o PDF. Mantemos o tipo via `import type`.
+let _JsPDFCtor: typeof import("jspdf").jsPDF | null = null;
+const loadJsPDF = async () => {
+  if (!_JsPDFCtor) {
+    const mod = await import("jspdf");
+    _JsPDFCtor = mod.jsPDF;
+  }
+  return _JsPDFCtor;
+};
 
 /**
  * Gera uma prévia parcial (1 página) do Checklist PMOC para condomínios.
@@ -27,8 +38,9 @@ const ITENS = [
   ["8.", "Entrega ao síndico", "Relatório mensal, alertas de pendência e plano corretivo."],
 ];
 
-export const generatePmocPreviewPdf = (input: PmocPdfInput): jsPDF => {
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
+export const generatePmocPreviewPdf = async (input: PmocPdfInput): Promise<JsPDFType> => {
+  const JsPDF = await loadJsPDF();
+  const doc = new JsPDF({ unit: "mm", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
 
   // Header
@@ -108,8 +120,8 @@ export const generatePmocPreviewPdf = (input: PmocPdfInput): jsPDF => {
   return doc;
 };
 
-export const downloadPmocPreviewPdf = (input: PmocPdfInput) => {
-  const doc = generatePmocPreviewPdf(input);
+export const downloadPmocPreviewPdf = async (input: PmocPdfInput) => {
+  const doc = await generatePmocPreviewPdf(input);
   const safeName = (input.organizacao || input.nome || "condominio")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
