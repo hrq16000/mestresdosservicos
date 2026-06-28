@@ -300,7 +300,10 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
                   <img
                     src={testimonial.photoUrl}
                     alt={`Foto de ${testimonial.fullName || "cliente"}`}
+                    width={40}
+                    height={40}
                     loading="lazy"
+                    decoding="async"
                     className="w-10 h-10 rounded-full object-cover shrink-0 border border-border/50"
                   />
                 ) : (
