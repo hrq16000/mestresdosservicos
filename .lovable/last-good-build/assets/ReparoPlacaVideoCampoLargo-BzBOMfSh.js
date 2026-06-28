@@ -1,1 +1,0 @@
-import{j as o}from"./vendor-react-CSmhiZrB.js";import{P as a}from"./PremiumRepairPageTemplate-DdmLNpEW.js";import"./index-FsZenpky.js";import"./vendor-ui-Clwo-OGK.js";import"./vendor-supabase-DSrfl2nY.js";import"./vendor-query-C0-P3waN.js";const s=()=>o.jsx(a,{city:"Campo Largo",citySlug:"campo-largo",type:"placa-de-video"});export{s as default};
