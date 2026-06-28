@@ -667,10 +667,15 @@ const App = () => (
             <Route path="/conserto-ar-condicionado-pinhais" element={<ConsertoArCondicionadoPinhais />} />
             <Route path="/conserto-ar-condicionado-colombo" element={<ConsertoArCondicionadoColombo />} />
             
-            {/* Páginas locais bairro × serviço (72) */}
-            {BAIRRO_SERVICOS.map((b) => (
-              <Route key={b.path} path={b.path} element={<BairroServicoPage data={b} />} />
-            ))}
+            {/* Páginas locais bairro × serviço (~672) — split por rota */}
+            <Route
+              path="/local/:slug"
+              element={
+                <Suspense fallback={<RouteLoader />}>
+                  <BairroServicoPage />
+                </Suspense>
+              }
+            />
 
             <Route path="/locais" element={<Locais />} />
             <Route
