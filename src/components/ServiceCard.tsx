@@ -18,9 +18,13 @@ const ServiceCard = ({ title, description, icon: Icon, href, items, image }: Ser
     >
       {image && (
         <div className="relative h-28 md:h-40 overflow-hidden">
-          <img 
-            src={image} 
-            alt={title} 
+          <img
+            src={image}
+            alt={title}
+            width={640}
+            height={360}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
