@@ -220,13 +220,13 @@ const LeadMagnetPMOC = () => {
                     size="lg"
                     className="gap-2"
                     onClick={() => {
-                      downloadPmocPreviewPdf({
+                      void downloadPmocPreviewPdf({
                         nome: submitted.nome,
                         organizacao: submitted.organizacao,
                         cidade: submitted.cidade,
                         unidades: submitted.unidades,
                         policyVersion: POLICY_VERSION,
-                      });
+                      }).catch((err) => console.error("PMOC preview PDF failed", err));
                       trackB2B({ event: "pmoc_pdf_download", segment: "condominio" });
                     }}
                   >
