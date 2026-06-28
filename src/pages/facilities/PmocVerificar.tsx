@@ -145,7 +145,7 @@ const PmocVerificar = () => {
                   size="lg"
                   className="gap-2"
                   onClick={() => {
-                    downloadPmocFullPdf({
+                    void downloadPmocFullPdf({
                       nome: data.nome,
                       organizacao: data.organizacao,
                       cidade: data.cidade,
@@ -153,7 +153,7 @@ const PmocVerificar = () => {
                       email: data.email,
                       policyVersion: data.policyVersion,
                       confirmedAt: data.confirmedAt,
-                    });
+                    }).catch((err) => console.error("PMOC full PDF failed", err));
                     trackB2B({
                       event: "pmoc_pdf_download",
                       segment: "condominio",
