@@ -78,7 +78,7 @@ const Tecnicos = () => {
                   <Link key={c.slug} to={`/tecnicos/${c.slug}`}
                     className="group rounded-2xl overflow-hidden border border-border/60 bg-card shadow-card hover:shadow-lg transition-all">
                     <div className="aspect-[4/3] overflow-hidden bg-muted">
-                      <img src={c.heroImage} alt={c.serviceName} loading="lazy" decoding="async"
+                      <img src={c.heroImage} alt={c.serviceName} width={640} height={480} loading="lazy" decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                     <div className="p-5">
