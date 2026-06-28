@@ -1,4 +1,14 @@
-import { jsPDF } from "jspdf";
+import type { jsPDF as JsPDFType } from "jspdf";
+
+// Lazy import: o jspdf só é baixado quando o usuário gera o PDF completo.
+let _JsPDFCtor: typeof import("jspdf").jsPDF | null = null;
+const loadJsPDF = async () => {
+  if (!_JsPDFCtor) {
+    const mod = await import("jspdf");
+    _JsPDFCtor = mod.jsPDF;
+  }
+  return _JsPDFCtor;
+};
 
 /**
  * Checklist PMOC completo (multi-página), liberado APÓS confirmação
@@ -121,8 +131,9 @@ const renderFooter = (doc: jsPDF, page: number, total: number) => {
   doc.text(`Página ${page} / ${total}`, pageW - 14, pageH - 5, { align: "right" });
 };
 
-export const generatePmocFullPdf = (input: PmocFullPdfInput): jsPDF => {
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
+export const generatePmocFullPdf = async (input: PmocFullPdfInput): Promise<JsPDFType> => {
+  const JsPDF = await loadJsPDF();
+  const doc = new JsPDF({ unit: "mm", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
   const margin = 14;
   const usable = pageW - margin * 2;
@@ -229,8 +240,8 @@ export const generatePmocFullPdf = (input: PmocFullPdfInput): jsPDF => {
   return doc;
 };
 
-export const downloadPmocFullPdf = (input: PmocFullPdfInput) => {
-  const doc = generatePmocFullPdf(input);
+export const downloadPmocFullPdf = async (input: PmocFullPdfInput) => {
+  const doc = await generatePmocFullPdf(input);
   const safe = (input.organizacao || input.nome || "condominio")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
