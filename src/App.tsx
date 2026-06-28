@@ -37,9 +37,10 @@ import NotFound from "./pages/NotFound";
 
 // Admin Panel
 
-// Bairro x Serviço (72 páginas locais geradas dinamicamente)
-import BairroServicoPage from "./components/BairroServicoPage";
-import { BAIRRO_SERVICOS } from "./data/bairroServicos";
+// Bairro × Serviço (~672 páginas locais). O componente e o dataset pesado
+// (BAIRRO_SERVICOS) só são baixados quando o usuário visita /local/:slug,
+// evitando carregamento eager no bundle principal.
+const BairroServicoPage = lazy(() => import("./components/BairroServicoPage"));
 
 // Bairros principais (Marido de Aluguel)
 
