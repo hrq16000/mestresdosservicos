@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import ServiceOrderForm from "@/components/ServiceOrderForm";
 
 const Section = ({ icon: Icon, number, title, children }: { icon: React.ElementType; number: string; title: string; children: React.ReactNode }) => (
   <div className="bg-card rounded-2xl p-6 md:p-8 shadow-card border border-border/50">
@@ -315,34 +316,37 @@ const TermosOrcamento = () => {
               {/* Rede nacional + janela 24h */}
               <Section icon={Globe2} number="10" title="Rede nacional de parceiros e janela de 24h">
                 <p>
-                  Não temos unidade única nem centralização. Trabalhamos com <strong className="text-foreground">mais de 5 prestadores em todo o Brasil</strong>.
-                  Após a coleta, o equipamento pode ser encaminhado para qualquer parceiro da rede para diagnóstico e reparo.
+                  Não temos unidade única nem centralização. Trabalhamos com uma <strong className="text-foreground">rede de mais de 5 mil prestadores parceiros em todo o Brasil</strong>.
+                  Após a coleta, dependendo do defeito e da disponibilidade técnica, o equipamento pode ser <strong className="text-foreground">enviado para outra cidade ou estado</strong> do parceiro responsável pelo diagnóstico e reparo. O rastreio é informado por WhatsApp.
                 </p>
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-100">
                   <p className="mb-2"><strong>R$ 99,99</strong> — cobre isoladamente <em>coleta</em>, <em>entrega</em>, <em>visita técnica até 30 min</em> ou <em>diagnóstico em bancada</em> num parceiro. Cliente pode cancelar em até <strong>24h após a coleta</strong> e paga apenas esta taxa.</p>
                   <p className="mb-2"><strong>R$ 299,99</strong> — valor mínimo após 24h da coleta. Inclui diagnóstico + coleta + tentativa de reparo compatível (sem substituição de peça) + entrega. Peças <strong>não</strong> inclusas.</p>
-                  <p>Atendimento sem custo é oferecido <strong>somente via WhatsApp</strong>.</p>
+                  <p>Conversar e pedir orçamento pelo <strong>WhatsApp é 100% gratuito</strong> — nenhum valor é cobrado só para tirar dúvidas.</p>
                 </div>
               </Section>
 
-              {/* Ordem de Serviço formal */}
-              <div className="bg-primary text-primary-foreground rounded-2xl p-6 md:p-8 shadow-card">
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <FileSignature className="h-6 w-6" />
+              {/* Ordem de Serviço formal — embutida na página */}
+              <div id="ordem-de-servico" className="bg-card rounded-2xl p-6 md:p-8 shadow-card border border-primary/30">
+                <div className="flex items-start gap-4 mb-6">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <FileSignature className="h-6 w-6 text-primary" />
                   </div>
                   <div>
-                    <h2 className="font-display text-xl md:text-2xl font-bold">Abrir Ordem de Serviço formal</h2>
-                    <p className="text-primary-foreground/80 text-sm mt-1">
-                      Para prosseguir com coleta ou atendimento, preencha a OS — nome, WhatsApp, descrição, mídia obrigatória e aceite dos termos com registro técnico (IP, geo, dispositivo).
+                    <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Termo de Responsabilidade</span>
+                    <h2 className="font-display text-xl md:text-2xl font-bold text-foreground">Abrir Ordem de Serviço</h2>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      Preencha nome, WhatsApp, foto do equipamento (obrigatória — funciona como termo de estado do bem)
+                      e aceite consciente dos termos, valores e logística. O aceite de IP, geolocalização e dados do
+                      dispositivo é <strong>opcional e explicado</strong> antes da coleta (LGPD).
                     </p>
                   </div>
                 </div>
-                <Button asChild variant="secondary" size="lg">
-                  <Link to="/ordem-de-servico">
-                    <FileSignature className="h-4 w-4 mr-2" /> Abrir Ordem de Serviço
-                  </Link>
-                </Button>
+                <ServiceOrderForm />
+                <p className="text-[11px] text-muted-foreground mt-4">
+                  Prefere abrir em página cheia?{" "}
+                  <Link to="/ordem-de-servico" className="underline">Ir para /ordem-de-servico</Link>.
+                </p>
               </div>
 
               <div className="text-center text-xs text-muted-foreground pt-4">
