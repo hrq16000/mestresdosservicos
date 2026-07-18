@@ -84,7 +84,7 @@ export const submitServiceOrder = async (payload: ServiceOrderPayload) => {
     accepted_terms: payload.acceptedTerms,
     accepted_no_refund: payload.acceptedNoRefund,
   };
-  const { error } = await supabase.from("service_orders").insert(row);
+  const { error } = await supabase.from("service_orders").insert([row]);
   if (error) throw error;
   return { protocol };
 };

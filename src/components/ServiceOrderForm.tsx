@@ -33,8 +33,8 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
   const [submitting, setSubmitting] = useState(false);
   const [protocol, setProtocol] = useState<string | null>(null);
 
-  const goNext = () => setStep((s) => Math.min(5, (s + 1) as Step));
-  const goBack = () => setStep((s) => Math.max(1, (s - 1) as Step));
+  const goNext = () => setStep((s) => (Math.min(5, s + 1) as Step));
+  const goBack = () => setStep((s) => (Math.max(1, s - 1) as Step));
 
   const canStep1 = name.trim().length >= 3 && whatsapp.replace(/\D/g, "").length >= 10;
   const canStep2 = mediaConfirmed && description.trim().length >= 10;
