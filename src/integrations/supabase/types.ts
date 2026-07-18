@@ -715,6 +715,7 @@ export type Database = {
           accepted_no_refund: boolean
           accepted_terms: boolean
           address: string | null
+          admin_notes: string | null
           created_at: string
           description: string | null
           device: string | null
@@ -725,7 +726,10 @@ export type Database = {
           name: string
           protocol: string
           route: string | null
+          status: Database["public"]["Enums"]["service_order_status"]
+          status_updated_at: string
           terms_version: string
+          updated_at: string
           user_agent: string | null
           viewport: string | null
           whatsapp: string
@@ -735,6 +739,7 @@ export type Database = {
           accepted_no_refund?: boolean
           accepted_terms?: boolean
           address?: string | null
+          admin_notes?: string | null
           created_at?: string
           description?: string | null
           device?: string | null
@@ -745,7 +750,10 @@ export type Database = {
           name: string
           protocol: string
           route?: string | null
+          status?: Database["public"]["Enums"]["service_order_status"]
+          status_updated_at?: string
           terms_version: string
+          updated_at?: string
           user_agent?: string | null
           viewport?: string | null
           whatsapp: string
@@ -755,6 +763,7 @@ export type Database = {
           accepted_no_refund?: boolean
           accepted_terms?: boolean
           address?: string | null
+          admin_notes?: string | null
           created_at?: string
           description?: string | null
           device?: string | null
@@ -765,7 +774,10 @@ export type Database = {
           name?: string
           protocol?: string
           route?: string | null
+          status?: Database["public"]["Enums"]["service_order_status"]
+          status_updated_at?: string
           terms_version?: string
+          updated_at?: string
           user_agent?: string | null
           viewport?: string | null
           whatsapp?: string
@@ -1032,6 +1044,17 @@ export type Database = {
           urgencia: string
         }[]
       }
+      lookup_service_order_status: {
+        Args: { _protocol: string; _wpp_last4: string }
+        Returns: {
+          admin_notes: string
+          created_at: string
+          protocol: string
+          status: Database["public"]["Enums"]["service_order_status"]
+          status_label: string
+          status_updated_at: string
+        }[]
+      }
       partner_coverage_stats: {
         Args: never
         Returns: {
@@ -1044,6 +1067,12 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"
+      service_order_status:
+        | "recebida"
+        | "em_diagnostico"
+        | "enviada_parceiro"
+        | "concluida"
+        | "cancelada"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1172,6 +1201,13 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "moderator", "user"],
+      service_order_status: [
+        "recebida",
+        "em_diagnostico",
+        "enviada_parceiro",
+        "concluida",
+        "cancelada",
+      ],
     },
   },
 } as const
