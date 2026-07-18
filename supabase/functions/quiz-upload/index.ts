@@ -86,9 +86,16 @@ Deno.serve(async (req) => {
       return fail('upload_failed', `Falha no envio: ${upErr.message}`, 500)
     }
 
-    // URL pública permanente (bucket é público; path tem UUID aleatório).
-    const { data: pub } = admin.storage.from('quiz-photos').getPublicUrl(path)
-    return new Response(JSON.stringify({ url: pub.publicUrl, path }), {
+    // Bucket é privado — geramos URL assinada de longa duração (1 ano) para
+    // uso pelos admins que precisam abrir a foto original. O path é armazenado
+    // junto para permitir regenerar assinaturas quando expirar.
+    const { data: signed, error: signErr } = await admin.storage
+      .from('quiz-photos')
+      .createSignedUrl(path, 60 * 60 * 24 * 365)
+    if (signErr || !signed?.signedUrl) {
+      return fail('sign_failed', `Falha ao assinar URL: ${signErr?.message ?? 'desconhecido'}`, 500)
+    }
+    return new Response(JSON.stringify({ url: signed.signedUrl, path }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
