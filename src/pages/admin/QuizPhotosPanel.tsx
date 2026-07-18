@@ -12,6 +12,8 @@ import QuizPhotoThumb from "@/components/QuizPhotoThumb";
 
 interface PhotoEntry {
   url: string;
+  path?: string;
+  signedUrl?: string;
   name?: string;
   submission_id: string;
   submission_at: string;
@@ -20,6 +22,11 @@ interface PhotoEntry {
 }
 
 type Status = "checking" | "ok" | "404" | "error";
+
+const extractPath = (u: string): string | null => {
+  const m = u.match(/\/quiz-photos\/([^?]+)/);
+  return m ? decodeURIComponent(m[1]) : null;
+};
 
 const checkUrl = async (url: string): Promise<Status> => {
   try {
@@ -62,6 +69,7 @@ const QuizPhotosPanel = () => {
         if (typeof p?.url === "string") {
           flat.push({
             url: p.url,
+            path: p.path ?? extractPath(p.url) ?? undefined,
             name: p.name,
             submission_id: (row as any).id,
             submission_at: (row as any).created_at,
@@ -73,11 +81,28 @@ const QuizPhotosPanel = () => {
     }
     setItems(flat);
     setLoading(false);
-    // Dispara checagens em paralelo (limite simples).
-    flat.forEach((it) => {
+    // Bucket agora é privado — geramos URL assinada por path e checamos.
+    for (const it of flat) {
       setStatus((s) => ({ ...s, [it.url]: "checking" }));
-      checkUrl(it.url).then((st) => setStatus((s) => ({ ...s, [it.url]: st })));
-    });
+      const path = it.path;
+      if (!path) {
+        setStatus((s) => ({ ...s, [it.url]: "error" }));
+        continue;
+      }
+      supabase.storage
+        .from("quiz-photos")
+        .createSignedUrl(path, 60 * 60)
+        .then(({ data: sd, error: se }) => {
+          if (se || !sd?.signedUrl) {
+            setStatus((s) => ({ ...s, [it.url]: "404" }));
+            return;
+          }
+          setItems((arr) =>
+            arr.map((x) => (x.url === it.url ? { ...x, signedUrl: sd.signedUrl } : x)),
+          );
+          checkUrl(sd.signedUrl).then((st) => setStatus((s) => ({ ...s, [it.url]: st })));
+        });
+    }
   };
 
   useEffect(() => { load(); }, []);
