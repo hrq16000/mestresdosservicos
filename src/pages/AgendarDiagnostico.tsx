@@ -112,7 +112,7 @@ const AgendarDiagnostico = () => {
       `*Data preferida:* ${format(data.preferred_date, "dd/MM/yyyy")} (${periodLabel})%0A` +
       (data.endereco ? `*Endereço:* ${data.endereco}%0A` : "") +
       (data.parking_info ? `*Estacionamento:* ${data.parking_info}%0A` : "") +
-      `%0AConfirmo a *política de diagnóstico R$ 90,00*: cobrado apenas se eu cancelar ou não aprovar o orçamento. Se aprovado, é abatido do total.`;
+      `%0AConfirmo a *política de diagnóstico R$ 99,99*: cobrado apenas se eu cancelar ou não aprovar o orçamento. Se aprovado, é abatido do total.`;
     const wpp = `https://wa.me/${PHONE}?text=${msg}`;
     trackWhatsApp({ surface: "diagnostic_scheduling_confirm", service: data.servico, city: data.cidade });
     window.open(wpp, "_blank", "noopener");
@@ -257,7 +257,7 @@ const AgendarDiagnostico = () => {
 
               <div className="md:col-span-2 rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200">
                 <p>
-                  <strong>Política do diagnóstico (CDC):</strong> a visita técnica de R$ 90,00 é cobrada
+                  <strong>Política do diagnóstico (CDC):</strong> a visita técnica de R$ 99,99 é cobrada
                   somente se você <em>cancelar a visita já agendada</em> ou <em>não aprovar o orçamento</em>.
                   Aprovando o serviço, esse valor é integralmente abatido do total. Materiais, peças e
                   deslocamentos especiais entram em orçamento escrito antes da execução.
@@ -267,7 +267,7 @@ const AgendarDiagnostico = () => {
               <div className="md:col-span-2 flex items-start gap-2">
                 <Checkbox id="terms" checked={terms} onCheckedChange={(v) => setTerms(Boolean(v))} />
                 <Label htmlFor="terms" className="text-sm font-normal leading-snug cursor-pointer">
-                  Li e aceito a política de diagnóstico (R$ 90,00 cobrado apenas em caso de cancelamento
+                  Li e aceito a política de diagnóstico (R$ 99,99 cobrado apenas em caso de cancelamento
                   ou não-aprovação do orçamento) e autorizo o contato pelo WhatsApp informado.
                 </Label>
               </div>

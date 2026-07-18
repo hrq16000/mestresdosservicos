@@ -21,11 +21,11 @@ const COMMON_SERVICES = (slug: string) => [
   { title: "Eletricista 24h", href: "/eletrica", from: "R$ 99,99", note: "diagnóstico, troca de disjuntor, fiação e tomadas" },
   { title: "Encanador / Hidráulica", href: "/hidraulica", from: "R$ 99,99", note: "vazamentos, desentupimento, troca de registros" },
   { title: "Marido de Aluguel", href: "/marido-de-aluguel", from: "R$ 99,99", note: "pequenos reparos, fixações, prateleiras, suportes" },
-  { title: "Montagem de Móveis", href: `/montagem-moveis-${slug}`, from: "R$ 120,00", note: "guarda-roupas, cozinhas planejadas, escritório" },
+  { title: "Montagem de Móveis", href: `/montagem-moveis-${slug}`, from: "R$ 99,99", note: "guarda-roupas, cozinhas planejadas, escritório" },
   { title: "Pintura residencial", href: "/pintura", from: "Sob orçamento", note: "ambientes, fachadas, reparos finos" },
-  { title: "TI & Informática", href: "/informatica", from: "R$ 120,00", note: "redes, formatação, backup e impressoras" },
+  { title: "TI & Informática", href: "/informatica", from: "R$ 99,99", note: "redes, formatação, backup e impressoras" },
   { title: "CFTV & Câmeras", href: "/cftv", from: "R$ 250,00 + equipamento", note: "instalação, manutenção e visualização remota" },
-  { title: "Conserto de Eletrônicos", href: "/eletronicos", from: "R$ 90,00 (diagnóstico)", note: "TV, placas, fontes, áudio, vídeo" },
+  { title: "Conserto de Eletrônicos", href: "/eletronicos", from: "R$ 99,99 (diagnóstico)", note: "TV, placas, fontes, áudio, vídeo" },
 ];
 
 const NEARBY_ALL = [
@@ -43,7 +43,7 @@ const nearbyFor = (slug: string) => NEARBY_ALL.filter((n) => n.slug !== slug).sl
 const baseFAQ = (city: string) => [
   {
     q: `Qual o preço de um marido de aluguel em ${city}?`,
-    a: `O serviço começa em R$ 99,99 para reparos rápidos de até 30 minutos. Acima disso, calculamos por hora ou pacote, sempre com orçamento aprovado antes da execução. Em caso de visita técnica, o diagnóstico é R$ 90,00 — abatido do total se o serviço for aprovado.`,
+    a: `O serviço começa em R$ 99,99 para reparos rápidos de até 30 minutos. Acima disso, calculamos por hora ou pacote, sempre com orçamento aprovado antes da execução. Em caso de visita técnica, o diagnóstico é R$ 99,99 — abatido do total se o serviço for aprovado.`,
   },
   {
     q: `Vocês atendem em ${city} no mesmo dia?`,

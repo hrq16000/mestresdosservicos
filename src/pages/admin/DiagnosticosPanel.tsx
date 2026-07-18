@@ -246,7 +246,7 @@ const DiagnosticosPanel = () => {
                           </Button>
                           {charge && !a.fee_charged && (
                             <Button asChild size="sm" variant="outline" className="h-7 text-xs">
-                              <a target="_blank" rel="noopener" href={wppLink(a, `Olá ${a.nome.split(" ")[0]}, conforme combinado a taxa de diagnóstico R$ 90,00 será cobrada (cancelamento/não aprovação do orçamento). Posso te enviar a chave PIX?`)}>
+                              <a target="_blank" rel="noopener" href={wppLink(a, `Olá ${a.nome.split(" ")[0]}, conforme combinado a taxa de diagnóstico R$ 99,99 será cobrada (cancelamento/não aprovação do orçamento). Posso te enviar a chave PIX?`)}>
                                 <DollarSign className="h-3.5 w-3.5 mr-1" /> Cobrar
                               </a>
                             </Button>

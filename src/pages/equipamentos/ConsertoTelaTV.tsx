@@ -25,21 +25,21 @@ const DEFEITOS = [
 const MARCAS = ["Samsung", "LG", "Sony", "Philips", "TCL", "AOC", "Philco", "Panasonic", "Toshiba", "Semp", "Multilaser", "JVC"];
 
 const PRECOS = [
-  { servico: "Coleta + diagnóstico + orçamento", preco: "R$ 90,00", obs: "Sem compromisso. Se aprovar o conserto, este valor entra como entrada." },
-  { servico: "Reparo mínimo pré-aprovado", preco: "A partir de R$ 300,00", obs: "Cobre mão de obra básica + revisão. Peças orçadas separadamente." },
+  { servico: "Coleta + diagnóstico + orçamento", preco: "R$ 99,99", obs: "Sem compromisso. Se aprovar o conserto, este valor entra como entrada." },
+  { servico: "Reparo mínimo pré-aprovado", preco: "A partir de R$ 299,99", obs: "Cobre mão de obra básica + revisão. Peças orçadas separadamente." },
   { servico: "Troca de backlight (LEDs)", preco: "R$ 450 – R$ 900", obs: "Varia por polegada (32\" a 75\") e marca." },
   { servico: "Troca de placa T-CON / fonte", preco: "R$ 350 – R$ 700", obs: "Placa nova ou recondicionada testada." },
   { servico: "Troca de tela (painel completo)", preco: "Sob orçamento", obs: "Em geral só compensa em TVs acima de 55\" ou modelos premium. Avaliamos custo-benefício honestamente." },
 ];
 
 const FAQ = [
-  { q: "Quanto custa a coleta da TV em Curitiba?", a: "A coleta + diagnóstico + orçamento custa R$ 90,00 e é sem compromisso. Se você aprovar o conserto, esse valor é abatido na entrada do serviço." },
-  { q: "Qual o valor mínimo do conserto?", a: "O reparo mínimo pré-aprovado é de R$ 300,00. Esse valor cobre a mão de obra básica e a revisão. Peças (backlight, T-CON, fonte, painel) são orçadas à parte e só são compradas após sua aprovação." },
+  { q: "Quanto custa a coleta da TV em Curitiba?", a: "A coleta + diagnóstico + orçamento custa R$ 99,99 e é sem compromisso. Se você aprovar o conserto, esse valor é abatido na entrada do serviço." },
+  { q: "Qual o valor mínimo do conserto?", a: "O reparo mínimo pré-aprovado é de R$ 299,99. Esse valor cobre a mão de obra básica e a revisão. Peças (backlight, T-CON, fonte, painel) são orçadas à parte e só são compradas após sua aprovação." },
   { q: "Quanto tempo leva o conserto?", a: "O prazo padrão é de 15 a 60 dias úteis, dependendo da disponibilidade da peça (especialmente painel/tela e backlight de modelos antigos)." },
   { q: "Vale a pena trocar a tela da TV?", a: "Na maioria das TVs LED de 32\" a 50\", o painel custa próximo a uma TV nova. Em TVs OLED, 4K acima de 55\" e modelos premium pode compensar. Damos o orçamento real e você decide com transparência." },
   { q: "Vocês dão garantia no serviço?", a: "Sim. 90 dias de garantia em mão de obra (CDC) e a garantia da peça conforme o fornecedor (geralmente 90 dias)." },
   { q: "Atendem qual região?", a: "Coleta e entrega em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. Outras cidades sob consulta." },
-  { q: "E se eu não aprovar o orçamento?", a: "Você paga apenas os R$ 90,00 da coleta + diagnóstico e devolvemos a TV nas mesmas condições, sem cobrar mão de obra." },
+  { q: "E se eu não aprovar o orçamento?", a: "Você paga apenas os R$ 99,99 da coleta + diagnóstico e devolvemos a TV nas mesmas condições, sem cobrar mão de obra." },
 ];
 
 const breadcrumb = {
@@ -68,7 +68,7 @@ const service = {
     "@type": "Offer",
     priceCurrency: "BRL",
     price: "90.00",
-    description: "Coleta + diagnóstico + orçamento sem compromisso. Reparo mínimo pré-aprovado a partir de R$ 300,00.",
+    description: "Coleta + diagnóstico + orçamento sem compromisso. Reparo mínimo pré-aprovado a partir de R$ 299,99.",
   },
 };
 
@@ -134,7 +134,7 @@ const ConsertoTelaTV = () => {
               <div className="bg-card p-5 rounded-xl border text-center card-lift">
                 <Truck className="h-8 w-8 text-secondary mx-auto mb-2" />
                 <h3 className="font-semibold mb-1">Coleta + diagnóstico</h3>
-                <p className="text-sm text-muted-foreground">R$ 90,00 — sem compromisso. Abatido se aprovar o conserto.</p>
+                <p className="text-sm text-muted-foreground">R$ 99,99 — sem compromisso. Abatido se aprovar o conserto.</p>
               </div>
               <div className="bg-card p-5 rounded-xl border text-center card-lift">
                 <Wrench className="h-8 w-8 text-secondary mx-auto mb-2" />
@@ -267,7 +267,7 @@ const ConsertoTelaTV = () => {
               Sua TV com tela trincada, manchada ou apagando?
             </h2>
             <p className="text-secondary-foreground/80 mb-5">
-              Diagnóstico em até 24h após a coleta. Orçamento sem compromisso por R$ 90,00.
+              Diagnóstico em até 24h após a coleta. Orçamento sem compromisso por R$ 99,99.
             </p>
             <a href={wppUrl} target="_blank" rel="noopener noreferrer">
               <Button variant="default" size="xl" className="cta-shine gap-2">

@@ -81,12 +81,12 @@ const TermosOrcamento = () => {
                       </tr>
                       <tr className="border-t border-border/50 bg-muted/30">
                         <td className="p-3 text-foreground font-medium">Diagnóstico técnico (placas, TV, notebook, som, vídeo)</td>
-                        <td className="p-3">R$ 90,00</td>
+                        <td className="p-3">R$ 99,99</td>
                         <td className="p-3">Cobrado apenas em caso de desistência ou não aprovação do orçamento</td>
                       </tr>
                       <tr className="border-t border-border/50">
                         <td className="p-3 text-foreground font-medium">Reparo pré-aprovado (mínimo)</td>
-                        <td className="p-3">R$ 300,00</td>
+                        <td className="p-3">R$ 299,99</td>
                         <td className="p-3">Acima disso, informado previamente para aprovação</td>
                       </tr>
                       <tr className="border-t border-border/50 bg-muted/30">
@@ -132,7 +132,7 @@ const TermosOrcamento = () => {
                   Reparos eletrônicos (placas, TV, notebook, som, vídeo, periféricos, eletrodomésticos com placa) passam por
                   diagnóstico em bancada antes de qualquer orçamento definitivo.
                 </p>
-                <HighlightValue value="R$ 90,00" label="taxa de diagnóstico" />
+                <HighlightValue value="R$ 99,99" label="taxa de diagnóstico" />
                 <ul className="list-disc list-inside space-y-1 ml-2">
                   <li>Cobrado <strong className="text-foreground">somente</strong> se o cliente desistir ou não aprovar o orçamento.</li>
                   <li>Se o reparo for aprovado, o valor do diagnóstico é <strong className="text-foreground">absorvido</strong> no serviço.</li>
@@ -146,7 +146,7 @@ const TermosOrcamento = () => {
                   Para agilizar o atendimento e evitar atrasos no processo de diagnóstico técnico, os equipamentos
                   enviados para análise são cadastrados com orçamento pré-aprovado mínimo no valor de:
                 </p>
-                <HighlightValue value="R$ 300,00" label="orçamento pré-aprovado mínimo" />
+                <HighlightValue value="R$ 299,99" label="orçamento pré-aprovado mínimo" />
                 <p>
                   Esse valor representa uma <strong className="text-foreground">autorização inicial</strong> para diagnóstico técnico e possível reparo do equipamento.
                 </p>
@@ -287,7 +287,7 @@ const TermosOrcamento = () => {
                 <p>
                   Caso o cliente opte por cancelar o serviço ou desistir do reparo após a realização do diagnóstico, será cobrada uma taxa de diagnóstico no valor de:
                 </p>
-                <HighlightValue value="R$ 90,00" label="taxa de diagnóstico" />
+                <HighlightValue value="R$ 99,99" label="taxa de diagnóstico" />
                 <p>Essa taxa cobre os custos técnicos envolvidos em:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
                   <li>Análise técnica</li>

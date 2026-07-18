@@ -133,12 +133,12 @@ const ERROS = [
 const PRECOS = [
   {
     servico: "Coleta + diagnóstico + orçamento",
-    preco: "R$ 90,00",
+    preco: "R$ 99,99",
     obs: "Sem compromisso. Abatido na entrada se aprovar o conserto.",
   },
   {
     servico: "Reparo mínimo pré-aprovado",
-    preco: "A partir de R$ 300,00",
+    preco: "A partir de R$ 299,99",
     obs: "Mão de obra básica + revisão. Peças orçadas separadamente.",
   },
   {
@@ -176,11 +176,11 @@ const PRECOS = [
 const FAQ = [
   {
     q: "Quanto custa o diagnóstico do videogame em Curitiba?",
-    a: "A coleta + diagnóstico + orçamento custa R$ 90,00 e é sem compromisso. Se você aprovar o conserto, esse valor é abatido na entrada do serviço.",
+    a: "A coleta + diagnóstico + orçamento custa R$ 99,99 e é sem compromisso. Se você aprovar o conserto, esse valor é abatido na entrada do serviço.",
   },
   {
     q: "Qual o valor mínimo do conserto de videogame?",
-    a: "O reparo mínimo pré-aprovado é de R$ 300,00 — cobre mão de obra básica e revisão. Peças (cooler, leitor, HDMI, fonte, analógico, SSD) são orçadas separadamente e só compradas após sua aprovação por escrito no WhatsApp.",
+    a: "O reparo mínimo pré-aprovado é de R$ 299,99 — cobre mão de obra básica e revisão. Peças (cooler, leitor, HDMI, fonte, analógico, SSD) são orçadas separadamente e só compradas após sua aprovação por escrito no WhatsApp.",
   },
   {
     q: "Quanto tempo leva o conserto?",
@@ -237,7 +237,7 @@ const service = {
     priceCurrency: "BRL",
     price: "90.00",
     description:
-      "Coleta + diagnóstico + orçamento sem compromisso. Reparo mínimo pré-aprovado a partir de R$ 300,00.",
+      "Coleta + diagnóstico + orçamento sem compromisso. Reparo mínimo pré-aprovado a partir de R$ 299,99.",
   },
 };
 
@@ -384,7 +384,7 @@ const ConsertoVideoGame = () => {
                 <Truck className="h-8 w-8 text-secondary mx-auto mb-2" />
                 <h3 className="font-semibold mb-1">Coleta + diagnóstico</h3>
                 <p className="text-sm text-muted-foreground">
-                  R$ 90,00 — sem compromisso. Abatido se aprovar o conserto.
+                  R$ 99,99 — sem compromisso. Abatido se aprovar o conserto.
                 </p>
               </div>
               <div className="bg-card p-5 rounded-xl border text-center card-lift">
@@ -625,7 +625,7 @@ const ConsertoVideoGame = () => {
               Seu console travando, esquentando ou não ligando?
             </h2>
             <p className="text-secondary-foreground/80 mb-5">
-              Diagnóstico em até 24h após a coleta. Orçamento sem compromisso por R$ 90,00.
+              Diagnóstico em até 24h após a coleta. Orçamento sem compromisso por R$ 99,99.
             </p>
             <a href={wppUrl} target="_blank" rel="noopener noreferrer">
               <Button variant="default" size="xl" className="cta-shine gap-2">

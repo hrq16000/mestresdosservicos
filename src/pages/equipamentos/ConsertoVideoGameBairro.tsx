@@ -58,7 +58,7 @@ const ConsertoVideoGameBairro = () => {
     },
     {
       q: `Quanto custa o conserto de videogame no ${b.bairro}?`,
-      a: `Coleta + diagnóstico + orçamento custa R$ 90,00 (sem compromisso). O reparo mínimo pré-aprovado começa em R$ 300,00 de mão de obra. Peças (leitor, HDMI, fonte, SSD) são orçadas à parte e só compradas após sua aprovação por escrito.`,
+      a: `Coleta + diagnóstico + orçamento custa R$ 99,99 (sem compromisso). O reparo mínimo pré-aprovado começa em R$ 299,99 de mão de obra. Peças (leitor, HDMI, fonte, SSD) são orçadas à parte e só compradas após sua aprovação por escrito.`,
     },
     {
       q: `Em quanto tempo vocês chegam no ${b.bairro}?`,
@@ -385,7 +385,7 @@ const ConsertoVideoGameBairro = () => {
               Console parou no {b.bairro}? A gente busca.
             </h2>
             <p className="text-secondary-foreground/80 mb-5">
-              Diagnóstico em até 24h após a coleta. Orçamento sem compromisso por R$ 90,00.
+              Diagnóstico em até 24h após a coleta. Orçamento sem compromisso por R$ 99,99.
             </p>
             <Button
               variant="default"

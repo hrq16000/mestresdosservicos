@@ -66,7 +66,7 @@ const ServicePriceEstimator = ({
     return { c, d, min, max };
   }, [cat, dur]);
 
-  const message = `Olá! Quero um orçamento de *${result.c.label}* em *${city}*.%0A%0AEstimativa de tempo: *${result.d.label}*.%0AFaixa estimada no site: *${fmt(result.min)} – ${fmt(result.max)}*.%0A%0AConfirmo a política de diagnóstico: R$ 90,00 cobrado apenas se eu cancelar ou não aprovar o orçamento.`;
+  const message = `Olá! Quero um orçamento de *${result.c.label}* em *${city}*.%0A%0AEstimativa de tempo: *${result.d.label}*.%0AFaixa estimada no site: *${fmt(result.min)} – ${fmt(result.max)}*.%0A%0AConfirmo a política de diagnóstico: R$ 99,99 cobrado apenas se eu cancelar ou não aprovar o orçamento.`;
   const wppUrl = `https://wa.me/${PHONE}?text=${message}`;
 
   return (
@@ -129,7 +129,7 @@ const ServicePriceEstimator = ({
       </div>
 
       <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 mb-4">
-        <strong>Diagnóstico R$ 90,00:</strong> cobrado <em>apenas</em> se o serviço for cancelado pelo cliente ou se o orçamento não for aprovado. Se aprovado, o valor é abatido do total.
+        <strong>Diagnóstico R$ 99,99:</strong> cobrado <em>apenas</em> se o serviço for cancelado pelo cliente ou se o orçamento não for aprovado. Se aprovado, o valor é abatido do total.
       </div>
 
       <div className="flex flex-wrap gap-2">

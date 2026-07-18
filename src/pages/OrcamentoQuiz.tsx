@@ -256,7 +256,7 @@ const OrcamentoQuiz = () => {
       (nome ? `*Nome:* ${nome}%0A` : "") +
       (telefone ? `*WhatsApp:* ${telefone}%0A` : "") +
       `%0A*Política comercial:* Orçamento por WhatsApp é *100%25 grátis*. Visita técnica presencial = *R$ 99,99* (até 30 min), *abatidos integralmente* do orçamento final se o serviço for aprovado.` +
-      `%0AConfirmo a *política de diagnóstico R$ 90,00*: cobrado apenas se eu cancelar ou não aprovar o orçamento. Se aprovado, é abatido do total.`
+      `%0AConfirmo a *política de diagnóstico R$ 99,99*: cobrado apenas se eu cancelar ou não aprovar o orçamento. Se aprovado, é abatido do total.`
     );
   };
 
@@ -624,7 +624,7 @@ const OrcamentoQuiz = () => {
 
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex gap-2">
                   <ShieldCheck className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                  <span><strong>Diagnóstico R$ 90,00:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
+                  <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-3">
