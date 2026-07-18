@@ -312,10 +312,6 @@ const TermosOrcamento = () => {
                 </p>
               </Section>
 
-              {/* Última atualização */}
-              <div className="text-center text-xs text-muted-foreground pt-4">
-              </div>
-
               {/* Rede nacional + janela 24h */}
               <Section icon={Globe2} number="10" title="Rede nacional de parceiros e janela de 24h">
                 <p>
