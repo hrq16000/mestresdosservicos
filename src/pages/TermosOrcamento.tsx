@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { FileText, Truck, Clock, Wrench, XCircle, CheckCircle, AlertTriangle, Shield, MessageCircle, Car, FlaskConical, Search } from "lucide-react";
+import { FileText, Truck, Clock, Wrench, XCircle, CheckCircle, AlertTriangle, Shield, MessageCircle, Car, FlaskConical, Search, Globe2, FileSignature } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -81,12 +82,12 @@ const TermosOrcamento = () => {
                       </tr>
                       <tr className="border-t border-border/50 bg-muted/30">
                         <td className="p-3 text-foreground font-medium">Diagnóstico técnico (placas, TV, notebook, som, vídeo)</td>
-                        <td className="p-3">R$ 90,00</td>
+                        <td className="p-3">R$ 99,99</td>
                         <td className="p-3">Cobrado apenas em caso de desistência ou não aprovação do orçamento</td>
                       </tr>
                       <tr className="border-t border-border/50">
                         <td className="p-3 text-foreground font-medium">Reparo pré-aprovado (mínimo)</td>
-                        <td className="p-3">R$ 300,00</td>
+                        <td className="p-3">R$ 299,99</td>
                         <td className="p-3">Acima disso, informado previamente para aprovação</td>
                       </tr>
                       <tr className="border-t border-border/50 bg-muted/30">
@@ -132,7 +133,7 @@ const TermosOrcamento = () => {
                   Reparos eletrônicos (placas, TV, notebook, som, vídeo, periféricos, eletrodomésticos com placa) passam por
                   diagnóstico em bancada antes de qualquer orçamento definitivo.
                 </p>
-                <HighlightValue value="R$ 90,00" label="taxa de diagnóstico" />
+                <HighlightValue value="R$ 99,99" label="taxa de diagnóstico" />
                 <ul className="list-disc list-inside space-y-1 ml-2">
                   <li>Cobrado <strong className="text-foreground">somente</strong> se o cliente desistir ou não aprovar o orçamento.</li>
                   <li>Se o reparo for aprovado, o valor do diagnóstico é <strong className="text-foreground">absorvido</strong> no serviço.</li>
@@ -146,7 +147,7 @@ const TermosOrcamento = () => {
                   Para agilizar o atendimento e evitar atrasos no processo de diagnóstico técnico, os equipamentos
                   enviados para análise são cadastrados com orçamento pré-aprovado mínimo no valor de:
                 </p>
-                <HighlightValue value="R$ 300,00" label="orçamento pré-aprovado mínimo" />
+                <HighlightValue value="R$ 299,99" label="orçamento pré-aprovado mínimo" />
                 <p>
                   Esse valor representa uma <strong className="text-foreground">autorização inicial</strong> para diagnóstico técnico e possível reparo do equipamento.
                 </p>
@@ -287,7 +288,7 @@ const TermosOrcamento = () => {
                 <p>
                   Caso o cliente opte por cancelar o serviço ou desistir do reparo após a realização do diagnóstico, será cobrada uma taxa de diagnóstico no valor de:
                 </p>
-                <HighlightValue value="R$ 90,00" label="taxa de diagnóstico" />
+                <HighlightValue value="R$ 99,99" label="taxa de diagnóstico" />
                 <p>Essa taxa cobre os custos técnicos envolvidos em:</p>
                 <ul className="list-disc list-inside space-y-1 ml-2">
                   <li>Análise técnica</li>
@@ -311,7 +312,39 @@ const TermosOrcamento = () => {
                 </p>
               </Section>
 
-              {/* Última atualização */}
+              {/* Rede nacional + janela 24h */}
+              <Section icon={Globe2} number="10" title="Rede nacional de parceiros e janela de 24h">
+                <p>
+                  Não temos unidade única nem centralização. Trabalhamos com <strong className="text-foreground">mais de 5 prestadores em todo o Brasil</strong>.
+                  Após a coleta, o equipamento pode ser encaminhado para qualquer parceiro da rede para diagnóstico e reparo.
+                </p>
+                <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-100">
+                  <p className="mb-2"><strong>R$ 99,99</strong> — cobre isoladamente <em>coleta</em>, <em>entrega</em>, <em>visita técnica até 30 min</em> ou <em>diagnóstico em bancada</em> num parceiro. Cliente pode cancelar em até <strong>24h após a coleta</strong> e paga apenas esta taxa.</p>
+                  <p className="mb-2"><strong>R$ 299,99</strong> — valor mínimo após 24h da coleta. Inclui diagnóstico + coleta + tentativa de reparo compatível (sem substituição de peça) + entrega. Peças <strong>não</strong> inclusas.</p>
+                  <p>Atendimento sem custo é oferecido <strong>somente via WhatsApp</strong>.</p>
+                </div>
+              </Section>
+
+              {/* Ordem de Serviço formal */}
+              <div className="bg-primary text-primary-foreground rounded-2xl p-6 md:p-8 shadow-card">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <FileSignature className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h2 className="font-display text-xl md:text-2xl font-bold">Abrir Ordem de Serviço formal</h2>
+                    <p className="text-primary-foreground/80 text-sm mt-1">
+                      Para prosseguir com coleta ou atendimento, preencha a OS — nome, WhatsApp, descrição, mídia obrigatória e aceite dos termos com registro técnico (IP, geo, dispositivo).
+                    </p>
+                  </div>
+                </div>
+                <Button asChild variant="secondary" size="lg">
+                  <Link to="/ordem-de-servico">
+                    <FileSignature className="h-4 w-4 mr-2" /> Abrir Ordem de Serviço
+                  </Link>
+                </Button>
+              </div>
+
               <div className="text-center text-xs text-muted-foreground pt-4">
                 <p>Última atualização: {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}</p>
                 <p className="mt-1">

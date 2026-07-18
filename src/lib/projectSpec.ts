@@ -47,7 +47,7 @@ export function buildProjectSpecMarkdown(): string {
   lines.push(`- Visita técnica/orçamento combinada por WhatsApp antes do deslocamento.`);
   lines.push("");
   lines.push(`### 3.2 Assistência Técnica (TV, som, eletrodomésticos)`);
-  lines.push(`- Visita técnica/diagnóstico **a partir de R$ 120,00**, abatida do total se aprovado.`);
+  lines.push(`- Visita técnica/diagnóstico **a partir de R$ 99,99**, abatida do total se aprovado.`);
   lines.push(`- Em caso de desistência após orçamento, cobra-se apenas a visita.`);
   lines.push("");
   lines.push(`### 3.3 TI / Informática (3 pacotes)`);
@@ -56,12 +56,13 @@ export function buildProjectSpecMarkdown(): string {
   }
   lines.push("");
   lines.push(`### 3.4 Reparo Eletrônico Avançado (MacBook, iPhone, GPU)`);
-  lines.push(`- Autorização de **R$ 300,00** para diagnóstico técnico em bancada.`);
-  lines.push(`- **R$ 90,00** em caso de desistência após orçamento.`);
-  lines.push(`- Valores abatidos se o reparo for aprovado.`);
+  lines.push(`- Diagnóstico em bancada (equipamento levado a um parceiro): **R$ 99,99**, sem compromisso.`);
+  lines.push(`- Coleta, entrega e visita técnica presencial até 30 min: **R$ 99,99** cada item.`);
+  lines.push(`- Após 24h da coleta o valor mínimo passa a ser **R$ 299,99** (diagnóstico + coleta + tentativa de reparo compatível + entrega inclusos; peças à parte).`);
+  lines.push(`- Rede nacional: o equipamento pode ser encaminhado para qualquer parceiro no Brasil.`);
   lines.push("");
   lines.push(`### 3.5 CFTV / Câmeras`);
-  lines.push(`- Visita técnica para levantamento **a partir de R$ 120,00**, abatida se o projeto for aprovado.`);
+  lines.push(`- Visita técnica para levantamento **a partir de R$ 99,99**, abatida se o projeto for aprovado.`);
   lines.push("");
 
   // 4. Botão WhatsApp

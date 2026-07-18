@@ -86,7 +86,7 @@ const RELATED_PAGES = [
 ];
 
 const PRECOS = [
-  { servico: "Coleta + diagnóstico + orçamento", preco: "R$ 90,00", obs: "Sem compromisso. Abatido se aprovar o reparo." },
+  { servico: "Coleta + diagnóstico + orçamento", preco: "R$ 99,99", obs: "Sem compromisso. Abatido se aprovar o reparo." },
   { servico: "Reflash de firmware (loop infinito após atualização)", preco: "R$ 800 – R$ 1.800", obs: "Para TVs TCL, Roku, Philco, Multilaser e similares." },
   { servico: "Troca de chip eMMC com regravação", preco: "R$ 1.500 – R$ 2.800", obs: "Quando a memória de armazenamento queima de vez." },
   { servico: "Reparo de fonte + capacitores premium", preco: "R$ 350 – R$ 750", obs: "Capacitores Rubycon/Nichicon (longa vida)." },

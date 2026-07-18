@@ -171,22 +171,22 @@ export const ARTICLES: BlogArticle[] = [
   {
     slug: "como-funciona-orcamento-pre-aprovado",
     title: "Como funciona o orçamento pré-aprovado para reparo técnico",
-    excerpt: "Entenda a autorização inicial de R$ 300,00 para diagnóstico, prazos médios de reparo e a política de cancelamento de R$ 90,00.",
+    excerpt: "Entenda a taxa de R$ 99,99 do diagnóstico em bancada, a janela de 24h e o valor mínimo de R$ 299,99 após a coleta.",
     keywords: "orçamento técnico, conserto eletrodoméstico curitiba",
     category: "Assistência Técnica",
     readTime: "4 min",
     contentHtml: `
       <p>O modelo de <strong>orçamento pré-aprovado</strong> evita surpresas para o cliente e protege o tempo do técnico. Funciona assim:</p>
-      <h2>1. Autorização de R$ 300,00 para diagnóstico</h2>
-      <p>Ao agendar o serviço, o cliente autoriza R$ 300,00 referentes ao diagnóstico técnico (deslocamento + análise + relatório). Esse valor é integralmente abatido se o reparo for aprovado.</p>
+      <h2>1. Diagnóstico por R$ 99,99 — janela de 24h</h2>
+      <p>A coleta, a entrega, a visita técnica presencial até 30 minutos e o diagnóstico em bancada (equipamento levado a um parceiro) custam <strong>R$ 99,99</strong> cada. Se o cliente decidir cancelar em até <strong>24 horas após a coleta</strong>, esse é o único valor devido. Após 24h da coleta o valor mínimo passa a ser <strong>R$ 299,99</strong>, cobrindo diagnóstico + coleta + tentativa de reparo compatível + entrega (peças à parte).</p>
       <h2>2. Orçamento detalhado em até 24h</h2>
       <p>Após a análise, o técnico envia o orçamento por escrito (peças, mão de obra, prazo, garantia).</p>
       <h2>3. Cliente aprova ou desiste</h2>
-      <p>Se aprovar, o reparo segue. Se desistir, é cobrada a taxa de cancelamento de R$ 90,00 (cobrindo deslocamento e tempo do técnico). O equipamento é devolvido sem alteração.</p>
+      <p>Se aprovar, o reparo segue. Se desistir, é cobrada a taxa de cancelamento de R$ 99,99 (cobrindo deslocamento e tempo do técnico). O equipamento é devolvido sem alteração.</p>
       <p>Esse modelo está em conformidade com o <strong>CDC (art. 40)</strong> — orçamento prévio é direito do consumidor.</p>
     `,
     faq: [
-      { q: "O que acontece se eu aprovar o orçamento?", a: "Os R$ 300,00 da autorização inicial são abatidos do valor final do reparo." },
+      { q: "O que acontece se eu aprovar o orçamento?", a: "O valor de R$ 99,99 do diagnóstico é abatido do total. Se o reparo passar do mínimo pré-aprovado de R$ 299,99, você é informado por escrito antes de qualquer execução." },
       { q: "Por que existe taxa de cancelamento?", a: "Para cobrir deslocamento, tempo técnico e elaboração do relatório quando o cliente decide não prosseguir." },
       { q: "Recebo nota fiscal?", a: "Sim, sempre. Nota fiscal de serviço é obrigatória e parte do nosso processo." },
     ],
@@ -703,7 +703,7 @@ export const ARTICLES: BlogArticle[] = [
       },
       {
         q: "Quanto custa consertar uma TV Smart que não liga em Curitiba?",
-        a: "Coleta + diagnóstico: R$ 90,00 (sem compromisso). Reparo de fonte com troca de capacitores: R$ 350 a R$ 750. Reflash de firmware: R$ 800 a R$ 1.800. Troca de eMMC: R$ 1.500 a R$ 2.800. Troca de placa principal: R$ 1.200 a R$ 3.500. Sempre orçado por escrito antes da compra de peça.",
+        a: "Coleta + diagnóstico: R$ 99,99 (sem compromisso). Reparo de fonte com troca de capacitores: R$ 350 a R$ 750. Reflash de firmware: R$ 800 a R$ 1.800. Troca de eMMC: R$ 1.500 a R$ 2.800. Troca de placa principal: R$ 1.200 a R$ 3.500. Sempre orçado por escrito antes da compra de peça.",
       },
       {
         q: "Vale a pena gastar R$ 1.500 no conserto se uma TV nova custa R$ 3.000?",
@@ -767,7 +767,7 @@ export const ARTICLES: BlogArticle[] = [
       { q: "TV não liga e o LED está apagado. O que pode ser?", a: "Na maioria dos casos é fonte queimada ou capacitor estufado. Reparo entre R$ 350 e R$ 750 com troca de capacitores Rubycon/Nichicon de longa vida." },
       { q: "O LED da minha TV pisca várias vezes. O que significa?", a: "É código de erro. 2 piscadas = fonte, 4 = backlight, 6 = T-CON, 10+ = placa principal. O reparo varia de R$ 550 a R$ 2.200 conforme o módulo afetado." },
       { q: "Vale a pena gastar R$ 1.800 no conserto se a TV é de 2022?", a: "Vale, sim. TV nova equivalente custa R$ 3.000 a R$ 4.500 hoje. Você economiza pelo menos R$ 1.200 e mantém a TV que conhece, com garantia de 90 dias." },
-      { q: "Quanto custa o diagnóstico em Curitiba?", a: "R$ 90,00 com coleta em domicílio, sem compromisso. O valor é abatido na entrada se você aprovar o reparo." },
+      { q: "Quanto custa o diagnóstico em Curitiba?", a: "R$ 99,99 com coleta em domicílio, sem compromisso. O valor é abatido na entrada se você aprovar o reparo." },
       { q: "Quanto tempo demora?", a: "Reparo de fonte: 3 a 5 dias úteis. Troca de placa principal ou backlight: 7 a 20 dias úteis, conforme disponibilidade da peça." },
     ],
   },

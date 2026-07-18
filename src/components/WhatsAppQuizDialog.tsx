@@ -181,14 +181,14 @@ const getTermsCopy = (
     return {
       title: "Antes de prosseguir",
       body:
-        "Para reparo eletrônico avançado (MacBook, iPhone, placa de vídeo) há autorização de R$ 300,00 para diagnóstico técnico em bancada e R$ 90,00 em caso de desistência após orçamento. Valores abatidos se o reparo for aprovado.",
+        "Reparo eletrônico avançado (MacBook, iPhone, GPU): diagnóstico em bancada por R$ 99,99 sem compromisso. Cliente decide em até 24h após a coleta. Depois de 24h o valor mínimo passa a R$ 299,99 (diagnóstico + coleta + tentativa de reparo compatível + entrega; peças à parte). Nossa rede é nacional, o equipamento pode ir a qualquer parceiro no Brasil.",
     };
   }
   if (s.includes("assistência") || s.includes("assistencia") || s.includes("eletrodom") || s.includes("tv") || s.includes("som")) {
     return {
       title: "Antes de prosseguir",
       body:
-        "Para assistência técnica de TV, som e eletrodomésticos: visita técnica/diagnóstico a partir de R$ 120,00, abatido do total se o serviço for aprovado. Em caso de desistência após orçamento, é cobrada apenas a visita.",
+        "Para assistência técnica de TV, som e eletrodomésticos: visita técnica/diagnóstico a partir de R$ 99,99, abatido do total se o serviço for aprovado. Em caso de desistência após orçamento, é cobrada apenas a visita.",
     };
   }
   if (isInformaticaService(service)) {
@@ -209,7 +209,7 @@ const getTermsCopy = (
     return {
       title: "Antes de prosseguir",
       body:
-        "CFTV/câmeras: visita técnica para levantamento e orçamento a partir de R$ 120,00, abatida do total se o projeto for aprovado.",
+        "CFTV/câmeras: visita técnica para levantamento e orçamento a partir de R$ 99,99, abatida do total se o projeto for aprovado.",
     };
   }
   if (s.includes("elétric") || s.includes("eletric")) {
@@ -1008,8 +1008,8 @@ const WhatsAppQuizDialog = ({
     const showWarranty = isWarrantyEligible(service, subService);
     const warrantyLine = showWarranty
       ? warrantyMode === "conserto"
-        ? "*Modalidade:* Conserto autorizado a partir de R$ 300,00 — com garantia de 90 dias no serviço executado e garantia do fabricante nas peças trocadas."
-        : "*Modalidade:* Orçamento sem compromisso — avaliação técnica primeiro; conserto só com seu aceite (a partir de R$ 300,00, garantia de 90 dias)."
+        ? "*Modalidade:* Conserto autorizado a partir de R$ 299,99 — com garantia de 90 dias no serviço executado e garantia do fabricante nas peças trocadas."
+        : "*Modalidade:* Orçamento sem compromisso — avaliação técnica primeiro; conserto só com seu aceite (a partir de R$ 299,99, garantia de 90 dias)."
       : "";
     const fallbackModality =
       !pkgChosen && !showWarranty
@@ -1017,7 +1017,7 @@ const WhatsAppQuizDialog = ({
         : "";
     // Condições de atendimento detalhadas para placa/TV/som.
     const warrantyConditions = showWarranty
-      ? "*Condições:* Atendimento seg-sáb 8h-18h. Diagnóstico em ~24-48h após chegada à bancada. Garantia de 90 dias no serviço executado. Caso desistência ou orçamento não aprovado, é cobrada apenas a taxa de diagnóstico de R$ 90,00 (já inclui eventual coleta/devolução); aprovado, é abatida do total a partir de R$ 300,00."
+      ? "*Condições:* Atendimento seg-sáb 8h-18h. Diagnóstico em ~24-48h após chegada à bancada. Garantia de 90 dias no serviço executado. Caso desistência ou orçamento não aprovado, é cobrada apenas a taxa de diagnóstico de R$ 99,99 (já inclui eventual coleta/devolução); aprovado, é abatida do total a partir de R$ 299,99."
       : "";
     const lines = [
       "*Nova solicitação via site — Mestre dos Serviços*",
@@ -1897,7 +1897,7 @@ const WhatsAppQuizDialog = ({
               )}
               {isWarrantyEligible(service, subService) && (
                 <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5 text-[11px] text-muted-foreground">
-                  <strong className="text-foreground">Coleta/Entrega:</strong> sem custo extra — está incluída na taxa de diagnóstico de <strong>R$ 90,00</strong>, cobrada apenas em caso de desistência ou orçamento não aprovado. Aprovando o reparo (a partir de <strong>R$ 300,00</strong>), a taxa é abatida do total. Detalhes finalizados pelo WhatsApp.
+                  <strong className="text-foreground">Coleta/Entrega:</strong> sem custo extra — está incluída na taxa de diagnóstico de <strong>R$ 99,99</strong>, cobrada apenas em caso de desistência ou orçamento não aprovado. Aprovando o reparo (a partir de <strong>R$ 299,99</strong>), a taxa é abatida do total. Detalhes finalizados pelo WhatsApp.
                 </div>
               )}
             </div>
@@ -2146,7 +2146,7 @@ const WhatsAppQuizDialog = ({
                     <RadioGroupItem value="conserto" className="mt-0.5" />
                     <div className="flex-1">
                       <div className="font-medium text-foreground text-xs leading-tight">
-                        Quero o conserto (a partir de R$ 300,00)
+                        Quero o conserto (a partir de R$ 299,99)
                       </div>
                       <div className="text-[10px] text-muted-foreground leading-tight">
                         Já autorizo o reparo após orçamento. Garantia de 90 dias no serviço executado.

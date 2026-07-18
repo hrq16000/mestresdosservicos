@@ -709,6 +709,69 @@ export type Database = {
         }
         Relationships: []
       }
+      service_orders: {
+        Row: {
+          accepted_at: string
+          accepted_no_refund: boolean
+          accepted_terms: boolean
+          address: string | null
+          created_at: string
+          description: string | null
+          device: string | null
+          geo: Json | null
+          id: string
+          ip_address: string | null
+          media_refs: Json | null
+          name: string
+          protocol: string
+          route: string | null
+          terms_version: string
+          user_agent: string | null
+          viewport: string | null
+          whatsapp: string
+        }
+        Insert: {
+          accepted_at?: string
+          accepted_no_refund?: boolean
+          accepted_terms?: boolean
+          address?: string | null
+          created_at?: string
+          description?: string | null
+          device?: string | null
+          geo?: Json | null
+          id?: string
+          ip_address?: string | null
+          media_refs?: Json | null
+          name: string
+          protocol: string
+          route?: string | null
+          terms_version: string
+          user_agent?: string | null
+          viewport?: string | null
+          whatsapp: string
+        }
+        Update: {
+          accepted_at?: string
+          accepted_no_refund?: boolean
+          accepted_terms?: boolean
+          address?: string | null
+          created_at?: string
+          description?: string | null
+          device?: string | null
+          geo?: Json | null
+          id?: string
+          ip_address?: string | null
+          media_refs?: Json | null
+          name?: string
+          protocol?: string
+          route?: string | null
+          terms_version?: string
+          user_agent?: string | null
+          viewport?: string | null
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       sitemap_refresh_runs: {
         Row: {
           details: Json | null

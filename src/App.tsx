@@ -239,6 +239,7 @@ const CentroColomboB = lazy(() => import("./pages/bairros/CentroColombo"));
 const CentroAraucariaB = lazy(() => import("./pages/bairros/CentroAraucaria"));
 const CentroCampoLargoB = lazy(() => import("./pages/bairros/CentroCampoLargo"));
 const TermosOrcamento = lazy(() => import("./pages/TermosOrcamento"));
+const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const Precos = lazy(() => import("./pages/Precos"));
 const Comunidade = lazy(() => import("./pages/Comunidade"));
 const CadastroPrestador = lazy(() => import("./pages/CadastroPrestador"));
@@ -705,6 +706,7 @@ const App = () => (
             <Route path="/capital/:slug" element={<CapitalPage />} />
             <Route path="/contato" element={<Contato />} />
             <Route path="/termos-orcamento-pre-aprovado" element={<TermosOrcamento />} />
+            <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/precos" element={<Precos />} />
             <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/cadastro-prestador" element={<CadastroPrestador />} />
