@@ -171,14 +171,14 @@ export const ARTICLES: BlogArticle[] = [
   {
     slug: "como-funciona-orcamento-pre-aprovado",
     title: "Como funciona o orçamento pré-aprovado para reparo técnico",
-    excerpt: "Entenda a autorização inicial de R$ 299,99 para diagnóstico, prazos médios de reparo e a política de cancelamento de R$ 99,99.",
+    excerpt: "Entenda a taxa de R$ 99,99 do diagnóstico em bancada, a janela de 24h e o valor mínimo de R$ 299,99 após a coleta.",
     keywords: "orçamento técnico, conserto eletrodoméstico curitiba",
     category: "Assistência Técnica",
     readTime: "4 min",
     contentHtml: `
       <p>O modelo de <strong>orçamento pré-aprovado</strong> evita surpresas para o cliente e protege o tempo do técnico. Funciona assim:</p>
-      <h2>1. Autorização de R$ 299,99 para diagnóstico</h2>
-      <p>Ao agendar o serviço, o cliente autoriza R$ 299,99 referentes ao diagnóstico técnico (deslocamento + análise + relatório). Esse valor é integralmente abatido se o reparo for aprovado.</p>
+      <h2>1. Diagnóstico por R$ 99,99 — janela de 24h</h2>
+      <p>A coleta, a entrega, a visita técnica presencial até 30 minutos e o diagnóstico em bancada (equipamento levado a um parceiro) custam <strong>R$ 99,99</strong> cada. Se o cliente decidir cancelar em até <strong>24 horas após a coleta</strong>, esse é o único valor devido. Após 24h da coleta o valor mínimo passa a ser <strong>R$ 299,99</strong>, cobrindo diagnóstico + coleta + tentativa de reparo compatível + entrega (peças à parte).</p>
       <h2>2. Orçamento detalhado em até 24h</h2>
       <p>Após a análise, o técnico envia o orçamento por escrito (peças, mão de obra, prazo, garantia).</p>
       <h2>3. Cliente aprova ou desiste</h2>
@@ -186,7 +186,7 @@ export const ARTICLES: BlogArticle[] = [
       <p>Esse modelo está em conformidade com o <strong>CDC (art. 40)</strong> — orçamento prévio é direito do consumidor.</p>
     `,
     faq: [
-      { q: "O que acontece se eu aprovar o orçamento?", a: "Os R$ 299,99 da autorização inicial são abatidos do valor final do reparo." },
+      { q: "O que acontece se eu aprovar o orçamento?", a: "O valor de R$ 99,99 do diagnóstico é abatido do total. Se o reparo passar do mínimo pré-aprovado de R$ 299,99, você é informado por escrito antes de qualquer execução." },
       { q: "Por que existe taxa de cancelamento?", a: "Para cobrir deslocamento, tempo técnico e elaboração do relatório quando o cliente decide não prosseguir." },
       { q: "Recebo nota fiscal?", a: "Sim, sempre. Nota fiscal de serviço é obrigatória e parte do nosso processo." },
     ],

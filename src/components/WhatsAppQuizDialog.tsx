@@ -181,7 +181,7 @@ const getTermsCopy = (
     return {
       title: "Antes de prosseguir",
       body:
-        "Para reparo eletrônico avançado (MacBook, iPhone, placa de vídeo) há autorização de R$ 299,99 para diagnóstico técnico em bancada e R$ 99,99 em caso de desistência após orçamento. Valores abatidos se o reparo for aprovado.",
+        "Reparo eletrônico avançado (MacBook, iPhone, GPU): diagnóstico em bancada por R$ 99,99 sem compromisso. Cliente decide em até 24h após a coleta. Depois de 24h o valor mínimo passa a R$ 299,99 (diagnóstico + coleta + tentativa de reparo compatível + entrega; peças à parte). Nossa rede é nacional, o equipamento pode ir a qualquer parceiro no Brasil.",
     };
   }
   if (s.includes("assistência") || s.includes("assistencia") || s.includes("eletrodom") || s.includes("tv") || s.includes("som")) {

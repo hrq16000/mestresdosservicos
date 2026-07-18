@@ -56,9 +56,10 @@ export function buildProjectSpecMarkdown(): string {
   }
   lines.push("");
   lines.push(`### 3.4 Reparo Eletrônico Avançado (MacBook, iPhone, GPU)`);
-  lines.push(`- Autorização de **R$ 299,99** para diagnóstico técnico em bancada.`);
-  lines.push(`- **R$ 99,99** em caso de desistência após orçamento.`);
-  lines.push(`- Valores abatidos se o reparo for aprovado.`);
+  lines.push(`- Diagnóstico em bancada (equipamento levado a um parceiro): **R$ 99,99**, sem compromisso.`);
+  lines.push(`- Coleta, entrega e visita técnica presencial até 30 min: **R$ 99,99** cada item.`);
+  lines.push(`- Após 24h da coleta o valor mínimo passa a ser **R$ 299,99** (diagnóstico + coleta + tentativa de reparo compatível + entrega inclusos; peças à parte).`);
+  lines.push(`- Rede nacional: o equipamento pode ser encaminhado para qualquer parceiro no Brasil.`);
   lines.push("");
   lines.push(`### 3.5 CFTV / Câmeras`);
   lines.push(`- Visita técnica para levantamento **a partir de R$ 99,99**, abatida se o projeto for aprovado.`);
