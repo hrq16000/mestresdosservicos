@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -6,17 +6,21 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-import { AlertTriangle, CheckCircle2, Loader2, MessageCircle, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2, MessageCircle, ShieldCheck, Camera, Trash2, Upload, Truck } from "lucide-react";
 import { submitServiceOrder } from "@/lib/serviceOrder";
 import MediaRequiredNotice from "@/components/MediaRequiredNotice";
+import { supabase } from "@/integrations/supabase/client";
 
 const PHONE = "5541997452053";
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
+type UploadedMedia = { url: string; path: string; name: string };
+
 /**
  * Formulário de Ordem de Serviço formal.
- * Cinco etapas: dados → mídia obrigatória → ciência de valores → aceite/assinatura → confirmação.
+ * Cinco etapas: dados → foto obrigatória do equipamento → ciência de valores + logística
+ * → aceite/assinatura → confirmação.
  * Grava em `service_orders` (IP, geo, device, rota, versão dos termos).
  */
 const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) => void }) => {
@@ -25,21 +29,48 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
   const [whatsapp, setWhatsapp] = useState("");
   const [address, setAddress] = useState("");
   const [description, setDescription] = useState("");
-  const [mediaConfirmed, setMediaConfirmed] = useState(false);
+  const [media, setMedia] = useState<UploadedMedia[]>([]);
+  const [uploading, setUploading] = useState(false);
   const [acceptedValues, setAcceptedValues] = useState(false);
   const [acceptedNoRefund, setAcceptedNoRefund] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [acceptedTelemetry, setAcceptedTelemetry] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [protocol, setProtocol] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const goNext = () => setStep((s) => (Math.min(5, s + 1) as Step));
   const goBack = () => setStep((s) => (Math.max(1, s - 1) as Step));
 
   const canStep1 = name.trim().length >= 3 && whatsapp.replace(/\D/g, "").length >= 10;
-  const canStep2 = mediaConfirmed && description.trim().length >= 10;
+  const canStep2 = media.length >= 1 && description.trim().length >= 10;
   const canStep3 = acceptedValues && acceptedNoRefund;
   const canStep4 = acceptedTerms && acceptedTelemetry;
+
+  const handleFiles = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    try {
+      for (const file of Array.from(files).slice(0, 6)) {
+        const form = new FormData();
+        form.append("file", file);
+        const { data, error } = await supabase.functions.invoke<{ url: string; path: string; error?: string }>(
+          "quiz-upload",
+          { body: form },
+        );
+        if (error || !data?.url) {
+          toast.error(data?.error || error?.message || `Falha ao enviar ${file.name}`);
+          continue;
+        }
+        setMedia((prev) => [...prev, { url: data.url, path: data.path, name: file.name }]);
+      }
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
+  const removeMedia = (path: string) => setMedia((prev) => prev.filter((m) => m.path !== path));
 
   const submit = async () => {
     setSubmitting(true);
@@ -49,6 +80,7 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
         whatsapp,
         address,
         description,
+        mediaRefs: media,
         acceptedTerms: acceptedTerms && acceptedValues,
         acceptedNoRefund,
       });
@@ -101,18 +133,56 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
 
       {step === 2 && (
         <div className="space-y-3">
-          <h3 className="font-display text-lg font-bold text-foreground">Descrição + fotos/vídeos</h3>
+          <h3 className="font-display text-lg font-bold text-foreground">Foto do equipamento + descrição</h3>
           <MediaRequiredNotice />
           <div>
             <Label htmlFor="os-desc">Descreva o problema</Label>
             <Textarea id="os-desc" value={description} onChange={(e) => setDescription(e.target.value)} maxLength={2000} rows={4} placeholder="O que está acontecendo? Marca, modelo, quando começou…" />
             <p className="text-[11px] text-muted-foreground mt-1">Mínimo 10 caracteres.</p>
           </div>
-          <div className="flex items-start gap-2 rounded-lg border border-border p-3">
-            <Checkbox id="os-media" checked={mediaConfirmed} onCheckedChange={(v) => setMediaConfirmed(v === true)} />
-            <Label htmlFor="os-media" className="text-sm leading-snug">
-              Confirmo que enviarei fotos e/ou vídeos do equipamento/ambiente pelo WhatsApp — é obrigatório para iniciar qualquer atendimento.
-            </Label>
+          <div className="rounded-lg border border-dashed border-primary/40 bg-primary/5 p-4 space-y-3">
+            <div className="flex items-start gap-2 text-sm">
+              <Camera className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" />
+              <p className="leading-snug">
+                <strong>Anexe pelo menos 1 foto do equipamento</strong> (obrigatório). A imagem serve como termo de
+                responsabilidade — registra o estado do bem no momento da abertura da OS.
+              </p>
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*,video/*"
+              multiple
+              className="hidden"
+              onChange={(e) => handleFiles(e.target.files)}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={uploading}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              {uploading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Upload className="h-4 w-4 mr-2" />}
+              {media.length === 0 ? "Anexar foto/vídeo" : "Anexar mais"}
+            </Button>
+            {media.length > 0 && (
+              <ul className="space-y-1.5">
+                {media.map((m) => (
+                  <li key={m.path} className="flex items-center justify-between gap-2 text-xs bg-background border border-border rounded px-2 py-1.5">
+                    <span className="truncate">{m.name}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeMedia(m.path)}
+                      className="text-destructive hover:opacity-80 flex-shrink-0"
+                      aria-label={`Remover ${m.name}`}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="flex justify-between">
             <Button variant="outline" onClick={goBack}>Voltar</Button>
@@ -123,24 +193,27 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
 
       {step === 3 && (
         <div className="space-y-3">
-          <h3 className="font-display text-lg font-bold text-foreground">Ciência de valores</h3>
+          <h3 className="font-display text-lg font-bold text-foreground">Ciência de valores e logística</h3>
           <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-100 space-y-2">
             <p className="flex gap-2"><AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span><strong>R$ 99,99</strong> cobre <em>apenas</em> coleta OU diagnóstico OU entrega, isoladamente — ou visita técnica presencial até 30 min. Válido para cancelamento em até <strong>24 horas após a coleta</strong>.</span></p>
             <p className="flex gap-2"><AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>Após 24h da coleta, o valor mínimo é <strong>R$ 299,99</strong> — diagnóstico + coleta + tentativa de reparo compatível + entrega inclusos. Peças <strong>não</strong> inclusas.</span></p>
-            <p className="flex gap-2"><AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>Trabalhamos com mais de 5 parceiros em todo o Brasil. O equipamento pode ser encaminhado para qualquer parceiro da rede para diagnóstico e reparo.</span></p>
-            <p className="flex gap-2"><AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>Atendimento sem custo é oferecido <strong>somente via WhatsApp</strong>.</span></p>
+            <p className="flex gap-2"><MessageCircle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>Conversar e pedir orçamento pelo <strong>WhatsApp é 100% gratuito</strong> — nenhum valor é cobrado só para tirar dúvidas.</span></p>
+          </div>
+          <div className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-sm text-foreground space-y-2">
+            <p className="flex gap-2"><Truck className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" /><span><strong>Logística nacional:</strong> não temos unidade única. Trabalhamos com uma <strong>rede de mais de 5 mil prestadores parceiros</strong> em todo o Brasil.</span></p>
+            <p className="flex gap-2"><Truck className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" /><span>Dependendo do defeito e da disponibilidade técnica, o equipamento pode ser <strong>enviado para outra cidade ou estado</strong> do parceiro responsável pelo diagnóstico e reparo. O rastreio é informado por WhatsApp.</span></p>
           </div>
           <div className="space-y-2">
             <div className="flex items-start gap-2 rounded-lg border border-border p-3">
               <Checkbox id="os-values" checked={acceptedValues} onCheckedChange={(v) => setAcceptedValues(v === true)} />
               <Label htmlFor="os-values" className="text-sm leading-snug">
-                Li e concordo com a tabela de valores acima.
+                Li e concordo com a tabela de valores e com a política de logística nacional descritas acima.
               </Label>
             </div>
             <div className="flex items-start gap-2 rounded-lg border border-border p-3">
               <Checkbox id="os-nr" checked={acceptedNoRefund} onCheckedChange={(v) => setAcceptedNoRefund(v === true)} />
               <Label htmlFor="os-nr" className="text-sm leading-snug">
-                Estou ciente de que <strong>após 24h da coleta não tenho direito a desistência sem custo</strong>: o valor mínimo passa a R$ 299,99.
+                Estou ciente de que, <strong>a partir de 24h após a coleta</strong>, o valor mínimo cobrado passa a ser <strong>R$ 299,99</strong>, mesmo em caso de desistência posterior — isso remunera o diagnóstico, a coleta e a tentativa de reparo já executados.
               </Label>
             </div>
           </div>
@@ -159,11 +232,15 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
             <Link to="/termos-orcamento-pre-aprovado" target="_blank" rel="noopener" className="underline text-primary">
               Termos, Condições, Valores e Prazos
             </Link>{" "}
-            e autoriza o registro dos dados técnicos abaixo, usados exclusivamente para rastreabilidade da OS.
+            e autoriza, com base no seu consentimento (LGPD, art. 7º, I), o registro dos dados abaixo, usados
+            <strong> exclusivamente</strong> para: (i) comprovar o local de coleta declarado, (ii) prevenir fraude e
+            uso indevido, (iii) rastrear e auditar esta Ordem de Serviço.
           </p>
           <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground space-y-1">
-            <div>• Endereço IP e (se autorizada pelo navegador) geolocalização aproximada</div>
-            <div>• Dispositivo, viewport e navegador (user-agent)</div>
+            <div><strong>Dados coletados</strong> (você pode revogar o consentimento a qualquer momento pelo WhatsApp):</div>
+            <div>• Endereço IP público (comprovação do local de coleta e prevenção a fraude)</div>
+            <div>• Geolocalização aproximada — <em>somente se autorizada pelo navegador</em></div>
+            <div>• Dispositivo, viewport e navegador (user-agent) — auditoria da OS</div>
             <div>• Rota atual do site e versão dos termos aceitos</div>
             <div>• Data/hora do aceite</div>
           </div>
@@ -177,7 +254,8 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
             <div className="flex items-start gap-2 rounded-lg border border-border p-3">
               <Checkbox id="os-tel" checked={acceptedTelemetry} onCheckedChange={(v) => setAcceptedTelemetry(v === true)} />
               <Label htmlFor="os-tel" className="text-sm leading-snug">
-                Autorizo o registro dos dados técnicos acima para fins de rastreabilidade.
+                <strong>Consinto</strong> com a coleta e o registro dos dados listados acima para as finalidades descritas
+                (comprovação de local, prevenção a fraude e rastreabilidade da OS).
               </Label>
             </div>
           </div>
