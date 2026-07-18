@@ -1025,6 +1025,16 @@ export type Database = {
           unidades: number
         }[]
       }
+      get_seo_overrides_public: {
+        Args: never
+        Returns: {
+          description: string
+          keywords: string
+          og_image: string
+          path: string
+          title: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
