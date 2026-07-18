@@ -66,7 +66,7 @@ export const submitServiceOrder = async (payload: ServiceOrderPayload) => {
     whatsapp: payload.whatsapp.replace(/\D/g, "").slice(0, 20),
     address: payload.address?.trim().slice(0, 500) ?? null,
     description: payload.description?.trim().slice(0, 2000) ?? null,
-    media_refs: payload.mediaRefs ?? [],
+    media_refs: (payload.mediaRefs ?? []) as unknown as never,
     ip_address: ip,
     geo: geoPos
       ? {
