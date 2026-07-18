@@ -1,6 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { FileText, Truck, Clock, Wrench, XCircle, CheckCircle, AlertTriangle, Shield, MessageCircle, Car, FlaskConical, Search } from "lucide-react";
+import { FileText, Truck, Clock, Wrench, XCircle, CheckCircle, AlertTriangle, Shield, MessageCircle, Car, FlaskConical, Search, Globe2, FileSignature } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -312,6 +314,42 @@ const TermosOrcamento = () => {
               </Section>
 
               {/* Última atualização */}
+              <div className="text-center text-xs text-muted-foreground pt-4">
+              </div>
+
+              {/* Rede nacional + janela 24h */}
+              <Section icon={Globe2} number="10" title="Rede nacional de parceiros e janela de 24h">
+                <p>
+                  Não temos unidade única nem centralização. Trabalhamos com <strong className="text-foreground">mais de 5 prestadores em todo o Brasil</strong>.
+                  Após a coleta, o equipamento pode ser encaminhado para qualquer parceiro da rede para diagnóstico e reparo.
+                </p>
+                <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-100">
+                  <p className="mb-2"><strong>R$ 99,99</strong> — cobre isoladamente <em>coleta</em>, <em>entrega</em>, <em>visita técnica até 30 min</em> ou <em>diagnóstico em bancada</em> num parceiro. Cliente pode cancelar em até <strong>24h após a coleta</strong> e paga apenas esta taxa.</p>
+                  <p className="mb-2"><strong>R$ 299,99</strong> — valor mínimo após 24h da coleta. Inclui diagnóstico + coleta + tentativa de reparo compatível (sem substituição de peça) + entrega. Peças <strong>não</strong> inclusas.</p>
+                  <p>Atendimento sem custo é oferecido <strong>somente via WhatsApp</strong>.</p>
+                </div>
+              </Section>
+
+              {/* Ordem de Serviço formal */}
+              <div className="bg-primary text-primary-foreground rounded-2xl p-6 md:p-8 shadow-card">
+                <div className="flex items-start gap-4 mb-4">
+                  <div className="w-12 h-12 bg-white/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <FileSignature className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h2 className="font-display text-xl md:text-2xl font-bold">Abrir Ordem de Serviço formal</h2>
+                    <p className="text-primary-foreground/80 text-sm mt-1">
+                      Para prosseguir com coleta ou atendimento, preencha a OS — nome, WhatsApp, descrição, mídia obrigatória e aceite dos termos com registro técnico (IP, geo, dispositivo).
+                    </p>
+                  </div>
+                </div>
+                <Button asChild variant="secondary" size="lg">
+                  <Link to="/ordem-de-servico">
+                    <FileSignature className="h-4 w-4 mr-2" /> Abrir Ordem de Serviço
+                  </Link>
+                </Button>
+              </div>
+
               <div className="text-center text-xs text-muted-foreground pt-4">
                 <p>Última atualização: {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}</p>
                 <p className="mt-1">
