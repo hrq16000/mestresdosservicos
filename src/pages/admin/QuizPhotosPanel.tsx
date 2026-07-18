@@ -276,14 +276,14 @@ const QuizPhotosPanel = () => {
                 return (
                   <div key={it.url} className="border border-border rounded-lg p-3 bg-card flex flex-col gap-2">
                     <QuizPhotoThumb
-                      url={it.url}
+                      url={it.signedUrl ?? it.url}
                       alt={it.name}
                       className="w-full aspect-square rounded-md object-cover bg-muted"
                     />
                     <div className="flex items-center justify-between gap-2">
                       <StatusBadge s={st} />
                       <a
-                        href={it.url}
+                        href={it.signedUrl ?? it.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-xs text-primary inline-flex items-center gap-1 hover:underline"
