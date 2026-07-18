@@ -58,7 +58,10 @@ export async function fetchSeoOverrides(
   const strict = opts.strict ?? true;
   const log = opts.logger ?? console;
 
-  const endpoint = `${url}/rest/v1/seo_overrides?select=path,title,description,keywords,og_image`;
+  // A tabela seo_overrides tem SELECT restrito a admins; usamos a RPC
+  // pública `get_seo_overrides_public` que expõe apenas os campos seguros
+  // (sem o campo `notes`, que é interno).
+  const endpoint = `${url}/rest/v1/rpc/get_seo_overrides_public`;
 
   const tryCache = async (warning: string): Promise<FetchOverridesResult | null> => {
     if (!opts.cachePath) return null;
@@ -79,7 +82,13 @@ export async function fetchSeoOverrides(
   let raw: unknown;
   try {
     const r = await fetch(endpoint, {
-      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
     });
     if (!r.ok) {
       const msg = `[seo-overrides] API respondeu ${r.status} ${r.statusText} em ${endpoint}`;
