@@ -15,7 +15,30 @@ const PHONE = "5541997452053";
 
 type Step = 1 | 2 | 3 | 4 | 5;
 
-type UploadedMedia = { url: string; path: string; name: string };
+type UploadedMedia = { url: string; path: string; name: string; type: string; size: number; previewUrl?: string };
+
+const ALLOWED_TYPES = [
+  "image/jpeg", "image/png", "image/webp", "image/heic", "image/heif",
+  "video/mp4", "video/quicktime", "video/webm",
+];
+const MAX_IMG_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_VID_BYTES = 50 * 1024 * 1024; // 50 MB
+const humanSize = (b: number) => `${(b / 1024 / 1024).toFixed(1)} MB`;
+
+const validateFile = (file: File): string | null => {
+  if (!ALLOWED_TYPES.includes(file.type)) {
+    return `Formato "${file.type || "desconhecido"}" não suportado. Aceitos: JPG, PNG, WebP, HEIC, MP4, MOV, WebM.`;
+  }
+  const isVideo = file.type.startsWith("video/");
+  const limit = isVideo ? MAX_VID_BYTES : MAX_IMG_BYTES;
+  if (file.size > limit) {
+    return `${file.name} tem ${humanSize(file.size)} — acima do limite de ${humanSize(limit)} para ${isVideo ? "vídeos" : "imagens"}.`;
+  }
+  if (file.size < 5 * 1024) {
+    return `${file.name} parece corrompido (menos de 5 KB).`;
+  }
+  return null;
+};
 
 /**
  * Formulário de Ordem de Serviço formal.
@@ -52,6 +75,11 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
     setUploading(true);
     try {
       for (const file of Array.from(files).slice(0, 6)) {
+        const err = validateFile(file);
+        if (err) {
+          toast.error(err);
+          continue;
+        }
         const form = new FormData();
         form.append("file", file);
         const { data, error } = await supabase.functions.invoke<{ url: string; path: string; error?: string }>(
@@ -62,7 +90,12 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
           toast.error(data?.error || error?.message || `Falha ao enviar ${file.name}`);
           continue;
         }
-        setMedia((prev) => [...prev, { url: data.url, path: data.path, name: file.name }]);
+        const previewUrl = file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined;
+        setMedia((prev) => [
+          ...prev,
+          { url: data.url, path: data.path, name: file.name, type: file.type, size: file.size, previewUrl },
+        ]);
+        toast.success(`${file.name} enviado (${humanSize(file.size)})`);
       }
     } finally {
       setUploading(false);
@@ -70,7 +103,12 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
     }
   };
 
-  const removeMedia = (path: string) => setMedia((prev) => prev.filter((m) => m.path !== path));
+  const removeMedia = (path: string) =>
+    setMedia((prev) => {
+      const item = prev.find((m) => m.path === path);
+      if (item?.previewUrl) URL.revokeObjectURL(item.previewUrl);
+      return prev.filter((m) => m.path !== path);
+    });
 
   const submit = async () => {
     setSubmitting(true);
@@ -167,22 +205,35 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
               {media.length === 0 ? "Anexar foto/vídeo" : "Anexar mais"}
             </Button>
             {media.length > 0 && (
-              <ul className="space-y-1.5">
+              <ul className="grid grid-cols-3 gap-2">
                 {media.map((m) => (
-                  <li key={m.path} className="flex items-center justify-between gap-2 text-xs bg-background border border-border rounded px-2 py-1.5">
-                    <span className="truncate">{m.name}</span>
+                  <li key={m.path} className="relative aspect-square rounded-md overflow-hidden border border-border bg-muted group">
+                    {m.previewUrl ? (
+                      <img src={m.previewUrl} alt={m.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center p-1 text-[10px] text-center text-muted-foreground">
+                        <Camera className="h-5 w-5 mb-1" />
+                        <span className="truncate w-full">{m.name}</span>
+                      </div>
+                    )}
+                    <div className="absolute bottom-0 inset-x-0 bg-black/60 text-white text-[10px] px-1 py-0.5 truncate">
+                      {humanSize(m.size)}
+                    </div>
                     <button
                       type="button"
                       onClick={() => removeMedia(m.path)}
-                      className="text-destructive hover:opacity-80 flex-shrink-0"
+                      className="absolute top-1 right-1 bg-destructive text-destructive-foreground rounded-full p-1 opacity-90 hover:opacity-100"
                       aria-label={`Remover ${m.name}`}
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <Trash2 className="h-3 w-3" />
                     </button>
                   </li>
                 ))}
               </ul>
             )}
+            <p className="text-[10px] text-muted-foreground">
+              Aceitos: JPG, PNG, WebP, HEIC, MP4, MOV, WebM. Máx. 10 MB por imagem, 50 MB por vídeo. Até 6 arquivos.
+            </p>
           </div>
           <div className="flex justify-between">
             <Button variant="outline" onClick={goBack}>Voltar</Button>
