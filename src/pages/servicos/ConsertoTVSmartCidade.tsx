@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { Tv } from "lucide-react";
 import TVServicePageTemplate from "@/components/TVServicePageTemplate";
 import { findCidade, TV_SMART_BAIRROS_POR_CIDADE, bairroLabel } from "@/data/tvServicoCidades";
@@ -11,8 +11,9 @@ import {
 } from "@/data/tvServicoContent";
 
 export default function ConsertoTVSmartCidade() {
-  const { cidade } = useParams<{ cidade: string }>();
-  const info = findCidade(cidade);
+  const { pathname } = useLocation();
+  const slug = pathname.replace(/^\/conserto-tv-smart-/, "").replace(/\/$/, "");
+  const info = findCidade(slug);
   if (!info || info.slug === "curitiba") return <Navigate to="/conserto-tv-smart-curitiba" replace />;
 
   const bairros = TV_SMART_BAIRROS_POR_CIDADE[info.slug] ?? [];
@@ -38,7 +39,7 @@ export default function ConsertoTVSmartCidade() {
       aggregate={{ rating: "4.9", count: "128" }}
       relatedLinks={bairros.slice(0, 8).map((b) => ({
         label: `TV Smart em ${bairroLabel(b)}`,
-        to: `/conserto-tv-smart-${b}-${info.slug}`,
+        to: `/conserto-tv-smart-bairro/${info.slug}/${b}`,
       }))}
     />
   );

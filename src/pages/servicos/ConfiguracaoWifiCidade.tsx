@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { Wifi } from "lucide-react";
 import TVServicePageTemplate from "@/components/TVServicePageTemplate";
 import { findCidade } from "@/data/tvServicoCidades";
@@ -10,8 +10,9 @@ import {
 } from "@/data/tvServicoContent";
 
 export default function ConfiguracaoWifiCidade() {
-  const { cidade } = useParams<{ cidade: string }>();
-  const info = findCidade(cidade);
+  const { pathname } = useLocation();
+  const slug = pathname.replace(/^\/configuracao-wifi-/, "").replace(/\/$/, "");
+  const info = findCidade(slug);
   if (!info || info.slug === "curitiba") return <Navigate to="/configuracao-wifi-curitiba" replace />;
 
   return (

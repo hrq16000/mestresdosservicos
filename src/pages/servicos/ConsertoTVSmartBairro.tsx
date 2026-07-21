@@ -48,7 +48,7 @@ export default function ConsertoTVSmartBairro() {
       aggregate={{ rating: "4.9", count: "48" }}
       relatedLinks={nearby.map((b) => ({
         label: `TV Smart em ${bairroLabel(b)}`,
-        to: `/conserto-tv-smart-${b}-${info.slug}`,
+        to: `/conserto-tv-smart-bairro/${info.slug}/${b}`,
       }))}
       finalCtaTitle={`Técnico em ${bairroName} hoje mesmo`}
     />
