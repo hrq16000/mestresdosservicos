@@ -603,6 +603,7 @@ const App = () => (
 
             {/* Encanador por cidade */}
             <Route path="/encanador-curitiba" element={<EncanadorCuritiba />} />
+            <Route path="/hidraulica-curitiba" element={<Navigate to="/encanador-curitiba" replace />} />
             <Route path="/encanador-sao-jose-dos-pinhais" element={<EncanadorSaoJose />} />
             <Route path="/encanador-pinhais" element={<EncanadorPinhais />} />
             <Route path="/encanador-colombo" element={<EncanadorColombo />} />
