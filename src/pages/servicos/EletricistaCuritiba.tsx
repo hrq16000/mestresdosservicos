@@ -24,6 +24,7 @@ const EletricistaCuritiba = () => {
         services={services.eletrica.services}
         neighborhoods={locations.curitiba.neighborhoods}
         priceTable={enrichment.priceTable}
+        priceCatalogCategory="eletrica"
         processSteps={enrichment.processSteps}
         brands={enrichment.brands}
         differentials={enrichment.differentials}
