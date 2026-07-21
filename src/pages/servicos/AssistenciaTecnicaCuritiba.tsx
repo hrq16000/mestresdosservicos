@@ -3,8 +3,15 @@ import { Settings } from "lucide-react";
 import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplate";
 import { locations, services } from "@/data/locations";
 import { assistenciaTecnicaEnrichment } from "@/data/servicoEnrichment";
+import { tvSmartFaqs } from "@/data/tvSmartFaqs";
 
 const enrichment = assistenciaTecnicaEnrichment("Curitiba");
+const tvFaqs = tvSmartFaqs("Curitiba", {
+  conserto: "R$ 299,99",
+  trocaTela: "R$ 399,99",
+  semImagem: "R$ 249,99",
+  wifi: "R$ 99,99",
+});
 
 const SITE = "https://mestredosservicos.com.br";
 const PAGE_URL = `${SITE}/assistencia-tecnica-curitiba`;
@@ -87,7 +94,7 @@ const AssistenciaTecnicaCuritiba = () => {
         brands={enrichment.brands}
         differentials={enrichment.differentials}
         testimonials={enrichment.testimonials}
-        extraFaqs={enrichment.extraFaqs}
+        extraFaqs={[...enrichment.extraFaqs, ...tvFaqs]}
         extraSchemas={tvServiceVariants}
       />
     </>
