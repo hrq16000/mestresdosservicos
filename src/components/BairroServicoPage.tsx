@@ -417,6 +417,8 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
                     key={b.path}
                     to={b.path}
                     title={`${data.servicoLabel} no ${b.bairro}, ${b.cidade}`}
+                    onPointerEnter={() => prefetchBairro(b.path)}
+                    onFocus={() => prefetchBairro(b.path)}
                     onClick={() =>
                       trackClick({
                         event: "bairro_cross_neighborhood_click",
