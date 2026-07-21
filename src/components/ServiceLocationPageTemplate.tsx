@@ -11,6 +11,8 @@ import MidPriceCTA from "./MidPriceCTA";
 import EmergencyBanner from "./EmergencyBanner";
 import { getServiceCityFaqs, buildFaqPageSchema } from "@/data/serviceCityFaqs";
 import type { NicheKey } from "@/data/brandsByNiche";
+import { usePriceOverrides } from "@/hooks/usePriceOverrides";
+import type { PriceCategory } from "@/config/servicePriceCatalog";
 
 interface ServiceLocationPageTemplateProps {
   service: string;
@@ -25,6 +27,8 @@ interface ServiceLocationPageTemplateProps {
   niche?: NicheKey;
   /** Tabela de preços por item (opcional, competitivo com concorrentes locais). */
   priceTable?: { item: string; price: string; note?: string; duration?: string }[];
+  /** Aplica overrides de `service_price_overrides` na tabela de preços. */
+  priceCatalogCategory?: PriceCategory;
   /** JSON-LD extras (ex.: Service variants). Injetados como <script type="application/ld+json">. */
   extraSchemas?: Array<Record<string, unknown>>;
   /** Passos numerados "Como funciona". */
@@ -50,6 +54,7 @@ const ServiceLocationPageTemplate = ({
   neighborhoods,
   niche,
   priceTable,
+  priceCatalogCategory,
   processSteps,
   brands,
   differentials,
@@ -57,6 +62,15 @@ const ServiceLocationPageTemplate = ({
   extraFaqs,
   extraSchemas,
 }: ServiceLocationPageTemplateProps) => {
+  const overrides = usePriceOverrides(priceCatalogCategory);
+  const mergedPriceTable = priceTable && priceCatalogCategory
+    ? priceTable.map((row) => {
+        const hit = Object.values(overrides).find((o) => o?.item === row.item);
+        return hit
+          ? { ...row, price: hit.price ?? row.price, duration: hit.duration ?? row.duration, note: hit.note ?? row.note }
+          : row;
+      })
+    : priceTable;
   const baseFaqs = [
     {
       q: `Quanto custa ${service.toLowerCase()} em ${city}?`,
