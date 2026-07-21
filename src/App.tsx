@@ -713,6 +713,7 @@ const App = () => (
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
             <Route path="/admin/ordens-servico" element={<OrdensServicoPanel />} />
             <Route path="/precos" element={<Precos />} />
+            <Route path="/tabela-de-precos" element={<TabelaPrecos />} />
             <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/cadastro-prestador" element={<CadastroPrestador />} />
             <Route path="/meu-cadastro-prestador" element={<MeuCadastroPrestador />} />
