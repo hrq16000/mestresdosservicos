@@ -1,11 +1,13 @@
 import { Armchair, Check, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import { montagemMoveisEnrichment } from "@/data/servicoEnrichment";
 
 interface FurnitureAssemblyPageTemplateProps {
   neighborhood: string;
@@ -45,8 +47,50 @@ const FurnitureAssemblyPageTemplate = ({
 
   const nearby = nearbyNeighborhoods[citySlug] || [];
 
+  // JSON-LD Review + AggregateRating usando depoimentos reais da enrichment de móveis.
+  const testimonials = montagemMoveisEnrichment(city).testimonials;
+  const avgRating = (
+    testimonials.reduce((s, t) => s + (t.rating ?? 5), 0) / testimonials.length
+  ).toFixed(1);
+  const pageUrl = `https://mestredosservicos.com.br${cityUrl}`;
+  const reviewSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Montagem de Móveis",
+    areaServed: { "@type": "City", name: city },
+    provider: { "@type": "LocalBusiness", name: "Mestre dos Serviços", url: "https://mestredosservicos.com.br" },
+    url: pageUrl,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: avgRating,
+      reviewCount: testimonials.length,
+      bestRating: "5",
+      worstRating: "1",
+    },
+    review: testimonials.map((t) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: t.name },
+      reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
+      reviewBody: t.text,
+    })),
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Montagem de Móveis", item: "https://mestredosservicos.com.br/montagem-moveis" },
+      { "@type": "ListItem", position: 3, name: city, item: pageUrl },
+      { "@type": "ListItem", position: 4, name: neighborhood, item: pageUrl },
+    ],
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+      </Helmet>
       <LocalBusinessSchema
         name={`Montagem de Móveis - ${neighborhood}, ${city}`}
         description={`Montador profissional de móveis no ${neighborhood} em ${city}. Guarda-roupas, camas, estantes e mais.`}
