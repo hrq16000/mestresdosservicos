@@ -433,6 +433,30 @@ const ServiceLocationPageTemplate = ({
           </div>
         </section>
 
+        {/* Links internos: serviços relacionados por cidade + serviço em cidades vizinhas */}
+        <RelatedLocalLinks service={service} serviceSlug={serviceSlug} city={city} citySlug={citySlug} neighborhoods={neighborhoods} />
+
+        {/* (bloco antigo de bairros removido — substituído acima) */}
+        <section className="hidden">
+          <div className="container">
+            <h2>Bairros</h2>
+            <p className="text-center text-muted-foreground mb-8">
+              Atendemos {service.toLowerCase()} em todos os bairros de {city}
+            </p>
+            <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+              {neighborhoods.map((neighborhood, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2 bg-card rounded-lg px-4 py-2 border border-border/50"
+                >
+                  <Check className="h-4 w-4 text-secondary" />
+                  <span className="text-sm text-foreground">{neighborhood}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* FAQ */}
         <section className="py-16 bg-background" aria-labelledby="faq-heading">
           <div className="container max-w-3xl">
