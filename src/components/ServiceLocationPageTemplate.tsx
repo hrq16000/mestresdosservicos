@@ -85,10 +85,53 @@ const ServiceLocationPageTemplate = ({
 
   const faqSchema = buildFaqPageSchema(faqs);
 
+  const pageUrl = `https://mestredosservicos.com.br/${serviceSlug}-${citySlug}`;
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: service, item: `https://mestredosservicos.com.br/${serviceSlug}` },
+      { "@type": "ListItem", position: 3, name: city, item: pageUrl },
+    ],
+  };
+
+  const ratingCount = testimonials?.length ?? 0;
+  const avgRating = ratingCount
+    ? (testimonials!.reduce((s, t) => s + (t.rating ?? 5), 0) / ratingCount).toFixed(1)
+    : null;
+  const reviewSchema = ratingCount
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        serviceType: service,
+        areaServed: { "@type": "City", name: city },
+        provider: { "@type": "LocalBusiness", name: "Mestre dos Serviços", url: "https://mestredosservicos.com.br" },
+        url: pageUrl,
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: avgRating,
+          reviewCount: ratingCount,
+          bestRating: "5",
+          worstRating: "1",
+        },
+        review: testimonials!.map((t) => ({
+          "@type": "Review",
+          author: { "@type": "Person", name: t.name },
+          reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
+          reviewBody: t.text,
+        })),
+      }
+    : null;
+
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        {reviewSchema && (
+          <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
+        )}
       </Helmet>
       <LocalBusinessSchema
         name={`${service} em ${city} | Mestre dos Serviços`}
