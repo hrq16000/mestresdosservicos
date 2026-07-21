@@ -315,6 +315,9 @@ const ConsertoMaquinaLavar = lazy(() => import("./pages/equipamentos/ConsertoMaq
 const ConsertoMicroondas = lazy(() => import("./pages/equipamentos/ConsertoMicroondas"));
 const ConsertoTV = lazy(() => import("./pages/equipamentos/ConsertoTV"));
 const ConsertoTelaTV = lazy(() => import("./pages/equipamentos/ConsertoTelaTV"));
+const ConsertoTVSmartCuritiba = lazy(() => import("./pages/servicos/ConsertoTVSmartCuritiba"));
+const TrocaTelaTVCuritiba = lazy(() => import("./pages/servicos/TrocaTelaTVCuritiba"));
+const ConfiguracaoWifiCuritiba = lazy(() => import("./pages/servicos/ConfiguracaoWifiCuritiba"));
 const ConsertoVideoGame = lazy(() => import("./pages/equipamentos/ConsertoVideoGame"));
 const TrocaHDSSDConsole = lazy(() => import("./pages/equipamentos/TrocaHDSSDConsole"));
 const ConsertoVideoGameBairro = lazy(() => import("./pages/equipamentos/ConsertoVideoGameBairro"));
@@ -669,6 +672,13 @@ const App = () => (
             <Route path="/conserto-tv-sao-jose-dos-pinhais" element={<ConsertoTVSaoJose />} />
             <Route path="/conserto-tv-pinhais" element={<ConsertoTVPinhais />} />
             <Route path="/conserto-tv-colombo" element={<ConsertoTVColombo />} />
+            {/* Landings SEO focados — TV Smart, troca de tela, Wi-Fi (Curitiba) */}
+            <Route path="/conserto-tv-smart-curitiba" element={<ConsertoTVSmartCuritiba />} />
+            <Route path="/tv-smart-curitiba" element={<ConsertoTVSmartCuritiba />} />
+            <Route path="/troca-tela-tv-curitiba" element={<TrocaTelaTVCuritiba />} />
+            <Route path="/troca-display-tv-curitiba" element={<TrocaTelaTVCuritiba />} />
+            <Route path="/configuracao-wifi-curitiba" element={<ConfiguracaoWifiCuritiba />} />
+            <Route path="/instalacao-wifi-curitiba" element={<ConfiguracaoWifiCuritiba />} />
             <Route path="/conserto-ar-condicionado-curitiba" element={<ConsertoArCondicionadoCuritiba />} />
             <Route path="/conserto-ar-condicionado-sao-jose-dos-pinhais" element={<ConsertoArCondicionadoSaoJose />} />
             <Route path="/conserto-ar-condicionado-pinhais" element={<ConsertoArCondicionadoPinhais />} />
