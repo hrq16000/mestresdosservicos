@@ -109,6 +109,7 @@ Crawl-delay: 10
 # Sitemaps - Importante para indexação
 Sitemap: https://www.mestredosservicos.com.br/sitemap.xml
 Sitemap: https://www.mestredosservicos.com.br/sitemap-index.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-auto.xml
 Sitemap: https://www.mestredosservicos.com.br/sitemap-capitais.xml
 Sitemap: https://www.mestredosservicos.com.br/sitemap-locations.xml
 Sitemap: https://www.mestredosservicos.com.br/sitemap-services.xml
