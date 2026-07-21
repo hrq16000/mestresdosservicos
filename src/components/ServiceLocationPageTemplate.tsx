@@ -1,4 +1,4 @@
-import { LucideIcon, MessageCircle, Check, Phone, MapPin, Clock, BadgeDollarSign, ShieldCheck } from "lucide-react";
+import { LucideIcon, Check, MapPin, Clock, BadgeDollarSign, ShieldCheck, Star, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,18 @@ interface ServiceLocationPageTemplateProps {
   neighborhoods: string[];
   /** Quando informado, FAQ ganha perguntas de marca + emergência. */
   niche?: NicheKey;
+  /** Tabela de preços por item (opcional, competitivo com concorrentes locais). */
+  priceTable?: { item: string; price: string; note?: string }[];
+  /** Passos numerados "Como funciona". */
+  processSteps?: { title: string; description: string }[];
+  /** Marcas/fabricantes atendidos. */
+  brands?: string[];
+  /** Diferenciais competitivos exibidos como cards. */
+  differentials?: { title: string; description: string }[];
+  /** Depoimentos locais (rating agregado + texto). */
+  testimonials?: { name: string; neighborhood?: string; rating?: number; text: string }[];
+  /** FAQs adicionais específicas do serviço (mantém as base). */
+  extraFaqs?: { q: string; a: string }[];
 }
 
 const ServiceLocationPageTemplate = ({
@@ -35,9 +47,13 @@ const ServiceLocationPageTemplate = ({
   services,
   neighborhoods,
   niche,
+  priceTable,
+  processSteps,
+  brands,
+  differentials,
+  testimonials,
+  extraFaqs,
 }: ServiceLocationPageTemplateProps) => {
-  const whatsappMessage = encodeURIComponent(`Olá! Preciso de ${service} em ${city}.`);
-
   const baseFaqs = [
     {
       q: `Quanto custa ${service.toLowerCase()} em ${city}?`,
@@ -58,7 +74,14 @@ const ServiceLocationPageTemplate = ({
   ];
   // Combina FAQs base + dinâmicas (marca/emergência) deduplicadas por pergunta.
   const dynamic = niche ? getServiceCityFaqs({ service, city, niche, emergency: true }) : [];
-  const faqs = [...baseFaqs, ...dynamic.filter((d) => !baseFaqs.some((b) => b.q === d.q))];
+  const extras = extraFaqs ?? [];
+  const faqs = [
+    ...baseFaqs,
+    ...extras.filter((e) => !baseFaqs.some((b) => b.q === e.q)),
+    ...dynamic.filter(
+      (d) => !baseFaqs.some((b) => b.q === d.q) && !extras.some((e) => e.q === d.q),
+    ),
+  ];
 
   const faqSchema = buildFaqPageSchema(faqs);
 
