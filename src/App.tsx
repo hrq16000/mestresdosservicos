@@ -595,6 +595,7 @@ const App = () => (
 
             {/* Eletricista por cidade */}
             <Route path="/eletricista-curitiba" element={<EletricistaCuritiba />} />
+            <Route path="/eletrica-curitiba" element={<Navigate to="/eletricista-curitiba" replace />} />
             <Route path="/eletricista-sao-jose-dos-pinhais" element={<EletricistaSaoJose />} />
             <Route path="/eletricista-pinhais" element={<EletricistaPinhais />} />
             <Route path="/eletricista-colombo" element={<EletricistaColombo />} />
