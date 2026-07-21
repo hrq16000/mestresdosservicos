@@ -243,6 +243,7 @@ const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
 const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel"));
 const Precos = lazy(() => import("./pages/Precos"));
+const TabelaPrecos = lazy(() => import("./pages/TabelaPrecos"));
 const Comunidade = lazy(() => import("./pages/Comunidade"));
 const CadastroPrestador = lazy(() => import("./pages/CadastroPrestador"));
 const MeuCadastroPrestador = lazy(() => import("./pages/MeuCadastroPrestador"));
