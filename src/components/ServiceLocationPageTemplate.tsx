@@ -433,29 +433,13 @@ const ServiceLocationPageTemplate = ({
           </div>
         </section>
 
-        {/* Links internos: serviços relacionados por cidade + serviço em cidades vizinhas */}
-        <RelatedLocalLinks service={service} serviceSlug={serviceSlug} city={city} citySlug={citySlug} neighborhoods={neighborhoods} />
-
-        {/* (bloco antigo de bairros removido — substituído acima) */}
-        <section className="hidden">
-          <div className="container">
-            <h2>Bairros</h2>
-            <p className="text-center text-muted-foreground mb-8">
-              Atendemos {service.toLowerCase()} em todos os bairros de {city}
-            </p>
-            <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-              {neighborhoods.map((neighborhood, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-2 bg-card rounded-lg px-4 py-2 border border-border/50"
-                >
-                  <Check className="h-4 w-4 text-secondary" />
-                  <span className="text-sm text-foreground">{neighborhood}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <RelatedLocalLinks
+          service={service}
+          serviceSlug={serviceSlug}
+          city={city}
+          citySlug={citySlug}
+          neighborhoods={neighborhoods}
+        />
 
         {/* FAQ */}
         <section className="py-16 bg-background" aria-labelledby="faq-heading">
@@ -512,3 +496,121 @@ const ServiceLocationPageTemplate = ({
 };
 
 export default ServiceLocationPageTemplate;
+
+// -----------------------------------------------------------------------------
+// RelatedLocalLinks — bloco de malha interna (SEO local).
+// Mostra o mesmo serviço em cidades vizinhas e outros serviços na mesma cidade,
+// além de âncoras por bairro (ex.: "Elétrica no Batel").
+// -----------------------------------------------------------------------------
+const RMC_CITIES: { name: string; slug: string }[] = [
+  { name: "Curitiba", slug: "curitiba" },
+  { name: "São José dos Pinhais", slug: "sao-jose-dos-pinhais" },
+  { name: "Pinhais", slug: "pinhais" },
+  { name: "Colombo", slug: "colombo" },
+  { name: "Araucária", slug: "araucaria" },
+  { name: "Campo Largo", slug: "campo-largo" },
+];
+
+const RELATED_SERVICES: { label: string; slug: string }[] = [
+  { label: "Eletricista", slug: "eletricista" },
+  { label: "Encanador / hidráulica", slug: "encanador" },
+  { label: "Marido de aluguel", slug: "marido-de-aluguel" },
+  { label: "Montagem de móveis", slug: "montagem-moveis" },
+  { label: "Assistência técnica", slug: "assistencia-tecnica" },
+  { label: "Informática", slug: "informatica" },
+  { label: "Pintor", slug: "pintor" },
+  { label: "CFTV / câmeras", slug: "cftv" },
+];
+
+interface RelatedProps {
+  service: string;
+  serviceSlug: string;
+  city: string;
+  citySlug: string;
+  neighborhoods: string[];
+}
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+const RelatedLocalLinks = ({ service, serviceSlug, city, citySlug, neighborhoods }: RelatedProps) => {
+  const otherCities = RMC_CITIES.filter((c) => c.slug !== citySlug);
+  const otherServices = RELATED_SERVICES.filter((s) => s.slug !== serviceSlug);
+  const topBairros = neighborhoods.slice(0, 12);
+
+  return (
+    <section className="py-14 bg-background border-t border-border/60" aria-labelledby="malha-heading">
+      <div className="container max-w-5xl">
+        <h2 id="malha-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
+          Serviços relacionados em {city} e região
+        </h2>
+        <p className="text-center text-muted-foreground mb-8">
+          Encontre rapidamente o profissional certo por bairro, cidade ou tipo de serviço.
+        </p>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="rounded-2xl border border-border/60 bg-card p-5">
+            <h3 className="font-semibold text-foreground mb-3">
+              {service} nos bairros de {city}
+            </h3>
+            <ul className="flex flex-wrap gap-2 text-sm">
+              {topBairros.map((b) => (
+                <li key={b}>
+                  <Link
+                    to={`/${serviceSlug}-${citySlug}#bairro-${slugify(b)}`}
+                    className="inline-block rounded-full border border-border/60 bg-muted/40 px-3 py-1 hover:border-primary hover:text-primary"
+                  >
+                    {service} no {b}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-border/60 bg-card p-5">
+            <h3 className="font-semibold text-foreground mb-3">
+              Outros serviços em {city}
+            </h3>
+            <ul className="grid grid-cols-1 gap-2 text-sm">
+              {otherServices.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    to={`/${s.slug}-${citySlug}`}
+                    className="inline-flex items-center gap-1 text-primary font-medium hover:underline"
+                  >
+                    {s.label} em {city}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-border/60 bg-card p-5">
+            <h3 className="font-semibold text-foreground mb-3">
+              {service} em cidades vizinhas
+            </h3>
+            <ul className="grid grid-cols-1 gap-2 text-sm">
+              {otherCities.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    to={`/${serviceSlug}-${c.slug}`}
+                    className="inline-flex items-center gap-1 text-primary font-medium hover:underline"
+                  >
+                    {service} em {c.name}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
