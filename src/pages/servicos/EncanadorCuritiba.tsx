@@ -2,13 +2,16 @@ import { Helmet } from "react-helmet-async";
 import { Droplets } from "lucide-react";
 import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplate";
 import { locations, services } from "@/data/locations";
+import { hidraulicaEnrichment } from "@/data/servicoEnrichment";
+
+const enrichment = hidraulicaEnrichment("Curitiba");
 
 const EncanadorCuritiba = () => {
   return (
     <>
       <Helmet>
-        <title>Encanador em Curitiba | Serviços Hidráulicos | Mestre dos Serviços</title>
-        <meta name="description" content="Encanador em Curitiba. Conserto de vazamentos, instalação de louças, torneiras, chuveiros. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <title>Encanador em Curitiba 24h | Vazamento, Desentupimento, Geofone | Mestre dos Serviços</title>
+        <meta name="description" content="Encanador em Curitiba com geofone para detecção de vazamento, desentupimento, instalação de aquecedor. Emergência em até 90 min. A partir de R$ 99,99." />
         <link rel="canonical" href="https://mestredosservicos.com.br/encanador-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate
@@ -17,9 +20,15 @@ const EncanadorCuritiba = () => {
         city="Curitiba"
         citySlug="curitiba"
         icon={Droplets}
-        description="Serviços hidráulicos profissionais em Curitiba. Vazamentos, instalação, manutenção com garantia."
+        description="Encanador em Curitiba para vazamento, desentupimento, detecção com geofone, instalação de aquecedor a gás e caixa d'água. Emergência 24h e garantia conforme CDC."
         services={services.hidraulica.services}
         neighborhoods={locations.curitiba.neighborhoods}
+        priceTable={enrichment.priceTable}
+        processSteps={enrichment.processSteps}
+        brands={enrichment.brands}
+        differentials={enrichment.differentials}
+        testimonials={enrichment.testimonials}
+        extraFaqs={enrichment.extraFaqs}
       />
     </>
   );
