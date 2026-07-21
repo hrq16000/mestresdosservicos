@@ -43,6 +43,7 @@ const MontagemMoveisSaoJose = () => {
         services={services}
         neighborhoods={neighborhoods}
         priceTable={enrichment.priceTable}
+        priceCatalogCategory="montagem-moveis"
         processSteps={enrichment.processSteps}
         brands={enrichment.brands}
         differentials={enrichment.differentials}
