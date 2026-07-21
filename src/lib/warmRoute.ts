@@ -37,6 +37,7 @@ const EXACT: Record<string, Importer> = {
   "/contato": () => import("@/pages/Contato"),
   "/garantias": () => import("@/pages/Garantias"),
   "/precos": () => import("@/pages/Precos"),
+  "/tabela-de-precos": () => import("@/pages/TabelaPrecos"),
   "/comunidade": () => import("@/pages/Comunidade"),
   "/facilities": () => import("@/pages/facilities/Facilities"),
   "/facilities/abrir-chamado": () => import("@/pages/facilities/B2BIntake"),

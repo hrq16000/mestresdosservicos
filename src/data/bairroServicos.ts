@@ -179,3 +179,51 @@ for (const s of SERVICOS_BAIRRO) {
     });
   }
 }
+
+// -------- Índices memoizados --------
+// Evita reprocessar filtros sobre BAIRRO_SERVICOS a cada render, mantendo O(1)
+// para lookup por slug e O(1) para agrupamentos usados nas páginas de bairro.
+
+let _bySlug: Map<string, BairroServicoEntry> | null = null;
+let _byServico: Map<string, BairroServicoEntry[]> | null = null;
+
+const buildIndices = () => {
+  if (_bySlug && _byServico) return;
+  const bySlug = new Map<string, BairroServicoEntry>();
+  const byServico = new Map<string, BairroServicoEntry[]>();
+  for (const e of BAIRRO_SERVICOS) {
+    bySlug.set(e.path, e);
+    const list = byServico.get(e.servicoKey) ?? [];
+    list.push(e);
+    byServico.set(e.servicoKey, list);
+  }
+  _bySlug = bySlug;
+  _byServico = byServico;
+};
+
+/** Busca entrada por slug (`eletricista-batel-curitiba` ou path completo `/local/...`). */
+export const getBairroEntry = (slugOrPath: string): BairroServicoEntry | undefined => {
+  buildIndices();
+  const path = slugOrPath.startsWith("/local/") ? slugOrPath : `/local/${slugOrPath}`;
+  return _bySlug!.get(path);
+};
+
+/** Lista outras entradas do mesmo serviço (ex: outros bairros para cross-link). */
+export const getOutrosBairrosMesmoServico = (
+  servicoKey: BairroServicoEntry["servicoKey"],
+  currentBairroSlug: string,
+  currentCitySlug?: string,
+  limit = 8,
+): BairroServicoEntry[] => {
+  buildIndices();
+  const all = _byServico!.get(servicoKey) ?? [];
+  return all
+    .filter((e) => e.bairroSlug !== currentBairroSlug)
+    .sort((a, b) => {
+      if (!currentCitySlug) return 0;
+      const aw = a.citySlug === currentCitySlug ? 0 : 1;
+      const bw = b.citySlug === currentCitySlug ? 0 : 1;
+      return aw - bw;
+    })
+    .slice(0, limit);
+};

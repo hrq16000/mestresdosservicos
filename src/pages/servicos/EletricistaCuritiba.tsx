@@ -2,13 +2,16 @@ import { Helmet } from "react-helmet-async";
 import { Zap } from "lucide-react";
 import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplate";
 import { locations, services } from "@/data/locations";
+import { eletricistaEnrichment } from "@/data/servicoEnrichment";
+
+const enrichment = eletricistaEnrichment("Curitiba");
 
 const EletricistaCuritiba = () => {
   return (
     <>
       <Helmet>
-        <title>Eletricista em Curitiba | Serviços Elétricos | Mestre dos Serviços</title>
-        <meta name="description" content="Eletricista em Curitiba. Instalação de tomadas, disjuntores, luminárias, chuveiros elétricos. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <title>Eletricista em Curitiba 24h | NR-10, Laudo e Emergência | Mestre dos Serviços</title>
+        <meta name="description" content="Eletricista em Curitiba com NR-10. Instalação de tomadas, disjuntores, chuveiros, quadros, laudo NBR 5410 e emergência em até 90 min. A partir de R$ 99,99." />
         <link rel="canonical" href="https://mestredosservicos.com.br/eletricista-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate
@@ -17,9 +20,15 @@ const EletricistaCuritiba = () => {
         city="Curitiba"
         citySlug="curitiba"
         icon={Zap}
-        description="Serviços elétricos profissionais em Curitiba. Instalação, manutenção e reparos com garantia e preço justo."
+        description="Eletricista residencial e comercial em Curitiba com certificação NR-10. Instalação, manutenção, laudo NBR 5410, atendimento emergencial e regularização Copel."
         services={services.eletrica.services}
         neighborhoods={locations.curitiba.neighborhoods}
+        priceTable={enrichment.priceTable}
+        processSteps={enrichment.processSteps}
+        brands={enrichment.brands}
+        differentials={enrichment.differentials}
+        testimonials={enrichment.testimonials}
+        extraFaqs={enrichment.extraFaqs}
       />
     </>
   );

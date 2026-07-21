@@ -1,4 +1,4 @@
-import { LucideIcon, Check, MapPin, Clock, BadgeDollarSign, ShieldCheck, Star, Sparkles } from "lucide-react";
+import { LucideIcon, Check, MapPin, Clock, BadgeDollarSign, ShieldCheck, Star, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
@@ -274,6 +274,15 @@ const ServiceLocationPageTemplate = ({
               </div>
               <p className="text-xs text-muted-foreground text-center mt-4">
                 Valores conforme <Link to="/termos-orcamento" className="underline">Termos de Orçamento</Link>. Diagnóstico/visita técnica: R$ 99,99 (até 30 min).
+              </p>
+              <p className="text-center mt-2">
+                <Link
+                  to={`/tabela-de-precos#${serviceSlug}`}
+                  className="inline-flex items-center gap-1 text-sm text-primary font-semibold underline underline-offset-4 hover:text-primary/80"
+                >
+                  Ver tabela completa de preços por serviço
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </p>
             </div>
           </section>

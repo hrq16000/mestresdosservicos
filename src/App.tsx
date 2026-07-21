@@ -243,6 +243,7 @@ const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
 const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel"));
 const Precos = lazy(() => import("./pages/Precos"));
+const TabelaPrecos = lazy(() => import("./pages/TabelaPrecos"));
 const Comunidade = lazy(() => import("./pages/Comunidade"));
 const CadastroPrestador = lazy(() => import("./pages/CadastroPrestador"));
 const MeuCadastroPrestador = lazy(() => import("./pages/MeuCadastroPrestador"));
@@ -712,6 +713,7 @@ const App = () => (
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
             <Route path="/admin/ordens-servico" element={<OrdensServicoPanel />} />
             <Route path="/precos" element={<Precos />} />
+            <Route path="/tabela-de-precos" element={<TabelaPrecos />} />
             <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/cadastro-prestador" element={<CadastroPrestador />} />
             <Route path="/meu-cadastro-prestador" element={<MeuCadastroPrestador />} />

@@ -9,8 +9,9 @@ import MidPriceCTA from "./MidPriceCTA";
 import PriceWhatsAppCTA from "./PriceWhatsAppCTA";
 import Testimonials from "./Testimonials";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
-import { BAIRRO_SERVICOS, SERVICOS_BAIRRO } from "@/data/bairroServicos";
+import { SERVICOS_BAIRRO, getBairroEntry, getOutrosBairrosMesmoServico } from "@/data/bairroServicos";
 import { trackClick } from "@/lib/track";
+import { warmRoute } from "@/lib/warmRoute";
 
 const SITE = "https://mestredosservicos.com.br";
 
@@ -129,9 +130,7 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
   const params = useParams<{ slug?: string }>();
   // Quando a página é montada via rota wildcard `/local/:slug`, resolvemos
   // a entrada a partir do dataset BAIRRO_SERVICOS (carregado neste chunk).
-  const data =
-    dataProp ??
-    BAIRRO_SERVICOS.find((e) => e.path === `/local/${params.slug ?? ""}`);
+  const data = dataProp ?? getBairroEntry(params.slug ?? "");
   if (!data) {
     return <Navigate to="/404" replace />;
   }
@@ -203,20 +202,19 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
       path: `/local/${s.key}-${data.bairroSlug}-${data.citySlug}`,
     }));
 
-  // Outros bairros que oferecem o mesmo serviço (até 8, mesma cidade quando possível)
-  const outrosBairrosMesmoServico = BAIRRO_SERVICOS
-    .filter(
-      (e) =>
-        e.servicoKey === data.servicoKey &&
-        e.bairroSlug !== data.bairroSlug,
-    )
-    .sort((a, b) => {
-      // prioriza mesma cidade
-      const aw = a.citySlug === data.citySlug ? 0 : 1;
-      const bw = b.citySlug === data.citySlug ? 0 : 1;
-      return aw - bw;
-    })
-    .slice(0, 8);
+  // Outros bairros com o mesmo serviço (memoizado, prioriza mesma cidade).
+  const outrosBairrosMesmoServico = getOutrosBairrosMesmoServico(
+    data.servicoKey,
+    data.bairroSlug,
+    data.citySlug,
+    8,
+  );
+
+  // Prefetch idempotente do próprio chunk (garante cache pronto para navegação lateral).
+  const prefetchBairro = (path: string) => {
+    // /local/:slug compartilha o mesmo componente (este arquivo), então basta reaquecer.
+    void warmRoute(path);
+  };
 
   return (
     <>
@@ -419,6 +417,8 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
                     key={b.path}
                     to={b.path}
                     title={`${data.servicoLabel} no ${b.bairro}, ${b.cidade}`}
+                    onPointerEnter={() => prefetchBairro(b.path)}
+                    onFocus={() => prefetchBairro(b.path)}
                     onClick={() =>
                       trackClick({
                         event: "bairro_cross_neighborhood_click",

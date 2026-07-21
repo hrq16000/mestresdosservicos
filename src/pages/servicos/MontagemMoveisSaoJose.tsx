@@ -1,6 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { Armchair } from "lucide-react";
 import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplate";
+import { montagemMoveisEnrichment } from "@/data/servicoEnrichment";
+
+const enrichment = montagemMoveisEnrichment("São José dos Pinhais");
 
 const neighborhoods = [
   "Centro", "Afonso Pena", "Cidade Jardim", "Boqueirão", "Costeira",
@@ -39,6 +42,12 @@ const MontagemMoveisSaoJose = () => {
         description="Montagem e desmontagem de móveis em São José dos Pinhais. Guarda-roupas, camas, estantes, mesas, móveis planejados."
         services={services}
         neighborhoods={neighborhoods}
+        priceTable={enrichment.priceTable}
+        processSteps={enrichment.processSteps}
+        brands={enrichment.brands}
+        differentials={enrichment.differentials}
+        testimonials={enrichment.testimonials}
+        extraFaqs={enrichment.extraFaqs}
       />
     </>
   );

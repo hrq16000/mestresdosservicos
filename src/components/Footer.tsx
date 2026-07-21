@@ -62,6 +62,7 @@ const Footer = () => {
     { href: "/fechaduras", label: "Fechaduras" },
     { href: "/ar-condicionado", label: "Ar-condicionado" },
     { href: "/comunidade", label: "Faça parte da comunidade" },
+    { href: "/tabela-de-precos", label: "Tabela de preços" },
     { href: "/contato", label: "Agendar Serviço" },
   ];
 
