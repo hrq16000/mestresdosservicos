@@ -2,6 +2,8 @@
 // Cada função aceita a cidade e retorna preços/diferenciais/depoimentos
 // contextualizados, evitando duplicação entre as páginas.
 
+import { itemsByCategory } from "@/config/servicePriceCatalog";
+
 export interface PriceRow { item: string; price: string; note?: string }
 // `duration` é opcional: exibido como coluna extra na tabela ("até 30 min", "1-2h").
 export interface PriceRowWithDuration extends PriceRow { duration?: string }
@@ -18,6 +20,10 @@ export interface ServicoEnrichment {
   testimonials: Testimonial[];
   extraFaqs: FaqEntry[];
 }
+
+/** Converte itens do catálogo canônico em linhas prontas para a tabela. */
+const catalogRows = (category: Parameters<typeof itemsByCategory>[0]): PriceRowWithDuration[] =>
+  itemsByCategory(category).map(({ item, price, duration, note }) => ({ item, price, duration, note }));
 
 const processoPadrao = (service: string, city: string): ProcessStep[] => [
   {
@@ -41,19 +47,7 @@ const processoPadrao = (service: string, city: string): ProcessStep[] => [
 // ---------------- MONTAGEM DE MÓVEIS ----------------
 
 export const montagemMoveisEnrichment = (city: string): ServicoEnrichment => ({
-  priceTable: [
-    { item: "Guarda-roupa 2 portas", price: "R$ 149,99", duration: "1h a 1h30", note: "Nivelamento e fixação" },
-    { item: "Guarda-roupa 6 portas / modulado", price: "R$ 299,99", duration: "2h a 3h", note: "Inclui espelho e gavetas internas" },
-    { item: "Cama box / cama de casal", price: "R$ 129,99", duration: "até 60 min", note: "Montagem no local" },
-    { item: "Beliche / cama infantil", price: "R$ 179,99", duration: "1h a 2h", note: "Com verificação de segurança" },
-    { item: "Rack ou estante para sala", price: "R$ 149,99", duration: "1h a 1h30" },
-    { item: "Painel de TV com fixação", price: "R$ 199,99", duration: "até 60 min", note: "Inclui suporte e nivelamento" },
-    { item: "Escrivaninha / mesa de escritório", price: "R$ 129,99", duration: "até 60 min" },
-    { item: "Cômoda / criado-mudo", price: "R$ 99,99", duration: "até 30 min", note: "Montagem básica" },
-    { item: "Berço / trocador", price: "R$ 149,99", duration: "1h a 1h30", note: "Checagem de encaixes e travas" },
-    { item: "Desmontagem para mudança (por peça)", price: "R$ 99,99", duration: "até 30 min", note: "Etiquetagem incluída" },
-    { item: "Móveis planejados por m²", price: "R$ 89,99/m²", duration: "sob projeto", note: "Cozinha, dormitório, home office" },
-  ] as PriceRowWithDuration[],
+  priceTable: catalogRows("montagem-moveis"),
   processSteps: processoPadrao("Montagem de móveis", city),
   differentials: [
     { title: "Montador com experiência em planejados", description: "Equipe treinada para móveis planejados, modulados e importados — não apenas kits de loja." },
@@ -130,19 +124,7 @@ export const assistenciaTecnicaEnrichment = (city: string): ServicoEnrichment =>
 // ---------------- ELETRICISTA ----------------
 
 export const eletricistaEnrichment = (city: string): ServicoEnrichment => ({
-  priceTable: [
-    { item: "Visita técnica / diagnóstico", price: "R$ 99,99", duration: "até 30 min" },
-    { item: "Instalação de tomada / interruptor", price: "R$ 99,99", duration: "até 30 min", note: "Por ponto, material sob orçamento" },
-    { item: "Troca de disjuntor / DR", price: "R$ 149,99", duration: "até 45 min" },
-    { item: "Instalação de chuveiro elétrico", price: "R$ 149,99", duration: "45 min a 1h", note: "Inclui verificação de fiação" },
-    { item: "Instalação de luminária / lustre", price: "R$ 129,99", duration: "até 45 min", note: "Por ponto, altura padrão" },
-    { item: "Instalação de ventilador de teto", price: "R$ 179,99", duration: "1h a 1h30" },
-    { item: "Quadro de distribuição residencial", price: "R$ 499,99", duration: "3h a 5h", note: "Até 12 disjuntores" },
-    { item: "Fiação nova por metro (embutida)", price: "R$ 39,99/m", duration: "sob projeto", note: "Excluindo material" },
-    { item: "Aterramento residencial", price: "R$ 399,99", duration: "2h a 4h" },
-    { item: "Laudo elétrico NBR 5410 / NR-10", price: "R$ 599,99", duration: "1 a 3 dias úteis", note: "Emissão de ART sob orçamento" },
-    { item: "Atendimento emergencial (queda, curto)", price: "R$ 199,99", duration: "em até 90 min", note: "Conforme agenda" },
-  ] as PriceRowWithDuration[],
+  priceTable: catalogRows("eletrica"),
   processSteps: processoPadrao("Serviço elétrico", city),
   differentials: [
     { title: "Eletricistas com NR-10", description: "Todos os técnicos possuem certificação NR-10 e seguem NBR 5410 — segurança e conformidade legal." },
