@@ -168,3 +168,48 @@ export const eletricistaEnrichment = (city: string): ServicoEnrichment => ({
     { q: "Fazem serviço em condomínio e empresa?", a: `Sim. Atendemos residências, condomínios e empresas em ${city} com contrato de manutenção preventiva mensal, PMOC elétrico e laudos periódicos.` },
   ],
 });
+
+// ---------------- HIDRÁULICA / ENCANADOR ----------------
+
+export const hidraulicaEnrichment = (city: string): ServicoEnrichment => ({
+  priceTable: [
+    { item: "Visita técnica / diagnóstico (até 30 min)", price: "R$ 99,99" },
+    { item: "Conserto de vazamento em torneira / registro", price: "R$ 129,99" },
+    { item: "Desentupimento de pia / ralo (cabo elétrico)", price: "R$ 199,99" },
+    { item: "Desentupimento de vaso sanitário", price: "R$ 229,99" },
+    { item: "Desentupimento de esgoto (máquina)", price: "R$ 399,99", note: "Diâmetro até 100mm" },
+    { item: "Detecção de vazamento com geofone", price: "R$ 349,99", note: "Não-destrutivo, laudo incluso" },
+    { item: "Troca de sifão / válvula de pia", price: "R$ 99,99" },
+    { item: "Instalação de vaso sanitário", price: "R$ 199,99" },
+    { item: "Instalação de aquecedor a gás", price: "R$ 499,99", note: "Bosch, Rinnai, Komeco, Inova" },
+    { item: "Instalação de chuveiro / ducha", price: "R$ 149,99" },
+    { item: "Limpeza de caixa d'água (até 1000L)", price: "R$ 299,99", note: "Com laudo higienização" },
+    { item: "Troca de prumada / tubulação (por metro)", price: "R$ 89,99/m", note: "PVC/PEX, exclui alvenaria" },
+  ],
+  processSteps: processoPadrao("Serviço hidráulico", city),
+  differentials: [
+    { title: "Encanadores com registro CREA/CAU", description: "Equipe qualificada, com ART quando o serviço exigir. Emitimos laudo técnico." },
+    { title: "Detecção não-destrutiva", description: "Localizamos vazamento com geofone antes de quebrar parede/piso — economia real de material." },
+    { title: "Emergência em até 90 minutos", description: `Vazamentos e entupimentos em ${city} têm prioridade máxima na agenda, 7 dias por semana.` },
+    { title: "Peças Deca, Docol, Lorenzetti", description: "Trabalhamos com marcas homologadas. Você escolhe entre linha básica e premium com nota fiscal." },
+    { title: "Garantia de 90 dias na mão de obra", description: "Conforme CDC. Peças com garantia do fabricante (1 a 5 anos)." },
+    { title: "Limpa e organizado", description: "Proteção do piso, remoção de entulho e limpeza final — deixamos o ambiente como estava." },
+  ],
+  brands: [
+    "Deca","Docol","Lorenzetti","Roca","Celite","Icasa",
+    "Tigre","Amanco","Krona","Fortlev","Bosch","Rinnai","Komeco","Inova","Cardal",
+  ],
+  testimonials: [
+    { name: "Renata F.", rating: 5, text: `Vazamento na parede da cozinha em ${city}. Localizaram com geofone, quebraram só 15cm e resolveram em 2h.` },
+    { name: "Carlos M.", rating: 5, text: "Desentupiram o esgoto de casa num domingo à noite. Preço combinado antes, sem taxa extra pela emergência." },
+    { name: "Priscila A.", rating: 5, text: "Instalação de aquecedor a gás com regularização. Trabalho limpo, laudo assinado e garantia de 90 dias." },
+  ],
+  extraFaqs: [
+    { q: "Quanto custa um encanador em Curitiba?", a: `Em ${city} a visita técnica de encanador custa R$ 99,99 (até 30 min). Conserto de vazamento parte de R$ 129,99 e desentupimento parte de R$ 199,99. Orçamento por WhatsApp após foto — sem taxa.` },
+    { q: "Atendem emergência hidráulica 24h?", a: `Sim. Vazamentos, entupimentos e problemas em caixa d'água em ${city} têm atendimento prioritário em até 90 minutos, 7 dias por semana.` },
+    { q: "Como funciona a detecção de vazamento com geofone?", a: "Usamos equipamento eletrônico que capta o som do vazamento pressurizado dentro da tubulação. Localizamos o ponto exato antes de quebrar, evitando prejuízo desnecessário. Custa R$ 349,99 com laudo." },
+    { q: "Instalam aquecedor a gás e regularizam?", a: "Sim. Instalamos aquecedores Bosch, Rinnai, Komeco e Inova, com teste de estanqueidade, chaminé conforme NBR 13103 e laudo de instalação." },
+    { q: "Fazem PMOC hidráulico e limpeza de caixa d'água em condomínio?", a: `Sim. Atendemos condomínios e empresas em ${city} com limpeza semestral de caixa d'água, laudo de potabilidade e contratos de manutenção preventiva.` },
+    { q: "O material está incluso no preço?", a: "Não. A mão de obra é fixa por serviço. Peças, tubos e conexões (Tigre, Amanco, Deca, Docol) são orçados à parte com nota fiscal — você escolhe a linha e a marca." },
+  ],
+});
