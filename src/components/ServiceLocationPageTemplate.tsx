@@ -306,7 +306,7 @@ const ServiceLocationPageTemplate = ({
         )}
 
         {/* Tabela de preços por item (opcional) */}
-        {priceTable && priceTable.length > 0 && (
+        {mergedPriceTable && mergedPriceTable.length > 0 && (
           <section className="py-16 bg-background" aria-labelledby="precos-heading">
             <div className="container max-w-4xl">
               <h2 id="precos-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
@@ -326,7 +326,7 @@ const ServiceLocationPageTemplate = ({
                     </tr>
                   </thead>
                   <tbody className="text-sm">
-                    {priceTable.map((row, i) => (
+                    {mergedPriceTable.map((row, i) => (
                       <tr key={i} className="border-t border-border/50">
                         <td className="px-4 py-3 font-medium text-foreground">{row.item}</td>
                         <td className="px-4 py-3 text-primary font-semibold">{row.price}</td>
