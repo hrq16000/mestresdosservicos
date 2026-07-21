@@ -318,6 +318,10 @@ const ConsertoTelaTV = lazy(() => import("./pages/equipamentos/ConsertoTelaTV"))
 const ConsertoTVSmartCuritiba = lazy(() => import("./pages/servicos/ConsertoTVSmartCuritiba"));
 const TrocaTelaTVCuritiba = lazy(() => import("./pages/servicos/TrocaTelaTVCuritiba"));
 const ConfiguracaoWifiCuritiba = lazy(() => import("./pages/servicos/ConfiguracaoWifiCuritiba"));
+const ConsertoTVSmartCidade = lazy(() => import("./pages/servicos/ConsertoTVSmartCidade"));
+const TrocaTelaTVCidade = lazy(() => import("./pages/servicos/TrocaTelaTVCidade"));
+const ConfiguracaoWifiCidade = lazy(() => import("./pages/servicos/ConfiguracaoWifiCidade"));
+const ConsertoTVSmartBairro = lazy(() => import("./pages/servicos/ConsertoTVSmartBairro"));
 const ConsertoVideoGame = lazy(() => import("./pages/equipamentos/ConsertoVideoGame"));
 const TrocaHDSSDConsole = lazy(() => import("./pages/equipamentos/TrocaHDSSDConsole"));
 const ConsertoVideoGameBairro = lazy(() => import("./pages/equipamentos/ConsertoVideoGameBairro"));
@@ -679,6 +683,19 @@ const App = () => (
             <Route path="/troca-display-tv-curitiba" element={<TrocaTelaTVCuritiba />} />
             <Route path="/configuracao-wifi-curitiba" element={<ConfiguracaoWifiCuritiba />} />
             <Route path="/instalacao-wifi-curitiba" element={<ConfiguracaoWifiCuritiba />} />
+            {/* RMC — TV Smart / Troca de Tela / Wi-Fi por cidade */}
+            <Route path="/conserto-tv-smart-:cidade(sao-jose-dos-pinhais|pinhais|colombo)" element={<ConsertoTVSmartCidade />} />
+            <Route path="/conserto-tv-smart-sao-jose-dos-pinhais" element={<ConsertoTVSmartCidade />} />
+            <Route path="/conserto-tv-smart-pinhais" element={<ConsertoTVSmartCidade />} />
+            <Route path="/conserto-tv-smart-colombo" element={<ConsertoTVSmartCidade />} />
+            <Route path="/troca-tela-tv-sao-jose-dos-pinhais" element={<TrocaTelaTVCidade />} />
+            <Route path="/troca-tela-tv-pinhais" element={<TrocaTelaTVCidade />} />
+            <Route path="/troca-tela-tv-colombo" element={<TrocaTelaTVCidade />} />
+            <Route path="/configuracao-wifi-sao-jose-dos-pinhais" element={<ConfiguracaoWifiCidade />} />
+            <Route path="/configuracao-wifi-pinhais" element={<ConfiguracaoWifiCidade />} />
+            <Route path="/configuracao-wifi-colombo" element={<ConfiguracaoWifiCidade />} />
+            {/* Bairros — Conserto de TV Smart (dinâmico) */}
+            <Route path="/conserto-tv-smart/:cidade/:bairro" element={<ConsertoTVSmartBairro />} />
             <Route path="/conserto-ar-condicionado-curitiba" element={<ConsertoArCondicionadoCuritiba />} />
             <Route path="/conserto-ar-condicionado-sao-jose-dos-pinhais" element={<ConsertoArCondicionadoSaoJose />} />
             <Route path="/conserto-ar-condicionado-pinhais" element={<ConsertoArCondicionadoPinhais />} />
