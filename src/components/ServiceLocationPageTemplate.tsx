@@ -24,7 +24,9 @@ interface ServiceLocationPageTemplateProps {
   /** Quando informado, FAQ ganha perguntas de marca + emergência. */
   niche?: NicheKey;
   /** Tabela de preços por item (opcional, competitivo com concorrentes locais). */
-  priceTable?: { item: string; price: string; note?: string }[];
+  priceTable?: { item: string; price: string; note?: string; duration?: string }[];
+  /** JSON-LD extras (ex.: Service variants). Injetados como <script type="application/ld+json">. */
+  extraSchemas?: Array<Record<string, unknown>>;
   /** Passos numerados "Como funciona". */
   processSteps?: { title: string; description: string }[];
   /** Marcas/fabricantes atendidos. */
@@ -53,6 +55,7 @@ const ServiceLocationPageTemplate = ({
   differentials,
   testimonials,
   extraFaqs,
+  extraSchemas,
 }: ServiceLocationPageTemplateProps) => {
   const baseFaqs = [
     {
@@ -132,6 +135,9 @@ const ServiceLocationPageTemplate = ({
         {reviewSchema && (
           <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
         )}
+        {(extraSchemas ?? []).map((s, i) => (
+          <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
+        ))}
       </Helmet>
       <LocalBusinessSchema
         name={`${service} em ${city} | Mestre dos Serviços`}
@@ -301,6 +307,7 @@ const ServiceLocationPageTemplate = ({
                     <tr>
                       <th className="px-4 py-3">Item / serviço</th>
                       <th className="px-4 py-3">Preço a partir de</th>
+                      <th className="px-4 py-3 hidden sm:table-cell">Tempo estimado</th>
                       <th className="px-4 py-3 hidden md:table-cell">Observação</th>
                     </tr>
                   </thead>
@@ -309,6 +316,7 @@ const ServiceLocationPageTemplate = ({
                       <tr key={i} className="border-t border-border/50">
                         <td className="px-4 py-3 font-medium text-foreground">{row.item}</td>
                         <td className="px-4 py-3 text-primary font-semibold">{row.price}</td>
+                        <td className="px-4 py-3 text-muted-foreground hidden sm:table-cell">{row.duration ?? "—"}</td>
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">{row.note ?? "—"}</td>
                       </tr>
                     ))}
