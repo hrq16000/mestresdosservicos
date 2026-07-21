@@ -683,8 +683,7 @@ const App = () => (
             <Route path="/troca-display-tv-curitiba" element={<TrocaTelaTVCuritiba />} />
             <Route path="/configuracao-wifi-curitiba" element={<ConfiguracaoWifiCuritiba />} />
             <Route path="/instalacao-wifi-curitiba" element={<ConfiguracaoWifiCuritiba />} />
-            {/* RMC — TV Smart / Troca de Tela / Wi-Fi por cidade */}
-            <Route path="/conserto-tv-smart-:cidade(sao-jose-dos-pinhais|pinhais|colombo)" element={<ConsertoTVSmartCidade />} />
+            {/* RMC — TV Smart / Troca de Tela / Wi-Fi por cidade (SJP, Pinhais, Colombo) */}
             <Route path="/conserto-tv-smart-sao-jose-dos-pinhais" element={<ConsertoTVSmartCidade />} />
             <Route path="/conserto-tv-smart-pinhais" element={<ConsertoTVSmartCidade />} />
             <Route path="/conserto-tv-smart-colombo" element={<ConsertoTVSmartCidade />} />
@@ -694,8 +693,8 @@ const App = () => (
             <Route path="/configuracao-wifi-sao-jose-dos-pinhais" element={<ConfiguracaoWifiCidade />} />
             <Route path="/configuracao-wifi-pinhais" element={<ConfiguracaoWifiCidade />} />
             <Route path="/configuracao-wifi-colombo" element={<ConfiguracaoWifiCidade />} />
-            {/* Bairros — Conserto de TV Smart (dinâmico) */}
-            <Route path="/conserto-tv-smart/:cidade/:bairro" element={<ConsertoTVSmartBairro />} />
+            {/* Bairros — Conserto de TV Smart. Rota flat `bairro-em-cidade` para SEO local. */}
+            <Route path="/conserto-tv-smart-bairro/:cidade/:bairro" element={<ConsertoTVSmartBairro />} />
             <Route path="/conserto-ar-condicionado-curitiba" element={<ConsertoArCondicionadoCuritiba />} />
             <Route path="/conserto-ar-condicionado-sao-jose-dos-pinhais" element={<ConsertoArCondicionadoSaoJose />} />
             <Route path="/conserto-ar-condicionado-pinhais" element={<ConsertoArCondicionadoPinhais />} />
