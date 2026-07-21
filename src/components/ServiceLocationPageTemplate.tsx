@@ -24,7 +24,9 @@ interface ServiceLocationPageTemplateProps {
   /** Quando informado, FAQ ganha perguntas de marca + emergência. */
   niche?: NicheKey;
   /** Tabela de preços por item (opcional, competitivo com concorrentes locais). */
-  priceTable?: { item: string; price: string; note?: string }[];
+  priceTable?: { item: string; price: string; note?: string; duration?: string }[];
+  /** JSON-LD extras (ex.: Service variants). Injetados como <script type="application/ld+json">. */
+  extraSchemas?: Array<Record<string, unknown>>;
   /** Passos numerados "Como funciona". */
   processSteps?: { title: string; description: string }[];
   /** Marcas/fabricantes atendidos. */
@@ -53,6 +55,7 @@ const ServiceLocationPageTemplate = ({
   differentials,
   testimonials,
   extraFaqs,
+  extraSchemas,
 }: ServiceLocationPageTemplateProps) => {
   const baseFaqs = [
     {
@@ -132,6 +135,9 @@ const ServiceLocationPageTemplate = ({
         {reviewSchema && (
           <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
         )}
+        {(extraSchemas ?? []).map((s, i) => (
+          <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
+        ))}
       </Helmet>
       <LocalBusinessSchema
         name={`${service} em ${city} | Mestre dos Serviços`}
@@ -301,6 +307,7 @@ const ServiceLocationPageTemplate = ({
                     <tr>
                       <th className="px-4 py-3">Item / serviço</th>
                       <th className="px-4 py-3">Preço a partir de</th>
+                      <th className="px-4 py-3 hidden sm:table-cell">Tempo estimado</th>
                       <th className="px-4 py-3 hidden md:table-cell">Observação</th>
                     </tr>
                   </thead>
@@ -309,6 +316,7 @@ const ServiceLocationPageTemplate = ({
                       <tr key={i} className="border-t border-border/50">
                         <td className="px-4 py-3 font-medium text-foreground">{row.item}</td>
                         <td className="px-4 py-3 text-primary font-semibold">{row.price}</td>
+                        <td className="px-4 py-3 text-muted-foreground hidden sm:table-cell">{row.duration ?? "—"}</td>
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">{row.note ?? "—"}</td>
                       </tr>
                     ))}
@@ -425,6 +433,14 @@ const ServiceLocationPageTemplate = ({
           </div>
         </section>
 
+        <RelatedLocalLinks
+          service={service}
+          serviceSlug={serviceSlug}
+          city={city}
+          citySlug={citySlug}
+          neighborhoods={neighborhoods}
+        />
+
         {/* FAQ */}
         <section className="py-16 bg-background" aria-labelledby="faq-heading">
           <div className="container max-w-3xl">
@@ -480,3 +496,121 @@ const ServiceLocationPageTemplate = ({
 };
 
 export default ServiceLocationPageTemplate;
+
+// -----------------------------------------------------------------------------
+// RelatedLocalLinks — bloco de malha interna (SEO local).
+// Mostra o mesmo serviço em cidades vizinhas e outros serviços na mesma cidade,
+// além de âncoras por bairro (ex.: "Elétrica no Batel").
+// -----------------------------------------------------------------------------
+const RMC_CITIES: { name: string; slug: string }[] = [
+  { name: "Curitiba", slug: "curitiba" },
+  { name: "São José dos Pinhais", slug: "sao-jose-dos-pinhais" },
+  { name: "Pinhais", slug: "pinhais" },
+  { name: "Colombo", slug: "colombo" },
+  { name: "Araucária", slug: "araucaria" },
+  { name: "Campo Largo", slug: "campo-largo" },
+];
+
+const RELATED_SERVICES: { label: string; slug: string }[] = [
+  { label: "Eletricista", slug: "eletricista" },
+  { label: "Encanador / hidráulica", slug: "encanador" },
+  { label: "Marido de aluguel", slug: "marido-de-aluguel" },
+  { label: "Montagem de móveis", slug: "montagem-moveis" },
+  { label: "Assistência técnica", slug: "assistencia-tecnica" },
+  { label: "Informática", slug: "informatica" },
+  { label: "Pintor", slug: "pintor" },
+  { label: "CFTV / câmeras", slug: "cftv" },
+];
+
+interface RelatedProps {
+  service: string;
+  serviceSlug: string;
+  city: string;
+  citySlug: string;
+  neighborhoods: string[];
+}
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+const RelatedLocalLinks = ({ service, serviceSlug, city, citySlug, neighborhoods }: RelatedProps) => {
+  const otherCities = RMC_CITIES.filter((c) => c.slug !== citySlug);
+  const otherServices = RELATED_SERVICES.filter((s) => s.slug !== serviceSlug);
+  const topBairros = neighborhoods.slice(0, 12);
+
+  return (
+    <section className="py-14 bg-background border-t border-border/60" aria-labelledby="malha-heading">
+      <div className="container max-w-5xl">
+        <h2 id="malha-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
+          Serviços relacionados em {city} e região
+        </h2>
+        <p className="text-center text-muted-foreground mb-8">
+          Encontre rapidamente o profissional certo por bairro, cidade ou tipo de serviço.
+        </p>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="rounded-2xl border border-border/60 bg-card p-5">
+            <h3 className="font-semibold text-foreground mb-3">
+              {service} nos bairros de {city}
+            </h3>
+            <ul className="flex flex-wrap gap-2 text-sm">
+              {topBairros.map((b) => (
+                <li key={b}>
+                  <Link
+                    to={`/${serviceSlug}-${citySlug}#bairro-${slugify(b)}`}
+                    className="inline-block rounded-full border border-border/60 bg-muted/40 px-3 py-1 hover:border-primary hover:text-primary"
+                  >
+                    {service} no {b}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-border/60 bg-card p-5">
+            <h3 className="font-semibold text-foreground mb-3">
+              Outros serviços em {city}
+            </h3>
+            <ul className="grid grid-cols-1 gap-2 text-sm">
+              {otherServices.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    to={`/${s.slug}-${citySlug}`}
+                    className="inline-flex items-center gap-1 text-primary font-medium hover:underline"
+                  >
+                    {s.label} em {city}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl border border-border/60 bg-card p-5">
+            <h3 className="font-semibold text-foreground mb-3">
+              {service} em cidades vizinhas
+            </h3>
+            <ul className="grid grid-cols-1 gap-2 text-sm">
+              {otherCities.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    to={`/${serviceSlug}-${c.slug}`}
+                    className="inline-flex items-center gap-1 text-primary font-medium hover:underline"
+                  >
+                    {service} em {c.name}
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
