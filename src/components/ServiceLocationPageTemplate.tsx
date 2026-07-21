@@ -1,4 +1,4 @@
-import { LucideIcon, MessageCircle, Check, Phone, MapPin, Clock, BadgeDollarSign, ShieldCheck } from "lucide-react";
+import { LucideIcon, Check, MapPin, Clock, BadgeDollarSign, ShieldCheck, Star, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,18 @@ interface ServiceLocationPageTemplateProps {
   neighborhoods: string[];
   /** Quando informado, FAQ ganha perguntas de marca + emergência. */
   niche?: NicheKey;
+  /** Tabela de preços por item (opcional, competitivo com concorrentes locais). */
+  priceTable?: { item: string; price: string; note?: string }[];
+  /** Passos numerados "Como funciona". */
+  processSteps?: { title: string; description: string }[];
+  /** Marcas/fabricantes atendidos. */
+  brands?: string[];
+  /** Diferenciais competitivos exibidos como cards. */
+  differentials?: { title: string; description: string }[];
+  /** Depoimentos locais (rating agregado + texto). */
+  testimonials?: { name: string; neighborhood?: string; rating?: number; text: string }[];
+  /** FAQs adicionais específicas do serviço (mantém as base). */
+  extraFaqs?: { q: string; a: string }[];
 }
 
 const ServiceLocationPageTemplate = ({
@@ -35,9 +47,13 @@ const ServiceLocationPageTemplate = ({
   services,
   neighborhoods,
   niche,
+  priceTable,
+  processSteps,
+  brands,
+  differentials,
+  testimonials,
+  extraFaqs,
 }: ServiceLocationPageTemplateProps) => {
-  const whatsappMessage = encodeURIComponent(`Olá! Preciso de ${service} em ${city}.`);
-
   const baseFaqs = [
     {
       q: `Quanto custa ${service.toLowerCase()} em ${city}?`,
@@ -58,7 +74,14 @@ const ServiceLocationPageTemplate = ({
   ];
   // Combina FAQs base + dinâmicas (marca/emergência) deduplicadas por pergunta.
   const dynamic = niche ? getServiceCityFaqs({ service, city, niche, emergency: true }) : [];
-  const faqs = [...baseFaqs, ...dynamic.filter((d) => !baseFaqs.some((b) => b.q === d.q))];
+  const extras = extraFaqs ?? [];
+  const faqs = [
+    ...baseFaqs,
+    ...extras.filter((e) => !baseFaqs.some((b) => b.q === e.q)),
+    ...dynamic.filter(
+      (d) => !baseFaqs.some((b) => b.q === d.q) && !extras.some((e) => e.q === d.q),
+    ),
+  ];
 
   const faqSchema = buildFaqPageSchema(faqs);
 
@@ -193,6 +216,139 @@ const ServiceLocationPageTemplate = ({
             </div>
           </div>
         </section>
+
+        {/* Como funciona (opcional) */}
+        {processSteps && processSteps.length > 0 && (
+          <section className="py-16 bg-muted/30" aria-labelledby="processo-heading">
+            <div className="container max-w-5xl">
+              <h2 id="processo-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
+                Como funciona nosso {service.toLowerCase()} em {city}
+              </h2>
+              <p className="text-center text-muted-foreground mb-8">
+                Processo transparente, sem surpresas — do pedido à conclusão.
+              </p>
+              <ol className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                {processSteps.map((step, i) => (
+                  <li key={i} className="rounded-2xl border border-border/60 bg-card p-5">
+                    <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold mb-3">
+                      {i + 1}
+                    </div>
+                    <h3 className="font-semibold text-foreground mb-1">{step.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        {/* Tabela de preços por item (opcional) */}
+        {priceTable && priceTable.length > 0 && (
+          <section className="py-16 bg-background" aria-labelledby="precos-heading">
+            <div className="container max-w-4xl">
+              <h2 id="precos-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
+                Preços de referência — {service} em {city}
+              </h2>
+              <p className="text-center text-muted-foreground mb-8">
+                Valores por item apenas para orientação. O orçamento final é confirmado por WhatsApp após envio de fotos.
+              </p>
+              <div className="overflow-hidden rounded-2xl border border-border/60 bg-card">
+                <table className="w-full text-left">
+                  <thead className="bg-muted/50 text-sm uppercase tracking-wide text-muted-foreground">
+                    <tr>
+                      <th className="px-4 py-3">Item / serviço</th>
+                      <th className="px-4 py-3">Preço a partir de</th>
+                      <th className="px-4 py-3 hidden md:table-cell">Observação</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-sm">
+                    {priceTable.map((row, i) => (
+                      <tr key={i} className="border-t border-border/50">
+                        <td className="px-4 py-3 font-medium text-foreground">{row.item}</td>
+                        <td className="px-4 py-3 text-primary font-semibold">{row.price}</td>
+                        <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">{row.note ?? "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-xs text-muted-foreground text-center mt-4">
+                Valores conforme <Link to="/termos-orcamento" className="underline">Termos de Orçamento</Link>. Diagnóstico/visita técnica: R$ 99,99 (até 30 min).
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* Diferenciais competitivos (opcional) */}
+        {differentials && differentials.length > 0 && (
+          <section className="py-16 bg-muted/40" aria-labelledby="diferenciais-heading">
+            <div className="container max-w-5xl">
+              <h2 id="diferenciais-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+                Por que escolher a Mestre dos Serviços em {city}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {differentials.map((d, i) => (
+                  <div key={i} className="rounded-2xl border border-border/60 bg-card p-5">
+                    <Sparkles className="h-5 w-5 text-secondary mb-2" />
+                    <h3 className="font-semibold text-foreground mb-1">{d.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{d.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Marcas atendidas (opcional) */}
+        {brands && brands.length > 0 && (
+          <section className="py-12 bg-background" aria-labelledby="marcas-heading">
+            <div className="container max-w-5xl">
+              <h2 id="marcas-heading" className="font-display text-xl md:text-2xl font-bold text-center mb-6">
+                Marcas que atendemos em {city}
+              </h2>
+              <div className="flex flex-wrap justify-center gap-2">
+                {brands.map((b, i) => (
+                  <span
+                    key={i}
+                    className="inline-flex items-center rounded-full border border-border/60 bg-muted/50 px-3 py-1.5 text-sm text-foreground"
+                  >
+                    {b}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Depoimentos locais (opcional) */}
+        {testimonials && testimonials.length > 0 && (
+          <section className="py-16 bg-muted/40" aria-labelledby="depoimentos-heading">
+            <div className="container max-w-5xl">
+              <h2 id="depoimentos-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
+                Clientes em {city} recomendam
+              </h2>
+              <p className="text-center text-muted-foreground mb-8 flex items-center justify-center gap-1">
+                <Star className="h-4 w-4 fill-secondary text-secondary" />
+                <strong className="text-foreground">4,9/5</strong> em avaliações verificadas
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {testimonials.map((t, i) => (
+                  <figure key={i} className="rounded-2xl border border-border/60 bg-card p-5">
+                    <div className="flex gap-0.5 mb-2" aria-label={`Nota ${t.rating ?? 5} de 5`}>
+                      {Array.from({ length: t.rating ?? 5 }).map((_, s) => (
+                        <Star key={s} className="h-4 w-4 fill-secondary text-secondary" />
+                      ))}
+                    </div>
+                    <blockquote className="text-sm text-foreground leading-relaxed">"{t.text}"</blockquote>
+                    <figcaption className="mt-3 text-xs text-muted-foreground">
+                      — {t.name}{t.neighborhood ? `, ${t.neighborhood}` : ""}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Neighborhoods */}
         <section className="py-16 bg-muted/50">
