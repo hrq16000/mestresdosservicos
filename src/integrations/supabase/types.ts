@@ -784,6 +784,39 @@ export type Database = {
         }
         Relationships: []
       }
+      service_price_overrides: {
+        Row: {
+          category: string
+          duration: string | null
+          item: string | null
+          key: string
+          note: string | null
+          price: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          category: string
+          duration?: string | null
+          item?: string | null
+          key: string
+          note?: string | null
+          price?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          category?: string
+          duration?: string | null
+          item?: string | null
+          key?: string
+          note?: string | null
+          price?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       sitemap_refresh_runs: {
         Row: {
           details: Json | null
