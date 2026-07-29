@@ -874,6 +874,45 @@ export type Database = {
         }
         Relationships: []
       }
+      storage_audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          actor_role: string
+          bucket: string
+          created_at: string
+          id: string
+          ip_address: string | null
+          metadata: Json | null
+          object_path: string
+          user_agent: string | null
+        }
+        Insert: {
+          action: string
+          actor_id?: string | null
+          actor_role?: string
+          bucket: string
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          object_path: string
+          user_agent?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          actor_role?: string
+          bucket?: string
+          created_at?: string
+          id?: string
+          ip_address?: string | null
+          metadata?: Json | null
+          object_path?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       terms_acceptance: {
         Row: {
           accepted_at: string
