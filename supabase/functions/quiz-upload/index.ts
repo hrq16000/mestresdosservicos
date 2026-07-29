@@ -95,6 +95,28 @@ Deno.serve(async (req) => {
     if (signErr || !signed?.signedUrl) {
       return fail('sign_failed', `Falha ao assinar URL: ${signErr?.message ?? 'desconhecido'}`, 500)
     }
+    // Registro de auditoria — best-effort, nunca bloqueia o upload.
+    try {
+      const ip =
+        req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+        req.headers.get('cf-connecting-ip') ||
+        null
+      await admin.from('storage_audit_log').insert({
+        bucket: 'quiz-photos',
+        object_path: path,
+        action: 'upload',
+        actor_role: 'service_role',
+        ip_address: ip,
+        user_agent: req.headers.get('user-agent')?.slice(0, 500) || null,
+        metadata: {
+          size: file.size,
+          type: file.type,
+          name: file.name.slice(0, 180),
+        },
+      })
+    } catch (auditErr) {
+      console.error('[quiz-upload] audit log failed:', auditErr)
+    }
     return new Response(JSON.stringify({ url: signed.signedUrl, path }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },

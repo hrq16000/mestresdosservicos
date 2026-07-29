@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-07-29",
+  "notes": "Baseline aprovado após revisão manual. Findings listados aqui são intencionais e não bloqueiam PRs. Remova entradas conforme forem corrigidas.",
+  "accepted_findings": [
+    {
+      "id": "SUPA_anon_security_definer_function_executable",
+      "level": "warn",
+      "max_count": 4,
+      "reason": "RPCs públicas necessárias: get_seo_overrides_public, lookup_b2b_lead_status, confirm_pmoc_optin, lookup_service_order_status. Todas validam input e retornam somente colunas whitelisted."
+    },
+    {
+      "id": "SUPA_authenticated_security_definer_function_executable",
+      "level": "warn",
+      "max_count": 4,
+      "reason": "Mesmas RPCs acima também são chamáveis por usuários autenticados — comportamento intencional."
+    }
+  ]
+}
