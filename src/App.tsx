@@ -218,6 +218,7 @@ const DiagnosticosPanel = lazy(() => import("./pages/admin/DiagnosticosPanel"));
 const LocalizacaoPanel = lazy(() => import("./pages/admin/LocalizacaoPanel"));
 const ArticleAssetsPanel = lazy(() => import("./pages/admin/ArticleAssetsPanel"));
 const QuizPhotosPanel = lazy(() => import("./pages/admin/QuizPhotosPanel"));
+const StorageAuditPanel = lazy(() => import("./pages/admin/StorageAuditPanel"));
 const FotosBairroPanel = lazy(() => import("./pages/admin/FotosBairroPanel"));
 const TestimonialsPanel = lazy(() => import("./pages/admin/TestimonialsPanel"));
 const TriagemPanel = lazy(() => import("./pages/admin/TriagemPanel"));
@@ -536,6 +537,7 @@ const App = () => (
             <Route path="/admin/localizacao" element={<LocalizacaoPanel />} />
             <Route path="/admin/article-assets" element={<ArticleAssetsPanel />} />
             <Route path="/admin/quiz-photos" element={<QuizPhotosPanel />} />
+            <Route path="/admin/storage-audit" element={<StorageAuditPanel />} />
             <Route path="/admin/fotos-bairro" element={<FotosBairroPanel />} />
             <Route path="/admin/depoimentos" element={<TestimonialsPanel />} />
             <Route path="/admin/triagem" element={<TriagemPanel />} />
