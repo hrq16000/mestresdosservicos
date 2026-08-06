@@ -62,7 +62,7 @@ const FAQCFTV = () => {
       faqs={faqs}
       metaTitle="Dúvidas Frequentes CFTV Curitiba | Câmeras de Segurança | Mestre dos Serviços"
       metaDescription="Perguntas frequentes sobre CFTV e câmeras de segurança em Curitiba. Instalação, manutenção, acesso remoto. WhatsApp: (41) 99745-2053"
-      canonicalUrl="https://mestredosservicos.com.br/faq-cftv"
+      canonicalUrl="https://www.mestredosservicos.com.br/faq-cftv"
       serviceName="CFTV"
     />
   );

@@ -44,7 +44,7 @@ const UpgradeHardware = () => {
     "@type": "Service",
     "name": "Upgrade de Hardware",
     "description": "Serviço de upgrade de hardware em Curitiba. Memória RAM, SSD, placa de vídeo, processador. Acelere seu computador.",
-    "url": "https://mestredosservicos.com.br/upgrade-hardware",
+    "url": "https://www.mestredosservicos.com.br/upgrade-hardware",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -66,7 +66,7 @@ const UpgradeHardware = () => {
           name="description"
           content="Upgrade de hardware em Curitiba. Instalação de memória RAM, SSD, placa de vídeo. Acelere seu computador! A partir de R$ 79,99. WhatsApp: (41) 99745-2053"
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/upgrade-hardware" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/upgrade-hardware" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

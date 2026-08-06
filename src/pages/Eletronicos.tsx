@@ -8,7 +8,7 @@ import { electronicsCategories } from "@/data/electronicsCategories";
 import { ArrowRight, Cpu } from "lucide-react";
 
 const Eletronicos = () => {
-  const url = "https://mestredosservicos.com.br/eletronicos";
+  const url = "https://www.mestredosservicos.com.br/eletronicos";
 
   const itemListSchema = {
     "@context": "https://schema.org",
@@ -17,7 +17,7 @@ const Eletronicos = () => {
     itemListElement: electronicsCategories.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `https://mestredosservicos.com.br/eletronicos/${c.slug}`,
+      url: `https://www.mestredosservicos.com.br/eletronicos/${c.slug}`,
       name: c.serviceName,
     })),
   };
@@ -26,7 +26,7 @@ const Eletronicos = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br" },
       { "@type": "ListItem", position: 2, name: "Conserto de Eletrônicos", item: url },
     ],
   };

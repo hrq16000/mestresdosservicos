@@ -192,7 +192,7 @@ const Hidraulica = () => {
         schemaData={{
           serviceName: "Encanador / Hidráulica",
           serviceDescription: "Serviços de hidráulica em Curitiba e região. Vazamentos, instalação de louças, chuveiros, torneiras.",
-          serviceUrl: "https://mestredosservicos.com.br/hidraulica",
+          serviceUrl: "https://www.mestredosservicos.com.br/hidraulica",
           serviceType: "Plumber"
         }}
         extraSections={
@@ -201,7 +201,7 @@ const Hidraulica = () => {
               name="Mestre dos Serviços — Hidráulica"
               description="Encanador 24h em Curitiba e RM. Vazamentos, desentupimento, aquecedores e troca de louças."
               city="Curitiba"
-              url="https://mestredosservicos.com.br/hidraulica"
+              url="https://www.mestredosservicos.com.br/hidraulica"
               service="Hidráulica e Encanador"
             />
             {hidraulicaBairroSection}

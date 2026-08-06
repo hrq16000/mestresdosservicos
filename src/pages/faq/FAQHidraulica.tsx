@@ -62,7 +62,7 @@ const FAQHidraulica = () => {
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Encanador Curitiba | Perguntas e Respostas | Mestre dos Serviços"
       metaDescription="Perguntas frequentes sobre serviços de encanador em Curitiba. Vazamentos, desentupimentos, instalações hidráulicas. WhatsApp: (41) 99745-2053"
-      canonicalUrl="https://mestredosservicos.com.br/faq-hidraulica"
+      canonicalUrl="https://www.mestredosservicos.com.br/faq-hidraulica"
       serviceName="Encanador"
     />
   );

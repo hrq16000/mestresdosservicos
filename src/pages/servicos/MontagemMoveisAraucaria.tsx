@@ -23,7 +23,7 @@ const MontagemMoveisAraucaria = () => {
       <Helmet>
         <title>Montagem de Móveis Araucária | Montador Profissional | Mestre dos Serviços</title>
         <meta name="description" content="Montagem e desmontagem de móveis em Araucária. Guarda-roupas, camas, estantes, mesas. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-araucaria" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-araucaria" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Montagem de Móveis"

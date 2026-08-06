@@ -62,7 +62,7 @@ const FAQPintura = () => {
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Pintor Curitiba | Perguntas e Respostas | Mestre dos Serviços"
       metaDescription="Perguntas frequentes sobre serviços de pintura em Curitiba. Pintura residencial, textura, grafiato, fachadas. WhatsApp: (41) 99745-2053"
-      canonicalUrl="https://mestredosservicos.com.br/faq-pintura"
+      canonicalUrl="https://www.mestredosservicos.com.br/faq-pintura"
       serviceName="Pintor"
     />
   );

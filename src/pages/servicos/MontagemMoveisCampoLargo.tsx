@@ -23,7 +23,7 @@ const MontagemMoveisCampoLargo = () => {
       <Helmet>
         <title>Montagem de Móveis Campo Largo | Montador Profissional | Mestre dos Serviços</title>
         <meta name="description" content="Montagem e desmontagem de móveis em Campo Largo. Guarda-roupas, camas, estantes, mesas. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-campo-largo" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-campo-largo" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Montagem de Móveis"

@@ -9,7 +9,7 @@ const EncanadorSaoJose = () => {
       <Helmet>
         <title>Encanador em São José dos Pinhais | Mestre dos Serviços</title>
         <meta name="description" content="Encanador em São José dos Pinhais. Conserto de vazamentos, instalação de louças, torneiras. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/encanador-sao-jose-dos-pinhais" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/encanador-sao-jose-dos-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Encanador"

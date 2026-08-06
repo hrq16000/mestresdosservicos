@@ -11,7 +11,7 @@ const ConsertoArCondicionadoColombo = () => {
       <Helmet>
         <title>Conserto de Ar-Condicionado Colombo | Mestre dos Serviços</title>
         <meta name="description" content="Conserto de ar-condicionado em Colombo. Split, janela, inverter. LG, Samsung, Electrolux. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/conserto-ar-condicionado-colombo" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-ar-condicionado-colombo" />
       </Helmet>
       <EquipmentPageTemplate
         equipment={data.name}

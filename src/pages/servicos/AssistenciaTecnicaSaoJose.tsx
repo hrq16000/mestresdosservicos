@@ -9,7 +9,7 @@ const AssistenciaTecnicaSaoJose = () => {
       <Helmet>
         <title>Assistência Técnica São José dos Pinhais | Mestre dos Serviços</title>
         <meta name="description" content="Assistência técnica em São José dos Pinhais. Conserto de eletrodomésticos, linha branca, linha marrom, ferramentas. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/assistencia-tecnica-sao-jose-dos-pinhais" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-tecnica-sao-jose-dos-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Assistência Técnica"

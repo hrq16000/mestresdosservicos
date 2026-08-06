@@ -38,7 +38,7 @@ const TermosOrcamento = () => {
           name="description"
           content="Conheça os termos de diagnóstico, orçamento pré-aprovado, prazos de reparo, logística de coleta e política de cancelamento dos serviços técnicos."
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/termos-orcamento-pre-aprovado" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/termos-orcamento-pre-aprovado" />
       </Helmet>
 
       <div className="min-h-screen flex flex-col">

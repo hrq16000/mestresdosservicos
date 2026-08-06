@@ -27,7 +27,7 @@ const MontagemMoveisCapaoRaso = () => {
     "@type": "Service",
     "name": "Montagem de Móveis no Capão Raso",
     "description": "Montagem e desmontagem de móveis no Capão Raso, Curitiba. Guarda-roupas, camas, estantes, móveis planejados.",
-    "url": "https://mestredosservicos.com.br/montagem-moveis-capao-raso-curitiba",
+    "url": "https://www.mestredosservicos.com.br/montagem-moveis-capao-raso-curitiba",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -44,7 +44,7 @@ const MontagemMoveisCapaoRaso = () => {
       <Helmet>
         <title>Montagem de Móveis Capão Raso Curitiba | Montador Profissional | Mestre dos Serviços</title>
         <meta name="description" content="Montagem de móveis no Capão Raso, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-capao-raso-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-capao-raso-curitiba" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

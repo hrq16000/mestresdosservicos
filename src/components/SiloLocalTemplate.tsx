@@ -18,8 +18,8 @@ const SiloLocalTemplate = ({ silo, city, citySlug }: Props) => {
   const isHub = !city;
   const where = isHub ? "Curitiba e Região Metropolitana" : `${city}`;
   const url = isHub
-    ? `https://mestredosservicos.com.br/${silo.slug}`
-    : `https://mestredosservicos.com.br/${silo.slug}-${citySlug}`;
+    ? `https://www.mestredosservicos.com.br/${silo.slug}`
+    : `https://www.mestredosservicos.com.br/${silo.slug}-${citySlug}`;
   const title = isHub
     ? `${silo.niceTitle} em Curitiba e Região | Mestre dos Serviços`
     : `${silo.title} em ${city} | Instalação e Manutenção — Mestre dos Serviços`;

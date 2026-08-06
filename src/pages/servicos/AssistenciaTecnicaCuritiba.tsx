@@ -13,7 +13,7 @@ const tvFaqs = tvSmartFaqs("Curitiba", {
   wifi: "R$ 99,99",
 });
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const PAGE_URL = `${SITE}/assistencia-tecnica-curitiba`;
 const PROVIDER = {
   "@type": "LocalBusiness",
@@ -78,7 +78,7 @@ const AssistenciaTecnicaCuritiba = () => {
       <Helmet>
         <title>Conserto de TV Smart e Assistência Técnica em Curitiba | Mestre dos Serviços</title>
         <meta name="description" content="Assistência técnica em Curitiba: conserto de TV Smart (Samsung, LG, Sony, TCL), geladeira, máquina de lavar, ar-condicionado. Domicílio, garantia 90 dias. A partir de R$ 99,99." />
-        <link rel="canonical" href="https://mestredosservicos.com.br/assistencia-tecnica-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-tecnica-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Assistência Técnica"

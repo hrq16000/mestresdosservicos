@@ -41,7 +41,7 @@ const FormatacaoComputador = () => {
     "@type": "Service",
     "name": "Formatação de Computador",
     "description": "Serviço de formatação de computador em Curitiba e região. Inclui instalação do Windows, drivers, programas e backup de dados.",
-    "url": "https://mestredosservicos.com.br/formatacao-computador",
+    "url": "https://www.mestredosservicos.com.br/formatacao-computador",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -65,7 +65,7 @@ const FormatacaoComputador = () => {
       <Helmet>
         <title>Formatação de Computador Curitiba | A partir de R$ 99,99 | Mestre dos Serviços</title>
         <meta name="description" content="Formatação de computador em Curitiba e região. Windows 10/11, backup de dados, instalação de programas. Atendimento em domicílio. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/formatacao-computador" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/formatacao-computador" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">

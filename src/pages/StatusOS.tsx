@@ -187,7 +187,7 @@ const StatusOS = () => {
           content="Consulte o andamento da sua ordem de serviço informando apenas o WhatsApp cadastrado: etapas, prazos, fotos enviadas e descrição do problema."
         />
         <meta name="robots" content="noindex,follow" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/status-os" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/status-os" />
         <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>
 

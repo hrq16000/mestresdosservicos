@@ -13,7 +13,7 @@ const AssistenciaPremium = () => {
     "@type": "Service",
     "name": "Assistência Premium - MacBook, iPhone e Placa de Vídeo",
     "description": "Reparo avançado em placa para MacBook, iPhone e placas de vídeo. Microsolda, diagnóstico técnico profissional e garantia no serviço.",
-    "url": "https://mestredosservicos.com.br/assistencia-premium",
+    "url": "https://www.mestredosservicos.com.br/assistencia-premium",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -94,7 +94,7 @@ const AssistenciaPremium = () => {
       <Helmet>
         <title>Assistência Premium MacBook iPhone Placa de Vídeo Curitiba | Mestre dos Serviços</title>
         <meta name="description" content="Reparo avançado em placa para MacBook, iPhone e placas de vídeo em Curitiba. Microsolda profissional, diagnóstico técnico e garantia. Orçamento grátis!" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/assistencia-premium" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-premium" />
         <meta name="keywords" content="reparo macbook curitiba, conserto iphone curitiba, reparo placa de vídeo, microsolda curitiba, assistência apple curitiba" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>

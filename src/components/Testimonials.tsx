@@ -214,9 +214,9 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
   const reviewSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://mestredosservicos.com.br/#business",
+    "@id": "https://www.mestredosservicos.com.br/#business",
     name: "Mestre dos Serviços",
-    url: "https://mestredosservicos.com.br/",
+    url: "https://www.mestredosservicos.com.br/",
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: ratingAvg.toFixed(1),

@@ -55,7 +55,7 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
           "https://wa.me/5541997452053",
           "https://www.mestredosservicos.com.br",
         ],
-        image: "https://mestredosservicos.com.br/og-image.jpg",
+        image: "https://www.mestredosservicos.com.br/og-image.jpg",
         brand: brandList,
         makesOffer: brandList.map((b) => ({
           "@type": "Offer",

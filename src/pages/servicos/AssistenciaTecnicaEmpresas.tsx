@@ -8,7 +8,7 @@ import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PageTableOfContents from "@/components/PageTableOfContents";
 import TrustStrip from "@/components/TrustStrip";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/assistencia-tecnica-empresas-curitiba`;
 
 const trilhas = [

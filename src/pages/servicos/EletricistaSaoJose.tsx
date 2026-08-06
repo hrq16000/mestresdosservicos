@@ -9,7 +9,7 @@ const EletricistaSaoJose = () => {
       <Helmet>
         <title>Eletricista em São José dos Pinhais | Mestre dos Serviços</title>
         <meta name="description" content="Eletricista em São José dos Pinhais. Instalação elétrica, tomadas, disjuntores, luminárias. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/eletricista-sao-jose-dos-pinhais" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/eletricista-sao-jose-dos-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Eletricista"

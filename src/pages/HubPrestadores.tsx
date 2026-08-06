@@ -18,7 +18,7 @@ import Footer from "@/components/Footer";
 import HubQuoteForm from "@/components/HubQuoteForm";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 
-const URL = "https://mestredosservicos.com.br/hub-prestadores";
+const URL = "https://www.mestredosservicos.com.br/hub-prestadores";
 
 const PILARES = [
   {
@@ -108,7 +108,7 @@ const HubPrestadores = () => {
       "@type": "Organization",
       name: "Mestre dos Serviços — Hub Nacional de Prestadores",
       url: URL,
-      logo: "https://mestredosservicos.com.br/logo.jpg",
+      logo: "https://www.mestredosservicos.com.br/logo.jpg",
       description,
       telephone: "+5541997452053",
       areaServed: { "@type": "Country", name: "Brasil" },
@@ -143,7 +143,7 @@ const HubPrestadores = () => {
       provider: {
         "@type": "Organization",
         name: "Mestre dos Serviços",
-        url: "https://mestredosservicos.com.br",
+        url: "https://www.mestredosservicos.com.br",
         telephone: "+5541997452053",
       },
       areaServed: { "@type": "Country", name: "Brasil" },
@@ -170,7 +170,7 @@ const HubPrestadores = () => {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
         { "@type": "ListItem", position: 2, name: "Hub Nacional", item: URL },
       ],
     },

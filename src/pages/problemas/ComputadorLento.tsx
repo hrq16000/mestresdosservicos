@@ -55,13 +55,13 @@ const ComputadorLento = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
       { "@type": "ListItem", position: 2, name: "Problemas" },
       {
         "@type": "ListItem",
         position: 3,
         name: "Computador lento",
-        item: "https://mestredosservicos.com.br/problemas/computador-lento",
+        item: "https://www.mestredosservicos.com.br/problemas/computador-lento",
       },
     ],
   };
@@ -70,7 +70,7 @@ const ComputadorLento = () => {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Computador lento: sinais, causas possíveis e quando pedir suporte",
-    url: "https://mestredosservicos.com.br/problemas/computador-lento",
+    url: "https://www.mestredosservicos.com.br/problemas/computador-lento",
     inLanguage: "pt-BR",
     description:
       "Entenda os sinais de um computador lento, causas possíveis de software e hardware e quando acionar suporte técnico em Curitiba.",
@@ -94,7 +94,7 @@ const ComputadorLento = () => {
           name="description"
           content="Computador lento ou travando? Veja os sinais, causas possíveis de software e hardware e quando pedir suporte técnico em Curitiba e região."
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/problemas/computador-lento" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/problemas/computador-lento" />
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

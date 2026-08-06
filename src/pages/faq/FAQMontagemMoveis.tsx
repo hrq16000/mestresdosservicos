@@ -74,7 +74,7 @@ const FAQMontagemMoveis = () => {
       faqs={faqs}
       metaTitle="FAQ Montagem de Móveis | Perguntas Frequentes | Mestre dos Serviços"
       metaDescription="Perguntas frequentes sobre montagem de móveis em Curitiba e região. Tipos de móveis, marcas atendidas, preços, garantia e mais. Confira!"
-      canonicalUrl="https://mestredosservicos.com.br/faq-montagem-moveis"
+      canonicalUrl="https://www.mestredosservicos.com.br/faq-montagem-moveis"
       serviceName="Montagem de Móveis"
     />
   );

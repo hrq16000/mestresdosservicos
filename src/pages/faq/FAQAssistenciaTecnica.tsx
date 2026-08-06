@@ -70,7 +70,7 @@ const FAQAssistenciaTecnica = () => {
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Assistência Técnica Curitiba | Perguntas e Respostas | Mestre dos Serviços"
       metaDescription="Perguntas frequentes sobre assistência técnica em Curitiba. Conserto de geladeira, máquina de lavar, TV, ar-condicionado. Tire suas dúvidas!"
-      canonicalUrl="https://mestredosservicos.com.br/faq-assistencia-tecnica"
+      canonicalUrl="https://www.mestredosservicos.com.br/faq-assistencia-tecnica"
       serviceName="Assistência Técnica"
     />
   );

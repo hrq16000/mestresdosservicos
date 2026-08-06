@@ -111,10 +111,10 @@ const RedeWifi = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
-      { "@type": "ListItem", position: 2, name: "Serviços", item: "https://mestredosservicos.com.br/servicos" },
-      { "@type": "ListItem", position: 3, name: "Informática Curitiba", item: "https://mestredosservicos.com.br/informatica" },
-      { "@type": "ListItem", position: 4, name: "Redes e Wi-Fi", item: "https://mestredosservicos.com.br/rede-wifi" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Serviços", item: "https://www.mestredosservicos.com.br/servicos" },
+      { "@type": "ListItem", position: 3, name: "Informática Curitiba", item: "https://www.mestredosservicos.com.br/informatica" },
+      { "@type": "ListItem", position: 4, name: "Redes e Wi-Fi", item: "https://www.mestredosservicos.com.br/rede-wifi" },
     ],
   };
 
@@ -123,7 +123,7 @@ const RedeWifi = () => {
     "@type": "Service",
     "name": "Configuração de Rede Wi-Fi",
     "description": "Instalação e configuração de redes Wi-Fi em Curitiba. Roteadores, mesh, repetidores, cabeamento estruturado.",
-    "url": "https://mestredosservicos.com.br/rede-wifi",
+    "url": "https://www.mestredosservicos.com.br/rede-wifi",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -141,7 +141,7 @@ const RedeWifi = () => {
       <Helmet>
         <title>Configuração de Rede Wi-Fi Curitiba | Instalação de Roteador | Mestre dos Serviços</title>
         <meta name="description" content="Instalação e configuração de rede Wi-Fi em Curitiba. Roteador, mesh, repetidor, cabeamento. Resolva internet lenta. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/rede-wifi" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/rede-wifi" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>

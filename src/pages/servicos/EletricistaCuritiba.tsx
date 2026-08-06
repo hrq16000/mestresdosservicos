@@ -12,7 +12,7 @@ const EletricistaCuritiba = () => {
       <Helmet>
         <title>Eletricista em Curitiba 24h | NR-10, Laudo e Emergência | Mestre dos Serviços</title>
         <meta name="description" content="Eletricista em Curitiba com NR-10. Instalação de tomadas, disjuntores, chuveiros, quadros, laudo NBR 5410 e emergência em até 90 min. A partir de R$ 99,99." />
-        <link rel="canonical" href="https://mestredosservicos.com.br/eletricista-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/eletricista-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Eletricista"

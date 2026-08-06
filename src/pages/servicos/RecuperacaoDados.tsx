@@ -44,7 +44,7 @@ const RecuperacaoDados = () => {
     "@type": "Service",
     "name": "Recuperação de Dados",
     "description": "Serviço especializado em recuperação de dados em Curitiba. HD, SSD, pendrive, cartão de memória. Diagnóstico gratuito.",
-    "url": "https://mestredosservicos.com.br/recuperacao-dados",
+    "url": "https://www.mestredosservicos.com.br/recuperacao-dados",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -66,7 +66,7 @@ const RecuperacaoDados = () => {
           name="description"
           content="Recuperação de dados em Curitiba. Recuperamos arquivos de HD, SSD, pendrive, cartão de memória. Fotos, documentos, vídeos. Diagnóstico gratuito. WhatsApp: (41) 99745-2053"
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/recuperacao-dados" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/recuperacao-dados" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

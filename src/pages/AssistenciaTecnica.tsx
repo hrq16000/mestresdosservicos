@@ -208,7 +208,7 @@ const AssistenciaTecnica = () => {
           name="description"
           content="Assistência técnica em Curitiba e região. Conserto de eletrodomésticos, linha branca, linha marrom, eletrônicos e ferramentas. A partir de R$ 99,99. Ligue: (41) 9745-2053"
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/assistencia-tecnica" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-tecnica" />
       </Helmet>
       <ServicePageTemplate
         title="Assistência Técnica"
@@ -223,7 +223,7 @@ const AssistenciaTecnica = () => {
         schemaData={{
           serviceName: "Assistência Técnica",
           serviceDescription: "Assistência técnica em Curitiba e região. Conserto de eletrodomésticos, linha branca, linha marrom, eletrônicos e ferramentas.",
-          serviceUrl: "https://mestredosservicos.com.br/assistencia-tecnica",
+          serviceUrl: "https://www.mestredosservicos.com.br/assistencia-tecnica",
           serviceType: "ApplianceRepair"
         }}
       />

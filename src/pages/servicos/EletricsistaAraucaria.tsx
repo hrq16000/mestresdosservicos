@@ -9,7 +9,7 @@ const EletricsistaAraucaria = () => {
       <Helmet>
         <title>Eletricista em Araucária | Serviços Elétricos | Mestre dos Serviços</title>
         <meta name="description" content="Eletricista em Araucária. Instalação elétrica, tomadas, disjuntores, luminárias. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/eletricista-araucaria" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/eletricista-araucaria" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Eletricista"

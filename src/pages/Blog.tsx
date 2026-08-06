@@ -27,7 +27,7 @@ import {
 import { trackBlogSearch, trackBlogFilter } from "@/lib/track";
 
 const PAGE_SIZE = 9;
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 
 const CITY_NAMES: Record<string, string> = {
   "curitiba": "Curitiba",

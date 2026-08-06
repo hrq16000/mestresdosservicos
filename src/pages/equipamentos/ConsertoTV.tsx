@@ -14,7 +14,7 @@ const ConsertoTV = () => {
       <Helmet>
         <title>Conserto de TV Curitiba | LED, LCD, Smart TV | Mestre dos Serviços</title>
         <meta name="description" content="Conserto de TV em Curitiba e região. LED, LCD, Smart TV. Samsung, LG, Sony, Philips. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/conserto-tv" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-tv" />
       </Helmet>
       <EquipmentPageTemplate
         equipment={data.name}

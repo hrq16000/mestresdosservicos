@@ -77,14 +77,14 @@ const Informatica = () => {
             name="Mestre dos Serviços — TI e Informática"
             description="Assistência técnica de informática em Curitiba e RM. Avulso R$ 99,99/30min, pacote 2h R$ 299, diagnóstico com coleta a partir de R$ 360."
             city="Curitiba"
-            url="https://mestredosservicos.com.br/informatica"
+            url="https://www.mestredosservicos.com.br/informatica"
             service="TI e Informática"
           />
         }
         schemaData={{
           serviceName: "TI e Informática",
           serviceDescription: "Assistência técnica em informática em Curitiba e região. Formatação, upgrades, redes Wi-Fi, suporte técnico.",
-          serviceUrl: "https://mestredosservicos.com.br/informatica",
+          serviceUrl: "https://www.mestredosservicos.com.br/informatica",
           serviceType: "ComputerRepair"
         }}
       />

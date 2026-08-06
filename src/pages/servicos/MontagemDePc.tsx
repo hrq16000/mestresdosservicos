@@ -7,7 +7,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PcBuildWizard from "@/components/PcBuildWizard";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/servicos/montagem-de-pc`;
 const CITY = "Curitiba";
 

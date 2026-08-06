@@ -61,13 +61,13 @@ const FAQPageTemplate = ({
         "@type": "ListItem",
         "position": 1,
         "name": "Início",
-        "item": "https://mestredosservicos.com.br",
+        "item": "https://www.mestredosservicos.com.br",
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": serviceName,
-        "item": `https://mestredosservicos.com.br/${serviceName.toLowerCase().replace(/\s+/g, "-")}`,
+        "item": `https://www.mestredosservicos.com.br/${serviceName.toLowerCase().replace(/\s+/g, "-")}`,
       },
       {
         "@type": "ListItem",

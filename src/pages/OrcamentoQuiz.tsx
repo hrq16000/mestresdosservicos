@@ -30,7 +30,7 @@ import {
   setLastConfirmedAddress,
 } from "@/lib/addressHistory";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const PHONE = "5541997452053";
 
 type Service = {

@@ -76,7 +76,7 @@ const SobreHidraulica = () => {
       brands={brands}
       metaTitle="Sobre Encanador Profissional Curitiba | Mestre dos Serviços"
       metaDescription="Conheça nossos serviços de encanador em Curitiba. Vazamentos, desentupimentos, instalações hidráulicas. Atendimento emergencial. WhatsApp: (41) 99745-2053"
-      canonicalUrl="https://mestredosservicos.com.br/sobre-hidraulica"
+      canonicalUrl="https://www.mestredosservicos.com.br/sobre-hidraulica"
       serviceName="Encanador"
     />
   );

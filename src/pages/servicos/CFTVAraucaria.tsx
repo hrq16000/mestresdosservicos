@@ -9,7 +9,7 @@ const CFTVAraucaria = () => {
       <Helmet>
         <title>Instalação de Câmeras e CFTV em Araucária | Mestre dos Serviços</title>
         <meta name="description" content="Instalação de câmeras e CFTV em Araucária. Câmeras de segurança, DVR, alarmes, cerca elétrica. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/cftv-araucaria" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/cftv-araucaria" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="CFTV e Segurança"

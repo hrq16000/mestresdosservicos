@@ -26,7 +26,7 @@ const MontagemMoveisAguaVerde = () => {
     "@type": "Service",
     "name": "Montagem de Móveis no Água Verde",
     "description": "Montagem e desmontagem de móveis no Água Verde, Curitiba.",
-    "url": "https://mestredosservicos.com.br/montagem-moveis-agua-verde-curitiba",
+    "url": "https://www.mestredosservicos.com.br/montagem-moveis-agua-verde-curitiba",
     "provider": { "@type": "LocalBusiness", "name": "Mestre dos Serviços", "telephone": "+5541997452053" },
     "areaServed": { "@type": "Place", "name": "Água Verde, Curitiba, PR" }
   };
@@ -36,7 +36,7 @@ const MontagemMoveisAguaVerde = () => {
       <Helmet>
         <title>Montagem de Móveis Água Verde Curitiba | Montador | Mestre dos Serviços</title>
         <meta name="description" content="Montagem de móveis no Água Verde, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-agua-verde-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-agua-verde-curitiba" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">

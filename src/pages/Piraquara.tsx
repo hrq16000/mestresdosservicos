@@ -19,7 +19,7 @@ const Piraquara = () => {
           name="description"
           content="Marido de aluguel em Piraquara. Elétrica, hidráulica, pintura, montagem de móveis, TI e CFTV. Atendimento rápido em todos os bairros. A partir de R$ 99,99."
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/piraquara" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/piraquara" />
       </Helmet>
       <LocationPageTemplate city="Piraquara" neighborhoods={neighborhoods} />
     </>

@@ -35,7 +35,7 @@ const BackupDados = () => {
     "@type": "Service",
     "name": "Backup de Dados",
     "description": "Serviço profissional de backup de dados em Curitiba e região. Backup em nuvem, HD externo, recuperação de arquivos.",
-    "url": "https://mestredosservicos.com.br/backup-dados",
+    "url": "https://www.mestredosservicos.com.br/backup-dados",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -57,7 +57,7 @@ const BackupDados = () => {
           name="description"
           content="Serviço profissional de backup de dados em Curitiba. Backup em nuvem, HD externo, automatizado. Proteja suas fotos, documentos e arquivos importantes. WhatsApp: (41) 99745-2053"
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/backup-dados" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/backup-dados" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

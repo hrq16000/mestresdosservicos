@@ -8,21 +8,21 @@ import { tecnicosCategories } from "@/data/tecnicosCategories";
 import { ArrowRight, Wrench } from "lucide-react";
 
 const Tecnicos = () => {
-  const url = "https://mestredosservicos.com.br/tecnicos";
+  const url = "https://www.mestredosservicos.com.br/tecnicos";
 
   const itemListSchema = {
     "@context": "https://schema.org", "@type": "ItemList",
     name: "Técnicos especializados em Curitiba",
     itemListElement: tecnicosCategories.map((c, i) => ({
       "@type": "ListItem", position: i + 1,
-      url: `https://mestredosservicos.com.br/tecnicos/${c.slug}`,
+      url: `https://www.mestredosservicos.com.br/tecnicos/${c.slug}`,
       name: c.serviceName,
     })),
   };
   const breadcrumb = {
     "@context": "https://schema.org", "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br" },
       { "@type": "ListItem", position: 2, name: "Técnicos", item: url },
     ],
   };

@@ -136,7 +136,7 @@ const MeuCadastroPrestador = () => {
       <Helmet>
         <title>Meu cadastro de prestador | Mestre dos Serviços</title>
         <meta name="robots" content="noindex,nofollow" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/meu-cadastro-prestador" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/meu-cadastro-prestador" />
       </Helmet>
 
       <section className="container py-10 md:py-16 max-w-2xl">

@@ -23,7 +23,7 @@ const CapitalPage = () => {
   // Curitiba já tem página própria de atendimento presencial.
   if (capital.slug === "curitiba") return <Navigate to="/curitiba" replace />;
 
-  const url = `https://mestredosservicos.com.br/capital/${capital.slug}`;
+  const url = `https://www.mestredosservicos.com.br/capital/${capital.slug}`;
   const title = `Serviços em ${capital.nome} (${capital.uf}) — Prestadores Parceiros | Mestre dos Serviços`;
   const description = `Eletricista, encanador, pintor, informática, montagem e CFTV em ${capital.nome}/${capital.uf} via prestadores parceiros credenciados. A partir de R$ 99,99 por até 30 minutos — valor varia por serviço, deslocamento, prestador e atividade.`;
 
@@ -56,8 +56,8 @@ const CapitalPage = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
-      { "@type": "ListItem", position: 2, name: "Capitais", item: "https://mestredosservicos.com.br/locais" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Capitais", item: "https://www.mestredosservicos.com.br/locais" },
       { "@type": "ListItem", position: 3, name: capital.nome, item: url },
     ],
   };

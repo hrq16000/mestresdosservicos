@@ -29,13 +29,13 @@ const Index = () => {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://mestredosservicos.com.br/#organization",
+    "@id": "https://www.mestredosservicos.com.br/#organization",
     "name": "Mestre dos Serviços",
     "description": "Assistência técnica, reparos rápidos e projetos completos. Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região.",
-    "url": "https://mestredosservicos.com.br",
+    "url": "https://www.mestredosservicos.com.br",
     "telephone": "+5541997452053",
     "priceRange": "$$",
-    "image": "https://mestredosservicos.com.br/logo.jpg",
+    "image": "https://www.mestredosservicos.com.br/logo.jpg",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Curitiba",
@@ -91,9 +91,9 @@ const Index = () => {
           "@type": "Service",
           "name": "Eletricista Profissional",
           "description": "Instalações, reparos e manutenção elétrica residencial e comercial",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/eletrica"
+          "url": "https://www.mestredosservicos.com.br/eletrica"
         }
       },
       {
@@ -103,9 +103,9 @@ const Index = () => {
           "@type": "Service",
           "name": "Encanador / Hidráulica",
           "description": "Reparos hidráulicos, desentupimentos e instalações",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/hidraulica"
+          "url": "https://www.mestredosservicos.com.br/hidraulica"
         }
       },
       {
@@ -115,9 +115,9 @@ const Index = () => {
           "@type": "Service",
           "name": "Pintura Residencial e Comercial",
           "description": "Pintura interna e externa, textura e acabamentos",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/pintura"
+          "url": "https://www.mestredosservicos.com.br/pintura"
         }
       },
       {
@@ -127,9 +127,9 @@ const Index = () => {
           "@type": "Service",
           "name": "Marido de Aluguel",
           "description": "Serviços rápidos de manutenção e pequenos reparos",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/marido-de-aluguel",
+          "url": "https://www.mestredosservicos.com.br/marido-de-aluguel",
           "offers": {
             "@type": "Offer",
             "price": "99.99",
@@ -145,9 +145,9 @@ const Index = () => {
           "@type": "Service",
           "name": "Assistência Técnica",
           "description": "Conserto de geladeira, máquina de lavar, TV, ar-condicionado e eletrodomésticos",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/assistencia-tecnica"
+          "url": "https://www.mestredosservicos.com.br/assistencia-tecnica"
         }
       },
       {
@@ -157,9 +157,9 @@ const Index = () => {
           "@type": "Service",
           "name": "Informática e TI",
           "description": "Manutenção de computadores, redes e suporte técnico",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/informatica"
+          "url": "https://www.mestredosservicos.com.br/informatica"
         }
       },
       {
@@ -169,9 +169,9 @@ const Index = () => {
           "@type": "Service",
           "name": "CFTV e Segurança Eletrônica",
           "description": "Instalação e manutenção de câmeras de segurança e sistemas de monitoramento",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/cftv"
+          "url": "https://www.mestredosservicos.com.br/cftv"
         }
       },
       {
@@ -181,9 +181,9 @@ const Index = () => {
           "@type": "Service",
           "name": "Montagem de Móveis",
           "description": "Montagem e desmontagem de móveis residenciais e comerciais",
-          "provider": { "@id": "https://mestredosservicos.com.br/#organization" },
+          "provider": { "@id": "https://www.mestredosservicos.com.br/#organization" },
           "areaServed": "Curitiba e Região Metropolitana",
-          "url": "https://mestredosservicos.com.br/montagem-moveis"
+          "url": "https://www.mestredosservicos.com.br/montagem-moveis"
         }
       }
     ]
@@ -193,10 +193,10 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Mestre dos Serviços",
-    "url": "https://mestredosservicos.com.br",
+    "url": "https://www.mestredosservicos.com.br",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://mestredosservicos.com.br/?q={search_term_string}",
+      "target": "https://www.mestredosservicos.com.br/?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -210,7 +210,7 @@ const Index = () => {
           content="Assistência técnica, reparos rápidos e projetos completos. Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região. A partir de R$ 99,99. WhatsApp: (41) 99745-2053"
         />
         <meta name="keywords" content="marido de aluguel, assistência técnica, eletricista, encanador, pintor, conserto geladeira, curitiba, são josé dos pinhais" />
-        <link rel="canonical" href="https://mestredosservicos.com.br" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br" />
         
         {/* Schema.org JSON-LD */}
         <script type="application/ld+json">

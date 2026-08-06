@@ -7,7 +7,7 @@ import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import { tvSmartFaqs } from "@/data/tvSmartFaqs";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/conserto-tv-smart-curitiba`;
 const CITY = "Curitiba";
 

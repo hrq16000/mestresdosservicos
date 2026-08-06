@@ -8,7 +8,7 @@ import { constructionCategories } from "@/data/constructionCategories";
 import { ArrowRight, HardHat } from "lucide-react";
 
 const Construcao = () => {
-  const url = "https://mestredosservicos.com.br/construcao";
+  const url = "https://www.mestredosservicos.com.br/construcao";
 
   const itemListSchema = {
     "@context": "https://schema.org",
@@ -17,7 +17,7 @@ const Construcao = () => {
     itemListElement: constructionCategories.map((c, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `https://mestredosservicos.com.br/construcao/${c.slug}`,
+      url: `https://www.mestredosservicos.com.br/construcao/${c.slug}`,
       name: c.serviceName,
     })),
   };
@@ -26,7 +26,7 @@ const Construcao = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br" },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br" },
       { "@type": "ListItem", position: 2, name: "Construção", item: url },
     ],
   };

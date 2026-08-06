@@ -9,7 +9,7 @@ const PintorPinhais = () => {
       <Helmet>
         <title>Pintor em Pinhais | Serviços de Pintura | Mestre dos Serviços</title>
         <meta name="description" content="Pintor em Pinhais. Pintura residencial e comercial, acabamento de alto padrão, textura. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/pintor-pinhais" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/pintor-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Pintor"

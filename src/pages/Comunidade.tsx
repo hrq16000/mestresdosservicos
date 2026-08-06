@@ -59,7 +59,7 @@ const Comunidade = () => {
           name="description"
           content="Entre na comunidade do Mestre dos Serviços no WhatsApp. Clientes, prestadores parceiros em todo o Brasil, dicas, ofertas e atendimento rápido."
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/comunidade" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/comunidade" />
       </Helmet>
 
       {/* Hero */}
