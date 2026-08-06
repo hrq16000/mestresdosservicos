@@ -1,3 +1,5 @@
+import { getUtms } from "@/lib/utm";
+
 /**
  * Click/conversion tracking helper.
  * Envia para Google Ads (gtag) + dataLayer (GTM/GA4) sem quebrar se nada existir.
@@ -54,6 +56,9 @@ export function trackClick(params: TrackParams) {
     const utm_term = slug(params.service) || "geral";
     const utm_content = [slug(origin) || "site", slug(params.neighborhood) || "sem-bairro"].join("__");
 
+    // UTMs reais da URL de entrada (persistidos) — prevalecem sobre os derivados.
+    const persisted = getUtms();
+
     const payload = {
       event: params.event,
       event_category: params.category ?? "engagement",
@@ -68,6 +73,7 @@ export function trackClick(params: TrackParams) {
       value: params.value,
       utm_term,
       utm_content,
+      ...persisted,
       page_path: window.location.pathname,
       timestamp: Date.now(),
     };
