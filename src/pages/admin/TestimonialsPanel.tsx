@@ -400,6 +400,9 @@ const TestimonialsPanel = () => {
                 onChange={(e) => e.target.files?.[0] && importCsv(e.target.files[0])}
               />
             </label>
+            <Button variant="outline" size="sm" onClick={exportApprovedCsv}>
+              <Download className="h-3.5 w-3.5 mr-1.5" /> Exportar aprovados
+            </Button>
             <Button variant="outline" size="sm" onClick={load} disabled={loading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             </Button>
