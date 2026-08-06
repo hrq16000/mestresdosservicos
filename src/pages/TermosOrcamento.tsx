@@ -343,6 +343,11 @@ const TermosOrcamento = () => {
                   Regras completas de peças, procedência, prazos de troca e garantia na{" "}
                   <Link to="/politica-pecas-do-cliente" className="underline text-primary">política de peças do cliente</Link>.
                 </p>
+                <p>
+                  Cláusulas específicas de eletrônicos, informática, som, placas e componentes (escopo, risco de
+                  abertura, dados/backup, garantia delimitada e valoração em seguro/sinistro) estão nos{" "}
+                  <Link to="/termos-eletronicos-e-informatica" className="underline text-primary">termos para eletrônicos e informática</Link>.
+                </p>
               </Section>
 
               <div id="ordem-de-servico" className="bg-card rounded-2xl p-6 md:p-8 shadow-card border border-primary/30">
