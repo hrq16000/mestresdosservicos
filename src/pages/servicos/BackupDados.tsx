@@ -6,6 +6,19 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
+import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
+import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
+import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
+
+const TOC = [
+  { id: "servicos-backup", label: "Serviços de backup" },
+  { id: "beneficios-backup", label: "Por que fazer backup" },
+  { id: "empresas-backup", label: "Backup em empresas" },
+  { id: "terceiros-backup", label: "Nuvem e sistemas de terceiros" },
+  { id: "faq-backup", label: "Perguntas frequentes" },
+];
 
 const BackupDados = () => {
   const services = [
@@ -30,6 +43,29 @@ const BackupDados = () => {
     { icon: Users, title: "Suporte Dedicado", description: "Acompanhamento especializado" },
   ];
 
+  const faq = [
+    {
+      q: "Vocês garantem que nenhum arquivo será perdido?",
+      a: "Não é possível prometer isso. O backup reduz o risco de perda, mas depende do estado do equipamento, do espaço disponível e da rotina ser mantida. Informamos no diagnóstico o que é recuperável e o que já está comprometido.",
+    },
+    {
+      q: "Qual a diferença entre backup avulso e recorrente?",
+      a: "No avulso, copiamos e organizamos os dados em uma visita, com valor informado antes da execução. No recorrente, combinamos revisões periódicas da rotina e conferência das cópias, com escopo definido por escrito.",
+    },
+    {
+      q: "Vocês administram a conta de nuvem da empresa?",
+      a: "Configuramos a rotina e o cliente de sincronização, mas a conta, o plano e a política de retenção pertencem à empresa e ao fornecedor da nuvem. Não alteramos contratos nem acessamos ambientes sem autorização formal.",
+    },
+    {
+      q: "Quanto custa o diagnóstico?",
+      a: "O diagnóstico padrão é R$ 99,99 por até 30 minutos. Serviços com deslocamento e execução seguem o valor mínimo de R$ 300,00, sempre informado antes de qualquer execução.",
+    },
+    {
+      q: "Preciso enviar fotos ou vídeos antes?",
+      a: "Sim. O envio de fotos e vídeos pelo WhatsApp é obrigatório para iniciar qualquer atendimento — é o que permite avaliar equipamento, mídia e cenário antes do deslocamento.",
+    },
+  ];
+
   const schemaData = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -49,6 +85,42 @@ const BackupDados = () => {
     }
   };
 
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Backup de Dados em Curitiba",
+    description:
+      "Backup de dados para residências e empresas em Curitiba: cópia local, nuvem, rotina recorrente e limites de sistemas de terceiros.",
+    url: "https://www.mestredosservicos.com.br/backup-dados",
+    inLanguage: "pt-BR",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Mestre dos Serviços",
+      url: "https://www.mestredosservicos.com.br",
+    },
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Serviços", item: "https://www.mestredosservicos.com.br/servicos" },
+      { "@type": "ListItem", position: 3, name: "Informática Curitiba", item: "https://www.mestredosservicos.com.br/informatica" },
+      { "@type": "ListItem", position: 4, name: "Backup de Dados", item: "https://www.mestredosservicos.com.br/backup-dados" },
+    ],
+  };
+
   return (
     <>
       <Helmet>
@@ -59,6 +131,9 @@ const BackupDados = () => {
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/backup-dados" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
+        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
@@ -81,12 +156,19 @@ const BackupDados = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
+                <BusinessTrustStrip tone="onDark" className="mt-8 text-left" />
               </div>
             </div>
           </section>
 
+          <section className="py-6 bg-background">
+            <div className="container max-w-4xl">
+              <PageTableOfContents items={TOC} />
+            </div>
+          </section>
+
           {/* Services */}
-          <section className="py-16 bg-background">
+          <section id="servicos-backup" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
@@ -107,7 +189,7 @@ const BackupDados = () => {
           </section>
 
           {/* Benefits */}
-          <section className="py-16 bg-muted/50">
+          <section id="beneficios-backup" className="scroll-mt-24 py-16 bg-muted/50">
             <div className="container">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-12">
                 Por Que Fazer Backup?
@@ -122,6 +204,96 @@ const BackupDados = () => {
                     <p className="text-sm text-muted-foreground">{benefit.description}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Backup em empresas — sistema visual empresarial */}
+          <section id="empresas-backup" className="scroll-mt-24 py-16 bg-background">
+            <div className="container">
+              <div className="max-w-4xl mx-auto space-y-8">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-secondary mb-2">
+                    Backup para empresas
+                  </p>
+                  <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                    Cópia de dados em ambiente de trabalho
+                  </h2>
+                  <p className="text-muted-foreground">
+                    Em empresa, o que muda não é a cópia em si, e sim a rotina, o registro do que foi copiado
+                    e quem responde por cada parte do ambiente.
+                  </p>
+                </div>
+                <SupportModelComparison
+                  models={[
+                    {
+                      title: "Atendimento avulso",
+                      summary: "Cópia e organização dos dados em uma visita pontual.",
+                      items: [
+                        "Levantamento do que precisa ser copiado",
+                        "Valor informado antes da execução autorizada",
+                        "Relação do que foi copiado ao final",
+                      ],
+                    },
+                    {
+                      title: "Atendimento recorrente",
+                      summary: "Revisões combinadas para manter a rotina viva.",
+                      items: [
+                        "Conferência periódica das cópias e do espaço disponível",
+                        "Ajuste da rotina quando o volume de dados cresce",
+                        "Escopo e periodicidade definidos por escrito antes de começar",
+                      ],
+                    },
+                  ]}
+                  note="Atendimento recorrente não significa suporte ilimitado nem garantia de recuperação: o escopo combinado define o que está incluído."
+                />
+                <div id="terceiros-backup" className="scroll-mt-24">
+                  <h3 className="font-display text-xl font-bold mb-4">Nuvem e sistemas de terceiros</h3>
+                  <ThirdPartyLimits
+                    canCheck={[
+                      "Rotina de cópia local e em mídia externa",
+                      "Cliente de sincronização instalado na máquina",
+                      "Espaço disponível, integridade da mídia e histórico da rotina",
+                    ]}
+                    vendorDependent={[
+                      "Plano, cota e retenção contratados com o provedor de nuvem",
+                      "Backup interno de ERP e sistemas administrados por terceiros",
+                      "Restauração dependente de suporte do próprio fabricante",
+                    ]}
+                    notWithoutAuth={[
+                      "Acesso a contas corporativas sem autorização formal",
+                      "Cópia de dados pessoais de terceiros sem base legal",
+                      "Exclusão de arquivos originais após a cópia",
+                    ]}
+                    moreTo="/recuperacao-dados"
+                    moreLabel="Ver recuperação de dados quando o arquivo já foi perdido"
+                  />
+                </div>
+                <BusinessInlineCTA
+                  title="Precisa estruturar o backup da empresa?"
+                  description="Descreva o ambiente e envie fotos ou vídeos pelo WhatsApp — a mídia é obrigatória para iniciar o atendimento."
+                  label="Descrever a necessidade da empresa"
+                  service="Backup de dados para empresas"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section id="faq-backup" className="scroll-mt-24 py-16 bg-muted/50">
+            <div className="container">
+              <div className="max-w-3xl mx-auto">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">
+                  Perguntas frequentes sobre backup
+                </h2>
+                <div className="space-y-4">
+                  {faq.map((f) => (
+                    <div key={f.q} className="bg-card rounded-xl p-5 border border-border/50 shadow-card">
+                      <h3 className="font-semibold mb-2">{f.q}</h3>
+                      <p className="text-sm text-muted-foreground">{f.a}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
