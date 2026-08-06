@@ -248,11 +248,11 @@ const AssistenciaTecnicaEmpresas = () => (
       <title>Assistência Técnica para Empresas em Curitiba | Suporte de TI</title>
       <meta
         name="description"
-        content="Suporte técnico empresarial em Curitiba: advocacia, consultórios e contabilidade. Rede, backup, estações de trabalho e impressoras em rede. Diagnóstico R$ 99,99."
+        content="Suporte técnico empresarial em Curitiba: rede, backup, estações de trabalho e impressoras em rede, com escopo e limites por escrito. Diagnóstico R$ 99,99."
       />
       <link rel="canonical" href={URL} />
       <meta property="og:title" content="Assistência Técnica para Empresas em Curitiba" />
-      <meta property="og:description" content="Suporte de TI para escritórios, clínicas e contabilidade em Curitiba, com escopo e limites explícitos." />
+      <meta property="og:description" content="Suporte de TI para empresas em Curitiba, por contexto operacional, com escopo e limites explícitos." />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={URL} />
       <meta name="twitter:card" content="summary_large_image" />
@@ -278,7 +278,7 @@ const AssistenciaTecnicaEmpresas = () => (
                 Assistência técnica para empresas em Curitiba
               </h1>
               <p className="text-primary-foreground/80 text-lg mb-6">
-                Suporte de infraestrutura para escritórios, clínicas e consultórios em Curitiba e região.
+                Suporte de infraestrutura para empresas, escritórios e postos de atendimento em Curitiba e região.
                 Escopo por escrito, limites explícitos e orçamento aprovado antes de qualquer execução.
                 Diagnóstico padrão de <strong>R$ 99,99</strong> (até 30 min) e valor mínimo de serviço de <strong>R$ 300,00</strong>.
               </p>
@@ -434,7 +434,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-12 bg-background">
+        <section className="py-12 bg-muted/50">
           <div className="container max-w-4xl">
             <h2 className="font-display text-xl font-bold mb-4">Serviços relacionados</h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
