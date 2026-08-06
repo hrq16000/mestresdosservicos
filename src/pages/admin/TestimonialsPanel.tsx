@@ -87,8 +87,43 @@ const TestimonialsPanel = () => {
   const [logs, setLogs] = useState<Record<string, ModLog[]>>({});
   const [openLog, setOpenLog] = useState<string | null>(null);
 
+  const exportApprovedCsv = () => {
+    const rows = items.filter((t) => t.is_approved && !t.is_blocked);
+    if (rows.length === 0) {
+      toast.error("Nenhum depoimento aprovado para exportar.");
+      return;
+    }
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = ["nome", "bairro", "cidade", "servico", "os", "nota", "data", "publicado", "link_publico", "texto"];
+    const body = rows.map((t) =>
+      [
+        t.author_name,
+        t.bairro || "",
+        t.cidade || "",
+        t.servico,
+        t.protocol || "",
+        t.rating,
+        new Date(t.created_at).toLocaleDateString("pt-BR"),
+        t.is_published ? "sim" : "nao",
+        t.is_published && t.publish_authorized
+          ? `https://www.mestredosservicos.com.br/depoimentos#${t.id}`
+          : "",
+        t.testimonial_text,
+      ]
+        .map(esc)
+        .join(",")
+    );
+    const csv = "\uFEFF" + [header.join(","), ...body].join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `depoimentos-aprovados-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success(`${rows.length} depoimento(s) exportado(s).`);
+  };
+
   const uploadPhoto = async (file: File): Promise<string | null> => {
-    setUploading(true);
     setUploading(true);
     try {
       const ext = file.name.split(".").pop() || "jpg";
