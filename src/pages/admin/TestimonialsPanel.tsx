@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Card } from "@/components/ui/card";
-import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp } from "lucide-react";
+import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp, History } from "lucide-react";
 import { toast } from "sonner";
 
 interface T {
@@ -61,6 +61,8 @@ const TestimonialsPanel = () => {
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "approved" | "blocked">("all");
   const [uploading, setUploading] = useState(false);
   const [csvBusy, setCsvBusy] = useState(false);
+  const [logs, setLogs] = useState<Record<string, ModLog[]>>({});
+  const [openLog, setOpenLog] = useState<string | null>(null);
 
   const uploadPhoto = async (file: File): Promise<string | null> => {
     setUploading(true);
