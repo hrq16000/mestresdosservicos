@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Cpu, FileDown, MessageCircle, ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { Cpu, FileDown, MessageCircle, ArrowLeft, ArrowRight, Loader2, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +17,7 @@ import { locationLine } from "@/lib/whatsappTemplates";
 import { getUserLocation } from "@/lib/userLocation";
 import { trackWhatsApp, trackQuizOpen, trackQuizSubmit } from "@/lib/track";
 import { generatePcChecklistPdf } from "@/lib/pcChecklistPdf";
+import { generatePcOrderPdf, buildPcProtocol } from "@/lib/pcOrderPdf";
 
 const PHONE = "5541997452053";
 
@@ -60,6 +61,8 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
   const [city, setCity] = useState(defaultCity || cached?.city || "");
   const [neighborhood, setNeighborhood] = useState(defaultNeighborhood || cached?.neighborhood || "");
   const [aceite, setAceite] = useState(false);
+  const [protocolo, setProtocolo] = useState("");
+  const [osLoading, setOsLoading] = useState(false);
 
   const pecasLabel = PECAS_OPCOES.find((p) => p.v === pecas)?.l || "";
 
@@ -67,6 +70,7 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
     const linhas = [
       "Olá! Quero um orçamento de *montagem de computador*.",
       "",
+      ...(protocolo ? [`*Protocolo da pré-OS:* ${protocolo}`, ""] : []),
       `*Uso pretendido:* ${uso || "não informado"}`,
       `*Configuração / modelo desejado:* ${modelo || "a definir com o técnico"}`,
       `*Peças:* ${pecasLabel || "não informado"}`,
@@ -80,7 +84,7 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       "Vou enviar fotos e vídeos das peças/equipamento para iniciar o atendimento.",
     );
     return linhas.join("\n");
-  }, [uso, modelo, pecasLabel, listaPecas, city, neighborhood]);
+  }, [uso, modelo, pecasLabel, listaPecas, city, neighborhood, protocolo]);
 
   const canAdvance =
     (step === 0 && !!uso) ||
@@ -90,6 +94,14 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
     (step === 4 && aceite);
 
   const enviar = () => {
+    const proto = protocolo || buildPcProtocol();
+    setProtocolo(proto);
+    const texto = message.includes("Protocolo da pré-OS")
+      ? message
+      : message.replace(
+          "Olá! Quero um orçamento de *montagem de computador*.\n",
+          `Olá! Quero um orçamento de *montagem de computador*.\n\n*Protocolo da pré-OS:* ${proto}\n`,
+        );
     trackQuizSubmit({ surface: "pc_build_wizard", service: "montagem-de-pc", city, neighborhood });
     trackWhatsApp({
       surface: "pc_build_wizard",
@@ -98,8 +110,26 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       city,
       neighborhood,
     });
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-    setOpen(false);
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    setStep(5);
+  };
+
+  const baixarOs = async () => {
+    setOsLoading(true);
+    try {
+      await generatePcOrderPdf({
+        protocolo: protocolo || buildPcProtocol(),
+        uso,
+        modelo,
+        pecas: pecasLabel,
+        listaPecas,
+        cidade: city,
+        bairro: neighborhood,
+        aceite,
+      });
+    } finally {
+      setOsLoading(false);
+    }
   };
 
   const baixarPdf = async () => {
@@ -139,9 +169,13 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Orçamento de montagem — etapa {step + 1} de 5</DialogTitle>
+            <DialogTitle>
+              {step === 5 ? "Pré-Ordem de Serviço aberta" : `Orçamento de montagem — etapa ${step + 1} de 5`}
+            </DialogTitle>
             <DialogDescription>
-              Responda em segundos e a mensagem chega no WhatsApp já preenchida.
+              {step === 5
+                ? "Baixe o PDF e anexe no WhatsApp junto com as fotos e vídeos."
+                : "Responda em segundos e a mensagem chega no WhatsApp já preenchida."}
             </DialogDescription>
           </DialogHeader>
 
@@ -272,6 +306,44 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
             </div>
           )}
 
+          {step === 5 && (
+            <div className="space-y-3">
+              <div className="flex items-start gap-2 rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/30 p-3">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600 mt-0.5 shrink-0" />
+                <div className="text-sm">
+                  <p className="font-semibold">Protocolo {protocolo}</p>
+                  <p className="text-muted-foreground">
+                    A mensagem foi aberta no WhatsApp com o protocolo. O PDF abaixo é a prova de abertura do
+                    atendimento, com os dados que você informou e as condições aceitas.
+                  </p>
+                </div>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Button variant="outline" onClick={baixarOs} disabled={osLoading}>
+                  {osLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
+                  Baixar pré-OS (PDF)
+                </Button>
+                <Button variant="outline" onClick={baixarPdf} disabled={pdfLoading}>
+                  {pdfLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
+                  Checklist de entrega (PDF)
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Não abriu o WhatsApp?{" "}
+                <a
+                  href={`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline"
+                >
+                  Reabrir a conversa preenchida
+                </a>
+                .
+              </p>
+            </div>
+          )}
+
+          {step < 5 && (
           <div className="flex items-center justify-between gap-2 pt-2">
             <Button
               variant="ghost"
@@ -294,6 +366,12 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
               </Button>
             )}
           </div>
+          )}
+          {step === 5 && (
+            <div className="flex justify-end pt-2">
+              <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>Fechar</Button>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </>
