@@ -120,6 +120,10 @@ const Footer = () => {
             Ao prosseguir você aceita os{" "}
             <Link to="/termos-orcamento-pre-aprovado" className="underline font-semibold">
               Termos e Condições
+            </Link>{" "}
+            e a{" "}
+            <Link to="/politica-de-privacidade" className="underline font-semibold">
+              Política de Privacidade
             </Link>.
           </p>
           {/* Atalhos do site */}
