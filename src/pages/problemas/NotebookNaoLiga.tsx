@@ -247,14 +247,24 @@ const NotebookNaoLiga = () => {
 
               <div id="testes" className="scroll-mt-24">
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
-                  Testes que você pode fazer
+                  Verificações seguras
                 </h2>
                 <ul className="list-disc pl-5 space-y-1 text-foreground/85 max-w-[68ch]">
-                  <li>Testar outra tomada e conferir se o LED do carregador acende.</li>
-                  <li>Desconectar periféricos e cartões e tentar ligar sem eles.</li>
-                  <li>Manter o botão liga pressionado por alguns segundos com o carregador fora.</li>
-                  <li>Ligar um monitor externo para checar se há imagem por outra saída.</li>
+                  <li>Conferir a tomada e testar outra conhecida como funcional.</li>
+                  <li>Verificar a conexão do carregador nas duas pontas.</li>
+                  <li>Observar os LEDs do notebook e do carregador.</li>
+                  <li>Retirar periféricos externos, cartões e adaptadores.</li>
+                  <li>Observar sons, bipes ou ruídos ao pressionar o botão.</li>
+                  <li>Registrar o que aconteceu antes da falha (queda, líquido, oscilação).</li>
+                  <li>
+                    Testar somente outro carregador comprovadamente compatível, quando disponível e
+                    seguro.
+                  </li>
                 </ul>
+                <p className="text-sm text-muted-foreground mt-3 max-w-[68ch]">
+                  Não abra o equipamento, não remova a bateria interna e não utilize calor, secador,
+                  congelamento ou fontes improvisadas. Essas tentativas costumam ampliar o dano.
+                </p>
                 <p className="text-sm text-muted-foreground mt-3">
                   Relacionado:{" "}
                   <Link to="/manutencao-notebook" className="underline text-secondary">
@@ -268,17 +278,20 @@ const NotebookNaoLiga = () => {
                 </p>
               </div>
 
-              <div id="parar" className="scroll-mt-24">
+              <div id="dados" className="scroll-mt-24">
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
-                  Quando parar de tentar
+                  Risco para os dados
                 </h2>
-                <EditorialCallout variant="limites">
-                  <p>
-                    Houve contato com líquido, cheiro de queimado, estalo, faísca ou aquecimento
-                    anormal? Desconecte o carregador, não tente ligar novamente e procure avaliação.
-                    Insistir nesses casos costuma ampliar o dano e comprometer os dados do disco.
-                  </p>
-                </EditorialCallout>
+                <p className="text-foreground/85 max-w-[68ch]">
+                  Um notebook que não inicia pode ainda possuir arquivos recuperáveis, mas isso
+                  depende do estado do armazenamento e não pode ser garantido sem avaliação. Ruídos
+                  no disco, dispositivo não reconhecido ou desligamentos repetidos são sinais
+                  relevantes: quando existem arquivos importantes, o caminho é a{" "}
+                  <Link to="/recuperacao-dados" className="underline text-secondary">
+                    recuperação de dados
+                  </Link>
+                  .
+                </p>
               </div>
 
               <div id="diagnostico" className="scroll-mt-24">
@@ -315,8 +328,6 @@ const NotebookNaoLiga = () => {
                   ))}
                 </dl>
               </div>
-
-              <TrustStrip />
 
               <div>
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-2">Serviço relacionado</h2>
