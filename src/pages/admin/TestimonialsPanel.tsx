@@ -436,6 +436,32 @@ const TestimonialsPanel = () => {
           ))}
         </div>
 
+        <div className="grid gap-2 sm:grid-cols-3 mb-3">
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar por cliente, OS ou texto…"
+            className="h-9 text-sm"
+          />
+          <select
+            value={bairroFilter}
+            onChange={(e) => setBairroFilter(e.target.value)}
+            className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+          >
+            <option value="all">Todos os bairros</option>
+            {bairroOptions.map((b) => <option key={b} value={b}>{b}</option>)}
+          </select>
+          <select
+            value={servicoFilter}
+            onChange={(e) => setServicoFilter(e.target.value)}
+            className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+          >
+            <option value="all">Todos os serviços</option>
+            {servicoOptions.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </div>
+        <p className="text-[11px] text-muted-foreground mb-3">{filteredItems.length} de {items.length} depoimentos</p>
+
         <div className="space-y-3">
           {filteredItems.map((t) => (
             <Card key={t.id} className="p-4">
