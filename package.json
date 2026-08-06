@@ -37,7 +37,8 @@
     "check:indexnow": "node scripts/check-indexnow.mjs",
     "check:editorial-governance": "bunx tsx scripts/check-editorial-governance.ts",
     "check:visual-wave-3q": "node scripts/check-visual-wave-3q.mjs",
-    "check:visual-wave-3r": "node scripts/check-visual-wave-3r.mjs"
+    "check:visual-wave-3r": "node scripts/check-visual-wave-3r.mjs",
+    "check:visual-wave-3s": "node scripts/check-visual-wave-3s.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
