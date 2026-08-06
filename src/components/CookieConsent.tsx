@@ -43,7 +43,7 @@ const CookieConsent = () => {
       aria-live="polite"
       aria-label="Aviso de cookies"
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 0.5rem)" }}
-      className="fixed inset-x-2 z-[60] md:inset-x-auto md:right-4 md:max-w-sm rounded-xl border border-border bg-background/95 backdrop-blur px-3 py-2.5 shadow-xl mb-[var(--cookie-offset,4.5rem)] md:mb-0"
+      className="fixed inset-x-2 z-[60] md:inset-x-auto md:right-4 md:max-w-sm rounded-xl border border-border bg-background/95 backdrop-blur px-3 py-2.5 shadow-xl mb-[6rem] md:mb-0"
     >
       <div className="flex items-center gap-2.5">
         <Cookie className="h-4 w-4 text-secondary shrink-0" aria-hidden />
