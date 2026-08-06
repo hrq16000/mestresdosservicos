@@ -245,6 +245,7 @@ const CentroAraucariaB = lazy(() => import("./pages/bairros/CentroAraucaria"));
 const CentroCampoLargoB = lazy(() => import("./pages/bairros/CentroCampoLargo"));
 const TermosOrcamento = lazy(() => import("./pages/TermosOrcamento"));
 const PoliticaPecasCliente = lazy(() => import("./pages/PoliticaPecasCliente"));
+const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade"));
 const TermosEletronicos = lazy(() => import("./pages/TermosEletronicos"));
 const MontagemComoFunciona = lazy(() => import("./pages/servicos/MontagemComoFunciona"));
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
@@ -760,6 +761,7 @@ const App = () => (
             <Route path="/contato" element={<Contato />} />
             <Route path="/termos-orcamento-pre-aprovado" element={<TermosOrcamento />} />
             <Route path="/politica-pecas-do-cliente" element={<PoliticaPecasCliente />} />
+            <Route path="/politica-de-privacidade" element={<PoliticaPrivacidade />} />
             <Route path="/termos-eletronicos-e-informatica" element={<TermosEletronicos />} />
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />

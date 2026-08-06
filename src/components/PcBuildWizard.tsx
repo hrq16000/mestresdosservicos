@@ -497,6 +497,10 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
                   <Link to="/termos-orcamento-pre-aprovado" target="_blank" rel="noopener" className="underline">
                     Termos e Condições
                   </Link>
+                  {" e na "}
+                  <Link to="/politica-de-privacidade" target="_blank" rel="noopener" className="underline">
+                    Política de Privacidade e LGPD
+                  </Link>
                   .
                 </span>
               </label>
