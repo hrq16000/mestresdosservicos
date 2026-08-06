@@ -227,40 +227,62 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+      <div className="flex flex-col sm:flex-row gap-3 justify-center w-full">
         <Button
           size="lg"
-          className={triggerClassName}
+          className={`w-full sm:w-auto min-h-11 ${triggerClassName ?? ""}`}
           onClick={() => {
             trackQuizOpen({ surface: "pc_build_wizard", service: "montagem-de-pc" });
             setStep(0);
+            setShowError(false);
             setOpen(true);
           }}
         >
           <Cpu className="h-5 w-5" />
           Montar meu orçamento em 1 minuto
         </Button>
-        <Button size="lg" variant="outline" onClick={baixarPdf} disabled={pdfLoading}>
+        <Button size="lg" variant="outline" className="w-full sm:w-auto min-h-11" onClick={baixarPdf} disabled={pdfLoading}>
           {pdfLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}
           Baixar checklist de entrega (PDF)
         </Button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="w-[calc(100vw-1.5rem)] max-w-lg max-h-[88vh] overflow-y-auto p-4 sm:p-6">
           <DialogHeader>
-            <DialogTitle>
-              {step === 5 ? "Pré-Ordem de Serviço aberta" : `Orçamento de montagem — etapa ${step + 1} de 5`}
+            <DialogTitle className="text-base sm:text-lg">
+              {step === DONE_STEP
+                ? "Pré-Ordem de Serviço aberta"
+                : `Orçamento de montagem — etapa ${step + 1} de ${TOTAL_STEPS}`}
             </DialogTitle>
-            <DialogDescription>
-              {step === 5
+            <DialogDescription className="text-sm">
+              {step === DONE_STEP
                 ? "Baixe o PDF e anexe no WhatsApp junto com as fotos e vídeos."
                 : "Responda em segundos e a mensagem chega no WhatsApp já preenchida."}
             </DialogDescription>
           </DialogHeader>
 
+          {step < DONE_STEP && (
+            <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden" aria-hidden="true">
+              <div
+                className="h-full bg-primary transition-all"
+                style={{ width: `${((step + 1) / TOTAL_STEPS) * 100}%` }}
+              />
+            </div>
+          )}
+
+          {showError && step < DONE_STEP && (
+            <div
+              role="alert"
+              className="flex items-start gap-2 rounded-lg border border-destructive/50 bg-destructive/10 p-2.5 text-sm text-destructive"
+            >
+              <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
+              <span>{pendingMsg}</span>
+            </div>
+          )}
+
           {step === 0 && (
-            <div className="space-y-2">
+            <div className={`space-y-2 ${showError ? invalidRing : ""}`}>
               <Label>Para que você vai usar o computador?</Label>
               <div className="grid gap-2">
                 {USOS.map((u) => (
