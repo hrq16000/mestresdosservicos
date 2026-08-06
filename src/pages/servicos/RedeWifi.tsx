@@ -1,12 +1,22 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Wifi, Check, MessageCircle, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Wifi, Check } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import TrustStrip from "@/components/TrustStrip";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+
+const TOC = [
+  { id: "servicos-rede", label: "Nossos serviços" },
+  { id: "cobertura", label: "Cobertura, velocidade e operadora" },
+  { id: "problemas", label: "Problemas que resolvemos" },
+  { id: "perifericos", label: "Impressoras e periféricos" },
+  { id: "faq-rede", label: "Perguntas frequentes" },
+];
 
 const RedeWifi = () => {
   const services = [
