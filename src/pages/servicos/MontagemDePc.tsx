@@ -86,6 +86,14 @@ const serviceSchema = {
 
 const faqs = [
   {
+    q: "Vocês montam workstation para trabalho profissional?",
+    a: "Sim. Montamos estações de trabalho para cargas mais exigentes, como desenho técnico, modelagem, renderização, edição, análise de dados e desenvolvimento. A configuração é definida a partir do levantamento de requisitos: programas usados, tamanho dos arquivos, quantidade de aplicações simultâneas, monitores, armazenamento e necessidade de expansão.",
+  },
+  {
+    q: "É possível garantir desempenho em um programa específico?",
+    a: "Não. A montagem correta não garante desempenho específico em um programa. A configuração deve ser definida a partir dos requisitos da aplicação, do tipo de projeto e do orçamento disponível — sem promessa de FPS, tempo de renderização ou certificação.",
+  },
+  {
     q: "Vocês montam PC Gamer do zero com as peças que eu comprar?",
     a: "Sim. Montamos desktops e PCs Gamer completos a partir das peças escolhidas por você. Antes de montar, conferimos a compatibilidade entre placa-mãe, processador, memória, armazenamento e placa de vídeo, além do dimensionamento da fonte.",
   },
