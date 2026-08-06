@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Cpu, FileDown, MessageCircle, ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { Cpu, FileDown, MessageCircle, ArrowLeft, ArrowRight, Loader2, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +17,7 @@ import { locationLine } from "@/lib/whatsappTemplates";
 import { getUserLocation } from "@/lib/userLocation";
 import { trackWhatsApp, trackQuizOpen, trackQuizSubmit } from "@/lib/track";
 import { generatePcChecklistPdf } from "@/lib/pcChecklistPdf";
+import { generatePcOrderPdf, buildPcProtocol } from "@/lib/pcOrderPdf";
 
 const PHONE = "5541997452053";
 
@@ -60,6 +61,8 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
   const [city, setCity] = useState(defaultCity || cached?.city || "");
   const [neighborhood, setNeighborhood] = useState(defaultNeighborhood || cached?.neighborhood || "");
   const [aceite, setAceite] = useState(false);
+  const [protocolo, setProtocolo] = useState("");
+  const [osLoading, setOsLoading] = useState(false);
 
   const pecasLabel = PECAS_OPCOES.find((p) => p.v === pecas)?.l || "";
 
@@ -67,6 +70,7 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
     const linhas = [
       "Olá! Quero um orçamento de *montagem de computador*.",
       "",
+      ...(protocolo ? [`*Protocolo da pré-OS:* ${protocolo}`, ""] : []),
       `*Uso pretendido:* ${uso || "não informado"}`,
       `*Configuração / modelo desejado:* ${modelo || "a definir com o técnico"}`,
       `*Peças:* ${pecasLabel || "não informado"}`,
@@ -80,7 +84,7 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       "Vou enviar fotos e vídeos das peças/equipamento para iniciar o atendimento.",
     );
     return linhas.join("\n");
-  }, [uso, modelo, pecasLabel, listaPecas, city, neighborhood]);
+  }, [uso, modelo, pecasLabel, listaPecas, city, neighborhood, protocolo]);
 
   const canAdvance =
     (step === 0 && !!uso) ||
@@ -90,6 +94,14 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
     (step === 4 && aceite);
 
   const enviar = () => {
+    const proto = protocolo || buildPcProtocol();
+    setProtocolo(proto);
+    const texto = message.includes("Protocolo da pré-OS")
+      ? message
+      : message.replace(
+          "Olá! Quero um orçamento de *montagem de computador*.\n",
+          `Olá! Quero um orçamento de *montagem de computador*.\n\n*Protocolo da pré-OS:* ${proto}\n`,
+        );
     trackQuizSubmit({ surface: "pc_build_wizard", service: "montagem-de-pc", city, neighborhood });
     trackWhatsApp({
       surface: "pc_build_wizard",
@@ -98,8 +110,26 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       city,
       neighborhood,
     });
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
-    setOpen(false);
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    setStep(5);
+  };
+
+  const baixarOs = async () => {
+    setOsLoading(true);
+    try {
+      await generatePcOrderPdf({
+        protocolo: protocolo || buildPcProtocol(),
+        uso,
+        modelo,
+        pecas: pecasLabel,
+        listaPecas,
+        cidade: city,
+        bairro: neighborhood,
+        aceite,
+      });
+    } finally {
+      setOsLoading(false);
+    }
   };
 
   const baixarPdf = async () => {
