@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Card } from "@/components/ui/card";
 import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp, History } from "lucide-react";
 import { toast } from "sonner";
+import { buildReviewPublishedText } from "@/lib/reviewLink";
 
 interface T {
   id: string;
@@ -78,6 +79,9 @@ const TestimonialsPanel = () => {
   const [draft, setDraft] = useState(empty);
   const [savingNew, setSavingNew] = useState(false);
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "approved" | "blocked">("all");
+  const [search, setSearch] = useState("");
+  const [bairroFilter, setBairroFilter] = useState("all");
+  const [servicoFilter, setServicoFilter] = useState("all");
   const [uploading, setUploading] = useState(false);
   const [csvBusy, setCsvBusy] = useState(false);
   const [logs, setLogs] = useState<Record<string, ModLog[]>>({});
@@ -242,12 +246,32 @@ const TestimonialsPanel = () => {
   };
 
   const toggleLog = (id: string) => {
+    // noop guard
     if (openLog === id) {
       setOpenLog(null);
       return;
     }
     setOpenLog(id);
     if (!logs[id]) void loadLogs(id);
+  };
+
+  /** Avisa o cliente no WhatsApp que a avaliação foi publicada (busca o telefone pela OS). */
+  const notifyPublished = async (t: T) => {
+    if (!t.protocol) {
+      toast.error("Depoimento sem número de OS.");
+      return;
+    }
+    const { data, error } = await supabase
+      .from("service_orders")
+      .select("whatsapp, name")
+      .eq("protocol", t.protocol)
+      .maybeSingle();
+    if (error || !data?.whatsapp) {
+      toast.error("Não encontrei o WhatsApp desta OS.");
+      return;
+    }
+    const text = buildReviewPublishedText({ protocol: t.protocol, nome: data.name || t.author_name });
+    window.open(`https://wa.me/${data.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
   /** Grava a auditoria da moderação (quem, quando e por quê). */
@@ -295,12 +319,23 @@ const TestimonialsPanel = () => {
   };
 
   const filteredItems = items.filter((t) => {
-    if (statusFilter === "all") return true;
-    if (statusFilter === "pending") return !t.is_approved && !t.is_blocked;
-    if (statusFilter === "approved") return t.is_approved && !t.is_blocked;
-    if (statusFilter === "blocked") return t.is_blocked;
+    if (statusFilter === "pending" && (t.is_approved || t.is_blocked)) return false;
+    if (statusFilter === "approved" && (!t.is_approved || t.is_blocked)) return false;
+    if (statusFilter === "blocked" && !t.is_blocked) return false;
+    if (bairroFilter !== "all" && (t.bairro || "—") !== bairroFilter) return false;
+    if (servicoFilter !== "all" && (t.servico || "—") !== servicoFilter) return false;
+    const q = search.trim().toLowerCase();
+    if (q) {
+      const hay = [t.author_name, t.protocol, t.servico, t.cidade, t.bairro, t.testimonial_text]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
+  const bairroOptions = Array.from(new Set(items.map((t) => t.bairro || "—"))).sort();
+  const servicoOptions = Array.from(new Set(items.map((t) => t.servico || "—"))).sort();
   const pendingCount = items.filter((t) => !t.is_approved && !t.is_blocked).length;
 
   return (
@@ -422,6 +457,32 @@ const TestimonialsPanel = () => {
           ))}
         </div>
 
+        <div className="grid gap-2 sm:grid-cols-3 mb-3">
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Buscar por cliente, OS ou texto…"
+            className="h-9 text-sm"
+          />
+          <select
+            value={bairroFilter}
+            onChange={(e) => setBairroFilter(e.target.value)}
+            className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+          >
+            <option value="all">Todos os bairros</option>
+            {bairroOptions.map((b) => <option key={b} value={b}>{b}</option>)}
+          </select>
+          <select
+            value={servicoFilter}
+            onChange={(e) => setServicoFilter(e.target.value)}
+            className="h-9 rounded-md border border-border bg-background px-2 text-sm"
+          >
+            <option value="all">Todos os serviços</option>
+            {servicoOptions.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </div>
+        <p className="text-[11px] text-muted-foreground mb-3">{filteredItems.length} de {items.length} depoimentos</p>
+
         <div className="space-y-3">
           {filteredItems.map((t) => (
             <Card key={t.id} className="p-4">
@@ -491,6 +552,15 @@ const TestimonialsPanel = () => {
                     >
                       <History className="h-3 w-3" /> Histórico
                     </button>
+                    {t.protocol && t.is_published && t.is_approved && !t.is_blocked && (
+                      <button
+                        type="button"
+                        onClick={() => notifyPublished(t)}
+                        className="inline-flex items-center gap-1 border border-border rounded px-1.5 py-0.5 hover:bg-muted"
+                      >
+                        <Star className="h-3 w-3" /> Avisar cliente
+                      </button>
+                    )}
                   </div>
                   {openLog === t.id && (
                     <div className="mt-2 rounded-lg border border-border/60 bg-muted/30 p-2 text-xs space-y-1">
