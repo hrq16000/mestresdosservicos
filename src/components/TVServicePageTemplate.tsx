@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import NetworkPeripheralsSection from "@/components/NetworkPeripheralsSection";
 
 const SITE = "https://mestredosservicos.com.br";
 
