@@ -275,30 +275,31 @@ const AssistenciaTecnicaEmpresas = () => (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <section className="bg-hero py-14 md:py-20">
-          <div className="container">
-            <nav aria-label="Trilha de navegação" className="text-xs text-primary-foreground/70 mb-4">
-              <Link to="/" className="hover:underline">Início</Link> ›{" "}
-              <Link to="/servicos" className="hover:underline">Serviços</Link> ›{" "}
-              <Link to="/informatica" className="hover:underline">Informática Curitiba</Link> › Empresas
-            </nav>
-            <div className="max-w-3xl">
-              <div className="w-14 h-14 mb-5 bg-secondary/20 rounded-2xl flex items-center justify-center">
-                <Building2 className="h-7 w-7 text-secondary" />
-              </div>
-              <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">
-                Assistência técnica para empresas em Curitiba
-              </h1>
-              <p className="text-primary-foreground/80 text-lg mb-6">
+        <EnterpriseHero
+          icon={Building2}
+          eyebrow="Empresas e escritórios · Curitiba e região"
+          title="Assistência técnica para empresas em Curitiba"
+          ctaService="Suporte técnico empresarial"
+          ctaLabel="Descrever o chamado"
+          breadcrumbs={[
+            { label: "Início", to: "/" },
+            { label: "Serviços", to: "/servicos" },
+            { label: "Informática Curitiba", to: "/informatica" },
+            { label: "Empresas" },
+          ]}
+          summary={
+            <>
+              <p>
                 Suporte de infraestrutura para empresas, escritórios e postos de atendimento em Curitiba e região.
                 Escopo por escrito, limites explícitos e orçamento aprovado antes de qualquer execução.
-                Diagnóstico padrão de <strong>R$ 99,99</strong> (até 30 min) e valor mínimo de serviço de <strong>R$ 300,00</strong>.
               </p>
-              <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" defaultService="Suporte técnico empresarial" defaultCity="Curitiba" />
-              <TrustStrip tone="onDark" className="mt-8 text-left" />
-            </div>
-          </div>
-        </section>
+              <p>
+                Diagnóstico padrão de <strong>R$ 99,99</strong> (até 30 min) e valor mínimo de serviço de{" "}
+                <strong>R$ 300,00</strong>. O envio de fotos e vídeos pelo WhatsApp é obrigatório para iniciar o atendimento.
+              </p>
+            </>
+          }
+        />
 
         <section className="py-6 bg-background">
           <div className="container max-w-5xl">
