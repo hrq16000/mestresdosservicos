@@ -523,6 +523,23 @@ const Blog = () => {
 
           <section className="max-w-3xl mx-auto mt-16 prose prose-sm">
             <h2 className="font-display text-2xl font-bold text-primary mb-4">
+              Guias empresariais
+            </h2>
+            <ul className="text-muted-foreground mb-10">
+              <li>
+                <Link to="/guias/organizacao-de-ti-para-pequenos-escritorios" className="text-secondary font-semibold hover:underline">
+                  Como organizar a informática de um pequeno escritório
+                </Link>{" "}
+                — inventário, rede, backup, acessos e o que registrar antes de pedir suporte.
+              </li>
+              <li>
+                <Link to="/guias/como-escolher-uma-workstation" className="text-secondary font-semibold hover:underline">
+                  Como escolher uma workstation profissional
+                </Link>{" "}
+                — levantamento de requisitos, critérios por componente e limites de avaliação.
+              </li>
+            </ul>
+            <h2 className="font-display text-2xl font-bold text-primary mb-4">
               Por que confiar no Mestre dos Serviços?
             </h2>
             <p className="text-muted-foreground">
