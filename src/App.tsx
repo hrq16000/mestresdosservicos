@@ -129,6 +129,7 @@ const SobreMaridoAluguel = lazy(() => import("./pages/sobre/SobreMaridoAluguel")
 const SobreCFTV = lazy(() => import("./pages/sobre/SobreCFTV"));
 const FormatacaoComputador = lazy(() => import("./pages/servicos/FormatacaoComputador"));
 const ManutencaoNotebook = lazy(() => import("./pages/servicos/ManutencaoNotebook"));
+const ProblemaComputadorLento = lazy(() => import("./pages/problemas/ComputadorLento"));
 const SuporteTecnico = lazy(() => import("./pages/servicos/SuporteTecnico"));
 const RedeWifi = lazy(() => import("./pages/servicos/RedeWifi"));
 const AssistenciaTecnicaEmpresas = lazy(() => import("./pages/servicos/AssistenciaTecnicaEmpresas"));
@@ -455,6 +456,7 @@ const App = () => (
             {/* Specific Service Pages */}
             <Route path="/formatacao-computador" element={<FormatacaoComputador />} />
             <Route path="/manutencao-notebook" element={<ManutencaoNotebook />} />
+            <Route path="/problemas/computador-lento" element={<ProblemaComputadorLento />} />
             <Route path="/suporte-tecnico" element={<SuporteTecnico />} />
             <Route path="/rede-wifi" element={<RedeWifi />} />
             <Route path="/servicos/redes-e-wifi" element={<Navigate to="/rede-wifi" replace />} />

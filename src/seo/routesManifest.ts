@@ -179,6 +179,14 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     ogType: "website",
     schemas: [localBusiness],
   },
+  {
+    path: "/problemas/computador-lento",
+    title: "Computador lento: sinais e causas possíveis | Mestre dos Serviços",
+    description:
+      "Computador lento ou travando? Veja os sinais, causas possíveis de software e hardware e quando pedir suporte técnico em Curitiba e região.",
+    keywords: "computador lento, notebook travando, pc lento curitiba, suporte tecnico curitiba",
+    ogType: "website",
+  },
   service(
     "Eletricista profissional",
     "/eletrica",

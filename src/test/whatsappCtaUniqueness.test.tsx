@@ -35,6 +35,9 @@ const PER_FILE_BUDGET = 2;
 const ALLOWLIST: Record<string, number> = {
   // LocationPageTemplate has hero + mid + final CTA by design.
   "src/components/LocationPageTemplate.tsx": 3,
+  // Piloto visual (rodada 3P): hero + intermediário + final, limite máximo definido no escopo.
+  "src/pages/servicos/ManutencaoNotebook.tsx": 3,
+  "src/pages/problemas/ComputadorLento.tsx": 3,
 };
 
 describe("WhatsApp CTA — single source of truth", () => {

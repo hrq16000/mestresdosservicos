@@ -8,6 +8,14 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceSection from "@/components/PriceSection";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { Card, CardContent } from "@/components/ui/card";
+import TrustStrip from "@/components/TrustStrip";
+import PageTableOfContents from "@/components/PageTableOfContents";
+
+const TOC = [
+  { id: "modalidades", label: "Modalidades e valores" },
+  { id: "condicoes", label: "Condições e políticas" },
+  { id: "tabela-servicos", label: "Preços por serviço" },
+];
 
 const tiers = [
   {
@@ -82,8 +90,25 @@ const Precos = () => {
                 Janelas de até 30 minutos para pequenos reparos. Para serviços maiores,
                 orçamento sob medida com aprovação prévia. Tudo em conformidade com o CDC.
               </p>
+              <div className="mt-6 flex justify-center">
+                <WhatsAppCTAButton
+                  placement="hero"
+                  size="xl"
+                  label="Descrever meu atendimento"
+                  defaultService="orcamento-precos"
+                  equipmentType="geral"
+                />
+              </div>
             </div>
 
+            <div className="max-w-3xl mx-auto mt-8 space-y-4">
+              <TrustStrip />
+              <PageTableOfContents items={TOC} />
+            </div>
+
+            <h2 id="modalidades" className="sr-only scroll-mt-24">
+              Modalidades e valores
+            </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10">
               {tiers.map((t) => (
                 <Card
@@ -95,7 +120,7 @@ const Precos = () => {
                   }
                 >
                   <CardContent className="p-6 flex flex-col h-full">
-                    <h2 className="font-display text-xl font-bold mb-1">{t.name}</h2>
+                    <h3 className="font-display text-xl font-bold mb-1">{t.name}</h3>
                     <p className="text-sm text-muted-foreground mb-3">{t.window}</p>
                     <p className="font-display text-3xl font-bold text-primary mb-3">
                       {t.price}
@@ -125,7 +150,10 @@ const Precos = () => {
               ))}
             </div>
 
-            <div className="mt-10 max-w-3xl mx-auto bg-muted/40 rounded-lg p-5 text-sm text-muted-foreground space-y-2">
+            <div id="condicoes" className="scroll-mt-24 mt-10 max-w-3xl mx-auto bg-muted/40 rounded-lg p-5 text-sm text-muted-foreground space-y-2">
+              <h2 className="font-display text-lg font-bold text-foreground">
+                Condições e políticas
+              </h2>
               <p className="flex items-start gap-2">
                 <ShieldCheck className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
                 <span>
@@ -144,7 +172,9 @@ const Precos = () => {
             </div>
           </section>
 
-          <PriceSection />
+          <div id="tabela-servicos" className="scroll-mt-24">
+            <PriceSection />
+          </div>
         </main>
         <FacilitiesNav currentPath="/precos" />
         <Footer />

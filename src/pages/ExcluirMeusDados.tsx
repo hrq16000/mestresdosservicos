@@ -86,6 +86,7 @@ const ExcluirMeusDados = () => {
       .filter(Boolean)
       .join("\n");
 
+    // quiz-allowed: solicitação LGPD de exclusão de dados, fora do funil comercial
     window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
   };
 

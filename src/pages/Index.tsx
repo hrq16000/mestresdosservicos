@@ -11,6 +11,8 @@ import NearYouBanner from "@/components/NearYouBanner";
 import HomeServicesQuickCTA from "@/components/HomeServicesQuickCTA";
 import CityQuickChips from "@/components/CityQuickChips";
 import MobileStickyCTA from "@/components/MobileStickyCTA";
+import HomeSymptomsBlock from "@/components/HomeSymptomsBlock";
+import TrustStrip from "@/components/TrustStrip";
 
 // Below-the-fold: lazy-loaded to improve LCP/INP
 const ClientTypes = lazy(() => import("@/components/ClientTypes"));
@@ -226,9 +228,15 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           <Hero />
+          <section className="py-6 bg-background" aria-label="Provas de confiança">
+            <div className="container max-w-4xl">
+              <TrustStrip />
+            </div>
+          </section>
+          <NearYouBanner />
+          <HomeSymptomsBlock />
           <HomeServicesQuickCTA />
           <CityQuickChips />
-          <NearYouBanner />
           <ScarcityBanner />
           <TrustBadges />
           <ServicesSection />
