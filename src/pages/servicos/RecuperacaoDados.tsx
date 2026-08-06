@@ -90,12 +90,33 @@ const RecuperacaoDados = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
+                <TrustStrip tone="onDark" className="mt-8 text-left" />
               </div>
             </div>
           </section>
 
+          <section className="py-6 bg-background">
+            <div className="container max-w-4xl">
+              <PageTableOfContents items={TOC} />
+            </div>
+          </section>
+
+          {/* Alerta de interrupção do uso — precede as instruções gerais */}
+          <section id="parar-de-usar" className="scroll-mt-24 pt-10 pb-2 bg-background">
+            <div className="container max-w-4xl">
+              <EditorialCallout variant="limites" title="Quando parar de usar o equipamento">
+                <p>
+                  Desligue e não continue usando a mídia se houver ruído incomum, falhas que aumentam
+                  com o tempo, desconexão durante a cópia, mídia não reconhecida, arquivos sumindo ou
+                  sinal de dano físico. Cada nova gravação pode sobrescrever o que ainda existe.
+                  Também evite programas de recuperação automática antes do diagnóstico.
+                </p>
+              </EditorialCallout>
+            </div>
+          </section>
+
           {/* Services */}
-          <section className="py-16 bg-background">
+          <section id="tipos" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
@@ -110,6 +131,30 @@ const RecuperacaoDados = () => {
                       <span className="text-foreground">{service}</span>
                     </div>
                   ))}
+                </div>
+
+                <div id="chances" className="scroll-mt-24 grid gap-4 md:grid-cols-2 mt-10">
+                  <EditorialCallout variant="verificamos" title="O que influencia a possibilidade de recuperação">
+                    <ul className="list-disc pl-5 space-y-1">
+                      <li>Tipo da mídia (HD, SSD, pendrive, cartão) e a causa da falha.</li>
+                      <li>Se houve gravação depois da perda dos arquivos.</li>
+                      <li>Tentativas anteriores com programas ou desmontagem.</li>
+                      <li>Estado físico do dispositivo e da controladora.</li>
+                    </ul>
+                  </EditorialCallout>
+                  <EditorialCallout variant="autorizar" title="Limites técnicos">
+                    <p>
+                      Recuperação de dados é tentativa técnica, sem garantia de resultado, prazo fixo
+                      ou integridade total dos arquivos. O diagnóstico indica o cenário e o valor
+                      antes de qualquer execução, e seus dados são tratados com sigilo. Depois da
+                      recuperação, organize uma rotina de{" "}
+                      <a href="/backup-dados" className="underline">backup</a>.
+                    </p>
+                  </EditorialCallout>
+                </div>
+
+                <div className="mt-10 text-center">
+                  <WhatsAppCTAButton placement="mid" size="xl" label="Descrever meu problema" />
                 </div>
               </div>
             </div>
@@ -136,7 +181,7 @@ const RecuperacaoDados = () => {
           </section>
 
           {/* Related Links */}
-          <section className="py-16 bg-background">
+          <section id="relacionados" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
