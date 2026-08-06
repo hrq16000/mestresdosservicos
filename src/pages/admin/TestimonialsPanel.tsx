@@ -78,6 +78,9 @@ const TestimonialsPanel = () => {
   const [draft, setDraft] = useState(empty);
   const [savingNew, setSavingNew] = useState(false);
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "approved" | "blocked">("all");
+  const [search, setSearch] = useState("");
+  const [bairroFilter, setBairroFilter] = useState("all");
+  const [servicoFilter, setServicoFilter] = useState("all");
   const [uploading, setUploading] = useState(false);
   const [csvBusy, setCsvBusy] = useState(false);
   const [logs, setLogs] = useState<Record<string, ModLog[]>>({});
@@ -295,12 +298,23 @@ const TestimonialsPanel = () => {
   };
 
   const filteredItems = items.filter((t) => {
-    if (statusFilter === "all") return true;
-    if (statusFilter === "pending") return !t.is_approved && !t.is_blocked;
-    if (statusFilter === "approved") return t.is_approved && !t.is_blocked;
-    if (statusFilter === "blocked") return t.is_blocked;
+    if (statusFilter === "pending" && (t.is_approved || t.is_blocked)) return false;
+    if (statusFilter === "approved" && (!t.is_approved || t.is_blocked)) return false;
+    if (statusFilter === "blocked" && !t.is_blocked) return false;
+    if (bairroFilter !== "all" && (t.bairro || "—") !== bairroFilter) return false;
+    if (servicoFilter !== "all" && (t.servico || "—") !== servicoFilter) return false;
+    const q = search.trim().toLowerCase();
+    if (q) {
+      const hay = [t.author_name, t.protocol, t.servico, t.cidade, t.bairro, t.testimonial_text]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
+  const bairroOptions = Array.from(new Set(items.map((t) => t.bairro || "—"))).sort();
+  const servicoOptions = Array.from(new Set(items.map((t) => t.servico || "—"))).sort();
   const pendingCount = items.filter((t) => !t.is_approved && !t.is_blocked).length;
 
   return (
