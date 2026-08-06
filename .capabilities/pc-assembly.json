@@ -1,22 +1,27 @@
 {
   "$comment": "Gate operacional da RODADA 3L. Fail-closed: enquanto status != 'confirmada', a rota /servicos/montagem-de-pc NAO pode existir no app, no manifesto de rotas nem nos sitemaps.",
   "route": "/servicos/montagem-de-pc",
-  "status": "nao-comprovada",
+  "status": "parcialmente-comprovada",
   "reviewedAt": "2026-08-06",
-  "reviewedBy": "auditoria-automatizada",
-  "sourceOfTruth": null,
+  "reviewedBy": "confirmacao-do-responsavel",
+  "sourceOfTruth": "Confirmacao operacional do responsavel no chat em 2026-08-06",
+  "policies": {
+    "pecasDoCliente": "Aceitas sem restricao de procedencia. A garantia da peca fornecida pelo cliente e integralmente do cliente/fornecedor.",
+    "garantia": "Pecas fornecidas pelo cliente: sem garantia de peca e sem garantia de mao de obra. Pecas adquiridas pela Mestre dos Servicos: garantia de peca e de mao de obra.",
+    "testesFinais": "Teste de memoria (MemTest) confirmado. Testes de temperatura sob carga e estabilidade prolongada ainda NAO confirmados."
+  },
   "capabilities": {
-    "montagem-fisica": { "confirmada": false, "fonte": null },
+    "montagem-fisica": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: monta desktops/PC Gamer do zero" },
     "avaliacao-compatibilidade": { "confirmada": false, "fonte": null },
     "fonte-e-consumo": { "confirmada": false, "fonte": null },
     "refrigeracao": { "confirmada": false, "fonte": null },
     "bios-uefi": { "confirmada": false, "fonte": null },
     "instalacao-drivers": { "confirmada": false, "fonte": null },
-    "teste-memoria": { "confirmada": false, "fonte": null },
+    "teste-memoria": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: MemTest antes da entrega" },
     "teste-temperatura": { "confirmada": false, "fonte": null },
     "teste-estabilidade": { "confirmada": false, "fonte": null },
-    "politica-pecas-do-cliente": { "confirmada": false, "fonte": null },
-    "politica-garantia": { "confirmada": false, "fonte": null },
-    "autorizacao-comercial": { "confirmada": false, "fonte": null }
+    "politica-pecas-do-cliente": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: aceita pecas do cliente sem restricao" },
+    "politica-garantia": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: garantia so em pecas fornecidas por nos" },
+    "autorizacao-comercial": { "confirmada": true, "fonte": "Solicitacao comercial do responsavel 2026-08-06" }
   }
 }
