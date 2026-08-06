@@ -227,13 +227,61 @@ const TestimonialsPanel = () => {
     load();
   };
 
-  const update = async (id: string, patch: Partial<T>) => {
-    const { error } = await supabase.from("testimonials").update(patch as any).eq("id", id);
-    if (error) toast.error(error.message);
-    else {
-      toast.success("Atualizado.");
-      load();
+  const loadLogs = async (id: string) => {
+    const { data, error } = await supabase
+      .from("testimonial_moderation_log")
+      .select("id, action, reason, actor_email, created_at")
+      .eq("testimonial_id", id)
+      .order("created_at", { ascending: false })
+      .limit(30);
+    if (error) {
+      toast.error("Erro ao carregar histórico: " + error.message);
+      return;
     }
+    setLogs((prev) => ({ ...prev, [id]: (data as ModLog[]) || [] }));
+  };
+
+  const toggleLog = (id: string) => {
+    if (openLog === id) {
+      setOpenLog(null);
+      return;
+    }
+    setOpenLog(id);
+    if (!logs[id]) void loadLogs(id);
+  };
+
+  /** Grava a auditoria da moderação (quem, quando e por quê). */
+  const logModeration = async (id: string, action: string, reason: string | null) => {
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) return;
+    const { error } = await supabase.from("testimonial_moderation_log").insert({
+      testimonial_id: id,
+      action,
+      reason: reason?.trim() || null,
+      actor_id: auth.user.id,
+      actor_email: auth.user.email ?? null,
+    } as any);
+    if (error) {
+      toast.error("Ação salva, mas o histórico falhou: " + error.message);
+      return;
+    }
+    setLogs((prev) => ({ ...prev, [id]: [] }));
+    if (openLog === id) void loadLogs(id);
+  };
+
+  const update = async (id: string, patch: Partial<T>, action?: string) => {
+    let reason: string | null = null;
+    if (action) {
+      reason = window.prompt("Motivo desta moderação (opcional, fica no histórico):", "") ?? "";
+    }
+    const { error } = await supabase.from("testimonials").update(patch as any).eq("id", id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Atualizado.");
+    if (action) await logModeration(id, action, reason);
+    load();
   };
 
   const remove = async (id: string) => {
