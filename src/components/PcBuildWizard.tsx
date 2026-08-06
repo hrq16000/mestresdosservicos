@@ -186,6 +186,7 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       city,
       neighborhood,
     });
+    // quiz-allowed: envio final do wizard, já com dados e consentimento coletados nas etapas
     window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
     setStep(DONE_STEP);
   };
