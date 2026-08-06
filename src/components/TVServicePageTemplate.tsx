@@ -251,6 +251,8 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
             </section>
           )}
 
+          {props.showNetworkPeripherals && <NetworkPeripheralsSection city={props.city} />}
+
           <section className="py-16 bg-muted/50">
             <div className="container max-w-3xl">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
@@ -258,8 +260,6 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
               </h2>
               <div className="space-y-4">
                 {props.faqs.map((f) => (
-          {props.showNetworkPeripherals && <NetworkPeripheralsSection city={props.city} />}
-
                   <details key={f.q} className="bg-card rounded-xl border p-5">
                     <summary className="cursor-pointer font-semibold">{f.q}</summary>
                     <p className="mt-3 text-muted-foreground">{f.a}</p>
