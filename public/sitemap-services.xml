@@ -717,4 +717,14 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://www.mestredosservicos.com.br/guias/organizacao-de-ti-para-pequenos-escritorios</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.mestredosservicos.com.br/guias/como-escolher-uma-workstation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
