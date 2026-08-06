@@ -169,9 +169,13 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
-            <DialogTitle>Orçamento de montagem — etapa {step + 1} de 5</DialogTitle>
+            <DialogTitle>
+              {step === 5 ? "Pré-Ordem de Serviço aberta" : `Orçamento de montagem — etapa ${step + 1} de 5`}
+            </DialogTitle>
             <DialogDescription>
-              Responda em segundos e a mensagem chega no WhatsApp já preenchida.
+              {step === 5
+                ? "Baixe o PDF e anexe no WhatsApp junto com as fotos e vídeos."
+                : "Responda em segundos e a mensagem chega no WhatsApp já preenchida."}
             </DialogDescription>
           </DialogHeader>
 
@@ -302,6 +306,44 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
             </div>
           )}
 
+          {step === 5 && (
+            <div className="space-y-3">
+              <div className="flex items-start gap-2 rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/30 p-3">
+                <CheckCircle2 className="h-5 w-5 text-emerald-600 mt-0.5 shrink-0" />
+                <div className="text-sm">
+                  <p className="font-semibold">Protocolo {protocolo}</p>
+                  <p className="text-muted-foreground">
+                    A mensagem foi aberta no WhatsApp com o protocolo. O PDF abaixo é a prova de abertura do
+                    atendimento, com os dados que você informou e as condições aceitas.
+                  </p>
+                </div>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Button variant="outline" onClick={baixarOs} disabled={osLoading}>
+                  {osLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
+                  Baixar pré-OS (PDF)
+                </Button>
+                <Button variant="outline" onClick={baixarPdf} disabled={pdfLoading}>
+                  {pdfLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
+                  Checklist de entrega (PDF)
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Não abriu o WhatsApp?{" "}
+                <a
+                  href={`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline"
+                >
+                  Reabrir a conversa preenchida
+                </a>
+                .
+              </p>
+            </div>
+          )}
+
+          {step < 5 && (
           <div className="flex items-center justify-between gap-2 pt-2">
             <Button
               variant="ghost"
@@ -324,6 +366,12 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
               </Button>
             )}
           </div>
+          )}
+          {step === 5 && (
+            <div className="flex justify-end pt-2">
+              <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>Fechar</Button>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </>
