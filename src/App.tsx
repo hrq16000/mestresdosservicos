@@ -246,6 +246,7 @@ const CentroCampoLargoB = lazy(() => import("./pages/bairros/CentroCampoLargo"))
 const TermosOrcamento = lazy(() => import("./pages/TermosOrcamento"));
 const PoliticaPecasCliente = lazy(() => import("./pages/PoliticaPecasCliente"));
 const TermosEletronicos = lazy(() => import("./pages/TermosEletronicos"));
+const MontagemComoFunciona = lazy(() => import("./pages/servicos/MontagemComoFunciona"));
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
 const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel"));
@@ -397,6 +398,7 @@ const App = () => (
             <Route path="/servicos" element={<Servicos />} />
             {/* Montagem de PC — rota liberada pelo gate .capabilities/pc-assembly.json */}
             <Route path="/servicos/montagem-de-pc" element={<MontagemDePc />} />
+            <Route path="/servicos/montagem-de-pc/como-funciona" element={<MontagemComoFunciona />} />
             <Route path="/servicos/pc-gamer" element={<Navigate to="/servicos/montagem-de-pc" replace />} />
             <Route path="/servicos/manutencao-de-computador" element={<Navigate to="/manutencao-notebook" replace />} />
             <Route path="/servicos/upgrade-ssd-ram" element={<Navigate to="/upgrade-hardware" replace />} />
