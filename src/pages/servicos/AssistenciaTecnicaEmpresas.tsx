@@ -289,8 +289,14 @@ const AssistenciaTecnicaEmpresas = () => (
 
         <section className="py-14 bg-background">
           <div className="container max-w-5xl">
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">Trilhas por tipo de empresa</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+              Contextos empresariais que podem precisar de suporte
+            </h2>
+            <p className="text-sm text-muted-foreground mb-8 max-w-3xl">
+              Descrevemos contextos de operação, não especialização por profissão. O que define o atendimento é o
+              equipamento, a rede e o impacto no dia a dia — não o setor da empresa.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {trilhas.map(({ icon: Icon, ...t }) => (
                 <article key={t.t} className="rounded-xl border border-border/50 bg-card p-6 shadow-card">
                   <Icon className="h-6 w-6 text-primary mb-3" />
@@ -318,6 +324,36 @@ const AssistenciaTecnicaEmpresas = () => (
 
         <section className="py-14 bg-background">
           <div className="container max-w-5xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3 flex items-center gap-2">
+              <ListChecks className="h-6 w-6 text-primary" /> O que registrar antes de solicitar suporte
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
+              Informações objetivas sobre o equipamento, o erro e o impacto ajudam a direcionar a triagem. Senhas e
+              códigos de autenticação não devem ser enviados por mensagem.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-xl border border-border/50 bg-card p-6 shadow-card">
+                <h3 className="font-semibold mb-3">Anote antes de abrir o chamado</h3>
+                <ul className="space-y-1.5">
+                  {registrarAntes.map((i) => (
+                    <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6">
+                <h3 className="font-semibold mb-3">Nunca envie por mensagem</h3>
+                <ul className="space-y-1.5">
+                  {naoEnviar.map((i) => (
+                    <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/50">
+          <div className="container max-w-5xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 flex items-center gap-2">
               <Repeat className="h-6 w-6 text-primary" /> Avulso ou recorrente
             </h2>
@@ -337,7 +373,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/50">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
               <ShieldAlert className="h-6 w-6 text-primary" /> Limites por contexto
@@ -352,11 +388,15 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/50">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
-              <ClipboardCheck className="h-6 w-6 text-primary" /> Acesso a sistemas e contas de terceiros
+              <ClipboardCheck className="h-6 w-6 text-primary" /> Sistemas, credenciais e acessos de terceiros
             </h2>
+            <p className="text-sm text-muted-foreground mb-6">
+              O acesso ao computador não garante acesso ou correção de sistemas mantidos por terceiros. Quando o
+              problema pertence ao sistema externo, pode ser necessário acionar o fornecedor responsável.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {terceiros.map((t) => (
                 <div key={t.t} className="rounded-xl bg-muted/50 border border-border/50 p-5">
@@ -365,10 +405,22 @@ const AssistenciaTecnicaEmpresas = () => (
                 </div>
               ))}
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+              {responsabilidades.map((r) => (
+                <div key={r.t} className="rounded-xl bg-card border border-border/50 p-5 shadow-card">
+                  <h3 className="font-semibold mb-2">{r.t}</h3>
+                  <ul className="space-y-1.5">
+                    {r.itens.map((i) => (
+                      <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/50">
+        <section className="py-14 bg-background">
           <div className="container max-w-3xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">Perguntas frequentes</h2>
             <div className="space-y-4">
