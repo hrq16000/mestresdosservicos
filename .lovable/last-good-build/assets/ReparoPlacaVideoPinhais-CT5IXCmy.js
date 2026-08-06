@@ -1,0 +1,1 @@
+import{j as i}from"./vendor-react-BgMExCV-.js";import{P as t}from"./PremiumRepairPageTemplate-DJjsTwuC.js";import"./index-BGSHP8yB.js";import"./vendor-ui-Ca8SN-HA.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-7fYZvn5g.js";const n=()=>i.jsx(t,{city:"Pinhais",citySlug:"pinhais",type:"placa-de-video"});export{n as default};
