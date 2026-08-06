@@ -204,6 +204,13 @@ const ManutencaoNotebook = () => {
                     </a>
                     .
                   </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Notebook não liga ou a tela fica preta?{" "}
+                    <a href="/problemas/notebook-nao-liga" className="underline text-secondary">
+                      Veja sinais e causas possíveis
+                    </a>
+                    .
+                  </p>
                 </div>
               </div>
             </div>
