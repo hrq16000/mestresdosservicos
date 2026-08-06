@@ -42,30 +42,23 @@ const CookieConsent = () => {
       role="dialog"
       aria-live="polite"
       aria-label="Aviso de cookies"
-      className="fixed inset-x-2 bottom-2 z-[60] md:inset-x-auto md:right-4 md:bottom-4 md:max-w-md rounded-xl border border-border bg-background/95 backdrop-blur p-4 shadow-2xl"
+      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 0.5rem)" }}
+      className="fixed inset-x-2 z-[60] md:inset-x-auto md:right-4 md:max-w-sm rounded-xl border border-border bg-background/95 backdrop-blur px-3 py-2.5 shadow-xl mb-[var(--cookie-offset,4.5rem)] md:mb-0"
     >
-      <div className="flex items-start gap-3">
-        <Cookie className="h-5 w-5 text-secondary shrink-0 mt-0.5" aria-hidden />
-        <div className="flex-1 text-sm text-foreground">
-          <p className="font-semibold mb-1">Sua privacidade</p>
-          <p className="text-foreground/80 text-xs leading-relaxed">
-            Usamos cookies para medir cliques em CTAs de WhatsApp e melhorar o
-            atendimento. Você pode aceitar ou recusar — o site funciona
-            normalmente nos dois casos.{" "}
-            <Link
-              to="/termos-orcamento-pre-aprovado"
-              className="underline text-secondary"
-            >
-              Saiba mais
-            </Link>
-            .
-          </p>
-        </div>
+      <div className="flex items-center gap-2.5">
+        <Cookie className="h-4 w-4 text-secondary shrink-0" aria-hidden />
+        <p className="flex-1 text-xs leading-snug text-foreground/85">
+          Usamos cookies para medir cliques em CTAs.{" "}
+          <Link to="/termos-orcamento-pre-aprovado" className="underline text-secondary">
+            Saiba mais
+          </Link>
+        </p>
       </div>
-      <div className="mt-3 flex items-center justify-end gap-2">
+      <div className="mt-2 flex items-center justify-end gap-2">
         <Button
           size="sm"
           variant="outline"
+          className="min-h-11 md:min-h-9 flex-1 md:flex-none"
           onClick={() => decide("denied")}
           aria-label="Recusar cookies de medição"
         >
@@ -74,6 +67,7 @@ const CookieConsent = () => {
         <Button
           size="sm"
           variant="whatsapp"
+          className="min-h-11 md:min-h-9 flex-1 md:flex-none"
           onClick={() => decide("granted")}
           aria-label="Aceitar cookies de medição"
         >
