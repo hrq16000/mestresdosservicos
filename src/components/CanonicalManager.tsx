@@ -55,13 +55,15 @@ const CanonicalManager = () => {
       links.slice(1).forEach((l) => l.remove());
     };
 
-    // Roda após o flush do Helmet (que ocorre em efeito da mesma árvore).
+    // Roda após o flush do Helmet e observa reescritas tardias do <head>
+    // (Helmet reinsere as tags de forma assíncrona após a troca de rota).
     sync();
-    const t = window.setTimeout(sync, 0);
-    const t2 = window.setTimeout(sync, 120);
+    const observer = new MutationObserver(() => sync());
+    observer.observe(document.head, { childList: true, subtree: false });
+    const stop = window.setTimeout(() => observer.disconnect(), 4000);
     return () => {
-      window.clearTimeout(t);
-      window.clearTimeout(t2);
+      observer.disconnect();
+      window.clearTimeout(stop);
     };
   }, [pathname]);
 
