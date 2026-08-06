@@ -53,6 +53,25 @@ const empty: Omit<T, "id" | "created_at"> = {
 const slugify = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+interface ModLog {
+  id: string;
+  action: string;
+  reason: string | null;
+  actor_email: string | null;
+  created_at: string;
+}
+
+const ACTION_LABEL: Record<string, string> = {
+  is_approved_on: "Aprovado",
+  is_approved_off: "Aprovação removida",
+  is_published_on: "Publicado",
+  is_published_off: "Despublicado",
+  is_blocked_on: "Bloqueado",
+  is_blocked_off: "Desbloqueado",
+  is_featured_on: "Marcado como destaque",
+  is_featured_off: "Destaque removido",
+};
+
 const TestimonialsPanel = () => {
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<T[]>([]);
