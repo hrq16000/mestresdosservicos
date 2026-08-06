@@ -519,11 +519,11 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
                 </div>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
-                <Button variant="outline" onClick={baixarOs} disabled={osLoading}>
+                <Button variant="outline" className="min-h-11" onClick={baixarOs} disabled={osLoading}>
                   {osLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
                   Baixar pré-OS (PDF)
                 </Button>
-                <Button variant="outline" onClick={baixarPdf} disabled={pdfLoading}>
+                <Button variant="outline" className="min-h-11" onClick={baixarPdf} disabled={pdfLoading}>
                   {pdfLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileDown className="h-4 w-4" />}
                   Checklist de entrega (PDF)
                 </Button>
@@ -543,33 +543,42 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
             </div>
           )}
 
-          {step < 5 && (
+          {step < DONE_STEP && (
           <div className="flex items-center justify-between gap-2 pt-2">
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              className="min-h-11"
+              onClick={() => {
+                setShowError(false);
+                setStep((s) => Math.max(0, s - 1));
+              }}
               disabled={step === 0}
             >
               <ArrowLeft className="h-4 w-4" />
               Voltar
             </Button>
-            {step < 4 ? (
-              <Button size="sm" disabled={!canAdvance} onClick={() => setStep((s) => s + 1)}>
+            {step < TOTAL_STEPS - 1 ? (
+              <Button size="sm" className="min-h-11 flex-1 sm:flex-none" onClick={next}>
                 Continuar
                 <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button size="sm" variant="whatsapp" disabled={!aceite} onClick={enviar}>
+              <Button
+                size="sm"
+                variant="whatsapp"
+                className="min-h-11 flex-1 sm:flex-none"
+                onClick={() => (canAdvance ? enviar() : setShowError(true))}
+              >
                 <MessageCircle className="h-4 w-4" />
                 Enviar no WhatsApp
               </Button>
             )}
           </div>
           )}
-          {step === 5 && (
+          {step === DONE_STEP && (
             <div className="flex justify-end pt-2">
-              <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>Fechar</Button>
+              <Button size="sm" variant="ghost" className="min-h-11" onClick={() => setOpen(false)}>Fechar</Button>
             </div>
           )}
         </DialogContent>
