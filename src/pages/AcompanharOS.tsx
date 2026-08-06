@@ -8,8 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, Search, CheckCircle2, Truck, FlaskConical, Send, XCircle, MessageCircle } from "lucide-react";
+import { Loader2, Search, CheckCircle2, Truck, FlaskConical, Send, XCircle, MessageCircle, Copy, Star, Phone } from "lucide-react";
 import { toast } from "sonner";
+import CtaQrCode from "@/components/CtaQrCode";
 
 type Status = "recebida" | "em_diagnostico" | "enviada_parceiro" | "concluida" | "cancelada";
 type Result = {
@@ -30,21 +31,53 @@ const STEPS: { key: Status; label: string; icon: React.ElementType }[] = [
 
 const rankOf = (s: Status) => STEPS.findIndex((x) => x.key === s);
 
+const PROTOCOL_RE = /^OS-\d{8}-[A-Z0-9]{4,8}$/;
+
+const FAQ = [
+  {
+    q: "Onde encontro o número da minha OS?",
+    a: "O protocolo é enviado pelo WhatsApp assim que a ordem de serviço é aberta, no formato OS-AAAAMMDD-XXXXX.",
+  },
+  {
+    q: "Por que preciso informar os 4 últimos dígitos do WhatsApp?",
+    a: "É a validação que protege seus dados: só quem abriu a OS consegue consultar o andamento.",
+  },
+  {
+    q: "Com que frequência o status é atualizado?",
+    a: "A cada mudança de etapa. A data e a hora da última atualização aparecem na linha do tempo da consulta.",
+  },
+  {
+    q: "Não encontrei minha OS. O que fazer?",
+    a: "Confira o formato do protocolo e os 4 dígitos do WhatsApp usados na abertura. Persistindo, fale conosco pelo WhatsApp (41) 99745-2053.",
+  },
+];
+
 const AcompanharOS = () => {
   const [protocol, setProtocol] = useState("");
   const [wpp, setWpp] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [formatError, setFormatError] = useState<string | null>(null);
 
   const lookup = async (e: React.FormEvent) => {
     e.preventDefault();
+    const clean = protocol.trim().toUpperCase();
+    if (!PROTOCOL_RE.test(clean)) {
+      setResult(null);
+      setNotFound(false);
+      setFormatError(
+        "Formato inválido. Use OS-AAAAMMDD-XXXXX, por exemplo OS-20260718-A1B2C.",
+      );
+      return;
+    }
+    setFormatError(null);
     setLoading(true);
     setResult(null);
     setNotFound(false);
     try {
       const { data, error } = await supabase.rpc("lookup_service_order_status", {
-        _protocol: protocol.trim(),
+        _protocol: clean,
         _wpp_last4: wpp.replace(/\D/g, "").slice(-4),
       });
       if (error) throw error;
@@ -65,6 +98,42 @@ const AcompanharOS = () => {
     ? `https://wa.me/5541997452053?text=${encodeURIComponent(`Olá! Quero saber sobre a OS ${result.protocol}.`)}`
     : "https://wa.me/5541997452053";
 
+  /** Link público da consulta, preservando os UTMs de origem do usuário. */
+  const shareLink = (() => {
+    if (typeof window === "undefined" || !result) return "";
+    const url = new URL("/acompanhar-os", window.location.origin);
+    url.searchParams.set("os", result.protocol);
+    new URLSearchParams(window.location.search).forEach((v, k) => {
+      if (k.toLowerCase().startsWith("utm_")) url.searchParams.set(k, v);
+    });
+    return url.toString();
+  })();
+
+  const reviewResendLink = result
+    ? `https://wa.me/5541997452053?text=${encodeURIComponent(
+        `Olá! Meu link de avaliação expirou. Podem reenviar para a OS ${result.protocol}? ${shareLink}`,
+      )}`
+    : "";
+
+  const copyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareLink);
+      toast.success("Link da OS copiado.");
+    } catch {
+      toast.error("Não foi possível copiar. Copie manualmente da barra de endereço.");
+    }
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <>
       <Helmet>
@@ -72,6 +141,7 @@ const AcompanharOS = () => {
         <meta name="description" content="Consulte o status da sua Ordem de Serviço informando o protocolo e os últimos 4 dígitos do WhatsApp." />
         <meta name="robots" content="noindex,follow" />
         <link rel="canonical" href="https://mestredosservicos.com.br/acompanhar-os" />
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
@@ -115,13 +185,34 @@ const AcompanharOS = () => {
               </form>
             </Card>
 
+            {formatError && (
+              <Card className="p-5 border-destructive/40 bg-destructive/5 text-sm mb-6" role="alert">
+                <p className="font-medium text-destructive mb-1">{formatError}</p>
+                <p className="text-muted-foreground">
+                  O protocolo é enviado pelo WhatsApp na abertura da ordem de serviço.
+                </p>
+              </Card>
+            )}
+
             {notFound && (
               <Card className="p-5 border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-100 text-sm">
-                Não encontramos uma OS com esses dados. Verifique o protocolo e os últimos 4 dígitos do WhatsApp — ou{" "}
-                <a href={waLink} className="underline font-medium" target="_blank" rel="noopener">
-                  fale conosco no WhatsApp
-                </a>
-                .
+                <p className="mb-2">
+                  Não encontramos uma OS com esses dados. Confira o formato{" "}
+                  <strong>OS-AAAAMMDD-XXXXX</strong> e os últimos 4 dígitos do WhatsApp usados na
+                  abertura.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  <Button asChild size="sm" variant="whatsapp">
+                    <a href={waLink} target="_blank" rel="noopener">
+                      <MessageCircle className="h-4 w-4 mr-2" /> Falar no WhatsApp
+                    </a>
+                  </Button>
+                  <Button asChild size="sm" variant="outline">
+                    <a href="tel:+5541997452053">
+                      <Phone className="h-4 w-4 mr-2" /> (41) 99745-2053
+                    </a>
+                  </Button>
+                </div>
               </Card>
             )}
 
@@ -157,10 +248,23 @@ const AcompanharOS = () => {
                             <p className={`text-sm font-medium ${done ? "text-foreground" : "text-muted-foreground"}`}>
                               {step.label}
                             </p>
+                            {i === 0 && (
+                              <p className="text-xs text-muted-foreground mt-0.5">
+                                <time dateTime={result.created_at}>
+                                  Aberta em {new Date(result.created_at).toLocaleString("pt-BR")}
+                                </time>
+                              </p>
+                            )}
                             {current && (
                               <p className="text-xs text-muted-foreground mt-0.5">
-                                Atualizado em {new Date(result.status_updated_at).toLocaleString("pt-BR")}
+                                <time dateTime={result.status_updated_at}>
+                                  Última atualização em{" "}
+                                  {new Date(result.status_updated_at).toLocaleString("pt-BR")}
+                                </time>
                               </p>
+                            )}
+                            {!done && (
+                              <p className="text-xs text-muted-foreground mt-0.5">Etapa pendente</p>
                             )}
                           </div>
                         </li>
@@ -182,16 +286,38 @@ const AcompanharOS = () => {
                       <MessageCircle className="h-4 w-4 mr-2" /> Falar no WhatsApp
                     </a>
                   </Button>
+                  <Button type="button" variant="outline" onClick={copyShareLink}>
+                    <Copy className="h-4 w-4 mr-2" /> Copiar link da OS
+                  </Button>
+                  {shareLink && (
+                    <CtaQrCode value={shareLink} kind="acompanhamento" surface="acompanhar-os" label="QR da consulta" />
+                  )}
+                  <Button asChild variant="outline">
+                    <a href={reviewResendLink} target="_blank" rel="noopener">
+                      <Star className="h-4 w-4 mr-2" /> Reenviar link de avaliação
+                    </a>
+                  </Button>
                   <Button asChild variant="outline">
                     <Link to="/termos-orcamento-pre-aprovado">Ver termos</Link>
                   </Button>
                 </div>
 
-                <p className="text-[11px] text-muted-foreground">
-                  Aberta em {new Date(result.created_at).toLocaleString("pt-BR")}.
-                </p>
               </Card>
             )}
+
+            <section aria-labelledby="faq-os" className="mt-10">
+              <h2 id="faq-os" className="font-display text-xl font-bold text-primary mb-3">
+                Dúvidas sobre o acompanhamento
+              </h2>
+              <dl className="space-y-3">
+                {FAQ.map((f) => (
+                  <div key={f.q} className="rounded-xl border border-border bg-card p-4">
+                    <dt className="font-semibold text-foreground text-sm mb-1">{f.q}</dt>
+                    <dd className="text-sm text-muted-foreground leading-relaxed">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </div>
         </main>
         <Footer />
