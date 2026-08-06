@@ -1,12 +1,58 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Building2, FolderLock, Users, CalendarClock, MonitorCog, Repeat, ShieldAlert, ClipboardCheck, ListChecks } from "lucide-react";
+import { Building2, FolderLock, Users, CalendarClock, MonitorCog, Repeat, ShieldAlert, ClipboardCheck, ListChecks, MonitorSmartphone, Wifi, ShieldCheck, Headphones, Map } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PageTableOfContents from "@/components/PageTableOfContents";
 import EnterpriseHero from "@/components/enterprise/EnterpriseHero";
+import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
+import BusinessContinuityPillars from "@/components/enterprise/BusinessContinuityPillars";
+import BusinessServiceMap from "@/components/enterprise/BusinessServiceMap";
+import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
+import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
+
+const PILARES = [
+  {
+    icon: MonitorSmartphone,
+    title: "Computadores e usuários",
+    items: ["Lentidão e travamentos no expediente", "Falhas e configurações de estações", "Suporte ao usuário no dia a dia"],
+    to: "/suporte-tecnico",
+    linkLabel: "Ver suporte técnico",
+  },
+  {
+    icon: Wifi,
+    title: "Redes e conectividade",
+    items: ["Wi-Fi e estabilidade da conexão", "Impressoras em rede e compartilhamento", "Comunicação entre estações"],
+    to: "/rede-wifi",
+    linkLabel: "Ver redes e Wi-Fi",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Prevenção e continuidade",
+    items: ["Verificação de backup e riscos", "Manutenção preventiva do parque", "Organização e recomendações"],
+    to: "/backup-dados",
+    linkLabel: "Ver backup de dados",
+  },
+  {
+    icon: Headphones,
+    title: "Atendimento remoto e presencial",
+    items: ["Triagem com fotos e vídeos", "Escolha da modalidade conforme o caso", "Limites informados antes da execução"],
+    to: "/suporte-tecnico",
+    linkLabel: "Ver como funciona o atendimento",
+  },
+];
+
+const MAPA_SERVICOS = [
+  { to: "/suporte-tecnico", label: "Suporte técnico", description: "Chamados de computador, sistema, rede e impressão." },
+  { to: "/manutencao-notebook", label: "Manutenção de computadores", description: "Limpeza, troca de peças e reinstalação do parque." },
+  { to: "/backup-dados", label: "Backup de dados", description: "Verificação de rotina e organização de arquivos." },
+  { to: "/rede-wifi", label: "Redes e Wi-Fi", description: "Rede, impressoras e periféricos compartilhados." },
+  { to: "/upgrade-hardware", label: "Upgrade de SSD e memória", description: "Ganho de desempenho em máquinas antigas." },
+  { to: "/servicos/montagem-de-pc", label: "Montagem de workstation", description: "Máquina dimensionada pelo requisito do programa." },
+  { to: "/facilities", label: "Facilities e manutenção predial", description: "Demandas prediais além da informática." },
+];
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/assistencia-tecnica-empresas-curitiba`;
@@ -246,9 +292,11 @@ const serviceSchema = {
 
 const TOC = [
   { id: "contextos-operacionais", label: "Contextos que precisam de suporte" },
+  { id: "pilares", label: "Pilares operacionais" },
   { id: "contextos-atendidos", label: "Contextos atendidos" },
   { id: "antes-de-solicitar", label: "O que registrar antes" },
   { id: "modelos", label: "Avulso ou recorrente" },
+  { id: "mapa-servicos", label: "Mapa de serviços empresariais" },
   { id: "limites", label: "Limites por contexto" },
   { id: "terceiros", label: "Credenciais e terceiros" },
   { id: "faq", label: "Perguntas frequentes" },
@@ -280,7 +328,8 @@ const AssistenciaTecnicaEmpresas = () => (
           eyebrow="Empresas e escritórios · Curitiba e região"
           title="Assistência técnica para empresas em Curitiba"
           ctaService="Suporte técnico empresarial"
-          ctaLabel="Descrever o chamado"
+          ctaLabel="Descrever a necessidade da empresa"
+          trust={<BusinessTrustStrip tone="onDark" className="mt-8 text-left" />}
           breadcrumbs={[
             { label: "Início", to: "/" },
             { label: "Serviços", to: "/servicos" },
