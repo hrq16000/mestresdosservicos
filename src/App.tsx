@@ -248,6 +248,8 @@ const PoliticaPecasCliente = lazy(() => import("./pages/PoliticaPecasCliente"));
 const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade"));
 const TermosEletronicos = lazy(() => import("./pages/TermosEletronicos"));
 const MontagemComoFunciona = lazy(() => import("./pages/servicos/MontagemComoFunciona"));
+const OrganizacaoTiEscritorios = lazy(() => import("./pages/guias/OrganizacaoTiEscritorios"));
+const ComoEscolherWorkstation = lazy(() => import("./pages/guias/ComoEscolherWorkstation"));
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
 const Avaliar = lazy(() => import("./pages/Avaliar"));
@@ -404,6 +406,8 @@ const App = () => (
             {/* Montagem de PC — rota liberada pelo gate .capabilities/pc-assembly.json */}
             <Route path="/servicos/montagem-de-pc" element={<MontagemDePc />} />
             <Route path="/servicos/montagem-de-pc/como-funciona" element={<MontagemComoFunciona />} />
+            <Route path="/guias/organizacao-de-ti-para-pequenos-escritorios" element={<OrganizacaoTiEscritorios />} />
+            <Route path="/guias/como-escolher-uma-workstation" element={<ComoEscolherWorkstation />} />
             <Route path="/servicos/pc-gamer" element={<Navigate to="/servicos/montagem-de-pc" replace />} />
             <Route path="/servicos/manutencao-de-computador" element={<Navigate to="/manutencao-notebook" replace />} />
             <Route path="/servicos/upgrade-ssd-ram" element={<Navigate to="/upgrade-hardware" replace />} />
