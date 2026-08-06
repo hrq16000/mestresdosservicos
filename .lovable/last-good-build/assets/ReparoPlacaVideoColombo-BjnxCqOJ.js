@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-react-BgMExCV-.js";import{P as t}from"./PremiumRepairPageTemplate-CyB9e2XV.js";import"./index-Dz8iavNH.js";import"./vendor-ui-DYwJlYVr.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-DEywJIWo.js";const s=()=>o.jsx(t,{city:"Colombo",citySlug:"colombo",type:"placa-de-video"});export{s as default};
