@@ -258,7 +258,12 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
                   <Link to="/politica-pecas-do-cliente" target="_blank" rel="noopener" className="underline">
                     política de peças do cliente
                   </Link>
-                  , incluindo a regra de valoração do equipamento em caso de sinistro.
+                  , além dos{" "}
+                  <Link to="/termos-eletronicos-e-informatica" target="_blank" rel="noopener" className="underline">
+                    termos específicos para eletrônicos e informática
+                  </Link>
+                  , incluindo a regra de valoração do equipamento em caso de seguro ou sinistro (valor pode ser inferior
+                  a 1/3 do declarado).
                 </span>
               </label>
               <p className="text-xs text-muted-foreground">
