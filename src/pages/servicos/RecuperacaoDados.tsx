@@ -1,11 +1,20 @@
 import { Helmet } from "react-helmet-async";
-import { Database, MessageCircle, Check, Phone, Shield, Clock, Award, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Database, Check, Shield, Clock, Award, Users } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import TrustStrip from "@/components/TrustStrip";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+
+const TOC = [
+  { id: "parar-de-usar", label: "Quando parar de usar" },
+  { id: "tipos", label: "Tipos de recuperação" },
+  { id: "chances", label: "O que influencia as chances" },
+  { id: "relacionados", label: "Serviços relacionados" },
+];
 
 const RecuperacaoDados = () => {
   const services = [
@@ -26,7 +35,7 @@ const RecuperacaoDados = () => {
   const benefits = [
     { icon: Shield, title: "Diagnóstico Preciso", description: "Avaliação completa antes do serviço" },
     { icon: Clock, title: "Atendimento Rápido", description: "Urgências atendidas em até 24h" },
-    { icon: Award, title: "Alta Taxa de Sucesso", description: "Recuperamos a maioria dos casos" },
+    { icon: Award, title: "Tentativa Transparente", description: "Informamos o que é possível antes de tentar" },
     { icon: Users, title: "Sigilo Total", description: "Seus dados tratados com confidencialidade" },
   ];
 
