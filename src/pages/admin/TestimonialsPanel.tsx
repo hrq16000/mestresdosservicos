@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Card } from "@/components/ui/card";
-import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp, History } from "lucide-react";
+import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp, History, Download } from "lucide-react";
 import { toast } from "sonner";
 import { buildReviewPublishedText } from "@/lib/reviewLink";
 
@@ -86,6 +86,42 @@ const TestimonialsPanel = () => {
   const [csvBusy, setCsvBusy] = useState(false);
   const [logs, setLogs] = useState<Record<string, ModLog[]>>({});
   const [openLog, setOpenLog] = useState<string | null>(null);
+
+  const exportApprovedCsv = () => {
+    const rows = items.filter((t) => t.is_approved && !t.is_blocked);
+    if (rows.length === 0) {
+      toast.error("Nenhum depoimento aprovado para exportar.");
+      return;
+    }
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = ["nome", "bairro", "cidade", "servico", "os", "nota", "data", "publicado", "link_publico", "texto"];
+    const body = rows.map((t) =>
+      [
+        t.author_name,
+        t.bairro || "",
+        t.cidade || "",
+        t.servico,
+        t.protocol || "",
+        t.rating,
+        new Date(t.created_at).toLocaleDateString("pt-BR"),
+        t.is_published ? "sim" : "nao",
+        t.is_published && t.publish_authorized
+          ? `https://www.mestredosservicos.com.br/depoimentos#${t.id}`
+          : "",
+        t.testimonial_text,
+      ]
+        .map(esc)
+        .join(",")
+    );
+    const csv = "\uFEFF" + [header.join(","), ...body].join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `depoimentos-aprovados-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success(`${rows.length} depoimento(s) exportado(s).`);
+  };
 
   const uploadPhoto = async (file: File): Promise<string | null> => {
     setUploading(true);
@@ -364,6 +400,9 @@ const TestimonialsPanel = () => {
                 onChange={(e) => e.target.files?.[0] && importCsv(e.target.files[0])}
               />
             </label>
+            <Button variant="outline" size="sm" onClick={exportApprovedCsv}>
+              <Download className="h-3.5 w-3.5 mr-1.5" /> Exportar aprovados
+            </Button>
             <Button variant="outline" size="sm" onClick={load} disabled={loading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             </Button>

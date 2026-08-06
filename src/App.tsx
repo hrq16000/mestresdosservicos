@@ -251,6 +251,9 @@ const MontagemComoFunciona = lazy(() => import("./pages/servicos/MontagemComoFun
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
 const Avaliar = lazy(() => import("./pages/Avaliar"));
+const Depoimentos = lazy(() => import("./pages/Depoimentos"));
+const ComoAvaliar = lazy(() => import("./pages/ComoAvaliar"));
+const ExcluirMeusDados = lazy(() => import("./pages/ExcluirMeusDados"));
 const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel"));
 const PrecosPanel = lazy(() => import("./pages/admin/PrecosPanel"));
 const Precos = lazy(() => import("./pages/Precos"));
@@ -766,6 +769,9 @@ const App = () => (
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
             <Route path="/avaliar" element={<Avaliar />} />
+            <Route path="/depoimentos" element={<Depoimentos />} />
+            <Route path="/como-avaliar" element={<ComoAvaliar />} />
+            <Route path="/excluir-meus-dados" element={<ExcluirMeusDados />} />
             <Route path="/admin/ordens-servico" element={<OrdensServicoPanel />} />
             <Route path="/admin/precos" element={<PrecosPanel />} />
             <Route path="/precos" element={<Precos />} />
