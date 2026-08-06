@@ -244,6 +244,7 @@ const CentroColomboB = lazy(() => import("./pages/bairros/CentroColombo"));
 const CentroAraucariaB = lazy(() => import("./pages/bairros/CentroAraucaria"));
 const CentroCampoLargoB = lazy(() => import("./pages/bairros/CentroCampoLargo"));
 const TermosOrcamento = lazy(() => import("./pages/TermosOrcamento"));
+const PoliticaPecasCliente = lazy(() => import("./pages/PoliticaPecasCliente"));
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
 const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel"));
@@ -754,6 +755,7 @@ const App = () => (
             <Route path="/capital/:slug" element={<CapitalPage />} />
             <Route path="/contato" element={<Contato />} />
             <Route path="/termos-orcamento-pre-aprovado" element={<TermosOrcamento />} />
+            <Route path="/politica-pecas-do-cliente" element={<PoliticaPecasCliente />} />
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
             <Route path="/admin/ordens-servico" element={<OrdensServicoPanel />} />

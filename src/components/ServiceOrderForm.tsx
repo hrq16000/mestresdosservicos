@@ -57,6 +57,8 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
   const [uploading, setUploading] = useState(false);
   const [acceptedValues, setAcceptedValues] = useState(false);
   const [acceptedNoRefund, setAcceptedNoRefund] = useState(false);
+  const [declaredValue, setDeclaredValue] = useState("");
+  const [acceptedDepreciation, setAcceptedDepreciation] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [acceptedTelemetry, setAcceptedTelemetry] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -68,7 +70,9 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
 
   const canStep1 = name.trim().length >= 3 && whatsapp.replace(/\D/g, "").length >= 10;
   const canStep2 = media.length >= 1 && description.trim().length >= 10;
-  const canStep3 = acceptedValues && acceptedNoRefund;
+  const declaredValueNumber = Number(declaredValue.replace(/[^\d,]/g, "").replace(",", "."));
+  const hasDeclaredValue = declaredValue.trim().length > 0 && declaredValueNumber > 0;
+  const canStep3 = acceptedValues && acceptedNoRefund && hasDeclaredValue && acceptedDepreciation;
   const canStep4 = acceptedTerms && acceptedTelemetry;
 
   const handleFiles = async (files: FileList | null) => {
@@ -118,11 +122,14 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
   const submit = async () => {
     setSubmitting(true);
     try {
+      const valueLine = hasDeclaredValue
+        ? `\n\n[Valor declarado do equipamento: R$ ${declaredValueNumber.toFixed(2)} — cliente ciente de que, em sinistro, dano ou venda no estado, o valor apurado pode ser inferior a 1/3 do declarado.]`
+        : "";
       const { protocol } = await submitServiceOrder({
         name,
         whatsapp,
         address,
-        description,
+        description: `${description}${valueLine}`,
         mediaRefs: media,
         acceptedTerms: acceptedTerms && acceptedValues,
         acceptedNoRefund,
@@ -272,6 +279,40 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
                 Estou ciente de que, <strong>a partir de 24h após a coleta</strong>, o valor mínimo cobrado passa a ser <strong>R$ 299,99</strong>, mesmo em caso de desistência posterior — isso remunera o diagnóstico, a coleta e a tentativa de reparo já executados.
               </Label>
             </div>
+          </div>
+          <div className="rounded-lg border border-border p-4 space-y-3">
+            <h4 className="font-semibold text-sm text-foreground">Declaração de valor do equipamento</h4>
+            <p className="text-xs text-muted-foreground">
+              Para eletrônicos, informática, som, placas e componentes eletrônicos, informe quanto você considera que o
+              equipamento vale hoje. Serve como referência para transporte, seguro e eventual sinistro.
+            </p>
+            <div>
+              <Label htmlFor="os-valor">Valor declarado (R$)</Label>
+              <Input
+                id="os-valor"
+                value={declaredValue}
+                onChange={(e) => setDeclaredValue(e.target.value)}
+                inputMode="decimal"
+                maxLength={12}
+                placeholder="Ex.: 3500,00"
+              />
+            </div>
+            <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3">
+              <Checkbox id="os-depr" checked={acceptedDepreciation} onCheckedChange={(v) => setAcceptedDepreciation(v === true)} />
+              <Label htmlFor="os-depr" className="text-sm leading-snug text-amber-900 dark:text-amber-100">
+                Entendo, aceito e concordo, estando ciente de que em caso de eventual <strong>sinistro, dano ou venda do
+                equipamento no estado</strong>, o valor pago pela seguradora ou apurado em avaliação técnica{" "}
+                <strong>poderá ser inferior a 1/3 do valor declarado</strong>, conforme idade, desgaste e cotação de
+                mercado do bem usado.
+              </Label>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Regras completas na{" "}
+              <Link to="/politica-pecas-do-cliente" target="_blank" rel="noopener" className="underline text-primary">
+                política de peças e valoração
+              </Link>
+              .
+            </p>
           </div>
           <div className="flex justify-between">
             <Button variant="outline" onClick={goBack}>Voltar</Button>
