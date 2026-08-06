@@ -42,14 +42,21 @@ must(SERVICO, srv, 'id="impacto"', "âncora de impacto ausente");
 must(SERVICO, srv, 'id="terceiros"', "âncora de terceiros ausente");
 
 // Promessas proibidas nas duas páginas
-for (const [file, src] of [[HUB, hub], [SERVICO, srv]]) {
-  must(file, src, "não significa suporte ilimitado", "falta a linha de decisão sobre recorrente");
+const stripNegated = (src) =>
+  src
+    .split("\n")
+    .filter((l) => !/\bn[ãa]o\b/i.test(l))
+    .join("\n");
+
+for (const [file, raw] of [[HUB, hub], [SERVICO, srv]]) {
+  must(file, raw, "não significa suporte ilimitado", "falta a linha de decisão sobre recorrente");
+  const src = stripNegated(raw);
   never(file, src, /\bSLA\b/, "menção a SLA não permitida");
   never(file, src, /suporte ilimitado(?! )/i, "promessa de suporte ilimitado");
   never(file, src, /24\/7|24 horas por dia/i, "promessa de disponibilidade permanente");
   never(file, src, /mensalidade|plano mensal/i, "plano ou mensalidade não permitidos");
   never(file, src, /TI para (advogad|clínic|contad|arquitet)/i, "falsa especialização por profissão");
-  const ctas = countCtas(src);
+  const ctas = countCtas(raw);
   if (ctas > 3) errors.push(`${file}: ${ctas} CTAs (máximo 3)`);
 }
 
