@@ -183,6 +183,13 @@ const MontagemDePc = () => (
               entrega que aplicamos em toda montagem — o mesmo arquivo é enviado no WhatsApp após o atendimento.
             </p>
             <PcBuildWizard defaultCity={CITY} />
+            <p className="text-xs text-muted-foreground mt-4">
+              Ao enviar, geramos uma pré-Ordem de Serviço em PDF com protocolo — prova de abertura do atendimento.{" "}
+              <Link to="/servicos/montagem-de-pc/como-funciona" className="underline text-primary">
+                Veja as etapas e os prazos do atendimento
+              </Link>
+              .
+            </p>
           </div>
         </section>
 
