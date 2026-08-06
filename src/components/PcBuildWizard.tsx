@@ -1,6 +1,17 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Cpu, FileDown, MessageCircle, ArrowLeft, ArrowRight, Loader2, CheckCircle2 } from "lucide-react";
+import {
+  Cpu,
+  FileDown,
+  MessageCircle,
+  ArrowLeft,
+  ArrowRight,
+  Loader2,
+  CheckCircle2,
+  Camera,
+  X,
+  AlertCircle,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,7 +26,14 @@ import {
 } from "@/components/ui/dialog";
 import { locationLine } from "@/lib/whatsappTemplates";
 import { getUserLocation } from "@/lib/userLocation";
-import { trackWhatsApp, trackQuizOpen, trackQuizSubmit } from "@/lib/track";
+import {
+  trackWhatsApp,
+  trackQuizOpen,
+  trackQuizSubmit,
+  trackPdfDownload,
+  trackMediaUpload,
+} from "@/lib/track";
+import { uploadQuizMedia } from "@/lib/quizUpload";
 import { generatePcChecklistPdf } from "@/lib/pcChecklistPdf";
 import { generatePcOrderPdf, buildPcProtocol } from "@/lib/pcOrderPdf";
 
@@ -37,6 +55,12 @@ const PECAS_OPCOES = [
 
 type Pecas = (typeof PECAS_OPCOES)[number]["v"];
 
+const TOTAL_STEPS = 6;
+const DONE_STEP = TOTAL_STEPS;
+
+/** Realce pulsante aplicado ao campo pendente quando o usuário tenta avançar. */
+const invalidRing = "ring-2 ring-destructive ring-offset-2 ring-offset-background animate-pulse rounded-lg";
+
 interface Props {
   triggerClassName?: string;
   defaultCity?: string;
@@ -52,6 +76,8 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [pdfLoading, setPdfLoading] = useState(false);
+  const [showError, setShowError] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const cached = typeof window !== "undefined" ? getUserLocation() : null;
   const [uso, setUso] = useState<string>("");
@@ -61,6 +87,10 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
   const [city, setCity] = useState(defaultCity || cached?.city || "");
   const [neighborhood, setNeighborhood] = useState(defaultNeighborhood || cached?.neighborhood || "");
   const [aceite, setAceite] = useState(false);
+  const [lgpd, setLgpd] = useState(false);
+  const [anexos, setAnexos] = useState<string[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [uploadErro, setUploadErro] = useState("");
   const [protocolo, setProtocolo] = useState("");
   const [osLoading, setOsLoading] = useState(false);
 
@@ -78,20 +108,66 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
     if (listaPecas.trim()) linhas.push(`*Lista de peças:* ${listaPecas.trim()}`);
     const loc = locationLine(city, neighborhood || undefined);
     if (loc) linhas.push(loc);
+    if (anexos.length) {
+      linhas.push("", `*Fotos/vídeos enviados (${anexos.length}):*`, ...anexos.map((u, i) => `${i + 1}. ${u}`));
+    }
     linhas.push(
       "",
       "Li e aceito os Termos e Condições, a tabela de preços e a política de peças do cliente.",
+      "Autorizo o tratamento dos meus dados e arquivos para orçamento, execução e garantia (LGPD).",
       "Vou enviar fotos e vídeos das peças/equipamento para iniciar o atendimento.",
     );
     return linhas.join("\n");
-  }, [uso, modelo, pecasLabel, listaPecas, city, neighborhood, protocolo]);
+  }, [uso, modelo, pecasLabel, listaPecas, city, neighborhood, protocolo, anexos]);
 
-  const canAdvance =
-    (step === 0 && !!uso) ||
-    (step === 1 && modelo.trim().length >= 3) ||
-    (step === 2 && !!pecas) ||
-    (step === 3 && city.trim().length >= 2) ||
-    (step === 4 && aceite);
+  const stepValid = [
+    !!uso,
+    modelo.trim().length >= 3,
+    !!pecas,
+    anexos.length > 0,
+    city.trim().length >= 2,
+    aceite && lgpd,
+  ];
+  const canAdvance = stepValid[step] === true;
+
+  const pendingMsg = [
+    "Escolha uma opção de uso para continuar.",
+    "Descreva a configuração desejada (mínimo 3 caracteres).",
+    "Selecione quem fornece as peças.",
+    "Envie pelo menos 1 foto ou vídeo — é obrigatório para iniciar o atendimento.",
+    "Informe a cidade do atendimento.",
+    "Marque o aceite dos termos e o consentimento LGPD.",
+  ][step];
+
+  const next = () => {
+    if (!canAdvance) {
+      setShowError(true);
+      return;
+    }
+    setShowError(false);
+    setStep((s) => s + 1);
+  };
+
+  const onFiles = async (files: FileList | null) => {
+    if (!files?.length) return;
+    setUploadErro("");
+    setUploading(true);
+    try {
+      for (const file of Array.from(files).slice(0, 6)) {
+        const { url } = await uploadQuizMedia(file);
+        setAnexos((a) => (a.includes(url) ? a : [...a, url]));
+        trackMediaUpload({ surface: "pc_build_wizard", service: "montagem-de-pc", label: file.type });
+      }
+      setShowError(false);
+    } catch (e) {
+      setUploadErro(
+        e instanceof Error ? e.message : "Não foi possível enviar o arquivo. Tente novamente ou envie pelo WhatsApp.",
+      );
+    } finally {
+      setUploading(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  };
 
   const enviar = () => {
     const proto = protocolo || buildPcProtocol();
@@ -111,12 +187,13 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
       neighborhood,
     });
     window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
-    setStep(5);
+    setStep(DONE_STEP);
   };
 
   const baixarOs = async () => {
     setOsLoading(true);
     try {
+      trackPdfDownload({ surface: "pc_build_wizard", label: "pre_os", service: "montagem-de-pc", city, neighborhood });
       await generatePcOrderPdf({
         protocolo: protocolo || buildPcProtocol(),
         uso,
@@ -126,6 +203,8 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
         cidade: city,
         bairro: neighborhood,
         aceite,
+        lgpd,
+        anexos,
       });
     } finally {
       setOsLoading(false);
@@ -135,6 +214,7 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
   const baixarPdf = async () => {
     setPdfLoading(true);
     try {
+      trackPdfDownload({ surface: "pc_build_wizard", label: "checklist", service: "montagem-de-pc", city });
       await generatePcChecklistPdf({
         cidade: city || undefined,
         uso: uso || undefined,
