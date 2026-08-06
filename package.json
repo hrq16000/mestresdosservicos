@@ -32,7 +32,8 @@
     "report:a11y": "node scripts/a11y-coverage-report.mjs",
     "postbuild": "node scripts/health-check.mjs",
     "check:city-routes": "bunx tsx scripts/validate-city-routes.ts",
-    "test:e2e:ga4": "playwright test e2e/ga4-mobile-tracking.spec.ts --project=\"Mobile Chrome\""
+    "test:e2e:ga4": "playwright test e2e/ga4-mobile-tracking.spec.ts --project=\"Mobile Chrome\"",
+    "check:pc-assembly-service": "node scripts/check-pc-assembly-service.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
