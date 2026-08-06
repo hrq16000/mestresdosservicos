@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import NetworkPeripheralsSection from "@/components/NetworkPeripheralsSection";
 
 const SITE = "https://mestredosservicos.com.br";
 const URL = `${SITE}/configuracao-wifi-curitiba`;
@@ -52,6 +53,8 @@ const faqs = [
   { q: "Instalam mesh de qual marca?", a: "Configuramos todas as principais: TP-Link Deco, Mercusys Halo, Xiaomi, Intelbras Twibi, Asus ZenWiFi e outras. Se você já comprou o kit, configuramos. Se ainda vai comprar, indicamos o mais adequado ao tamanho da residência." },
   { q: "Vocês fazem cabeamento estruturado (rede cabeada)?", a: `Sim, em ${CITY} e RMC. Fazemos passagem de cabo, crimpagem, patch panel e organização de rack para residências e escritórios. Ideal para home office, streaming 4K e câmeras IP.` },
   { q: "Configuração de Smart TV no Wi-Fi entra nesse preço?", a: `Sim, R$ 99,99 (até 30 min) para configurar Wi-Fi, contas Netflix/YouTube/Prime e reset de firmware em qualquer Smart TV (Samsung Tizen, LG webOS, Android TV, Roku).` },
+  { q: `Vocês configuram impressora em rede em ${CITY}?`, a: `Sim, quando a impressora já está funcional: instalamos o driver oficial, colocamos o equipamento na rede Wi-Fi ou cabeada, definimos IP fixo, liberamos o compartilhamento entre os computadores e destravamos a fila de impressão. Também reconfiguramos tudo depois de troca de roteador ou de provedor.` },
+  { q: "Vocês consertam a impressora nessa visita de rede?", a: "Não. Nesta página o atendimento de impressoras e periféricos se limita à configuração, comunicação e compartilhamento em rede. Defeitos mecânicos ou eletrônicos (roletes, fusor, cabeçote, placa lógica) dependem de assistência específica para o equipamento." },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
 const breadcrumb = {
@@ -111,6 +114,8 @@ const ConfiguracaoWifiCuritiba = () => (
             <p className="text-xs text-muted-foreground mt-3">Equipamentos (roteador, mesh, cabo, patch panel) orçados à parte ou fornecidos pelo cliente.</p>
           </div>
         </section>
+
+        <NetworkPeripheralsSection city={CITY} />
 
         <section className="py-16 bg-muted/50">
           <div className="container max-w-3xl">
