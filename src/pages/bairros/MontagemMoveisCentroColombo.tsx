@@ -16,7 +16,7 @@ const MontagemMoveisCentroColombo = () => {
       <Helmet>
         <title>Montagem de Móveis Centro Colombo | Montador | Mestre dos Serviços</title>
         <meta name="description" content="Montagem de móveis no Centro de Colombo. Guarda-roupas, camas, estantes. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-centro-colombo" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-centro-colombo" />
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />

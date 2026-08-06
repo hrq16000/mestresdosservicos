@@ -112,7 +112,7 @@ const NeighborhoodPageTemplate = ({
         description={`Marido de aluguel, elétrica, hidráulica, pintura, montagem e informática no ${neighborhood} em ${city}. A partir de R$ 99,99.`}
         city={city}
         neighborhood={neighborhood}
-        url={`https://mestredosservicos.com.br/bairro/${citySlug}`}
+        url={`https://www.mestredosservicos.com.br/bairro/${citySlug}`}
         service="Marido de Aluguel"
       />
       <Header />

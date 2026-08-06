@@ -15,7 +15,7 @@ import {
   buildCoverSrc,
 } from "@/data/blogArticles";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 
 // Mapeia categoria do post → páginas de serviço internas para interligar conteúdo.
 const CATEGORY_LINKS: Record<string, { to: string; label: string }[]> = {

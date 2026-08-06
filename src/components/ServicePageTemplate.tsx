@@ -132,7 +132,7 @@ const ServicePageTemplate = ({
     "serviceType": schemaData.serviceType || schemaData.serviceName,
     "provider": {
       "@type": "LocalBusiness",
-      "@id": "https://mestredosservicos.com.br/#organization",
+      "@id": "https://www.mestredosservicos.com.br/#organization",
       "name": "Mestre dos Serviços",
       "telephone": "+5541997452053",
       "address": {
@@ -194,13 +194,13 @@ const ServicePageTemplate = ({
         "@type": "ListItem",
         "position": 1,
         "name": "Início",
-        "item": "https://mestredosservicos.com.br"
+        "item": "https://www.mestredosservicos.com.br"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Serviços",
-        "item": "https://mestredosservicos.com.br/servicos"
+        "item": "https://www.mestredosservicos.com.br/servicos"
       },
       {
         "@type": "ListItem",

@@ -1,0 +1,1 @@
+import{j as i}from"./vendor-react-BgMExCV-.js";import{P as t}from"./PremiumRepairPageTemplate-CyB9e2XV.js";import"./index-Dz8iavNH.js";import"./vendor-ui-DYwJlYVr.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-DEywJIWo.js";const s=()=>i.jsx(t,{city:"Curitiba",citySlug:"curitiba",type:"iphone"});export{s as default};

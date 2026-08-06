@@ -9,7 +9,7 @@ const EletricistaColombo = () => {
       <Helmet>
         <title>Eletricista em Colombo | Serviços Elétricos | Mestre dos Serviços</title>
         <meta name="description" content="Eletricista em Colombo. Instalação elétrica, tomadas, disjuntores, luminárias. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/eletricista-colombo" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/eletricista-colombo" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Eletricista"

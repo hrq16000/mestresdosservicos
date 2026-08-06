@@ -140,7 +140,7 @@ const AcompanharOS = () => {
         <title>Acompanhar Ordem de Serviço — Mestre dos Serviços</title>
         <meta name="description" content="Consulte o status da sua Ordem de Serviço informando o protocolo e os últimos 4 dígitos do WhatsApp." />
         <meta name="robots" content="noindex,follow" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/acompanhar-os" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/acompanhar-os" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 

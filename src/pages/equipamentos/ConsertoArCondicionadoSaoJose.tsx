@@ -11,7 +11,7 @@ const ConsertoArCondicionadoSaoJose = () => {
       <Helmet>
         <title>Conserto de Ar-Condicionado São José dos Pinhais | Mestre dos Serviços</title>
         <meta name="description" content="Conserto de ar-condicionado em São José dos Pinhais. Split, janela, inverter. LG, Samsung, Electrolux. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/conserto-ar-condicionado-sao-jose-dos-pinhais" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-ar-condicionado-sao-jose-dos-pinhais" />
       </Helmet>
       <EquipmentPageTemplate
         equipment={data.name}

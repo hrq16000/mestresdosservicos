@@ -27,7 +27,7 @@ const MontagemMoveisCajuru = () => {
     "@type": "Service",
     "name": "Montagem de Móveis no Cajuru",
     "description": "Montagem e desmontagem de móveis no Cajuru, Curitiba. Guarda-roupas, camas, estantes, móveis planejados.",
-    "url": "https://mestredosservicos.com.br/montagem-moveis-cajuru-curitiba",
+    "url": "https://www.mestredosservicos.com.br/montagem-moveis-cajuru-curitiba",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -44,7 +44,7 @@ const MontagemMoveisCajuru = () => {
       <Helmet>
         <title>Montagem de Móveis Cajuru Curitiba | Montador Profissional | Mestre dos Serviços</title>
         <meta name="description" content="Montagem de móveis no Cajuru, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-cajuru-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-cajuru-curitiba" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

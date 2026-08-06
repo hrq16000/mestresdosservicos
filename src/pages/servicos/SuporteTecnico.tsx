@@ -30,7 +30,7 @@ const SuporteTecnico = () => {
     "@type": "Service",
     "name": "Suporte Técnico em Informática",
     "description": "Suporte técnico remoto e presencial em Curitiba. Resolução de problemas de computador, internet, vírus.",
-    "url": "https://mestredosservicos.com.br/suporte-tecnico",
+    "url": "https://www.mestredosservicos.com.br/suporte-tecnico",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -48,7 +48,7 @@ const SuporteTecnico = () => {
       <Helmet>
         <title>Suporte Técnico em Informática Curitiba | Remoto e Presencial | Mestre dos Serviços</title>
         <meta name="description" content="Suporte técnico em informática em Curitiba. Atendimento remoto e presencial. Resolução de problemas de PC, internet, vírus. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/suporte-tecnico" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/suporte-tecnico" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">

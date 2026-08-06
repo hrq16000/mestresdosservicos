@@ -107,19 +107,19 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
         "@type": "ListItem",
         "position": 1,
         "name": "Início",
-        "item": "https://mestredosservicos.com.br"
+        "item": "https://www.mestredosservicos.com.br"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Assistência Premium",
-        "item": "https://mestredosservicos.com.br/assistencia-premium"
+        "item": "https://www.mestredosservicos.com.br/assistencia-premium"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": `${config.title} ${city}`,
-        "item": `https://mestredosservicos.com.br/${type}-${citySlug}`
+        "item": `https://www.mestredosservicos.com.br/${type}-${citySlug}`
       }
     ]
   };
@@ -129,7 +129,7 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
       <Helmet>
         <title>{config.title} {city} | Reparo Especializado | Mestre dos Serviços</title>
         <meta name="description" content={`${config.title} em ${city}. ${config.description} Orçamento grátis. WhatsApp: (41) 99745-2053`} />
-        <link rel="canonical" href={`https://mestredosservicos.com.br/${type}-${citySlug}`} />
+        <link rel="canonical" href={`https://www.mestredosservicos.com.br/${type}-${citySlug}`} />
         <meta name="keywords" content={`${config.keywords}, ${city.toLowerCase()}`} />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>

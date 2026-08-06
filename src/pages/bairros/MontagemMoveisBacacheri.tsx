@@ -27,7 +27,7 @@ const MontagemMoveisBacacheri = () => {
     "@type": "Service",
     "name": "Montagem de Móveis no Bacacheri",
     "description": "Montagem e desmontagem de móveis no Bacacheri, Curitiba. Guarda-roupas, camas, estantes, móveis planejados.",
-    "url": "https://mestredosservicos.com.br/montagem-moveis-bacacheri-curitiba",
+    "url": "https://www.mestredosservicos.com.br/montagem-moveis-bacacheri-curitiba",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -44,7 +44,7 @@ const MontagemMoveisBacacheri = () => {
       <Helmet>
         <title>Montagem de Móveis Bacacheri Curitiba | Montador Profissional | Mestre dos Serviços</title>
         <meta name="description" content="Montagem de móveis no Bacacheri, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-bacacheri-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-bacacheri-curitiba" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

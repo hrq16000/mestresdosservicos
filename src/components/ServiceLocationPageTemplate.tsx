@@ -102,13 +102,13 @@ const ServiceLocationPageTemplate = ({
 
   const faqSchema = buildFaqPageSchema(faqs);
 
-  const pageUrl = `https://mestredosservicos.com.br/${serviceSlug}-${citySlug}`;
+  const pageUrl = `https://www.mestredosservicos.com.br/${serviceSlug}-${citySlug}`;
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
-      { "@type": "ListItem", position: 2, name: service, item: `https://mestredosservicos.com.br/${serviceSlug}` },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: service, item: `https://www.mestredosservicos.com.br/${serviceSlug}` },
       { "@type": "ListItem", position: 3, name: city, item: pageUrl },
     ],
   };
@@ -123,7 +123,7 @@ const ServiceLocationPageTemplate = ({
         "@type": "Service",
         serviceType: service,
         areaServed: { "@type": "City", name: city },
-        provider: { "@type": "LocalBusiness", name: "Mestre dos Serviços", url: "https://mestredosservicos.com.br" },
+        provider: { "@type": "LocalBusiness", name: "Mestre dos Serviços", url: "https://www.mestredosservicos.com.br" },
         url: pageUrl,
         aggregateRating: {
           "@type": "AggregateRating",
@@ -157,7 +157,7 @@ const ServiceLocationPageTemplate = ({
         name={`${service} em ${city} | Mestre dos Serviços`}
         description={description}
         city={city}
-        url={`https://mestredosservicos.com.br/${serviceSlug}-${citySlug}`}
+        url={`https://www.mestredosservicos.com.br/${serviceSlug}-${citySlug}`}
         service={service}
         niche={niche}
       />

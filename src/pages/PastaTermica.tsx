@@ -13,7 +13,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/pasta-termica`;
 const COVER = `${SITE}/blog/pasta-termica-aplicacao.jpg`;
 

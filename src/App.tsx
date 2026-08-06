@@ -8,6 +8,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
 import GlobalLocationPrompt from "./components/GlobalLocationPrompt";
 import GlobalCtaTracking from "./components/GlobalCtaTracking";
+import CanonicalManager from "./components/CanonicalManager";
 import ErrorBoundary from "./components/ErrorBoundary";
 import RouteLoader from "./components/RouteLoader";
 import InstantNavBridge from "./components/InstantNavBridge";
@@ -130,6 +131,7 @@ const SobreCFTV = lazy(() => import("./pages/sobre/SobreCFTV"));
 const FormatacaoComputador = lazy(() => import("./pages/servicos/FormatacaoComputador"));
 const ManutencaoNotebook = lazy(() => import("./pages/servicos/ManutencaoNotebook"));
 const ProblemaComputadorLento = lazy(() => import("./pages/problemas/ComputadorLento"));
+const ProblemaNotebookNaoLiga = lazy(() => import("./pages/problemas/NotebookNaoLiga"));
 const SuporteTecnico = lazy(() => import("./pages/servicos/SuporteTecnico"));
 const RedeWifi = lazy(() => import("./pages/servicos/RedeWifi"));
 const AssistenciaTecnicaEmpresas = lazy(() => import("./pages/servicos/AssistenciaTecnicaEmpresas"));
@@ -399,6 +401,7 @@ const App = () => (
           <GlobalWhatsAppQuizInterceptor />
           <GlobalLocationPrompt />
           <GlobalCtaTracking />
+          <CanonicalManager />
           <CookieConsent />
           <Suspense fallback={<RouteLoader />}>
             <Routes>
@@ -458,6 +461,7 @@ const App = () => (
             <Route path="/formatacao-computador" element={<FormatacaoComputador />} />
             <Route path="/manutencao-notebook" element={<ManutencaoNotebook />} />
             <Route path="/problemas/computador-lento" element={<ProblemaComputadorLento />} />
+            <Route path="/problemas/notebook-nao-liga" element={<ProblemaNotebookNaoLiga />} />
             <Route path="/suporte-tecnico" element={<SuporteTecnico />} />
             <Route path="/rede-wifi" element={<RedeWifi />} />
             <Route path="/servicos/redes-e-wifi" element={<Navigate to="/rede-wifi" replace />} />

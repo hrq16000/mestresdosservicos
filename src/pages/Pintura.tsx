@@ -36,7 +36,7 @@ const Pintura = () => {
         name="Mestre dos Serviços — Pintura"
         description="Pintura residencial, comercial e predial em Curitiba e RM. Pintura lisa a partir de R$ 19,99/m² por demão. Tintas Suvinil, Coral e Sherwin-Williams."
         city="Curitiba"
-        url="https://mestredosservicos.com.br/pintura"
+        url="https://www.mestredosservicos.com.br/pintura"
         service="Pintura Residencial e Comercial"
       />
       <Helmet>
@@ -70,7 +70,7 @@ const Pintura = () => {
         schemaData={{
           serviceName: "Pintura Residencial e Comercial",
           serviceDescription: "Serviços de pintura residencial e comercial em Curitiba e região. Acabamento de alto padrão.",
-          serviceUrl: "https://mestredosservicos.com.br/pintura",
+          serviceUrl: "https://www.mestredosservicos.com.br/pintura",
           serviceType: "HousePainter"
         }}
       />

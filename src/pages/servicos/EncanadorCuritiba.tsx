@@ -12,7 +12,7 @@ const EncanadorCuritiba = () => {
       <Helmet>
         <title>Encanador em Curitiba 24h | Vazamento, Desentupimento, Geofone | Mestre dos Serviços</title>
         <meta name="description" content="Encanador em Curitiba com geofone para detecção de vazamento, desentupimento, instalação de aquecedor. Emergência em até 90 min. A partir de R$ 99,99." />
-        <link rel="canonical" href="https://mestredosservicos.com.br/encanador-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/encanador-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Encanador"

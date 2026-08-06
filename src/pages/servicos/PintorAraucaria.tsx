@@ -9,7 +9,7 @@ const PintorAraucaria = () => {
       <Helmet>
         <title>Pintor em Araucária | Serviços de Pintura | Mestre dos Serviços</title>
         <meta name="description" content="Pintor em Araucária. Pintura residencial e comercial, acabamento de alto padrão, textura. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/pintor-araucaria" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/pintor-araucaria" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Pintor"

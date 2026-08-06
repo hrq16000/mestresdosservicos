@@ -44,7 +44,7 @@ const LimpezaVirus = () => {
     "@type": "Service",
     "name": "Limpeza de Vírus",
     "description": "Serviço profissional de remoção de vírus e malware em Curitiba. Proteção completa para seu computador.",
-    "url": "https://mestredosservicos.com.br/limpeza-virus",
+    "url": "https://www.mestredosservicos.com.br/limpeza-virus",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -66,7 +66,7 @@ const LimpezaVirus = () => {
           name="description"
           content="Remoção profissional de vírus e malware em Curitiba. Limpeza completa, instalação de antivírus, proteção em tempo real. A partir de R$ 99,99. WhatsApp: (41) 99745-2053"
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/limpeza-virus" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/limpeza-virus" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 

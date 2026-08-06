@@ -6,7 +6,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/troca-tela-tv-curitiba`;
 const CITY = "Curitiba";
 

@@ -88,7 +88,7 @@ const MontagemMoveis = () => {
     "@type": "Service",
     "name": "Montagem e Desmontagem de Móveis",
     "description": "Serviço profissional de montagem e desmontagem de móveis em Curitiba e região. Guarda-roupas, camas, estantes, mesas, móveis planejados.",
-    "url": "https://mestredosservicos.com.br/montagem-moveis",
+    "url": "https://www.mestredosservicos.com.br/montagem-moveis",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -138,10 +138,10 @@ const MontagemMoveis = () => {
           name="description"
           content="Montagem e desmontagem de móveis em Curitiba e região. Guarda-roupas, camas, estantes, mesas. Montador profissional. Móveis de todas as lojas. WhatsApp: (41) 99745-2053"
         />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis" />
         <meta property="og:title" content="Montagem de Móveis Curitiba | Montador Profissional" />
         <meta property="og:description" content="Montagem e desmontagem de móveis em Curitiba. Guarda-roupas, camas, estantes, móveis planejados. Orçamento grátis!" />
-        <meta property="og:url" content="https://mestredosservicos.com.br/montagem-moveis" />
+        <meta property="og:url" content="https://www.mestredosservicos.com.br/montagem-moveis" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

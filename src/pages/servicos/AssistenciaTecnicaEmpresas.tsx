@@ -5,8 +5,10 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import TrustStrip from "@/components/TrustStrip";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/assistencia-tecnica-empresas-curitiba`;
 
 const trilhas = [
@@ -242,6 +244,16 @@ const serviceSchema = {
   offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL", description: "Diagnóstico padrão de até 30 minutos" },
 };
 
+const TOC = [
+  { id: "contextos-operacionais", label: "Contextos que precisam de suporte" },
+  { id: "contextos-atendidos", label: "Contextos atendidos" },
+  { id: "antes-de-solicitar", label: "O que registrar antes" },
+  { id: "modelos", label: "Avulso ou recorrente" },
+  { id: "limites", label: "Limites por contexto" },
+  { id: "terceiros", label: "Credenciais e terceiros" },
+  { id: "faq", label: "Perguntas frequentes" },
+];
+
 const AssistenciaTecnicaEmpresas = () => (
   <>
     <Helmet>
@@ -283,11 +295,18 @@ const AssistenciaTecnicaEmpresas = () => (
                 Diagnóstico padrão de <strong>R$ 99,99</strong> (até 30 min) e valor mínimo de serviço de <strong>R$ 300,00</strong>.
               </p>
               <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" defaultService="Suporte técnico empresarial" defaultCity="Curitiba" />
+              <TrustStrip tone="onDark" className="mt-8 text-left" />
             </div>
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-6 bg-background">
+          <div className="container max-w-5xl">
+            <PageTableOfContents items={TOC} />
+          </div>
+        </section>
+
+        <section id="contextos-operacionais" className="scroll-mt-24 py-14 bg-background">
           <div className="container max-w-5xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
               Contextos empresariais que podem precisar de suporte
@@ -311,7 +330,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/50">
+        <section id="contextos-atendidos" className="scroll-mt-24 py-14 bg-muted/50">
           <div className="container max-w-5xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">Contextos atendidos</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -322,7 +341,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section id="antes-de-solicitar" className="scroll-mt-24 py-14 bg-background">
           <div className="container max-w-5xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3 flex items-center gap-2">
               <ListChecks className="h-6 w-6 text-primary" /> O que registrar antes de solicitar suporte
@@ -352,7 +371,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/50">
+        <section id="modelos" className="scroll-mt-24 py-14 bg-muted/50">
           <div className="container max-w-5xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 flex items-center gap-2">
               <Repeat className="h-6 w-6 text-primary" /> Avulso ou recorrente
@@ -373,7 +392,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section id="limites" className="scroll-mt-24 py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
               <ShieldAlert className="h-6 w-6 text-primary" /> Limites por contexto
@@ -385,10 +404,13 @@ const AssistenciaTecnicaEmpresas = () => (
                 ))}
               </ul>
             </div>
+            <div className="mt-8 flex justify-center">
+              <WhatsAppCTAButton placement="mid" size="xl" defaultService="Suporte técnico empresarial" defaultCity="Curitiba" />
+            </div>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/50">
+        <section id="terceiros" className="scroll-mt-24 py-14 bg-muted/50">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
               <ClipboardCheck className="h-6 w-6 text-primary" /> Sistemas, credenciais e acessos de terceiros
@@ -420,7 +442,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section id="faq" className="scroll-mt-24 py-14 bg-background">
           <div className="container max-w-3xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">Perguntas frequentes</h2>
             <div className="space-y-4">

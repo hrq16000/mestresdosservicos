@@ -14,7 +14,7 @@ import { getBairrosVizinhos, getRegiao, REGIAO_LABEL } from "@/data/bairroVizinh
 import { trackClick } from "@/lib/track";
 import { warmRoute } from "@/lib/warmRoute";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 
 const SERVICO_CONTEUDO: Record<string, { intro: string; itens: string[]; faq: { q: string; a: string }[] }> = {
   eletricista: {

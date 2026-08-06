@@ -180,6 +180,15 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     schemas: [localBusiness],
   },
   {
+    path: "/problemas/notebook-nao-liga",
+    title: "Notebook não liga: sinais e causas possíveis | Mestre dos Serviços",
+    description:
+      "Notebook não liga ou a tela fica preta? Veja sinais, causas de energia, bateria, tela e placa e quando pedir suporte técnico em Curitiba e região.",
+    keywords:
+      "notebook nao liga, notebook tela preta, conserto notebook curitiba, assistencia notebook curitiba",
+    ogType: "website",
+  },
+  {
     path: "/problemas/computador-lento",
     title: "Computador lento: sinais e causas possíveis | Mestre dos Serviços",
     description:

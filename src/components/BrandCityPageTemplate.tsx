@@ -30,7 +30,7 @@ const BrandCityPageTemplate = ({
   faqs = [],
 }: BrandCityPageProps) => {
   const slug = `${brand.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${citySlug}`;
-  const url = `https://mestredosservicos.com.br/marca/${slug}`;
+  const url = `https://www.mestredosservicos.com.br/marca/${slug}`;
   const title = `${brand} em ${city} | Assistência ${niceNiche} — Mestre dos Serviços`;
   const description = `Atendimento ${brand} em ${city}: instalação, configuração e reparo de ${niceNiche.toLowerCase()}. Orçamento via WhatsApp a partir de R$ 99,99.`;
 

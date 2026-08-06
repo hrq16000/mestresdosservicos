@@ -10,7 +10,7 @@ const ConsertoFerramentas = () => {
       <Helmet>
         <title>Conserto de Ferramentas Elétricas Curitiba | Mestre dos Serviços</title>
         <meta name="description" content="Conserto de ferramentas elétricas em Curitiba. Furadeira, serra, lixadeira, parafusadeira. Bosch, Makita, DeWalt. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/conserto-ferramentas" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-ferramentas" />
       </Helmet>
       <EquipmentPageTemplate
         equipment={data.name}

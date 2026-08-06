@@ -36,7 +36,7 @@ const MontagemMoveisCuritiba = () => {
       <Helmet>
         <title>Montagem de Móveis Curitiba | Montador Profissional | Mestre dos Serviços</title>
         <meta name="description" content="Montagem e desmontagem de móveis em Curitiba. Guarda-roupas, camas, estantes, mesas. Atendemos todos os bairros. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Montagem de Móveis"

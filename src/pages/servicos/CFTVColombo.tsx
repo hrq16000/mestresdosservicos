@@ -9,7 +9,7 @@ const CFTVColombo = () => {
       <Helmet>
         <title>Instalação de Câmeras e CFTV em Colombo | Mestre dos Serviços</title>
         <meta name="description" content="Instalação de câmeras e CFTV em Colombo. Câmeras de segurança, DVR, alarmes, cerca elétrica. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/cftv-colombo" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/cftv-colombo" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="CFTV e Segurança"

@@ -52,7 +52,7 @@ const ConstructionPageTemplate = ({
     basePath: "/construcao",
     related: constructionCategories.map((c) => ({ slug: c.slug, serviceName: c.serviceName, heroImage: c.heroImage })),
   };
-  const url = `https://mestredosservicos.com.br${slug}`;
+  const url = `https://www.mestredosservicos.com.br${slug}`;
   // Canonical: per-bairro pages canonical to themselves; without bairro canonical to category.
   // (Each variation has unique H1, FAQs, area; this is a Google-recommended pattern.)
   const canonicalUrl = url;
@@ -174,7 +174,7 @@ const ConstructionPageTemplate = ({
     publisher: {
       "@type": "Organization",
       name: "Mestre dos Serviços",
-      logo: { "@type": "ImageObject", url: "https://mestredosservicos.com.br/logo.png" }
+      logo: { "@type": "ImageObject", url: "https://www.mestredosservicos.com.br/logo.png" }
     },
     description: metaDescription,
     mainEntityOfPage: url,
@@ -231,8 +231,8 @@ const ConstructionPageTemplate = ({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br" },
-      { "@type": "ListItem", position: 2, name: hubCfg.name, item: `https://mestredosservicos.com.br${hubCfg.basePath}` },
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br" },
+      { "@type": "ListItem", position: 2, name: hubCfg.name, item: `https://www.mestredosservicos.com.br${hubCfg.basePath}` },
       { "@type": "ListItem", position: 3, name: serviceName, item: url },
       ...(bairro && cidade
         ? [{ "@type": "ListItem", position: 4, name: `${bairro} - ${cidade}`, item: url }]

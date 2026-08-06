@@ -65,7 +65,7 @@ const ManutencaoNotebook = () => {
     "@type": "Service",
     "name": "Manutenção de Notebook",
     "description": "Serviço de manutenção e conserto de notebook em Curitiba. Troca de tela, teclado, bateria, upgrade de SSD e RAM.",
-    "url": "https://mestredosservicos.com.br/manutencao-notebook",
+    "url": "https://www.mestredosservicos.com.br/manutencao-notebook",
     "provider": {
       "@type": "LocalBusiness",
       "name": "Mestre dos Serviços",
@@ -89,7 +89,7 @@ const ManutencaoNotebook = () => {
       <Helmet>
         <title>Manutenção de Notebook Curitiba | Conserto e Upgrade | Mestre dos Serviços</title>
         <meta name="description" content="Manutenção de notebook em Curitiba. Troca de tela, teclado, bateria, upgrade SSD e RAM. Dell, HP, Lenovo, Asus. Atendimento em domicílio. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/manutencao-notebook" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/manutencao-notebook" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">
@@ -200,6 +200,13 @@ const ManutencaoNotebook = () => {
                   <p className="mt-4 text-sm text-muted-foreground">
                     Notebook ou computador lento?{" "}
                     <a href="/problemas/computador-lento" className="underline text-secondary">
+                      Veja sinais e causas possíveis
+                    </a>
+                    .
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    Notebook não liga ou a tela fica preta?{" "}
+                    <a href="/problemas/notebook-nao-liga" className="underline text-secondary">
                       Veja sinais e causas possíveis
                     </a>
                     .

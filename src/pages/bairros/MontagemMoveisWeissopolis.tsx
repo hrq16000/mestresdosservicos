@@ -16,7 +16,7 @@ const MontagemMoveisWeissopolis = () => {
       <Helmet>
         <title>Montagem de Móveis Weissópolis Pinhais | Montador | Mestre dos Serviços</title>
         <meta name="description" content="Montagem de móveis no Weissópolis, Pinhais. Guarda-roupas, camas, estantes. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-weissopolis-pinhais" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-weissopolis-pinhais" />
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />

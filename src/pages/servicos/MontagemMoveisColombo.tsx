@@ -28,7 +28,7 @@ const MontagemMoveisColombo = () => {
       <Helmet>
         <title>Montagem de Móveis Colombo | Montador Profissional | Mestre dos Serviços</title>
         <meta name="description" content="Montagem e desmontagem de móveis em Colombo. Guarda-roupas, camas, estantes, mesas. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-colombo" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-colombo" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Montagem de Móveis"

@@ -76,7 +76,7 @@ const SobreMaridoAluguel = () => {
       brands={brands}
       metaTitle="Sobre Marido de Aluguel Curitiba | Mestre dos Serviços"
       metaDescription="Conheça nosso serviço de marido de aluguel em Curitiba. Montagem de móveis, instalações, pequenos reparos. Rápido e prático. WhatsApp: (41) 99745-2053"
-      canonicalUrl="https://mestredosservicos.com.br/sobre-marido-de-aluguel"
+      canonicalUrl="https://www.mestredosservicos.com.br/sobre-marido-de-aluguel"
       serviceName="Marido de Aluguel"
     />
   );

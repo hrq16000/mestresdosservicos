@@ -76,7 +76,7 @@ const SobreCFTV = () => {
       brands={brands}
       metaTitle="Sobre CFTV e Segurança Eletrônica Curitiba | Mestre dos Serviços"
       metaDescription="Conheça nossos serviços de CFTV em Curitiba. Câmeras de segurança, alarmes, cerca elétrica. Acesso remoto pelo celular. WhatsApp: (41) 99745-2053"
-      canonicalUrl="https://mestredosservicos.com.br/sobre-cftv"
+      canonicalUrl="https://www.mestredosservicos.com.br/sobre-cftv"
       serviceName="CFTV"
     />
   );

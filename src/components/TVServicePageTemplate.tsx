@@ -8,7 +8,7 @@ import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import NetworkPeripheralsSection from "@/components/NetworkPeripheralsSection";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 
 export interface TVPriceRow {
   item: string;

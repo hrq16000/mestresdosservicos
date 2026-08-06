@@ -9,7 +9,7 @@ const CFTVCuritiba = () => {
       <Helmet>
         <title>Instalação de Câmeras e CFTV em Curitiba | Mestre dos Serviços</title>
         <meta name="description" content="Instalação de câmeras e CFTV em Curitiba. Câmeras de segurança, DVR, alarmes, cerca elétrica. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/cftv-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/cftv-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="CFTV e Segurança"

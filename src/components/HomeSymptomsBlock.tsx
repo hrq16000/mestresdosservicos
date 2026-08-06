@@ -4,7 +4,7 @@ import { ArrowRight, Stethoscope } from "lucide-react";
 /** Sintomas apontando somente para rotas existentes e canônicas. */
 const SYMPTOMS: { label: string; to: string }[] = [
   { label: "Computador lento ou travando", to: "/problemas/computador-lento" },
-  { label: "Notebook não liga", to: "/manutencao-notebook" },
+  { label: "Notebook não liga", to: "/problemas/notebook-nao-liga" },
   { label: "Equipamento aquecendo", to: "/manutencao-notebook" },
   { label: "Arquivos não aparecem", to: "/recuperacao-dados" },
   { label: "Internet ou Wi-Fi instável", to: "/rede-wifi" },

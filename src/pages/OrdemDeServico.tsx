@@ -13,7 +13,7 @@ const OrdemDeServico = () => (
         name="description"
         content="Registre sua Ordem de Serviço formal: dados, mídia obrigatória, ciência de valores (R$ 99,99 / R$ 299,99 após 24h) e aceite dos termos."
       />
-      <link rel="canonical" href="https://mestredosservicos.com.br/ordem-de-servico" />
+      <link rel="canonical" href="https://www.mestredosservicos.com.br/ordem-de-servico" />
       <meta name="robots" content="noindex,follow" />
     </Helmet>
 

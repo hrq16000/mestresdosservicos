@@ -15,7 +15,7 @@ import { PRERENDER_ROUTES } from "@/seo/routesManifest";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
 const GSC = `https://search.google.com/search-console?resource_id=sc-domain%3Amestredosservicos.com.br`;
 
 const SITEMAPS = [

@@ -204,7 +204,7 @@ const CadastroPrestador = () => {
           content="Cadastre-se como prestador parceiro do Mestre dos Serviços. Quiz rápido, sem mensalidade. Após o envio, libere o acesso à comunidade."
         />
         <meta name="robots" content="noindex,nofollow" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/cadastro-prestador" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/cadastro-prestador" />
       </Helmet>
 
       <section className="container py-10 md:py-16 max-w-2xl">

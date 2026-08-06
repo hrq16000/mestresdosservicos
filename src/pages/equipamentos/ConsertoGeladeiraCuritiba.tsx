@@ -11,7 +11,7 @@ const ConsertoGeladeiraCuritiba = () => {
       <Helmet>
         <title>Conserto de Geladeira Curitiba | Assistência Técnica | Mestre dos Serviços</title>
         <meta name="description" content="Conserto de geladeira em Curitiba. Brastemp, Consul, Electrolux, Samsung, LG. Atendemos todos os bairros. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/conserto-geladeira-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-geladeira-curitiba" />
       </Helmet>
       <EquipmentPageTemplate
         equipment={data.name}

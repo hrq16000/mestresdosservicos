@@ -62,7 +62,7 @@ const FAQInformatica = () => {
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Informática Curitiba | Perguntas e Respostas | Mestre dos Serviços"
       metaDescription="Perguntas frequentes sobre serviços de informática em Curitiba. Formatação, manutenção de PC e notebook, upgrades, redes Wi-Fi. Tire suas dúvidas!"
-      canonicalUrl="https://mestredosservicos.com.br/faq-informatica"
+      canonicalUrl="https://www.mestredosservicos.com.br/faq-informatica"
       serviceName="Informática"
     />
   );

@@ -9,7 +9,7 @@ const InformaticaPinhais = () => {
       <Helmet>
         <title>Assistência Técnica Informática Pinhais | Mestre dos Serviços</title>
         <meta name="description" content="Assistência técnica em informática em Pinhais. Formatação, upgrades, redes Wi-Fi, suporte técnico. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/informatica-pinhais" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/informatica-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate
         service="Assistência Técnica em Informática"

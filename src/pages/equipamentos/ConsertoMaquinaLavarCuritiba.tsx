@@ -11,7 +11,7 @@ const ConsertoMaquinaLavarCuritiba = () => {
       <Helmet>
         <title>Conserto de Máquina de Lavar Curitiba | Mestre dos Serviços</title>
         <meta name="description" content="Conserto de máquina de lavar em Curitiba. Brastemp, Consul, Electrolux, Samsung, LG. Todos os bairros. Orçamento grátis. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/conserto-maquina-de-lavar-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-maquina-de-lavar-curitiba" />
       </Helmet>
       <EquipmentPageTemplate
         equipment={data.name}

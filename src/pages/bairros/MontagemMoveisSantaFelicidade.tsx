@@ -16,7 +16,7 @@ const MontagemMoveisSantaFelicidade = () => {
       <Helmet>
         <title>Montagem de Móveis Santa Felicidade Curitiba | Montador | Mestre dos Serviços</title>
         <meta name="description" content="Montagem de móveis em Santa Felicidade, Curitiba. Guarda-roupas, camas, estantes. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://mestredosservicos.com.br/montagem-moveis-santa-felicidade-curitiba" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-santa-felicidade-curitiba" />
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />

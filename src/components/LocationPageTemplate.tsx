@@ -166,7 +166,7 @@ const LocationPageTemplate = ({
         name={`Mestre dos Serviços em ${city}`}
         description={`Serviços de elétrica, hidráulica, pintura, marido de aluguel, informática, CFTV, alarmes e interfonia em ${city} e região metropolitana de Curitiba.`}
         city={city}
-        url={`https://mestredosservicos.com.br/${citySlug}`}
+        url={`https://www.mestredosservicos.com.br/${citySlug}`}
         niches={allNiches}
       />
       <Header />
