@@ -981,8 +981,11 @@ export type Database = {
           is_featured: boolean
           is_published: boolean
           photo_url: string | null
+          protocol: string | null
+          publish_authorized: boolean
           rating: number
           servico: string
+          source: string | null
           testimonial_text: string
           updated_at: string
         }
@@ -999,8 +1002,11 @@ export type Database = {
           is_featured?: boolean
           is_published?: boolean
           photo_url?: string | null
+          protocol?: string | null
+          publish_authorized?: boolean
           rating: number
           servico: string
+          source?: string | null
           testimonial_text: string
           updated_at?: string
         }
@@ -1017,8 +1023,11 @@ export type Database = {
           is_featured?: boolean
           is_published?: boolean
           photo_url?: string | null
+          protocol?: string | null
+          publish_authorized?: boolean
           rating?: number
           servico?: string
+          source?: string | null
           testimonial_text?: string
           updated_at?: string
         }

@@ -11,6 +11,9 @@ import { submitServiceOrder } from "@/lib/serviceOrder";
 import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 import { supabase } from "@/integrations/supabase/client";
 import { uploadQuizMedia } from "@/lib/quizUpload";
+import CtaQrCode from "@/components/CtaQrCode";
+import { buildReviewUrl, buildReviewWhatsAppText } from "@/lib/reviewLink";
+import { trackReviewRequest } from "@/lib/track";
 
 const PHONE = "5541997452053";
 
@@ -150,6 +153,11 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
         `Olá! Confirmo a Ordem de Serviço *${protocol}*. Cliente: ${name}. Segue descrição e mídias em anexo.`,
       )}`
     : `https://wa.me/${PHONE}`;
+
+  const reviewUrl = buildReviewUrl({ protocol: protocol || undefined, nome: name, source: "os_confirmacao" });
+  const reviewWaLink = `https://wa.me/${PHONE}?text=${encodeURIComponent(
+    buildReviewWhatsAppText({ protocol: protocol || undefined, nome: name, source: "os_confirmacao" }),
+  )}`;
 
   return (
     <div className="space-y-5">
@@ -385,6 +393,27 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
               <MessageCircle className="h-4 w-4 mr-2" /> Continuar no WhatsApp
             </a>
           </Button>
+
+          <div className="mx-auto max-w-md rounded-lg border border-border bg-muted/40 p-4 text-left space-y-3">
+            <p className="text-sm font-semibold text-foreground">Depois do atendimento: avaliação em estrelas</p>
+            <p className="text-xs text-muted-foreground">
+              Ao finalizar o serviço, enviamos este link pelo WhatsApp para você dar a nota e decidir se autoriza a
+              publicação do depoimento no site. Ele já vem com o protocolo <strong>{protocol}</strong>.
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                asChild
+                variant="outline"
+                className="min-h-11 flex-1"
+                onClick={() => trackReviewRequest({ label: protocol, surface: "os_confirmacao" })}
+              >
+                <a href={reviewWaLink} target="_blank" rel="noopener">
+                  <MessageCircle className="h-4 w-4 mr-2" /> Enviar link de avaliação
+                </a>
+              </Button>
+              <CtaQrCode value={reviewUrl} kind="avaliacao" label="QR code da avaliação" surface="os_confirmacao" />
+            </div>
+          </div>
         </div>
       )}
     </div>

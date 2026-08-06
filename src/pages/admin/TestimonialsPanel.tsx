@@ -29,6 +29,9 @@ interface T {
   is_blocked: boolean;
   display_order: number;
   created_at: string;
+  protocol?: string | null;
+  publish_authorized?: boolean | null;
+  source?: string | null;
 }
 
 const empty: Omit<T, "id" | "created_at"> = {
@@ -362,6 +365,20 @@ const TestimonialsPanel = () => {
                     <strong>{t.author_name}</strong>
                     <span className="text-xs text-muted-foreground">{t.servico}</span>
                     <span className="text-xs text-muted-foreground">• {t.cidade || "—"} / {t.bairro || "—"}</span>
+                    {t.protocol && (
+                      <span className="text-xs rounded bg-muted px-1.5 py-0.5 font-mono">{t.protocol}</span>
+                    )}
+                    {t.source === "avaliacao_pos_atendimento" && (
+                      <span
+                        className={`text-xs rounded px-1.5 py-0.5 ${
+                          t.publish_authorized
+                            ? "bg-primary/10 text-primary"
+                            : "bg-destructive/10 text-destructive"
+                        }`}
+                      >
+                        {t.publish_authorized ? "Publicação autorizada" : "Sem autorização de publicação"}
+                      </span>
+                    )}
                     <span className="inline-flex items-center text-xs">
                       {[...Array(t.rating)].map((_, i) => <Star key={i} className="h-3 w-3 fill-secondary text-secondary" />)}
                     </span>
