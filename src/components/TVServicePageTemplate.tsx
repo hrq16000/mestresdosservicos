@@ -49,6 +49,8 @@ export interface TVServicePageProps {
   aggregate?: { rating: string; count: string };
   finalCtaTitle?: string;
   finalCtaSubtitle?: string;
+  /** Renderiza o bloco de impressoras/periféricos tratados como dispositivos de rede. */
+  showNetworkPeripherals?: boolean;
 }
 
 function buildSchemas(props: TVServicePageProps) {
