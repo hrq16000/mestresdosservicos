@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useSearchParams } from "react-router-dom";
 import { Star, Loader2, CheckCircle2, MessageCircle } from "lucide-react";
@@ -13,8 +13,11 @@ import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { trackReviewOpen, trackReviewSubmit } from "@/lib/track";
+import { validateAttempt, markRateLimit, honeypotStyle } from "@/lib/antiSpam";
 
 const PHONE = "5541997452053";
+/** Guarda local para evitar reenvio duplicado da mesma OS. */
+const sentKey = (p: string) => `avaliacao_enviada_${p || "sem_os"}`;
 
 /**
  * Página pública de avaliação pós-atendimento (link enviado pelo WhatsApp / QR code).
@@ -38,8 +41,14 @@ const Avaliar = () => {
   const [enviando, setEnviando] = useState(false);
   const [enviado, setEnviado] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [duplicado, setDuplicado] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const mountedAt = useRef(Date.now());
 
   useEffect(() => {
+    try {
+      if (localStorage.getItem(sentKey(protocol))) setDuplicado(true);
+    } catch {}
     trackReviewOpen({
       label: protocol || "sem_protocolo",
       service: servicoParam || undefined,
@@ -64,6 +73,25 @@ const Avaliar = () => {
       toast.error(erros[0]);
       return;
     }
+    if (duplicado) {
+      toast.error("Já recebemos uma avaliação para esta Ordem de Serviço.");
+      return;
+    }
+    const guard = validateAttempt({
+      honeypot,
+      mountedAt: mountedAt.current,
+      scope: `avaliar_${protocol || "geral"}`,
+      minElapsedMs: 2500,
+      intervalMs: 60_000,
+    });
+    if (!guard.ok) {
+      toast.error(
+        guard.reason === "rate_limited"
+          ? "Aguarde alguns instantes antes de enviar novamente."
+          : "Não conseguimos validar o envio. Revise os campos e tente de novo.",
+      );
+      return;
+    }
     setEnviando(true);
     try {
       const { error } = await supabase.from("testimonials").insert({
@@ -82,6 +110,10 @@ const Avaliar = () => {
         is_featured: false,
       } as never);
       if (error) throw error;
+      markRateLimit(`avaliar_${protocol || "geral"}`);
+      try {
+        localStorage.setItem(sentKey(protocol), new Date().toISOString());
+      } catch {}
       trackReviewSubmit({
         label: `${rating}_estrelas`,
         value: rating,
