@@ -337,6 +337,55 @@ const MontagemDePc = () => (
 
         <section className="py-14 bg-background">
           <div className="container max-w-4xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">Workstation e estações de trabalho pesadas</h2>
+            <p className="text-muted-foreground mb-6">
+              Montamos também máquinas para uso profissional intenso — edição de vídeo, CAD, modelagem 3D, renderização,
+              contabilidade com múltiplos sistemas abertos e desenvolvimento. O trabalho é o mesmo do PC Gamer: montagem,
+              compatibilidade, refrigeração, BIOS/UEFI, drivers oficiais e testes finais. <strong>Não prometemos desempenho
+              em software específico</strong> — indicamos peças conforme o requisito publicado pelo fabricante do programa.
+            </p>
+            <div className="grid md:grid-cols-2 gap-5">
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">Checklist de requisitos (antes do orçamento)</h3>
+                <ul className="space-y-1.5 text-sm text-muted-foreground">
+                  <li>• Quais programas serão usados e a versão de cada um</li>
+                  <li>• Requisito oficial publicado pelo fabricante do software</li>
+                  <li>• Tamanho médio dos arquivos e projetos em uso simultâneo</li>
+                  <li>• Necessidade de placa de vídeo profissional ou de vídeo integrado</li>
+                  <li>• Quantidade de monitores e resolução de cada um</li>
+                  <li>• Volume de armazenamento e política de backup</li>
+                  <li>• Necessidade de rede cabeada e de acesso a pastas compartilhadas</li>
+                  <li>• Horas de uso contínuo por dia (define refrigeração e fonte)</li>
+                </ul>
+              </div>
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">Critérios de validação na entrega</h3>
+                <ul className="space-y-1.5 text-sm text-muted-foreground">
+                  <li>• MemTest concluído sem erro</li>
+                  <li>• Temperatura de CPU e GPU sob carga dentro do limite do fabricante</li>
+                  <li>• Teste de estabilidade prolongado sem travamento ou desligamento</li>
+                  <li>• Drivers oficiais instalados a partir do site do fabricante</li>
+                  <li>• Todos os monitores reconhecidos na resolução nativa</li>
+                  <li>• Armazenamento reconhecido e rede funcionando</li>
+                </ul>
+                <p className="text-xs text-muted-foreground mt-3">
+                  <strong>Exclusões:</strong> não garantimos tempo de renderização, contagem de FPS, compatibilidade com
+                  licença ou plugin de terceiros, nem suporte funcional ao software. Certificação de driver profissional
+                  (ex.: ISV) depende do fabricante da placa, não de nós.
+                </p>
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground mt-5">
+              Máquinas para escritório, clínica ou contabilidade?{" "}
+              <Link to="/assistencia-tecnica-empresas-curitiba" className="text-primary underline underline-offset-4">
+                Veja o hub de assistência técnica para empresas em Curitiba
+              </Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/30">
+          <div className="container max-w-4xl">
             <h2 className="font-display text-xl md:text-2xl font-bold mb-2">Serviços relacionados</h2>
             <p className="text-sm text-muted-foreground mb-5">
               Cada página abaixo trata de uma necessidade diferente — escolha a que corresponde ao seu caso para não
