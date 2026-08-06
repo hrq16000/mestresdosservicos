@@ -8,13 +8,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import CtaQrCode from "@/components/CtaQrCode";
 import { trackClick } from "@/lib/track";
 import {
   Loader2, Search, MessageCircle, Phone, Copy, Share2, Clock,
-  AlertTriangle, CheckCircle2, FlaskConical, Send, Truck, RefreshCw,
+  AlertTriangle, CheckCircle2, FlaskConical, Send, Truck, RefreshCw, ShieldCheck,
 } from "lucide-react";
 
 type Media = { url: string; name: string; type: string };
@@ -71,6 +73,10 @@ const FAQ = [
     q: "O prazo estourou. O que fazer?",
     a: "Quando uma etapa passa do SLA o indicador fica vermelho. Fale conosco no WhatsApp (41) 99745-2053 informando o protocolo.",
   },
+  {
+    q: "Como meus dados são tratados nesta consulta?",
+    a: "A consulta só é feita após o seu aceite. Registramos data, hora, IP e quais informações foram exibidas para auditoria de segurança (LGPD). Os links das fotos são temporários e expiram em algumas horas. Você pode pedir a exclusão dos dados a qualquer momento na página Excluir meus dados.",
+  },
 ];
 
 const slaBadge = (o: Order) => {
@@ -87,6 +93,7 @@ const StatusOS = () => {
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [slow, setSlow] = useState(false);
+  const [consent, setConsent] = useState(false);
   const [lastSync, setLastSync] = useState<Date | null>(null);
   const lastPhone = useRef<string>("");
 
@@ -101,7 +108,7 @@ const StatusOS = () => {
     const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
       const { data, error: fnError } = await supabase.functions.invoke("os-status-lookup", {
-        body: { phone: raw },
+        body: { phone: raw, consent: true },
       });
       if (fnError) throw fnError;
       if (data?.error) {
@@ -137,6 +144,10 @@ const StatusOS = () => {
     e.preventDefault();
     if (!valid) {
       setError("Informe o WhatsApp com DDD — exemplo: (41) 9 9745-2053.");
+      return;
+    }
+    if (!consent) {
+      setError("Marque o aceite de privacidade para exibirmos os dados da sua OS.");
       return;
     }
     trackClick({ event: "os_status_lookup", category: "engagement", surface: "status_os" });
@@ -218,7 +229,33 @@ const StatusOS = () => {
                     required
                   />
                 </div>
-                <Button type="submit" disabled={loading || !valid} className="min-h-11">
+                <div className="rounded-lg border border-border bg-muted/40 p-3">
+                  <p className="flex items-center gap-2 text-xs font-semibold text-foreground mb-1.5">
+                    <ShieldCheck className="h-4 w-4 text-primary" aria-hidden /> Privacidade e LGPD
+                  </p>
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-3">
+                    Esta consulta exibe dados sensíveis do seu atendimento: descrição dos sintomas, observações
+                    da equipe e as fotos/vídeos enviados. Os links dos arquivos são temporários e expiram em
+                    poucas horas. Registramos data, hora, IP e quais informações foram exibidas apenas para
+                    auditoria de segurança. Você pode solicitar o descarte dos dados em{" "}
+                    <Link to="/excluir-meus-dados" className="underline">excluir meus dados</Link>.
+                  </p>
+                  <label htmlFor="status-consent" className="flex items-start gap-2 text-xs text-foreground cursor-pointer">
+                    <Checkbox
+                      id="status-consent"
+                      checked={consent}
+                      onCheckedChange={(v) => {
+                        setConsent(v === true);
+                        if (v === true) setError(null);
+                      }}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      Sou o titular deste número e autorizo a exibição das informações e anexos da minha ordem de serviço.
+                    </span>
+                  </label>
+                </div>
+                <Button type="submit" disabled={loading || !valid || !consent} className="min-h-11">
                   {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Search className="h-4 w-4 mr-2" />}
                   Consultar meus chamados
                 </Button>
@@ -229,6 +266,18 @@ const StatusOS = () => {
                 )}
               </form>
             </Card>
+
+            {loading && (
+              <Card className="p-5 md:p-6 mb-6 space-y-3" aria-hidden>
+                <Skeleton className="h-4 w-24" />
+                <Skeleton className="h-6 w-48" />
+                <Skeleton className="h-2 w-full" />
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-14 w-full" />)}
+                </div>
+                <Skeleton className="h-16 w-full" />
+              </Card>
+            )}
 
             {error && (
               <Card className="p-5 border-destructive/40 bg-destructive/5 text-sm mb-6" role="alert">
