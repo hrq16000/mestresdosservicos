@@ -17,10 +17,10 @@ const Hero = () => {
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary rounded-full blur-3xl" />
       </div>
 
-      <div className="container relative py-8 md:py-20 lg:py-28">
+      <div className="container relative py-5 md:py-20 lg:py-28">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-3 py-1.5 md:px-4 md:py-2 mb-3 md:mb-6 animate-fade-in">
+          <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-3 py-1 md:px-4 md:py-2 mb-2 md:mb-6 animate-fade-in">
             {hojeOn ? (
               <>
                 <span className="relative flex h-2 w-2">
@@ -42,24 +42,26 @@ const Hero = () => {
           </div>
 
           {/* Title */}
-          <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-3 md:mb-6 animate-fade-in leading-tight" style={{
+          <h1 className="font-display text-[26px] md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-2 md:mb-6 animate-fade-in leading-tight" style={{
           animationDelay: "0.1s"
         }}>
             Mestre dos Serviços
-            <span className="block text-secondary mt-1 md:mt-2 text-2xl md:text-5xl lg:text-6xl">Solução Completa para Você</span>
+            <span className="block text-secondary mt-0.5 md:mt-2 text-xl md:text-5xl lg:text-6xl">Solução Completa para Você</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm md:text-xl text-primary-foreground/80 mb-5 md:mb-8 max-w-2xl mx-auto animate-fade-in leading-relaxed" style={{
+          <p className="text-[13px] md:text-xl text-primary-foreground/80 mb-3 md:mb-8 max-w-2xl mx-auto animate-fade-in leading-snug" style={{
           animationDelay: "0.2s"
         }}>
-            Do <strong className="text-secondary">reparo rápido</strong> ao <strong className="text-secondary">projeto completo</strong>.
-            Elétrica, hidráulica, pintura, TI, CFTV e assistência técnica.{" "}
+            Do <strong className="text-secondary">reparo rápido</strong> ao <strong className="text-secondary">projeto completo</strong>.{" "}
+            <span className="hidden md:inline">
+              Elétrica, hidráulica, pintura, TI, CFTV e assistência técnica.{" "}
+            </span>
             <strong className="text-secondary">Residências, empresas e condomínios</strong>.
           </p>
 
-          {/* Features */}
-          <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-5 md:mb-10 animate-fade-in" style={{
+          {/* Features — no mobile ficam abaixo do CTA para manter o botão na 1ª dobra */}
+          <div className="hidden md:flex flex-wrap justify-center gap-2 md:gap-4 mb-5 md:mb-10 animate-fade-in" style={{
           animationDelay: "0.3s"
         }}>
             <div className="flex items-center gap-1.5 md:gap-2 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5 md:px-4 md:py-2">
@@ -87,6 +89,22 @@ const Hero = () => {
               className="w-full sm:w-auto"
               noticeClassName="text-primary-foreground/70"
             />
+          </div>
+
+          {/* Features (mobile) — abaixo do CTA principal */}
+          <div className="flex md:hidden flex-wrap justify-center gap-2 mt-4">
+            <div className="flex items-center gap-1.5 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5">
+              <Wrench className="h-3.5 w-3.5 text-secondary" />
+              <span className="text-[11px] text-primary-foreground">Profissionais Qualificados</span>
+            </div>
+            <div className="flex items-center gap-1.5 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5">
+              <Shield className="h-3.5 w-3.5 text-secondary" />
+              <span className="text-[11px] text-primary-foreground">Garantia no Serviço</span>
+            </div>
+            <div className="flex items-center gap-1.5 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5">
+              <Zap className="h-3.5 w-3.5 text-secondary" />
+              <span className="text-[11px] text-primary-foreground">Atendimento Rápido</span>
+            </div>
           </div>
 
           {/* Confirmação inline da localização (GPS aceito ou aproximada por IP) */}
