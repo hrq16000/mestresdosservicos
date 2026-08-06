@@ -381,6 +381,12 @@ const AssistenciaTecnicaEmpresas = () => (
         </section>
 
         <section id="contextos-atendidos" className="scroll-mt-24 py-14 bg-muted/50">
+          <div className="container max-w-5xl mb-12">
+            <h2 id="pilares" className="scroll-mt-24 font-display text-2xl md:text-3xl font-bold mb-6">
+              Pilares operacionais do atendimento empresarial
+            </h2>
+            <BusinessContinuityPillars pillars={PILARES} />
+          </div>
           <div className="container max-w-5xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6">Contextos atendidos</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
