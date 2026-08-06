@@ -175,6 +175,21 @@ const Avaliar = () => {
             </p>
 
             <Card className="mt-6 space-y-5 p-5">
+              {duplicado && (
+                <div className="rounded-lg border border-amber-500/50 bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-200">
+                  Já registramos uma avaliação para esta Ordem de Serviço neste dispositivo. Se precisar corrigir algo,
+                  fale com a gente pelo WhatsApp.
+                </div>
+              )}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={honeypotStyle}
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
               <div className="space-y-2">
                 <Label>Sua nota</Label>
                 <div
@@ -284,7 +299,7 @@ const Avaliar = () => {
                 </div>
               )}
 
-              <Button variant="hero" className="w-full min-h-11" onClick={enviar} disabled={enviando}>
+              <Button variant="hero" className="w-full min-h-11" onClick={enviar} disabled={enviando || duplicado}>
                 {enviando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Star className="h-4 w-4" />}
                 Enviar avaliação
               </Button>
