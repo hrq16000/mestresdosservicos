@@ -187,6 +187,22 @@ export const trackLocation = (
 export const trackNav = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "nav_click", category: "navigation", ...extra });
 
+/** QR code de um CTA aberto (WhatsApp, ligação ou avaliação). */
+export const trackQrOpen = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "qr_code_open", category: "engagement", ...extra });
+
+/** Link de avaliação aberto (clique vindo do WhatsApp/QR). */
+export const trackReviewOpen = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "review_link_open", category: "conversion", ...extra });
+
+/** Avaliação com estrelas enviada pelo cliente. */
+export const trackReviewSubmit = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "review_submit", category: "conversion", ...extra });
+
+/** Pedido de avaliação disparado no WhatsApp após a OS. */
+export const trackReviewRequest = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "review_request_sent", category: "conversion", ...extra });
+
 /** Uso da busca global (Cmd+K) e da página /buscar. */
 export const trackSearch = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "search_use", category: "engagement", ...extra });
