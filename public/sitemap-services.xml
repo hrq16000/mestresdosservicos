@@ -688,6 +688,21 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.mestredosservicos.com.br/depoimentos</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.mestredosservicos.com.br/como-avaliar</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.mestredosservicos.com.br/excluir-meus-dados</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://www.mestredosservicos.com.br/termos-eletronicos-e-informatica</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
