@@ -770,8 +770,10 @@ const App = () => (
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
             <Route path="/avaliar" element={<Avaliar />} />
             <Route path="/depoimentos" element={<Depoimentos />} />
+            <Route path="/avaliacoes" element={<Navigate to="/depoimentos" replace />} />
             <Route path="/como-avaliar" element={<ComoAvaliar />} />
             <Route path="/excluir-meus-dados" element={<ExcluirMeusDados />} />
+            <Route path="/exclusao-de-dados" element={<Navigate to="/excluir-meus-dados" replace />} />
             <Route path="/admin/ordens-servico" element={<OrdensServicoPanel />} />
             <Route path="/admin/precos" element={<PrecosPanel />} />
             <Route path="/precos" element={<Precos />} />

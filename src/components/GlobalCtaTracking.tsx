@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { trackPhone, trackWhatsApp } from "@/lib/track";
+import { captureUtms } from "@/lib/utm";
 
 /**
  * Rastreamento global (GA4/dataLayer) de cliques em WhatsApp e telefone.
@@ -13,6 +14,8 @@ const isWhatsApp = (href: string) =>
 
 const GlobalCtaTracking = () => {
   useEffect(() => {
+    // Persiste os UTMs da URL de entrada para que sigam anexados aos eventos.
+    captureUtms();
     const onClick = (ev: MouseEvent) => {
       try {
         const target = ev.target as HTMLElement | null;
