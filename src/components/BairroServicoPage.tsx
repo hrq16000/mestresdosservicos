@@ -215,13 +215,11 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
       path: `/local/${s.key}-${data.bairroSlug}-${data.citySlug}`,
     }));
 
-  // Outros bairros com o mesmo serviço (memoizado, prioriza mesma cidade).
-  const outrosBairrosMesmoServico = getOutrosBairrosMesmoServico(
-    data.servicoKey,
-    data.bairroSlug,
-    data.citySlug,
-    8,
-  );
+  // Outros bairros com o mesmo serviço: prioriza vizinhos da mesma regional
+  // e só recorre ao fallback por cidade quando a regional não é conhecida.
+  const outrosBairrosMesmoServico = vizinhos.length
+    ? vizinhos
+    : getOutrosBairrosMesmoServico(data.servicoKey, data.bairroSlug, data.citySlug, 8);
 
   // Prefetch idempotente do próprio chunk (garante cache pronto para navegação lateral).
   const prefetchBairro = (path: string) => {
