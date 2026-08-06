@@ -1,11 +1,20 @@
 import { Helmet } from "react-helmet-async";
-import { Cpu, MessageCircle, Check, Phone, Shield, Clock, Award, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Cpu, Check, Clock, Award, Users } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import TrustStrip from "@/components/TrustStrip";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+
+const TOC = [
+  { id: "tipos", label: "Tipos de upgrade" },
+  { id: "compatibilidade", label: "Compatibilidade e limites" },
+  { id: "vantagens", label: "Vantagens do upgrade" },
+  { id: "relacionados", label: "Serviços relacionados" },
+];
 
 const UpgradeHardware = () => {
   const services = [
@@ -24,7 +33,7 @@ const UpgradeHardware = () => {
   ];
 
   const benefits = [
-    { icon: Cpu, title: "Mais Velocidade", description: "Computador até 10x mais rápido" },
+    { icon: Cpu, title: "Resposta Mais Fluida", description: "Ganho conforme o gargalo identificado no equipamento" },
     { icon: Clock, title: "Instalação Rápida", description: "Upgrade em até 2 horas" },
     { icon: Award, title: "Peças de Qualidade", description: "Componentes com garantia" },
     { icon: Users, title: "Consultoria Grátis", description: "Orientação do melhor upgrade" },
