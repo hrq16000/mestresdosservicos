@@ -256,6 +256,13 @@ const MontagemDePc = () => (
                 </div>
               ))}
             </div>
+            <p className="text-center text-sm text-muted-foreground mt-6">
+              Regras completas, prazos legais de troca e a diferença entre garantia da peça e da mão de obra na{" "}
+              <Link to="/politica-pecas-do-cliente" className="underline text-primary">
+                política de peças do cliente
+              </Link>
+              .
+            </p>
           </div>
         </section>
 
