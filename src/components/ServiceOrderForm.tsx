@@ -311,6 +311,10 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
               <Link to="/politica-pecas-do-cliente" target="_blank" rel="noopener" className="underline text-primary">
                 política de peças e valoração
               </Link>
+              {" "}e nos{" "}
+              <Link to="/termos-eletronicos-e-informatica" target="_blank" rel="noopener" className="underline text-primary">
+                termos para eletrônicos e informática
+              </Link>
               .
             </p>
           </div>
