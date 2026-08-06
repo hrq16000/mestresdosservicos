@@ -9,12 +9,18 @@ import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import TrustStrip from "@/components/TrustStrip";
 import PageTableOfContents from "@/components/PageTableOfContents";
 import EditorialCallout from "@/components/EditorialCallout";
+import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
+import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
+import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
+import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
 
 const TOC = [
   { id: "servicos-rede", label: "Nossos serviços" },
   { id: "cobertura", label: "Cobertura, velocidade e operadora" },
   { id: "problemas", label: "Problemas que resolvemos" },
   { id: "perifericos", label: "Impressoras e periféricos" },
+  { id: "empresas-rede", label: "Redes em empresas" },
+  { id: "terceiros-rede", label: "Operadora e sistemas de terceiros" },
   { id: "faq-rede", label: "Perguntas frequentes" },
 ];
 
@@ -136,6 +142,21 @@ const RedeWifi = () => {
     },
   };
 
+  const webPageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Configuração de Rede Wi-Fi em Curitiba",
+    description:
+      "Instalação e configuração de redes Wi-Fi para residências e empresas em Curitiba: roteador, mesh, cabeamento, impressoras e periféricos em rede.",
+    url: "https://www.mestredosservicos.com.br/rede-wifi",
+    inLanguage: "pt-BR",
+    isPartOf: {
+      "@type": "WebSite",
+      name: "Mestre dos Serviços",
+      url: "https://www.mestredosservicos.com.br",
+    },
+  };
+
   return (
     <>
       <Helmet>
@@ -145,6 +166,7 @@ const RedeWifi = () => {
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(webPageSchema)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
@@ -212,9 +234,6 @@ const RedeWifi = () => {
                   </EditorialCallout>
                 </div>
 
-                <div className="mt-10 text-center">
-                  <WhatsAppCTAButton placement="mid" size="xl" label="Descrever meu problema" />
-                </div>
               </div>
             </div>
           </section>
@@ -274,6 +293,82 @@ const RedeWifi = () => {
                     suporte técnico remoto
                   </Link>.
                 </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Redes em empresas — sistema visual empresarial */}
+          <section id="empresas-rede" className="scroll-mt-24 py-16 bg-background">
+            <div className="container">
+              <div className="max-w-4xl mx-auto space-y-8">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-secondary mb-2">
+                    Rede para empresas
+                  </p>
+                  <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                    Rede corporativa: atendimento avulso ou recorrente
+                  </h2>
+                  <p className="text-muted-foreground">
+                    Escritórios, recepções e consultórios dependem da rede para trabalhar. O escopo é o mesmo
+                    (cobertura, cabeamento, dispositivos), mas a forma de atendimento muda conforme a operação.
+                  </p>
+                </div>
+                <BusinessTrustStrip />
+                <SupportModelComparison
+                  models={[
+                    {
+                      title: "Atendimento avulso",
+                      summary: "Para uma demanda pontual: falha, mudança de layout ou instalação nova.",
+                      items: [
+                        "Diagnóstico da rede antes de qualquer execução",
+                        "Valor informado antes de autorizar o serviço",
+                        "Registro do que foi medido e alterado",
+                      ],
+                    },
+                    {
+                      title: "Atendimento recorrente",
+                      summary: "Para empresas que preferem revisões combinadas ao longo do tempo.",
+                      items: [
+                        "Revisão periódica de cobertura, canais e equipamentos",
+                        "Histórico das intervenções feitas no ambiente",
+                        "Escopo e periodicidade definidos por escrito antes de começar",
+                      ],
+                    },
+                  ]}
+                  note="Atendimento recorrente não significa suporte ilimitado: o escopo combinado define o que está incluído em cada visita."
+                />
+                <div id="terceiros-rede" className="scroll-mt-24">
+                  <h3 className="font-display text-xl font-bold mb-4">
+                    Operadora e sistemas de terceiros
+                  </h3>
+                  <ThirdPartyLimits
+                    canCheck={[
+                      "Sinal por ambiente, canal e interferência",
+                      "Configuração do roteador, mesh e access points",
+                      "Cabeamento, patch panel e pontos de rede",
+                      "Dispositivos em rede: impressoras, câmeras, TVs",
+                    ]}
+                    vendorDependent={[
+                      "Velocidade e estabilidade do link contratado",
+                      "Falha externa na rua ou no equipamento da operadora",
+                      "Sistemas de gestão e ERP hospedados por terceiros",
+                      "Firewall ou VPN administrados por outro fornecedor",
+                    ]}
+                    notWithoutAuth={[
+                      "Alterar configuração de equipamento sob contrato de terceiros",
+                      "Reparo interno de impressora, scanner ou periférico",
+                      "Acesso a servidores sem autorização formal da empresa",
+                    ]}
+                    moreTo="/suporte-tecnico"
+                    moreLabel="Ver como funciona o suporte técnico para empresas"
+                  />
+                </div>
+                <BusinessInlineCTA
+                  title="Rede instável no seu escritório?"
+                  description="Descreva o ambiente e envie fotos ou vídeos pelo WhatsApp — a mídia é obrigatória para iniciar o atendimento."
+                  label="Descrever a necessidade da empresa"
+                  service="Redes e Wi-Fi para empresas"
+                />
               </div>
             </div>
           </section>
