@@ -10,8 +10,13 @@ describe("integridade dos UTMs até o GA4", () => {
     localStorage.clear();
     window.dataLayer = [];
     localStorage.setItem("mds_consent", "granted");
+    window.history.replaceState(
+      {},
+      "",
+      "/?utm_source=google&utm_medium=cpc&utm_campaign=eletricista-ctba&gclid=ABC123",
+    );
     const { captureUtms } = await import("@/lib/utm");
-    captureUtms("?utm_source=google&utm_medium=cpc&utm_campaign=eletricista-ctba&gclid=ABC123");
+    captureUtms();
   });
 
   it("anexa os UTMs persistidos ao evento de WhatsApp", async () => {
