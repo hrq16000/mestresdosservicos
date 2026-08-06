@@ -90,12 +90,19 @@ const LimpezaVirus = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
+                <TrustStrip tone="onDark" className="mt-8 text-left" />
               </div>
             </div>
           </section>
 
+          <section className="py-6 bg-background">
+            <div className="container max-w-4xl">
+              <PageTableOfContents items={TOC} />
+            </div>
+          </section>
+
           {/* Services */}
-          <section className="py-16 bg-background">
+          <section id="protecao" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
@@ -111,12 +118,43 @@ const LimpezaVirus = () => {
                     </div>
                   ))}
                 </div>
+
+                <div id="sinais" className="scroll-mt-24 grid gap-4 md:grid-cols-2 mt-10">
+                  <EditorialCallout variant="verificamos" title="Sinais que merecem atenção">
+                    <ul className="list-disc pl-5 space-y-1">
+                      <li>Anúncios e abas abrindo sozinhos no navegador.</li>
+                      <li>Página inicial ou buscador trocados sem sua ação.</li>
+                      <li>Programas instalados que você não reconhece.</li>
+                      <li>Lentidão repentina com disco ou rede sempre em uso.</li>
+                    </ul>
+                  </EditorialCallout>
+                  <EditorialCallout variant="autorizar" title="Cuidados com senhas e contas">
+                    <p>
+                      Depois da limpeza, troque as senhas usadas no equipamento e ative verificação em
+                      duas etapas. Não pedimos suas senhas para executar o serviço.
+                    </p>
+                  </EditorialCallout>
+                  <EditorialCallout variant="limites" title="Limites da remoção" className="md:col-span-2">
+                    <p>
+                      Nenhuma limpeza garante segurança absoluta nem impede reinfecção futura: o
+                      resultado depende do que já foi executado no equipamento e do uso posterior.
+                      Casos com arquivos criptografados por ransomware podem não ter reversão, e
+                      recuperação de contas invadidas é feita pelo próprio provedor. Quando o sistema
+                      já está comprometido demais, indicamos{" "}
+                      <a href="/formatacao-computador" className="underline">formatação com backup</a>.
+                    </p>
+                  </EditorialCallout>
+                </div>
+
+                <div className="mt-10 text-center">
+                  <WhatsAppCTAButton placement="mid" size="xl" label="Descrever meu problema" />
+                </div>
               </div>
             </div>
           </section>
 
           {/* Benefits */}
-          <section className="py-16 bg-muted/50">
+          <section id="motivos" className="scroll-mt-24 py-16 bg-muted/50">
             <div className="container">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-12">
                 Por Que Remover Vírus?
@@ -136,7 +174,7 @@ const LimpezaVirus = () => {
           </section>
 
           {/* Related Links */}
-          <section className="py-16 bg-background">
+          <section id="relacionados" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
