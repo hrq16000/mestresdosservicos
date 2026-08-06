@@ -432,19 +432,33 @@ const AssistenciaTecnicaEmpresas = () => (
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 flex items-center gap-2">
               <Repeat className="h-6 w-6 text-primary" /> Avulso ou recorrente
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {modelos.map((m) => (
-                <article key={m.t} className="rounded-xl border border-border/50 bg-card p-6 shadow-card">
-                  <h3 className="font-semibold text-lg mb-2">{m.t}</h3>
-                  <p className="text-sm text-muted-foreground mb-4"><strong>Como funciona:</strong> {m.como}</p>
-                  <ul className="space-y-2">
-                    {m.inclui.map((i) => (
-                      <li key={i} className="text-sm text-muted-foreground">• {i}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
+            <SupportModelComparison
+              models={[
+                { title: modelos[0].t, summary: modelos[0].como, items: modelos[0].inclui },
+                { title: modelos[1].t, summary: modelos[1].como, items: modelos[1].inclui },
+              ]}
+              note="O atendimento recorrente não significa suporte ilimitado. Frequência, prioridade, modalidades e responsabilidades precisam ser definidas no escopo contratado."
+            />
+          </div>
+        </section>
+
+        <section id="mapa-servicos" className="scroll-mt-24 py-14 bg-background">
+          <div className="container max-w-5xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3 flex items-center gap-2">
+              <Map className="h-6 w-6 text-primary" aria-hidden /> Mapa de serviços empresariais
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
+              Cada caminho leva à página do serviço, com escopo e limites próprios. O valor é sempre informado antes
+              da execução autorizada.
+            </p>
+            <BusinessServiceMap entries={MAPA_SERVICOS} />
+            <BusinessInlineCTA
+              className="mt-8"
+              title="Não sabe por onde começar?"
+              description="Descreva a necessidade da empresa com fotos e vídeos do cenário. A triagem indica o caminho e o que precisa ser avaliado antes."
+              label="Descrever a necessidade da empresa"
+              service="Suporte técnico empresarial"
+            />
           </div>
         </section>
 
@@ -459,9 +473,6 @@ const AssistenciaTecnicaEmpresas = () => (
                   <li key={l} className="text-sm text-muted-foreground">• {l}</li>
                 ))}
               </ul>
-            </div>
-            <div className="mt-8 flex justify-center">
-              <WhatsAppCTAButton placement="mid" size="xl" defaultService="Suporte técnico empresarial" defaultCity="Curitiba" />
             </div>
           </div>
         </section>
