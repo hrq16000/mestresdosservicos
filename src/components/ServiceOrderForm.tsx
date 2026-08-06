@@ -280,6 +280,40 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
               </Label>
             </div>
           </div>
+          <div className="rounded-lg border border-border p-4 space-y-3">
+            <h4 className="font-semibold text-sm text-foreground">Declaração de valor do equipamento</h4>
+            <p className="text-xs text-muted-foreground">
+              Para eletrônicos, informática, som, placas e componentes eletrônicos, informe quanto você considera que o
+              equipamento vale hoje. Serve como referência para transporte, seguro e eventual sinistro.
+            </p>
+            <div>
+              <Label htmlFor="os-valor">Valor declarado (R$)</Label>
+              <Input
+                id="os-valor"
+                value={declaredValue}
+                onChange={(e) => setDeclaredValue(e.target.value)}
+                inputMode="decimal"
+                maxLength={12}
+                placeholder="Ex.: 3500,00"
+              />
+            </div>
+            <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3">
+              <Checkbox id="os-depr" checked={acceptedDepreciation} onCheckedChange={(v) => setAcceptedDepreciation(v === true)} />
+              <Label htmlFor="os-depr" className="text-sm leading-snug text-amber-900 dark:text-amber-100">
+                Entendo, aceito e concordo, estando ciente de que em caso de eventual <strong>sinistro, dano ou venda do
+                equipamento no estado</strong>, o valor pago pela seguradora ou apurado em avaliação técnica{" "}
+                <strong>poderá ser inferior a 1/3 do valor declarado</strong>, conforme idade, desgaste e cotação de
+                mercado do bem usado.
+              </Label>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              Regras completas na{" "}
+              <Link to="/politica-pecas-do-cliente" target="_blank" rel="noopener" className="underline text-primary">
+                política de peças e valoração
+              </Link>
+              .
+            </p>
+          </div>
           <div className="flex justify-between">
             <Button variant="outline" onClick={goBack}>Voltar</Button>
             <Button disabled={!canStep3} onClick={goNext}>Continuar</Button>
