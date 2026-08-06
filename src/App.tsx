@@ -130,6 +130,7 @@ const FormatacaoComputador = lazy(() => import("./pages/servicos/FormatacaoCompu
 const ManutencaoNotebook = lazy(() => import("./pages/servicos/ManutencaoNotebook"));
 const SuporteTecnico = lazy(() => import("./pages/servicos/SuporteTecnico"));
 const RedeWifi = lazy(() => import("./pages/servicos/RedeWifi"));
+const AssistenciaTecnicaEmpresas = lazy(() => import("./pages/servicos/AssistenciaTecnicaEmpresas"));
 const BackupDados = lazy(() => import("./pages/servicos/BackupDados"));
 const RecuperacaoDados = lazy(() => import("./pages/servicos/RecuperacaoDados"));
 const LimpezaVirus = lazy(() => import("./pages/servicos/LimpezaVirus"));
@@ -440,6 +441,8 @@ const App = () => (
             <Route path="/manutencao-notebook" element={<ManutencaoNotebook />} />
             <Route path="/suporte-tecnico" element={<SuporteTecnico />} />
             <Route path="/rede-wifi" element={<RedeWifi />} />
+            <Route path="/servicos/redes-e-wifi" element={<Navigate to="/rede-wifi" replace />} />
+            <Route path="/assistencia-tecnica-empresas-curitiba" element={<AssistenciaTecnicaEmpresas />} />
             <Route path="/backup-dados" element={<BackupDados />} />
             <Route path="/recuperacao-dados" element={<RecuperacaoDados />} />
             <Route path="/limpeza-virus" element={<LimpezaVirus />} />

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts",
+    "prebuild": "bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs",
     "gen:sitemap-auto": "bunx tsx scripts/gen-sitemap-auto.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
@@ -33,7 +33,8 @@
     "postbuild": "node scripts/health-check.mjs",
     "check:city-routes": "bunx tsx scripts/validate-city-routes.ts",
     "test:e2e:ga4": "playwright test e2e/ga4-mobile-tracking.spec.ts --project=\"Mobile Chrome\"",
-    "check:pc-assembly-service": "node scripts/check-pc-assembly-service.mjs"
+    "check:pc-assembly-service": "node scripts/check-pc-assembly-service.mjs",
+    "check:indexnow": "node scripts/check-indexnow.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
