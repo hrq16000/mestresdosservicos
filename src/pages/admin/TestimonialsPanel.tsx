@@ -552,6 +552,15 @@ const TestimonialsPanel = () => {
                     >
                       <History className="h-3 w-3" /> Histórico
                     </button>
+                    {t.protocol && t.is_published && t.is_approved && !t.is_blocked && (
+                      <button
+                        type="button"
+                        onClick={() => notifyPublished(t)}
+                        className="inline-flex items-center gap-1 border border-border rounded px-1.5 py-0.5 hover:bg-muted"
+                      >
+                        <Star className="h-3 w-3" /> Avisar cliente
+                      </button>
+                    )}
                   </div>
                   {openLog === t.id && (
                     <div className="mt-2 rounded-lg border border-border/60 bg-muted/30 p-2 text-xs space-y-1">
