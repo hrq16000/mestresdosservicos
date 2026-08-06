@@ -1,0 +1,1 @@
+import{j as r}from"./vendor-react-BgMExCV-.js";import{P as a}from"./PremiumRepairPageTemplate-D_7oy_Kw.js";import"./index-IDuZ4syT.js";import"./vendor-ui-CYZATOOS.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-CL_UP1d-.js";const u=()=>r.jsx(a,{city:"Araucária",citySlug:"araucaria",type:"placa-de-video"});export{u as default};
