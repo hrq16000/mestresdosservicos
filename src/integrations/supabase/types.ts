@@ -452,6 +452,48 @@ export type Database = {
         }
         Relationships: []
       }
+      os_lookup_audit: {
+        Row: {
+          consent: boolean
+          created_at: string
+          duration_ms: number | null
+          id: string
+          ip_address: string | null
+          outcome: string
+          phone_masked: string
+          protocols: string[]
+          results_count: number
+          user_agent: string | null
+          viewed_fields: string[]
+        }
+        Insert: {
+          consent?: boolean
+          created_at?: string
+          duration_ms?: number | null
+          id?: string
+          ip_address?: string | null
+          outcome?: string
+          phone_masked: string
+          protocols?: string[]
+          results_count?: number
+          user_agent?: string | null
+          viewed_fields?: string[]
+        }
+        Update: {
+          consent?: boolean
+          created_at?: string
+          duration_ms?: number | null
+          id?: string
+          ip_address?: string | null
+          outcome?: string
+          phone_masked?: string
+          protocols?: string[]
+          results_count?: number
+          user_agent?: string | null
+          viewed_fields?: string[]
+        }
+        Relationships: []
+      }
       partner_registrations: {
         Row: {
           cidade: string
