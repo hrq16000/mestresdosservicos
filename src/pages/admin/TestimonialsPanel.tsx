@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Card } from "@/components/ui/card";
-import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp } from "lucide-react";
+import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp, History } from "lucide-react";
 import { toast } from "sonner";
 
 interface T {
@@ -53,6 +53,25 @@ const empty: Omit<T, "id" | "created_at"> = {
 const slugify = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+interface ModLog {
+  id: string;
+  action: string;
+  reason: string | null;
+  actor_email: string | null;
+  created_at: string;
+}
+
+const ACTION_LABEL: Record<string, string> = {
+  is_approved_on: "Aprovado",
+  is_approved_off: "Aprovação removida",
+  is_published_on: "Publicado",
+  is_published_off: "Despublicado",
+  is_blocked_on: "Bloqueado",
+  is_blocked_off: "Desbloqueado",
+  is_featured_on: "Marcado como destaque",
+  is_featured_off: "Destaque removido",
+};
+
 const TestimonialsPanel = () => {
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<T[]>([]);
@@ -61,6 +80,8 @@ const TestimonialsPanel = () => {
   const [statusFilter, setStatusFilter] = useState<"all" | "pending" | "approved" | "blocked">("all");
   const [uploading, setUploading] = useState(false);
   const [csvBusy, setCsvBusy] = useState(false);
+  const [logs, setLogs] = useState<Record<string, ModLog[]>>({});
+  const [openLog, setOpenLog] = useState<string | null>(null);
 
   const uploadPhoto = async (file: File): Promise<string | null> => {
     setUploading(true);
@@ -206,13 +227,61 @@ const TestimonialsPanel = () => {
     load();
   };
 
-  const update = async (id: string, patch: Partial<T>) => {
-    const { error } = await supabase.from("testimonials").update(patch as any).eq("id", id);
-    if (error) toast.error(error.message);
-    else {
-      toast.success("Atualizado.");
-      load();
+  const loadLogs = async (id: string) => {
+    const { data, error } = await supabase
+      .from("testimonial_moderation_log")
+      .select("id, action, reason, actor_email, created_at")
+      .eq("testimonial_id", id)
+      .order("created_at", { ascending: false })
+      .limit(30);
+    if (error) {
+      toast.error("Erro ao carregar histórico: " + error.message);
+      return;
     }
+    setLogs((prev) => ({ ...prev, [id]: (data as ModLog[]) || [] }));
+  };
+
+  const toggleLog = (id: string) => {
+    if (openLog === id) {
+      setOpenLog(null);
+      return;
+    }
+    setOpenLog(id);
+    if (!logs[id]) void loadLogs(id);
+  };
+
+  /** Grava a auditoria da moderação (quem, quando e por quê). */
+  const logModeration = async (id: string, action: string, reason: string | null) => {
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) return;
+    const { error } = await supabase.from("testimonial_moderation_log").insert({
+      testimonial_id: id,
+      action,
+      reason: reason?.trim() || null,
+      actor_id: auth.user.id,
+      actor_email: auth.user.email ?? null,
+    } as any);
+    if (error) {
+      toast.error("Ação salva, mas o histórico falhou: " + error.message);
+      return;
+    }
+    setLogs((prev) => ({ ...prev, [id]: [] }));
+    if (openLog === id) void loadLogs(id);
+  };
+
+  const update = async (id: string, patch: Partial<T>, action?: string) => {
+    let reason: string | null = null;
+    if (action) {
+      reason = window.prompt("Motivo desta moderação (opcional, fica no histórico):", "") ?? "";
+    }
+    const { error } = await supabase.from("testimonials").update(patch as any).eq("id", id);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    toast.success("Atualizado.");
+    if (action) await logModeration(id, action, reason);
+    load();
   };
 
   const remove = async (id: string) => {
@@ -386,16 +455,25 @@ const TestimonialsPanel = () => {
                   <p className="text-sm text-muted-foreground">{t.testimonial_text}</p>
                   <div className="flex flex-wrap items-center gap-3 mt-2 text-xs">
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                      <Switch checked={t.is_approved} onCheckedChange={(v) => update(t.id, { is_approved: v })} /> Aprovado
+                      <Switch
+                        checked={t.is_approved}
+                        onCheckedChange={(v) => update(t.id, { is_approved: v }, v ? "is_approved_on" : "is_approved_off")}
+                      /> Aprovado
                     </label>
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
                       <Switch checked={t.is_featured} onCheckedChange={(v) => update(t.id, { is_featured: v })} /> Destaque
                     </label>
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                      <Switch checked={t.is_published} onCheckedChange={(v) => update(t.id, { is_published: v })} /> Publicado
+                      <Switch
+                        checked={t.is_published}
+                        onCheckedChange={(v) => update(t.id, { is_published: v }, v ? "is_published_on" : "is_published_off")}
+                      /> Publicado
                     </label>
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                      <Switch checked={t.is_blocked} onCheckedChange={(v) => update(t.id, { is_blocked: v })} /> Bloqueado
+                      <Switch
+                        checked={t.is_blocked}
+                        onCheckedChange={(v) => update(t.id, { is_blocked: v }, v ? "is_blocked_on" : "is_blocked_off")}
+                      /> Bloqueado
                     </label>
                     <label className="inline-flex items-center gap-1 text-xs cursor-pointer border border-border rounded px-1.5 py-0.5 hover:bg-muted">
                       <Upload className="h-3 w-3" /> Foto
@@ -406,7 +484,29 @@ const TestimonialsPanel = () => {
                         onChange={(e) => handleRowFile(t.id, e.target.files?.[0])}
                       />
                     </label>
+                    <button
+                      type="button"
+                      onClick={() => toggleLog(t.id)}
+                      className="inline-flex items-center gap-1 border border-border rounded px-1.5 py-0.5 hover:bg-muted"
+                    >
+                      <History className="h-3 w-3" /> Histórico
+                    </button>
                   </div>
+                  {openLog === t.id && (
+                    <div className="mt-2 rounded-lg border border-border/60 bg-muted/30 p-2 text-xs space-y-1">
+                      {!logs[t.id] && <p className="text-muted-foreground">Carregando histórico…</p>}
+                      {logs[t.id]?.length === 0 && (
+                        <p className="text-muted-foreground">Sem moderações registradas para este depoimento.</p>
+                      )}
+                      {logs[t.id]?.map((l) => (
+                        <p key={l.id}>
+                          <strong>{ACTION_LABEL[l.action] || l.action}</strong> ·{" "}
+                          {new Date(l.created_at).toLocaleString("pt-BR")} · {l.actor_email || "admin"}
+                          {l.reason ? ` · motivo: ${l.reason}` : ""}
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <Button variant="ghost" size="icon" onClick={() => remove(t.id)}>
                   <Trash2 className="h-4 w-4 text-destructive" />
