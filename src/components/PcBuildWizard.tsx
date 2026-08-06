@@ -1,0 +1,298 @@
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { Cpu, FileDown, MessageCircle, ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { locationLine } from "@/lib/whatsappTemplates";
+import { getUserLocation } from "@/lib/userLocation";
+import { trackWhatsApp, trackQuizOpen, trackQuizSubmit } from "@/lib/track";
+import { generatePcChecklistPdf } from "@/lib/pcChecklistPdf";
+
+const PHONE = "5541997452053";
+
+const USOS = [
+  "Jogos (PC Gamer)",
+  "Trabalho / escritório",
+  "Edição de vídeo e imagem",
+  "Projetos 3D / CAD / workstation",
+  "Estudo e uso doméstico",
+] as const;
+
+const PECAS_OPCOES = [
+  { v: "cliente", l: "Eu forneço todas as peças" },
+  { v: "parcial", l: "Tenho parte das peças" },
+  { v: "orientacao", l: "Quero orientação para comprar" },
+] as const;
+
+type Pecas = (typeof PECAS_OPCOES)[number]["v"];
+
+interface Props {
+  triggerClassName?: string;
+  defaultCity?: string;
+  defaultNeighborhood?: string;
+}
+
+/**
+ * Mini-wizard de orçamento para montagem de PC / PC Gamer.
+ * Coleta uso, modelo/lista de peças, origem das peças, cidade/bairro e o aceite
+ * de termos, monta a mensagem já formatada e abre o WhatsApp preenchido.
+ */
+const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: Props) => {
+  const [open, setOpen] = useState(false);
+  const [step, setStep] = useState(0);
+  const [pdfLoading, setPdfLoading] = useState(false);
+
+  const cached = typeof window !== "undefined" ? getUserLocation() : null;
+  const [uso, setUso] = useState<string>("");
+  const [modelo, setModelo] = useState("");
+  const [pecas, setPecas] = useState<Pecas | "">("");
+  const [listaPecas, setListaPecas] = useState("");
+  const [city, setCity] = useState(defaultCity || cached?.city || "");
+  const [neighborhood, setNeighborhood] = useState(defaultNeighborhood || cached?.neighborhood || "");
+  const [aceite, setAceite] = useState(false);
+
+  const pecasLabel = PECAS_OPCOES.find((p) => p.v === pecas)?.l || "";
+
+  const message = useMemo(() => {
+    const linhas = [
+      "Olá! Quero um orçamento de *montagem de computador*.",
+      "",
+      `*Uso pretendido:* ${uso || "não informado"}`,
+      `*Configuração / modelo desejado:* ${modelo || "a definir com o técnico"}`,
+      `*Peças:* ${pecasLabel || "não informado"}`,
+    ];
+    if (listaPecas.trim()) linhas.push(`*Lista de peças:* ${listaPecas.trim()}`);
+    const loc = locationLine(city, neighborhood || undefined);
+    if (loc) linhas.push(loc);
+    linhas.push(
+      "",
+      "Li e aceito os Termos e Condições, a tabela de preços e a política de peças do cliente.",
+      "Vou enviar fotos e vídeos das peças/equipamento para iniciar o atendimento.",
+    );
+    return linhas.join("\n");
+  }, [uso, modelo, pecasLabel, listaPecas, city, neighborhood]);
+
+  const canAdvance =
+    (step === 0 && !!uso) ||
+    (step === 1 && modelo.trim().length >= 3) ||
+    (step === 2 && !!pecas) ||
+    (step === 3 && city.trim().length >= 2) ||
+    (step === 4 && aceite);
+
+  const enviar = () => {
+    trackQuizSubmit({ surface: "pc_build_wizard", service: "montagem-de-pc", city, neighborhood });
+    trackWhatsApp({
+      surface: "pc_build_wizard",
+      label: "Enviar orçamento de montagem",
+      service: "montagem-de-pc",
+      city,
+      neighborhood,
+    });
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+    setOpen(false);
+  };
+
+  const baixarPdf = async () => {
+    setPdfLoading(true);
+    try {
+      await generatePcChecklistPdf({
+        cidade: city || undefined,
+        uso: uso || undefined,
+        pecasCliente: pecas === "cliente" || pecas === "parcial",
+      });
+    } finally {
+      setPdfLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <Button
+          size="lg"
+          className={triggerClassName}
+          onClick={() => {
+            trackQuizOpen({ surface: "pc_build_wizard", service: "montagem-de-pc" });
+            setStep(0);
+            setOpen(true);
+          }}
+        >
+          <Cpu className="h-5 w-5" />
+          Montar meu orçamento em 1 minuto
+        </Button>
+        <Button size="lg" variant="outline" onClick={baixarPdf} disabled={pdfLoading}>
+          {pdfLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5" />}
+          Baixar checklist de entrega (PDF)
+        </Button>
+      </div>
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Orçamento de montagem — etapa {step + 1} de 5</DialogTitle>
+            <DialogDescription>
+              Responda em segundos e a mensagem chega no WhatsApp já preenchida.
+            </DialogDescription>
+          </DialogHeader>
+
+          {step === 0 && (
+            <div className="space-y-2">
+              <Label>Para que você vai usar o computador?</Label>
+              <div className="grid gap-2">
+                {USOS.map((u) => (
+                  <button
+                    key={u}
+                    type="button"
+                    onClick={() => setUso(u)}
+                    className={`text-left rounded-lg border px-3 py-2.5 text-sm transition-colors ${
+                      uso === u ? "border-primary bg-primary/10 font-medium" : "border-border hover:bg-muted"
+                    }`}
+                  >
+                    {u}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div className="space-y-2">
+              <Label htmlFor="pcw-modelo">Modelo ou configuração desejada</Label>
+              <Input
+                id="pcw-modelo"
+                value={modelo}
+                maxLength={140}
+                onChange={(e) => setModelo(e.target.value)}
+                placeholder="Ex.: Ryzen 5 7600 + RTX 4060 + 32GB"
+              />
+              <p className="text-xs text-muted-foreground">
+                Não sabe ainda? Escreva o orçamento aproximado e o que pretende rodar.
+              </p>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="space-y-3">
+              <Label>As peças são fornecidas por você?</Label>
+              <div className="grid gap-2">
+                {PECAS_OPCOES.map((p) => (
+                  <button
+                    key={p.v}
+                    type="button"
+                    onClick={() => setPecas(p.v)}
+                    className={`text-left rounded-lg border px-3 py-2.5 text-sm transition-colors ${
+                      pecas === p.v ? "border-primary bg-primary/10 font-medium" : "border-border hover:bg-muted"
+                    }`}
+                  >
+                    {p.l}
+                  </button>
+                ))}
+              </div>
+              <Textarea
+                value={listaPecas}
+                maxLength={600}
+                onChange={(e) => setListaPecas(e.target.value)}
+                placeholder="Opcional: cole aqui a lista de peças que já tem."
+                rows={3}
+              />
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <Label htmlFor="pcw-city">Cidade</Label>
+                <Input
+                  id="pcw-city"
+                  value={city}
+                  maxLength={60}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="Curitiba"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="pcw-bairro">Bairro (opcional)</Label>
+                <Input
+                  id="pcw-bairro"
+                  value={neighborhood}
+                  maxLength={60}
+                  onChange={(e) => setNeighborhood(e.target.value)}
+                  placeholder="Batel"
+                />
+              </div>
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="space-y-3">
+              <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs whitespace-pre-wrap max-h-40 overflow-y-auto">
+                {message}
+              </div>
+              <label className="flex items-start gap-2 text-sm">
+                <Checkbox
+                  checked={aceite}
+                  onCheckedChange={(v) => setAceite(v === true)}
+                  className="mt-0.5"
+                  aria-label="Aceitar termos e políticas"
+                />
+                <span>
+                  Li e aceito os{" "}
+                  <Link to="/termos-orcamento-pre-aprovado" target="_blank" rel="noopener" className="underline">
+                    Termos, Condições, Valores e Prazos
+                  </Link>
+                  , a{" "}
+                  <Link to="/tabela-de-precos" target="_blank" rel="noopener" className="underline">
+                    tabela de preços
+                  </Link>{" "}
+                  e a{" "}
+                  <Link to="/politica-pecas-do-cliente" target="_blank" rel="noopener" className="underline">
+                    política de peças do cliente
+                  </Link>
+                  , incluindo a regra de valoração do equipamento em caso de sinistro.
+                </span>
+              </label>
+              <p className="text-xs text-muted-foreground">
+                O envio de fotos e vídeos das peças ou do equipamento é obrigatório para iniciar o atendimento.
+              </p>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-2 pt-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              disabled={step === 0}
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Voltar
+            </Button>
+            {step < 4 ? (
+              <Button size="sm" disabled={!canAdvance} onClick={() => setStep((s) => s + 1)}>
+                Continuar
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            ) : (
+              <Button size="sm" variant="whatsapp" disabled={!aceite} onClick={enviar}>
+                <MessageCircle className="h-4 w-4" />
+                Enviar no WhatsApp
+              </Button>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
+export default PcBuildWizard;
