@@ -176,6 +176,7 @@ const MontagemComoFunciona = () => (
               <p className="text-xs text-muted-foreground mt-3">
                 Veja também:{" "}
                 <Link to="/politica-pecas-do-cliente" className="underline">política de peças do cliente</Link> •{" "}
+                <Link to="/guias/como-escolher-uma-workstation" className="underline">como escolher uma workstation</Link> •{" "}
                 <Link to="/termos-eletronicos-e-informatica" className="underline">termos para eletrônicos e informática</Link> •{" "}
                 <Link to="/tabela-de-precos" className="underline">tabela de preços</Link>
               </p>
