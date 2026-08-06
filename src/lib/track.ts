@@ -190,3 +190,11 @@ export const trackNav = (extra: Omit<TrackParams, "event"> = {}) =>
 /** Uso da busca global (Cmd+K) e da página /buscar. */
 export const trackSearch = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "search_use", category: "engagement", ...extra });
+
+/** Download de PDF (pré-OS, checklist, tabela) — mede material entregue ao lead. */
+export const trackPdfDownload = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "pdf_download", category: "conversion", ...extra });
+
+/** Upload de foto/vídeo obrigatório concluído em quiz/wizard. */
+export const trackMediaUpload = (extra: Omit<TrackParams, "event"> = {}) =>
+  trackClick({ event: "media_upload", category: "engagement", ...extra });
