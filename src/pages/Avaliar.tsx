@@ -306,6 +306,13 @@ const Avaliar = () => {
               <p className="text-xs text-muted-foreground">
                 Avaliações passam por conferência antes de irem ao ar e apenas as autorizadas são publicadas.
               </p>
+              <p className="text-xs text-muted-foreground">
+                Seus dados são tratados conforme a{" "}
+                <a href="/politica-de-privacidade" target="_blank" rel="noopener" className="underline">
+                  Política de Privacidade e LGPD
+                </a>
+                . Você pode revogar a autorização de publicação a qualquer momento.
+              </p>
             </Card>
           </>
         )}
