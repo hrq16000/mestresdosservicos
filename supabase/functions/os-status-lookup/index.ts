@@ -52,11 +52,18 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const body = (await req.json().catch(() => null)) as { phone?: string } | null
+    const startedAt = Date.now()
+    const body = (await req.json().catch(() => null)) as { phone?: string; consent?: boolean } | null
     const digits = (body?.phone ?? '').replace(/\D/g, '')
     const local = digits.replace(/^55/, '')
     if (local.length < 10 || local.length > 11) {
       return json({ error: 'Informe o WhatsApp com DDD (10 ou 11 dígitos).', code: 'invalid_phone' }, 400)
+    }
+    if (body?.consent !== true) {
+      return json(
+        { error: 'É necessário aceitar o aviso de privacidade para consultar os dados da OS.', code: 'consent_required' },
+        400,
+      )
     }
     // chave de comparação: DDD + 8 últimos dígitos (ignora o 9 extra)
     const ddd = local.slice(0, 2)
@@ -120,6 +127,28 @@ Deno.serve(async (req) => {
         }
       }),
     )
+
+    // Auditoria de acesso (LGPD): quem consultou, quando, de onde e o que foi exibido.
+    const maskedPhone = `(${ddd}) ****-${last8.slice(-4)}`
+    const viewedFields = [
+      'timeline',
+      ...(orders.some((o) => o.description) ? ['sintomas'] : []),
+      ...(orders.some((o) => o.media.length > 0) ? ['anexos'] : []),
+      ...(orders.some((o) => o.admin_notes) ? ['observacoes'] : []),
+    ]
+    await admin.from('os_lookup_audit').insert({
+      phone_masked: maskedPhone,
+      ip_address: ip,
+      user_agent: req.headers.get('user-agent'),
+      protocols: orders.map((o) => o.protocol),
+      results_count: orders.length,
+      viewed_fields: viewedFields,
+      consent: true,
+      outcome: orders.length ? 'ok' : 'not_found',
+      duration_ms: Date.now() - startedAt,
+    }).then(({ error: auditError }) => {
+      if (auditError) console.error('[os-status-lookup] audit', auditError)
+    })
 
     return json({ orders, count: orders.length })
   } catch (err) {
