@@ -19,6 +19,11 @@ import {
   ArrowLeft, Loader2, RefreshCw, Search, Download, Eye, MessageCircle, MapPin, Save,
 } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
+import { Star, BellRing } from "lucide-react";
+import {
+  buildReviewRequestVariant, buildReviewReminderText,
+} from "@/lib/reviewLink";
+import { trackReviewRequest } from "@/lib/track";
 
 type Status = "recebida" | "em_diagnostico" | "enviada_parceiro" | "concluida" | "cancelada";
 
@@ -347,6 +352,41 @@ const OrdensServicoPanel = () => {
                       <Button onClick={save} disabled={saving}>
                         {saving ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Save className="h-4 w-4 mr-2" />}
                         Salvar
+                      </Button>
+                    </div>
+                    <div className="flex flex-wrap gap-2 pt-2 border-t">
+                      <Button asChild variant="secondary" size="sm">
+                        <a
+                          href={`https://wa.me/${selected.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                            buildReviewRequestVariant({
+                              protocol: selected.protocol,
+                              nome: selected.name,
+                              servico: selected.description || undefined,
+                              source: "os_admin",
+                            }),
+                          )}`}
+                          target="_blank"
+                          rel="noopener"
+                          onClick={() => trackReviewRequest({ label: selected.protocol, location: "admin_os" })}
+                        >
+                          <Star className="h-4 w-4 mr-2" /> Pedir avaliação
+                        </a>
+                      </Button>
+                      <Button asChild variant="outline" size="sm">
+                        <a
+                          href={`https://wa.me/${selected.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+                            buildReviewReminderText({
+                              protocol: selected.protocol,
+                              nome: selected.name,
+                              servico: selected.description || undefined,
+                            }),
+                          )}`}
+                          target="_blank"
+                          rel="noopener"
+                          onClick={() => trackReviewRequest({ label: `${selected.protocol}-lembrete`, location: "admin_os_lembrete" })}
+                        >
+                          <BellRing className="h-4 w-4 mr-2" /> Reenviar lembrete
+                        </a>
                       </Button>
                     </div>
                   </div>
