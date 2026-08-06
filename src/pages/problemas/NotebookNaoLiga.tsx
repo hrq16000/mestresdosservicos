@@ -12,21 +12,24 @@ import TrustStrip from "@/components/TrustStrip";
 
 const SIGNALS = [
   "Nenhuma luz acende ao apertar o botão",
-  "Liga, mas a tela permanece preta",
-  "Acende o LED e desliga em seguida",
+  "Luzes acendem, mas não há imagem na tela",
+  "Liga e desliga rapidamente",
+  "Emite sons, bipes ou ruído incomum",
+  "Carregador ou conector aquecendo",
+  "Ventoinha gira, mas o sistema não inicia",
   "Liga só com a fonte conectada",
-  "Fica reiniciando antes de abrir o sistema",
-  "Ventoinha gira e nada aparece na tela",
-  "Cheiro forte, estalo ou aquecimento na fonte",
+  "Houve queda, líquido ou cheiro incomum",
 ];
 
 const TOC = [
+  { id: "nao-insistir", label: "Quando não insistir em ligar" },
   { id: "sinais", label: "Sinais" },
+  { id: "nao-liga-ou-sem-imagem", label: "Não liga ou liga sem imagem" },
   { id: "energia", label: "Energia, fonte e bateria" },
   { id: "tela-preta", label: "Liga mas a tela fica preta" },
   { id: "placa-mae", label: "Placa-mãe e curto" },
-  { id: "testes", label: "Testes que você pode fazer" },
-  { id: "parar", label: "Quando parar de tentar" },
+  { id: "testes", label: "Verificações seguras" },
+  { id: "dados", label: "Risco para os dados" },
   { id: "diagnostico", label: "Diagnóstico" },
   { id: "faq", label: "Perguntas frequentes" },
 ];
