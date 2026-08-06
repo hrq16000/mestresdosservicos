@@ -1,0 +1,1 @@
+import{j as i}from"./vendor-react-BgMExCV-.js";import{P as t}from"./PremiumRepairPageTemplate-D_7oy_Kw.js";import"./index-IDuZ4syT.js";import"./vendor-ui-CYZATOOS.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-CL_UP1d-.js";const s=()=>i.jsx(t,{city:"Curitiba",citySlug:"curitiba",type:"placa-de-video"});export{s as default};

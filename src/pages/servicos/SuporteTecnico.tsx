@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Headphones, Check, Clock, Shield, Users } from "lucide-react";
+import { Headphones, Check, Clock, Shield, Users, MonitorSmartphone, Repeat, Wifi, ClipboardCheck, Workflow, AlertTriangle } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,6 +8,37 @@ import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import EnterpriseHero from "@/components/enterprise/EnterpriseHero";
 import EnterpriseSchemas from "@/components/enterprise/EnterpriseSchemas";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndicators";
+import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
+import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
+import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
+
+const ESCOPO = [
+  { icon: MonitorSmartphone, label: "Computadores e usuários" },
+  { icon: Wifi, label: "Remoto e presencial" },
+  { icon: Repeat, label: "Avulso ou recorrente" },
+  { icon: ClipboardCheck, label: "Escopo autorizado antes da execução" },
+];
+
+const FLUXO = [
+  "Solicitação pelo WhatsApp com fotos e vídeos",
+  "Triagem do cenário e das informações enviadas",
+  "Impacto na operação e equipamentos afetados",
+  "Definição da modalidade: remoto ou presencial",
+  "Diagnóstico do que pode ser verificado",
+  "Autorização do escopo e do valor",
+  "Execução conforme o autorizado",
+  "Registro do que foi feito e orientação final",
+];
+
+const IMPACTO = [
+  "Um usuário afetado ou vários usuários parados",
+  "Equipamento usado por toda a operação",
+  "Rede, Wi-Fi ou impressão indisponível",
+  "Arquivos de trabalho inacessíveis",
+  "Acesso a sistema externo interrompido",
+  "Existe alternativa temporária enquanto o problema não é resolvido",
+];
 
 const FAQ = [
   {
@@ -35,6 +66,10 @@ const FAQ = [
 const TOC = [
   { id: "o-que-resolvemos", label: "O que podemos resolver" },
   { id: "como-funciona", label: "Como funciona o suporte remoto" },
+  { id: "modalidades", label: "Avulso e recorrente" },
+  { id: "fluxo", label: "Fluxo do atendimento" },
+  { id: "impacto", label: "Impacto e prioridade" },
+  { id: "terceiros", label: "Sistemas de terceiros" },
   { id: "limites", label: "Limites do atendimento remoto" },
   { id: "faq", label: "Perguntas frequentes" },
 ];
@@ -130,6 +165,7 @@ const SuporteTecnico = () => {
                 </p>
               </>
             }
+            footer={<BusinessScopeIndicators indicators={ESCOPO} tone="onDark" />}
           />
 
           <div className="container max-w-4xl pt-8">
@@ -208,6 +244,127 @@ const SuporteTecnico = () => {
           {/* Limites */}
           <section className="py-16 bg-background">
             <div className="container">
+              <div className="max-w-4xl mx-auto space-y-14">
+                <div>
+                  <h2 id="modalidades" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+                    Atendimento avulso e recorrente
+                  </h2>
+                  <p className="text-muted-foreground mb-6">
+                    A modalidade define como o chamado é aberto, avaliado e autorizado.
+                  </p>
+                  <SupportModelComparison
+                    models={[
+                      {
+                        title: "Atendimento avulso",
+                        summary: "Demanda pontual, aberta por chamado, com escopo avaliado caso a caso.",
+                        items: [
+                          "Escopo definido por chamado",
+                          "Agenda conforme disponibilidade",
+                          "Diagnóstico padrão de R$ 99,99 (até 30 min)",
+                          "Autorização antes da execução",
+                          "Cobrança conforme o serviço realizado",
+                        ],
+                      },
+                      {
+                        title: "Atendimento recorrente",
+                        summary: "Necessidades frequentes, com levantamento inicial e histórico dos equipamentos.",
+                        items: [
+                          "Levantamento inicial do cenário",
+                          "Múltiplos equipamentos acompanhados",
+                          "Histórico por equipamento e por chamado",
+                          "Verificações preventivas combinadas",
+                          "Regras definidas no escopo contratado",
+                        ],
+                      },
+                    ]}
+                    note="O atendimento recorrente não significa suporte ilimitado. Frequência, prioridade, modalidades e responsabilidades precisam ser definidas no escopo contratado."
+                  />
+                </div>
+
+                <div>
+                  <h2 id="fluxo" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24 flex items-center gap-2">
+                    <Workflow className="h-6 w-6 text-primary" aria-hidden /> Fluxo do atendimento
+                  </h2>
+                  <p className="text-muted-foreground mb-6">
+                    As etapas não acontecem necessariamente em uma única visita: parte depende do que for verificado
+                    e do que for autorizado.
+                  </p>
+                  <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {FLUXO.map((step, i) => (
+                      <li key={step} className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
+                        <span className="w-7 h-7 shrink-0 rounded-full bg-primary text-primary-foreground text-sm font-bold flex items-center justify-center">
+                          {i + 1}
+                        </span>
+                        <span className="text-sm text-foreground leading-relaxed">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div>
+                  <h2 id="impacto" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24 flex items-center gap-2">
+                    <AlertTriangle className="h-6 w-6 text-primary" aria-hidden /> Impacto na operação e prioridade
+                  </h2>
+                  <p className="text-muted-foreground mb-6">
+                    Descrever o impacto ajuda a organizar a triagem do chamado.
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {IMPACTO.map((i) => (
+                      <li key={i} className="rounded-xl border border-border bg-muted/30 p-4 text-sm text-foreground">{i}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 rounded-xl border border-secondary/40 bg-secondary/10 p-4 text-sm text-foreground">
+                    O impacto informado ajuda na triagem, mas prazo e prioridade dependem de disponibilidade, escopo e
+                    eventual contratação específica.
+                  </p>
+                  <BusinessInlineCTA
+                    className="mt-8"
+                    title="Chamado de empresa?"
+                    description="Descreva o equipamento, o usuário afetado e o impacto, com fotos e vídeos do cenário."
+                    label="Solicitar suporte para a empresa"
+                    service="Suporte técnico empresarial"
+                  />
+                </div>
+
+                <div>
+                  <h2 id="terceiros" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+                    O que depende de fornecedor, autorização ou especialização
+                  </h2>
+                  <p className="text-muted-foreground mb-6">
+                    A separação de responsabilidade é dita antes para evitar expectativa incorreta.
+                  </p>
+                  <ThirdPartyLimits
+                    canCheck={[
+                      "Computador e sistema operacional",
+                      "Rede local e conectividade",
+                      "Acesso local e configurações",
+                      "Mensagem de erro exibida",
+                      "Permissões já disponíveis no equipamento",
+                    ]}
+                    vendorDependent={[
+                      "Erro interno do sistema contratado",
+                      "Licença e ativação",
+                      "Servidor externo e indisponibilidade da plataforma",
+                      "Conta, autenticação e recuperação de acesso",
+                      "Integrações entre plataformas",
+                    ]}
+                    notWithoutAuth={[
+                      "Alteração de política interna",
+                      "Redefinição de credencial de terceiros",
+                      "Qualquer forma de bypass",
+                      "Modificação de sistema corporativo",
+                      "Acesso administrativo indevido",
+                    ]}
+                    moreTo="/backup-dados"
+                    moreLabel="Backup e segurança dos dados"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-16 bg-muted/30">
+            <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 id="limites" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
                   Limites do atendimento remoto
@@ -228,7 +385,7 @@ const SuporteTecnico = () => {
           </section>
 
           {/* FAQ */}
-          <section className="py-16 bg-muted/30">
+          <section className="py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 id="faq" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">

@@ -23,6 +23,10 @@ interface Props {
   ctaService?: string;
   ctaCity?: string;
   ctaLabel?: string;
+  /** Substitui a faixa de confiança padrão (ex.: linha de autoridade empresarial). */
+  trust?: React.ReactNode;
+  /** Bloco adicional abaixo da faixa de confiança (pilares, indicadores de escopo). */
+  footer?: React.ReactNode;
   className?: string;
 }
 
@@ -40,6 +44,8 @@ const EnterpriseHero = ({
   ctaService,
   ctaCity = "Curitiba",
   ctaLabel,
+  trust,
+  footer,
   className,
 }: Props) => (
   <section className={cn("bg-hero py-12 md:py-20", className)}>
@@ -84,7 +90,8 @@ const EnterpriseHero = ({
           </Button>
         </div>
 
-        <TrustStrip tone="onDark" className="mt-8 text-left" />
+        {trust ?? <TrustStrip tone="onDark" className="mt-8 text-left" />}
+        {footer && <div className="mt-6">{footer}</div>}
       </div>
     </div>
   </section>
