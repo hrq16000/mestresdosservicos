@@ -57,7 +57,9 @@ export function trackClick(params: TrackParams) {
     const utm_content = [slug(origin) || "site", slug(params.neighborhood) || "sem-bairro"].join("__");
 
     // UTMs reais da URL de entrada (persistidos) — prevalecem sobre os derivados.
-    const persisted = getUtms();
+    const persisted = Object.fromEntries(
+      Object.entries(getUtms()).filter(([, v]) => v !== undefined && v !== null && v !== ""),
+    );
 
     const payload = {
       event: params.event,
