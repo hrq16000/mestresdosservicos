@@ -16,7 +16,7 @@ import CtaQrCode from "@/components/CtaQrCode";
 import { trackClick } from "@/lib/track";
 import {
   Loader2, Search, MessageCircle, Phone, Copy, Share2, Clock,
-  AlertTriangle, CheckCircle2, FlaskConical, Send, Truck, RefreshCw, ShieldCheck,
+  AlertTriangle, CheckCircle2, FlaskConical, Send, Truck, RefreshCw, ShieldCheck, FileDown,
 } from "lucide-react";
 
 type Media = { url: string; name: string; type: string };
@@ -94,6 +94,7 @@ const StatusOS = () => {
   const [error, setError] = useState<string | null>(null);
   const [slow, setSlow] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [pdfFor, setPdfFor] = useState<string | null>(null);
   const [lastSync, setLastSync] = useState<Date | null>(null);
   const lastPhone = useRef<string>("");
 
@@ -451,6 +452,55 @@ const StatusOS = () => {
                         </Button>
                         <Button type="button" variant="outline" className="min-h-11" onClick={() => copyLink(o.protocol)}>
                           <Copy className="h-4 w-4 mr-2" /> Copiar link
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          className="min-h-11"
+                          disabled={pdfFor === o.protocol}
+                          onClick={async () => {
+                            setPdfFor(o.protocol);
+                            const idxNow = STEPS.findIndex((s) => s.key === o.status);
+                            try {
+                              const { generateOsStatusPdf } = await import("@/lib/osStatusPdf");
+                              await generateOsStatusPdf({
+                                protocol: o.protocol,
+                                statusLabel: o.status_label,
+                                progress: o.progress,
+                                createdAt: o.created_at,
+                                statusUpdatedAt: o.status_updated_at,
+                                eta: o.eta,
+                                slaState: o.sla_state,
+                                description: o.description,
+                                address: o.address,
+                                adminNotes: o.admin_notes,
+                                steps: STEPS.map((s, i) => ({
+                                  label: s.label,
+                                  done: idxNow >= 0 && i <= idxNow,
+                                  current: i === idxNow,
+                                })),
+                                photos: o.media.filter((m) => !m.type?.startsWith("video")).map((m) => m.url),
+                              });
+                              trackClick({
+                                event: "os_status_pdf",
+                                category: "engagement",
+                                surface: "status_os",
+                                label: o.protocol,
+                              });
+                            } catch (err) {
+                              console.error("[status-os] pdf", err);
+                              toast.error("Não foi possível gerar o PDF agora. Tente novamente em instantes.");
+                            } finally {
+                              setPdfFor(null);
+                            }
+                          }}
+                        >
+                          {pdfFor === o.protocol ? (
+                            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          ) : (
+                            <FileDown className="h-4 w-4 mr-2" />
+                          )}
+                          Baixar PDF
                         </Button>
                         <Button asChild variant="outline" className="min-h-11">
                           <a
