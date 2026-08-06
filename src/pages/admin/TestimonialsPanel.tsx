@@ -89,6 +89,7 @@ const TestimonialsPanel = () => {
 
   const uploadPhoto = async (file: File): Promise<string | null> => {
     setUploading(true);
+    setUploading(true);
     try {
       const ext = file.name.split(".").pop() || "jpg";
       const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
