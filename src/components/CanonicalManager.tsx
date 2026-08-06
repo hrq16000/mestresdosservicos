@@ -13,6 +13,17 @@ const SITE = "https://www.mestredosservicos.com.br";
  *  2. mantém o canonical declarado pela página (data-rh="true"), se existir;
  *  3. caso a rota não declare nenhum, cria um autorreferente pelo pathname.
  */
+/** Normaliza para o host canônico com www (o mesmo anunciado no sitemap). */
+const normalize = (href: string) => {
+  try {
+    const u = new URL(href, SITE);
+    if (u.hostname === "mestredosservicos.com.br") u.hostname = "www.mestredosservicos.com.br";
+    return u.toString().replace(/\/$/, u.pathname === "/" ? "/" : "");
+  } catch {
+    return href;
+  }
+};
+
 const CanonicalManager = () => {
   const { pathname } = useLocation();
 
@@ -27,6 +38,10 @@ const CanonicalManager = () => {
 
       if (fromHelmet) {
         links.forEach((l) => l !== fromHelmet && l.remove());
+        const normalized = normalize(fromHelmet.getAttribute("href") || "");
+        if (normalized && fromHelmet.getAttribute("href") !== normalized) {
+          fromHelmet.setAttribute("href", normalized);
+        }
         return;
       }
 
