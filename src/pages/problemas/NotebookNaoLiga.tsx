@@ -145,12 +145,23 @@ const NotebookNaoLiga = () => {
                 defaultCity="Curitiba"
                 equipmentType="Notebook"
               />
-              <ProblemSignals signals={SIGNALS} className="mt-6" />
+              <TrustStrip className="mt-5" />
+              <ProblemSignals signals={SIGNALS} className="mt-5" />
             </div>
           </section>
 
           <section className="py-8">
             <div className="container max-w-3xl space-y-8">
+              <div id="nao-insistir" className="scroll-mt-24">
+                <EditorialCallout variant="limites" title="Quando não insistir em ligar">
+                  <p>
+                    Quando há líquido, cheiro incomum, aquecimento extremo, estalos ou bateria
+                    deformada, insistir em ligar pode ampliar o dano. Desconecte a energia quando for
+                    seguro e solicite avaliação.
+                  </p>
+                </EditorialCallout>
+              </div>
+
               <PageTableOfContents items={TOC} />
 
               <div id="sinais" className="scroll-mt-24">
