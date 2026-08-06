@@ -37,11 +37,6 @@ import NotFound from "./pages/NotFound";
 
 // Admin Panel
 
-// Bairro × Serviço (~672 páginas locais). O componente e o dataset pesado
-// (BAIRRO_SERVICOS) só são baixados quando o usuário visita /local/:slug,
-// evitando carregamento eager no bundle principal.
-const BairroServicoPage = lazy(() => import("./components/BairroServicoPage"));
-
 // Bairros principais (Marido de Aluguel)
 
 // Termos
@@ -63,6 +58,11 @@ const BairroServicoPage = lazy(() => import("./components/BairroServicoPage"));
 import CookieConsent from "./components/CookieConsent";
 
 import { lazy, Suspense } from "react";
+
+// Bairro × Serviço (~672 páginas locais). O componente e o dataset pesado
+// (BAIRRO_SERVICOS) só são baixados quando o usuário visita /local/:slug,
+// evitando carregamento eager no bundle principal.
+const BairroServicoPage = lazy(() => import("./components/BairroServicoPage"));
 
 // Lazy-loaded pages (code-split per route to keep index.js small)
 const MarcaCidade = lazy(() => import("./pages/MarcaCidade"));

@@ -1,0 +1,22 @@
+{
+  "$comment": "Gate operacional da RODADA 3L. Fail-closed: enquanto status != 'confirmada', a rota /servicos/montagem-de-pc NAO pode existir no app, no manifesto de rotas nem nos sitemaps.",
+  "route": "/servicos/montagem-de-pc",
+  "status": "nao-comprovada",
+  "reviewedAt": "2026-08-06",
+  "reviewedBy": "auditoria-automatizada",
+  "sourceOfTruth": null,
+  "capabilities": {
+    "montagem-fisica": { "confirmada": false, "fonte": null },
+    "avaliacao-compatibilidade": { "confirmada": false, "fonte": null },
+    "fonte-e-consumo": { "confirmada": false, "fonte": null },
+    "refrigeracao": { "confirmada": false, "fonte": null },
+    "bios-uefi": { "confirmada": false, "fonte": null },
+    "instalacao-drivers": { "confirmada": false, "fonte": null },
+    "teste-memoria": { "confirmada": false, "fonte": null },
+    "teste-temperatura": { "confirmada": false, "fonte": null },
+    "teste-estabilidade": { "confirmada": false, "fonte": null },
+    "politica-pecas-do-cliente": { "confirmada": false, "fonte": null },
+    "politica-garantia": { "confirmada": false, "fonte": null },
+    "autorizacao-comercial": { "confirmada": false, "fonte": null }
+  }
+}

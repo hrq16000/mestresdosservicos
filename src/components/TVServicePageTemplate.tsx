@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import NetworkPeripheralsSection from "@/components/NetworkPeripheralsSection";
 
 const SITE = "https://mestredosservicos.com.br";
 
@@ -49,6 +50,8 @@ export interface TVServicePageProps {
   aggregate?: { rating: string; count: string };
   finalCtaTitle?: string;
   finalCtaSubtitle?: string;
+  /** Renderiza o bloco de impressoras/periféricos tratados como dispositivos de rede. */
+  showNetworkPeripherals?: boolean;
 }
 
 function buildSchemas(props: TVServicePageProps) {
@@ -248,6 +251,8 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
               </div>
             </section>
           )}
+
+          {props.showNetworkPeripherals && <NetworkPeripheralsSection city={props.city} />}
 
           <section className="py-16 bg-muted/50">
             <div className="container max-w-3xl">

@@ -158,6 +158,14 @@ export function wifiFaqsFor(place: string): TVFaqEntry[] {
       q: `Fazem cabeamento estruturado em ${place}?`,
       a: `Sim. Passagem de cabo, crimpagem, patch panel e organização de rack para residências e escritórios em ${place}. Ideal para home office, streaming 4K e câmeras IP.`,
     },
+    {
+      q: `Configuram impressora em rede em ${place}?`,
+      a: `Sim, quando a impressora já está funcional: instalamos o driver oficial, colocamos o equipamento na rede Wi-Fi ou cabeada, definimos IP fixo, liberamos o compartilhamento entre os computadores e destravamos a fila de impressão. Também reconfiguramos após troca de roteador.`,
+    },
+    {
+      q: "Vocês consertam a impressora nesta visita de rede?",
+      a: "Não. Nesta página o atendimento de impressoras e periféricos se limita à configuração, comunicação e compartilhamento em rede. Defeitos mecânicos ou eletrônicos (roletes, fusor, cabeçote, placa) dependem de assistência específica para o equipamento.",
+    },
   ];
 }
 
