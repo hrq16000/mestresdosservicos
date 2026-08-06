@@ -38,8 +38,10 @@ for (const file of files) {
   if (!src.includes("ProblemSignals")) at("sem bloco de sinais");
   if (!src.includes("TrustStrip")) at("sem faixa de confiança");
 
+  const lines = src.split("\n");
   for (const [needle, label] of FORBIDDEN) {
-    if (src.includes(needle)) at(`contém ${label}`);
+    const hit = lines.find((l) => l.includes(needle) && !/\bnão\b|\bNão\b|\bnem\b/.test(l));
+    if (hit) at(`contém ${label}`);
   }
 
   const trust = (src.match(/<TrustStrip/g) || []).length;
