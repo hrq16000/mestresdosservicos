@@ -6,6 +6,8 @@ describe("CityQuickChips", () => {
   beforeEach(() => {
     (window as unknown as { dataLayer: unknown[] }).dataLayer = [];
     localStorage.clear();
+    // trackClick só dispara com consentimento de analytics (LGPD).
+    localStorage.setItem("mds_consent", "granted");
   });
 
   it("renderiza chips das 4 cidades-foco e dispara dataLayer com city/neighborhood", () => {
