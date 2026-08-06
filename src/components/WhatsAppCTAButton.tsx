@@ -103,13 +103,16 @@ const WhatsAppCTAButton = ({
   }, [pageGlow]);
 
   return (
-    <div className={cn("flex flex-col items-center gap-1.5", fullWidth && "w-full", containerClassName)}>
+    <div className={cn("flex max-w-full flex-col items-center gap-1.5", fullWidth && "w-full", containerClassName)}>
       <Button
         variant={variant}
         size={size}
         data-testid="whatsapp-cta-button"
+        data-cta-placement={placement}
         className={cn(
-          "gap-2 cta-shine cta-glow",
+          // max-w-full + wrap evitam overflow horizontal em telas de 360/390px,
+          // onde o rótulo longo do CTA estourava a viewport.
+          "gap-2 cta-shine cta-glow max-w-full whitespace-normal text-balance h-auto min-h-11 py-3",
           placement === "mid" && "shadow-md",
           fullWidth && "w-full",
           className
@@ -136,8 +139,8 @@ const WhatsAppCTAButton = ({
           setOpen(true);
         }}
       >
-        {icon ?? <MessageCircle className="h-5 w-5" />}
-        {resolvedLabel}
+        {icon ?? <MessageCircle className="h-5 w-5 shrink-0" />}
+        <span className="min-w-0">{resolvedLabel}</span>
       </Button>
       {showNotice && (
         <p
