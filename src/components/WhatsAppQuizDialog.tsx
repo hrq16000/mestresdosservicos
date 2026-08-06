@@ -16,6 +16,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadQuizMedia } from "@/lib/quizUpload";
 import { toast } from "sonner";
 import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
@@ -911,12 +912,8 @@ const WhatsAppQuizDialog = ({
   type UploadResult = { ok: true; url: string } | { ok: false; error: string };
   const uploadOne = async (file: File): Promise<UploadResult> => {
     const doAttempt = async () => {
-      const fd = new FormData();
-      fd.append("file", file);
-      const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
-      if (error) throw new Error(error.message || "Falha na função quiz-upload");
-      if (!data?.url) throw new Error("Resposta sem URL pública");
-      return data.url as string;
+      const { url } = await uploadQuizMedia(file);
+      return url;
     };
     try {
       const url = await doAttempt();

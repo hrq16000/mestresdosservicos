@@ -1097,6 +1097,10 @@ export type Database = {
           unidades: number
         }[]
       }
+      finalize_triage_whatsapp: {
+        Args: { _id: string; _payload_hash?: string; _payload_length?: number }
+        Returns: boolean
+      }
       get_seo_overrides_public: {
         Args: never
         Returns: {

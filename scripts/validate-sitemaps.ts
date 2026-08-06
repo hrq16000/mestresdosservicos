@@ -10,7 +10,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 
-const SITE = "https://mestredosservicos.com.br";
+const SITE = "https://www.mestredosservicos.com.br";
+/** Remove o host (com ou sem www) para comparar caminhos entre fontes. */
+const stripHost = (u: string) => u.replace(/^https?:\/\/(www\.)?[^/]+/i, "") || "/";
 const ROOT = path.resolve(process.cwd(), "public");
 
 function readLocs(file: string): string[] {
@@ -18,18 +20,19 @@ function readLocs(file: string): string[] {
   return Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1].trim());
 }
 
-const sitemaps = [
-  "sitemap.xml",
-  "sitemap-locations.xml",
-  "sitemap-neighborhoods.xml",
-  "sitemap-services.xml",
-  "sitemap-tecnicos.xml",
-  "sitemap-blog.xml",
-  "sitemap-construcao.xml",
-  "sitemap-eletronicos.xml",
-  "sitemap-premium.xml",
-  "sitemap-servicos-cidade.xml",
-];
+// A fonte da verdade é o sitemap-index: todo sitemap listado nele é validado.
+const indexXml = fs.readFileSync(path.join(ROOT, "sitemap-index.xml"), "utf8");
+const indexed = Array.from(indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) =>
+  stripHost(m[1].trim()).replace(/^\//, ""),
+);
+
+const missingFiles = indexed.filter((f) => !fs.existsSync(path.join(ROOT, f)));
+const onDisk = fs
+  .readdirSync(ROOT)
+  .filter((f) => /^sitemap.*\.xml$/.test(f) && f !== "sitemap-index.xml");
+const notIndexed = onDisk.filter((f) => !indexed.includes(f));
+
+const sitemaps = indexed.filter((f) => fs.existsSync(path.join(ROOT, f)));
 
 const robots = fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8");
 const disallows = robots
@@ -68,7 +71,7 @@ if (crossDup.length) {
 
 // Robots blocked
 const blocked = Array.from(allUrls.keys()).filter((u) => {
-  const p = u.replace(SITE, "");
+  const p = stripHost(u);
   return disallows.some((d) => d && p.startsWith(d));
 });
 if (blocked.length) {
@@ -77,7 +80,7 @@ if (blocked.length) {
 }
 
 // Manifest pages missing from sitemaps
-const sitemapPaths = new Set(Array.from(allUrls.keys()).map((u) => u.replace(SITE, "") || "/"));
+const sitemapPaths = new Set(Array.from(allUrls.keys()).map(stripHost));
 const manifestMissing = Array.from(manifestPaths).filter((p) => !sitemapPaths.has(p));
 if (manifestMissing.length) {
   console.log(`\n⚠ ${manifestMissing.length} manifest route(s) NOT in any sitemap (first 15):`);
@@ -88,6 +91,40 @@ if (manifestMissing.length) {
 const local = new Set([...readLocs("sitemap-locations.xml"), ...readLocs("sitemap-neighborhoods.xml")]);
 console.log(`\nLocal pages (locations + neighborhoods): ${local.size} unique URLs`);
 
-const errors = blocked.length;
+// Host inconsistente (apex vs www) dentro dos sitemaps
+const wrongHost = Array.from(allUrls.keys()).filter((u) => !u.startsWith(SITE));
+if (wrongHost.length) {
+  console.log(`\n✗ ${wrongHost.length} URL(s) com host fora de ${SITE} (primeiras 10):`);
+  wrongHost.slice(0, 10).forEach((u) => console.log(`  ${u}`));
+}
+
+if (missingFiles.length) {
+  console.log(`\n✗ ${missingFiles.length} sitemap(s) listados no index mas ausentes em public/:`);
+  missingFiles.forEach((f) => console.log(`  ${f}`));
+}
+if (notIndexed.length) {
+  console.log(`\n✗ ${notIndexed.length} sitemap(s) em public/ fora do sitemap-index.xml:`);
+  notIndexed.forEach((f) => console.log(`  ${f}`));
+}
+
+// robots.txt deve apontar o index (e não ficar desatualizado listando parciais)
+const robotsSitemaps = Array.from(robots.matchAll(/^Sitemap:\s*(\S+)/gim)).map((m) =>
+  stripHost(m[1]).replace(/^\//, ""),
+);
+const robotsMissing = robotsSitemaps.filter((f) => !fs.existsSync(path.join(ROOT, f)));
+if (robotsMissing.length) {
+  console.log(`\n✗ robots.txt aponta ${robotsMissing.length} sitemap(s) inexistente(s): ${robotsMissing.join(", ")}`);
+}
+if (!robotsSitemaps.includes("sitemap-index.xml")) {
+  console.log("\n✗ robots.txt não referencia sitemap-index.xml");
+}
+
+const errors =
+  blocked.length +
+  wrongHost.length +
+  missingFiles.length +
+  notIndexed.length +
+  robotsMissing.length +
+  (robotsSitemaps.includes("sitemap-index.xml") ? 0 : 1);
 console.log(`\n${errors === 0 ? "✓ No blocking issues" : `✗ ${errors} blocking issue(s)`}\n`);
 process.exit(errors > 0 ? 1 : 0);

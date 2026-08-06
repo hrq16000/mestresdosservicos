@@ -13,3 +13,13 @@ export const isTriageEnabled = (opts: { previewRoute?: boolean } = {}) => {
   // Default: liberado apenas dentro da rota /triagem-preview
   return Boolean(opts.previewRoute);
 };
+
+/**
+ * Uploads de mídia do quiz via signed upload URL (browser → Storage direto),
+ * substituindo o caminho que trafega pela edge function com service role.
+ * Default: desligado (opt-in por `VITE_SIGNED_UPLOAD`).
+ */
+export const isSignedUploadEnabled = () => {
+  const v = raw("VITE_SIGNED_UPLOAD");
+  return v === "true" || v === "1" || v === "on";
+};

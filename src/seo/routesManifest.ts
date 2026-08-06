@@ -1157,6 +1157,42 @@ for (const bs of BAIRRO_SERVICOS) {
   });
 }
 
+// ---- Combos /tecnicos/:servico/:bairro-cidade (espelha sitemap-tecnicos-bairros.xml) ----
+const TECNICOS_COMBO_SERVICOS: { slug: string; label: string }[] = [
+  { slug: "marido-de-aluguel", label: "Marido de aluguel" },
+  { slug: "eletrica", label: "Eletricista" },
+  { slug: "hidraulica", label: "Encanador" },
+  { slug: "montagem-moveis", label: "Montagem de móveis" },
+  { slug: "pintura", label: "Pintor" },
+];
+const TECNICOS_COMBO_BAIRROS: { slug: string; nome: string; citySlug: string; cityName: string }[] = [
+  { slug: "centro", nome: "Centro", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "batel", nome: "Batel", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "agua-verde", nome: "Água Verde", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "bigorrilho", nome: "Bigorrilho", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "boa-vista", nome: "Boa Vista", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "cabral", nome: "Cabral", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "juveve", nome: "Juvevê", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "portao", nome: "Portão", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "santa-felicidade", nome: "Santa Felicidade", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "ecoville", nome: "Ecoville", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "alto-da-gloria", nome: "Alto da Glória", citySlug: "curitiba", cityName: "Curitiba" },
+  { slug: "cristo-rei", nome: "Cristo Rei", citySlug: "curitiba", cityName: "Curitiba" },
+];
+for (const s of TECNICOS_COMBO_SERVICOS) {
+  for (const b of TECNICOS_COMBO_BAIRROS) {
+    PRERENDER_ROUTES.push(
+      bairroRoute({
+        serviceName: s.label,
+        bairro: b.nome,
+        cityName: b.cityName,
+        citySlug: b.citySlug,
+        path: `/tecnicos/${s.slug}/${b.slug}-${b.citySlug}`,
+      }),
+    );
+  }
+}
+
 // Pós-processamento final: aplica auto-trim em TODAS as rotas (incluindo /local/*)
 for (const r of PRERENDER_ROUTES) {
   if (r.title && r.title.length > 70) r.title = smartTrim(r.title, 70);

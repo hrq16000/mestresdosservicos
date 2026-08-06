@@ -40,6 +40,23 @@ jobs:
       - name: Vite build (inclui plugin de prerender SEO)
         run: bun run build
 
+      - name: Upload de source maps para o Sentry (release)
+        if: github.ref == 'refs/heads/main'
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
+        run: |
+          if [ -z "$SENTRY_AUTH_TOKEN" ] || [ -z "$SENTRY_ORG" ] || [ -z "$SENTRY_PROJECT" ]; then
+            echo "::warning::SENTRY_AUTH_TOKEN/SENTRY_ORG/SENTRY_PROJECT ausentes — upload de source maps ignorado."
+            exit 0
+          fi
+          RELEASE="${GITHUB_SHA::7}"
+          bunx @sentry/cli releases new "$RELEASE"
+          bunx @sentry/cli sourcemaps inject dist
+          bunx @sentry/cli sourcemaps upload --release "$RELEASE" dist
+          bunx @sentry/cli releases finalize "$RELEASE"
+
       - name: Validar artefatos de prerender
         run: |
           test -f dist/index.html
@@ -60,6 +77,9 @@ jobs:
 
       - name: Validar sitemaps & manifesto SEO
         run: bun run check:sitemaps
+
+      - name: Sitemap + canônicos + HTTP 200 (rotas cidade/bairro)
+        run: bun run check:city-routes | tee reports/city-routes.txt
 
       - name: Link-check interno (bairro × serviço × marca, 200 + sitemap + redirects)
         run: bun run check:internal-links | tee reports/internal-links.txt
@@ -96,7 +116,7 @@ jobs:
             echo ""
             echo "Baixe o artifact **seo-validation-reports** acima e abra os arquivos abaixo:"
             echo ""
-            for f in social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt internal-links.txt; do
+            for f in city-routes.txt social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt internal-links.txt; do
               if [ -f "reports/$f" ]; then
                 size=$(stat -c%s "reports/$f" 2>/dev/null || echo "?")
                 echo "- \`reports/$f\` (${size} bytes)"
@@ -148,6 +168,8 @@ jobs:
       - run: bunx playwright install --with-deps chromium
       - run: bun run build
       - run: bunx playwright test
+      - name: GA4 tracking mobile (WhatsApp + Ligação)
+        run: bun run test:e2e:ga4
       - if: always()
         uses: actions/upload-artifact@v4
         with:

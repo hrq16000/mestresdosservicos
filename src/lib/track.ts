@@ -41,6 +41,19 @@ export function trackClick(params: TrackParams) {
     if (!consent && !isEssential) {
       return;
     }
+    // GA4/Ads: normalização de origem, bairro e serviço em utm_term/utm_content.
+    const slug = (v?: string) =>
+      (v ?? "")
+        .toString()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+    const origin = params.surface ?? params.placement ?? "site";
+    const utm_term = slug(params.service) || "geral";
+    const utm_content = [slug(origin) || "site", slug(params.neighborhood) || "sem-bairro"].join("__");
+
     const payload = {
       event: params.event,
       event_category: params.category ?? "engagement",
@@ -53,6 +66,8 @@ export function trackClick(params: TrackParams) {
       placement: params.placement,
       surface: params.surface,
       value: params.value,
+      utm_term,
+      utm_content,
       page_path: window.location.pathname,
       timestamp: Date.now(),
     };
