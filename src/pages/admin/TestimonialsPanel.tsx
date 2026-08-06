@@ -455,16 +455,25 @@ const TestimonialsPanel = () => {
                   <p className="text-sm text-muted-foreground">{t.testimonial_text}</p>
                   <div className="flex flex-wrap items-center gap-3 mt-2 text-xs">
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                      <Switch checked={t.is_approved} onCheckedChange={(v) => update(t.id, { is_approved: v })} /> Aprovado
+                      <Switch
+                        checked={t.is_approved}
+                        onCheckedChange={(v) => update(t.id, { is_approved: v }, v ? "is_approved_on" : "is_approved_off")}
+                      /> Aprovado
                     </label>
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
                       <Switch checked={t.is_featured} onCheckedChange={(v) => update(t.id, { is_featured: v })} /> Destaque
                     </label>
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                      <Switch checked={t.is_published} onCheckedChange={(v) => update(t.id, { is_published: v })} /> Publicado
+                      <Switch
+                        checked={t.is_published}
+                        onCheckedChange={(v) => update(t.id, { is_published: v }, v ? "is_published_on" : "is_published_off")}
+                      /> Publicado
                     </label>
                     <label className="inline-flex items-center gap-1.5 cursor-pointer">
-                      <Switch checked={t.is_blocked} onCheckedChange={(v) => update(t.id, { is_blocked: v })} /> Bloqueado
+                      <Switch
+                        checked={t.is_blocked}
+                        onCheckedChange={(v) => update(t.id, { is_blocked: v }, v ? "is_blocked_on" : "is_blocked_off")}
+                      /> Bloqueado
                     </label>
                     <label className="inline-flex items-center gap-1 text-xs cursor-pointer border border-border rounded px-1.5 py-0.5 hover:bg-muted">
                       <Upload className="h-3 w-3" /> Foto
@@ -475,7 +484,29 @@ const TestimonialsPanel = () => {
                         onChange={(e) => handleRowFile(t.id, e.target.files?.[0])}
                       />
                     </label>
+                    <button
+                      type="button"
+                      onClick={() => toggleLog(t.id)}
+                      className="inline-flex items-center gap-1 border border-border rounded px-1.5 py-0.5 hover:bg-muted"
+                    >
+                      <History className="h-3 w-3" /> Histórico
+                    </button>
                   </div>
+                  {openLog === t.id && (
+                    <div className="mt-2 rounded-lg border border-border/60 bg-muted/30 p-2 text-xs space-y-1">
+                      {!logs[t.id] && <p className="text-muted-foreground">Carregando histórico…</p>}
+                      {logs[t.id]?.length === 0 && (
+                        <p className="text-muted-foreground">Sem moderações registradas para este depoimento.</p>
+                      )}
+                      {logs[t.id]?.map((l) => (
+                        <p key={l.id}>
+                          <strong>{ACTION_LABEL[l.action] || l.action}</strong> ·{" "}
+                          {new Date(l.created_at).toLocaleString("pt-BR")} · {l.actor_email || "admin"}
+                          {l.reason ? ` · motivo: ${l.reason}` : ""}
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 <Button variant="ghost" size="icon" onClick={() => remove(t.id)}>
                   <Trash2 className="h-4 w-4 text-destructive" />
