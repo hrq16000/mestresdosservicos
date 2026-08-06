@@ -21,6 +21,26 @@ export function initSentry() {
       replaysSessionSampleRate: 0,
       replaysOnErrorSampleRate: 0.1,
       integrations: [Sentry.browserTracingIntegration(), Sentry.replayIntegration()],
+      beforeSend(event, hint) {
+        // Classifica falhas de carregamento de chunk e de hidratação para que
+        // as regras de alerta do Sentry possam filtrar por `failure_type`.
+        const msg =
+          (hint?.originalException as Error | undefined)?.message ??
+          event.exception?.values?.[0]?.value ??
+          "";
+        let failureType: string | null = null;
+        if (/Failed to fetch dynamically imported module|Loading chunk|ChunkLoadError|Importing a module script failed/i.test(msg)) {
+          failureType = "chunk_load";
+        } else if (/Hydration failed|Text content does not match|did not match|Minified React error #(418|423|425)/i.test(msg)) {
+          failureType = "hydration";
+        }
+        if (failureType) {
+          event.tags = { ...event.tags, failure_type: failureType };
+          event.level = "fatal";
+          event.fingerprint = [failureType, "{{ default }}"];
+        }
+        return event;
+      },
     });
     Sentry.setTag("release", release);
     Sentry.setTag("route", window.location.pathname);

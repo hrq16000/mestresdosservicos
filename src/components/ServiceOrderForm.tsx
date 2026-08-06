@@ -10,6 +10,7 @@ import { AlertTriangle, CheckCircle2, Loader2, MessageCircle, ShieldCheck, Camer
 import { submitServiceOrder } from "@/lib/serviceOrder";
 import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 import { supabase } from "@/integrations/supabase/client";
+import { uploadQuizMedia } from "@/lib/quizUpload";
 
 const PHONE = "5541997452053";
 
@@ -80,20 +81,24 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
           toast.error(err);
           continue;
         }
-        const form = new FormData();
-        form.append("file", file);
-        const { data, error } = await supabase.functions.invoke<{ url: string; path: string; error?: string }>(
-          "quiz-upload",
-          { body: form },
-        );
-        if (error || !data?.url) {
-          toast.error(data?.error || error?.message || `Falha ao enviar ${file.name}`);
+        let uploaded: { url: string; path?: string };
+        try {
+          uploaded = await uploadQuizMedia(file);
+        } catch (e) {
+          toast.error((e as Error).message || `Falha ao enviar ${file.name}`);
           continue;
         }
         const previewUrl = file.type.startsWith("image/") ? URL.createObjectURL(file) : undefined;
         setMedia((prev) => [
           ...prev,
-          { url: data.url, path: data.path, name: file.name, type: file.type, size: file.size, previewUrl },
+          {
+            url: uploaded.url,
+            path: uploaded.path ?? uploaded.url,
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            previewUrl,
+          },
         ]);
         toast.success(`${file.name} enviado (${humanSize(file.size)})`);
       }

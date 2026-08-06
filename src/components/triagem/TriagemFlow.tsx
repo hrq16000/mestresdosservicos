@@ -317,14 +317,13 @@ export const TriagemFlow = () => {
       setStep("ok");
       // Marca envio do WhatsApp (best-effort) + hash/tamanho do payload p/ auditoria.
       if (inserted?.id) {
+        // RPC controlada: só finaliza o próprio registro recém-criado.
         supabase
-          .from("terms_acceptance")
-          .update({
-            whatsapp_sent_at: new Date().toISOString(),
-            whatsapp_payload_hash: payloadHash,
-            whatsapp_payload_length: built.text.length,
+          .rpc("finalize_triage_whatsapp" as never, {
+            _id: inserted.id,
+            _payload_hash: payloadHash,
+            _payload_length: built.text.length,
           } as never)
-          .eq("id", inserted.id)
           .then(() => undefined);
       }
       clearTriagemDraft();
