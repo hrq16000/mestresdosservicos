@@ -249,6 +249,7 @@ const TermosEletronicos = lazy(() => import("./pages/TermosEletronicos"));
 const MontagemComoFunciona = lazy(() => import("./pages/servicos/MontagemComoFunciona"));
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
+const Avaliar = lazy(() => import("./pages/Avaliar"));
 const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel"));
 const PrecosPanel = lazy(() => import("./pages/admin/PrecosPanel"));
 const Precos = lazy(() => import("./pages/Precos"));
@@ -762,6 +763,7 @@ const App = () => (
             <Route path="/termos-eletronicos-e-informatica" element={<TermosEletronicos />} />
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
+            <Route path="/avaliar" element={<Avaliar />} />
             <Route path="/admin/ordens-servico" element={<OrdensServicoPanel />} />
             <Route path="/admin/precos" element={<PrecosPanel />} />
             <Route path="/precos" element={<Precos />} />
