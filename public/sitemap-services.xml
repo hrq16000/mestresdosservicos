@@ -75,6 +75,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.mestredosservicos.com.br/servicos/montagem-de-pc</loc>
+    <lastmod>2026-08-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.mestredosservicos.com.br/suporte-tecnico</loc>
     <lastmod>2026-05-10</lastmod>
     <changefreq>monthly</changefreq>
