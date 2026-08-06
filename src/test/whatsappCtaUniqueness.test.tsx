@@ -38,6 +38,8 @@ const ALLOWLIST: Record<string, number> = {
   // Piloto visual (rodada 3P): hero + intermediário + final, limite máximo definido no escopo.
   "src/pages/servicos/ManutencaoNotebook.tsx": 3,
   "src/pages/problemas/ComputadorLento.tsx": 3,
+  "src/pages/problemas/NotebookNaoLiga.tsx": 3,
+  "src/pages/servicos/AssistenciaTecnicaEmpresas.tsx": 3,
   // Onda 3Q — propagação do padrão: hero + intermediário + final (teto de 3).
   "src/pages/servicos/FormatacaoComputador.tsx": 3,
   "src/pages/servicos/LimpezaVirus.tsx": 3,
