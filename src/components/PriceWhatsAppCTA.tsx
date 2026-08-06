@@ -57,6 +57,7 @@ const PriceWhatsAppCTA = ({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        data-cta-tracked="true"
         onClick={() =>
           trackWhatsApp({ surface, label: "price_whatsapp_cta", service, city, neighborhood })
         }
