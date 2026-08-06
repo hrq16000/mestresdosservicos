@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-react-BgMExCV-.js";import{P as r}from"./PremiumRepairPageTemplate-C1e1cLDx.js";import"./index-C-kJ10BN.js";import"./vendor-ui-DYwJlYVr.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-DkvZJPST.js";const g=()=>o.jsx(r,{city:"Campo Largo",citySlug:"campo-largo",type:"iphone"});export{g as default};
