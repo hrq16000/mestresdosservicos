@@ -258,6 +258,8 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
               </h2>
               <div className="space-y-4">
                 {props.faqs.map((f) => (
+          {props.showNetworkPeripherals && <NetworkPeripheralsSection city={props.city} />}
+
                   <details key={f.q} className="bg-card rounded-xl border p-5">
                     <summary className="cursor-pointer font-semibold">{f.q}</summary>
                     <p className="mt-3 text-muted-foreground">{f.a}</p>
