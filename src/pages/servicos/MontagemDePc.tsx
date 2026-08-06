@@ -86,6 +86,14 @@ const serviceSchema = {
 
 const faqs = [
   {
+    q: "Vocês montam workstation para trabalho profissional?",
+    a: "Sim. Montamos estações de trabalho para cargas mais exigentes, como desenho técnico, modelagem, renderização, edição, análise de dados e desenvolvimento. A configuração é definida a partir do levantamento de requisitos: programas usados, tamanho dos arquivos, quantidade de aplicações simultâneas, monitores, armazenamento e necessidade de expansão.",
+  },
+  {
+    q: "É possível garantir desempenho em um programa específico?",
+    a: "Não. A montagem correta não garante desempenho específico em um programa. A configuração deve ser definida a partir dos requisitos da aplicação, do tipo de projeto e do orçamento disponível — sem promessa de FPS, tempo de renderização ou certificação.",
+  },
+  {
     q: "Vocês montam PC Gamer do zero com as peças que eu comprar?",
     a: "Sim. Montamos desktops e PCs Gamer completos a partir das peças escolhidas por você. Antes de montar, conferimos a compatibilidade entre placa-mãe, processador, memória, armazenamento e placa de vídeo, além do dimensionamento da fonte.",
   },
@@ -404,11 +412,44 @@ const MontagemDePc = () => (
                 </p>
               </div>
             </div>
+            <div className="grid md:grid-cols-2 gap-5 mt-5">
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">O que define cada componente</h3>
+                <ul className="space-y-1.5 text-sm text-muted-foreground">
+                  <li>• <strong>Processador:</strong> tipo de carga e duração das tarefas.</li>
+                  <li>• <strong>Memória:</strong> volume de projetos, arquivos e aplicações simultâneas.</li>
+                  <li>• <strong>Placa de vídeo:</strong> relevante só quando a aplicação usa aceleração gráfica compatível.</li>
+                  <li>• <strong>Armazenamento:</strong> sistema, programas, arquivos, cache, projetos e backup.</li>
+                  <li>• <strong>Fonte e refrigeração:</strong> compatíveis com o conjunto e com a carga prevista.</li>
+                </ul>
+              </div>
+              <div className="rounded-xl border bg-muted/40 p-5">
+                <h3 className="font-semibold mb-2">Levantamento antes de indicar peças</h3>
+                <p className="text-sm text-muted-foreground">
+                  Não existe configuração universal. Consideramos programas utilizados, tamanho dos arquivos, aplicações
+                  simultâneas, quantidade e resolução dos monitores, uso de CPU, memória e GPU, armazenamento,
+                  necessidade de expansão, orçamento, vida útil esperada e compatibilidade entre as peças.
+                </p>
+                <p className="text-sm text-muted-foreground mt-3">
+                  <strong>A montagem correta não garante desempenho específico em um programa.</strong> A configuração
+                  deve ser definida a partir dos requisitos da aplicação, do tipo de projeto e do orçamento disponível.
+                </p>
+              </div>
+            </div>
             <p className="text-sm text-muted-foreground mt-5">
-              Máquinas para escritório, clínica ou contabilidade?{" "}
+              Máquinas para uso empresarial?{" "}
               <Link to="/assistencia-tecnica-empresas-curitiba" className="text-primary underline underline-offset-4">
-                Veja o hub de assistência técnica para empresas em Curitiba
-              </Link>.
+                Hub de assistência técnica para empresas em Curitiba
+              </Link>{" "}
+              ·{" "}
+              <Link to="/suporte-tecnico" className="text-primary underline underline-offset-4">Suporte técnico remoto</Link>{" "}
+              ·{" "}
+              <Link to="/rede-wifi" className="text-primary underline underline-offset-4">Redes e Wi-Fi</Link>{" "}
+              ·{" "}
+              <Link to="/guias/como-escolher-uma-workstation" className="text-primary underline underline-offset-4">
+                Guia: como escolher uma workstation
+              </Link>
+              .
             </p>
           </div>
         </section>

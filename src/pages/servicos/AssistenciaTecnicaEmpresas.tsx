@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Building2, Scale, Stethoscope, Calculator, Repeat, ShieldAlert, ClipboardCheck } from "lucide-react";
+import { Building2, FolderLock, Users, CalendarClock, MonitorCog, Repeat, ShieldAlert, ClipboardCheck, ListChecks } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -11,25 +11,92 @@ const URL = `${SITE}/assistencia-tecnica-empresas-curitiba`;
 
 const trilhas = [
   {
-    icon: Scale,
-    t: "Escritórios de advocacia",
-    d: "Estações de trabalho, digitalização de processos, backup de documentos, rede estável para audiências e videoconferências, instalação de leitores de token e configuração de acesso a portais.",
+    icon: FolderLock,
+    t: "Escritórios que trabalham com arquivos sensíveis",
+    d: "Estações de trabalho, digitalização, organização e backup de arquivos, múltiplos monitores, rede estável para reuniões e videoconferências, atendimento remoto e continuidade em períodos com prazos importantes.",
     limites:
-      "Não emitimos, renovamos nem validamos certificados digitais — instalamos e configuramos o que você já contratou junto à autoridade certificadora.",
+      "Não prestamos suporte funcional a sistemas ou portais mantidos por terceiros. Certificado digital já emitido pode ser instalado e configurado; emissão, renovação e validação são da autoridade certificadora contratada por você.",
   },
   {
-    icon: Stethoscope,
-    t: "Consultórios e clínicas",
-    d: "Computadores de recepção e consultório, rede segregada para equipamentos, impressão de guias e receitas, backup dos arquivos locais e suporte a periféricos em rede.",
+    icon: Users,
+    t: "Recepções e postos de atendimento ao público",
+    d: "Computador da recepção, impressora em rede, Wi-Fi, acesso a arquivos compartilhados, câmera e áudio para chamadas, acesso a sistemas de terceiros e continuidade do posto de atendimento.",
     limites:
-      "Não damos suporte clínico a equipamentos médicos regulados nem instalamos software sem licença do fabricante. Sistema de prontuário é do fornecedor: atuamos em rede, máquina e periférico.",
+      "O suporte de informática não inclui manutenção de equipamentos médicos, laboratoriais ou outros dispositivos especializados.",
   },
   {
-    icon: Calculator,
-    t: "Contabilidade e escritórios administrativos",
-    d: "Máquinas para uso intenso de sistemas fiscais, upgrade de SSD/RAM, rotina de backup, compartilhamento de pastas e impressoras, e organização de cabeamento.",
+    icon: CalendarClock,
+    t: "Operações com períodos de fechamento e prazos",
+    d: "Aumento temporário de uso, vários programas abertos ao mesmo tempo, impressão em volume, armazenamento, revisão de backup, estações mais rápidas, acesso remoto e planejamento preventivo antes do pico.",
     limites:
-      "Não prestamos suporte funcional a sistemas fiscais de terceiros (parametrização, obrigação acessória, erro do software). Atuamos em infraestrutura, instalação e conectividade.",
+      "Não prometemos suporte especializado a software contábil, fiscal ou de gestão. Atuamos em máquina, sistema operacional, rede, impressão e backup — o erro interno do sistema é do fornecedor.",
+  },
+  {
+    icon: MonitorCog,
+    t: "Profissionais que usam arquivos e programas exigentes",
+    d: "Estações de trabalho dimensionadas por requisito, memória, armazenamento, múltiplos monitores, refrigeração adequada, rede para arquivos grandes e montagem de workstation.",
+    limites:
+      "Não citamos desempenho garantido em software específico. A configuração parte do requisito oficial publicado pelo fabricante do programa e do tipo de projeto.",
+  },
+];
+
+const registrarAntes = [
+  "Equipamento afetado (identificação ou local)",
+  "Usuário afetado e quantas pessoas estão paradas",
+  "Horário aproximado em que o problema começou",
+  "Mensagem de erro exata (foto da tela ajuda)",
+  "Programa ou serviço envolvido",
+  "Alteração recente: atualização, troca de peça, mudança de rede",
+  "Impacto na operação e se há prazo em risco",
+  "Se o acesso remoto é possível no momento",
+  "Se existe backup e quando foi verificado pela última vez",
+  "Quem autoriza alterações no equipamento",
+  "Contato do fornecedor do sistema, quando o erro for dele",
+];
+
+const naoEnviar = [
+  "Senha de qualquer sistema",
+  "Código de autenticação em duas etapas",
+  "Dados bancários",
+  "Arquivos confidenciais de clientes",
+  "Documento pessoal",
+  "Acesso administrativo sem necessidade comprovada",
+];
+
+const responsabilidades = [
+  {
+    t: "Responsabilidade da empresa",
+    itens: [
+      "Possuir licença legítima dos sistemas usados",
+      "Indicar quem autoriza alterações",
+      "Manter acesso ao e-mail de recuperação",
+      "Preservar os códigos de autenticação",
+      "Conhecer e acionar o fornecedor do sistema",
+      "Informar restrições internas e políticas de acesso",
+      "Manter backup e não compartilhar senha sem necessidade",
+    ],
+  },
+  {
+    t: "Responsabilidade do técnico",
+    itens: [
+      "Solicitar apenas o acesso necessário",
+      "Explicar o procedimento antes de executar",
+      "Evitar armazenar credenciais",
+      "Encerrar as sessões ao fim do atendimento",
+      "Não alterar configuração além do autorizado",
+      "Registrar limitações encontradas",
+      "Orientar o contato com o fornecedor quando o problema for externo",
+    ],
+  },
+  {
+    t: "Responsabilidade do fornecedor externo",
+    itens: [
+      "Licença e disponibilidade da plataforma",
+      "Servidor, atualização e correção de erro interno",
+      "Recuperação de conta e regras de autenticação",
+      "Suporte funcional ao próprio sistema",
+      "Integrações e documentação oficial",
+    ],
   },
 ];
 
@@ -96,6 +163,22 @@ const terceiros = [
 ];
 
 const faq = [
+  {
+    q: "Quais informações devo registrar antes de pedir suporte?",
+    a: "Equipamento e usuário afetados, horário do início do problema, mensagem de erro, programa envolvido, alteração recente, impacto na operação, se o acesso remoto é possível, se existe backup e quem autoriza alterações. Senhas e códigos de autenticação não devem ser enviados por mensagem.",
+  },
+  {
+    q: "Vocês atendem escritórios de diferentes segmentos?",
+    a: "Sim, atendemos empresas de segmentos variados com suporte de infraestrutura: computadores, rede, impressão, arquivos e backup. Não nos apresentamos como especialistas setoriais — o segmento aparece apenas como contexto operacional do atendimento.",
+  },
+  {
+    q: "Vocês prestam suporte a qualquer sistema empresarial?",
+    a: "Não. Atuamos no computador, na conectividade, na instalação do cliente do sistema e no registro do erro. Correção de código, liberação de licença, redefinição de credencial de terceiro e indisponibilidade da plataforma são do fornecedor responsável.",
+  },
+  {
+    q: "O técnico precisa conhecer minha senha?",
+    a: "Não. A credencial é digitada por você ou por um responsável da empresa. Não armazenamos senhas e o acesso ao computador não garante acesso ou correção de sistemas mantidos por terceiros.",
+  },
   {
     q: "Vocês emitem ou renovam certificado digital?",
     a: "Não. Emissão, renovação e validação de certificado digital são feitas pela autoridade certificadora que você contrata. Nós instalamos e configuramos o certificado A1/A3 já emitido, o leitor, o token e o acesso aos portais.",
@@ -165,11 +248,11 @@ const AssistenciaTecnicaEmpresas = () => (
       <title>Assistência Técnica para Empresas em Curitiba | Suporte de TI</title>
       <meta
         name="description"
-        content="Suporte técnico empresarial em Curitiba: advocacia, consultórios e contabilidade. Rede, backup, estações de trabalho e impressoras em rede. Diagnóstico R$ 99,99."
+        content="Suporte técnico empresarial em Curitiba: rede, backup, estações de trabalho e impressoras em rede, com escopo e limites por escrito. Diagnóstico R$ 99,99."
       />
       <link rel="canonical" href={URL} />
       <meta property="og:title" content="Assistência Técnica para Empresas em Curitiba" />
-      <meta property="og:description" content="Suporte de TI para escritórios, clínicas e contabilidade em Curitiba, com escopo e limites explícitos." />
+      <meta property="og:description" content="Suporte de TI para empresas em Curitiba, por contexto operacional, com escopo e limites explícitos." />
       <meta property="og:type" content="website" />
       <meta property="og:url" content={URL} />
       <meta name="twitter:card" content="summary_large_image" />
@@ -195,7 +278,7 @@ const AssistenciaTecnicaEmpresas = () => (
                 Assistência técnica para empresas em Curitiba
               </h1>
               <p className="text-primary-foreground/80 text-lg mb-6">
-                Suporte de infraestrutura para escritórios, clínicas e consultórios em Curitiba e região.
+                Suporte de infraestrutura para empresas, escritórios e postos de atendimento em Curitiba e região.
                 Escopo por escrito, limites explícitos e orçamento aprovado antes de qualquer execução.
                 Diagnóstico padrão de <strong>R$ 99,99</strong> (até 30 min) e valor mínimo de serviço de <strong>R$ 300,00</strong>.
               </p>
@@ -206,8 +289,14 @@ const AssistenciaTecnicaEmpresas = () => (
 
         <section className="py-14 bg-background">
           <div className="container max-w-5xl">
-            <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">Trilhas por tipo de empresa</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+              Contextos empresariais que podem precisar de suporte
+            </h2>
+            <p className="text-sm text-muted-foreground mb-8 max-w-3xl">
+              Descrevemos contextos de operação, não especialização por profissão. O que define o atendimento é o
+              equipamento, a rede e o impacto no dia a dia — não o setor da empresa.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {trilhas.map(({ icon: Icon, ...t }) => (
                 <article key={t.t} className="rounded-xl border border-border/50 bg-card p-6 shadow-card">
                   <Icon className="h-6 w-6 text-primary mb-3" />
@@ -235,6 +324,36 @@ const AssistenciaTecnicaEmpresas = () => (
 
         <section className="py-14 bg-background">
           <div className="container max-w-5xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold mb-3 flex items-center gap-2">
+              <ListChecks className="h-6 w-6 text-primary" /> O que registrar antes de solicitar suporte
+            </h2>
+            <p className="text-sm text-muted-foreground mb-6 max-w-3xl">
+              Informações objetivas sobre o equipamento, o erro e o impacto ajudam a direcionar a triagem. Senhas e
+              códigos de autenticação não devem ser enviados por mensagem.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-xl border border-border/50 bg-card p-6 shadow-card">
+                <h3 className="font-semibold mb-3">Anote antes de abrir o chamado</h3>
+                <ul className="space-y-1.5">
+                  {registrarAntes.map((i) => (
+                    <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6">
+                <h3 className="font-semibold mb-3">Nunca envie por mensagem</h3>
+                <ul className="space-y-1.5">
+                  {naoEnviar.map((i) => (
+                    <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/50">
+          <div className="container max-w-5xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 flex items-center gap-2">
               <Repeat className="h-6 w-6 text-primary" /> Avulso ou recorrente
             </h2>
@@ -254,7 +373,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/50">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
               <ShieldAlert className="h-6 w-6 text-primary" /> Limites por contexto
@@ -269,11 +388,15 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/50">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 flex items-center gap-2">
-              <ClipboardCheck className="h-6 w-6 text-primary" /> Acesso a sistemas e contas de terceiros
+              <ClipboardCheck className="h-6 w-6 text-primary" /> Sistemas, credenciais e acessos de terceiros
             </h2>
+            <p className="text-sm text-muted-foreground mb-6">
+              O acesso ao computador não garante acesso ou correção de sistemas mantidos por terceiros. Quando o
+              problema pertence ao sistema externo, pode ser necessário acionar o fornecedor responsável.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {terceiros.map((t) => (
                 <div key={t.t} className="rounded-xl bg-muted/50 border border-border/50 p-5">
@@ -282,10 +405,22 @@ const AssistenciaTecnicaEmpresas = () => (
                 </div>
               ))}
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+              {responsabilidades.map((r) => (
+                <div key={r.t} className="rounded-xl bg-card border border-border/50 p-5 shadow-card">
+                  <h3 className="font-semibold mb-2">{r.t}</h3>
+                  <ul className="space-y-1.5">
+                    {r.itens.map((i) => (
+                      <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/50">
+        <section className="py-14 bg-background">
           <div className="container max-w-3xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">Perguntas frequentes</h2>
             <div className="space-y-4">
@@ -299,7 +434,7 @@ const AssistenciaTecnicaEmpresas = () => (
           </div>
         </section>
 
-        <section className="py-12 bg-background">
+        <section className="py-12 bg-muted/50">
           <div className="container max-w-4xl">
             <h2 className="font-display text-xl font-bold mb-4">Serviços relacionados</h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
