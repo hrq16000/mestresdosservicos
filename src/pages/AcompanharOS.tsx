@@ -152,6 +152,13 @@ const AcompanharOS = () => {
             <p className="text-muted-foreground mb-6 text-sm">
               Informe o número da OS e os últimos 4 dígitos do WhatsApp usado na abertura para ver o status atual.
             </p>
+            <p className="text-sm mb-6">
+              Não tem o protocolo em mãos?{" "}
+              <Link to="/status-os" className="text-primary underline font-medium">
+                Consulte só pelo seu WhatsApp
+              </Link>{" "}
+              e veja etapas, prazos e as fotos enviadas.
+            </p>
 
             <Card className="p-5 md:p-6 mb-6">
               <form onSubmit={lookup} className="space-y-3">
