@@ -87,6 +87,9 @@ jobs:
       - name: CTA coverage (R$ 99,99 + 30 min + WhatsApp)
         run: node scripts/check-cta-coverage.mjs | tee reports/cta-coverage.txt
 
+      - name: Gate operacional — montagem de PC (fail-closed)
+        run: bun run check:pc-assembly-service | tee reports/pc-assembly.txt
+
       - name: JSON-LD schema reports
         if: always()
         run: |
