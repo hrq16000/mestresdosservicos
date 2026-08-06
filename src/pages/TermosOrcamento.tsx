@@ -327,6 +327,24 @@ const TermosOrcamento = () => {
               </Section>
 
               {/* Ordem de Serviço formal — embutida na página */}
+              <Section icon={Shield} number="11" title="Valor declarado do equipamento e depreciação">
+                <p>
+                  Para <strong className="text-foreground">eletrônicos, informática, som, placas e componentes eletrônicos</strong>, o cliente
+                  declara na Ordem de Serviço quanto considera que o equipamento vale hoje. Essa declaração é uma
+                  referência de mensuração para transporte e eventual seguro — <strong className="text-foreground">não é valor de indenização garantido</strong>.
+                </p>
+                <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-100">
+                  O cliente declara estar ciente e de acordo que, em caso de eventual <strong>sinistro, dano ou venda do
+                  equipamento no estado</strong>, o valor pago pela seguradora ou apurado em avaliação técnica{" "}
+                  <strong>poderá ser inferior a 1/3 do valor declarado</strong>, considerando idade do bem, desgaste,
+                  disponibilidade de peças e cotação de mercado de usados.
+                </div>
+                <p>
+                  Regras completas de peças, procedência, prazos de troca e garantia na{" "}
+                  <Link to="/politica-pecas-do-cliente" className="underline text-primary">política de peças do cliente</Link>.
+                </p>
+              </Section>
+
               <div id="ordem-de-servico" className="bg-card rounded-2xl p-6 md:p-8 shadow-card border border-primary/30">
                 <div className="flex items-start gap-4 mb-6">
                   <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
