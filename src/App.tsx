@@ -253,6 +253,7 @@ const OrganizacaoTiEscritorios = lazy(() => import("./pages/guias/OrganizacaoTiE
 const ComoEscolherWorkstation = lazy(() => import("./pages/guias/ComoEscolherWorkstation"));
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
+const StatusOS = lazy(() => import("./pages/StatusOS"));
 const Avaliar = lazy(() => import("./pages/Avaliar"));
 const Depoimentos = lazy(() => import("./pages/Depoimentos"));
 const ComoAvaliar = lazy(() => import("./pages/ComoAvaliar"));
@@ -774,6 +775,7 @@ const App = () => (
             <Route path="/termos-eletronicos-e-informatica" element={<TermosEletronicos />} />
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
+            <Route path="/status-os" element={<StatusOS />} />
             <Route path="/avaliar" element={<Avaliar />} />
             <Route path="/depoimentos" element={<Depoimentos />} />
             <Route path="/avaliacoes" element={<Navigate to="/depoimentos" replace />} />
