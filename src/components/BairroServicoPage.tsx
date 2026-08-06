@@ -10,6 +10,7 @@ import PriceWhatsAppCTA from "./PriceWhatsAppCTA";
 import Testimonials from "./Testimonials";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
 import { SERVICOS_BAIRRO, getBairroEntry, getOutrosBairrosMesmoServico } from "@/data/bairroServicos";
+import { getBairrosVizinhos, getRegiao, REGIAO_LABEL } from "@/data/bairroVizinhos";
 import { trackClick } from "@/lib/track";
 import { warmRoute } from "@/lib/warmRoute";
 
@@ -153,6 +154,12 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
       ? `Falar agora — ${data.servicoLabel} no ${data.bairro}`
       : `Orçamento rápido no WhatsApp — ${data.bairro}`;
 
+  // Bairros vizinhos (mesma regional) — links internos de proximidade real.
+  const vizinhos = getBairrosVizinhos(data.servicoKey, data.bairroSlug, data.citySlug, 8);
+  const regiaoKey = getRegiao(data.bairroSlug);
+  const regiaoLabel = regiaoKey ? REGIAO_LABEL[regiaoKey] : data.cidade;
+  const vizinhosNomes = vizinhos.slice(0, 4).map((b) => b.bairro).join(", ");
+
   // FAQ extra com perguntas locais (bairro × cidade)
   const faqLocal = [
     {
@@ -172,6 +179,12 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
       a: `Sim. Emitimos nota fiscal eletrônica e oferecemos garantia escrita de 90 dias em mão de obra, conforme o Código de Defesa do Consumidor.`,
     },
   ];
+  if (vizinhosNomes) {
+    faqLocal.push({
+      q: `Quais bairros vizinhos ao ${data.bairro} vocês também atendem?`,
+      a: `Na mesma rota do ${data.bairro} (${regiaoLabel}) atendemos também ${vizinhosNomes}. Como os deslocamentos são curtos dentro da região, o encaixe no mesmo dia costuma ser mais fácil.`,
+    });
+  }
   const faqAll = [...c.faq, ...faqLocal];
 
   const faqSchema = {
