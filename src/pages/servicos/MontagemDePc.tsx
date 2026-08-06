@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import PcBuildWizard from "@/components/PcBuildWizard";
 
 const SITE = "https://mestredosservicos.com.br";
 const URL = `${SITE}/servicos/montagem-de-pc`;
@@ -168,6 +169,20 @@ const MontagemDePc = () => (
               procedimento, não o número no benchmark.
             </p>
             <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
+          </div>
+        </section>
+
+        <section className="py-10 border-b bg-muted/30">
+          <div className="container max-w-3xl mx-auto text-center">
+            <h2 className="font-display text-2xl font-bold mb-2">
+              Mini-orçamento: responda 4 perguntas e a mensagem sai pronta
+            </h2>
+            <p className="text-muted-foreground text-sm md:text-base mb-6">
+              Uso pretendido, configuração, origem das peças e cidade/bairro entram automaticamente na mensagem do
+              WhatsApp, com o aceite dos termos registrado antes do envio. Você também pode baixar o checklist de
+              entrega que aplicamos em toda montagem — o mesmo arquivo é enviado no WhatsApp após o atendimento.
+            </p>
+            <PcBuildWizard defaultCity={CITY} />
           </div>
         </section>
 
