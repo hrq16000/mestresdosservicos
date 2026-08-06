@@ -134,6 +134,7 @@ const BackupDados = lazy(() => import("./pages/servicos/BackupDados"));
 const RecuperacaoDados = lazy(() => import("./pages/servicos/RecuperacaoDados"));
 const LimpezaVirus = lazy(() => import("./pages/servicos/LimpezaVirus"));
 const UpgradeHardware = lazy(() => import("./pages/servicos/UpgradeHardware"));
+const MontagemDePc = lazy(() => import("./pages/servicos/MontagemDePc"));
 const MontagemMoveis = lazy(() => import("./pages/servicos/MontagemMoveis"));
 const MontagemMoveisCuritiba = lazy(() => import("./pages/servicos/MontagemMoveisCuritiba"));
 const MontagemMoveisSaoJose = lazy(() => import("./pages/servicos/MontagemMoveisSaoJose"));
@@ -388,6 +389,11 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/triagem-preview" element={<TriagemPreview />} />
             <Route path="/servicos" element={<Servicos />} />
+            {/* Montagem de PC — rota liberada pelo gate .capabilities/pc-assembly.json */}
+            <Route path="/servicos/montagem-de-pc" element={<MontagemDePc />} />
+            <Route path="/servicos/pc-gamer" element={<Navigate to="/servicos/montagem-de-pc" replace />} />
+            <Route path="/servicos/manutencao-de-computador" element={<Navigate to="/manutencao-notebook" replace />} />
+            <Route path="/servicos/upgrade-ssd-ram" element={<Navigate to="/upgrade-hardware" replace />} />
             <Route path="/eletrica" element={<Eletrica />} />
             <Route path="/hidraulica" element={<Hidraulica />} />
             <Route path="/hidraulica/:citySlug" element={<HidraulicaLocal />} />

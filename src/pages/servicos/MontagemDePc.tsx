@@ -1,0 +1,387 @@
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { Cpu, Clock, ShieldCheck, ClipboardCheck, PackageCheck, AlertTriangle } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+
+const SITE = "https://mestredosservicos.com.br";
+const URL = `${SITE}/servicos/montagem-de-pc`;
+const CITY = "Curitiba";
+
+/** Escopo auditado — apenas o que e executado de fato. Sem promessa de FPS. */
+const escopo = [
+  "Montagem física completa do desktop ou PC Gamer, a partir das peças escolhidas",
+  "Avaliação de compatibilidade entre placa-mãe, processador, memória, armazenamento e placa de vídeo",
+  "Dimensionamento de fonte e verificação de consumo do conjunto",
+  "Instalação e validação da refrigeração (air cooler ou water cooler) e aplicação de pasta térmica",
+  "Organização de cabos e conferência de fluxo de ar do gabinete",
+  "Configuração de BIOS/UEFI: ordem de boot, perfil de memória (XMP/EXPO) e curvas de ventoinha",
+  "Instalação do sistema operacional e dos drivers oficiais do fabricante",
+  "Testes finais de memória, temperatura sob carga e estabilidade antes da entrega",
+];
+
+const naoIncluso = [
+  "Overclock de processador, memória ou placa de vídeo",
+  "Promessa de FPS, pontuação em benchmark ou desempenho em jogo específico",
+  "Fornecimento de peças sem orçamento prévio aprovado",
+  "Reparo eletrônico em nível de componente (placa-mãe, GPU) — esse atendimento é de assistência especializada",
+];
+
+const precoTabela = [
+  { item: "Avaliação de compatibilidade da lista de peças (remota ou presencial)", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Montagem completa de desktop / PC Gamer com testes finais", price: "Sob orçamento", duration: "3h a 5h" },
+  { item: "Migração de peças de um gabinete para outro", price: "Sob orçamento", duration: "2h a 4h" },
+  { item: "Instalação de sistema, drivers oficiais e testes (sem montagem)", price: "Sob orçamento", duration: "1h30 a 3h" },
+];
+
+const checklistEntrega = [
+  { t: "BIOS/UEFI", d: "Boot configurado, perfil XMP/EXPO da memória ativo, data/hora e curvas de ventoinha ajustadas." },
+  { t: "Drivers oficiais", d: "Chipset, rede, áudio e vídeo instalados a partir do site do fabricante — nunca de repositórios de terceiros." },
+  { t: "Teste de memória", d: "MemTest executado até a conclusão dos ciclos, sem erros registrados." },
+  { t: "Teste de temperatura", d: "Leitura de temperatura de CPU e GPU sob carga, comparada ao limite especificado pelo fabricante." },
+  { t: "Teste de estabilidade", d: "Teste de stress prolongado para verificar se o conjunto se mantém estável, sem travamento ou desligamento." },
+  { t: "Conferência final", d: "Portas, áudio, rede, armazenamento reconhecido e inicialização limpa validados na sua frente ou em vídeo." },
+];
+
+const politicaPecas = [
+  { t: "Compatibilidade", d: "Conferimos a lista antes de montar. Se alguma peça for incompatível, avisamos e paramos a montagem — não substituímos nada por conta própria." },
+  { t: "Procedência", d: "Aceitamos peças fornecidas por você, novas ou usadas, de qualquer loja. Registramos em foto o estado de cada item recebido." },
+  { t: "Integridade", d: "Peça que chegar com dano visível, lacre violado ou defeito de fábrica é fotografada e reportada antes de qualquer instalação." },
+  { t: "Prazo de troca", d: "O prazo de troca de peça fornecida por você é o do fornecedor onde comprou. Emitimos laudo técnico descrevendo o defeito para apoiar sua solicitação de troca ou garantia." },
+];
+
+const provider = {
+  "@type": "LocalBusiness",
+  name: "Mestre dos Serviços",
+  url: SITE,
+  telephone: "+5541997452053",
+  address: { "@type": "PostalAddress", addressLocality: CITY, addressRegion: "PR", addressCountry: "BR" },
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Montagem de computador e PC Gamer",
+  name: `Montagem de computador e PC Gamer em ${CITY}`,
+  description:
+    "Montagem de desktop e PC Gamer em Curitiba: avaliação de compatibilidade, dimensionamento de fonte, refrigeração, BIOS/UEFI, drivers oficiais e testes de memória, temperatura e estabilidade antes da entrega. Aceitamos peças fornecidas pelo cliente.",
+  provider,
+  areaServed: { "@type": "City", name: CITY },
+  url: URL,
+  offers: {
+    "@type": "Offer",
+    availability: "https://schema.org/InStock",
+    priceCurrency: "BRL",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      priceCurrency: "BRL",
+      minPrice: "99.99",
+      description: "Avaliação de compatibilidade a partir de R$ 99,99. Montagem completa sob orçamento, pois varia conforme o conjunto de peças.",
+    },
+  },
+};
+
+const faqs = [
+  {
+    q: "Vocês montam PC Gamer do zero com as peças que eu comprar?",
+    a: "Sim. Montamos desktops e PCs Gamer completos a partir das peças escolhidas por você. Antes de montar, conferimos a compatibilidade entre placa-mãe, processador, memória, armazenamento e placa de vídeo, além do dimensionamento da fonte.",
+  },
+  {
+    q: "Vocês aceitam peças que eu já tenho ou comprei em outra loja?",
+    a: "Aceitamos peças fornecidas pelo cliente, novas ou usadas, de qualquer procedência. Registramos em foto o estado de cada item no recebimento e avisamos antes de montar se algo estiver incompatível ou com dano visível.",
+  },
+  {
+    q: "Qual a diferença entre garantia da peça e garantia da mão de obra?",
+    a: "Peça fornecida por você: a garantia da peça é do fornecedor onde você comprou; nossa responsabilidade cobre a montagem e a configuração que executamos. Peça adquirida através da Mestre dos Serviços: garantia da peça e da mão de obra ficam conosco.",
+  },
+  {
+    q: "Qual o prazo para trocar uma peça que chegou com defeito?",
+    a: "O prazo é o do fornecedor onde a peça foi comprada. Assim que identificamos o defeito, emitimos um laudo técnico descrevendo o problema para você acionar a troca ou a garantia junto à loja.",
+  },
+  {
+    q: "Quais testes vocês fazem antes de entregar o computador?",
+    a: "Executamos teste de memória (MemTest), leitura de temperatura de CPU e GPU sob carga e teste de estabilidade prolongado. Também conferimos BIOS/UEFI, drivers oficiais, portas, áudio, rede e reconhecimento do armazenamento.",
+  },
+  {
+    q: "Vocês fazem overclock?",
+    a: "Não. Overclock está fora do escopo deste serviço e é uma exclusão expressa da garantia de montagem e configuração. Ativamos apenas o perfil de memória homologado pelo fabricante (XMP/EXPO).",
+  },
+  {
+    q: "Vocês garantem determinado FPS ou pontuação em benchmark?",
+    a: "Não trabalhamos com promessa de desempenho. O resultado depende das peças escolhidas, do jogo e das configurações usadas. O que garantimos é a montagem correta, a configuração adequada e a estabilidade comprovada em teste.",
+  },
+  {
+    q: "Quanto custa a montagem?",
+    a: "A avaliação de compatibilidade da lista de peças parte de R$ 99,99 (até 30 minutos). O valor da montagem completa é sob orçamento, pois varia conforme o conjunto de peças, o tipo de refrigeração e o gabinete. Envie fotos e a lista pelo WhatsApp para receber o valor.",
+  },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+
+const breadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+    { "@type": "ListItem", position: 2, name: "Serviços", item: `${SITE}/servicos` },
+    { "@type": "ListItem", position: 3, name: "Informática em Curitiba", item: `${SITE}/informatica-curitiba` },
+    { "@type": "ListItem", position: 4, name: "Montagem de computador e PC Gamer", item: URL },
+  ],
+};
+
+const MontagemDePc = () => (
+  <>
+    <Helmet>
+      <title>Montagem de PC Gamer e Computador em Curitiba | Testes Antes da Entrega</title>
+      <meta
+        name="description"
+        content="Montagem de computador e PC Gamer em Curitiba com avaliação de compatibilidade, BIOS/UEFI, drivers oficiais e testes de memória, temperatura e estabilidade. Aceitamos peças do cliente. WhatsApp (41) 99745-2053."
+      />
+      <link rel="canonical" href={URL} />
+      <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+    </Helmet>
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      <main className="flex-1">
+        <section className="bg-hero py-14 md:py-24">
+          <div className="container max-w-3xl mx-auto text-center">
+            <div className="w-20 h-20 mx-auto mb-6 bg-secondary/20 rounded-2xl flex items-center justify-center">
+              <Cpu className="h-10 w-10 text-secondary" />
+            </div>
+            <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">
+              Montagem de computador e PC Gamer em Curitiba
+            </h1>
+            <p className="text-lg md:text-xl text-secondary font-semibold mb-4">
+              Montagem, configuração e testes documentados antes da entrega
+            </p>
+            <p className="text-primary-foreground/80 text-base md:text-lg mb-8">
+              Trabalhamos com as peças que você escolher, conferimos a compatibilidade antes de montar e só entregamos
+              depois de validar memória, temperatura e estabilidade. Sem promessa de desempenho: o que combinamos é o
+              procedimento, não o número no benchmark.
+            </p>
+            <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
+          </div>
+        </section>
+
+        <nav aria-label="Trilha de navegação" className="border-b bg-muted/30">
+          <div className="container py-3 text-sm text-muted-foreground">
+            <Link to="/" className="hover:text-primary">Início</Link>
+            <span className="mx-2">/</span>
+            <Link to="/servicos" className="hover:text-primary">Serviços</Link>
+            <span className="mx-2">/</span>
+            <Link to="/informatica-curitiba" className="hover:text-primary">Informática em Curitiba</Link>
+            <span className="mx-2">/</span>
+            <span className="text-foreground">Montagem de computador e PC Gamer</span>
+          </div>
+        </nav>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl grid md:grid-cols-2 gap-6">
+            <div className="rounded-xl border bg-card p-6">
+              <h2 className="font-display text-xl font-bold mb-4">O que está incluso no serviço</h2>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {escopo.map((i) => (
+                  <li key={i} className="flex gap-2"><span className="text-secondary">•</span><span>{i}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-xl border bg-card p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <AlertTriangle className="h-5 w-5 text-muted-foreground" />
+                <h2 className="font-display text-xl font-bold">O que não fazemos</h2>
+              </div>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                {naoIncluso.map((i) => (
+                  <li key={i} className="flex gap-2"><span>•</span><span>{i}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/40">
+          <div className="container max-w-4xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Valores e tempo estimado</h2>
+            <div className="rounded-xl border bg-card overflow-x-auto">
+              <table className="w-full text-left">
+                <thead className="bg-muted/50">
+                  <tr>
+                    <th className="p-4 text-sm font-semibold">Serviço</th>
+                    <th className="p-4 text-sm font-semibold">Valor</th>
+                    <th className="p-4 text-sm font-semibold">Tempo estimado</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {precoTabela.map((r) => (
+                    <tr key={r.item} className="border-t">
+                      <td className="p-4">{r.item}</td>
+                      <td className="p-4 font-semibold text-primary">{r.price}</td>
+                      <td className="p-4 text-muted-foreground"><span className="flex items-center gap-2"><Clock className="h-4 w-4" />{r.duration}</span></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-muted-foreground mt-3">
+              O valor da montagem é sob orçamento e varia conforme o conjunto de peças, o tipo de refrigeração e o
+              gabinete. Peças não estão inclusas. Enviar fotos e a lista de componentes pelo WhatsApp é obrigatório para
+              orçamento.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <div className="flex items-center justify-center gap-2 mb-3">
+              <PackageCheck className="h-6 w-6 text-secondary" />
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-center">Política para peças fornecidas pelo cliente</h2>
+            </div>
+            <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-8">
+              Você pode fornecer todas as peças. As regras abaixo valem para qualquer componente que não tenha sido
+              adquirido através da Mestre dos Serviços.
+            </p>
+            <div className="grid md:grid-cols-2 gap-4">
+              {politicaPecas.map((p) => (
+                <div key={p.t} className="rounded-xl border bg-card p-5">
+                  <h3 className="font-semibold mb-2">{p.t}</h3>
+                  <p className="text-sm text-muted-foreground">{p.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/40">
+          <div className="container max-w-4xl">
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <ShieldCheck className="h-6 w-6 text-secondary" />
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-center">Garantia delimitada</h2>
+            </div>
+            <div className="grid md:grid-cols-3 gap-4">
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">Garantia de montagem</h3>
+                <p className="text-sm text-muted-foreground">
+                  Cobre encaixe, fixação, cabeamento interno, aplicação de pasta térmica e instalação da refrigeração
+                  executados por nós.
+                </p>
+              </div>
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">Garantia de configuração</h3>
+                <p className="text-sm text-muted-foreground">
+                  Cobre BIOS/UEFI, instalação do sistema e drivers oficiais. Reconfiguramos sem custo se algo do que
+                  ajustamos deixar de funcionar.
+                </p>
+              </div>
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">Garantia da peça</h3>
+                <p className="text-sm text-muted-foreground">
+                  Peça fornecida por você: garantia do fornecedor onde comprou. Peça adquirida através da Mestre dos
+                  Serviços: garantia de peça e de mão de obra conosco.
+                </p>
+              </div>
+            </div>
+            <div className="mt-5 rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">
+              <strong className="text-foreground">Exclusões:</strong> overclock de qualquer componente, uso inadequado,
+              violação de lacre, abertura por terceiros, danos causados por rede elétrica, líquidos ou transporte feito
+              pelo cliente, e desempenho em jogos ou benchmarks.
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <ClipboardCheck className="h-6 w-6 text-secondary" />
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-center">Checklist final antes da entrega</h2>
+            </div>
+            <ol className="space-y-3">
+              {checklistEntrega.map((c, i) => (
+                <li key={c.t} className="flex gap-4 rounded-xl border bg-card p-5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary/20 text-sm font-bold text-secondary">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-semibold">{c.t}</h3>
+                    <p className="text-sm text-muted-foreground">{c.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="text-xs text-muted-foreground mt-3">
+              O checklist é conferido item a item na entrega. Nenhuma etapa mede ou promete FPS.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/40">
+          <div className="container max-w-3xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Perguntas frequentes</h2>
+            <div className="space-y-4">
+              {faqs.map((f) => (
+                <details key={f.q} className="bg-card rounded-xl border p-5">
+                  <summary className="cursor-pointer font-semibold">{f.q}</summary>
+                  <p className="mt-3 text-muted-foreground">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <h2 className="font-display text-xl md:text-2xl font-bold mb-2">Serviços relacionados</h2>
+            <p className="text-sm text-muted-foreground mb-5">
+              Cada página abaixo trata de uma necessidade diferente — escolha a que corresponde ao seu caso para não
+              pagar por um serviço maior do que o necessário.
+            </p>
+            <div className="grid md:grid-cols-3 gap-4">
+              <Link to="/servicos/manutencao-de-computador" className="rounded-xl border bg-card p-5 hover:border-secondary transition-colors">
+                <h3 className="font-semibold mb-1">Manutenção de computador</h3>
+                <p className="text-sm text-muted-foreground">
+                  Para máquina já montada que está lenta, travando, superaquecendo ou não liga. Limpeza, diagnóstico e reparo.
+                </p>
+              </Link>
+              <Link to="/servicos/upgrade-ssd-ram" className="rounded-xl border bg-card p-5 hover:border-secondary transition-colors">
+                <h3 className="font-semibold mb-1">Upgrade de SSD e memória RAM</h3>
+                <p className="text-sm text-muted-foreground">
+                  Para quem quer melhorar o computador atual sem montar outro: troca de HD por SSD, ampliação de RAM e clonagem.
+                </p>
+              </Link>
+              <Link to="/informatica-curitiba" className="rounded-xl border bg-card p-5 hover:border-secondary transition-colors">
+                <h3 className="font-semibold mb-1">Informática em Curitiba</h3>
+                <p className="text-sm text-muted-foreground">
+                  Página-pilar com todo o atendimento de TI: suporte, redes, formatação e assistência a computadores.
+                </p>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-14 bg-secondary">
+          <div className="container text-center">
+            <ShieldCheck className="h-10 w-10 text-secondary-foreground mx-auto mb-3" />
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-2">
+              Envie a lista de peças e receba o orçamento
+            </h2>
+            <p className="text-secondary-foreground/80 mb-6">
+              O envio de fotos e vídeos das peças ou do equipamento é obrigatório para iniciar o atendimento.
+            </p>
+            <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <WhatsAppFloat />
+    </div>
+  </>
+);
+
+export default MontagemDePc;

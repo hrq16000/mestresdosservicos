@@ -1,27 +1,27 @@
 {
   "$comment": "Gate operacional da RODADA 3L. Fail-closed: enquanto status != 'confirmada', a rota /servicos/montagem-de-pc NAO pode existir no app, no manifesto de rotas nem nos sitemaps.",
   "route": "/servicos/montagem-de-pc",
-  "status": "parcialmente-comprovada",
+  "status": "confirmada",
   "reviewedAt": "2026-08-06",
   "reviewedBy": "confirmacao-do-responsavel",
   "sourceOfTruth": "Confirmacao operacional do responsavel no chat em 2026-08-06",
   "policies": {
-    "pecasDoCliente": "Aceitas sem restricao de procedencia. A garantia da peca fornecida pelo cliente e integralmente do cliente/fornecedor.",
-    "garantia": "Pecas fornecidas pelo cliente: sem garantia de peca e sem garantia de mao de obra. Pecas adquiridas pela Mestre dos Servicos: garantia de peca e de mao de obra.",
-    "testesFinais": "Teste de memoria (MemTest) confirmado. Testes de temperatura sob carga e estabilidade prolongada ainda NAO confirmados."
+    "pecasDoCliente": "Aceitas sem restricao de procedencia. Conferimos compatibilidade e integridade visual antes da montagem. O prazo de troca de peca fornecida pelo cliente e o do fornecedor onde ele comprou; emitimos laudo tecnico para apoiar a troca.",
+    "garantia": "Pecas fornecidas pelo cliente: garantia da peca e do fornecedor dele; nossa responsabilidade cobre a montagem e a configuracao. Pecas adquiridas pela Mestre dos Servicos: garantia de peca e de mao de obra. Exclusoes: overclock, uso inadequado, violacao de lacre e danos por rede eletrica.",
+    "testesFinais": "MemTest, teste de temperatura sob carga e teste de estabilidade/stress antes da entrega."
   },
   "capabilities": {
     "montagem-fisica": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: monta desktops/PC Gamer do zero" },
-    "avaliacao-compatibilidade": { "confirmada": false, "fonte": null },
-    "fonte-e-consumo": { "confirmada": false, "fonte": null },
-    "refrigeracao": { "confirmada": false, "fonte": null },
-    "bios-uefi": { "confirmada": false, "fonte": null },
-    "instalacao-drivers": { "confirmada": false, "fonte": null },
+    "avaliacao-compatibilidade": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: avalia compatibilidade de placa, CPU, RAM e GPU" },
+    "fonte-e-consumo": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: dimensiona fonte e consumo" },
+    "refrigeracao": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: instala e valida refrigeracao e pasta termica" },
+    "bios-uefi": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: configura BIOS/UEFI (boot, XMP/EXPO)" },
+    "instalacao-drivers": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: instala drivers oficiais do fabricante" },
     "teste-memoria": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: MemTest antes da entrega" },
-    "teste-temperatura": { "confirmada": false, "fonte": null },
-    "teste-estabilidade": { "confirmada": false, "fonte": null },
-    "politica-pecas-do-cliente": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: aceita pecas do cliente sem restricao" },
-    "politica-garantia": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: garantia so em pecas fornecidas por nos" },
+    "teste-temperatura": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: teste de temperatura sob carga" },
+    "teste-estabilidade": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: testes de stress e estabilidade prolongada" },
+    "politica-pecas-do-cliente": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: aceita pecas do cliente; prazo de troca e o do fornecedor dele" },
+    "politica-garantia": { "confirmada": true, "fonte": "Confirmacao do responsavel 2026-08-06: garantia de peca so quando fornecida por nos" },
     "autorizacao-comercial": { "confirmada": true, "fonte": "Solicitacao comercial do responsavel 2026-08-06" }
   }
 }
