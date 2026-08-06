@@ -493,9 +493,9 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
                   Autorizo, nos termos da LGPD, o tratamento dos meus dados (nome de contato, cidade/bairro, telefone do
                   WhatsApp) e dos arquivos enviados para elaborar o orçamento, executar o serviço e comprovar garantia.
                   Os arquivos ficam em armazenamento restrito e podem ser excluídos a qualquer momento mediante
-                  solicitação pelo WhatsApp. Veja a{" "}
-                  <Link to="/politica-de-privacidade" target="_blank" rel="noopener" className="underline">
-                    política de privacidade
+                  solicitação pelo WhatsApp. Detalhes nos{" "}
+                  <Link to="/termos-orcamento-pre-aprovado" target="_blank" rel="noopener" className="underline">
+                    Termos e Condições
                   </Link>
                   .
                 </span>
