@@ -34,8 +34,9 @@ export const EDITORIAL_REGISTRY: EditorialEntry[] = [
       "Educacional: como levantar, organizar, documentar e priorizar a informática de um pequeno escritório.",
     commercialTarget: "/assistencia-tecnica-empresas-curitiba",
     secondaryTargets: [
-      "/servicos/redes-e-wifi",
-      "/seguranca-dos-dados",
+      "/rede-wifi",
+      "/backup-dados",
+      "/suporte-tecnico",
       "/servicos/montagem-de-pc",
     ],
     entryLinks: [
@@ -60,8 +61,8 @@ export const EDITORIAL_REGISTRY: EditorialEntry[] = [
     commercialTarget: "/servicos/montagem-de-pc",
     secondaryTargets: [
       "/assistencia-tecnica-empresas-curitiba",
-      "/equipamentos-atendidos",
       "/upgrade-hardware",
+      "/backup-dados",
     ],
     entryLinks: [
       "src/pages/Blog.tsx",
