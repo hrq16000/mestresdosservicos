@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { Card } from "@/components/ui/card";
 import { Loader2, RefreshCw, ArrowLeft, Trash2, Star, Save, Plus, Upload, FileUp, History } from "lucide-react";
 import { toast } from "sonner";
+import { buildReviewPublishedText } from "@/lib/reviewLink";
 
 interface T {
   id: string;
@@ -245,12 +246,32 @@ const TestimonialsPanel = () => {
   };
 
   const toggleLog = (id: string) => {
+    // noop guard
     if (openLog === id) {
       setOpenLog(null);
       return;
     }
     setOpenLog(id);
     if (!logs[id]) void loadLogs(id);
+  };
+
+  /** Avisa o cliente no WhatsApp que a avaliação foi publicada (busca o telefone pela OS). */
+  const notifyPublished = async (t: T) => {
+    if (!t.protocol) {
+      toast.error("Depoimento sem número de OS.");
+      return;
+    }
+    const { data, error } = await supabase
+      .from("service_orders")
+      .select("whatsapp, name")
+      .eq("protocol", t.protocol)
+      .maybeSingle();
+    if (error || !data?.whatsapp) {
+      toast.error("Não encontrei o WhatsApp desta OS.");
+      return;
+    }
+    const text = buildReviewPublishedText({ protocol: t.protocol, nome: data.name || t.author_name });
+    window.open(`https://wa.me/${data.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
 
   /** Grava a auditoria da moderação (quem, quando e por quê). */
