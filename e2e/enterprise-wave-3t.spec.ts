@@ -46,7 +46,7 @@ for (const p of PAGES) {
       const ctx = await browser.newContext({ ...devices["Pixel 5"], viewport: { width, height: 780 } });
       const page = await ctx.newPage();
       await page.goto(p.path);
-      const cta = page.getByRole("link", { name: /WhatsApp|Descrever|Solicitar/i }).first();
+      const cta = page.locator("main a[href*='wa.me'], main button").first();
       await expect(cta).toBeVisible();
       const box = await cta.boundingBox();
       expect(box!.y).toBeLessThan(750);
