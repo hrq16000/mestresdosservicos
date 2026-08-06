@@ -186,7 +186,8 @@ const OrganizacaoTiEscritorios = () => (
                 <Link to="/guias/como-escolher-uma-workstation" className="underline">como escolher uma workstation</Link> •{" "}
                 <Link to="/rede-wifi" className="underline">redes, Wi-Fi e periféricos</Link> •{" "}
                 <Link to="/backup-dados" className="underline">backup e segurança dos dados</Link> •{" "}
-                <Link to="/suporte-tecnico" className="underline">suporte técnico remoto</Link>
+                <Link to="/suporte-tecnico" className="underline">suporte técnico remoto</Link> •{" "}
+                <Link to="/servicos/montagem-de-pc" className="underline">montagem e padronização de estações</Link>
               </p>
             </div>
           </div>

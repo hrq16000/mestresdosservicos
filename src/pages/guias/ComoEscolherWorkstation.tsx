@@ -206,7 +206,9 @@ const ComoEscolherWorkstation = () => (
                 <Link to="/servicos/montagem-de-pc/como-funciona" className="underline">como funciona a montagem</Link> •{" "}
                 <Link to="/politica-pecas-do-cliente" className="underline">política de peças do cliente</Link> •{" "}
                 <Link to="/guias/organizacao-de-ti-para-pequenos-escritorios" className="underline">organização de TI para escritórios</Link> •{" "}
-                <Link to="/assistencia-tecnica-empresas-curitiba" className="underline">assistência técnica para empresas</Link>
+                <Link to="/assistencia-tecnica-empresas-curitiba" className="underline">assistência técnica para empresas</Link> •{" "}
+                <Link to="/upgrade-hardware" className="underline">upgrade de SSD e memória</Link> •{" "}
+                <Link to="/backup-dados" className="underline">backup dos projetos</Link>
               </p>
             </div>
           </div>

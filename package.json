@@ -34,7 +34,8 @@
     "check:city-routes": "bunx tsx scripts/validate-city-routes.ts",
     "test:e2e:ga4": "playwright test e2e/ga4-mobile-tracking.spec.ts --project=\"Mobile Chrome\"",
     "check:pc-assembly-service": "node scripts/check-pc-assembly-service.mjs",
-    "check:indexnow": "node scripts/check-indexnow.mjs"
+    "check:indexnow": "node scripts/check-indexnow.mjs",
+    "check:editorial-governance": "bunx tsx scripts/check-editorial-governance.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
