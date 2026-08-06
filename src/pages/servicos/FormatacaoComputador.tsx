@@ -1,11 +1,19 @@
 import { Helmet } from "react-helmet-async";
-import { Monitor, Check, MessageCircle, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Monitor, Check } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import TrustStrip from "@/components/TrustStrip";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+
+const TOC = [
+  { id: "incluido", label: "O que está incluído" },
+  { id: "preparacao", label: "Antes da formatação" },
+  { id: "beneficios", label: "Benefícios" },
+];
 
 const FormatacaoComputador = () => {
   const services = [
