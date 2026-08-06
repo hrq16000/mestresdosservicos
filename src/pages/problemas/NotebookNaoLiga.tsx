@@ -12,21 +12,24 @@ import TrustStrip from "@/components/TrustStrip";
 
 const SIGNALS = [
   "Nenhuma luz acende ao apertar o botão",
-  "Liga, mas a tela permanece preta",
-  "Acende o LED e desliga em seguida",
+  "Luzes acendem, mas não há imagem na tela",
+  "Liga e desliga rapidamente",
+  "Emite sons, bipes ou ruído incomum",
+  "Carregador ou conector aquecendo",
+  "Ventoinha gira, mas o sistema não inicia",
   "Liga só com a fonte conectada",
-  "Fica reiniciando antes de abrir o sistema",
-  "Ventoinha gira e nada aparece na tela",
-  "Cheiro forte, estalo ou aquecimento na fonte",
+  "Houve queda, líquido ou cheiro incomum",
 ];
 
 const TOC = [
+  { id: "nao-insistir", label: "Quando não insistir em ligar" },
   { id: "sinais", label: "Sinais" },
+  { id: "nao-liga-ou-sem-imagem", label: "Não liga ou liga sem imagem" },
   { id: "energia", label: "Energia, fonte e bateria" },
   { id: "tela-preta", label: "Liga mas a tela fica preta" },
   { id: "placa-mae", label: "Placa-mãe e curto" },
-  { id: "testes", label: "Testes que você pode fazer" },
-  { id: "parar", label: "Quando parar de tentar" },
+  { id: "testes", label: "Verificações seguras" },
+  { id: "dados", label: "Risco para os dados" },
   { id: "diagnostico", label: "Diagnóstico" },
   { id: "faq", label: "Perguntas frequentes" },
 ];
@@ -142,12 +145,23 @@ const NotebookNaoLiga = () => {
                 defaultCity="Curitiba"
                 equipmentType="Notebook"
               />
-              <ProblemSignals signals={SIGNALS} className="mt-6" />
+              <TrustStrip className="mt-5" />
+              <ProblemSignals signals={SIGNALS} className="mt-5" />
             </div>
           </section>
 
           <section className="py-8">
             <div className="container max-w-3xl space-y-8">
+              <div id="nao-insistir" className="scroll-mt-24">
+                <EditorialCallout variant="limites" title="Quando não insistir em ligar">
+                  <p>
+                    Quando há líquido, cheiro incomum, aquecimento extremo, estalos ou bateria
+                    deformada, insistir em ligar pode ampliar o dano. Desconecte a energia quando for
+                    seguro e solicite avaliação.
+                  </p>
+                </EditorialCallout>
+              </div>
+
               <PageTableOfContents items={TOC} />
 
               <div id="sinais" className="scroll-mt-24">
@@ -157,6 +171,37 @@ const NotebookNaoLiga = () => {
                   ruído de ventoinha, vibração do disco ou nenhuma reação. Anote também se houve
                   queda, contato com líquido, oscilação de energia ou troca recente de fonte — esses
                   detalhes mudam o caminho do diagnóstico.
+                </p>
+              </div>
+
+              <div id="nao-liga-ou-sem-imagem" className="scroll-mt-24">
+                <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
+                  Não liga ou liga sem imagem
+                </h2>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-border bg-card p-4">
+                    <p className="font-semibold text-foreground mb-2">Não liga</p>
+                    <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/85">
+                      <li>Nenhuma reação ao botão.</li>
+                      <li>Nenhuma luz acesa.</li>
+                      <li>Nenhuma ventoinha girando.</li>
+                      <li>Nenhum sinal aparente de energia.</li>
+                    </ul>
+                  </div>
+                  <div className="rounded-xl border border-border bg-card p-4">
+                    <p className="font-semibold text-foreground mb-2">Liga sem imagem</p>
+                    <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/85">
+                      <li>Luzes ou LED de energia acesos.</li>
+                      <li>Ventoinha audível.</li>
+                      <li>Teclado com retroiluminação ou reação.</li>
+                      <li>Sons ou bipes, mas tela escura.</li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground mt-3 max-w-[68ch]">
+                  Os dois sintomas podem ter causas diferentes. Tela, memória, placa, armazenamento
+                  ou circuito de energia são possibilidades que só podem ser confirmadas em
+                  avaliação técnica.
                 </p>
               </div>
 
@@ -202,14 +247,24 @@ const NotebookNaoLiga = () => {
 
               <div id="testes" className="scroll-mt-24">
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
-                  Testes que você pode fazer
+                  Verificações seguras
                 </h2>
                 <ul className="list-disc pl-5 space-y-1 text-foreground/85 max-w-[68ch]">
-                  <li>Testar outra tomada e conferir se o LED do carregador acende.</li>
-                  <li>Desconectar periféricos e cartões e tentar ligar sem eles.</li>
-                  <li>Manter o botão liga pressionado por alguns segundos com o carregador fora.</li>
-                  <li>Ligar um monitor externo para checar se há imagem por outra saída.</li>
+                  <li>Conferir a tomada e testar outra conhecida como funcional.</li>
+                  <li>Verificar a conexão do carregador nas duas pontas.</li>
+                  <li>Observar os LEDs do notebook e do carregador.</li>
+                  <li>Retirar periféricos externos, cartões e adaptadores.</li>
+                  <li>Observar sons, bipes ou ruídos ao pressionar o botão.</li>
+                  <li>Registrar o que aconteceu antes da falha (queda, líquido, oscilação).</li>
+                  <li>
+                    Testar somente outro carregador comprovadamente compatível, quando disponível e
+                    seguro.
+                  </li>
                 </ul>
+                <p className="text-sm text-muted-foreground mt-3 max-w-[68ch]">
+                  Não abra o equipamento, não remova a bateria interna e não utilize calor, secador,
+                  congelamento ou fontes improvisadas. Essas tentativas costumam ampliar o dano.
+                </p>
                 <p className="text-sm text-muted-foreground mt-3">
                   Relacionado:{" "}
                   <Link to="/manutencao-notebook" className="underline text-secondary">
@@ -223,17 +278,20 @@ const NotebookNaoLiga = () => {
                 </p>
               </div>
 
-              <div id="parar" className="scroll-mt-24">
+              <div id="dados" className="scroll-mt-24">
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
-                  Quando parar de tentar
+                  Risco para os dados
                 </h2>
-                <EditorialCallout variant="limites">
-                  <p>
-                    Houve contato com líquido, cheiro de queimado, estalo, faísca ou aquecimento
-                    anormal? Desconecte o carregador, não tente ligar novamente e procure avaliação.
-                    Insistir nesses casos costuma ampliar o dano e comprometer os dados do disco.
-                  </p>
-                </EditorialCallout>
+                <p className="text-foreground/85 max-w-[68ch]">
+                  Um notebook que não inicia pode ainda possuir arquivos recuperáveis, mas isso
+                  depende do estado do armazenamento e não pode ser garantido sem avaliação. Ruídos
+                  no disco, dispositivo não reconhecido ou desligamentos repetidos são sinais
+                  relevantes: quando existem arquivos importantes, o caminho é a{" "}
+                  <Link to="/recuperacao-dados" className="underline text-secondary">
+                    recuperação de dados
+                  </Link>
+                  .
+                </p>
               </div>
 
               <div id="diagnostico" className="scroll-mt-24">
@@ -270,8 +328,6 @@ const NotebookNaoLiga = () => {
                   ))}
                 </dl>
               </div>
-
-              <TrustStrip />
 
               <div>
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-2">Serviço relacionado</h2>
