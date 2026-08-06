@@ -90,12 +90,19 @@ const UpgradeHardware = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
+                <TrustStrip tone="onDark" className="mt-8 text-left" />
               </div>
             </div>
           </section>
 
+          <section className="py-6 bg-background">
+            <div className="container max-w-4xl">
+              <PageTableOfContents items={TOC} />
+            </div>
+          </section>
+
           {/* Services */}
-          <section className="py-16 bg-background">
+          <section id="tipos" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
@@ -111,12 +118,42 @@ const UpgradeHardware = () => {
                     </div>
                   ))}
                 </div>
+
+                <div id="compatibilidade" className="scroll-mt-24 grid gap-4 md:grid-cols-2 mt-10">
+                  <EditorialCallout variant="verificamos" title="Quando o upgrade pode ajudar">
+                    <ul className="list-disc pl-5 space-y-1">
+                      <li>Disco mecânico ainda em uso como sistema principal.</li>
+                      <li>Memória insuficiente para o uso do dia a dia.</li>
+                      <li>Travamentos ao abrir muitos programas ao mesmo tempo.</li>
+                    </ul>
+                  </EditorialCallout>
+                  <EditorialCallout variant="autorizar" title="Compatibilidade antes da compra">
+                    <p>
+                      Conferimos o modelo, o padrão de memória, os slots livres e o espaço interno
+                      antes de qualquer indicação de peça. Você decide entre clonagem do sistema atual
+                      ou instalação limpa, e o valor é informado antes da execução.
+                    </p>
+                  </EditorialCallout>
+                  <EditorialCallout variant="limites" title="O que ainda pode limitar o desempenho" className="md:col-span-2">
+                    <p>
+                      Memória soldada, limite máximo suportado pela placa, geração do processador,
+                      refrigeração e o próprio estado do sistema continuam pesando no resultado. Por
+                      isso não trabalhamos com promessa de velocidade: fazemos testes antes e depois e
+                      informamos o que muda de fato. Se a causa for defeito, o caminho é{" "}
+                      <a href="/manutencao-notebook" className="underline">manutenção com diagnóstico</a>.
+                    </p>
+                  </EditorialCallout>
+                </div>
+
+                <div className="mt-10 text-center">
+                  <WhatsAppCTAButton placement="mid" size="xl" label="Descrever meu problema" />
+                </div>
               </div>
             </div>
           </section>
 
           {/* Benefits */}
-          <section className="py-16 bg-muted/50">
+          <section id="vantagens" className="scroll-mt-24 py-16 bg-muted/50">
             <div className="container">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-12">
                 Vantagens do Upgrade
@@ -136,7 +173,7 @@ const UpgradeHardware = () => {
           </section>
 
           {/* Related Links */}
-          <section className="py-16 bg-background">
+          <section id="relacionados" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
