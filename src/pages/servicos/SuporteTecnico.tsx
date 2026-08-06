@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Headphones, Check, Clock, Shield, Users } from "lucide-react";
+import { Headphones, Check, Clock, Shield, Users, MonitorSmartphone, Repeat, Wifi, ClipboardCheck, Workflow, AlertTriangle } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -8,6 +8,37 @@ import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import EnterpriseHero from "@/components/enterprise/EnterpriseHero";
 import EnterpriseSchemas from "@/components/enterprise/EnterpriseSchemas";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndicators";
+import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
+import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
+import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
+
+const ESCOPO = [
+  { icon: MonitorSmartphone, label: "Computadores e usuários" },
+  { icon: Wifi, label: "Remoto e presencial" },
+  { icon: Repeat, label: "Avulso ou recorrente" },
+  { icon: ClipboardCheck, label: "Escopo autorizado antes da execução" },
+];
+
+const FLUXO = [
+  "Solicitação pelo WhatsApp com fotos e vídeos",
+  "Triagem do cenário e das informações enviadas",
+  "Impacto na operação e equipamentos afetados",
+  "Definição da modalidade: remoto ou presencial",
+  "Diagnóstico do que pode ser verificado",
+  "Autorização do escopo e do valor",
+  "Execução conforme o autorizado",
+  "Registro do que foi feito e orientação final",
+];
+
+const IMPACTO = [
+  "Um usuário afetado ou vários usuários parados",
+  "Equipamento usado por toda a operação",
+  "Rede, Wi-Fi ou impressão indisponível",
+  "Arquivos de trabalho inacessíveis",
+  "Acesso a sistema externo interrompido",
+  "Existe alternativa temporária enquanto o problema não é resolvido",
+];
 
 const FAQ = [
   {
@@ -35,6 +66,10 @@ const FAQ = [
 const TOC = [
   { id: "o-que-resolvemos", label: "O que podemos resolver" },
   { id: "como-funciona", label: "Como funciona o suporte remoto" },
+  { id: "modalidades", label: "Avulso e recorrente" },
+  { id: "fluxo", label: "Fluxo do atendimento" },
+  { id: "impacto", label: "Impacto e prioridade" },
+  { id: "terceiros", label: "Sistemas de terceiros" },
   { id: "limites", label: "Limites do atendimento remoto" },
   { id: "faq", label: "Perguntas frequentes" },
 ];
