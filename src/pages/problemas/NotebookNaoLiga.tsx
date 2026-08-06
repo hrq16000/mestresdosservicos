@@ -174,6 +174,37 @@ const NotebookNaoLiga = () => {
                 </p>
               </div>
 
+              <div id="nao-liga-ou-sem-imagem" className="scroll-mt-24">
+                <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
+                  Não liga ou liga sem imagem
+                </h2>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-xl border border-border bg-card p-4">
+                    <p className="font-semibold text-foreground mb-2">Não liga</p>
+                    <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/85">
+                      <li>Nenhuma reação ao botão.</li>
+                      <li>Nenhuma luz acesa.</li>
+                      <li>Nenhuma ventoinha girando.</li>
+                      <li>Nenhum sinal aparente de energia.</li>
+                    </ul>
+                  </div>
+                  <div className="rounded-xl border border-border bg-card p-4">
+                    <p className="font-semibold text-foreground mb-2">Liga sem imagem</p>
+                    <ul className="list-disc pl-5 space-y-1 text-sm text-foreground/85">
+                      <li>Luzes ou LED de energia acesos.</li>
+                      <li>Ventoinha audível.</li>
+                      <li>Teclado com retroiluminação ou reação.</li>
+                      <li>Sons ou bipes, mas tela escura.</li>
+                    </ul>
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground mt-3 max-w-[68ch]">
+                  Os dois sintomas podem ter causas diferentes. Tela, memória, placa, armazenamento
+                  ou circuito de energia são possibilidades que só podem ser confirmadas em
+                  avaliação técnica.
+                </p>
+              </div>
+
               <div id="energia" className="scroll-mt-24">
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
                   Energia, fonte e bateria
