@@ -18,6 +18,11 @@ type Ev = {
   equipment_type?: string;
   page_path?: string;
   timestamp: number;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  gclid?: string;
+  referrer?: string;
 };
 
 const COVERED = new Set([
@@ -173,6 +178,27 @@ const ConversoesPanel = () => {
   const byPlacement = groupBy(wa, (e) => e.placement || "");
   const opensByPlacement = groupBy(opens, (e) => e.placement || "");
   const submitsByPlacement = groupBy(submits, (e) => e.placement || "");
+
+  // ---- Campanhas (UTMs reais preservados da URL de entrada) ----
+  const utmLabel = (e: Ev) =>
+    e.utm_source || e.gclid
+      ? `${e.utm_source || (e.gclid ? "google-ads" : "?")} / ${e.utm_medium || "(sem medium)"}`
+      : "(direto / sem UTM)";
+  const bySource = groupBy(wa, utmLabel);
+  const byCampaign = groupBy(wa, (e) => e.utm_campaign || "(sem campanha)");
+  const byReferrer = groupBy(
+    wa.filter((e) => e.referrer),
+    (e) => {
+      try {
+        return new URL(e.referrer as string).hostname;
+      } catch {
+        return e.referrer as string;
+      }
+    },
+  );
+  const utmCoverage = wa.length
+    ? Math.round((wa.filter((e) => e.utm_source || e.gclid).length / wa.length) * 100)
+    : 0;
 
   // ---- Funil por dimensão (clicks → opens → submits + taxas) ----
   type FunnelRow = {
@@ -399,6 +425,7 @@ const ConversoesPanel = () => {
           <TabsTrigger value="neighborhood">Por bairro</TabsTrigger>
           <TabsTrigger value="route">Por rota</TabsTrigger>
           <TabsTrigger value="origin">Por origem</TabsTrigger>
+          <TabsTrigger value="utm">Campanhas (UTM)</TabsTrigger>
           <TabsTrigger value="equipment">Equipamento</TabsTrigger>
           <TabsTrigger value="placement">Placement</TabsTrigger>
           <TabsTrigger value="funnel">Funil</TabsTrigger>
@@ -492,6 +519,47 @@ const ConversoesPanel = () => {
               </CardHeader>
               <CardContent>
                 <Table rows={submitsBySurface} headLabel="Origem" />
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="utm">
+          <div className="space-y-4">
+            <Card>
+              <CardContent className="p-4">
+                <p className="text-xs text-muted-foreground">
+                  Eventos com UTM preservado até o GA4
+                </p>
+                <p className="text-2xl font-bold tabular-nums">{utmCoverage}%</p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  UTMs da URL de entrada ficam salvos (first e last touch) e são anexados a
+                  todos os eventos — inclusive cliques de WhatsApp, ligação e QR code.
+                </p>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Cliques por origem/mídia (utm_source / utm_medium)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table rows={bySource} headLabel="Origem / mídia" />
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Cliques por campanha (utm_campaign)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table rows={byCampaign} headLabel="Campanha" />
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader>
+                <CardTitle>Referrers (site de origem)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Table rows={byReferrer} headLabel="Domínio" />
               </CardContent>
             </Card>
           </div>
