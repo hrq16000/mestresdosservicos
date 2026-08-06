@@ -1,12 +1,22 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Wifi, Check, MessageCircle, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Wifi, Check } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import TrustStrip from "@/components/TrustStrip";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+
+const TOC = [
+  { id: "servicos-rede", label: "Nossos serviços" },
+  { id: "cobertura", label: "Cobertura, velocidade e operadora" },
+  { id: "problemas", label: "Problemas que resolvemos" },
+  { id: "perifericos", label: "Impressoras e periféricos" },
+  { id: "faq-rede", label: "Perguntas frequentes" },
+];
 
 const RedeWifi = () => {
   const services = [
@@ -156,12 +166,19 @@ const RedeWifi = () => {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
                 </div>
+                <TrustStrip tone="onDark" className="mt-8 text-left" />
               </div>
             </div>
           </section>
 
+          <section className="py-6 bg-background">
+            <div className="container max-w-4xl">
+              <PageTableOfContents items={TOC} />
+            </div>
+          </section>
+
           {/* Serviços */}
-          <section className="py-16 bg-background">
+          <section id="servicos-rede" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
@@ -177,12 +194,33 @@ const RedeWifi = () => {
                     </div>
                   ))}
                 </div>
+
+                <div id="cobertura" className="scroll-mt-24 grid gap-4 md:grid-cols-2 mt-10">
+                  <EditorialCallout variant="verificamos" title="Cobertura não é a mesma coisa que velocidade">
+                    <p>
+                      Medimos sinal por ambiente, canal, faixa (2,4 GHz x 5 GHz) e interferência.
+                      Ampliar cobertura com mesh, access point ou cabeamento resolve queda e alcance —
+                      não aumenta a banda contratada.
+                    </p>
+                  </EditorialCallout>
+                  <EditorialCallout variant="limites" title="O que depende da operadora">
+                    <p>
+                      Velocidade contratada, estabilidade do link externo, IP público e falha na rua
+                      são responsabilidade do provedor. Nesses casos indicamos a evidência do teste
+                      para você abrir o chamado com a operadora.
+                    </p>
+                  </EditorialCallout>
+                </div>
+
+                <div className="mt-10 text-center">
+                  <WhatsAppCTAButton placement="mid" size="xl" label="Descrever meu problema" />
+                </div>
               </div>
             </div>
           </section>
 
           {/* Problemas que resolvemos */}
-          <section className="py-16 bg-muted/50">
+          <section id="problemas" className="scroll-mt-24 py-16 bg-muted/50">
             <div className="container">
               <div className="max-w-4xl mx-auto text-center">
                 <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">Problemas que Resolvemos</h2>
@@ -198,7 +236,7 @@ const RedeWifi = () => {
           </section>
 
           {/* Impressoras e periféricos como dispositivos de rede */}
-          <section className="py-16 bg-background">
+          <section id="perifericos" className="scroll-mt-24 py-16 bg-background">
             <div className="container">
               <div className="max-w-4xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
@@ -241,7 +279,7 @@ const RedeWifi = () => {
           </section>
 
           {/* FAQ */}
-          <section className="py-16 bg-muted/50">
+          <section id="faq-rede" className="scroll-mt-24 py-16 bg-muted/50">
             <div className="container">
               <div className="max-w-3xl mx-auto">
                 <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">
