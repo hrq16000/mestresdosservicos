@@ -309,6 +309,8 @@ const AssistenciaTecnicaEmpresas = () => (
               <li><Link to="/upgrade-hardware" className="text-primary underline underline-offset-4">Upgrade de SSD e memória</Link> — ganho rápido no parque antigo</li>
               <li><Link to="/manutencao-notebook" className="text-primary underline underline-offset-4">Manutenção de computadores</Link> — limpeza, troca de peças e reinstalação</li>
               <li><Link to="/facilities" className="text-primary underline underline-offset-4">Facilities B2B</Link> — manutenção predial e contratos</li>
+              <li><Link to="/guias/organizacao-de-ti-para-pequenos-escritorios" className="text-primary underline underline-offset-4">Organização de TI para pequenos escritórios</Link> — guia com rede, backup, contas e inventário</li>
+              <li><Link to="/guias/como-escolher-uma-workstation" className="text-primary underline underline-offset-4">Como escolher uma workstation</Link> — checklist de requisitos e limites operacionais</li>
             </ul>
           </div>
         </section>
