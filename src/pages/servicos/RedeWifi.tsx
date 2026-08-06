@@ -28,6 +28,85 @@ const RedeWifi = () => {
     "Trabalho remoto com quedas",
   ];
 
+  const dispositivosRede = [
+    {
+      t: "Impressoras em rede",
+      d: "Colocamos a impressora na rede (Wi-Fi ou cabo), fixamos IP, instalamos o driver oficial do fabricante e compartilhamos com os computadores e celulares da casa ou do escritório.",
+    },
+    {
+      t: "Scanners e multifuncionais",
+      d: "Configuramos digitalização em rede e pastas de destino. O suporte é de conexão e software — não abrimos o equipamento.",
+    },
+    {
+      t: "Smart TVs, consoles e streaming",
+      d: "Conexão à rede, priorização de banda e ajuste de canal/faixa (2,4 GHz x 5 GHz) para reduzir travamento.",
+    },
+    {
+      t: "Câmeras, NVR e automação",
+      d: "Endereçamento na rede local, acesso remoto pelo app do fabricante e segmentação do tráfego.",
+    },
+    {
+      t: "Computadores e pastas compartilhadas",
+      d: "Compartilhamento de arquivos e de impressora entre máquinas Windows na mesma rede.",
+    },
+  ];
+
+  const limitesRede = [
+    "Não fazemos reparo mecânico de impressoras (tracionador, cabeça de impressão, engrenagem, atolamento recorrente).",
+    "Não fazemos reparo eletrônico de placas de impressora, scanner ou periférico.",
+    "Não recarregamos cartuchos, não trocamos toner defeituoso nem fazemos manutenção de peças de consumo.",
+    "Não garantimos velocidade de internet — a banda contratada é responsabilidade da sua operadora.",
+    "Periférico com defeito físico é encaminhado à assistência da marca; nosso escopo é rede, driver e configuração.",
+  ];
+
+  const faq = [
+    {
+      q: "Vocês consertam impressora?",
+      a: "Não. Atendemos a impressora apenas como dispositivo de rede: conexão Wi-Fi ou cabo, IP fixo, driver oficial, digitalização e compartilhamento entre os computadores. Defeito mecânico ou eletrônico (atolamento recorrente, cabeça de impressão, placa) é encaminhado à assistência da marca.",
+    },
+    {
+      q: "A impressora some da rede toda hora. Isso vocês resolvem?",
+      a: "Sim, quando a causa é de rede. Normalmente é IP dinâmico mudando, faixa 2,4 GHz x 5 GHz ou isolamento de clientes no roteador. Fixamos o endereço e reinstalamos o driver oficial. Se o equipamento estiver com falha de hardware, informamos no diagnóstico.",
+    },
+    {
+      q: "Dá para compartilhar a impressora entre vários computadores?",
+      a: "Sim. Configuramos a impressora em rede para todos os computadores e celulares autorizados, sem depender de um PC ligado como servidor, quando o modelo tem Wi-Fi ou porta de rede.",
+    },
+    {
+      q: "Vocês configuram periféricos como scanner, leitor de código e câmera IP?",
+      a: "Configuramos a parte de rede e software: endereçamento, acesso pelo app, driver oficial e permissões. Reparo físico do periférico não faz parte do escopo.",
+    },
+    {
+      q: "Quanto custa o diagnóstico?",
+      a: "O diagnóstico padrão é R$ 99,99 por até 30 minutos. Serviços com deslocamento e execução seguem o valor mínimo de R$ 300,00, informado antes de qualquer execução.",
+    },
+    {
+      q: "Preciso enviar fotos ou vídeos antes?",
+      a: "Sim. O envio de fotos e vídeos pelo WhatsApp é obrigatório para iniciar qualquer atendimento — é o que permite avaliar o cenário da rede e dos equipamentos antes do deslocamento.",
+    },
+  ];
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: "https://mestredosservicos.com.br/" },
+      { "@type": "ListItem", position: 2, name: "Serviços", item: "https://mestredosservicos.com.br/servicos" },
+      { "@type": "ListItem", position: 3, name: "Informática Curitiba", item: "https://mestredosservicos.com.br/informatica" },
+      { "@type": "ListItem", position: 4, name: "Redes e Wi-Fi", item: "https://mestredosservicos.com.br/rede-wifi" },
+    ],
+  };
+
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -53,6 +132,8 @@ const RedeWifi = () => {
         <meta name="description" content="Instalação e configuração de rede Wi-Fi em Curitiba. Roteador, mesh, repetidor, cabeamento. Resolva internet lenta. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
         <link rel="canonical" href="https://mestredosservicos.com.br/rede-wifi" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
@@ -108,6 +189,68 @@ const RedeWifi = () => {
                   {problems.map((problem, index) => (
                     <div key={index} className="bg-card rounded-xl p-4 shadow-card border border-border/50">
                       <span className="text-sm font-medium text-foreground">{problem}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Impressoras e periféricos como dispositivos de rede */}
+          <section className="py-16 bg-background">
+            <div className="container">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                  Impressoras e periféricos: suporte como dispositivos em rede
+                </h2>
+                <p className="text-muted-foreground mb-8">
+                  Atendemos impressoras, scanners, câmeras e demais periféricos <strong>apenas na camada de rede,
+                  driver e configuração</strong>. Não fazemos reparo mecânico nem eletrônico desses equipamentos.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {dispositivosRede.map((d) => (
+                    <div key={d.t} className="bg-muted/50 rounded-xl p-5 border border-border/50">
+                      <h3 className="font-semibold mb-1">{d.t}</h3>
+                      <p className="text-sm text-muted-foreground">{d.d}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 rounded-xl border border-destructive/30 bg-destructive/5 p-5">
+                  <h3 className="font-semibold mb-3">O que não fazemos</h3>
+                  <ul className="space-y-2">
+                    {limitesRede.map((l) => (
+                      <li key={l} className="text-sm text-muted-foreground">• {l}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <p className="text-sm text-muted-foreground mt-6">
+                  Precisa de suporte para uma empresa?{" "}
+                  <Link to="/assistencia-tecnica-empresas-curitiba" className="text-primary underline underline-offset-4">
+                    Veja o hub de assistência técnica para empresas em Curitiba
+                  </Link>{" "}
+                  ou o{" "}
+                  <Link to="/suporte-tecnico" className="text-primary underline underline-offset-4">
+                    suporte técnico remoto
+                  </Link>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* FAQ */}
+          <section className="py-16 bg-muted/50">
+            <div className="container">
+              <div className="max-w-3xl mx-auto">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-8 text-center">
+                  Perguntas frequentes sobre redes, impressoras e periféricos
+                </h2>
+                <div className="space-y-4">
+                  {faq.map((f) => (
+                    <div key={f.q} className="bg-card rounded-xl p-5 border border-border/50 shadow-card">
+                      <h3 className="font-semibold mb-2">{f.q}</h3>
+                      <p className="text-sm text-muted-foreground">{f.a}</p>
                     </div>
                   ))}
                 </div>
