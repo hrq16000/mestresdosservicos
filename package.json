@@ -38,7 +38,9 @@
     "check:editorial-governance": "bunx tsx scripts/check-editorial-governance.ts",
     "check:visual-wave-3q": "node scripts/check-visual-wave-3q.mjs",
     "check:visual-wave-3r": "node scripts/check-visual-wave-3r.mjs",
-    "check:visual-wave-3s": "node scripts/check-visual-wave-3s.mjs"
+    "check:visual-wave-3s": "node scripts/check-visual-wave-3s.mjs",
+    "check:visual-wave-3t": "node scripts/check-visual-wave-3t.mjs",
+    "test:e2e:enterprise": "playwright test e2e/enterprise-wave-3t.spec.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
