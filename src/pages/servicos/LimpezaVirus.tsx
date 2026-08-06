@@ -1,11 +1,20 @@
 import { Helmet } from "react-helmet-async";
-import { ShieldCheck, MessageCircle, Check, Phone, Shield, Clock, Award, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ShieldCheck, Check, Shield, Clock, Award, Users } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import TrustStrip from "@/components/TrustStrip";
+import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+
+const TOC = [
+  { id: "protecao", label: "Serviços de proteção" },
+  { id: "sinais", label: "Sinais que merecem atenção" },
+  { id: "motivos", label: "Por que remover vírus" },
+  { id: "relacionados", label: "Serviços relacionados" },
+];
 
 const LimpezaVirus = () => {
   const services = [
@@ -24,7 +33,7 @@ const LimpezaVirus = () => {
   ];
 
   const benefits = [
-    { icon: Shield, title: "Proteção Completa", description: "Remoção de todas as ameaças" },
+    { icon: Shield, title: "Limpeza Orientada", description: "Remoção das ameaças identificadas no diagnóstico" },
     { icon: Clock, title: "Atendimento Rápido", description: "Resolução em até 24h" },
     { icon: Award, title: "Antivírus Premium", description: "Instalação de proteção profissional" },
     { icon: Users, title: "Suporte Pós-Serviço", description: "Orientação para evitar novos vírus" },
