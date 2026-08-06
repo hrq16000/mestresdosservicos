@@ -7,6 +7,7 @@ import { HelmetProvider } from "react-helmet-async";
 import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
 import GlobalLocationPrompt from "./components/GlobalLocationPrompt";
+import GlobalCtaTracking from "./components/GlobalCtaTracking";
 import ErrorBoundary from "./components/ErrorBoundary";
 import RouteLoader from "./components/RouteLoader";
 import InstantNavBridge from "./components/InstantNavBridge";
@@ -384,6 +385,7 @@ const App = () => (
           <InstantNavBridge />
           <GlobalWhatsAppQuizInterceptor />
           <GlobalLocationPrompt />
+          <GlobalCtaTracking />
           <CookieConsent />
           <Suspense fallback={<RouteLoader />}>
             <Routes>
