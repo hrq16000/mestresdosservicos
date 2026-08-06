@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Building2, Scale, Stethoscope, Calculator, Repeat, ShieldAlert, ClipboardCheck } from "lucide-react";
+import { Building2, FolderLock, Users, CalendarClock, MonitorCog, Repeat, ShieldAlert, ClipboardCheck, ListChecks } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -11,25 +11,92 @@ const URL = `${SITE}/assistencia-tecnica-empresas-curitiba`;
 
 const trilhas = [
   {
-    icon: Scale,
-    t: "Escritórios de advocacia",
-    d: "Estações de trabalho, digitalização de processos, backup de documentos, rede estável para audiências e videoconferências, instalação de leitores de token e configuração de acesso a portais.",
+    icon: FolderLock,
+    t: "Escritórios que trabalham com arquivos sensíveis",
+    d: "Estações de trabalho, digitalização, organização e backup de arquivos, múltiplos monitores, rede estável para reuniões e videoconferências, atendimento remoto e continuidade em períodos com prazos importantes.",
     limites:
-      "Não emitimos, renovamos nem validamos certificados digitais — instalamos e configuramos o que você já contratou junto à autoridade certificadora.",
+      "Não prestamos suporte funcional a sistemas ou portais mantidos por terceiros. Certificado digital já emitido pode ser instalado e configurado; emissão, renovação e validação são da autoridade certificadora contratada por você.",
   },
   {
-    icon: Stethoscope,
-    t: "Consultórios e clínicas",
-    d: "Computadores de recepção e consultório, rede segregada para equipamentos, impressão de guias e receitas, backup dos arquivos locais e suporte a periféricos em rede.",
+    icon: Users,
+    t: "Recepções e postos de atendimento ao público",
+    d: "Computador da recepção, impressora em rede, Wi-Fi, acesso a arquivos compartilhados, câmera e áudio para chamadas, acesso a sistemas de terceiros e continuidade do posto de atendimento.",
     limites:
-      "Não damos suporte clínico a equipamentos médicos regulados nem instalamos software sem licença do fabricante. Sistema de prontuário é do fornecedor: atuamos em rede, máquina e periférico.",
+      "O suporte de informática não inclui manutenção de equipamentos médicos, laboratoriais ou outros dispositivos especializados.",
   },
   {
-    icon: Calculator,
-    t: "Contabilidade e escritórios administrativos",
-    d: "Máquinas para uso intenso de sistemas fiscais, upgrade de SSD/RAM, rotina de backup, compartilhamento de pastas e impressoras, e organização de cabeamento.",
+    icon: CalendarClock,
+    t: "Operações com períodos de fechamento e prazos",
+    d: "Aumento temporário de uso, vários programas abertos ao mesmo tempo, impressão em volume, armazenamento, revisão de backup, estações mais rápidas, acesso remoto e planejamento preventivo antes do pico.",
     limites:
-      "Não prestamos suporte funcional a sistemas fiscais de terceiros (parametrização, obrigação acessória, erro do software). Atuamos em infraestrutura, instalação e conectividade.",
+      "Não prometemos suporte especializado a software contábil, fiscal ou de gestão. Atuamos em máquina, sistema operacional, rede, impressão e backup — o erro interno do sistema é do fornecedor.",
+  },
+  {
+    icon: MonitorCog,
+    t: "Profissionais que usam arquivos e programas exigentes",
+    d: "Estações de trabalho dimensionadas por requisito, memória, armazenamento, múltiplos monitores, refrigeração adequada, rede para arquivos grandes e montagem de workstation.",
+    limites:
+      "Não citamos desempenho garantido em software específico. A configuração parte do requisito oficial publicado pelo fabricante do programa e do tipo de projeto.",
+  },
+];
+
+const registrarAntes = [
+  "Equipamento afetado (identificação ou local)",
+  "Usuário afetado e quantas pessoas estão paradas",
+  "Horário aproximado em que o problema começou",
+  "Mensagem de erro exata (foto da tela ajuda)",
+  "Programa ou serviço envolvido",
+  "Alteração recente: atualização, troca de peça, mudança de rede",
+  "Impacto na operação e se há prazo em risco",
+  "Se o acesso remoto é possível no momento",
+  "Se existe backup e quando foi verificado pela última vez",
+  "Quem autoriza alterações no equipamento",
+  "Contato do fornecedor do sistema, quando o erro for dele",
+];
+
+const naoEnviar = [
+  "Senha de qualquer sistema",
+  "Código de autenticação em duas etapas",
+  "Dados bancários",
+  "Arquivos confidenciais de clientes",
+  "Documento pessoal",
+  "Acesso administrativo sem necessidade comprovada",
+];
+
+const responsabilidades = [
+  {
+    t: "Responsabilidade da empresa",
+    itens: [
+      "Possuir licença legítima dos sistemas usados",
+      "Indicar quem autoriza alterações",
+      "Manter acesso ao e-mail de recuperação",
+      "Preservar os códigos de autenticação",
+      "Conhecer e acionar o fornecedor do sistema",
+      "Informar restrições internas e políticas de acesso",
+      "Manter backup e não compartilhar senha sem necessidade",
+    ],
+  },
+  {
+    t: "Responsabilidade do técnico",
+    itens: [
+      "Solicitar apenas o acesso necessário",
+      "Explicar o procedimento antes de executar",
+      "Evitar armazenar credenciais",
+      "Encerrar as sessões ao fim do atendimento",
+      "Não alterar configuração além do autorizado",
+      "Registrar limitações encontradas",
+      "Orientar o contato com o fornecedor quando o problema for externo",
+    ],
+  },
+  {
+    t: "Responsabilidade do fornecedor externo",
+    itens: [
+      "Licença e disponibilidade da plataforma",
+      "Servidor, atualização e correção de erro interno",
+      "Recuperação de conta e regras de autenticação",
+      "Suporte funcional ao próprio sistema",
+      "Integrações e documentação oficial",
+    ],
   },
 ];
 
@@ -96,6 +163,22 @@ const terceiros = [
 ];
 
 const faq = [
+  {
+    q: "Quais informações devo registrar antes de pedir suporte?",
+    a: "Equipamento e usuário afetados, horário do início do problema, mensagem de erro, programa envolvido, alteração recente, impacto na operação, se o acesso remoto é possível, se existe backup e quem autoriza alterações. Senhas e códigos de autenticação não devem ser enviados por mensagem.",
+  },
+  {
+    q: "Vocês atendem escritórios de diferentes segmentos?",
+    a: "Sim, atendemos empresas de segmentos variados com suporte de infraestrutura: computadores, rede, impressão, arquivos e backup. Não nos apresentamos como especialistas setoriais — o segmento aparece apenas como contexto operacional do atendimento.",
+  },
+  {
+    q: "Vocês prestam suporte a qualquer sistema empresarial?",
+    a: "Não. Atuamos no computador, na conectividade, na instalação do cliente do sistema e no registro do erro. Correção de código, liberação de licença, redefinição de credencial de terceiro e indisponibilidade da plataforma são do fornecedor responsável.",
+  },
+  {
+    q: "O técnico precisa conhecer minha senha?",
+    a: "Não. A credencial é digitada por você ou por um responsável da empresa. Não armazenamos senhas e o acesso ao computador não garante acesso ou correção de sistemas mantidos por terceiros.",
+  },
   {
     q: "Vocês emitem ou renovam certificado digital?",
     a: "Não. Emissão, renovação e validação de certificado digital são feitas pela autoridade certificadora que você contrata. Nós instalamos e configuramos o certificado A1/A3 já emitido, o leitor, o token e o acesso aos portais.",
