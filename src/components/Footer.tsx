@@ -124,6 +124,10 @@ const Footer = () => {
             e a{" "}
             <Link to="/politica-de-privacidade" className="underline font-semibold">
               Política de Privacidade
+            </Link>{" "}
+            ·{" "}
+            <Link to="/excluir-meus-dados" className="underline font-semibold">
+              Excluir meus dados
             </Link>.
           </p>
           {/* Atalhos do site */}
