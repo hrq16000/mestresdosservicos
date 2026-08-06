@@ -419,7 +419,9 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
               Atendemos este bairro: {data.bairro}, {data.cidade}
             </h2>
             <p className="text-center text-muted-foreground mb-8">
-              Cobrimos todo o {data.bairro} e regiões vizinhas. Veja outros bairros com {data.servicoLabel.toLowerCase()}:
+              Cobrimos todo o {data.bairro} e os bairros vizinhos da {regiaoLabel}. Como as rotas
+              da região são curtas, o mesmo profissional costuma atender {data.bairro} e os bairros
+              ao lado no mesmo turno. Veja {data.servicoLabel.toLowerCase()} nos bairros próximos:
             </p>
             {outrosBairrosMesmoServico.length > 0 && (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
