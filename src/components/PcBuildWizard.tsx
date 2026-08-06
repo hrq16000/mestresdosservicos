@@ -308,7 +308,12 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
                 id="pcw-modelo"
                 value={modelo}
                 maxLength={140}
-                onChange={(e) => setModelo(e.target.value)}
+                onChange={(e) => {
+                  setModelo(e.target.value);
+                  if (e.target.value.trim().length >= 3) setShowError(false);
+                }}
+                aria-invalid={showError}
+                className={showError ? invalidRing : ""}
                 placeholder="Ex.: Ryzen 5 7600 + RTX 4060 + 32GB"
               />
               <p className="text-xs text-muted-foreground">
@@ -320,12 +325,15 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
           {step === 2 && (
             <div className="space-y-3">
               <Label>As peças são fornecidas por você?</Label>
-              <div className="grid gap-2">
+              <div className={`grid gap-2 ${showError ? invalidRing : ""}`}>
                 {PECAS_OPCOES.map((p) => (
                   <button
                     key={p.v}
                     type="button"
-                    onClick={() => setPecas(p.v)}
+                    onClick={() => {
+                      setPecas(p.v);
+                      setShowError(false);
+                    }}
                     className={`text-left rounded-lg border px-3 py-2.5 text-sm transition-colors ${
                       pecas === p.v ? "border-primary bg-primary/10 font-medium" : "border-border hover:bg-muted"
                     }`}
@@ -346,13 +354,79 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
 
           {step === 3 && (
             <div className="space-y-3">
+              <Label>Fotos e vídeos das peças / equipamento <span className="text-destructive">*</span></Label>
+              <p className="text-xs text-muted-foreground">
+                Obrigatório para iniciar o atendimento. Envie fotos das peças, etiquetas/modelo e vídeo do defeito
+                quando houver. Os arquivos entram na pré-OS e no PDF, evitando retrabalho.
+              </p>
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*,video/*"
+                multiple
+                capture="environment"
+                className="sr-only"
+                onChange={(e) => onFiles(e.target.files)}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                className={`w-full min-h-11 ${showError && !anexos.length ? invalidRing : ""}`}
+                disabled={uploading}
+                onClick={() => fileRef.current?.click()}
+              >
+                {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
+                {uploading ? "Enviando..." : "Adicionar fotos / vídeos"}
+              </Button>
+              {uploadErro && (
+                <p className="text-xs text-destructive" role="alert">
+                  {uploadErro}
+                </p>
+              )}
+              {anexos.length > 0 && (
+                <ul className="grid grid-cols-3 gap-2">
+                  {anexos.map((url, i) => (
+                    <li key={url} className="relative rounded-lg border border-border overflow-hidden bg-muted">
+                      <img
+                        src={url}
+                        alt={`Anexo ${i + 1} das peças enviadas`}
+                        loading="lazy"
+                        width={120}
+                        height={90}
+                        className="h-20 w-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = "none";
+                        }}
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remover anexo ${i + 1}`}
+                        onClick={() => setAnexos((a) => a.filter((u) => u !== url))}
+                        className="absolute top-1 right-1 rounded-full bg-background/90 p-1 border border-border"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
+          {step === 4 && (
+            <div className="space-y-3">
               <div className="space-y-1.5">
                 <Label htmlFor="pcw-city">Cidade</Label>
                 <Input
                   id="pcw-city"
                   value={city}
                   maxLength={60}
-                  onChange={(e) => setCity(e.target.value)}
+                  onChange={(e) => {
+                    setCity(e.target.value);
+                    if (e.target.value.trim().length >= 2) setShowError(false);
+                  }}
+                  aria-invalid={showError}
+                  className={showError ? invalidRing : ""}
                   placeholder="Curitiba"
                 />
               </div>
@@ -369,15 +443,18 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
             </div>
           )}
 
-          {step === 4 && (
+          {step === 5 && (
             <div className="space-y-3">
               <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs whitespace-pre-wrap max-h-40 overflow-y-auto">
                 {message}
               </div>
-              <label className="flex items-start gap-2 text-sm">
+              <label className={`flex items-start gap-2 text-sm p-1 ${showError && !aceite ? invalidRing : ""}`}>
                 <Checkbox
                   checked={aceite}
-                  onCheckedChange={(v) => setAceite(v === true)}
+                  onCheckedChange={(v) => {
+                    setAceite(v === true);
+                    if (v === true && lgpd) setShowError(false);
+                  }}
                   className="mt-0.5"
                   aria-label="Aceitar termos e políticas"
                 />
@@ -402,13 +479,34 @@ const PcBuildWizard = ({ triggerClassName, defaultCity, defaultNeighborhood }: P
                   a 1/3 do declarado).
                 </span>
               </label>
+              <label className={`flex items-start gap-2 text-sm p-1 ${showError && !lgpd ? invalidRing : ""}`}>
+                <Checkbox
+                  checked={lgpd}
+                  onCheckedChange={(v) => {
+                    setLgpd(v === true);
+                    if (v === true && aceite) setShowError(false);
+                  }}
+                  className="mt-0.5"
+                  aria-label="Consentimento LGPD"
+                />
+                <span>
+                  Autorizo, nos termos da LGPD, o tratamento dos meus dados (nome de contato, cidade/bairro, telefone do
+                  WhatsApp) e dos arquivos enviados para elaborar o orçamento, executar o serviço e comprovar garantia.
+                  Os arquivos ficam em armazenamento restrito e podem ser excluídos a qualquer momento mediante
+                  solicitação pelo WhatsApp. Veja a{" "}
+                  <Link to="/politica-de-privacidade" target="_blank" rel="noopener" className="underline">
+                    política de privacidade
+                  </Link>
+                  .
+                </span>
+              </label>
               <p className="text-xs text-muted-foreground">
                 O envio de fotos e vídeos das peças ou do equipamento é obrigatório para iniciar o atendimento.
               </p>
             </div>
           )}
 
-          {step === 5 && (
+          {step === DONE_STEP && (
             <div className="space-y-3">
               <div className="flex items-start gap-2 rounded-lg border border-emerald-500/40 bg-emerald-50 dark:bg-emerald-950/30 p-3">
                 <CheckCircle2 className="h-5 w-5 text-emerald-600 mt-0.5 shrink-0" />
