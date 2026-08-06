@@ -60,7 +60,12 @@ for (const [label, path] of Object.entries(PAGES)) {
   }
 
   for (const re of FORBIDDEN) {
-    if (re.test(src)) errors.push(`${label}: promessa proibida encontrada → ${re}`);
+    const m = src.match(re);
+    if (!m) continue;
+    // Ignora ocorrências negadas ("não fazemos reparo...", "Vocês consertam...? Não.").
+    const ctx = src.slice(Math.max(0, m.index - 80), m.index + 40);
+    if (/\b(n[ãa]o|jamais|nunca)\b/i.test(ctx)) continue;
+    errors.push(`${label}: promessa proibida encontrada → ${re}`);
   }
 
   // Diferenciação semântica mínima por página.
