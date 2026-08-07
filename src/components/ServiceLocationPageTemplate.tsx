@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
+import ServiceStandardBlocks from "./ServiceStandardBlocks";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
@@ -361,6 +362,36 @@ const ServiceLocationPageTemplate = ({
         )}
 
         {/* Diferenciais competitivos (opcional) */}
+        <ServiceStandardBlocks
+          valorInicial="R$ 99,99"
+          tempoEstimado="até 30 min"
+          incluso={[
+            `Diagnóstico técnico de ${service.toLowerCase()} no local ou em bancada`,
+            "Teste funcional e checagem de segurança antes da entrega",
+            "Mão de obra do escopo aprovado, com garantia de 90 dias",
+            "Orçamento por escrito no WhatsApp antes de qualquer execução",
+          ]}
+          naoIncluso={[
+            "Peças e materiais — cobrados à parte após sua aprovação",
+            "Serviços em equipamentos lacrados ou em garantia de fábrica",
+            "Obras civis, alvenaria, pintura e acabamento",
+            "Retrabalho causado por instalação anterior de terceiros",
+          ]}
+          acrescimos={[
+            `Deslocamento fora de ${city} conforme distância`,
+            "Urgência fora do horário comercial, feriados e finais de semana",
+            "Trabalho em altura, espaço confinado ou necessidade de apoio extra",
+          ]}
+          observacoes={[
+            "Fotos e/ou vídeo do problema são obrigatórios para confirmar o escopo e o valor.",
+            "O valor inicial cobre até 30 minutos; tempo adicional é informado antes de continuar.",
+            "Agenda sujeita a disponibilidade do dia — confirmamos horário por WhatsApp.",
+          ]}
+          regraVisita={`Quando o escopo depende de inspeção (rede elétrica antiga, infiltração, parque com vários equipamentos ou dano estrutural), agendamos visita técnica em ${city} e o orçamento personalizado sai por escrito antes de qualquer execução.`}
+          agendamentoHref="#contato"
+          id="escopo"
+        />
+
         {differentials && differentials.length > 0 && (
           <section className="py-16 bg-muted/40" aria-labelledby="diferenciais-heading">
             <div className="container max-w-5xl">
