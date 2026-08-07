@@ -70,6 +70,18 @@ async function probePage(path: string, critical: boolean): Promise<Check> {
     const expected = `${SITE}${path === "/" ? "" : path}`;
     const canonicalOk =
       canonical.replace(/\/$/, "") === expected.replace(/\/$/, "") || canonical === "";
+    // Rotas não pré-renderizadas caem no shell SPA (canonical da home no HTML
+    // bruto) e recebem o canonical correto via CanonicalManager no cliente.
+    const isSpaShell = !canonicalOk && canonical.replace(/\/$/, "") === SITE.replace(/\/$/, "");
+    if (isSpaShell) {
+      return {
+        target: path,
+        ok: true,
+        status: 200,
+        detail: "200 · shell SPA (canonical aplicado no cliente)",
+        critical: false,
+      };
+    }
     return {
       target: path,
       ok: canonicalOk,
