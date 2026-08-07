@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, MessageCircle, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ const Header = () => {
   const [activeMacro, setActiveMacro] = useState<string | null>(null);
   const [openMobileMacro, setOpenMobileMacro] = useState<string | null>(null);
   const location = useLocation();
+  const headerRef = useRef<HTMLElement | null>(null);
 
   const isActive = (href: string) => location.pathname === href;
 
@@ -39,6 +40,32 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Fecha o menu mobile ao clicar/tocar fora do header ou ao pressionar Esc.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (target && headerRef.current && !headerRef.current.contains(target)) {
+        setIsMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [isMenuOpen]);
+
+  // Fecha o menu ao trocar de rota (evita drawer aberto após navegação).
+  useEffect(() => {
+    setIsMenuOpen(false);
+    setOpenMobileMacro(null);
+  }, [location.pathname]);
+
   return (
     <>
     <a
@@ -48,6 +75,7 @@ const Header = () => {
       Pular para o conteúdo
     </a>
     <header
+      ref={headerRef}
       className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
       onMouseLeave={() => setActiveMacro(null)}
     >
