@@ -27,6 +27,8 @@ interface Props {
   trust?: React.ReactNode;
   /** Bloco adicional abaixo da faixa de confiança (pilares, indicadores de escopo). */
   footer?: React.ReactNode;
+  /** Superfície usada nos eventos GA4/dataLayer. Default: "enterprise_hero". */
+  ctaSurface?: string;
   className?: string;
 }
 
@@ -46,6 +48,7 @@ const EnterpriseHero = ({
   ctaLabel,
   trust,
   footer,
+  ctaSurface = "enterprise_hero",
   className,
 }: Props) => (
   <section className={cn("bg-hero py-12 md:py-20", className)}>
@@ -79,12 +82,13 @@ const EnterpriseHero = ({
             variant="hero"
             size="xl"
             label={ctaLabel}
+            surface={ctaSurface}
             defaultService={ctaService}
             defaultCity={ctaCity}
             noticeClassName="text-primary-foreground/70"
           />
           <Button asChild variant="outline" size="xl" className="bg-transparent text-primary-foreground border-primary-foreground/40 hover:bg-primary-foreground/10">
-            <a href="tel:+5541997452053">
+            <a href="tel:+5541997452053" data-cta-surface={ctaSurface} data-cta-placement="hero">
               <Phone className="h-4 w-4 mr-2" aria-hidden /> (41) 99745-2053
             </a>
           </Button>
