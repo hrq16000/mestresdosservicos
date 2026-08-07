@@ -165,13 +165,13 @@ const NeighborhoodPageTemplate = ({
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {nearby.map((b) => (
                     <Link
-                      key={b}
-                      to={`/bairro/${slugify(b)}-${citySlug}`}
-                      title={`Marido de aluguel no ${b}, ${city}`}
+                      key={b.slug}
+                      to={`/bairro/${b.slug}`}
+                      title={`Marido de aluguel no ${b.neighborhood}, ${city}`}
                       className="flex items-center gap-2 bg-card rounded-xl p-4 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
                     >
                       <MapPin className="h-4 w-4 text-secondary flex-shrink-0" />
-                      <span className="text-foreground text-sm">Marido de aluguel no {b}</span>
+                      <span className="text-foreground text-sm">Marido de aluguel no {b.neighborhood}</span>
                     </Link>
                   ))}
                 </div>
