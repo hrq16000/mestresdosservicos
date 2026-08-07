@@ -158,7 +158,7 @@ const AtendimentoRemoto = () => (
           eyebrow="Modalidade de atendimento · Curitiba e região"
           title="Atendimento remoto de informática"
           ctaService="Atendimento remoto"
-          ctaLabel="Descrever o problema"
+          ctaLabel="Verificar se o atendimento remoto é adequado"
           breadcrumbs={[
             { label: "Início", to: "/" },
             { label: "Serviços", to: "/servicos" },
@@ -187,6 +187,26 @@ const AtendimentoRemoto = () => (
 
         <section className="py-14 bg-background">
           <div className="container max-w-4xl">
+            <h2 id="elegibilidade" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Requisitos para o atendimento remoto
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Quatro condições definem se o caso pode ser tratado à distância. A triagem confere todas antes de abrir
+              qualquer sessão.
+            </p>
+            <EligibilityIndicators items={ELEGIBILIDADE} />
+            <EditorialCallout variant="limites" title="Nem todo problema resolve à distância" className="mt-6">
+              <p>
+                Nem todo problema pode ser resolvido remotamente. Quando há suspeita de falha física, ausência de
+                imagem, falta de energia ou risco para os dados, pode ser necessário atendimento presencial, coleta ou
+                bancada.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/30">
+          <div className="container max-w-4xl">
             <h2 id="quando-funciona" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Quando o atendimento remoto resolve
             </h2>
@@ -195,10 +215,18 @@ const AtendimentoRemoto = () => (
                 <li key={i} className="rounded-xl border border-border bg-card p-4 text-sm text-foreground">{i}</li>
               ))}
             </ul>
+            <EditorialCallout variant="verificamos" title="Quando o remoto é adequado" className="mt-6">
+              <p>
+                A modalidade é indicada quando a causa está no sistema operacional, nos programas, nas contas ou na
+                configuração da máquina — e o equipamento continua ligando e conectado. Suporte a sistemas de terceiros
+                acontece dentro dos limites descritos mais abaixo: verificamos o acesso do computador ao serviço, não
+                corrigimos o software do fornecedor.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="quando-nao-funciona" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
               Quando o remoto não resolve
@@ -215,7 +243,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="como-e-a-sessao" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Como é a sessão, passo a passo
@@ -230,10 +258,17 @@ const AtendimentoRemoto = () => (
                 </li>
               ))}
             </ol>
+            <EditorialCallout variant="autorizar" title="Como funciona a autorização" className="mt-6">
+              <p>
+                O acesso existe apenas durante a sessão, com código temporário informado por você e escopo confirmado
+                antes da execução. A autorização pode ser revogada a qualquer momento fechando o programa. Não mantemos
+                acesso permanente ao equipamento sem contratação e autorização específicas.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="seguranca" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Segurança do acesso
