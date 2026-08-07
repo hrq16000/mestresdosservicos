@@ -2,7 +2,7 @@
  * Gate CI — title/description únicos e dentro dos limites em todas as rotas
  * pré-renderizadas (serviço×cidade, bairro, blog). Falha em padrões genéricos.
  */
-import { ROUTES } from "../src/seo/routesManifest";
+import { PRERENDER_ROUTES as ROUTES } from "../src/seo/routesManifest";
 
 const GENERIC = [/lovable/i, /^p[áa]gina$/i, /generated project/i, /^in[íi]cio$/i, /lorem/i];
 const errors: string[] = [];
