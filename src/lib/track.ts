@@ -61,6 +61,26 @@ export function trackClick(params: TrackParams) {
       Object.entries(getUtms()).filter(([, v]) => v !== undefined && v !== null && v !== ""),
     );
 
+    // Segmentação por viewport (funil mobile 360/390/430) + origem do usuário.
+    const w = window.innerWidth || 0;
+    const viewportBucket =
+      w <= 375 ? "360" : w <= 400 ? "390" : w <= 480 ? "430" : w < 1024 ? "tablet" : "desktop";
+    const trafficOrigin = (() => {
+      try {
+        const ref = document.referrer;
+        if (!ref) return "direct";
+        const host = new URL(ref).hostname.replace(/^www\./, "");
+        if (host === window.location.hostname.replace(/^www\./, "")) return "internal";
+        if (/google\./.test(host)) return "google";
+        if (/bing\./.test(host)) return "bing";
+        if (/(facebook|instagram|linkedin|t\.co|twitter|x)\./.test(host)) return "social";
+        if (/whatsapp/.test(host)) return "whatsapp";
+        return host;
+      } catch {
+        return "unknown";
+      }
+    })();
+
     const payload = {
       event: params.event,
       event_category: params.category ?? "engagement",
@@ -75,6 +95,9 @@ export function trackClick(params: TrackParams) {
       value: params.value,
       utm_term,
       utm_content,
+      viewport_bucket: viewportBucket,
+      viewport_width: w,
+      traffic_origin: trafficOrigin,
       ...persisted,
       page_path: window.location.pathname,
       timestamp: Date.now(),
