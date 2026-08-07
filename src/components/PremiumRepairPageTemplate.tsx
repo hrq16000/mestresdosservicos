@@ -8,6 +8,7 @@ import { Button } from "./ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import LocalServiceGallery from "./LocalServiceGallery";
+import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 
 interface PremiumRepairPageTemplateProps {
   city: string;
@@ -124,6 +125,8 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
       }
     ]
   };
+
+  const faqs = getLocalFaqs({ city, service: config.title });
 
   return (
     <>
