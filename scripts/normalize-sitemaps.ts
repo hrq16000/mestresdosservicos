@@ -9,6 +9,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const ROOT = path.resolve(process.cwd(), "public");
@@ -23,17 +24,7 @@ const dynamicRoutes = routes
 
 // Rotas pré-renderizadas (SSG) também são válidas mesmo quando resolvidas
 // por rotas dinâmicas/agrupadas que o regex do App.tsx não captura.
-const prerendered = new Set<string>();
-try {
-  const manifestPath = path.resolve(process.cwd(), ".seo-routes.json");
-  if (fs.existsSync(manifestPath)) {
-    for (const p of JSON.parse(fs.readFileSync(manifestPath, "utf8")) as string[]) {
-      prerendered.add(p);
-    }
-  }
-} catch {
-  /* manifesto opcional */
-}
+const prerendered = new Set<string>(PRERENDER_ROUTES.map((r) => r.path));
 
 const isValidPath = (p: string) =>
   staticRoutes.has(p) || prerendered.has(p) || dynamicRoutes.some((re) => re.test(p));
