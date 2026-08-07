@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapPin, CheckCircle2, Loader2, Pencil } from "lucide-react";
 import { detectByIP, getUserLocation, setUserLocation, type UserLocation } from "@/lib/userLocation";
 import LocationSelector from "./LocationSelector";
-import { trackLocation } from "@/lib/track";
+import { trackClick, trackLocation } from "@/lib/track";
 
 /**
  * Linha inline no Hero (logo abaixo do CTA) confirmando a localização do usuário.
@@ -19,12 +19,14 @@ const trackIpAutofillOnce = (loc: UserLocation) => {
   } catch {
     return;
   }
-  trackLocation("ip_used", {
+  trackClick({
     event: "geo_city_autofill_ip",
+    category: "engagement",
+    label: "ip_used",
     city: loc.city,
     neighborhood: loc.neighborhood,
     surface: "hero_confirm",
-  } as never);
+  });
 };
 
 const HeroLocationConfirm = () => {
