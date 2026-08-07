@@ -204,10 +204,9 @@ const SegurancaDosDados = () => (
       <main className="flex-1">
         <EnterpriseHero
           icon={ShieldCheck}
-          eyebrow="Arquivos, cópias e retomada · Curitiba e região"
+          eyebrow="Página institucional · Práticas, limites e responsabilidades"
           title="Segurança dos dados"
-          ctaService="Segurança dos dados"
-          ctaLabel="Descrever o meu cenário"
+          showActions={false}
           breadcrumbs={[
             { label: "Início", to: "/" },
             { label: "Serviços", to: "/servicos" },
@@ -221,10 +220,28 @@ const SegurancaDosDados = () => (
                 fica, com que frequência é feita e como confirmar que ela funciona antes de precisar dela.
               </p>
               <p>
-                Nenhuma configuração elimina o risco. O que se pode fazer é reduzir o impacto e encurtar o tempo de
-                retomada. O envio de fotos e vídeos pelo WhatsApp é obrigatório para iniciar o atendimento.
+                Nenhum procedimento técnico elimina totalmente o risco de perda. Backup, autorização, acesso mínimo e
+                comunicação clara reduzem riscos, mas não substituem avaliação e responsabilidade compartilhada.
               </p>
             </>
+          }
+          aside={
+            <nav aria-label="Navegação por responsabilidades" className="flex flex-wrap gap-2">
+              {[
+                { to: "#responsabilidades", label: "Quem responde por quê" },
+                { to: "#credenciais", label: "O que nunca enviar" },
+                { to: "#acesso-remoto", label: "Acesso remoto" },
+                { to: "#limites", label: "Limites" },
+              ].map((l) => (
+                <a
+                  key={l.to}
+                  href={l.to}
+                  className="rounded-full border border-primary-foreground/30 px-4 py-2 text-sm text-primary-foreground/90 hover:bg-primary-foreground/10"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
           }
           footer={<BusinessScopeIndicators indicators={ESCOPO} tone="onDark" />}
         />
@@ -234,6 +251,27 @@ const SegurancaDosDados = () => (
         </div>
 
         <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <h2 id="responsabilidades" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Quem responde por quê
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              A maior parte das perdas acontece na fronteira entre esses três papéis. Deixar cada um explícito evita
+              que uma etapa fique sem dono.
+            </p>
+            <ResponsibilityMatrix columns={RESPONSABILIDADES} />
+            <EditorialCallout variant="limites" title="Quando o fornecedor do sistema precisa ser acionado" className="mt-6">
+              <p>
+                Erro interno do software, conta bloqueada, licença vencida, indisponibilidade do serviço e recuperação
+                de dados guardados dentro da plataforma são resolvidos pelo fornecedor. Podemos verificar o acesso do
+                computador ao serviço e registrar a mensagem de erro, mas não corrigimos o sistema de terceiro nem
+                respondemos pela disponibilidade dele.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="riscos" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Como os dados se perdem na prática
@@ -249,7 +287,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="camadas" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
               As quatro camadas da proteção
@@ -259,6 +297,44 @@ const SegurancaDosDados = () => (
               com escopo e limites.
             </p>
             <BusinessContinuityPillars pillars={PILARES} />
+            <p className="mt-5 text-sm text-muted-foreground">
+              Para ambiente de empresa, o levantamento das cópias está em{" "}
+              <Link to="/servicos/backup-para-empresas" className="text-primary underline underline-offset-4">
+                backup para empresas
+              </Link>{" "}
+              e a leitura do conjunto em{" "}
+              <Link to="/suporte-tecnico" className="text-primary underline underline-offset-4">suporte técnico</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/30">
+          <div className="container max-w-4xl">
+            <h2 id="credenciais" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Credenciais: o que nunca deve ser enviado por mensagem
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Vale para qualquer canal e para qualquer prestador, inclusive nós. Nenhum atendimento legítimo precisa
+              dos itens abaixo por mensagem.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {NUNCA_ENVIAR.map((c) => (
+                <li
+                  key={c}
+                  className="flex items-start gap-3 rounded-xl border-2 border-destructive/40 bg-destructive/5 p-4 text-sm font-medium text-foreground"
+                >
+                  <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
+                  <span>{c}</span>
+                </li>
+              ))}
+            </ul>
+            <EditorialCallout variant="autorizar" title="Acesso mínimo necessário" className="mt-6">
+              <p>
+                Quando um procedimento exige autenticação, quem digita a senha é você, na sua tela, durante a sessão. O
+                acesso é limitado ao que o procedimento exige, dura o tempo do atendimento e é encerrado no final.
+                Credencial não é armazenada.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
