@@ -121,6 +121,16 @@ for (const [key, code] of Object.entries(src)) {
   }
 }
 
+// "acesso permanente" só é aceito quando explicitamente negado na mesma frase.
+for (const [key, code] of Object.entries(src)) {
+  for (const m of code.matchAll(/acesso permanente/gi)) {
+    const before = code.slice(Math.max(0, m.index - 90), m.index);
+    if (!/\b(n[ãa]o|sem|nunca)\b[^.]*$/i.test(before)) {
+      errors.push(`${key}: promessa de acesso permanente sem negação explícita`);
+    }
+  }
+}
+
 // ---------- FAQPage não vazio + âncoras válidas ----------
 for (const [key, code] of Object.entries(src)) {
   const faqCount = (code.match(/\n\s{2,4}\{\s*\n\s*q:/g) || []).length;
