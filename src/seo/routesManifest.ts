@@ -1198,15 +1198,17 @@ const TECNICOS_COMBO_BAIRROS: { slug: string; nome: string; citySlug: string; ci
 ];
 for (const s of TECNICOS_COMBO_SERVICOS) {
   for (const b of TECNICOS_COMBO_BAIRROS) {
-    PRERENDER_ROUTES.push(
-      bairroRoute({
-        serviceName: s.label,
-        bairro: b.nome,
-        cityName: b.cityName,
-        citySlug: b.citySlug,
-        path: `/tecnicos/${s.slug}/${b.slug}-${b.citySlug}`,
-      }),
-    );
+    const route = bairroRoute({
+      serviceName: s.label,
+      bairro: b.nome,
+      cityName: b.cityName,
+      citySlug: b.citySlug,
+      path: `/tecnicos/${s.slug}/${b.slug}-${b.citySlug}`,
+    });
+    // Diferencia do hub /bairro e /local para evitar canibalização de title/description
+    route.title = `${s.label} credenciado no ${b.nome} - ${b.cityName} | Agenda e orçamento`;
+    route.description = `Encontre ${s.label.toLowerCase()} credenciado no ${b.nome}, ${b.cityName}: perfil do profissional, escopo do chamado, orçamento por WhatsApp antes da execução e garantia de 90 dias na mão de obra.`;
+    PRERENDER_ROUTES.push(route);
   }
 }
 
