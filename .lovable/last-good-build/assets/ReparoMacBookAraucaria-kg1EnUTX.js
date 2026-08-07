@@ -1,0 +1,1 @@
+import{j as r}from"./vendor-react-BgMExCV-.js";import{P as a}from"./PremiumRepairPageTemplate-4xBRKYcC.js";import"./index-05cxZuvE.js";import"./vendor-ui-z7rV7S94.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-Bm-s_hu1.js";const u=()=>r.jsx(a,{city:"Araucária",citySlug:"araucaria",type:"macbook"});export{u as default};
