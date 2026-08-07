@@ -7,6 +7,7 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import { Button } from "./ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import LocalServiceGallery from "./LocalServiceGallery";
 
 interface PremiumRepairPageTemplateProps {
   city: string;
@@ -262,6 +263,7 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
               </div>
             </div>
           </section>
+          <LocalServiceGallery city={city} count={4} />
         </main>
         <Footer />
         <WhatsAppFloat />

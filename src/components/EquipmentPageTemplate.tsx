@@ -6,6 +6,7 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import { ReactNode } from "react";
+import LocalServiceGallery from "./LocalServiceGallery";
 
 interface EquipmentPageTemplateProps {
   equipment: string;
@@ -160,6 +161,7 @@ const EquipmentPageTemplate = ({
             </div>
           </div>
         </section>
+        <LocalServiceGallery city={city || "Curitiba e Região"} count={6} />
       </main>
       <Footer />
       <WhatsAppFloat />

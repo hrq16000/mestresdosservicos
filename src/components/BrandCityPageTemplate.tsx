@@ -7,6 +7,7 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import type { NicheKey } from "@/data/brandsByNiche";
+import LocalServiceGallery from "./LocalServiceGallery";
 
 interface BrandCityPageProps {
   brand: string;
@@ -177,6 +178,7 @@ const BrandCityPageTemplate = ({
             </p>
           </div>
         </section>
+        <LocalServiceGallery city={city} count={6} />
       </main>
       <Footer />
       <WhatsAppFloat />
