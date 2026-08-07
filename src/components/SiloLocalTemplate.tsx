@@ -139,6 +139,12 @@ const SiloLocalTemplate = ({ silo, city, citySlug }: Props) => {
           </section>
         )}
 
+        <LocalServiceGallery
+          city={isHub ? "Curitiba e Região Metropolitana" : (city as string)}
+          count={4}
+          title={`${silo.title} em ${where}: fotos de atendimentos`}
+        />
+
         <section className="py-12 bg-background">
           <div className="container max-w-3xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 text-center">
