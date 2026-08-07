@@ -321,7 +321,7 @@ const AtendimentoRemoto = () => (
             <p className="text-secondary-foreground/80 mb-6">
               Fotos e vídeos são obrigatórios para iniciar o atendimento, inclusive no remoto.
             </p>
-            <WhatsAppCTAButton placement="footer" size="xl" label="Falar no WhatsApp" defaultService="Atendimento remoto" defaultCity="Curitiba" />
+            <WhatsAppCTAButton placement="final" size="xl" label="Falar no WhatsApp" defaultService="Atendimento remoto" defaultCity="Curitiba" />
           </div>
         </section>
       </main>

@@ -327,7 +327,7 @@ const SegurancaDosDados = () => (
             <p className="text-secondary-foreground/80 mb-6">
               Fotos e vídeos do cenário são obrigatórios para iniciar o atendimento.
             </p>
-            <WhatsAppCTAButton placement="footer" size="xl" label="Falar no WhatsApp" defaultService="Segurança dos dados" defaultCity="Curitiba" />
+            <WhatsAppCTAButton placement="final" size="xl" label="Falar no WhatsApp" defaultService="Segurança dos dados" defaultCity="Curitiba" />
           </div>
         </section>
       </main>
