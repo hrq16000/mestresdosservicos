@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-react-BgMExCV-.js";import{P as m}from"./PremiumRepairPageTemplate-DeAKC88-.js";import"./index-DsHYAwax.js";import"./vendor-ui-z7rV7S94.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-DqkPcqBf.js";const c=()=>o.jsx(m,{city:"Colombo",citySlug:"colombo",type:"macbook"});export{c as default};
