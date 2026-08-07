@@ -148,6 +148,12 @@ const TecnicosBairro = () => {
           </div>
         </section>
 
+        <LocalServiceGallery
+          city={bairro.cityName}
+          neighborhood={bairro.name}
+          title={`${servico.name} em ${bairro.name}: fotos de atendimentos`}
+        />
+
         <section className="py-12 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 className="font-display text-xl md:text-2xl font-bold mb-4 text-center">
