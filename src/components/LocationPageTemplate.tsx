@@ -411,15 +411,18 @@ const LocationPageTemplate = ({
           </section>
         )}
 
+        {/* Galeria de serviços reais */}
+        <LocalServiceGallery city={city} />
+
         {/* FAQ */}
-        {profile?.faq && profile.faq.length > 0 && (
+        {faqs.length > 0 && (
           <section className="py-14 bg-muted/40">
             <div className="container max-w-3xl">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
                 Perguntas frequentes — {city}
               </h2>
               <div className="space-y-3">
-                {profile.faq.map((f, i) => (
+                {faqs.map((f, i) => (
                   <details key={i} className="group rounded-xl border border-border bg-card p-4 open:shadow-card">
                     <summary className="font-semibold text-foreground cursor-pointer text-sm md:text-base flex items-center justify-between gap-2">
                       {f.q}
