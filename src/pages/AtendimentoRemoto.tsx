@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { MonitorSmartphone, ShieldCheck, PlugZap, ListChecks, KeyRound, Wifi } from "lucide-react";
+import { MonitorSmartphone, ShieldCheck, PlugZap, ListChecks, KeyRound, Wifi, Power, UserCheck, SearchCheck } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -11,6 +11,8 @@ import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
 import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
 import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+import EligibilityIndicators from "@/components/enterprise/EligibilityIndicators";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -24,13 +26,43 @@ const ESCOPO = [
 ];
 
 const TOC = [
+  { id: "elegibilidade", label: "Requisitos" },
   { id: "quando-funciona", label: "Quando o remoto resolve" },
   { id: "quando-nao-funciona", label: "Quando não resolve" },
   { id: "como-e-a-sessao", label: "Como é a sessão" },
   { id: "seguranca", label: "Segurança do acesso" },
   { id: "contextos", label: "Em casa e na empresa" },
   { id: "terceiros", label: "Sistemas de terceiros" },
+  { id: "valores", label: "Valores e autorização" },
   { id: "faq", label: "Perguntas frequentes" },
+];
+
+/** Condições que precisam existir para a modalidade ser aplicável. */
+const ELEGIBILIDADE = [
+  {
+    icon: Power,
+    title: "O computador inicia",
+    description:
+      "O equipamento precisa ligar e permitir acesso ao sistema. Máquina que não dá imagem ou não chega à área de trabalho não abre sessão.",
+  },
+  {
+    icon: Wifi,
+    title: "Há conexão com a internet",
+    description:
+      "A sessão depende da rede do próprio equipamento. A estabilidade da conexão influencia diretamente o que dá para executar.",
+  },
+  {
+    icon: UserCheck,
+    title: "O usuário pode autorizar",
+    description:
+      "A pessoa responsável precisa acompanhar ou autorizar o acesso. Sem alguém presente para iniciar, a sessão não começa.",
+  },
+  {
+    icon: SearchCheck,
+    title: "O problema é compatível",
+    description:
+      "Falha física, energia, tela sem imagem e equipamento que não liga podem exigir atendimento presencial ou bancada.",
+  },
 ];
 
 const RESOLVE = [
@@ -126,7 +158,7 @@ const AtendimentoRemoto = () => (
           eyebrow="Modalidade de atendimento · Curitiba e região"
           title="Atendimento remoto de informática"
           ctaService="Atendimento remoto"
-          ctaLabel="Descrever o problema"
+          ctaLabel="Verificar se o atendimento remoto é adequado"
           breadcrumbs={[
             { label: "Início", to: "/" },
             { label: "Serviços", to: "/servicos" },
@@ -155,6 +187,26 @@ const AtendimentoRemoto = () => (
 
         <section className="py-14 bg-background">
           <div className="container max-w-4xl">
+            <h2 id="elegibilidade" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Requisitos para o atendimento remoto
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Quatro condições definem se o caso pode ser tratado à distância. A triagem confere todas antes de abrir
+              qualquer sessão.
+            </p>
+            <EligibilityIndicators items={ELEGIBILIDADE} />
+            <EditorialCallout variant="limites" title="Nem todo problema resolve à distância" className="mt-6">
+              <p>
+                Nem todo problema pode ser resolvido remotamente. Quando há suspeita de falha física, ausência de
+                imagem, falta de energia ou risco para os dados, pode ser necessário atendimento presencial, coleta ou
+                bancada.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/30">
+          <div className="container max-w-4xl">
             <h2 id="quando-funciona" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Quando o atendimento remoto resolve
             </h2>
@@ -163,10 +215,18 @@ const AtendimentoRemoto = () => (
                 <li key={i} className="rounded-xl border border-border bg-card p-4 text-sm text-foreground">{i}</li>
               ))}
             </ul>
+            <EditorialCallout variant="verificamos" title="Quando o remoto é adequado" className="mt-6">
+              <p>
+                A modalidade é indicada quando a causa está no sistema operacional, nos programas, nas contas ou na
+                configuração da máquina — e o equipamento continua ligando e conectado. Suporte a sistemas de terceiros
+                acontece dentro dos limites descritos mais abaixo: verificamos o acesso do computador ao serviço, não
+                corrigimos o software do fornecedor.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="quando-nao-funciona" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
               Quando o remoto não resolve
@@ -183,7 +243,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="como-e-a-sessao" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Como é a sessão, passo a passo
@@ -198,10 +258,17 @@ const AtendimentoRemoto = () => (
                 </li>
               ))}
             </ol>
+            <EditorialCallout variant="autorizar" title="Como funciona a autorização" className="mt-6">
+              <p>
+                O acesso existe apenas durante a sessão, com código temporário informado por você e escopo confirmado
+                antes da execução. A autorização pode ser revogada a qualquer momento fechando o programa. Não mantemos
+                acesso permanente ao equipamento sem contratação e autorização específicas.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="seguranca" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Segurança do acesso
@@ -224,7 +291,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="contextos" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Em casa e na empresa
@@ -258,7 +325,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="terceiros" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Sistemas de terceiros
@@ -286,7 +353,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <BusinessInlineCTA
               title="Não sabe se o seu caso resolve à distância?"
@@ -294,6 +361,37 @@ const AtendimentoRemoto = () => (
               label="Enviar o caso pelo WhatsApp"
               service="Atendimento remoto"
             />
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <h2 id="valores" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Valores e autorização
+            </h2>
+            <p className="text-muted-foreground mb-4">
+              O atendimento remoto segue a mesma tabela dos demais serviços: o diagnóstico é cobrado à parte e qualquer
+              execução é autorizada por você antes de começar. Nenhum valor é lançado depois da sessão sem aprovação
+              prévia.
+            </p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>
+                • Valores por serviço e tempo estimado na{" "}
+                <Link to="/tabela-de-precos" className="text-primary underline underline-offset-4">tabela de preços</Link>.
+              </li>
+              <li>
+                • Regras de peças, garantia e responsabilidade na{" "}
+                <Link to="/politica-pecas-do-cliente" className="text-primary underline underline-offset-4">
+                  política de peças do cliente
+                </Link>.
+              </li>
+              <li>
+                • Etapas e prazos do atendimento em{" "}
+                <Link to="/servicos/montagem-de-pc/como-funciona" className="text-primary underline underline-offset-4">
+                  como funciona o atendimento
+                </Link>.
+              </li>
+            </ul>
           </div>
         </section>
 

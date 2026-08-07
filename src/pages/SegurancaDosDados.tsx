@@ -1,6 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ShieldCheck, HardDrive, RefreshCcw, LifeBuoy, Bug, Home, Building2 } from "lucide-react";
+import {
+  ShieldCheck, HardDrive, RefreshCcw, LifeBuoy, Bug, Home, Building2,
+  UserCog, Wrench, Server, KeyRound, MonitorSmartphone,
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -10,6 +13,8 @@ import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndica
 import BusinessContinuityPillars from "@/components/enterprise/BusinessContinuityPillars";
 import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+import ResponsibilityMatrix from "@/components/enterprise/ResponsibilityMatrix";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -23,13 +28,70 @@ const ESCOPO = [
 ];
 
 const TOC = [
+  { id: "responsabilidades", label: "Responsabilidades" },
   { id: "riscos", label: "Como os dados se perdem" },
   { id: "camadas", label: "As quatro camadas" },
+  { id: "credenciais", label: "Credenciais" },
   { id: "sincronizacao", label: "Sincronizar não é copiar" },
+  { id: "acesso-remoto", label: "Acesso remoto" },
   { id: "contextos", label: "Em casa e na empresa" },
   { id: "checklist", label: "Checklist de verificação" },
   { id: "limites", label: "Limites e responsabilidades" },
   { id: "faq", label: "Perguntas frequentes" },
+];
+
+/** Matriz tripartida: nenhuma coluna assume o papel da outra. */
+const RESPONSABILIDADES = [
+  {
+    icon: UserCog,
+    party: "Cliente",
+    scope: "Decide o que é crítico e mantém o acesso de recuperação sob seu controle.",
+    items: [
+      "Indicar quem responde pelo equipamento e pelos dados",
+      "Informar restrições de acesso e horários",
+      "Manter os acessos de recuperação das contas",
+      "Preservar códigos e senhas fora do equipamento",
+      "Comunicar quais arquivos não podem ser perdidos",
+      "Manter a rotina de cópia em funcionamento",
+    ],
+  },
+  {
+    icon: Wrench,
+    party: "Técnico",
+    scope: "Executa o que foi autorizado, com o menor acesso necessário e registro do que foi feito.",
+    items: [
+      "Solicitar apenas o acesso necessário ao procedimento",
+      "Explicar o que será feito antes de executar",
+      "Não armazenar credencial sem necessidade",
+      "Encerrar as sessões ao final do atendimento",
+      "Respeitar o escopo autorizado",
+      "Registrar limitações e o que não foi possível verificar",
+    ],
+  },
+  {
+    icon: Server,
+    party: "Fornecedor do sistema",
+    scope: "Responde pelo produto que vende — nada disso está sob controle do atendimento técnico local.",
+    items: [
+      "Licença e renovação",
+      "Conta, usuários e autenticação",
+      "Servidor e infraestrutura do serviço",
+      "Correção de falha interna do software",
+      "Disponibilidade da plataforma",
+      "Recuperação de dados guardados na própria plataforma",
+    ],
+  },
+];
+
+/** Alta visibilidade: nunca por mensagem, em nenhuma hipótese. */
+const NUNCA_ENVIAR = [
+  "Senha de banco ou de aplicativo financeiro",
+  "Código de verificação em duas etapas",
+  "Token de acesso ou chave de API",
+  "Chave privada de assinatura ou certificado",
+  "Credencial de carteira digital e frase de recuperação",
+  "Código de recuperação de conta",
+  "Arquivo confidencial sem necessidade e sem autorização",
 ];
 
 const RISCOS = [
@@ -142,10 +204,9 @@ const SegurancaDosDados = () => (
       <main className="flex-1">
         <EnterpriseHero
           icon={ShieldCheck}
-          eyebrow="Arquivos, cópias e retomada · Curitiba e região"
+          eyebrow="Página institucional · Práticas, limites e responsabilidades"
           title="Segurança dos dados"
-          ctaService="Segurança dos dados"
-          ctaLabel="Descrever o meu cenário"
+          showActions={false}
           breadcrumbs={[
             { label: "Início", to: "/" },
             { label: "Serviços", to: "/servicos" },
@@ -159,10 +220,28 @@ const SegurancaDosDados = () => (
                 fica, com que frequência é feita e como confirmar que ela funciona antes de precisar dela.
               </p>
               <p>
-                Nenhuma configuração elimina o risco. O que se pode fazer é reduzir o impacto e encurtar o tempo de
-                retomada. O envio de fotos e vídeos pelo WhatsApp é obrigatório para iniciar o atendimento.
+                Nenhum procedimento técnico elimina totalmente o risco de perda. Backup, autorização, acesso mínimo e
+                comunicação clara reduzem riscos, mas não substituem avaliação e responsabilidade compartilhada.
               </p>
             </>
+          }
+          aside={
+            <nav aria-label="Navegação por responsabilidades" className="flex flex-wrap gap-2">
+              {[
+                { to: "#responsabilidades", label: "Quem responde por quê" },
+                { to: "#credenciais", label: "O que nunca enviar" },
+                { to: "#acesso-remoto", label: "Acesso remoto" },
+                { to: "#limites", label: "Limites" },
+              ].map((l) => (
+                <a
+                  key={l.to}
+                  href={l.to}
+                  className="rounded-full border border-primary-foreground/30 px-4 py-2 text-sm text-primary-foreground/90 hover:bg-primary-foreground/10"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
           }
           footer={<BusinessScopeIndicators indicators={ESCOPO} tone="onDark" />}
         />
@@ -172,6 +251,27 @@ const SegurancaDosDados = () => (
         </div>
 
         <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <h2 id="responsabilidades" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Quem responde por quê
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              A maior parte das perdas acontece na fronteira entre esses três papéis. Deixar cada um explícito evita
+              que uma etapa fique sem dono.
+            </p>
+            <ResponsibilityMatrix columns={RESPONSABILIDADES} />
+            <EditorialCallout variant="limites" title="Quando o fornecedor do sistema precisa ser acionado" className="mt-6">
+              <p>
+                Erro interno do software, conta bloqueada, licença vencida, indisponibilidade do serviço e recuperação
+                de dados guardados dentro da plataforma são resolvidos pelo fornecedor. Podemos verificar o acesso do
+                computador ao serviço e registrar a mensagem de erro, mas não corrigimos o sistema de terceiro nem
+                respondemos pela disponibilidade dele.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="riscos" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Como os dados se perdem na prática
@@ -187,7 +287,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="camadas" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
               As quatro camadas da proteção
@@ -197,6 +297,44 @@ const SegurancaDosDados = () => (
               com escopo e limites.
             </p>
             <BusinessContinuityPillars pillars={PILARES} />
+            <p className="mt-5 text-sm text-muted-foreground">
+              Para ambiente de empresa, o levantamento das cópias está em{" "}
+              <Link to="/servicos/backup-para-empresas" className="text-primary underline underline-offset-4">
+                backup para empresas
+              </Link>{" "}
+              e a leitura do conjunto em{" "}
+              <Link to="/suporte-tecnico" className="text-primary underline underline-offset-4">suporte técnico</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/30">
+          <div className="container max-w-4xl">
+            <h2 id="credenciais" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Credenciais: o que nunca deve ser enviado por mensagem
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Vale para qualquer canal e para qualquer prestador, inclusive nós. Nenhum atendimento legítimo precisa
+              dos itens abaixo por mensagem.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {NUNCA_ENVIAR.map((c) => (
+                <li
+                  key={c}
+                  className="flex items-start gap-3 rounded-xl border-2 border-destructive/40 bg-destructive/5 p-4 text-sm font-medium text-foreground"
+                >
+                  <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
+                  <span>{c}</span>
+                </li>
+              ))}
+            </ul>
+            <EditorialCallout variant="autorizar" title="Acesso mínimo necessário" className="mt-6">
+              <p>
+                Quando um procedimento exige autenticação, quem digita a senha é você, na sua tela, durante a sessão. O
+                acesso é limitado ao que o procedimento exige, dura o tempo do atendimento e é encerrado no final.
+                Credencial não é armazenada.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
@@ -225,10 +363,54 @@ const SegurancaDosDados = () => (
               O detalhamento operacional das cópias está em{" "}
               <Link to="/backup-dados" className="text-primary underline underline-offset-4">backup e cópia de dados</Link>.
             </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+                <strong className="text-foreground">Armazenamento em nuvem</strong> é onde o arquivo fica. Depende de
+                conta, senha e assinatura ativa — perder o acesso é perder o arquivo.
+              </p>
+              <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+                <strong className="text-foreground">Recuperação de dados</strong> é a tentativa depois da falha, com
+                avaliação prévia e sem promessa de resultado. Detalhes em{" "}
+                <Link to="/recuperacao-dados" className="text-primary underline underline-offset-4">recuperação de dados</Link>.
+              </p>
+            </div>
           </div>
         </section>
 
         <section className="py-14 bg-muted/30">
+          <div className="container max-w-4xl">
+            <h2 id="acesso-remoto" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Acesso remoto e autorização
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Boa parte do atendimento de informática acontece à distância. O que protege os seus dados nesse formato é
+              o modo como o acesso é autorizado, não a ferramenta usada.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                ["Autorização", "O acesso começa por uma autorização explícita de quem responde pelo equipamento."],
+                ["Sessão temporária", "A sessão existe enquanto o programa está aberto na sua máquina."],
+                ["Acompanhamento", "Você vê a tela durante todo o procedimento."],
+                ["Encerramento e revogação", "O acesso termina no final e pode ser revogado a qualquer momento por você."],
+              ].map(([t, d]) => (
+                <li key={t} className="rounded-xl border border-border bg-card p-4">
+                  <p className="mb-1 flex items-center gap-2 font-semibold">
+                    <MonitorSmartphone className="h-4 w-4 text-secondary" aria-hidden /> {t}
+                  </p>
+                  <p className="text-sm text-muted-foreground">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-muted-foreground">
+              O funcionamento completo da modalidade está em{" "}
+              <Link to="/atendimento-remoto" className="text-primary underline underline-offset-4">atendimento remoto</Link>.
+              Valores e regras de autorização na{" "}
+              <Link to="/tabela-de-precos" className="text-primary underline underline-offset-4">tabela de preços</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="contextos" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Em casa e na empresa
@@ -260,7 +442,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="checklist" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
               Checklist de verificação
@@ -279,7 +461,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <BusinessInlineCTA
               title="Quer saber onde está o seu risco maior?"
@@ -290,7 +472,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="limites" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Limites e responsabilidades
@@ -303,7 +485,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="faq" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Perguntas frequentes

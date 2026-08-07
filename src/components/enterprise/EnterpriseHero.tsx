@@ -29,6 +29,13 @@ interface Props {
   footer?: React.ReactNode;
   /** Superfície usada nos eventos GA4/dataLayer. Default: "enterprise_hero". */
   ctaSurface?: string;
+  /**
+   * Páginas institucionais não recebem conversão acima da dobra.
+   * Com `false`, o par de ações (WhatsApp + telefone) não é renderizado.
+   */
+  showActions?: boolean;
+  /** Bloco opcional que substitui as ações no hero (ex.: navegação por responsabilidades). */
+  aside?: React.ReactNode;
   className?: string;
 }
 
@@ -49,6 +56,8 @@ const EnterpriseHero = ({
   trust,
   footer,
   ctaSurface = "enterprise_hero",
+  showActions = true,
+  aside,
   className,
 }: Props) => (
   <section className={cn("bg-hero py-12 md:py-20", className)}>
@@ -76,23 +85,27 @@ const EnterpriseHero = ({
         <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">{title}</h1>
         <div className="text-primary-foreground/80 text-base md:text-lg mb-6 space-y-3">{summary}</div>
 
-        <div className="flex flex-col sm:flex-row sm:items-start gap-3">
-          <WhatsAppCTAButton
-            placement="hero"
-            variant="hero"
-            size="xl"
-            label={ctaLabel}
-            surface={ctaSurface}
-            defaultService={ctaService}
-            defaultCity={ctaCity}
-            noticeClassName="text-primary-foreground/70"
-          />
-          <Button asChild variant="outline" size="xl" className="bg-transparent text-primary-foreground border-primary-foreground/40 hover:bg-primary-foreground/10">
-            <a href="tel:+5541997452053" data-cta-surface={ctaSurface} data-cta-placement="hero">
-              <Phone className="h-4 w-4 mr-2" aria-hidden /> (41) 99745-2053
-            </a>
-          </Button>
-        </div>
+        {showActions && (
+          <div className="flex flex-col sm:flex-row sm:items-start gap-3">
+            <WhatsAppCTAButton
+              placement="hero"
+              variant="hero"
+              size="xl"
+              label={ctaLabel}
+              surface={ctaSurface}
+              defaultService={ctaService}
+              defaultCity={ctaCity}
+              noticeClassName="text-primary-foreground/70"
+            />
+            <Button asChild variant="outline" size="xl" className="bg-transparent text-primary-foreground border-primary-foreground/40 hover:bg-primary-foreground/10">
+              <a href="tel:+5541997452053" data-cta-surface={ctaSurface} data-cta-placement="hero">
+                <Phone className="h-4 w-4 mr-2" aria-hidden /> (41) 99745-2053
+              </a>
+            </Button>
+          </div>
+        )}
+
+        {aside && <div className={showActions ? "mt-6" : ""}>{aside}</div>}
 
         {trust ?? <TrustStrip tone="onDark" className="mt-8 text-left" />}
         {footer && <div className="mt-6">{footer}</div>}

@@ -40,11 +40,11 @@
     "check:visual-wave-3r": "node scripts/check-visual-wave-3r.mjs",
     "check:visual-wave-3s": "node scripts/check-visual-wave-3s.mjs",
     "check:visual-wave-3t": "node scripts/check-visual-wave-3t.mjs",
-    "test:e2e:enterprise": "playwright test e2e/enterprise-wave-3t.spec.ts"
-    ,
+    "test:e2e:enterprise": "playwright test e2e/enterprise-wave-3t.spec.ts",
     "test:e2e:enterprise-a11y": "playwright test e2e/enterprise-a11y.spec.ts",
     "test:e2e:enterprise-visual": "playwright test e2e/enterprise-visual.spec.ts --project=\"Desktop Chrome\"",
-    "check:lh-enterprise": "bunx @lhci/cli autorun --config=lighthouserc.enterprise.json"
+    "check:lh-enterprise": "bunx @lhci/cli autorun --config=lighthouserc.enterprise.json",
+    "check:visual-wave-3u": "node scripts/check-visual-wave-3u.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

@@ -1,6 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Cpu, Clock, ShieldCheck, ClipboardCheck, PackageCheck, AlertTriangle } from "lucide-react";
+import {
+  Cpu, Clock, ShieldCheck, ClipboardCheck, PackageCheck, AlertTriangle,
+  Gamepad2, Briefcase, Building2, MonitorCog,
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -9,6 +12,7 @@ import PcBuildWizard from "@/components/PcBuildWizard";
 import EnterpriseHero from "@/components/enterprise/EnterpriseHero";
 import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndicators";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/servicos/montagem-de-pc`;
@@ -157,11 +161,54 @@ const indicadoresEscopo = [
 
 const TOC = [
   { id: "escopo", label: "O que está incluso" },
+  { id: "contextos", label: "Para quem é indicado" },
+  { id: "compatibilidade", label: "Compatibilidade" },
+  { id: "bios", label: "BIOS e drivers" },
   { id: "valores", label: "Valores e tempo estimado" },
   { id: "politica-pecas", label: "Peças fornecidas por você" },
   { id: "garantia", label: "Garantia delimitada" },
   { id: "checklist", label: "Checklist antes da entrega" },
   { id: "faq", label: "Perguntas frequentes" },
+];
+
+/** Contextos de uso — orientam a conversa, não criam página nem configuração fechada. */
+const contextosUso = [
+  {
+    icon: MonitorCog,
+    t: "Uso geral",
+    d: "Estudo, navegação, trabalho de escritório e multitarefa do dia a dia.",
+    itens: ["Prioridade em armazenamento rápido e memória suficiente", "Refrigeração simples costuma bastar", "Gabinete compacto é viável"],
+  },
+  {
+    icon: Gamepad2,
+    t: "PC Gamer",
+    d: "Jogos, com peso maior na placa de vídeo e na dissipação de calor.",
+    itens: ["Placa de vídeo e fonte dimensionadas juntas", "Refrigeração conforme o consumo do conjunto", "Espaço para expansão futura no gabinete"],
+  },
+  {
+    icon: Briefcase,
+    t: "Workstation",
+    d: "Arquivos grandes, programas exigentes e várias aplicações abertas.",
+    itens: ["Memória conforme o tamanho dos projetos", "Armazenamento separado para sistema, projetos e cópias", "GPU somente quando a aplicação usa aceleração compatível"],
+  },
+  {
+    icon: Building2,
+    t: "Empresa",
+    d: "Estação de trabalho padronizada, com manutenção e cópia previstas desde a montagem.",
+    itens: ["Configuração repetível entre estações", "Suporte a múltiplos monitores", "Rotina de manutenção e backup definida"],
+  },
+];
+
+/** Pontos verificados antes de montar. Resumo, não manual técnico. */
+const compatibilidade = [
+  ["Socket e chipset", "A placa-mãe precisa aceitar o processador escolhido, inclusive a geração."],
+  ["Memória", "Tipo, velocidade e quantidade de módulos suportados pela placa e pelo processador."],
+  ["Fonte", "Potência e conectores compatíveis com o consumo real do conjunto."],
+  ["Conectores", "Vídeo, armazenamento, painel frontal e alimentação da placa de vídeo."],
+  ["Dimensões e gabinete", "Altura do cooler, comprimento da placa de vídeo e espaço para os cabos."],
+  ["Refrigeração", "Compatível com o socket e com a carga térmica prevista."],
+  ["Armazenamento", "Interface, formato e quantidade de portas disponíveis."],
+  ["Firmware", "Versão de BIOS que reconhece o processador e a memória escolhidos."],
 ];
 
 const webPage = {
@@ -244,18 +291,6 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <nav aria-label="Trilha de navegação" className="border-b bg-muted/30">
-          <div className="container py-3 text-sm text-muted-foreground">
-            <Link to="/" className="hover:text-primary">Início</Link>
-            <span className="mx-2">/</span>
-            <Link to="/servicos" className="hover:text-primary">Serviços</Link>
-            <span className="mx-2">/</span>
-            <Link to="/informatica-curitiba" className="hover:text-primary">Informática em Curitiba</Link>
-            <span className="mx-2">/</span>
-            <span className="text-foreground">Montagem de computador e PC Gamer</span>
-          </div>
-        </nav>
-
         <section className="py-14 bg-background">
           <div className="container max-w-4xl grid md:grid-cols-2 gap-6">
             <div className="rounded-xl border bg-card p-6">
@@ -281,6 +316,104 @@ const MontagemDePc = () => (
         </section>
 
         <section className="py-14 bg-muted/40">
+          <div className="container max-w-4xl">
+            <h2 id="contextos" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Para quem é indicado
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              O procedimento é o mesmo em todos os casos; o que muda é onde o orçamento é concentrado. Não existe
+              configuração universal — o conjunto é definido a partir do seu uso.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {contextosUso.map((c) => {
+                const Icon = c.icon;
+                return (
+                  <article key={c.t} className="rounded-xl border bg-card p-5">
+                    <h3 className="mb-1 flex items-center gap-2 font-semibold">
+                      <Icon className="h-4 w-4 text-secondary" aria-hidden /> {c.t}
+                    </h3>
+                    <p className="mb-3 text-sm text-muted-foreground">{c.d}</p>
+                    <ul className="space-y-1.5 text-sm text-muted-foreground">
+                      {c.itens.map((i) => (
+                        <li key={i} className="flex gap-2"><span aria-hidden className="text-secondary">•</span><span>{i}</span></li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
+            </div>
+            <EditorialCallout variant="limites" title="Desempenho depende do conjunto" className="mt-6">
+              <p>
+                O resultado final depende das peças escolhidas, do software usado e das configurações aplicadas. A
+                montagem correta garante que o conjunto funcione de forma estável — não um número de FPS, um tempo de
+                renderização ou uma pontuação em benchmark.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <h2 id="compatibilidade" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Compatibilidade verificada antes da montagem
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              A conferência acontece com a lista de peças em mãos, antes de qualquer parafuso. Se algo não fecha,
+              avisamos e paramos — nada é substituído por conta própria.
+            </p>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {compatibilidade.map(([t, d]) => (
+                <div key={t} className="rounded-xl border bg-card p-4">
+                  <dt className="font-semibold text-sm">{t}</dt>
+                  <dd className="text-sm text-muted-foreground mt-1">{d}</dd>
+                </div>
+              ))}
+            </dl>
+            <EditorialCallout variant="verificamos" title="Compatibilidade antes da compra" className="mt-6">
+              <p>
+                A avaliação da lista pode ser feita antes de você comprar as peças, de forma remota ou presencial. É o
+                momento mais barato para descobrir uma incompatibilidade — depois da compra, a troca passa a depender do
+                prazo da loja. Consulte também a{" "}
+                <Link to="/tabela-de-precos" className="underline text-primary">tabela de preços</Link> e o{" "}
+                <Link to="/servicos/manutencao-de-computador" className="underline text-primary">
+                  escopo da manutenção de computador
+                </Link>.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/40">
+          <div className="container max-w-4xl">
+            <h2 id="bios" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              BIOS e drivers: quando uma atualização pode ser necessária
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Atualizar firmware não é rotina. Só é feito quando existe motivo técnico e com a sua autorização
+              registrada.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                ["Compatibilidade", "A placa-mãe saiu de fábrica com uma versão que não reconhece o processador ou a memória escolhidos."],
+                ["Estabilidade", "Há correção publicada pelo fabricante para um comportamento que aparece no conjunto montado."],
+                ["Suporte ao componente", "Um componente novo passou a ser suportado apenas a partir de determinada versão."],
+                ["Versão", "Trabalhamos com a versão indicada pelo fabricante da placa, não com a mais recente por padrão."],
+                ["Risco", "Atualização de firmware interrompida pode inutilizar a placa. Por isso não é feita sem necessidade."],
+                ["Autorização", "A decisão é sua, informada do motivo e do risco antes da execução."],
+              ].map(([t, d]) => (
+                <li key={t} className="rounded-xl border bg-card p-4">
+                  <p className="font-semibold text-sm">{t}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-muted-foreground mt-3">
+              Os drivers são sempre obtidos no site oficial do fabricante do componente.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="valores" className="font-display text-2xl md:text-3xl font-bold text-center mb-8 scroll-mt-24">Valores e tempo estimado</h2>
             <div className="rounded-xl border bg-card overflow-x-auto">
@@ -311,7 +444,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/40">
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-3">
               <PackageCheck className="h-6 w-6 text-secondary" />
@@ -329,23 +462,28 @@ const MontagemDePc = () => (
                 </div>
               ))}
             </div>
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              Regras completas, prazos legais de troca e a diferença entre garantia da peça e da mão de obra na{" "}
-              <Link to="/politica-pecas-do-cliente" className="underline text-primary">
-                política de peças do cliente
-              </Link>
-              .
-            </p>
+            <EditorialCallout variant="autorizar" title="Peças fornecidas pelo cliente" className="mt-6">
+              <p>
+                Conferimos procedência, acessórios e integridade de cada item no recebimento, com registro em foto.
+                Peça usada pode ter defeito prévio não visível, e defeito de fabricação não é de nossa
+                responsabilidade — nesse caso emitimos laudo técnico para você acionar o fornecedor. A garantia da peça
+                continua sendo de quem vendeu; a nossa cobre a montagem e a configuração. Regras completas e prazos de
+                troca na{" "}
+                <Link to="/politica-pecas-do-cliente" className="underline text-primary">
+                  política de peças do cliente
+                </Link>.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/40">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-6">
               <ShieldCheck className="h-6 w-6 text-secondary" />
               <h2 id="garantia" className="font-display text-2xl md:text-3xl font-bold text-center scroll-mt-24">Garantia delimitada</h2>
             </div>
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid md:grid-cols-2 gap-4">
               <div className="rounded-xl border bg-card p-5">
                 <h3 className="font-semibold mb-2">Garantia de montagem</h3>
                 <p className="text-sm text-muted-foreground">
@@ -367,6 +505,13 @@ const MontagemDePc = () => (
                   Serviços: garantia de peça e de mão de obra conosco.
                 </p>
               </div>
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">Garantia do fabricante</h3>
+                <p className="text-sm text-muted-foreground">
+                  Defeito de fabricação é tratado pelo fabricante ou pela loja, no prazo deles. Emitimos laudo técnico
+                  descrevendo o defeito para apoiar a solicitação.
+                </p>
+              </div>
             </div>
             <div className="mt-5 rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">
               <strong className="text-foreground">Exclusões:</strong> overclock de qualquer componente, uso inadequado,
@@ -376,7 +521,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/40">
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-6">
               <ClipboardCheck className="h-6 w-6 text-secondary" />
@@ -401,7 +546,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/40">
+        <section className="py-14 bg-background">
           <div className="container max-w-3xl">
             <h2 id="faq" className="font-display text-2xl md:text-3xl font-bold text-center mb-8 scroll-mt-24">Perguntas frequentes</h2>
             <div className="space-y-4">
@@ -415,7 +560,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/40">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">Workstation e estações de trabalho pesadas</h2>
             <p className="text-muted-foreground mb-6">
@@ -497,7 +642,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 className="font-display text-xl md:text-2xl font-bold mb-2">Serviços relacionados</h2>
             <p className="text-sm text-muted-foreground mb-5">
