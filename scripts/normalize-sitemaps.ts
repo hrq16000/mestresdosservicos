@@ -21,7 +21,22 @@ const dynamicRoutes = routes
   .filter((r) => r.includes(":"))
   .map((r) => new RegExp(`^${r.replace(/:[A-Za-z0-9_]+/g, "[^/]+")}$`));
 
-const isValidPath = (p: string) => staticRoutes.has(p) || dynamicRoutes.some((re) => re.test(p));
+// Rotas pré-renderizadas (SSG) também são válidas mesmo quando resolvidas
+// por rotas dinâmicas/agrupadas que o regex do App.tsx não captura.
+const prerendered = new Set<string>();
+try {
+  const manifestPath = path.resolve(process.cwd(), ".seo-routes.json");
+  if (fs.existsSync(manifestPath)) {
+    for (const p of JSON.parse(fs.readFileSync(manifestPath, "utf8")) as string[]) {
+      prerendered.add(p);
+    }
+  }
+} catch {
+  /* manifesto opcional */
+}
+
+const isValidPath = (p: string) =>
+  staticRoutes.has(p) || prerendered.has(p) || dynamicRoutes.some((re) => re.test(p));
 
 const PRIORITY = [
   "sitemap-blog.xml",
