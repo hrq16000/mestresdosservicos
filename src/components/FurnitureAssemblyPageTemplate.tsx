@@ -58,21 +58,26 @@ const FurnitureAssemblyPageTemplate = ({
     "@type": "Service",
     serviceType: "Montagem de Móveis",
     areaServed: { "@type": "City", name: city },
-    provider: { "@type": "LocalBusiness", name: "Mestre dos Serviços", url: "https://www.mestredosservicos.com.br" },
-    url: pageUrl,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: avgRating,
-      reviewCount: testimonials.length,
-      bestRating: "5",
-      worstRating: "1",
+    provider: {
+      "@type": "LocalBusiness",
+      name: "Mestre dos Serviços",
+      url: "https://www.mestredosservicos.com.br",
+      // Review snippets exigem tipo suportado (LocalBusiness), não Service.
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: avgRating,
+        reviewCount: testimonials.length,
+        bestRating: "5",
+        worstRating: "1",
+      },
+      review: testimonials.map((t) => ({
+        "@type": "Review",
+        author: { "@type": "Person", name: t.name },
+        reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
+        reviewBody: t.text,
+      })),
     },
-    review: testimonials.map((t) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: t.name },
-      reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
-      reviewBody: t.text,
-    })),
+    url: pageUrl,
   };
   const breadcrumbSchema = {
     "@context": "https://schema.org",

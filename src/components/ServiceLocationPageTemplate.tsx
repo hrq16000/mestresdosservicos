@@ -123,21 +123,27 @@ const ServiceLocationPageTemplate = ({
         "@type": "Service",
         serviceType: service,
         areaServed: { "@type": "City", name: city },
-        provider: { "@type": "LocalBusiness", name: "Mestre dos Serviços", url: "https://www.mestredosservicos.com.br" },
-        url: pageUrl,
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: avgRating,
-          reviewCount: ratingCount,
-          bestRating: "5",
-          worstRating: "1",
+        provider: {
+          "@type": "LocalBusiness",
+          name: "Mestre dos Serviços",
+          url: "https://www.mestredosservicos.com.br",
+          // Rating/reviews ficam no LocalBusiness: Service não é tipo válido
+          // para review snippets no Google.
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: avgRating,
+            reviewCount: ratingCount,
+            bestRating: "5",
+            worstRating: "1",
+          },
+          review: testimonials!.map((t) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: t.name },
+            reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
+            reviewBody: t.text,
+          })),
         },
-        review: testimonials!.map((t) => ({
-          "@type": "Review",
-          author: { "@type": "Person", name: t.name },
-          reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
-          reviewBody: t.text,
-        })),
+        url: pageUrl,
       }
     : null;
 
