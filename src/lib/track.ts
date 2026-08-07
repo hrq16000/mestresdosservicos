@@ -1,4 +1,14 @@
 import { getUtms } from "@/lib/utm";
+import { persistFunnelEvent, type FunnelEventType } from "@/lib/funnelEvents";
+
+/** Mapa evento GA4 → evento persistido em `click_events` (allowlist fechada). */
+const FUNNEL_MAP: Record<string, FunnelEventType> = {
+  whatsapp_quiz_open: "wa_funnel_open",
+  whatsapp_quiz_step: "wa_funnel_step",
+  whatsapp_quiz_step_skipped: "wa_funnel_step",
+  whatsapp_quiz_submit: "wa_funnel_submit",
+  whatsapp_click: "wa_click",
+};
 
 /**
  * Click/conversion tracking helper.
@@ -106,6 +116,25 @@ export function trackClick(params: TrackParams) {
     window.dataLayer.push(payload);
     if (typeof window.gtag === "function") {
       window.gtag("event", params.event, payload);
+    }
+    // Persistência do funil no backend (somente os 4 eventos da allowlist).
+    const funnelType = FUNNEL_MAP[params.event];
+    if (funnelType) {
+      persistFunnelEvent({
+        eventType: funnelType,
+        ctaLocation: params.placement ?? params.surface,
+        viewportBucket: viewportBucket,
+        attributionChannel: trafficOrigin,
+        service: params.service,
+        equipmentType: params.equipmentType,
+        city: params.city,
+        neighborhood: params.neighborhood,
+        metadata: {
+          label: params.label,
+          surface: params.surface,
+          step: params.value,
+        },
+      });
     }
     // Persistência local (para painel admin /admin/conversoes)
     try {
