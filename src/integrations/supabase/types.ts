@@ -640,6 +640,45 @@ export type Database = {
           },
         ]
       }
+      seo_health_runs: {
+        Row: {
+          alerts: Json
+          checks: Json
+          created_at: string
+          failed_critical: number
+          failed_minor: number
+          id: string
+          site: string
+          sitemap_urls: number
+          source: string
+          status: string
+        }
+        Insert: {
+          alerts?: Json
+          checks?: Json
+          created_at?: string
+          failed_critical?: number
+          failed_minor?: number
+          id?: string
+          site: string
+          sitemap_urls?: number
+          source?: string
+          status: string
+        }
+        Update: {
+          alerts?: Json
+          checks?: Json
+          created_at?: string
+          failed_critical?: number
+          failed_minor?: number
+          id?: string
+          site?: string
+          sitemap_urls?: number
+          source?: string
+          status?: string
+        }
+        Relationships: []
+      }
       seo_override_versions: {
         Row: {
           action: string
