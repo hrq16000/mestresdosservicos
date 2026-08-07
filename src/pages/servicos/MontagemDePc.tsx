@@ -291,18 +291,6 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <nav aria-label="Trilha de navegação" className="border-b bg-muted/30">
-          <div className="container py-3 text-sm text-muted-foreground">
-            <Link to="/" className="hover:text-primary">Início</Link>
-            <span className="mx-2">/</span>
-            <Link to="/servicos" className="hover:text-primary">Serviços</Link>
-            <span className="mx-2">/</span>
-            <Link to="/informatica-curitiba" className="hover:text-primary">Informática em Curitiba</Link>
-            <span className="mx-2">/</span>
-            <span className="text-foreground">Montagem de computador e PC Gamer</span>
-          </div>
-        </nav>
-
         <section className="py-14 bg-background">
           <div className="container max-w-4xl grid md:grid-cols-2 gap-6">
             <div className="rounded-xl border bg-card p-6">
@@ -328,6 +316,102 @@ const MontagemDePc = () => (
         </section>
 
         <section className="py-14 bg-muted/40">
+          <div className="container max-w-4xl">
+            <h2 id="contextos" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Para quem é indicado
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              O procedimento é o mesmo em todos os casos; o que muda é onde o orçamento é concentrado. Não existe
+              configuração universal — o conjunto é definido a partir do seu uso.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {contextosUso.map((c) => {
+                const Icon = c.icon;
+                return (
+                  <article key={c.t} className="rounded-xl border bg-card p-5">
+                    <h3 className="mb-1 flex items-center gap-2 font-semibold">
+                      <Icon className="h-4 w-4 text-secondary" aria-hidden /> {c.t}
+                    </h3>
+                    <p className="mb-3 text-sm text-muted-foreground">{c.d}</p>
+                    <ul className="space-y-1.5 text-sm text-muted-foreground">
+                      {c.itens.map((i) => (
+                        <li key={i} className="flex gap-2"><span aria-hidden className="text-secondary">•</span><span>{i}</span></li>
+                      ))}
+                    </ul>
+                  </article>
+                );
+              })}
+            </div>
+            <EditorialCallout variant="limites" title="Desempenho depende do conjunto" className="mt-6">
+              <p>
+                O resultado final depende das peças escolhidas, do software usado e das configurações aplicadas. A
+                montagem correta garante que o conjunto funcione de forma estável — não um número de FPS, um tempo de
+                renderização ou uma pontuação em benchmark.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <h2 id="compatibilidade" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Compatibilidade verificada antes da montagem
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              A conferência acontece com a lista de peças em mãos, antes de qualquer parafuso. Se algo não fecha,
+              avisamos e paramos — nada é substituído por conta própria.
+            </p>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {compatibilidade.map(([t, d]) => (
+                <div key={t} className="rounded-xl border bg-card p-4">
+                  <dt className="font-semibold text-sm">{t}</dt>
+                  <dd className="text-sm text-muted-foreground mt-1">{d}</dd>
+                </div>
+              ))}
+            </dl>
+            <EditorialCallout variant="verificamos" title="Compatibilidade antes da compra" className="mt-6">
+              <p>
+                A avaliação da lista pode ser feita antes de você comprar as peças, de forma remota ou presencial. É o
+                momento mais barato para descobrir uma incompatibilidade — depois da compra, a troca passa a depender do
+                prazo da loja. Consulte também a{" "}
+                <Link to="/tabela-de-precos" className="underline text-primary">tabela de preços</Link> e o{" "}
+                <Link to="/equipamentos-atendidos" className="underline text-primary">escopo de equipamentos atendidos</Link>.
+              </p>
+            </EditorialCallout>
+          </div>
+        </section>
+
+        <section className="py-14 bg-muted/40">
+          <div className="container max-w-4xl">
+            <h2 id="bios" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              BIOS e drivers: quando uma atualização pode ser necessária
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Atualizar firmware não é rotina. Só é feito quando existe motivo técnico e com a sua autorização
+              registrada.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                ["Compatibilidade", "A placa-mãe saiu de fábrica com uma versão que não reconhece o processador ou a memória escolhidos."],
+                ["Estabilidade", "Há correção publicada pelo fabricante para um comportamento que aparece no conjunto montado."],
+                ["Suporte ao componente", "Um componente novo passou a ser suportado apenas a partir de determinada versão."],
+                ["Versão", "Trabalhamos com a versão indicada pelo fabricante da placa, não com a mais recente por padrão."],
+                ["Risco", "Atualização de firmware interrompida pode inutilizar a placa. Por isso não é feita sem necessidade."],
+                ["Autorização", "A decisão é sua, informada do motivo e do risco antes da execução."],
+              ].map(([t, d]) => (
+                <li key={t} className="rounded-xl border bg-card p-4">
+                  <p className="font-semibold text-sm">{t}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-muted-foreground mt-3">
+              Os drivers são sempre obtidos no site oficial do fabricante do componente.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="valores" className="font-display text-2xl md:text-3xl font-bold text-center mb-8 scroll-mt-24">Valores e tempo estimado</h2>
             <div className="rounded-xl border bg-card overflow-x-auto">
