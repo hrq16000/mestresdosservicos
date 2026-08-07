@@ -139,7 +139,7 @@ const SuporteTecnico = () => {
       />
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <EnterpriseHero
             icon={Headphones}
             eyebrow="Remoto ou presencial · Curitiba e região"

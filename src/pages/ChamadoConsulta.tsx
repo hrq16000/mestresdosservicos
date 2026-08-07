@@ -91,7 +91,7 @@ const ChamadoConsulta = () => {
         <meta name="robots" content="noindex,follow" />
       </Helmet>
       <Header />
-      <main className="bg-background min-h-[60vh]">
+      <main id="main-content" className="bg-background min-h-[60vh]">
         <section className="bg-hero py-12">
           <div className="container max-w-2xl text-center">
             <ShieldCheck className="h-10 w-10 text-secondary mx-auto mb-2" />

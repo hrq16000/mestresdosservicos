@@ -87,7 +87,7 @@ const BairrosAtendidos = () => {
 
       <Header />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="bg-hero py-12 md:py-16">
           <div className="container text-center text-primary-foreground">
             <h1 className="font-display text-3xl md:text-5xl font-bold mb-3">Bairros atendidos</h1>

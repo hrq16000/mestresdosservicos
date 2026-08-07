@@ -242,7 +242,7 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
       </Helmet>
       <Header />
-      <main>
+      <main id="main-content">
         <section className="bg-hero py-12 md:py-20">
           <div className="container max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 bg-secondary/20 px-4 py-2 rounded-full text-secondary mb-4">

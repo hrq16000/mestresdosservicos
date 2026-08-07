@@ -129,7 +129,7 @@ const AdminLeads = () => {
     return (
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 container py-20 text-center">
+        <main id="main-content" className="flex-1 container py-20 text-center">
           <ShieldAlert className="h-10 w-10 text-destructive mx-auto mb-2" />
           <h1 className="text-xl font-bold">Acesso restrito a administradores.</h1>
         </main>
@@ -149,7 +149,7 @@ const AdminLeads = () => {
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 py-10 bg-muted/20">
+        <main id="main-content" className="flex-1 py-10 bg-muted/20">
           <div className="container max-w-6xl">
             <div className="flex items-center justify-between mb-6">
               <div>

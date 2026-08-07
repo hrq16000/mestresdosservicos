@@ -266,7 +266,7 @@ const ConsertoTVTCLRoku = () => {
       </Helmet>
 
       <Header />
-      <main>
+      <main id="main-content">
         {/* Breadcrumb visível */}
         <nav
           aria-label="Breadcrumb"

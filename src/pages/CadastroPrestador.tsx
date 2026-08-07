@@ -196,7 +196,7 @@ const CadastroPrestador = () => {
   const pct = Math.round(((step - (done ? 0 : 1) + (done ? 3 : 0)) / TOTAL_STEPS) * 100);
 
   return (
-    <main className="min-h-screen bg-background">
+    <main id="main-content" className="min-h-screen bg-background">
       <Helmet>
         <title>Cadastro de Prestador Parceiro | Mestre dos Serviços</title>
         <meta

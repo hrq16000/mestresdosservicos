@@ -336,7 +336,7 @@ const ConsertoVideoGame = () => {
 
       <Header />
 
-      <main>
+      <main id="main-content">
         {/* Hero com IMAGEM REAL grande (Discover prefere figuras 1200px+) */}
         <section className="relative bg-hero overflow-hidden">
           <img

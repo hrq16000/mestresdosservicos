@@ -282,7 +282,7 @@ const TrocaHDSSDConsole = () => {
 
       <Header />
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
         <section className="relative bg-hero overflow-hidden">
           <img

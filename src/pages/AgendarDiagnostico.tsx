@@ -134,7 +134,7 @@ const AgendarDiagnostico = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 container py-10">
+        <main id="main-content" className="flex-1 container py-10">
           <header className="max-w-3xl mx-auto text-center mb-8">
             <h1 className="font-display text-4xl md:text-5xl font-bold text-primary mb-3">
               Agendar diagnóstico técnico

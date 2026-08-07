@@ -205,7 +205,7 @@ const StatusOS = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 py-8 md:py-10">
+        <main id="main-content" className="flex-1 py-8 md:py-10">
           <div className="container max-w-2xl">
             <h1 className="font-display text-2xl md:text-3xl font-bold text-primary mb-2">
               Status da Ordem de Serviço

@@ -226,7 +226,7 @@ const Index = () => {
       
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <Hero />
           <section className="py-6 bg-background" aria-label="Provas de confiança">
             <div className="container max-w-4xl">

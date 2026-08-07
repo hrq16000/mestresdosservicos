@@ -101,7 +101,7 @@ const AssistenciaPremium = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <div className="container pt-6">
             <PrecisoTecnicoBanner variant="default" />
           </div>

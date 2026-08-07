@@ -100,7 +100,7 @@ const ConsertoTelaTV = () => {
 
       <Header />
 
-      <main>
+      <main id="main-content">
         {/* Hero */}
         <section className="bg-hero py-12 md:py-20">
           <div className="container max-w-4xl text-center">

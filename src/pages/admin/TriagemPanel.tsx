@@ -201,7 +201,7 @@ const TriagemPanel = () => {
         <meta name="robots" content="noindex,nofollow" />
       </Helmet>
       <Header />
-      <main className="min-h-screen bg-background">
+      <main id="main-content" className="min-h-screen bg-background">
         <div className="container mx-auto px-4 py-8 max-w-6xl">
           <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
             <div>

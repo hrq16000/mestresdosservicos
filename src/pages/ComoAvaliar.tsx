@@ -75,7 +75,7 @@ const ComoAvaliar = () => {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
       <Header />
-      <main className="container py-10 max-w-3xl">
+      <main id="main-content" className="container py-10 max-w-3xl">
         <h1 className="font-display text-3xl md:text-4xl font-bold">Como avaliar o atendimento</h1>
         <p className="text-muted-foreground mt-2">
           Leva menos de 1 minuto. Sua nota ajuda outros clientes de Curitiba e região a escolherem com segurança.

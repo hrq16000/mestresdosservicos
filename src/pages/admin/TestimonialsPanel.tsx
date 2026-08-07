@@ -381,7 +381,7 @@ const TestimonialsPanel = () => {
         <meta name="robots" content="noindex,nofollow" />
       </Helmet>
       <Header />
-      <main className="container py-8 max-w-5xl">
+      <main id="main-content" className="container py-8 max-w-5xl">
         <div className="flex items-center justify-between mb-6">
           <div>
             <Link to="/admin" className="text-sm text-muted-foreground inline-flex items-center gap-1 hover:text-primary">

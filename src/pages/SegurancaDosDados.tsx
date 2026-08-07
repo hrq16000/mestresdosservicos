@@ -201,7 +201,7 @@ const SegurancaDosDados = () => (
     />
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <EnterpriseHero
           icon={ShieldCheck}
           eyebrow="Página institucional · Práticas, limites e responsabilidades"

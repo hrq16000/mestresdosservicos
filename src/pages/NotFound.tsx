@@ -43,7 +43,7 @@ const NotFound = () => {
 
       <Header />
 
-      <main className="min-h-screen bg-gradient-to-b from-background to-muted pt-24 pb-16">
+      <main id="main-content" className="min-h-screen bg-gradient-to-b from-background to-muted pt-24 pb-16">
         <div className="container mx-auto px-4">
           {/* Hero Section */}
           <div className="text-center mb-12">

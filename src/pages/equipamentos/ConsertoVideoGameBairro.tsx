@@ -181,7 +181,7 @@ const ConsertoVideoGameBairro = () => {
       </Helmet>
 
       <Header />
-      <main>
+      <main id="main-content">
         <section className="relative bg-hero overflow-hidden">
           <img
             src={HERO_IMG}

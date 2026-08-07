@@ -170,7 +170,7 @@ const LocationPageTemplate = ({
         niches={allNiches}
       />
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Breadcrumb visível */}
         <nav aria-label="Breadcrumb" className="container pt-4">
           <ol className="flex items-center gap-1.5 text-xs text-muted-foreground">

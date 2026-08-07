@@ -18,7 +18,7 @@ const TriagemPreview = () => {
           content="Fluxo de triagem premium com diagnóstico em laboratório, coleta e entrega, orçamento pré-aprovado de R$ 300 a R$ 500."
         />
       </Helmet>
-      <main className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
+      <main id="main-content" className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
         <TriagemFlow />
       </main>
     </>

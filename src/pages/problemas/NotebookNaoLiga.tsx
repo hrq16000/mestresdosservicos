@@ -106,7 +106,7 @@ const NotebookNaoLiga = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <section className="border-b border-border bg-muted/30 py-6 md:py-10">
             <div className="container max-w-3xl">
               <nav aria-label="Trilha de navegação" className="mb-4 text-xs text-muted-foreground">

@@ -128,7 +128,7 @@ const MontagemComoFunciona = () => (
 
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="bg-hero py-14">
           <div className="container max-w-4xl text-center">
             <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">

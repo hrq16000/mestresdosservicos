@@ -348,7 +348,7 @@ const OrcamentoQuiz = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 container py-10">
+        <main id="main-content" className="flex-1 container py-10">
           <header className="max-w-2xl mx-auto text-center mb-6">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
               <Calculator className="h-3.5 w-3.5" /> Orçamento em 1 minuto

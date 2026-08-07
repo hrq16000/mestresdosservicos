@@ -146,7 +146,7 @@ const Avaliar = () => {
         <link rel="canonical" href="/avaliar" />
       </Helmet>
       <Header />
-      <main className="container mx-auto max-w-2xl px-4 py-10">
+      <main id="main-content" className="container mx-auto max-w-2xl px-4 py-10">
         {enviado ? (
           <Card className="p-6 text-center space-y-4">
             <CheckCircle2 className="mx-auto h-12 w-12 text-primary" />

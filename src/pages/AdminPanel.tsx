@@ -223,7 +223,7 @@ const AdminPanel = () => {
         <Helmet><title>Acesso Restrito</title><meta name="robots" content="noindex" /></Helmet>
         <div className="min-h-screen flex flex-col">
           <Header />
-          <main className="flex-1 flex items-center justify-center p-6">
+          <main id="main-content" className="flex-1 flex items-center justify-center p-6">
             <div className="max-w-md w-full bg-card border border-border rounded-xl p-8 text-center">
               <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-destructive/10 flex items-center justify-center">
                 <ShieldAlert className="h-7 w-7 text-destructive" />
@@ -252,7 +252,7 @@ const AdminPanel = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 py-12 bg-muted/20">
+        <main id="main-content" className="flex-1 py-12 bg-muted/20">
           <div className="container max-w-6xl">
             <div className="flex items-center justify-between gap-3 mb-8 flex-wrap">
               <div className="flex items-center gap-3">
