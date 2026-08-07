@@ -103,9 +103,9 @@ const ManutencaoNotebook = () => {
                   <Laptop className="h-10 w-10 text-secondary" />
                 </div>
                 <h1 className="font-display text-4xl md:text-5xl font-bold text-primary-foreground mb-4">
-                  Manutenção de Notebook
+                  Manutenção de Notebook e Computador
                 </h1>
-                <p className="text-xl text-secondary font-semibold mb-4">Todas as marcas e modelos</p>
+                <p className="text-xl text-secondary font-semibold mb-4">Notebooks e desktops · todas as marcas e modelos</p>
                 <p className="text-primary-foreground/80 text-lg mb-8">
                   Conserto e manutenção de notebook em Curitiba. Troca de tela, teclado, bateria, upgrade de SSD e memória RAM. Atendimento em domicílio.
                 </p>
