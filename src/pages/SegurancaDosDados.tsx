@@ -363,10 +363,54 @@ const SegurancaDosDados = () => (
               O detalhamento operacional das cópias está em{" "}
               <Link to="/backup-dados" className="text-primary underline underline-offset-4">backup e cópia de dados</Link>.
             </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+                <strong className="text-foreground">Armazenamento em nuvem</strong> é onde o arquivo fica. Depende de
+                conta, senha e assinatura ativa — perder o acesso é perder o arquivo.
+              </p>
+              <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+                <strong className="text-foreground">Recuperação de dados</strong> é a tentativa depois da falha, com
+                avaliação prévia e sem promessa de resultado. Detalhes em{" "}
+                <Link to="/recuperacao-dados" className="text-primary underline underline-offset-4">recuperação de dados</Link>.
+              </p>
+            </div>
           </div>
         </section>
 
         <section className="py-14 bg-muted/30">
+          <div className="container max-w-4xl">
+            <h2 id="acesso-remoto" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Acesso remoto e autorização
+            </h2>
+            <p className="text-muted-foreground mb-6">
+              Boa parte do atendimento de informática acontece à distância. O que protege os seus dados nesse formato é
+              o modo como o acesso é autorizado, não a ferramenta usada.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                ["Autorização", "O acesso começa por uma autorização explícita de quem responde pelo equipamento."],
+                ["Sessão temporária", "A sessão existe enquanto o programa está aberto na sua máquina."],
+                ["Acompanhamento", "Você vê a tela durante todo o procedimento."],
+                ["Encerramento e revogação", "O acesso termina no final e pode ser revogado a qualquer momento por você."],
+              ].map(([t, d]) => (
+                <li key={t} className="rounded-xl border border-border bg-card p-4">
+                  <p className="mb-1 flex items-center gap-2 font-semibold">
+                    <MonitorSmartphone className="h-4 w-4 text-secondary" aria-hidden /> {t}
+                  </p>
+                  <p className="text-sm text-muted-foreground">{d}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-muted-foreground">
+              O funcionamento completo da modalidade está em{" "}
+              <Link to="/atendimento-remoto" className="text-primary underline underline-offset-4">atendimento remoto</Link>.
+              Valores e regras de autorização na{" "}
+              <Link to="/tabela-de-precos" className="text-primary underline underline-offset-4">tabela de preços</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="contextos" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Em casa e na empresa
@@ -398,7 +442,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="checklist" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
               Checklist de verificação
@@ -417,7 +461,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <BusinessInlineCTA
               title="Quer saber onde está o seu risco maior?"
@@ -428,7 +472,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="limites" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Limites e responsabilidades
@@ -441,7 +485,7 @@ const SegurancaDosDados = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="faq" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Perguntas frequentes
