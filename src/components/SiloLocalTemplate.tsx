@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import LocalBusinessSchema from "./LocalBusinessSchema";
+import LocalServiceGallery from "./LocalServiceGallery";
 import { SILOS, SILO_CITIES, type SiloDef } from "@/data/silosLocais";
 
 interface Props {
