@@ -291,7 +291,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <h2 id="contextos" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Em casa e na empresa
@@ -325,7 +325,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 id="terceiros" className="font-display text-2xl md:text-3xl font-bold mb-6 scroll-mt-24">
               Sistemas de terceiros
@@ -353,7 +353,7 @@ const AtendimentoRemoto = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/30">
           <div className="container max-w-4xl">
             <BusinessInlineCTA
               title="Não sabe se o seu caso resolve à distância?"
@@ -361,6 +361,37 @@ const AtendimentoRemoto = () => (
               label="Enviar o caso pelo WhatsApp"
               service="Atendimento remoto"
             />
+          </div>
+        </section>
+
+        <section className="py-14 bg-background">
+          <div className="container max-w-4xl">
+            <h2 id="valores" className="font-display text-2xl md:text-3xl font-bold mb-3 scroll-mt-24">
+              Valores e autorização
+            </h2>
+            <p className="text-muted-foreground mb-4">
+              O atendimento remoto segue a mesma tabela dos demais serviços: o diagnóstico é cobrado à parte e qualquer
+              execução é autorizada por você antes de começar. Nenhum valor é lançado depois da sessão sem aprovação
+              prévia.
+            </p>
+            <ul className="space-y-2 text-sm text-muted-foreground">
+              <li>
+                • Valores por serviço e tempo estimado na{" "}
+                <Link to="/tabela-de-precos" className="text-primary underline underline-offset-4">tabela de preços</Link>.
+              </li>
+              <li>
+                • Regras de peças, garantia e responsabilidade na{" "}
+                <Link to="/politica-pecas-do-cliente" className="text-primary underline underline-offset-4">
+                  política de peças do cliente
+                </Link>.
+              </li>
+              <li>
+                • Etapas e prazos do atendimento em{" "}
+                <Link to="/servicos/montagem-de-pc/como-funciona" className="text-primary underline underline-offset-4">
+                  como funciona o atendimento
+                </Link>.
+              </li>
+            </ul>
           </div>
         </section>
 
