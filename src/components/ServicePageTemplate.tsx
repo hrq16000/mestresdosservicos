@@ -11,6 +11,7 @@ import MidPriceCTA from "./MidPriceCTA";
 import CategoryPricingBlock from "./CategoryPricingBlock";
 import FacilitiesNav from "./FacilitiesNav";
 import FacilitiesInlineLinks from "./FacilitiesInlineLinks";
+import LocalServiceGallery from "./LocalServiceGallery";
 
 interface ServiceSchemaData {
   serviceName: string;
@@ -592,6 +593,7 @@ const ServicePageTemplate = ({
               </div>
             </div>
           </section>
+        <LocalServiceGallery city="Curitiba e Região" count={6} />
         </main>
         <FacilitiesNav currentPath={pathname} />
         <Footer />
