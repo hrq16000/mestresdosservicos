@@ -288,7 +288,7 @@ const LeadsB2BPanel = () => {
     return (
       <>
         <Header />
-        <main className="container py-16 text-center min-h-[60vh]">
+        <main id="main-content" className="container py-16 text-center min-h-[60vh]">
           <ShieldAlert className="h-10 w-10 mx-auto text-destructive mb-3" />
           <h1 className="font-display text-2xl font-bold mb-2">Acesso restrito</h1>
           <p className="text-foreground/70 mb-4">Faça login para acessar o painel.</p>
@@ -303,7 +303,7 @@ const LeadsB2BPanel = () => {
     return (
       <>
         <Header />
-        <main className="container py-16 text-center min-h-[60vh]">
+        <main id="main-content" className="container py-16 text-center min-h-[60vh]">
           <ShieldAlert className="h-10 w-10 mx-auto text-destructive mb-3" />
           <h1 className="font-display text-2xl font-bold mb-2">Você não é admin</h1>
           <Button asChild variant="outline"><Link to="/admin"><ArrowLeft className="h-4 w-4 mr-2" />Voltar</Link></Button>
@@ -320,7 +320,7 @@ const LeadsB2BPanel = () => {
         <meta name="robots" content="noindex,nofollow" />
       </Helmet>
       <Header />
-      <main className="bg-background min-h-[80vh]">
+      <main id="main-content" className="bg-background min-h-[80vh]">
         <section className="container py-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>

@@ -52,7 +52,7 @@ const Comunidade = () => {
     trackCommunity({ surface, label: "join_whatsapp_group" });
 
   return (
-    <main className="min-h-screen bg-background">
+    <main id="main-content" className="min-h-screen bg-background">
       <Helmet>
         <title>Faça Parte da Nossa Comunidade | Mestre dos Serviços</title>
         <meta

@@ -116,7 +116,7 @@ const NeighborhoodPageTemplate = ({
         service="Marido de Aluguel"
       />
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Hero */}
         <section className="bg-hero py-16 md:py-24">
           <div className="container">

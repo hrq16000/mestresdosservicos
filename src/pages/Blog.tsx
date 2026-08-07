@@ -202,7 +202,7 @@ const Blog = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 container py-10">
+        <main id="main-content" className="flex-1 container py-10">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"

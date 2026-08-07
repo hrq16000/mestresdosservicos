@@ -139,7 +139,7 @@ const MetricasPanel = () => {
   if (!session) return null;
   if (isAdmin === false) {
     return (
-      <main className="container py-12 text-center">
+      <main id="main-content" className="container py-12 text-center">
         <p className="text-muted-foreground">Acesso restrito a administradores.</p>
         <Button asChild variant="outline" className="mt-4"><Link to="/admin">Voltar</Link></Button>
       </main>
@@ -147,7 +147,7 @@ const MetricasPanel = () => {
   }
 
   return (
-    <main className="min-h-screen bg-background">
+    <main id="main-content" className="min-h-screen bg-background">
       <Helmet>
         <title>Métricas | Admin</title>
         <meta name="robots" content="noindex,nofollow" />

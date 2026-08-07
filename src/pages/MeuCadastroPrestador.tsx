@@ -132,7 +132,7 @@ const MeuCadastroPrestador = () => {
   };
 
   return (
-    <main className="min-h-screen bg-background">
+    <main id="main-content" className="min-h-screen bg-background">
       <Helmet>
         <title>Meu cadastro de prestador | Mestre dos Serviços</title>
         <meta name="robots" content="noindex,nofollow" />

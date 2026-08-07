@@ -125,7 +125,7 @@ const Buscar = () => {
         <meta name="robots" content="noindex,follow" />
       </Helmet>
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="bg-hero py-10">
           <div className="container max-w-3xl text-center">
             <h1 className="font-display text-3xl md:text-4xl font-bold text-primary-foreground mb-3">

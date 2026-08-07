@@ -149,7 +149,7 @@ const MontagemMoveis = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           {/* Hero Section */}
           <section className="bg-hero py-20 md:py-28">
             <div className="container">

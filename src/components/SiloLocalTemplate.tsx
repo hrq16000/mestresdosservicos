@@ -77,7 +77,7 @@ const SiloLocalTemplate = ({ silo, city, citySlug }: Props) => {
         niche={silo.niche}
       />
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <section className="bg-hero py-12 md:py-20">
           <div className="container max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 bg-secondary/20 text-secondary px-3 py-1 rounded-full text-xs font-semibold mb-3">

@@ -112,7 +112,7 @@ const Depoimentos = () => {
         {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
       </Helmet>
       <Header />
-      <main className="container py-10 max-w-5xl">
+      <main id="main-content" className="container py-10 max-w-5xl">
         <h1 className="font-display text-3xl md:text-4xl font-bold">Depoimentos de clientes</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">
           Somente avaliações <strong>aprovadas</strong> e com <strong>autorização de publicação</strong> do cliente.

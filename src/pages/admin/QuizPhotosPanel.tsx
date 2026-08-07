@@ -221,7 +221,7 @@ const QuizPhotosPanel = () => {
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 container py-8 max-w-6xl">
+        <main id="main-content" className="flex-1 container py-8 max-w-6xl">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-6">
             <div>
               <Link to="/admin" className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1">

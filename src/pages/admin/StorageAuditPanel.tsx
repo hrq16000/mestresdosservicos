@@ -55,7 +55,7 @@ const StorageAuditPanel = () => {
         <meta name="robots" content="noindex,nofollow" />
       </Helmet>
       <Header />
-      <main className="container mx-auto px-4 py-8 max-w-6xl">
+      <main id="main-content" className="container mx-auto px-4 py-8 max-w-6xl">
         <div className="flex items-center gap-2 mb-4">
           <Button asChild variant="ghost" size="sm">
             <Link to="/admin"><ArrowLeft className="h-4 w-4 mr-1" /> Admin</Link>

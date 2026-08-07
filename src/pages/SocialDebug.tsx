@@ -137,7 +137,7 @@ const SocialDebug = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1 container py-8 space-y-6">
+        <main id="main-content" className="flex-1 container py-8 space-y-6">
           <header className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h1 className="text-2xl md:text-3xl font-bold">Social Debug</h1>

@@ -113,7 +113,7 @@ const ExcluirMeusDados = () => {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
       <Header />
-      <main className="container py-10 max-w-3xl">
+      <main id="main-content" className="container py-10 max-w-3xl">
         <h1 className="font-display text-3xl md:text-4xl font-bold flex items-center gap-2">
           <ShieldCheck className="h-7 w-7 text-primary" /> Excluir meus dados e anexos
         </h1>

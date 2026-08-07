@@ -77,7 +77,7 @@ const Precos = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <section className="container py-10 md:py-16">
             <div className="max-w-3xl mx-auto text-center">
               <span className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full text-sm font-semibold text-primary mb-4">

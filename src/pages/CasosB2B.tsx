@@ -58,7 +58,7 @@ const CasosB2B = () => {
       </Helmet>
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <section className="bg-hero py-14 md:py-20">
             <div className="container max-w-4xl text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-secondary/20 rounded-2xl flex items-center justify-center">

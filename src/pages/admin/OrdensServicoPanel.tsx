@@ -211,7 +211,7 @@ const OrdensServicoPanel = () => {
           </div>
         </header>
 
-        <main className="container py-6 space-y-4">
+        <main id="main-content" className="container py-6 space-y-4">
           <div className="flex flex-wrap gap-2 items-center">
             <div className="relative flex-1 min-w-[220px]">
               <Search className="h-4 w-4 absolute left-2.5 top-2.5 text-muted-foreground" />

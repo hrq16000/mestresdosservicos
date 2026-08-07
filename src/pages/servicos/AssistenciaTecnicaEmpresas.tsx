@@ -322,7 +322,7 @@ const AssistenciaTecnicaEmpresas = () => (
     </Helmet>
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <EnterpriseHero
           icon={Building2}
           eyebrow="Empresas e escritórios · Curitiba e região"

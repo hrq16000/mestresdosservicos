@@ -78,7 +78,7 @@ const CapitalPage = () => {
 
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <section className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground py-12 md:py-16">
             <div className="container max-w-5xl">
               <div className="inline-flex items-center gap-2 bg-secondary/20 text-secondary px-3 py-1 rounded-full text-xs font-semibold mb-4">

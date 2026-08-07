@@ -63,7 +63,7 @@ const SitemapStatusPanel = () => {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Header />
-      <main className="container mx-auto px-4 py-10 max-w-5xl">
+      <main id="main-content" className="container mx-auto px-4 py-10 max-w-5xl">
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
             <h1 className="font-display text-3xl font-bold">Sitemap Status</h1>

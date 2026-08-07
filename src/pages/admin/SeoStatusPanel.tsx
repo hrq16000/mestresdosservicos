@@ -309,7 +309,7 @@ const SeoStatusPanel = () => {
         <meta name="robots" content="noindex,nofollow" />
       </Helmet>
       <Header />
-      <main className="container mx-auto px-4 py-10 max-w-6xl">
+      <main id="main-content" className="container mx-auto px-4 py-10 max-w-6xl">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
             <h1 className="text-3xl font-bold">SEO Status <span className="text-secondary text-base align-middle ml-2">v2</span></h1>

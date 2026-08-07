@@ -19,7 +19,7 @@ const OrdemDeServico = () => (
 
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-1 py-10 md:py-14 bg-muted/40">
+      <main id="main-content" className="flex-1 py-10 md:py-14 bg-muted/40">
         <div className="container max-w-2xl">
           <div className="text-center mb-6">
             <div className="w-14 h-14 mx-auto mb-3 bg-primary/10 rounded-2xl flex items-center justify-center">

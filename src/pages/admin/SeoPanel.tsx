@@ -656,7 +656,7 @@ const SeoPanel = () => {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Header />
-      <main className="container mx-auto px-4 py-10 space-y-6">
+      <main id="main-content" className="container mx-auto px-4 py-10 space-y-6">
         <div>
           <Link to="/admin" className="text-sm text-muted-foreground hover:underline">← Voltar ao painel</Link>
           <h1 className="text-3xl font-bold mt-2">Painel SEO &amp; Discover</h1>
