@@ -8,13 +8,13 @@ import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 
 const norm = (s: string) => s.replace(/\s+/g, " ").trim();
 
-function collectFaqSchemas(container: HTMLElement) {
-  // react-helmet-async injeta no head; os scripts também ficam disponíveis via document.
-  const nodes = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
-  return nodes
-    .map((n) => {
+function collectFaqSchemas(helmetContext: any) {
+  const html: string = helmetContext.helmet?.script?.toString() || "";
+  const matches = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
+  return matches
+    .map((m) => {
       try {
-        return JSON.parse(n.textContent || "{}");
+        return JSON.parse(m[1]);
       } catch {
         return {};
       }
@@ -22,8 +22,8 @@ function collectFaqSchemas(container: HTMLElement) {
     .filter((j: any) => j["@type"] === "FAQPage");
 }
 
-function assertParity(container: HTMLElement) {
-  const schemas = collectFaqSchemas(container);
+function assertParity(container: HTMLElement, helmetContext: any) {
+  const schemas = collectFaqSchemas(helmetContext);
   expect(schemas.length).toBeGreaterThan(0);
   const visible = norm(container.textContent || "");
   for (const schema of schemas) {
@@ -46,31 +46,30 @@ describe("FAQ localizada — paridade 1:1 entre JSON-LD e conteúdo visível", (
   });
 
   it("página de bairro renderiza todas as perguntas do FAQPage", () => {
-    document.head.innerHTML = "";
+    const helmetContext: any = {};
     const { container } = render(
-      <HelmetProvider>
+      <HelmetProvider context={helmetContext}>
         <MemoryRouter initialEntries={["/bairro/batel-curitiba"]}>
           <NeighborhoodPageTemplate neighborhood="Batel" city="Curitiba" citySlug="curitiba" />
         </MemoryRouter>
       </HelmetProvider>,
     );
-    assertParity(container);
+    assertParity(container, helmetContext);
   });
 
   it("página de cidade renderiza todas as perguntas do FAQPage", () => {
-    document.head.innerHTML = "";
+    const helmetContext: any = {};
     const { container } = render(
-      <HelmetProvider>
+      <HelmetProvider context={helmetContext}>
         <MemoryRouter initialEntries={["/pinhais"]}>
           <LocationPageTemplate city="Pinhais" neighborhoods={["Centro", "Weissópolis"]} />
         </MemoryRouter>
       </HelmetProvider>,
     );
-    assertParity(container);
+    assertParity(container, helmetContext);
   });
 
   it("páginas locais exibem fotos reais com alt localizado", () => {
-    document.head.innerHTML = "";
     const { container } = render(
       <HelmetProvider>
         <MemoryRouter initialEntries={["/bairro/batel-curitiba"]}>
