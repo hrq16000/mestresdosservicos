@@ -8,6 +8,8 @@ import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import PriceWhatsAppCTA from "./PriceWhatsAppCTA";
 import Testimonials from "./Testimonials";
+import LocalServiceGallery from "./LocalServiceGallery";
+import { getLocalFaqs } from "@/data/localFaqs";
 import type { BairroServicoEntry } from "@/data/bairroServicos";
 import { SERVICOS_BAIRRO, getBairroEntry, getOutrosBairrosMesmoServico } from "@/data/bairroServicos";
 import { getBairrosVizinhos, getRegiao, REGIAO_LABEL } from "@/data/bairroVizinhos";
