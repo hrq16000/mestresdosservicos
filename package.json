@@ -49,7 +49,8 @@
     "check:local-images": "tsx scripts/check-local-images.ts",
     "check:meta-uniqueness": "tsx scripts/check-meta-uniqueness.ts",
     "report:faq-parity": "tsx scripts/report-faq-parity.ts",
-    "gen:sitemap-images": "tsx scripts/gen-sitemap-images.ts"
+    "gen:sitemap-images": "tsx scripts/gen-sitemap-images.ts",
+    "check:price-guardrail": "node scripts/check-price-guardrail.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
