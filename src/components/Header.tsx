@@ -311,6 +311,7 @@ const Header = () => {
 
       <WhatsAppQuizDialog open={waOpen} onOpenChange={setWaOpen} />
     </header>
+    </>
   );
 };
 
