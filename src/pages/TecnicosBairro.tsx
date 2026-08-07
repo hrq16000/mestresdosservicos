@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import LocalServiceGallery from "@/components/LocalServiceGallery";
+import { getLocalFaqs } from "@/data/localFaqs";
 import NotFound from "./NotFound";
 import { TECNICOS_SERVICOS, TECNICOS_BAIRROS } from "@/data/tecnicosCombos";
 
@@ -25,7 +27,7 @@ const TecnicosBairro = () => {
   const title = `${servico.name} em ${bairro.name} (${bairro.cityName}) | Mestre dos Serviços`;
   const description = `${servico.name} em ${where}: ${servico.description} A partir de R$ 99,99 (até 30 min). Garantia CDC e nota fiscal. WhatsApp (41) 99745-2053.`;
 
-  const faqs = [
+  const baseFaqs = [
     {
       q: `Vocês atendem ${servico.name.toLowerCase()} no bairro ${bairro.name}?`,
       a: `Sim. Atendemos ${bairro.name}, ${bairro.cityName} todos os dias, com técnicos próximos da região para chegar mais rápido. Para emergências em horário comercial conseguimos visita no mesmo dia.`,
@@ -42,6 +44,15 @@ const TecnicosBairro = () => {
       q: `Vocês emitem nota fiscal e dão garantia em ${bairro.name}?`,
       a: `Sim. Emitimos nota fiscal eletrônica enviada por e-mail/WhatsApp e damos garantia mínima de 90 dias para a mão de obra (Art. 26 do CDC). Peças seguem garantia do fabricante.`,
     },
+  ];
+
+  const faqs = [
+    ...baseFaqs,
+    ...getLocalFaqs({
+      city: bairro.cityName,
+      neighborhood: bairro.name,
+      service: servico.name,
+    }).filter((g) => !baseFaqs.some((b) => b.q === g.q)),
   ];
 
   const faqSchema = {
