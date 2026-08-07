@@ -8,6 +8,8 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import FacilitiesNav from "./FacilitiesNav";
+import LocalServiceGallery from "./LocalServiceGallery";
+import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 import type { NicheKey } from "@/data/brandsByNiche";
 import { getCityProfile } from "@/data/cityProfiles";
 
@@ -142,15 +144,13 @@ const LocationPageTemplate = ({
       { "@type": "ListItem", position: 3, name: city, item: canonical },
     ],
   };
-  const faqLd = profile?.faq?.length ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: profile.faq.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  } : null;
+  // FAQ localizada: perfil da cidade (quando existir) + base padrão, sem duplicar perguntas.
+  const profileFaq = profile?.faq ?? [];
+  const faqs = [
+    ...profileFaq,
+    ...getLocalFaqs({ city }).filter((g) => !profileFaq.some((p) => p.q === g.q)),
+  ];
+  const faqLd = buildLocalFaqSchema(faqs);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -158,9 +158,7 @@ const LocationPageTemplate = ({
         <link rel="canonical" href={canonical} />
         <meta property="og:url" content={canonical} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
-        {faqLd && (
-          <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
-        )}
+        <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
       </Helmet>
       <LocalBusinessSchema
         name={`Mestre dos Serviços em ${city}`}
@@ -413,15 +411,18 @@ const LocationPageTemplate = ({
           </section>
         )}
 
+        {/* Galeria de serviços reais */}
+        <LocalServiceGallery city={city} />
+
         {/* FAQ */}
-        {profile?.faq && profile.faq.length > 0 && (
+        {faqs.length > 0 && (
           <section className="py-14 bg-muted/40">
             <div className="container max-w-3xl">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
                 Perguntas frequentes — {city}
               </h2>
               <div className="space-y-3">
-                {profile.faq.map((f, i) => (
+                {faqs.map((f, i) => (
                   <details key={i} className="group rounded-xl border border-border bg-card p-4 open:shadow-card">
                     <summary className="font-semibold text-foreground cursor-pointer text-sm md:text-base flex items-center justify-between gap-2">
                       {f.q}

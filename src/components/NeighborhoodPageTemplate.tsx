@@ -8,6 +8,8 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import LocalServiceGallery from "./LocalServiceGallery";
+import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 
 interface NeighborhoodPageTemplateProps {
   neighborhood: string;
@@ -73,34 +75,8 @@ const NeighborhoodPageTemplate = ({
     .filter((b) => b !== neighborhood)
     .slice(0, 10);
 
-  const faqs = [
-    {
-      q: `Quais serviços vocês oferecem no ${neighborhood}, ${city}?`,
-      a: `No bairro ${neighborhood} em ${city} atendemos elétrica, hidráulica, pintura, marido de aluguel, informática e CFTV, com profissionais que conhecem a região.`,
-    },
-    {
-      q: `Qual o tempo médio de atendimento no ${neighborhood}?`,
-      a: `Para emergências no ${neighborhood} (${city}), conseguimos enviar profissional em até 90 minutos. Serviços agendados normalmente no mesmo dia.`,
-    },
-    {
-      q: `Quanto custa um serviço básico no ${neighborhood}?`,
-      a: `Os serviços começam em R$ 99,99 para atendimentos de até 30 minutos. Orçamento sem compromisso pelo WhatsApp (41) 99745-2053.`,
-    },
-    {
-      q: `Vocês emitem nota fiscal e dão garantia em ${city}?`,
-      a: `Sim. Emitimos nota fiscal eletrônica e oferecemos garantia escrita de 90 dias em mão de obra, conforme o Código de Defesa do Consumidor.`,
-    },
-  ];
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
+  const faqs = getLocalFaqs({ city, neighborhood });
+  const faqSchema = buildLocalFaqSchema(faqs);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -207,6 +183,9 @@ const NeighborhoodPageTemplate = ({
             </div>
           </div>
         </section>
+
+        {/* Galeria de serviços reais */}
+        <LocalServiceGallery city={city} neighborhood={neighborhood} />
 
         {/* Atendemos este bairro */}
         <section id="atendemos-este-bairro" className="py-16 bg-background border-t border-border/40">

@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import LocalBusinessSchema from "./LocalBusinessSchema";
+import LocalServiceGallery from "./LocalServiceGallery";
 import { SILOS, SILO_CITIES, type SiloDef } from "@/data/silosLocais";
 
 interface Props {
@@ -137,6 +138,12 @@ const SiloLocalTemplate = ({ silo, city, citySlug }: Props) => {
             </div>
           </section>
         )}
+
+        <LocalServiceGallery
+          city={isHub ? "Curitiba e Região Metropolitana" : (city as string)}
+          count={4}
+          title={`${silo.title} em ${where}: fotos de atendimentos`}
+        />
 
         <section className="py-12 bg-background">
           <div className="container max-w-3xl">

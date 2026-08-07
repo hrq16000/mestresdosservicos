@@ -4,6 +4,8 @@ import { MapPin, Wrench, Zap, Droplet, Paintbrush, Hammer, Monitor, Camera, Cloc
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import LocalServiceGallery from "@/components/LocalServiceGallery";
+import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 
 const SERVICOS = [
@@ -62,6 +64,9 @@ const CapitalPage = () => {
     ],
   };
 
+  const faqs = getLocalFaqs({ city: capital.nome, uf: capital.uf, partnerNetwork: true });
+  const faqSchema = buildLocalFaqSchema(faqs);
+
   return (
     <>
       <Helmet>
@@ -74,6 +79,7 @@ const CapitalPage = () => {
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{JSON.stringify(localBusiness)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
@@ -151,6 +157,24 @@ const CapitalPage = () => {
 
               <div className="mt-10 text-center">
                 <Link to="/locais" className="text-primary underline font-medium">← Ver todas as capitais</Link>
+              </div>
+            </div>
+          </section>
+
+          <LocalServiceGallery city={`${capital.nome}/${capital.uf}`} count={6} className="py-12 bg-background border-t border-border/40" />
+
+          <section className="py-12 bg-muted/30 border-t border-border/40" aria-labelledby="faq-capital">
+            <div className="container max-w-3xl">
+              <h2 id="faq-capital" className="font-display text-2xl md:text-3xl font-bold text-center mb-6">
+                Perguntas frequentes — {capital.nome}/{capital.uf}
+              </h2>
+              <div className="space-y-3">
+                {faqs.map((f) => (
+                  <details key={f.q} className="bg-card rounded-lg border border-border/50 p-4">
+                    <summary className="font-semibold cursor-pointer text-foreground">{f.q}</summary>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
               </div>
             </div>
           </section>
