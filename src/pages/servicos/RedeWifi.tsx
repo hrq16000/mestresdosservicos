@@ -16,6 +16,7 @@ import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
 
 const TOC = [
   { id: "servicos-rede", label: "Nossos serviços" },
+  { id: "contextos-rede", label: "Em casa e no escritório" },
   { id: "cobertura", label: "Cobertura, velocidade e operadora" },
   { id: "problemas", label: "Problemas que resolvemos" },
   { id: "perifericos", label: "Impressoras e periféricos" },
@@ -214,6 +215,50 @@ const RedeWifi = () => {
                       </div>
                       <span className="text-foreground">{service}</span>
                     </div>
+                  ))}
+                </div>
+
+                <div id="contextos-rede" className="scroll-mt-24 mt-10 grid gap-4 md:grid-cols-2">
+                  {[
+                    {
+                      t: "Em casa ou home office",
+                      d: "Uso doméstico e trabalho remoto no mesmo ambiente.",
+                      items: [
+                        "Cobertura em quartos, fundos e áreas externas",
+                        "Quedas durante chamadas e reuniões",
+                        "Roteador da operadora x roteador próprio",
+                        "Interferência de vizinhos e de aparelhos",
+                        "Celulares, TVs e dispositivos conectados",
+                      ],
+                      to: "#cobertura",
+                      link: "Ver cobertura, velocidade e operadora",
+                    },
+                    {
+                      t: "No escritório ou empresa",
+                      d: "Vários usuários e equipamentos compartilhados na mesma rede.",
+                      items: [
+                        "Uso simultâneo por várias estações",
+                        "Impressoras e scanners compartilhados em rede",
+                        "Access points e distribuição de sinal",
+                        "Cabeamento e organização do rack",
+                        "Continuidade do trabalho durante mudanças de layout",
+                      ],
+                      to: "#empresas-rede",
+                      link: "Ver rede para empresas",
+                    },
+                  ].map((c) => (
+                    <article key={c.t} className="rounded-xl border border-border bg-card p-5 shadow-card">
+                      <h3 className="font-semibold mb-1">{c.t}</h3>
+                      <p className="text-sm text-muted-foreground mb-3">{c.d}</p>
+                      <ul className="space-y-1.5 mb-3">
+                        {c.items.map((i) => (
+                          <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                        ))}
+                      </ul>
+                      <a href={c.to} className="text-sm text-primary underline underline-offset-4">
+                        {c.link}
+                      </a>
+                    </article>
                   ))}
                 </div>
 

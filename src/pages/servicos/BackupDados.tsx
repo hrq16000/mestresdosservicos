@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { HardDrive, MessageCircle, Check, Phone, Shield, Clock, Award, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
@@ -7,6 +8,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
 import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
 import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
 import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
@@ -15,6 +17,9 @@ import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
 const TOC = [
   { id: "servicos-backup", label: "Serviços de backup" },
   { id: "beneficios-backup", label: "Por que fazer backup" },
+  { id: "conceitos-backup", label: "Sincronização, backup e recuperação" },
+  { id: "restauracao-backup", label: "Teste de restauração" },
+  { id: "responsabilidades-backup", label: "Responsabilidades" },
   { id: "empresas-backup", label: "Backup em empresas" },
   { id: "terceiros-backup", label: "Nuvem e sistemas de terceiros" },
   { id: "faq-backup", label: "Perguntas frequentes" },
@@ -37,10 +42,10 @@ const BackupDados = () => {
   ];
 
   const benefits = [
-    { icon: Shield, title: "Proteção Total", description: "Seus arquivos seguros contra perdas" },
-    { icon: Clock, title: "Backup Automático", description: "Configuração de rotinas automáticas" },
-    { icon: Award, title: "Criptografia", description: "Dados protegidos com segurança" },
-    { icon: Users, title: "Suporte Dedicado", description: "Acompanhamento especializado" },
+    { icon: Shield, title: "Redução de risco", description: "Cópia separada dos arquivos que a perda afetaria mais" },
+    { icon: Clock, title: "Rotina definida", description: "Frequência combinada conforme o volume e o uso" },
+    { icon: Award, title: "Retenção e versões", description: "Quantas cópias manter e por quanto tempo" },
+    { icon: Users, title: "Responsável claro", description: "Quem confere a cópia e quem autoriza mudanças" },
   ];
 
   const faq = [
@@ -204,6 +209,134 @@ const BackupDados = () => {
                     <p className="text-sm text-muted-foreground">{benefit.description}</p>
                   </div>
                 ))}
+              </div>
+            </div>
+          </section>
+
+          {/* Sincronização x backup x recuperação */}
+          <section id="conceitos-backup" className="scroll-mt-24 py-16 bg-background">
+            <div className="container">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                  Sincronização, backup e recuperação não são a mesma coisa
+                </h2>
+                <p className="text-muted-foreground mb-8">
+                  Confundir os três conceitos é o motivo mais comum de perda de arquivo mesmo com “tudo na nuvem”.
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    {
+                      t: "Sincronização",
+                      d: "Replica alterações entre pastas e dispositivos. Também pode replicar exclusões, sobrescrita e arquivos corrompidos.",
+                    },
+                    {
+                      t: "Backup",
+                      d: "Mantém cópias separadas, com versões ou retenção definidas na estratégia combinada.",
+                    },
+                    {
+                      t: "Recuperação de dados",
+                      d: "É uma tentativa posterior à perda ou falha, sem resultado garantido e com custo próprio.",
+                    },
+                  ].map((c) => (
+                    <article key={c.t} className="rounded-xl border border-border bg-card p-5 shadow-card">
+                      <h3 className="font-semibold mb-2">{c.t}</h3>
+                      <p className="text-sm text-muted-foreground">{c.d}</p>
+                    </article>
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground mt-6">
+                  Quando o arquivo já foi perdido, o caminho é outro:{" "}
+                  <Link to="/recuperacao-dados" className="text-primary underline underline-offset-4">
+                    recuperação de dados
+                  </Link>
+                  .
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Teste de restauração */}
+          <section id="restauracao-backup" className="scroll-mt-24 py-16 bg-muted/50">
+            <div className="container">
+              <div className="max-w-4xl mx-auto space-y-6">
+                <h2 className="font-display text-2xl md:text-3xl font-bold">Teste de restauração</h2>
+                <EditorialCallout variant="verificamos" title="Quando uma cópia pode ser considerada confiável">
+                  <p>
+                    Um backup só pode ser considerado confiável quando existe uma cópia separada e o processo
+                    de restauração é testado. Antes disso, a cópia é uma expectativa, não uma garantia.
+                  </p>
+                </EditorialCallout>
+                <EditorialCallout variant="limites" title="Do que o teste depende">
+                  <ul className="space-y-1">
+                    {[
+                      "Disponibilidade do equipamento e janela de parada",
+                      "Permissões e credenciais fornecidas pela empresa",
+                      "Tamanho dos dados e tempo de transferência",
+                      "Ambiente e aplicação em que o arquivo será aberto",
+                      "Fornecedor externo da nuvem ou do sistema",
+                      "Escopo contratado para aquele atendimento",
+                    ].map((i) => (
+                      <li key={i}>• {i}</li>
+                    ))}
+                  </ul>
+                </EditorialCallout>
+              </div>
+            </div>
+          </section>
+
+          {/* Responsabilidades */}
+          <section id="responsabilidades-backup" className="scroll-mt-24 py-16 bg-background">
+            <div className="container">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="font-display text-2xl md:text-3xl font-bold mb-8">
+                  Quem responde por cada parte
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    {
+                      t: "Empresa",
+                      items: [
+                        "Definir quais arquivos são importantes",
+                        "Autorizar a configuração e o escopo",
+                        "Manter acessos e credenciais",
+                        "Indicar o responsável interno",
+                        "Comunicar mudanças no ambiente",
+                      ],
+                    },
+                    {
+                      t: "Técnico",
+                      items: [
+                        "Configurar o escopo autorizado",
+                        "Registrar limitações encontradas",
+                        "Testar a restauração quando contratado",
+                        "Orientar sobre frequência e retenção",
+                      ],
+                    },
+                    {
+                      t: "Fornecedor externo",
+                      items: [
+                        "Disponibilidade da plataforma",
+                        "Armazenamento, conta e licença",
+                        "Políticas de retenção do serviço",
+                        "Recuperação dentro da própria plataforma",
+                      ],
+                    },
+                  ].map((col) => (
+                    <section key={col.t} className="rounded-xl border border-border bg-muted/40 p-5">
+                      <h3 className="font-semibold mb-3">{col.t}</h3>
+                      <ul className="space-y-1.5">
+                        {col.items.map((i) => (
+                          <li key={i} className="text-sm text-muted-foreground">• {i}</li>
+                        ))}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+                <p className="text-sm text-foreground/85 mt-6 rounded-xl border border-secondary/40 bg-secondary/10 p-4">
+                  Não trabalhamos com armazenamento próprio, proteção absoluta, conformidade automática,
+                  recuperação garantida nem acompanhamento contínuo sem contratação. Credenciais perdidas
+                  junto ao fornecedor externo dependem do próprio fornecedor.
+                </p>
               </div>
             </div>
           </section>
