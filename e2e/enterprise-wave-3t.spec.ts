@@ -54,3 +54,33 @@ for (const p of PAGES) {
     });
   }
 }
+
+test.describe("manutenção preventiva empresarial", () => {
+  const PATH = "/servicos/manutencao-preventiva-empresas";
+
+  test("fluxo, matriz de prioridade e limite declarado", async ({ page }) => {
+    await page.goto(PATH);
+    await expect(page.getByRole("heading", { name: /Fluxo do atendimento preventivo/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Matriz de prioridade/i })).toBeVisible();
+    await expect(page.getByRole("rowheader", { name: "Imediata" })).toBeVisible();
+    await expect(page.getByText(/não elimina falhas inesperadas/i)).toBeVisible();
+    await expect(page.getByText(/mensalidade|plano mensal/i)).toHaveCount(0);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(overflow).toBe(false);
+  });
+
+  for (const width of [360, 390, 430]) {
+    test(`CTA na primeira dobra ${PATH} @${width}`, async ({ browser }) => {
+      const ctx = await browser.newContext({ ...devices["Pixel 5"], viewport: { width, height: 780 } });
+      const page = await ctx.newPage();
+      await page.goto(PATH);
+      const cta = page.locator("main a[href*='wa.me'], main button").first();
+      await expect(cta).toBeVisible();
+      const box = await cta.boundingBox();
+      expect(box!.y).toBeLessThan(750);
+      await ctx.close();
+    });
+  }
+});
