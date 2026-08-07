@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";
+import ServiceStandardBlocks from "./ServiceStandardBlocks";
 import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
