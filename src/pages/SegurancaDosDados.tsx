@@ -1,6 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ShieldCheck, HardDrive, RefreshCcw, LifeBuoy, Bug, Home, Building2 } from "lucide-react";
+import {
+  ShieldCheck, HardDrive, RefreshCcw, LifeBuoy, Bug, Home, Building2,
+  UserCog, Wrench, Server, KeyRound, MonitorSmartphone,
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -10,6 +13,8 @@ import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndica
 import BusinessContinuityPillars from "@/components/enterprise/BusinessContinuityPillars";
 import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+import ResponsibilityMatrix from "@/components/enterprise/ResponsibilityMatrix";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -23,13 +28,70 @@ const ESCOPO = [
 ];
 
 const TOC = [
+  { id: "responsabilidades", label: "Responsabilidades" },
   { id: "riscos", label: "Como os dados se perdem" },
   { id: "camadas", label: "As quatro camadas" },
+  { id: "credenciais", label: "Credenciais" },
   { id: "sincronizacao", label: "Sincronizar não é copiar" },
+  { id: "acesso-remoto", label: "Acesso remoto" },
   { id: "contextos", label: "Em casa e na empresa" },
   { id: "checklist", label: "Checklist de verificação" },
   { id: "limites", label: "Limites e responsabilidades" },
   { id: "faq", label: "Perguntas frequentes" },
+];
+
+/** Matriz tripartida: nenhuma coluna assume o papel da outra. */
+const RESPONSABILIDADES = [
+  {
+    icon: UserCog,
+    party: "Cliente",
+    scope: "Decide o que é crítico e mantém o acesso de recuperação sob seu controle.",
+    items: [
+      "Indicar quem responde pelo equipamento e pelos dados",
+      "Informar restrições de acesso e horários",
+      "Manter os acessos de recuperação das contas",
+      "Preservar códigos e senhas fora do equipamento",
+      "Comunicar quais arquivos não podem ser perdidos",
+      "Manter a rotina de cópia em funcionamento",
+    ],
+  },
+  {
+    icon: Wrench,
+    party: "Técnico",
+    scope: "Executa o que foi autorizado, com o menor acesso necessário e registro do que foi feito.",
+    items: [
+      "Solicitar apenas o acesso necessário ao procedimento",
+      "Explicar o que será feito antes de executar",
+      "Não armazenar credencial sem necessidade",
+      "Encerrar as sessões ao final do atendimento",
+      "Respeitar o escopo autorizado",
+      "Registrar limitações e o que não foi possível verificar",
+    ],
+  },
+  {
+    icon: Server,
+    party: "Fornecedor do sistema",
+    scope: "Responde pelo produto que vende — nada disso está sob controle do atendimento técnico local.",
+    items: [
+      "Licença e renovação",
+      "Conta, usuários e autenticação",
+      "Servidor e infraestrutura do serviço",
+      "Correção de falha interna do software",
+      "Disponibilidade da plataforma",
+      "Recuperação de dados guardados na própria plataforma",
+    ],
+  },
+];
+
+/** Alta visibilidade: nunca por mensagem, em nenhuma hipótese. */
+const NUNCA_ENVIAR = [
+  "Senha de banco ou de aplicativo financeiro",
+  "Código de verificação em duas etapas",
+  "Token de acesso ou chave de API",
+  "Chave privada de assinatura ou certificado",
+  "Credencial de carteira digital e frase de recuperação",
+  "Código de recuperação de conta",
+  "Arquivo confidencial sem necessidade e sem autorização",
 ];
 
 const RISCOS = [
