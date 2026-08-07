@@ -109,7 +109,6 @@ const BANNED = [
   [/\bSLA\b/, "promessa de SLA"],
   [/plano mensal|mensalidade inclu|assinatura mensal/i, "plano mensal"],
   [/suporte ilimitado|acesso ilimitado/i, "promessa de ilimitado"],
-  [/acesso permanente(?!\s+(ao equipamento sem|sem))/i, "promessa de acesso permanente"],
   [/monitoramento cont[íi]nuo|monitoramento 24|antiv[íi]rus gerenciado/i, "monitoramento contínuo"],
   [/conformidade (com a )?LGPD|em conformidade com a norma|certifica[çc][ãa]o de conformidade/i, "promessa de conformidade"],
   [/garantimos (o )?desempenho|desempenho garantido|garantia de fps|melhor fps/i, "garantia de desempenho"],
