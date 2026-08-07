@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
 import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
 import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
 import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
@@ -15,6 +16,9 @@ import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
 const TOC = [
   { id: "servicos-backup", label: "Serviços de backup" },
   { id: "beneficios-backup", label: "Por que fazer backup" },
+  { id: "conceitos-backup", label: "Sincronização, backup e recuperação" },
+  { id: "restauracao-backup", label: "Teste de restauração" },
+  { id: "responsabilidades-backup", label: "Responsabilidades" },
   { id: "empresas-backup", label: "Backup em empresas" },
   { id: "terceiros-backup", label: "Nuvem e sistemas de terceiros" },
   { id: "faq-backup", label: "Perguntas frequentes" },
@@ -37,10 +41,10 @@ const BackupDados = () => {
   ];
 
   const benefits = [
-    { icon: Shield, title: "Proteção Total", description: "Seus arquivos seguros contra perdas" },
-    { icon: Clock, title: "Backup Automático", description: "Configuração de rotinas automáticas" },
-    { icon: Award, title: "Criptografia", description: "Dados protegidos com segurança" },
-    { icon: Users, title: "Suporte Dedicado", description: "Acompanhamento especializado" },
+    { icon: Shield, title: "Redução de risco", description: "Cópia separada dos arquivos que a perda afetaria mais" },
+    { icon: Clock, title: "Rotina definida", description: "Frequência combinada conforme o volume e o uso" },
+    { icon: Award, title: "Retenção e versões", description: "Quantas cópias manter e por quanto tempo" },
+    { icon: Users, title: "Responsável claro", description: "Quem confere a cópia e quem autoriza mudanças" },
   ];
 
   const faq = [
