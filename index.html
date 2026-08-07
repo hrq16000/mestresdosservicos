@@ -162,6 +162,49 @@
       "vatID": "41.723.708/0001-58"
     }
     </script>
+
+    <!-- Organization (entidade da marca) — complementa o LocalBusiness, sem alterar WebPage/FAQPage/BreadcrumbList das rotas -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://www.mestredosservicos.com.br/#organization",
+      "name": "Mestre dos Serviços",
+      "legalName": "Mestre dos Serviços",
+      "url": "https://www.mestredosservicos.com.br",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.mestredosservicos.com.br/logo.jpg"
+      },
+      "image": "https://www.mestredosservicos.com.br/og-image.jpg",
+      "vatID": "41.723.708/0001-58",
+      "taxID": "41.723.708/0001-58",
+      "telephone": "+55-41-99745-2053",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Curitiba",
+        "addressRegion": "PR",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Curitiba" },
+        { "@type": "City", "name": "São José dos Pinhais" },
+        { "@type": "City", "name": "Pinhais" },
+        { "@type": "City", "name": "Colombo" },
+        { "@type": "City", "name": "Araucária" },
+        { "@type": "City", "name": "Campo Largo" }
+      ],
+      "contactPoint": [{
+        "@type": "ContactPoint",
+        "telephone": "+55-41-99745-2053",
+        "contactType": "customer service",
+        "areaServed": "BR",
+        "availableLanguage": ["Portuguese"]
+      }],
+      "sameAs": ["https://wa.me/5541997452053"],
+      "subOrganization": { "@id": "https://www.mestredosservicos.com.br/#localbusiness" }
+    }
+    </script>
     <meta property="og:title" content="Mestre dos Serviços Curitiba | Reparos a partir de R$ 99,99">
   <meta name="twitter:title" content="Mestre dos Serviços Curitiba | Reparos a partir de R$ 99,99">
   <meta property="og:description" content="Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região. A partir de R$ 99,99. WhatsApp (41) 99745-2053.">

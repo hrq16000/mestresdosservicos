@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PcBuildWizard from "@/components/PcBuildWizard";
+import EnterpriseHero from "@/components/enterprise/EnterpriseHero";
+import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndicators";
+import PageTableOfContents from "@/components/PageTableOfContents";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/servicos/montagem-de-pc`;
@@ -144,6 +147,34 @@ const breadcrumb = {
   ],
 };
 
+/** Indicadores de escopo de execução — não descrevem plano, recorrência ou suporte contínuo. */
+const indicadoresEscopo = [
+  { icon: ClipboardCheck, label: "Escopo fechado por montagem" },
+  { icon: PackageCheck, label: "Peças do cliente aceitas" },
+  { icon: ShieldCheck, label: "Testes conferidos antes da entrega" },
+  { icon: Clock, label: "Serviço por execução, sem mensalidade" },
+];
+
+const TOC = [
+  { id: "escopo", label: "O que está incluso" },
+  { id: "valores", label: "Valores e tempo estimado" },
+  { id: "politica-pecas", label: "Peças fornecidas por você" },
+  { id: "garantia", label: "Garantia delimitada" },
+  { id: "checklist", label: "Checklist antes da entrega" },
+  { id: "faq", label: "Perguntas frequentes" },
+];
+
+const webPage = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: `Montagem de computador e PC Gamer em ${CITY}`,
+  description:
+    "Montagem de desktop e PC Gamer com avaliação de compatibilidade, configuração de BIOS/UEFI, drivers oficiais e testes de memória, temperatura e estabilidade antes da entrega.",
+  url: URL,
+  inLanguage: "pt-BR",
+  isPartOf: { "@type": "WebSite", name: "Mestre dos Serviços", url: SITE },
+};
+
 const MontagemDePc = () => (
   <>
     <Helmet>
@@ -156,29 +187,41 @@ const MontagemDePc = () => (
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+      <script type="application/ld+json">{JSON.stringify(webPage)}</script>
     </Helmet>
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <section className="bg-hero py-14 md:py-24">
-          <div className="container max-w-3xl mx-auto text-center">
-            <div className="w-20 h-20 mx-auto mb-6 bg-secondary/20 rounded-2xl flex items-center justify-center">
-              <Cpu className="h-10 w-10 text-secondary" />
-            </div>
-            <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">
-              Montagem de computador e PC Gamer em Curitiba
-            </h1>
-            <p className="text-lg md:text-xl text-secondary font-semibold mb-4">
-              Montagem, configuração e testes documentados antes da entrega
-            </p>
-            <p className="text-primary-foreground/80 text-base md:text-lg mb-8">
-              Trabalhamos com as peças que você escolher, conferimos a compatibilidade antes de montar e só entregamos
-              depois de validar memória, temperatura e estabilidade. Sem promessa de desempenho: o que combinamos é o
-              procedimento, não o número no benchmark.
-            </p>
-            <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
-          </div>
-        </section>
+        <EnterpriseHero
+          icon={Cpu}
+          eyebrow="Serviço por execução · Curitiba e região"
+          title="Montagem de computador e PC Gamer em Curitiba"
+          ctaService="Montagem de PC"
+          ctaLabel="Enviar a lista de peças"
+          breadcrumbs={[
+            { label: "Início", to: "/" },
+            { label: "Serviços", to: "/servicos" },
+            { label: "Informática em Curitiba", to: "/informatica-curitiba" },
+            { label: "Montagem de PC" },
+          ]}
+          summary={
+            <>
+              <p className="text-secondary font-semibold">
+                Montagem, configuração e testes documentados antes da entrega.
+              </p>
+              <p>
+                Trabalhamos com as peças que você escolher, conferimos a compatibilidade antes de montar e só entregamos
+                depois de validar memória, temperatura e estabilidade. Sem promessa de desempenho: o que combinamos é o
+                procedimento, não o número no benchmark.
+              </p>
+            </>
+          }
+          footer={<BusinessScopeIndicators indicators={indicadoresEscopo} tone="onDark" />}
+        />
+
+        <div className="container max-w-4xl pt-8">
+          <PageTableOfContents items={TOC} />
+        </div>
 
         <section className="py-10 border-b bg-muted/30">
           <div className="container max-w-3xl mx-auto text-center">
@@ -216,7 +259,7 @@ const MontagemDePc = () => (
         <section className="py-14 bg-background">
           <div className="container max-w-4xl grid md:grid-cols-2 gap-6">
             <div className="rounded-xl border bg-card p-6">
-              <h2 className="font-display text-xl font-bold mb-4">O que está incluso no serviço</h2>
+              <h2 id="escopo" className="font-display text-xl font-bold mb-4 scroll-mt-24">O que está incluso no serviço</h2>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 {escopo.map((i) => (
                   <li key={i} className="flex gap-2"><span className="text-secondary">•</span><span>{i}</span></li>
@@ -239,7 +282,7 @@ const MontagemDePc = () => (
 
         <section className="py-14 bg-muted/40">
           <div className="container max-w-4xl">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Valores e tempo estimado</h2>
+            <h2 id="valores" className="font-display text-2xl md:text-3xl font-bold text-center mb-8 scroll-mt-24">Valores e tempo estimado</h2>
             <div className="rounded-xl border bg-card overflow-x-auto">
               <table className="w-full text-left">
                 <thead className="bg-muted/50">
@@ -272,7 +315,7 @@ const MontagemDePc = () => (
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-3">
               <PackageCheck className="h-6 w-6 text-secondary" />
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-center">Política para peças fornecidas pelo cliente</h2>
+              <h2 id="politica-pecas" className="font-display text-2xl md:text-3xl font-bold text-center scroll-mt-24">Política para peças fornecidas pelo cliente</h2>
             </div>
             <p className="text-muted-foreground text-center max-w-2xl mx-auto mb-8">
               Você pode fornecer todas as peças. As regras abaixo valem para qualquer componente que não tenha sido
@@ -300,7 +343,7 @@ const MontagemDePc = () => (
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-6">
               <ShieldCheck className="h-6 w-6 text-secondary" />
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-center">Garantia delimitada</h2>
+              <h2 id="garantia" className="font-display text-2xl md:text-3xl font-bold text-center scroll-mt-24">Garantia delimitada</h2>
             </div>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="rounded-xl border bg-card p-5">
@@ -337,7 +380,7 @@ const MontagemDePc = () => (
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-6">
               <ClipboardCheck className="h-6 w-6 text-secondary" />
-              <h2 className="font-display text-2xl md:text-3xl font-bold text-center">Checklist final antes da entrega</h2>
+              <h2 id="checklist" className="font-display text-2xl md:text-3xl font-bold text-center scroll-mt-24">Checklist final antes da entrega</h2>
             </div>
             <ol className="space-y-3">
               {checklistEntrega.map((c, i) => (
@@ -360,7 +403,7 @@ const MontagemDePc = () => (
 
         <section className="py-14 bg-muted/40">
           <div className="container max-w-3xl">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Perguntas frequentes</h2>
+            <h2 id="faq" className="font-display text-2xl md:text-3xl font-bold text-center mb-8 scroll-mt-24">Perguntas frequentes</h2>
             <div className="space-y-4">
               {faqs.map((f) => (
                 <details key={f.q} className="bg-card rounded-xl border p-5">
