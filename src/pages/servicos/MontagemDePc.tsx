@@ -1,6 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Cpu, Clock, ShieldCheck, ClipboardCheck, PackageCheck, AlertTriangle } from "lucide-react";
+import {
+  Cpu, Clock, ShieldCheck, ClipboardCheck, PackageCheck, AlertTriangle,
+  Gamepad2, Briefcase, Building2, MonitorCog,
+} from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -9,6 +12,7 @@ import PcBuildWizard from "@/components/PcBuildWizard";
 import EnterpriseHero from "@/components/enterprise/EnterpriseHero";
 import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndicators";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/servicos/montagem-de-pc`;
@@ -157,11 +161,54 @@ const indicadoresEscopo = [
 
 const TOC = [
   { id: "escopo", label: "O que está incluso" },
+  { id: "contextos", label: "Para quem é indicado" },
+  { id: "compatibilidade", label: "Compatibilidade" },
+  { id: "bios", label: "BIOS e drivers" },
   { id: "valores", label: "Valores e tempo estimado" },
   { id: "politica-pecas", label: "Peças fornecidas por você" },
   { id: "garantia", label: "Garantia delimitada" },
   { id: "checklist", label: "Checklist antes da entrega" },
   { id: "faq", label: "Perguntas frequentes" },
+];
+
+/** Contextos de uso — orientam a conversa, não criam página nem configuração fechada. */
+const contextosUso = [
+  {
+    icon: MonitorCog,
+    t: "Uso geral",
+    d: "Estudo, navegação, trabalho de escritório e multitarefa do dia a dia.",
+    itens: ["Prioridade em armazenamento rápido e memória suficiente", "Refrigeração simples costuma bastar", "Gabinete compacto é viável"],
+  },
+  {
+    icon: Gamepad2,
+    t: "PC Gamer",
+    d: "Jogos, com peso maior na placa de vídeo e na dissipação de calor.",
+    itens: ["Placa de vídeo e fonte dimensionadas juntas", "Refrigeração conforme o consumo do conjunto", "Espaço para expansão futura no gabinete"],
+  },
+  {
+    icon: Briefcase,
+    t: "Workstation",
+    d: "Arquivos grandes, programas exigentes e várias aplicações abertas.",
+    itens: ["Memória conforme o tamanho dos projetos", "Armazenamento separado para sistema, projetos e cópias", "GPU somente quando a aplicação usa aceleração compatível"],
+  },
+  {
+    icon: Building2,
+    t: "Empresa",
+    d: "Estação de trabalho padronizada, com manutenção e cópia previstas desde a montagem.",
+    itens: ["Configuração repetível entre estações", "Suporte a múltiplos monitores", "Rotina de manutenção e backup definida"],
+  },
+];
+
+/** Pontos verificados antes de montar. Resumo, não manual técnico. */
+const compatibilidade = [
+  ["Socket e chipset", "A placa-mãe precisa aceitar o processador escolhido, inclusive a geração."],
+  ["Memória", "Tipo, velocidade e quantidade de módulos suportados pela placa e pelo processador."],
+  ["Fonte", "Potência e conectores compatíveis com o consumo real do conjunto."],
+  ["Conectores", "Vídeo, armazenamento, painel frontal e alimentação da placa de vídeo."],
+  ["Dimensões e gabinete", "Altura do cooler, comprimento da placa de vídeo e espaço para os cabos."],
+  ["Refrigeração", "Compatível com o socket e com a carga térmica prevista."],
+  ["Armazenamento", "Interface, formato e quantidade de portas disponíveis."],
+  ["Firmware", "Versão de BIOS que reconhece o processador e a memória escolhidos."],
 ];
 
 const webPage = {
