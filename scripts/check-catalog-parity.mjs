@@ -32,7 +32,8 @@ while ((m = ITEM_RE.exec(raw))) {
     continue;
   }
   const num = Number(price.replace(/[^\d,]/g, "").replace(/\./g, "").replace(",", "."));
-  if (num < MIN) errors.push(`${key}: R$ ${num.toFixed(2)} abaixo da taxa mínima oficial de R$ 99,99`);
+  const isUnit = /\/(m²|m|h)$/.test(price);
+  if (!isUnit && num < MIN) errors.push(`${key}: R$ ${num.toFixed(2)} abaixo da taxa mínima oficial de R$ 99,99`);
   if (!duration) errors.push(`${key}: duração ausente (tempo estimado é campo obrigatório)`);
 }
 
