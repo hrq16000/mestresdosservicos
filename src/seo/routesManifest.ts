@@ -1304,6 +1304,53 @@ PRERENDER_ROUTES.push(
   },
 );
 
+// ---- Conserto de monitor (rota dedicada com FAQPage) ----
+PRERENDER_ROUTES.push({
+  path: "/servicos/conserto-monitor",
+  title: "Conserto de Monitor em Curitiba | Diagnóstico R$ 99,99",
+  description:
+    "Conserto de monitor em Curitiba e região: não liga, sem imagem, piscando ou com manchas. Diagnóstico a partir de R$ 99,99, abatido no reparo aprovado.",
+  keywords:
+    "conserto de monitor curitiba, monitor não liga, monitor sem imagem, assistência monitor curitiba",
+  ogType: "website",
+  schemas: [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Conserto de monitor",
+      serviceType: "Conserto e manutenção de monitores",
+      url: `${SITE}/servicos/conserto-monitor`,
+      areaServed: "Curitiba e Região Metropolitana",
+      provider: { "@id": `${SITE}/#organization` },
+      offers: {
+        "@type": "Offer",
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          price: "99.99",
+          priceCurrency: "BRL",
+          valueAddedTaxIncluded: true,
+          description: "Diagnóstico técnico de até 30 minutos, abatido no reparo aprovado.",
+        },
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+        { "@type": "ListItem", position: 2, name: "Serviços", item: `${SITE}/servicos` },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: "Conserto de monitor",
+          item: `${SITE}/servicos/conserto-monitor`,
+        },
+      ],
+    },
+    localBusiness,
+  ],
+});
+
 // Pós-processamento final: aplica auto-trim em TODAS as rotas (incluindo /local/*)
 for (const r of PRERENDER_ROUTES) {
   if (r.title && r.title.length > 70) r.title = smartTrim(r.title, 70);
