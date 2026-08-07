@@ -202,19 +202,6 @@ const ConstructionPageTemplate = ({
       ? [{ "@type": "Place", name: `${bairro}, ${cidade}` }]
       : ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
     offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL" },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue,
-      reviewCount: ratingCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
-    review: reviews.map((r) => ({
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
-      author: { "@type": "Person", name: r.author },
-      reviewBody: r.text,
-    })),
   };
 
   const faqSchema = {
@@ -264,6 +251,13 @@ const ConstructionPageTemplate = ({
       bestRating: 5,
       worstRating: 1,
     },
+    // Reviews vivem no LocalBusiness (tipo suportado para review snippets).
+    review: reviews.map((r) => ({
+      "@type": "Review",
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+      author: { "@type": "Person", name: r.author },
+      reviewBody: r.text,
+    })),
   };
 
   // Build optimized srcset variants for Unsplash URLs (strips query, regenerates widths)

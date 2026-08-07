@@ -140,7 +140,20 @@ const ServicePageTemplate = ({
         "addressLocality": "Curitiba",
         "addressRegion": "PR",
         "addressCountry": "BR"
-      }
+      },
+      // Review snippets só são válidos em tipos suportados (LocalBusiness),
+      // nunca no nó Service — daí o rating viver no provider.
+      ...(aggregateRating
+        ? {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: aggregateRating.ratingValue.toFixed(1),
+              reviewCount: aggregateRating.reviewCount,
+              bestRating: "5",
+              worstRating: "1",
+            },
+          }
+        : {}),
     },
     "areaServed": [
       { "@type": "City", "name": "Curitiba" },
@@ -173,17 +186,6 @@ const ServicePageTemplate = ({
         "position": index + 1
       }))
     },
-    ...(aggregateRating
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: aggregateRating.ratingValue.toFixed(1),
-            reviewCount: aggregateRating.reviewCount,
-            bestRating: "5",
-            worstRating: "1",
-          },
-        }
-      : {}),
   } : null;
 
   const breadcrumbSchema = schemaData ? {

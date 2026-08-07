@@ -15,6 +15,17 @@ import { toast } from "sonner";
 
 type Check = { target: string; ok: boolean; status: number; detail: string; critical: boolean };
 
+type HistoryRun = {
+  id: string;
+  created_at: string;
+  status: "healthy" | "degraded" | "unhealthy";
+  sitemap_urls: number;
+  failed_critical: number;
+  failed_minor: number;
+  checks: Check[];
+  source: string;
+};
+
 type StatusResponse = {
   status: "healthy" | "degraded" | "unhealthy";
   checkedAt: string;
@@ -34,6 +45,16 @@ const STATUS_UI = {
 const SitemapStatusPanel = () => {
   const [data, setData] = useState<StatusResponse | null>(null);
   const [loading, setLoading] = useState(false);
+  const [history, setHistory] = useState<HistoryRun[]>([]);
+
+  const loadHistory = useCallback(async () => {
+    const { data: rows, error } = await supabase
+      .from("seo_health_runs")
+      .select("id, created_at, status, sitemap_urls, failed_critical, failed_minor, checks, source")
+      .order("created_at", { ascending: false })
+      .limit(20);
+    if (!error && rows) setHistory(rows as unknown as HistoryRun[]);
+  }, []);
 
   const run = useCallback(async (silent: boolean) => {
     setLoading(true);
@@ -44,14 +65,18 @@ const SitemapStatusPanel = () => {
       if (error) throw error;
       setData(res as StatusResponse);
       if (!silent) toast.success("Verificação concluída");
+      void loadHistory();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Falha ao verificar status");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [loadHistory]);
 
-  useEffect(() => { void run(true); }, [run]);
+  useEffect(() => {
+    void run(true);
+    void loadHistory();
+  }, [run, loadHistory]);
 
   const ui = data ? STATUS_UI[data.status] : null;
   const StatusIcon = ui?.icon ?? Loader2;
@@ -150,6 +175,54 @@ const SitemapStatusPanel = () => {
             </CardContent>
           </Card>
         )}
+
+        <Card className="mt-6">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-lg">Histórico de execuções</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {history.length === 0 ? (
+              <p className="text-sm text-muted-foreground">
+                Nenhuma execução registrada ainda. As verificações automáticas rodam a cada hora.
+              </p>
+            ) : (
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Quando</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead>Origem</TableHead>
+                    <TableHead>URLs</TableHead>
+                    <TableHead>Falhas</TableHead>
+                    <TableHead>Detalhe</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {history.map((h) => (
+                    <TableRow key={h.id}>
+                      <TableCell className="whitespace-nowrap text-xs">
+                        {new Date(h.created_at).toLocaleString("pt-BR")}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="outline" className={STATUS_UI[h.status]?.cls}>
+                          {STATUS_UI[h.status]?.label ?? h.status}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-xs">{h.source === "auto" ? "automática" : "manual"}</TableCell>
+                      <TableCell className="text-xs">{h.sitemap_urls}</TableCell>
+                      <TableCell className="text-xs">
+                        {h.failed_critical} crít. · {h.failed_minor} sec.
+                      </TableCell>
+                      <TableCell className="text-xs text-muted-foreground max-w-[22rem] truncate">
+                        {(h.checks ?? []).map((c) => `${c.target} (${c.detail})`).join(" · ") || "sem falhas"}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            )}
+          </CardContent>
+        </Card>
 
         <p className="text-xs text-muted-foreground mt-6">
           Configuração de canais: adicione os segredos <code>SLACK_ALERT_WEBHOOK_URL</code>,{" "}

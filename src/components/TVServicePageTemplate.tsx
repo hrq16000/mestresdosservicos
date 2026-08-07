@@ -67,6 +67,15 @@ function buildSchemas(props: TVServicePageProps) {
       addressRegion: "PR",
       addressCountry: "BR",
     },
+    // Review snippets só valem em tipos suportados como LocalBusiness.
+    ...(props.aggregate && {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: props.aggregate.rating,
+        reviewCount: props.aggregate.count,
+        bestRating: "5",
+      },
+    }),
   };
   const service = {
     "@context": "https://schema.org",
@@ -90,14 +99,6 @@ function buildSchemas(props: TVServicePageProps) {
         description: "A partir de R$ 99,99 (diagnóstico em domicílio)",
       },
     },
-    ...(props.aggregate && {
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: props.aggregate.rating,
-        reviewCount: props.aggregate.count,
-        bestRating: "5",
-      },
-    }),
   };
   const faq = {
     "@context": "https://schema.org",
