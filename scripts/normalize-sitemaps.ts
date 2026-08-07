@@ -24,7 +24,6 @@ const dynamicRoutes = routes
 const isValidPath = (p: string) => staticRoutes.has(p) || dynamicRoutes.some((re) => re.test(p));
 
 const PRIORITY = [
-  "sitemap-auto.xml",
   "sitemap-blog.xml",
   "sitemap-services.xml",
   "sitemap-locations.xml",
@@ -40,6 +39,8 @@ const PRIORITY = [
   "sitemap-facilities.xml",
   "sitemap-premium.xml",
   "sitemap-capitais.xml",
+  // catch-all por último: só fica com o que nenhum sitemap temático cobre
+  "sitemap-auto.xml",
 ];
 
 const onDisk = fs
