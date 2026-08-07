@@ -139,6 +139,8 @@ const BackupDados = lazy(() => import("./pages/servicos/BackupDados"));
 const ManutencaoPreventivaEmpresas = lazy(() => import("./pages/servicos/ManutencaoPreventivaEmpresas"));
 const RecuperacaoDados = lazy(() => import("./pages/servicos/RecuperacaoDados"));
 const LimpezaVirus = lazy(() => import("./pages/servicos/LimpezaVirus"));
+const AtendimentoRemoto = lazy(() => import("./pages/AtendimentoRemoto"));
+const SegurancaDosDados = lazy(() => import("./pages/SegurancaDosDados"));
 const UpgradeHardware = lazy(() => import("./pages/servicos/UpgradeHardware"));
 const MontagemDePc = lazy(() => import("./pages/servicos/MontagemDePc"));
 const MontagemMoveis = lazy(() => import("./pages/servicos/MontagemMoveis"));
@@ -473,6 +475,8 @@ const App = () => (
             <Route path="/servicos/manutencao-preventiva-empresas" element={<ManutencaoPreventivaEmpresas />} />
             <Route path="/recuperacao-dados" element={<RecuperacaoDados />} />
             <Route path="/limpeza-virus" element={<LimpezaVirus />} />
+            <Route path="/atendimento-remoto" element={<AtendimentoRemoto />} />
+            <Route path="/seguranca-dos-dados" element={<SegurancaDosDados />} />
             <Route path="/upgrade-hardware" element={<UpgradeHardware />} />
             <Route path="/montagem-moveis" element={<MontagemMoveis />} />
             
