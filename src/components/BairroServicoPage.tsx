@@ -185,7 +185,15 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
       a: `Na mesma rota do ${data.bairro} (${regiaoLabel}) atendemos também ${vizinhosNomes}. Como os deslocamentos são curtos dentro da região, o encaixe no mesmo dia costuma ser mais fácil.`,
     });
   }
-  const faqAll = [...c.faq, ...faqLocal];
+  const faqBase = [...c.faq, ...faqLocal];
+  const faqAll = [
+    ...faqBase,
+    ...getLocalFaqs({
+      city: data.cidade,
+      neighborhood: data.bairro,
+      service: data.servicoLabel,
+    }).filter((g) => !faqBase.some((f) => f.q === g.q)),
+  ];
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -349,6 +357,13 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
             </div>
           </div>
         </section>
+
+        <LocalServiceGallery
+          city={data.cidade}
+          neighborhood={data.bairro}
+          count={4}
+          title={`${data.servicoLabel} em ${data.bairro}: fotos de atendimentos`}
+        />
 
         <section id="faq" className="py-12 bg-background scroll-mt-20">
           <div className="container max-w-3xl">
