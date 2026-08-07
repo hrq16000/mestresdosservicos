@@ -1210,6 +1210,91 @@ for (const s of TECNICOS_COMBO_SERVICOS) {
   }
 }
 
+// ---- Ondas 3S–3U: rotas empresariais / técnicas (prerender + sitemap) ----
+PRERENDER_ROUTES.push(
+  service(
+    "Montagem de PC sob medida",
+    "/servicos/montagem-de-pc",
+    "Montagem de PC em Curitiba com peças do cliente ou lista aprovada: checagem de compatibilidade, cable management, BIOS, drivers e testes de estabilidade.",
+  ),
+  service(
+    "Suporte técnico de informática",
+    "/suporte-tecnico",
+    "Suporte técnico para computadores, notebooks e redes em Curitiba e região: diagnóstico, correção de falhas e atendimento presencial ou remoto.",
+  ),
+  service(
+    "Rede e Wi-Fi",
+    "/rede-wifi",
+    "Projeto e correção de rede cabeada e Wi-Fi em Curitiba e região: cobertura, roteadores, pontos de rede, VLAN simples e testes de desempenho.",
+  ),
+  service(
+    "Backup de dados",
+    "/backup-dados",
+    "Rotina de backup para computadores e servidores em Curitiba: cópia local e em nuvem, verificação periódica e testes de restauração documentados.",
+  ),
+  service(
+    "Manutenção preventiva para empresas",
+    "/servicos/manutencao-preventiva-empresas",
+    "Manutenção preventiva de parque de TI em Curitiba e RMC: limpeza, atualização, inventário de equipamentos e relatório técnico por visita.",
+  ),
+  service(
+    "Assistência técnica para empresas",
+    "/assistencia-tecnica-empresas-curitiba",
+    "Assistência técnica de TI para empresas em Curitiba: computadores, notebooks, redes e periféricos com atendimento presencial e escopo por chamado.",
+    "Curitiba",
+  ),
+  service(
+    "Atendimento técnico remoto",
+    "/atendimento-remoto",
+    "Atendimento remoto com autorização do cliente para falhas de software, configuração e suporte guiado. Quando o problema é físico, seguimos para o presencial.",
+  ),
+  {
+    path: "/servicos/montagem-de-pc/como-funciona",
+    title: "Como funciona a montagem de PC | Mestre dos Serviços",
+    description:
+      "Etapas da montagem de PC em Curitiba: conferência de peças, compatibilidade, montagem, BIOS e drivers, testes de estabilidade e entrega com garantias separadas.",
+    keywords: "como funciona montagem de pc, montar computador curitiba, teste de estabilidade pc",
+    ogType: "website",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Como funciona a montagem de PC",
+        url: `${SITE}/servicos/montagem-de-pc/como-funciona`,
+        isPartOf: { "@id": `${SITE}/#organization` },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+          { "@type": "ListItem", position: 2, name: "Montagem de PC", item: `${SITE}/servicos/montagem-de-pc` },
+          { "@type": "ListItem", position: 3, name: "Como funciona", item: `${SITE}/servicos/montagem-de-pc/como-funciona` },
+        ],
+      },
+      localBusiness,
+    ],
+  },
+  {
+    path: "/seguranca-dos-dados",
+    title: "Segurança dos dados no atendimento técnico | Mestre dos Serviços",
+    description:
+      "Página institucional: como tratamos dados durante atendimentos técnicos em Curitiba — responsabilidades do cliente, do técnico e de fornecedores, senhas e acesso remoto.",
+    keywords: "segurança dos dados atendimento técnico, acesso remoto seguro, responsabilidade dados curitiba",
+    ogType: "website",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "Segurança dos dados",
+        url: `${SITE}/seguranca-dos-dados`,
+        isPartOf: { "@id": `${SITE}/#organization` },
+      },
+      localBusiness,
+    ],
+  },
+);
+
 // Pós-processamento final: aplica auto-trim em TODAS as rotas (incluindo /local/*)
 for (const r of PRERENDER_ROUTES) {
   if (r.title && r.title.length > 70) r.title = smartTrim(r.title, 70);
