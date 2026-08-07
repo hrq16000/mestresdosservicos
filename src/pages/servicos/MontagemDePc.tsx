@@ -375,7 +375,9 @@ const MontagemDePc = () => (
                 momento mais barato para descobrir uma incompatibilidade — depois da compra, a troca passa a depender do
                 prazo da loja. Consulte também a{" "}
                 <Link to="/tabela-de-precos" className="underline text-primary">tabela de preços</Link> e o{" "}
-                <Link to="/equipamentos-atendidos" className="underline text-primary">escopo de equipamentos atendidos</Link>.
+                <Link to="/servicos/manutencao-de-computador" className="underline text-primary">
+                  escopo da manutenção de computador
+                </Link>.
               </p>
             </EditorialCallout>
           </div>
@@ -442,7 +444,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/40">
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-3">
               <PackageCheck className="h-6 w-6 text-secondary" />
@@ -460,23 +462,28 @@ const MontagemDePc = () => (
                 </div>
               ))}
             </div>
-            <p className="text-center text-sm text-muted-foreground mt-6">
-              Regras completas, prazos legais de troca e a diferença entre garantia da peça e da mão de obra na{" "}
-              <Link to="/politica-pecas-do-cliente" className="underline text-primary">
-                política de peças do cliente
-              </Link>
-              .
-            </p>
+            <EditorialCallout variant="autorizar" title="Peças fornecidas pelo cliente" className="mt-6">
+              <p>
+                Conferimos procedência, acessórios e integridade de cada item no recebimento, com registro em foto.
+                Peça usada pode ter defeito prévio não visível, e defeito de fabricação não é de nossa
+                responsabilidade — nesse caso emitimos laudo técnico para você acionar o fornecedor. A garantia da peça
+                continua sendo de quem vendeu; a nossa cobre a montagem e a configuração. Regras completas e prazos de
+                troca na{" "}
+                <Link to="/politica-pecas-do-cliente" className="underline text-primary">
+                  política de peças do cliente
+                </Link>.
+              </p>
+            </EditorialCallout>
           </div>
         </section>
 
-        <section className="py-14 bg-muted/40">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-6">
               <ShieldCheck className="h-6 w-6 text-secondary" />
               <h2 id="garantia" className="font-display text-2xl md:text-3xl font-bold text-center scroll-mt-24">Garantia delimitada</h2>
             </div>
-            <div className="grid md:grid-cols-3 gap-4">
+            <div className="grid md:grid-cols-2 gap-4">
               <div className="rounded-xl border bg-card p-5">
                 <h3 className="font-semibold mb-2">Garantia de montagem</h3>
                 <p className="text-sm text-muted-foreground">
@@ -498,6 +505,13 @@ const MontagemDePc = () => (
                   Serviços: garantia de peça e de mão de obra conosco.
                 </p>
               </div>
+              <div className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold mb-2">Garantia do fabricante</h3>
+                <p className="text-sm text-muted-foreground">
+                  Defeito de fabricação é tratado pelo fabricante ou pela loja, no prazo deles. Emitimos laudo técnico
+                  descrevendo o defeito para apoiar a solicitação.
+                </p>
+              </div>
             </div>
             <div className="mt-5 rounded-xl border border-dashed bg-card p-5 text-sm text-muted-foreground">
               <strong className="text-foreground">Exclusões:</strong> overclock de qualquer componente, uso inadequado,
@@ -507,7 +521,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/40">
           <div className="container max-w-4xl">
             <div className="flex items-center justify-center gap-2 mb-6">
               <ClipboardCheck className="h-6 w-6 text-secondary" />
@@ -532,7 +546,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/40">
+        <section className="py-14 bg-background">
           <div className="container max-w-3xl">
             <h2 id="faq" className="font-display text-2xl md:text-3xl font-bold text-center mb-8 scroll-mt-24">Perguntas frequentes</h2>
             <div className="space-y-4">
@@ -546,7 +560,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-background">
+        <section className="py-14 bg-muted/40">
           <div className="container max-w-4xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">Workstation e estações de trabalho pesadas</h2>
             <p className="text-muted-foreground mb-6">
@@ -628,7 +642,7 @@ const MontagemDePc = () => (
           </div>
         </section>
 
-        <section className="py-14 bg-muted/30">
+        <section className="py-14 bg-background">
           <div className="container max-w-4xl">
             <h2 className="font-display text-xl md:text-2xl font-bold mb-2">Serviços relacionados</h2>
             <p className="text-sm text-muted-foreground mb-5">
