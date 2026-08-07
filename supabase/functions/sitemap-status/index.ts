@@ -216,6 +216,28 @@ async function notifyEmailWhatsApp(status: string, message: string) {
   }
 }
 
+/** Grava a execução no histórico (tabela seo_health_runs). */
+async function persistRun(row: Record<string, unknown>) {
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!url || !key) return "history: credenciais ausentes";
+  try {
+    const res = await fetch(`${url}/rest/v1/seo_health_runs`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: key,
+        Authorization: `Bearer ${key}`,
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(row),
+    });
+    return `history: ${res.status}`;
+  } catch (e) {
+    return `history: ${e instanceof Error ? e.message : String(e)}`;
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -251,6 +273,19 @@ Deno.serve(async (req) => {
       );
       alerts.push(await notifyEmailWhatsApp(status, summary));
     }
+
+    alerts.push(
+      await persistRun({
+        status,
+        site: SITE,
+        sitemap_urls: sitemapUrls,
+        failed_critical: failedCritical.length,
+        failed_minor: failedMinor.length,
+        checks: checks.filter((c) => !c.ok),
+        alerts,
+        source: silent ? "auto" : "manual",
+      }),
+    );
 
     return new Response(
       JSON.stringify({
