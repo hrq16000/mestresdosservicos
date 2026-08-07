@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { MonitorSmartphone, ShieldCheck, PlugZap, ListChecks, KeyRound, Wifi } from "lucide-react";
+import { MonitorSmartphone, ShieldCheck, PlugZap, ListChecks, KeyRound, Wifi, Power, UserCheck, SearchCheck } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -11,6 +11,8 @@ import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
 import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
 import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import EditorialCallout from "@/components/EditorialCallout";
+import EligibilityIndicators from "@/components/enterprise/EligibilityIndicators";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 
 const SITE = "https://www.mestredosservicos.com.br";
@@ -24,13 +26,43 @@ const ESCOPO = [
 ];
 
 const TOC = [
+  { id: "elegibilidade", label: "Requisitos" },
   { id: "quando-funciona", label: "Quando o remoto resolve" },
   { id: "quando-nao-funciona", label: "Quando não resolve" },
   { id: "como-e-a-sessao", label: "Como é a sessão" },
   { id: "seguranca", label: "Segurança do acesso" },
   { id: "contextos", label: "Em casa e na empresa" },
   { id: "terceiros", label: "Sistemas de terceiros" },
+  { id: "valores", label: "Valores e autorização" },
   { id: "faq", label: "Perguntas frequentes" },
+];
+
+/** Condições que precisam existir para a modalidade ser aplicável. */
+const ELEGIBILIDADE = [
+  {
+    icon: Power,
+    title: "O computador inicia",
+    description:
+      "O equipamento precisa ligar e permitir acesso ao sistema. Máquina que não dá imagem ou não chega à área de trabalho não abre sessão.",
+  },
+  {
+    icon: Wifi,
+    title: "Há conexão com a internet",
+    description:
+      "A sessão depende da rede do próprio equipamento. A estabilidade da conexão influencia diretamente o que dá para executar.",
+  },
+  {
+    icon: UserCheck,
+    title: "O usuário pode autorizar",
+    description:
+      "A pessoa responsável precisa acompanhar ou autorizar o acesso. Sem alguém presente para iniciar, a sessão não começa.",
+  },
+  {
+    icon: SearchCheck,
+    title: "O problema é compatível",
+    description:
+      "Falha física, energia, tela sem imagem e equipamento que não liga podem exigir atendimento presencial ou bancada.",
+  },
 ];
 
 const RESOLVE = [
