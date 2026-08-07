@@ -60,9 +60,9 @@ const EnterpriseHero = ({
   aside,
   className,
 }: Props) => (
-  <section className={cn("bg-hero py-12 md:py-20", className)}>
+  <section className={cn("bg-hero py-8 md:py-20", className)}>
     <div className="container">
-      <nav aria-label="Trilha de navegação" className="text-xs text-primary-foreground/70 mb-4">
+      <nav aria-label="Trilha de navegação" className="text-xs text-primary-foreground/70 mb-3 md:mb-4">
         {breadcrumbs.map((crumb, i) => (
           <span key={crumb.label}>
             {i > 0 && <span aria-hidden> › </span>}
@@ -78,12 +78,12 @@ const EnterpriseHero = ({
       </nav>
 
       <div className="max-w-3xl">
-        <div className="w-14 h-14 mb-5 bg-secondary/20 rounded-2xl flex items-center justify-center">
-          <Icon className="h-7 w-7 text-secondary" aria-hidden />
+        <div className="w-11 h-11 md:w-14 md:h-14 mb-3 md:mb-5 bg-secondary/20 rounded-2xl flex items-center justify-center">
+          <Icon className="h-6 w-6 md:h-7 md:w-7 text-secondary" aria-hidden />
         </div>
         <p className="text-secondary text-xs font-semibold uppercase tracking-wide mb-2">{eyebrow}</p>
-        <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">{title}</h1>
-        <div className="text-primary-foreground/80 text-base md:text-lg mb-6 space-y-3">{summary}</div>
+        <h1 className="font-display text-[1.75rem] leading-tight md:text-5xl font-bold text-primary-foreground mb-3 md:mb-4">{title}</h1>
+        <div className="text-primary-foreground/80 text-[15px] md:text-lg mb-5 md:mb-6 space-y-2 md:space-y-3">{summary}</div>
 
         {showActions && (
           <div className="flex flex-col sm:flex-row sm:items-start gap-3">
