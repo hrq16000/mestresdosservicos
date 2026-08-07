@@ -35,8 +35,14 @@ const EquipmentPageTemplate = ({
   equipmentType,
   extraContent,
 }: EquipmentPageTemplateProps) => {
+  const faqCity = city || "Curitiba e Região";
+  const faqs = getLocalFaqs({ city: faqCity, service: equipment });
+
   return (
     <div className="min-h-screen flex flex-col">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(buildLocalFaqSchema(faqs))}</script>
+      </Helmet>
       <Header />
       <main id="main-content" className="flex-1">
         {/* Hero */}
@@ -162,6 +168,24 @@ const EquipmentPageTemplate = ({
           </div>
         </section>
         <LocalServiceGallery city={city || "Curitiba e Região"} count={6} />
+        <section id="faq" className="py-16 bg-background scroll-mt-20" aria-labelledby="faq-heading">
+          <div className="container max-w-3xl">
+            <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+              Perguntas frequentes — {equipment} em {faqCity}
+            </h2>
+            <div className="space-y-3">
+              {faqs.map((f) => (
+                <details key={f.q} className="group rounded-xl border border-border/60 bg-card p-4">
+                  <summary className="cursor-pointer font-semibold text-foreground flex justify-between items-center">
+                    {f.q}
+                    <span className="text-primary transition-transform group-open:rotate-180">⌄</span>
+                  </summary>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
       <WhatsAppFloat />
