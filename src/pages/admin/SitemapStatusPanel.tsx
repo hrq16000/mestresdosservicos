@@ -176,9 +176,6 @@ const SitemapStatusPanel = () => {
           </Card>
         )}
 
-        <p className="text-xs text-muted-foreground mt-6">
-          <span className="sr-only">Rodapé do painel</span>
-        </p>
         <Card className="mt-6">
           <CardHeader className="pb-3">
             <CardTitle className="text-lg">Histórico de execuções</CardTitle>
