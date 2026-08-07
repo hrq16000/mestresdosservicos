@@ -88,7 +88,7 @@ export const persistFunnelEvent = (input: FunnelEventInput): void => {
           city: input.city ?? null,
           neighborhood: input.neighborhood ?? null,
           session_id: sessionId(),
-          metadata: input.metadata ?? {},
+          metadata: JSON.parse(JSON.stringify(input.metadata ?? {})),
         },
       ])
       .then(undefined, () => {});
