@@ -16,6 +16,7 @@ import BusinessTrustStrip from "@/components/enterprise/BusinessTrustStrip";
 
 const TOC = [
   { id: "servicos-rede", label: "Nossos serviços" },
+  { id: "contextos-rede", label: "Em casa e no escritório" },
   { id: "cobertura", label: "Cobertura, velocidade e operadora" },
   { id: "problemas", label: "Problemas que resolvemos" },
   { id: "perifericos", label: "Impressoras e periféricos" },
