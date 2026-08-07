@@ -351,7 +351,7 @@ for (const hub of PREMIUM_HUBS) {
 const EQUIPMENT_HUBS: { base: string; name: string; desc: string }[] = [
   { base: "/conserto-geladeira", name: "Conserto de geladeira", desc: "Conserto de geladeira em Curitiba e região: gás, compressor, termostato, vazamento e barulho." },
   { base: "/conserto-maquina-de-lavar", name: "Conserto de máquina de lavar", desc: "Conserto de máquina de lavar: motor, rolamento, placa eletrônica e bomba de água." },
-  { base: "/conserto-micro-ondas", name: "Conserto de micro-ondas", desc: "Conserto de micro-ondas: magnetron, prato giratório, placa e fusível." },
+  { base: "/conserto-micro-ondas", name: "Conserto de micro-ondas", desc: "Conserto de micro-ondas em Curitiba e região: troca de magnetron, prato giratório, placa eletrônica e fusível, com orçamento aprovado antes do reparo." },
   { base: "/conserto-tv", name: "Conserto de TV", desc: "Conserto de TV LED, OLED e Smart TV: tela, fonte, placa T-Con e backlight." },
   { base: "/conserto-ar-condicionado", name: "Conserto de ar-condicionado", desc: "Instalação e conserto de ar-condicionado split: gás, capacitor, placa e limpeza." },
   { base: "/conserto-fogao", name: "Conserto de fogão", desc: "Conserto de fogão a gás e indução: acendedor, válvula, forno e regulagem." },
@@ -1198,15 +1198,17 @@ const TECNICOS_COMBO_BAIRROS: { slug: string; nome: string; citySlug: string; ci
 ];
 for (const s of TECNICOS_COMBO_SERVICOS) {
   for (const b of TECNICOS_COMBO_BAIRROS) {
-    PRERENDER_ROUTES.push(
-      bairroRoute({
-        serviceName: s.label,
-        bairro: b.nome,
-        cityName: b.cityName,
-        citySlug: b.citySlug,
-        path: `/tecnicos/${s.slug}/${b.slug}-${b.citySlug}`,
-      }),
-    );
+    const route = bairroRoute({
+      serviceName: s.label,
+      bairro: b.nome,
+      cityName: b.cityName,
+      citySlug: b.citySlug,
+      path: `/tecnicos/${s.slug}/${b.slug}-${b.citySlug}`,
+    });
+    // Diferencia do hub /bairro e /local para evitar canibalização de title/description
+    route.title = `${s.label} credenciado no ${b.nome} - ${b.cityName} | Agenda e orçamento`;
+    route.description = `Encontre ${s.label.toLowerCase()} credenciado no ${b.nome}, ${b.cityName}: perfil do profissional, escopo do chamado, orçamento por WhatsApp antes da execução e garantia de 90 dias na mão de obra.`;
+    PRERENDER_ROUTES.push(route);
   }
 }
 
