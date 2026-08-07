@@ -66,7 +66,6 @@ if (!approved) {
   else {
     const src = fs.readFileSync(page, "utf8");
     const need = [
-      ["<h1", "H1"],
       ["BreadcrumbList", "JSON-LD BreadcrumbList"],
       ["FAQPage", "JSON-LD FAQPage"],
       ['"@type": "Service"', "JSON-LD Service"],
@@ -75,6 +74,8 @@ if (!approved) {
       ["WhatsApp", "CTA de triagem"],
     ];
     for (const [needle, label] of need) if (!src.includes(needle)) errors.push(`Pagina sem ${label}.`);
+    // H1: markup direto ou via hero empresarial (EnterpriseHero renderiza o <h1> a partir de `title`).
+    if (!src.includes("<h1") && !/<EnterpriseHero[\s\S]*?title=/.test(src)) errors.push("Pagina sem H1.");
 
     const banned = [
       /m[aá]ximo desempenho garantido/i, /melhor fps/i, /sem gargalo/i,
