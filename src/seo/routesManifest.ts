@@ -837,6 +837,13 @@ PRERENDER_ROUTES.push(
     schemas: [localBusiness],
   },
   {
+    path: "/termos-de-uso",
+    title: "Termos de Uso | Mestre dos Serviços",
+    description:
+      "Termos de Uso do site Mestre dos Serviços: aceite, orçamento, propriedade intelectual e licença das fotos reais, publicidade identificada e limites de responsabilidade.",
+    schemas: [localBusiness],
+  },
+  {
     path: "/termos-orcamento-pre-aprovado",
     title: "Termos de orçamento pré-aprovado | Mestre dos Serviços",
     description: "Termos da política de orçamento pré-aprovado, taxa de visita técnica e diagnóstico de eletrodomésticos. Conformidade com o CDC.",
