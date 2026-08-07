@@ -29,7 +29,8 @@ const indexed = Array.from(indexXml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) =>
 const missingFiles = indexed.filter((f) => !fs.existsSync(path.join(ROOT, f)));
 const onDisk = fs
   .readdirSync(ROOT)
-  .filter((f) => /^sitemap.*\.xml$/.test(f) && f !== "sitemap-index.xml");
+  // sitemap.xml é uma cópia do índice (URL já submetida ao Search Console)
+  .filter((f) => /^sitemap.*\.xml$/.test(f) && f !== "sitemap-index.xml" && f !== "sitemap.xml");
 const notIndexed = onDisk.filter((f) => !indexed.includes(f));
 
 const sitemaps = indexed.filter((f) => fs.existsSync(path.join(ROOT, f)));

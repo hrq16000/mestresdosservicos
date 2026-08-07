@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs",
+    "prebuild": "bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/normalize-sitemaps.ts && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs",
     "gen:sitemap-auto": "bunx tsx scripts/gen-sitemap-auto.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
@@ -44,7 +44,8 @@
     "test:e2e:enterprise-a11y": "playwright test e2e/enterprise-a11y.spec.ts",
     "test:e2e:enterprise-visual": "playwright test e2e/enterprise-visual.spec.ts --project=\"Desktop Chrome\"",
     "check:lh-enterprise": "bunx @lhci/cli autorun --config=lighthouserc.enterprise.json",
-    "check:visual-wave-3u": "node scripts/check-visual-wave-3u.mjs"
+    "check:visual-wave-3u": "node scripts/check-visual-wave-3u.mjs",
+    "gen:sitemap-normalize": "bunx tsx scripts/normalize-sitemaps.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

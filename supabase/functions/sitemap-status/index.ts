@@ -10,6 +10,7 @@ const INDEXNOW_KEY_FILE = "/3230f397867a870af9beb5f596be2737.txt";
 const SITEMAPS = [
   "/sitemap-index.xml",
   "/sitemap.xml",
+  "/sitemap-auto.xml",
   "/sitemap-services.xml",
   "/sitemap-locations.xml",
   "/sitemap-neighborhoods.xml",
@@ -19,7 +20,118 @@ const SITEMAPS = [
   "/robots.txt",
 ];
 
+/** Páginas de maior tráfego orgânico — monitoradas contra 404/redirect/canônico. */
+const KEY_PAGES = [
+  "/",
+  "/assistencia-tecnica-sao-jose-dos-pinhais",
+  "/conserto-tv-sao-jose-dos-pinhais",
+  "/conserto-tv-pinhais",
+  "/hidraulica",
+  "/cftv",
+  "/eletrica",
+  "/informatica",
+  "/precos",
+  "/facilities",
+];
+
+/** Quantas URLs do sitemap são sorteadas e testadas a cada execução. */
+const SAMPLE_SIZE = 12;
+
 type Check = { target: string; ok: boolean; status: number; detail: string; critical: boolean };
+
+const canonicalOf = (html: string) =>
+  html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1] ?? "";
+
+/** Verifica 404, redirect inesperado e canônico autorreferente de uma página. */
+async function probePage(path: string, critical: boolean): Promise<Check> {
+  const url = `${SITE}${path}`;
+  try {
+    const head = await fetch(url, {
+      redirect: "manual",
+      headers: { "User-Agent": "MDS-SeoMonitor/1.0" },
+    });
+    if (head.status >= 300 && head.status < 400) {
+      return {
+        target: path,
+        ok: false,
+        status: head.status,
+        detail: `redirect para ${head.headers.get("location") ?? "?"}`,
+        critical,
+      };
+    }
+    const html = await head.text();
+    if (head.status !== 200) {
+      return { target: path, ok: false, status: head.status, detail: `HTTP ${head.status}`, critical };
+    }
+    if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html)) {
+      return { target: path, ok: false, status: 200, detail: "marcada como noindex", critical };
+    }
+    const canonical = canonicalOf(html);
+    const expected = `${SITE}${path === "/" ? "" : path}`;
+    const canonicalOk =
+      canonical.replace(/\/$/, "") === expected.replace(/\/$/, "") || canonical === "";
+    // Rotas não pré-renderizadas caem no shell SPA (canonical da home no HTML
+    // bruto) e recebem o canonical correto via CanonicalManager no cliente.
+    const isSpaShell = !canonicalOk && canonical.replace(/\/$/, "") === SITE.replace(/\/$/, "");
+    if (isSpaShell) {
+      return {
+        target: path,
+        ok: true,
+        status: 200,
+        detail: "200 · shell SPA (canonical aplicado no cliente)",
+        critical: false,
+      };
+    }
+    return {
+      target: path,
+      ok: canonicalOk,
+      status: 200,
+      detail: canonicalOk
+        ? `200 · canônico ${canonical || "(herdado)"}`
+        : `canônico divergente: ${canonical}`,
+      critical,
+    };
+  } catch (e) {
+    return {
+      target: path,
+      ok: false,
+      status: 0,
+      detail: e instanceof Error ? e.message : String(e),
+      critical,
+    };
+  }
+}
+
+/** Sorteia URLs do sitemap-index e valida cada uma (detecta 404 em massa). */
+async function sampleSitemapUrls(): Promise<{ checks: Check[]; total: number }> {
+  try {
+    const index = await (await fetch(`${SITE}/sitemap-index.xml`)).text();
+    const files = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const all: string[] = [];
+    for (const file of files) {
+      const xml = await (await fetch(file)).text();
+      all.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+    }
+    const sample = all.sort(() => Math.random() - 0.5).slice(0, SAMPLE_SIZE);
+    const checks = await Promise.all(
+      sample.map((u) => probePage(new URL(u).pathname, false)),
+    );
+    return { checks, total: all.length };
+  } catch (e) {
+    return {
+      checks: [
+        {
+          target: "/sitemap-index.xml (amostragem)",
+          ok: false,
+          status: 0,
+          detail: e instanceof Error ? e.message : String(e),
+          critical: true,
+        },
+      ],
+      total: 0,
+    };
+  }
+}
 
 async function probe(path: string, critical: boolean, expect?: RegExp): Promise<Check> {
   const url = `${SITE}${path}`;
@@ -111,13 +223,16 @@ Deno.serve(async (req) => {
     const body = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     const silent = Boolean((body as { silent?: boolean }).silent);
 
-    const checks: Check[] = await Promise.all([
+    const infra: Check[] = await Promise.all([
       // IndexNow é gate obrigatório: sem chave 200 o status nunca é healthy.
       probe(INDEXNOW_KEY_FILE, true, /^[a-f0-9]{8,}$/i),
       ...SITEMAPS.map((p) => probe(p, p === "/sitemap-index.xml" || p === "/sitemap.xml" || p === "/robots.txt")),
     ]);
+    const pages = await Promise.all(KEY_PAGES.map((p) => probePage(p, true)));
+    const { checks: sampled, total: sitemapUrls } = await sampleSitemapUrls();
+    const checks: Check[] = [...infra, ...pages, ...sampled];
 
-    const indexnow = checks[0];
+    const indexnow = infra[0];
     const failedCritical = checks.filter((c) => !c.ok && c.critical);
     const failedMinor = checks.filter((c) => !c.ok && !c.critical);
 
@@ -143,6 +258,7 @@ Deno.serve(async (req) => {
         checkedAt: new Date().toISOString(),
         site: SITE,
         indexnow: { ok: indexnow.ok, status: indexnow.status, file: INDEXNOW_KEY_FILE },
+        sitemapUrls,
         checks,
         alerts,
         channels: {
