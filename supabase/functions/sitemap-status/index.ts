@@ -193,6 +193,9 @@ async function notifyEmailWhatsApp(status: string, message: string) {
   try {
     const url = `${Deno.env.get("SUPABASE_URL")}/functions/v1/notify-admin`;
     const res = await fetch(url, {
+  try {
+    const url = `${Deno.env.get("SUPABASE_URL")}/functions/v1/notify-admin`;
+    const res = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
