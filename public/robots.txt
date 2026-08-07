@@ -108,18 +108,21 @@ Crawl-delay: 10
 
 # Sitemaps - Importante para indexação
 Sitemap: https://www.mestredosservicos.com.br/sitemap.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-index.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-auto.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-capitais.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-locations.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-services.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-neighborhoods.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-eletronicos.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-tecnicos.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-construcao.xml
-Sitemap: https://www.mestredosservicos.com.br/sitemap-premium.xml
 Sitemap: https://www.mestredosservicos.com.br/sitemap-blog.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-services.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-locations.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-neighborhoods.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-servicos-cidade.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-eletronicos.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-construcao.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-hidraulica.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-interfones.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-tecnicos.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-tecnicos-bairros.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-marcas-silos.xml
 Sitemap: https://www.mestredosservicos.com.br/sitemap-facilities.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-premium.xml
+Sitemap: https://www.mestredosservicos.com.br/sitemap-auto.xml
 
 # Host canônico
 Host: https://www.mestredosservicos.com.br
