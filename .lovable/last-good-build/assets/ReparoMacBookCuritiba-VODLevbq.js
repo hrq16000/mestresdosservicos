@@ -1,0 +1,1 @@
+import{j as t}from"./vendor-react-BgMExCV-.js";import{P as r}from"./PremiumRepairPageTemplate-CTuSzh3U.js";import"./index-CLsFcGwR.js";import"./vendor-ui-z7rV7S94.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-DEuCvDSR.js";const s=()=>t.jsx(r,{city:"Curitiba",citySlug:"curitiba",type:"macbook"});export{s as default};
