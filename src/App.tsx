@@ -142,6 +142,7 @@ const LimpezaVirus = lazy(() => import("./pages/servicos/LimpezaVirus"));
 const AtendimentoRemoto = lazy(() => import("./pages/AtendimentoRemoto"));
 const SegurancaDosDados = lazy(() => import("./pages/SegurancaDosDados"));
 const UpgradeHardware = lazy(() => import("./pages/servicos/UpgradeHardware"));
+const ConsertoMonitor = lazy(() => import("./pages/servicos/ConsertoMonitor"));
 const MontagemDePc = lazy(() => import("./pages/servicos/MontagemDePc"));
 const MontagemMoveis = lazy(() => import("./pages/servicos/MontagemMoveis"));
 const MontagemMoveisCuritiba = lazy(() => import("./pages/servicos/MontagemMoveisCuritiba"));
@@ -479,6 +480,7 @@ const App = () => (
             <Route path="/atendimento-remoto" element={<AtendimentoRemoto />} />
             <Route path="/seguranca-dos-dados" element={<SegurancaDosDados />} />
             <Route path="/upgrade-hardware" element={<UpgradeHardware />} />
+            <Route path="/servicos/conserto-monitor" element={<ConsertoMonitor />} />
             <Route path="/montagem-moveis" element={<MontagemMoveis />} />
             
             {/* Montagem de Móveis por cidade */}
