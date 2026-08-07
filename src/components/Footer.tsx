@@ -132,11 +132,11 @@ const Footer = () => {
           </p>
           {/* Atalhos do site */}
           <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-secondary-foreground/80">
-            <a href="#servicos" onClick={handleAnchorClick("servicos")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Serviços</a>
+            <a href="/#servicos" onClick={handleAnchorClick("servicos")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Serviços</a>
             <span aria-hidden>·</span>
-            <a href="#regioes" onClick={handleAnchorClick("regioes")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Áreas de atuação</a>
+            <a href="/#regioes" onClick={handleAnchorClick("regioes")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Áreas de atuação</a>
             <span aria-hidden>·</span>
-            <a href="#faq" onClick={handleAnchorClick("faq")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Dúvidas</a>
+            <a href="/#faq" onClick={handleAnchorClick("faq")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Dúvidas</a>
             <span aria-hidden>·</span>
             <a href="#chame-agora" onClick={handleAnchorClick("chame-agora")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Chame agora</a>
           </nav>
