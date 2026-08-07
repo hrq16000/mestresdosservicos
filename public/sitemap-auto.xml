@@ -433,6 +433,12 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://www.mestredosservicos.com.br/termos-de-uso</loc>
+    <lastmod>2026-08-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://www.mestredosservicos.com.br/termos-orcamento-pre-aprovado</loc>
     <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>

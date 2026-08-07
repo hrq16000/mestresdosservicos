@@ -21,7 +21,7 @@ export interface ImageCredit {
 const OWN = {
   credit: "Acervo Mestre dos Serviços",
   license: "Uso proprietário autorizado",
-  licenseUrl: "https://www.mestredosservicos.com.br/termos",
+  licenseUrl: "https://www.mestredosservicos.com.br/termos-de-uso",
   source: "Registro fotográfico de atendimentos próprios",
   realPhoto: true,
 };

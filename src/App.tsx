@@ -253,6 +253,7 @@ const CentroCampoLargoB = lazy(() => import("./pages/bairros/CentroCampoLargo"))
 const TermosOrcamento = lazy(() => import("./pages/TermosOrcamento"));
 const PoliticaPecasCliente = lazy(() => import("./pages/PoliticaPecasCliente"));
 const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade"));
+const TermosDeUso = lazy(() => import("./pages/TermosDeUso"));
 const TermosEletronicos = lazy(() => import("./pages/TermosEletronicos"));
 const MontagemComoFunciona = lazy(() => import("./pages/servicos/MontagemComoFunciona"));
 const OrganizacaoTiEscritorios = lazy(() => import("./pages/guias/OrganizacaoTiEscritorios"));
@@ -786,6 +787,8 @@ const App = () => (
             <Route path="/politica-pecas-do-cliente" element={<PoliticaPecasCliente />} />
             <Route path="/politica-de-privacidade" element={<PoliticaPrivacidade />} />
             <Route path="/termos-eletronicos-e-informatica" element={<TermosEletronicos />} />
+            <Route path="/termos-de-uso" element={<TermosDeUso />} />
+            <Route path="/termos" element={<Navigate to="/termos-de-uso" replace />} />
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
             <Route path="/status-os" element={<StatusOS />} />

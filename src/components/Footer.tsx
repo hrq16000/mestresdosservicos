@@ -128,6 +128,10 @@ const Footer = () => {
             ·{" "}
             <Link to="/excluir-meus-dados" className="underline font-semibold">
               Excluir meus dados
+            </Link>{" "}
+            ·{" "}
+            <Link to="/termos-de-uso" className="underline font-semibold">
+              Termos de Uso
             </Link>.
           </p>
           {/* Atalhos do site */}
