@@ -13,6 +13,7 @@ import { getServiceCityFaqs, buildFaqPageSchema } from "@/data/serviceCityFaqs";
 import type { NicheKey } from "@/data/brandsByNiche";
 import { usePriceOverrides } from "@/hooks/usePriceOverrides";
 import type { PriceCategory } from "@/config/servicePriceCatalog";
+import LocalServiceGallery from "./LocalServiceGallery";
 
 interface ServiceLocationPageTemplateProps {
   service: string;
@@ -508,6 +509,7 @@ const ServiceLocationPageTemplate = ({
             </div>
           </div>
         </section>
+        <LocalServiceGallery city={city} count={6} />
       </main>
       <Footer />
       <WhatsAppFloat />

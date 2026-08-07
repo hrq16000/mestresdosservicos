@@ -1,1 +1,0 @@
-import{j as i}from"./vendor-react-BgMExCV-.js";import{P as t}from"./PremiumRepairPageTemplate-DeAKC88-.js";import"./index-DsHYAwax.js";import"./vendor-ui-z7rV7S94.js";import"./vendor-supabase-trK4fH4O.js";import"./vendor-query-Ch09kBIK.js";import"./MidPriceCTA-DqkPcqBf.js";const n=()=>i.jsx(t,{city:"Pinhais",citySlug:"pinhais",type:"iphone"});export{n as default};

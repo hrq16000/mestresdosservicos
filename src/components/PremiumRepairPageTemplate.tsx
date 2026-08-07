@@ -7,6 +7,8 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import { Button } from "./ui/button";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import LocalServiceGallery from "./LocalServiceGallery";
+import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 
 interface PremiumRepairPageTemplateProps {
   city: string;
@@ -119,20 +121,23 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
         "@type": "ListItem",
         "position": 3,
         "name": `${config.title} ${city}`,
-        "item": `https://www.mestredosservicos.com.br/${type}-${citySlug}`
+        "item": `https://www.mestredosservicos.com.br/reparo-${type}-${citySlug}`
       }
     ]
   };
+
+  const faqs = getLocalFaqs({ city, service: config.title });
 
   return (
     <>
       <Helmet>
         <title>{config.title} {city} | Reparo Especializado | Mestre dos Serviços</title>
         <meta name="description" content={`${config.title} em ${city}. ${config.description} Orçamento grátis. WhatsApp: (41) 99745-2053`} />
-        <link rel="canonical" href={`https://www.mestredosservicos.com.br/${type}-${citySlug}`} />
+        <link rel="canonical" href={`https://www.mestredosservicos.com.br/reparo-${type}-${citySlug}`} />
         <meta name="keywords" content={`${config.keywords}, ${city.toLowerCase()}`} />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(buildLocalFaqSchema(faqs))}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
@@ -259,6 +264,25 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
                   size="xl"
                   noticeClassName="text-primary-foreground/70"
                 />
+              </div>
+            </div>
+          </section>
+          <LocalServiceGallery city={city} count={4} />
+          <section id="faq" className="py-16 bg-background scroll-mt-20" aria-labelledby="faq-heading">
+            <div className="container max-w-3xl">
+              <h2 id="faq-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
+                Perguntas frequentes — {config.title} em {city}
+              </h2>
+              <div className="space-y-3">
+                {faqs.map((f) => (
+                  <details key={f.q} className="group rounded-xl border border-border/60 bg-card p-4">
+                    <summary className="cursor-pointer font-semibold text-foreground flex justify-between items-center">
+                      {f.q}
+                      <span className="text-primary transition-transform group-open:rotate-180">⌄</span>
+                    </summary>
+                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{f.a}</p>
+                  </details>
+                ))}
               </div>
             </div>
           </section>

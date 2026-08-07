@@ -10,6 +10,7 @@ import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import LocalServiceGallery from "./LocalServiceGallery";
 import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
+import { getBairroRoute, getBairroRoutesByCity } from "@/data/bairroRoutes";
 
 interface NeighborhoodPageTemplateProps {
   neighborhood: string;
@@ -31,49 +32,12 @@ const NeighborhoodPageTemplate = ({
     { icon: Camera, title: "CFTV", href: "/cftv" },
   ];
 
-  const whatsappMessage = encodeURIComponent(`Olá! Preciso de um serviço no bairro ${neighborhood}, ${city}.`);
-
-  const slugify = (s: string) =>
-    s.toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
-
-  // 8–10 bairros vizinhos por cidade — cobre Curitiba, RM e Piraquara.
-  const nearbyByCity: Record<string, string[]> = {
-    curitiba: [
-      "Batel", "Água Verde", "Centro", "Portão", "Boa Vista", "Cajuru",
-      "Santa Felicidade", "Xaxim", "Bigorrilho", "Bacacheri",
-    ],
-    "sao-jose-dos-pinhais": [
-      "Centro", "Afonso Pena", "Guatupê", "Cidade Jardim", "Cruzeiro",
-      "Pedro Moro", "Boneca do Iguaçu", "São Cristóvão", "Aristocrata", "Ouro Fino",
-    ],
-    colombo: [
-      "Centro", "Maracanã", "Atuba", "Roça Grande", "Osasco", "Palmital",
-      "Guaraituba", "São Dimas", "Mauá", "Vila Zumbi",
-    ],
-    pinhais: [
-      "Centro", "Vargem Grande", "Weissópolis", "Emiliano Perneta",
-      "Estância Pinhais", "Maria Antonieta", "Palmital", "Jardim Claudia",
-      "Vila Amélia", "Alto Tarumã",
-    ],
-    araucaria: [
-      "Centro", "Chapada", "Iguaçu", "Costeira", "Thomaz Coelho",
-      "Capela Velha", "Campina da Barra", "Tindiquera", "Fazenda Velha", "Sabiá",
-    ],
-    "campo-largo": [
-      "Centro", "Ferraria", "Rondinha", "São Silvestre", "Jardim Bom Pastor",
-      "Itaqui", "Botiatuva", "Três Córregos", "Vila Solene", "Jardim das Américas",
-    ],
-    piraquara: [
-      "Centro", "Vila Macedo", "Guarituba", "Planta Araçatuba", "Jardim Esmeralda",
-      "São Cristóvão", "Recanto Bom Jesus", "Borda do Campo", "Vila Fuck", "Jardim Primavera",
-    ],
-  };
-  const nearby = (nearbyByCity[citySlug] || [])
-    .filter((b) => b !== neighborhood)
-    .slice(0, 10);
+  // Só linkamos bairros com rota real registrada — evita 404 e URLs duplicadas.
+  const nearby = getBairroRoutesByCity(citySlug).filter((r) => r.neighborhood !== neighborhood);
+  const currentSlug = getBairroRoute(neighborhood, citySlug)?.slug;
+  const canonical = currentSlug
+    ? `https://www.mestredosservicos.com.br/bairro/${currentSlug}`
+    : `https://www.mestredosservicos.com.br/${citySlug}`;
 
   const faqs = getLocalFaqs({ city, neighborhood });
   const faqSchema = buildLocalFaqSchema(faqs);
@@ -88,7 +52,7 @@ const NeighborhoodPageTemplate = ({
         description={`Marido de aluguel, elétrica, hidráulica, pintura, montagem e informática no ${neighborhood} em ${city}. A partir de R$ 99,99.`}
         city={city}
         neighborhood={neighborhood}
-        url={`https://www.mestredosservicos.com.br/bairro/${citySlug}`}
+        url={canonical}
         service="Marido de Aluguel"
       />
       <Header />
@@ -201,13 +165,13 @@ const NeighborhoodPageTemplate = ({
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {nearby.map((b) => (
                     <Link
-                      key={b}
-                      to={`/bairro/${slugify(b)}-${citySlug}`}
-                      title={`Marido de aluguel no ${b}, ${city}`}
+                      key={b.slug}
+                      to={`/bairro/${b.slug}`}
+                      title={`Marido de aluguel no ${b.neighborhood}, ${city}`}
                       className="flex items-center gap-2 bg-card rounded-xl p-4 border border-border/50 hover:border-secondary/60 hover:shadow-card transition-all"
                     >
                       <MapPin className="h-4 w-4 text-secondary flex-shrink-0" />
-                      <span className="text-foreground text-sm">Marido de aluguel no {b}</span>
+                      <span className="text-foreground text-sm">Marido de aluguel no {b.neighborhood}</span>
                     </Link>
                   ))}
                 </div>

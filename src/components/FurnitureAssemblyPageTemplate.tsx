@@ -8,6 +8,7 @@ import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import { montagemMoveisEnrichment } from "@/data/servicoEnrichment";
+import LocalServiceGallery from "./LocalServiceGallery";
 
 interface FurnitureAssemblyPageTemplateProps {
   neighborhood: string;
@@ -258,6 +259,7 @@ const FurnitureAssemblyPageTemplate = ({
             </div>
           </div>
         </section>
+        <LocalServiceGallery city={city} neighborhood={neighborhood} count={6} />
       </main>
       <Footer />
       <WhatsAppFloat />

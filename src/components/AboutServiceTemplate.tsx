@@ -5,6 +5,7 @@ import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
+import LocalServiceGallery from "./LocalServiceGallery";
 
 interface ServiceFeature {
   title: string;
@@ -292,6 +293,7 @@ const AboutServiceTemplate = ({
               </div>
             </div>
           </section>
+        <LocalServiceGallery city="Curitiba e Região" count={6} />
         </main>
         <Footer />
         <WhatsAppFloat />
