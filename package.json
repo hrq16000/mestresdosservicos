@@ -45,7 +45,11 @@
     "test:e2e:enterprise-visual": "playwright test e2e/enterprise-visual.spec.ts --project=\"Desktop Chrome\"",
     "check:lh-enterprise": "bunx @lhci/cli autorun --config=lighthouserc.enterprise.json",
     "check:visual-wave-3u": "node scripts/check-visual-wave-3u.mjs",
-    "gen:sitemap-normalize": "bunx tsx scripts/normalize-sitemaps.ts"
+    "gen:sitemap-normalize": "bunx tsx scripts/normalize-sitemaps.ts",
+    "check:local-images": "tsx scripts/check-local-images.ts",
+    "check:meta-uniqueness": "tsx scripts/check-meta-uniqueness.ts",
+    "report:faq-parity": "tsx scripts/report-faq-parity.ts",
+    "gen:sitemap-images": "tsx scripts/gen-sitemap-images.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
