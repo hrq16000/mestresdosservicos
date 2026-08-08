@@ -24,6 +24,7 @@ const Informatica = () => {
   ];
 
   const relatedLinks = [
+    { label: "Guia Técnico de Informática", href: "/guia-tecnico-informatica" },
     { label: "FAQ - Informática", href: "/faq-informatica" },
     { label: "Sobre Informática", href: "/sobre-informatica" },
     { label: "Formatação de Computador", href: "/formatacao-computador" },
