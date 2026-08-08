@@ -48,9 +48,9 @@ const buildIndex = (): Entry[] => {
   });
   Object.values(locations).forEach((loc) => {
     out.push({ id: `city-${loc.slug}`, label: loc.name, href: `/${loc.slug}`, group: "Bairros & Cidades", hint: "Cidade", text: loc.name });
-    loc.neighborhoods.forEach((b) =>
+    loc.neighborhoods.forEach((b, i) =>
       out.push({
-        id: `bairro-${loc.slug}-${slugify(b)}`,
+        id: `bairro-${loc.slug}-${slugify(b)}-${i}`,
         label: `${b} — ${loc.name}`,
         href: `/bairros/${loc.slug}/${slugify(b)}`,
         group: "Bairros & Cidades",
@@ -114,7 +114,7 @@ const Buscar = () => {
   const cities = useMemo(() => Object.values(locations).map((l) => ({ slug: l.slug, name: l.name })), []);
   const bairros = useMemo(() => {
     const loc = Object.values(locations).find((l) => l.slug === cidade);
-    return loc ? loc.neighborhoods : [];
+    return loc ? Array.from(new Set(loc.neighborhoods)) : [];
   }, [cidade]);
   const servicos = useMemo(() => {
     const set = new Set<string>();
