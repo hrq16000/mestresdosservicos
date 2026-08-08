@@ -57,7 +57,7 @@ export const INFORMATICA_CLUSTER: ClusterLink[] = [
     label: "Suporte técnico",
     description: "Chamados avulsos ou recorrentes, remoto e presencial.",
     photo: "photo-1547082299-de196ea013d6",
-    alt: "Profissional de suporte técnico atendendo chamado com headset",
+    alt: "Estação de trabalho com computador iMac em ambiente de escritório",
   },
   {
     to: "/manutencao-notebook",
