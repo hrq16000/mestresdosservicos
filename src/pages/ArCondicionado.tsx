@@ -30,9 +30,15 @@ const ArCondicionado = () => {
   return (
     <>
       <Helmet>
-        <title>Instalação e Manutenção de Ar-Condicionado em Curitiba | Mestre dos Serviços</title>
-        <meta name="description" content="Instalação, higienização, recarga de gás e conserto de ar-condicionado split, multi-split e piso-teto em Curitiba e RM. LG, Samsung, Midea, Daikin, Fujitsu. WhatsApp (41) 99745-2053." />
+        <title>Ar-Condicionado em Curitiba | Instalação e Manutenção</title>
+        <meta name="description" content="Instalação, higienização, recarga de gás e conserto de ar-condicionado split e piso-teto em Curitiba e região. WhatsApp (41) 99745-2053." />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/ar-condicionado" />
+        <meta property="og:title" content="Ar-Condicionado em Curitiba | Instalação e Manutenção" />
+        <meta property="og:description" content="Split e piso-teto: instalação com vácuo e teste de pressão, higienização química, recarga de gás e conserto em Curitiba e região." />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Ar-Condicionado em Curitiba | Instalação e Manutenção" />
+        <meta name="twitter:description" content="Instalação, higienização, recarga de gás e conserto de split em Curitiba e região." />
       </Helmet>
       <ServicePageTemplate
         title="Ar-Condicionado: Instalação, Manutenção e Conserto"
