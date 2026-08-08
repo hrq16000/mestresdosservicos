@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://vylpjfshosvsyntqwbmc.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "mestre-dos-servicos-express",
+      "version": "0.1.0",
+      "title": "Mestre dos Serviços Express"
+    },
+    "tools": [
+      {
+        "name": "list_leads",
+        "title": "Listar leads",
+        "description": "Lista os leads recebidos pelo site (nome, telefone, origem, status), do mais recente para o mais antigo.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Quantidade máxima de leads (1 a 100, padrão 20)."
+            },
+            "status": {
+              "type": "string",
+              "description": "Filtra por status do lead (ex.: novo, contatado)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_b2b_leads",
+        "title": "Listar leads B2B",
+        "description": "Lista solicitações B2B (condomínios, imobiliárias, empresas) com segmento, organização, cidade e status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Quantidade máxima (1 a 100, padrão 20)."
+            },
+            "segmento": {
+              "type": "string",
+              "description": "Filtra pelo segmento (ex.: condominio, imobiliaria)."
+            },
+            "status": {
+              "type": "string",
+              "description": "Filtra pelo status do lead."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_quiz_submissions",
+        "title": "Listar solicitações de orçamento",
+        "description": "Lista as solicitações enviadas pelo quiz/triagem do site (serviço, urgência, cidade, bairro e status).",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Quantidade máxima (1 a 100, padrão 20)."
+            },
+            "servico": {
+              "type": "string",
+              "description": "Filtra pelo serviço solicitado."
+            },
+            "cidade": {
+              "type": "string",
+              "description": "Filtra pela cidade."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_service_orders",
+        "title": "Listar ordens de serviço",
+        "description": "Lista as ordens de serviço (OS) mais recentes com protocolo, cliente, rota e data.",
+        "annotations": {
+          "readOnlyHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "Quantidade máxima (1 a 100, padrão 20)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_service_order",
+        "title": "Consultar OS por protocolo",
+        "description": "Retorna os detalhes de uma ordem de serviço a partir do número de protocolo.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "protocol": {
+              "type": "string",
+              "description": "Número do protocolo da OS."
+            }
+          },
+          "required": [
+            "protocol"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
