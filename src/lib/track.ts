@@ -274,3 +274,16 @@ export const trackPdfDownload = (extra: Omit<TrackParams, "event"> = {}) =>
 /** Upload de foto/vídeo obrigatório concluído em quiz/wizard. */
 export const trackMediaUpload = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "media_upload", category: "engagement", ...extra });
+
+/** Avanço de etapa no quiz/agendador (persistido como wa_funnel_step). */
+export const trackQuizStep = (
+  step: number | string,
+  extra: Omit<TrackParams, "event"> = {},
+) =>
+  trackClick({
+    event: "whatsapp_quiz_step",
+    category: "conversion",
+    label: `step_${step}`,
+    value: typeof step === "number" ? step : undefined,
+    ...extra,
+  });
