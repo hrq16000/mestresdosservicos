@@ -439,6 +439,7 @@ const App = () => (
             <Route path="/conserto-placa-eletronica" element={<Navigate to="/reparo-placa-de-video" replace />} />
             <Route path="/servicos/conserto-placa" element={<Navigate to="/reparo-placa-de-video" replace />} />
             <Route path="/servicos/conserto-tv" element={<Navigate to="/conserto-tv" replace />} />
+            <Route path="/conserto-monitor" element={<Navigate to="/servicos/conserto-monitor" replace />} />
             <Route path="/guincho" element={<Guincho />} />
             <Route path="/ar-condicionado" element={<ArCondicionado />} />
             <Route path="/drywall" element={<Drywall />} />
