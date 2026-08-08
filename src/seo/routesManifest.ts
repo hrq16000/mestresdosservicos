@@ -286,6 +286,16 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
       "Fale agora com a equipe Mestre dos Serviços via WhatsApp (41) 99745-2053. Atendimento rápido em Curitiba e região metropolitana.",
     schemas: [localBusiness],
   },
+  {
+    path: "/guia-tecnico-informatica",
+    title: "Guia Técnico de Informática: Diagnóstico e Manutenção",
+    description:
+      "Guia técnico de informática: diagnóstico de computador que não liga, lentidão, falhas de rede, backup e superaquecimento — e quando chamar um técnico em Curitiba.",
+    keywords:
+      "guia tecnico informatica, diagnostico computador, notebook nao liga, computador lento, manutencao de computador curitiba",
+    ogType: "article",
+    schemas: [localBusiness],
+  },
 ];
 
 // ---- Páginas por cidade (hubs principais) ----
