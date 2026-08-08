@@ -209,12 +209,15 @@
   
   
   
-  <script type="module" crossorigin src="/assets/index-DV-jwcKF.js"></script>
+  <!-- Verificação de propriedade do site no Google AdSense -->
+  <meta name="google-adsense-account" content="ca-pub-3762170279587706">
+  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
+  <script type="module" crossorigin src="/assets/index-DZ-jgLGy.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BgMExCV-.js">
-  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-CIrXH5TB.js">
+  <link rel="modulepreload" crossorigin href="/assets/vendor-ui-ZyOs7Bbq.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-supabase-trK4fH4O.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-query-Ch09kBIK.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-By1hlRcE.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-CQ1gbUZ8.css">
 
     <title>Perguntas frequentes - CFTV em Curitiba | Mestre dos Serviços</title>
     <meta name="description" content="Tire dúvidas sobre cftv em Curitiba e região: preços, prazo, garantia, atendimento e formas de pagamento." />
@@ -248,6 +251,21 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Consent Mode v2 — padrão negado até o aceite explícito no banner (LGPD).
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem('mds_consent') === 'granted'; } catch (e) {}
+        var v = granted ? 'granted' : 'denied';
+        gtag('consent', 'default', {
+          ad_storage: v,
+          ad_user_data: v,
+          ad_personalization: v,
+          analytics_storage: v,
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+      })();
       gtag('js', new Date());
 
       gtag('config', 'AW-17779990894');
