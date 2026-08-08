@@ -9,9 +9,9 @@ Atendimento presencial em Curitiba, São José dos Pinhais, Pinhais, Colombo, Ar
 - [Início](/): Visão geral dos serviços e atendimento.
 - [Serviços](/servicos): Catálogo completo de serviços.
 - [Preços](/precos): Tabela e política de preços (a partir de R$ 99,99).
-- [Termos de Orçamento](/termos-orcamento): Política de diagnóstico e orçamento pré-aprovado (CDC).
+- [Termos de Orçamento](/termos-orcamento-pre-aprovado): Política de diagnóstico e orçamento pré-aprovado (CDC).
 - [Contato](/contato): WhatsApp, telefone e formulário.
-- [Solicitar orçamento](/orcamento): Quiz inteligente com fotos e estimativa.
+- [Solicitar orçamento](/orcamento-quiz): Quiz inteligente com fotos e estimativa.
 - [Garantias](/garantias): Garantias por categoria (1, 3, 5, 15 e 30 anos) conforme CDC e NBR 15575.
 
 ## Facilities (B2B)
@@ -85,7 +85,7 @@ Referências de preço: serviços rápidos a partir de R$ 99,99 por até 30 minu
 
 - [Sobre o portal](/sobre): Quem somos, escopo de atuação e critérios editoriais.
 - [Termos de uso](/termos-de-uso): Condições de uso do portal.
-- [Termos de orçamento](/termos-orcamento): Política de diagnóstico e orçamento pré-aprovado (CDC).
+- [Termos de orçamento](/termos-orcamento-pre-aprovado): Política de diagnóstico e orçamento pré-aprovado (CDC).
 - [Política de cookies e anúncios](/politica-de-cookies-e-anuncios): Consentimento, Consent Mode v2 e opt-out.
 - [Publicidade e patrocínio](/publicidade): Formatos, disponibilidade por cidade/bairro, FAQ e mídia kit em PDF (alias: /patrocinadores).
 - [Status de anúncios](/status-anuncios): Relatório público de conformidade publicitária.
