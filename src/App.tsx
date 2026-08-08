@@ -143,6 +143,7 @@ const AtendimentoRemoto = lazy(() => import("./pages/AtendimentoRemoto"));
 const SegurancaDosDados = lazy(() => import("./pages/SegurancaDosDados"));
 const UpgradeHardware = lazy(() => import("./pages/servicos/UpgradeHardware"));
 const ConsertoMonitor = lazy(() => import("./pages/servicos/ConsertoMonitor"));
+const ReparoPlacaDeVideo = lazy(() => import("./pages/ReparoPlacaDeVideo"));
 const MontagemDePc = lazy(() => import("./pages/servicos/MontagemDePc"));
 const MontagemMoveis = lazy(() => import("./pages/servicos/MontagemMoveis"));
 const MontagemMoveisCuritiba = lazy(() => import("./pages/servicos/MontagemMoveisCuritiba"));
@@ -435,6 +436,7 @@ const App = () => (
             <Route path="/cftv" element={<CFTV />} />
             <Route path="/fechaduras" element={<Fechaduras />} />
             <Route path="/chaveiro" element={<Navigate to="/fechaduras" replace />} />
+            <Route path="/reparo-placa-de-video" element={<ReparoPlacaDeVideo />} />
             <Route path="/conserto-placa" element={<Navigate to="/reparo-placa-de-video" replace />} />
             <Route path="/conserto-placa-eletronica" element={<Navigate to="/reparo-placa-de-video" replace />} />
             <Route path="/servicos/conserto-placa" element={<Navigate to="/reparo-placa-de-video" replace />} />
