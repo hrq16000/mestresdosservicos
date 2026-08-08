@@ -27,7 +27,6 @@ if (resolved.length === 0) {
   process.exit(1);
 }
 
-const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const localRoutes = PRERENDER_ROUTES.filter((r) =>
   /^\/(bairro|local|tecnicos|cidade|capital)\//.test(r.path) || r.path === "/",
 );
