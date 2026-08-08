@@ -48,7 +48,7 @@ const serviceSchema = {
 const faqs = [
   { q: `Quanto custa a troca de tela de TV em ${CITY}?`, a: `A mão de obra em ${CITY} parte de R$ 399,99 (32\"–42\") e chega a R$ 699,99 (65\"–85\"). O display (peça) é orçado à parte por modelo. Enviamos parecer técnico por WhatsApp e comparamos custo total vs. TV nova antes de você decidir.` },
   { q: "Vale a pena trocar a tela ou comprar TV nova?", a: "Se o custo total (peça + mão de obra) ficar acima de 60% do valor de uma TV nova equivalente, geralmente recomendamos substituição. Somos transparentes: mostramos os dois cenários antes." },
-  { q: "Qual a garantia da troca de tela?", a: "90 dias na mão de obra e o prazo do fabricante da peça (varia de 30 a 90 dias conforme fornecedor)." },
+  { q: "Qual a garantia da troca de tela?", a: "90 dias na mão de obra e 90 dias na peça substituída." },
   { q: "Vocês fazem em domicílio?", a: `Sim, para TVs acima de 50\" fazemos preferencialmente no domicílio em ${CITY} e RMC. TVs menores podem ser levadas até a bancada para reduzir custo.` },
 ];
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };

@@ -114,7 +114,7 @@ export function tvSmartFaqsFor(place: string, cityLabel?: string): TVFaqEntry[] 
     },
     {
       q: "Qual a garantia?",
-      a: "90 dias na mão de obra + prazo do fornecedor na peça (30 a 90 dias).",
+      a: "90 dias na mão de obra e 90 dias na peça substituída.",
     },
   ];
 }
@@ -131,7 +131,7 @@ export function trocaTelaFaqsFor(place: string): TVFaqEntry[] {
     },
     {
       q: "Qual a garantia da troca de tela?",
-      a: "90 dias na mão de obra e o prazo do fabricante da peça (30 a 90 dias conforme fornecedor).",
+      a: "90 dias na mão de obra e 90 dias na peça substituída.",
     },
     {
       q: `Fazem em domicílio em ${place}?`,
