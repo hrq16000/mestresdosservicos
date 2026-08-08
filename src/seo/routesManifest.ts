@@ -250,6 +250,14 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     schemas: [localBusiness],
   },
   {
+    path: "/como-funciona",
+    title: "Como funciona: preços, triagem e agendamento | Mestre dos Serviços",
+    description:
+      "Passo a passo do atendimento em Curitiba e região: preços de referência, cobertura por bairro, triagem com fotos, orçamento por escrito e garantia.",
+    keywords: "como funciona atendimento curitiba, orçamento serviços curitiba, triagem whatsapp",
+    schemas: [localBusiness],
+  },
+  {
     path: "/tecnicos",
     title: "Técnicos especializados em Curitiba e Região | Mestre dos Serviços",
     description:
