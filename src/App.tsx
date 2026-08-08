@@ -810,6 +810,8 @@ const App = () => (
             <Route path="/politica-de-cookies-e-anuncios" element={<PoliticaCookiesAnuncios />} />
             <Route path="/status-anuncios" element={<StatusAnuncios />} />
             <Route path="/politica-de-cookies" element={<Navigate to="/politica-de-cookies-e-anuncios" replace />} />
+            <Route path="/lgpd" element={<Navigate to="/politica-de-privacidade" replace />} />
+            <Route path="/privacidade" element={<Navigate to="/politica-de-privacidade" replace />} />
             <Route path="/termos" element={<Navigate to="/termos-de-uso" replace />} />
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />
