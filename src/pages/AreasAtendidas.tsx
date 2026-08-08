@@ -239,6 +239,13 @@ const AreasAtendidas = () => (
           <h2 className="text-xl font-bold text-foreground md:text-2xl">
             Perguntas frequentes sobre cobertura e atendimento
           </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Quer ver relatos de clientes atendidos em Curitiba e região antes de decidir? Confira a{" "}
+            <Link to="/depoimentos" className="underline font-semibold">
+              página de depoimentos verificados
+            </Link>
+            .
+          </p>
           <div className="mt-6 divide-y divide-border rounded-lg border border-border bg-card">
             {FAQS.map((f) => (
               <details key={f.q} className="group px-4 py-3">
