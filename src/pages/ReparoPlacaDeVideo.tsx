@@ -418,7 +418,7 @@ const ReparoPlacaDeVideo = () => {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackWhatsApp({ label: "reparo_placa_form", location: PATH })}
+                  onClick={() => trackWhatsApp({ label: "reparo_placa_form", surface: "reparo_placa_page" })}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-secondary px-6 py-3 font-semibold text-secondary-foreground"
                 >
                   <MessageCircle className="h-5 w-5" /> Enviar no WhatsApp
