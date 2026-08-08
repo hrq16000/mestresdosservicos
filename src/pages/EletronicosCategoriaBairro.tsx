@@ -22,9 +22,9 @@ const EletronicosCategoriaBairro = () => {
   if (!cat || !b) return <NotFound />;
 
   const localH1 = `${cat.serviceName} em ${b.bairro}, ${b.cidade}`;
-  const localTitle = `${cat.serviceName} em ${b.bairro} - ${b.cidade} | Mestre dos Serviços`;
+  const localTitle = `${cat.serviceName} em ${b.bairro} - ${b.cidade} | Orçamento grátis`;
   const localDesc = `${cat.serviceName} em ${b.bairro} (${b.cidade}): atendimento técnico rápido, peças de qualidade, garantia escrita e orçamento sem compromisso pelo WhatsApp.`;
-  const localMeta = `${cat.serviceName} em ${b.bairro} - ${b.cidade}. Diagnóstico técnico, peças de qualidade e garantia. Atendimento rápido pelo WhatsApp.`;
+  const localMeta = `${cat.serviceName} em ${b.bairro}, ${b.cidade}: técnico próximo, orçamento grátis pelo WhatsApp e garantia de 90 dias em peça e mão de obra.`;
 
   // Bairro-specific FAQ + base FAQs (avoids thin/duplicate content)
   const localFaqs = [
