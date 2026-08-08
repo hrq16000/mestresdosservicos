@@ -12,6 +12,7 @@ import BusinessScopeIndicators from "@/components/enterprise/BusinessScopeIndica
 import SupportModelComparison from "@/components/enterprise/SupportModelComparison";
 import ThirdPartyLimits from "@/components/enterprise/ThirdPartyLimits";
 import BusinessInlineCTA from "@/components/enterprise/BusinessInlineCTA";
+import InformaticaClusterLinks from "@/components/InformaticaClusterLinks";
 
 const ESCOPO = [
   { icon: MonitorSmartphone, label: "Computadores e usuários" },
@@ -415,6 +416,8 @@ const SuporteTecnico = () => {
               <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
             </div>
           </section>
+
+          <InformaticaClusterLinks currentPath="/suporte-tecnico" />
         </main>
         <PriceWhatsAppCTA />
         <Footer />
