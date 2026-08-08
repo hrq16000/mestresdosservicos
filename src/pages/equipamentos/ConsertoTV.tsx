@@ -6,6 +6,7 @@ import TVDefectsDetail from "@/components/TVDefectsDetail";
 import TVFAQ from "@/components/TVFAQ";
 import TVRepairTimeline from "@/components/TVRepairTimeline";
 import TVRepairSchema from "@/components/TVRepairSchema";
+import ContextualServiceLinks from "@/components/ContextualServiceLinks";
 
 const ConsertoTV = () => {
   const data = equipmentData.tv;
@@ -30,6 +31,15 @@ const ConsertoTV = () => {
             <TVRepairTimeline />
             <TVFAQ />
             <TVRepairSchema />
+            <ContextualServiceLinks
+              title="Reparos relacionados"
+              links={[
+                { to: "/reparo-placa-de-video", anchor: "Reparo de placa (BGA e micro-soldagem)", hint: "Quando o defeito está na placa e não no painel." },
+                { to: "/conserto-tv-curitiba", anchor: "Conserto de TV em Curitiba", hint: "Atendimento na capital com visita técnica." },
+                { to: "/servicos/conserto-monitor", anchor: "Conserto de monitor", hint: "Monitores LED, IPS e gamer com o mesmo processo." },
+                { to: "/assistencia-premium", anchor: "Assistência premium em eletrônicos", hint: "Casos avançados de placa e componentes." },
+              ]}
+            />
           </>
         }
       />
