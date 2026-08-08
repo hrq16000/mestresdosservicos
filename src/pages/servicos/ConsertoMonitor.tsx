@@ -23,7 +23,10 @@ const WPP = "5541997452053";
 
 const TOC = [
   { id: "escopo", label: "Valor, prazo e escopo" },
+  { id: "gamer", label: "Monitor gamer: o que é possível" },
   { id: "provas", label: "Provas reais de atendimento" },
+  { id: "garantia", label: "Garantia de 90 dias e limites" },
+  { id: "placa", label: "Quando a falha é de placa" },
   { id: "agendamento", label: "Agendamento pelo WhatsApp" },
   { id: "faq", label: "Perguntas frequentes" },
 ];
@@ -72,6 +75,18 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "Quando é necessária visita técnica ou orçamento personalizado?",
     a: "Quando há suspeita de painel danificado, monitores profissionais/curvos acima de 32\", instalações em bancada empresarial ou parque com vários equipamentos. Nesses casos agendamos inspeção e o orçamento sai por escrito antes de qualquer execução.",
+  },
+  {
+    q: "Conserto de monitor gamer mantém a taxa de atualização e o HDR originais?",
+    a: "Não prometemos manter ou recuperar Hz, HDR, sincronização adaptativa ou fidelidade de cor. Esses recursos dependem do painel e do firmware do fabricante. Reparamos falhas elétricas e eletrônicas (fonte, backlight, conectores, placa lógica) e informamos por escrito o que não é recuperável.",
+  },
+  {
+    q: "Quando o problema é resolvido em nível de placa?",
+    a: "Quando a falha está na placa lógica, na fonte interna ou no controlador de imagem (curto, capacitor estufado, trilha rompida, componente queimado). Nesses casos o serviço segue como reparo eletrônico em nível de componente — veja a página de conserto de placa.",
+  },
+  {
+    q: "O que a garantia de 90 dias cobre no conserto de monitor?",
+    a: "Cobre a mão de obra executada e a peça substituída, exclusivamente sobre o defeito descrito na ordem de serviço. Não cobre novos defeitos, mau uso, queda, líquidos, surtos elétricos, painel trincado, intervenção de terceiros ou remoção do lacre de serviço.",
   },
 ];
 
