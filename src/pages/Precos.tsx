@@ -10,8 +10,10 @@ import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { Card, CardContent } from "@/components/ui/card";
 import TrustStrip from "@/components/TrustStrip";
 import PageTableOfContents from "@/components/PageTableOfContents";
+import QuickPriceEstimator from "@/components/QuickPriceEstimator";
 
 const TOC = [
+  { id: "estimativa-rapida", label: "Estimativa rápida em 3 perguntas" },
   { id: "modalidades", label: "Modalidades e valores" },
   { id: "condicoes", label: "Condições e políticas" },
   { id: "tabela-servicos", label: "Preços por serviço" },
@@ -104,6 +106,7 @@ const Precos = () => {
             <div className="max-w-3xl mx-auto mt-8 space-y-4">
               <TrustStrip />
               <PageTableOfContents items={TOC} />
+              <QuickPriceEstimator />
             </div>
 
             <h2 id="modalidades" className="sr-only scroll-mt-24">
