@@ -31,7 +31,16 @@ const slugify = (v: string) =>
 
 const cidades = CIDADES.map((key) => {
   const l = (locations as Record<string, { name: string; slug: string; neighborhoods: string[] }>)[key];
-  return l;
+  if (!l) return l;
+  // Dedupe por slug: a fonte tem bairros repetidos em algumas cidades.
+  const seen = new Set<string>();
+  const neighborhoods = l.neighborhoods.filter((b) => {
+    const s = slugify(b);
+    if (seen.has(s)) return false;
+    seen.add(s);
+    return true;
+  });
+  return { ...l, neighborhoods };
 }).filter(Boolean);
 
 const MAP_SRC =
