@@ -161,6 +161,13 @@ const AreasAtendidas = () => (
 
       <section className="container mx-auto max-w-5xl px-4 py-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Mapa da área de atuação</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Se o mapa não carregar (conexão instável ou navegação sem JavaScript), a{" "}
+          <a href="#cidades-e-bairros" className="underline font-semibold">
+            lista completa de cidades e bairros
+          </a>{" "}
+          logo abaixo traz exatamente a mesma cobertura em texto.
+        </p>
         <div className="mt-4 overflow-hidden rounded-lg border border-border">
           <iframe
             title="Mapa da área atendida pela Mestre dos Serviços em Curitiba e Região Metropolitana"
