@@ -19,6 +19,7 @@ const SUMARIO = [
   { id: "temperatura", label: "Temperatura e limpeza" },
   { id: "quando-chamar", label: "Quando chamar um técnico" },
   { id: "faq", label: "Perguntas frequentes" },
+  { id: "proximos-passos", label: "Próximos passos" },
 ];
 
 const BLOCOS = [
