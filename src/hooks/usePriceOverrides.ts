@@ -33,15 +33,14 @@ export function usePriceOverrides(category?: PriceCategory) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const query = supabase.from("service_price_overrides").select("key, price, duration, note, item");
-      const { data, error } = category ? await query.like("key", `${category}.%`) : await query;
+      const { data: rows, error } = await supabase.rpc("get_service_price_overrides_public");
       if (cancelled || error || !data) return;
       const next: OverridesMap = { ...(readCache() ?? {}) };
-      for (const row of data as Array<{ key: string; price?: string | null; duration?: string | null; note?: string | null; item?: string | null }>) {
+      const data = (rows ?? []).filter((row) => (category ? row.key.startsWith(`${category}.`) : true));
+      for (const row of data as Array<{ key: string; price?: string | null; duration?: string | null; item?: string | null }>) {
         const partial: Partial<CatalogPriceItem> = {};
         if (row.price) partial.price = row.price;
         if (row.duration) partial.duration = row.duration;
-        if (row.note) partial.note = row.note;
         if (row.item) partial.item = row.item;
         if (Object.keys(partial).length) next[row.key] = partial;
       }
