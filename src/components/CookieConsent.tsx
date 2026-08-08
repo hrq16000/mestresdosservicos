@@ -2,7 +2,15 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Cookie } from "lucide-react";
-import { loadAdSense, updateConsentMode } from "@/lib/ads";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  CONSENT_POLICY_VERSION,
+  getConsentSessionId,
+  loadAdSense,
+  readConsentPreferences,
+  updateConsentMode,
+  type ConsentChoice,
+} from "@/lib/ads";
 
 const STORAGE_KEY = "mds_consent";
 
@@ -19,8 +27,9 @@ const CookieConsent = () => {
     try {
       const v = localStorage.getItem(STORAGE_KEY);
       if (!v) setVisible(true);
-      updateConsentMode(v === "granted");
-      if (v === "granted") loadAdSense();
+      const preferences = readConsentPreferences();
+      updateConsentMode(preferences);
+      if (preferences.ads) loadAdSense();
     } catch {
       /* noop */
     }
@@ -29,14 +38,29 @@ const CookieConsent = () => {
     return () => window.removeEventListener("mds-consent-reopen", reopen);
   }, []);
 
-  const decide = (value: "granted" | "denied") => {
+  const decide = (choice: ConsentChoice) => {
+    const value = choice === "all" ? "granted" : choice;
+    const preferences = {
+      analytics: choice === "all" || choice === "analytics",
+      ads: choice === "all",
+    };
     try {
       localStorage.setItem(STORAGE_KEY, value);
       window.dispatchEvent(
         new CustomEvent("mds-consent-change", { detail: value })
       );
-      updateConsentMode(value === "granted");
-      if (value === "granted") loadAdSense();
+      updateConsentMode(preferences);
+      if (preferences.ads) loadAdSense();
+      void supabase.from("consent_preferences").insert({
+        session_id: getConsentSessionId(),
+        analytics_storage: preferences.analytics,
+        ad_storage: preferences.ads,
+        ad_user_data: preferences.ads,
+        ad_personalization: preferences.ads,
+        policy_version: CONSENT_POLICY_VERSION,
+        page_path: window.location.pathname.slice(0, 300),
+        user_agent: navigator.userAgent.slice(0, 500),
+      }).then(undefined, () => {});
     } catch {
       /* noop */
     }
@@ -56,9 +80,9 @@ const CookieConsent = () => {
       <div className="flex items-center gap-2.5">
         <Cookie className="h-4 w-4 text-secondary shrink-0" aria-hidden />
         <p className="flex-1 text-xs leading-snug text-foreground/85">
-          Usamos cookies para medir cliques em CTAs.{" "}
-          <Link to="/termos-orcamento-pre-aprovado" className="underline text-secondary">
-            Saiba mais
+          Cookies de analytics medem o uso; cookies de anúncios permitem personalização. Você escolhe cada finalidade.{" "}
+          <Link to="/politica-de-cookies-e-anuncios" className="underline text-secondary">
+            Política de Cookies
           </Link>
         </p>
       </div>
@@ -74,12 +98,21 @@ const CookieConsent = () => {
         </Button>
         <Button
           size="sm"
+          variant="outline"
+          className="min-h-11 md:min-h-9 flex-1 md:flex-none"
+          onClick={() => decide("analytics")}
+          aria-label="Aceitar apenas cookies de analytics"
+        >
+          Só analytics
+        </Button>
+        <Button
+          size="sm"
           variant="whatsapp"
           className="min-h-11 md:min-h-9 flex-1 md:flex-none"
-          onClick={() => decide("granted")}
+          onClick={() => decide("all")}
           aria-label="Aceitar cookies de medição"
         >
-          Aceitar
+          Aceitar todos
         </Button>
       </div>
     </div>

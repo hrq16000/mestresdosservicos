@@ -1,8 +1,9 @@
 /**
- * Sitemap de imagens (Google Images) — roda DEPOIS do build, lendo dist/
- * para resolver os nomes com hash dos assets e garantir que cada URL existe.
+ * Relatório de imagens — roda DEPOIS do build, lendo dist/ para resolver hashes.
+ * As URLs de páginas permanecem apenas nos sitemaps canônicos; isto evita
+ * duplicidade entre sitemap-images.xml e os sitemaps de localidades.
  */
-import { existsSync, readdirSync, writeFileSync, readFileSync } from "fs";
+import { existsSync, readdirSync, writeFileSync, rmSync, mkdirSync } from "fs";
 import { resolve } from "path";
 import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 import { IMAGE_CREDITS } from "../src/data/imageCredits";
@@ -31,34 +32,15 @@ const localRoutes = PRERENDER_ROUTES.filter((r) =>
   /^\/(bairro|local|tecnicos|cidade|capital)\//.test(r.path) || r.path === "/",
 );
 
-const urls = localRoutes.map((r) => {
-  const imgs = resolved
-    .map(
-      (i) => `    <image:image>
-      <image:loc>${i.url}</image:loc>
-      <image:title>${esc(`${i.file.replace(/\.[a-z]+$/i, "")} — ${r.title ?? ""}`.slice(0, 120))}</image:title>
-      <image:license>${esc(i.licenseUrl)}</image:license>
-    </image:image>`,
-    )
-    .join("\n");
-  return `  <url>\n    <loc>${SITE}${r.path}</loc>\n${imgs}\n  </url>`;
-});
-
-const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.join("\n")}
-</urlset>
-`;
-
-writeFileSync(resolve(DIST, "sitemap-images.xml"), xml);
-writeFileSync(resolve("public/sitemap-images.xml"), xml);
-
-// Garante o registro no índice de sitemaps
-const idxPath = resolve("public/sitemap-index.xml");
-let idx = readFileSync(idxPath, "utf8");
-if (!idx.includes("sitemap-images.xml")) {
-  idx = idx.replace("</sitemapindex>", `  <sitemap><loc>${SITE}/sitemap-images.xml</loc></sitemap>\n</sitemapindex>`);
-  writeFileSync(idxPath, idx);
-  writeFileSync(resolve(DIST, "sitemap-index.xml"), idx);
+for (const target of [resolve(DIST, "sitemap-images.xml"), resolve("public/sitemap-images.xml")]) {
+  if (existsSync(target)) rmSync(target);
 }
-console.log(`✅ sitemap-images.xml — ${localRoutes.length} rotas × ${resolved.length} imagens licenciadas.`);
+
+const reportDir = resolve(DIST, "relatorios");
+mkdirSync(reportDir, { recursive: true });
+writeFileSync(resolve(reportDir, "imagens-indexaveis.json"), JSON.stringify({
+  generatedAt: new Date().toISOString(),
+  routesCovered: localRoutes.length,
+  licensedImages: resolved.map((image) => ({ url: image.url, license: image.licenseUrl })),
+}, null, 2));
+console.log(`✅ imagens indexáveis — ${localRoutes.length} rotas e ${resolved.length} imagens licenciadas, sem sitemap duplicado.`);
