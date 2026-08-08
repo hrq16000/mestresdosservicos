@@ -29,7 +29,6 @@ const WhatsAppFloat = () => {
           href="tel:+5541997452053"
           data-cta-surface="float_desktop"
           data-cta-placement="float"
-          onClick={() => trackPhone({ surface: "float_desktop", label: "Ligar agora", placement: "float" })}
           className="hidden md:inline-flex items-center gap-2 bg-background text-foreground border border-border px-4 py-3 rounded-full shadow-lg hover:bg-muted transition-all hover:scale-105"
           aria-label="Ligar agora para (41) 9 9745-2053"
         >
