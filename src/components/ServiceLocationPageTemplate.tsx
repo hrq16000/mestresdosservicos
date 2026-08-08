@@ -43,6 +43,8 @@ interface ServiceLocationPageTemplateProps {
   testimonials?: { name: string; neighborhood?: string; rating?: number; text: string }[];
   /** FAQs adicionais específicas do serviço (mantém as base). */
   extraFaqs?: { q: string; a: string }[];
+  /** Bloco extra renderizado no fim do <main> (ex.: links de cluster). */
+  extraContent?: ReactNode;
 }
 
 const ServiceLocationPageTemplate = ({
@@ -63,6 +65,7 @@ const ServiceLocationPageTemplate = ({
   testimonials,
   extraFaqs,
   extraSchemas,
+  extraContent,
 }: ServiceLocationPageTemplateProps) => {
   const overrides = usePriceOverrides(priceCatalogCategory);
   const mergedPriceTable = priceTable && priceCatalogCategory
@@ -541,6 +544,7 @@ const ServiceLocationPageTemplate = ({
           </div>
         </section>
         <LocalServiceGallery city={city} count={6} />
+        {extraContent}
       </main>
       <Footer />
       <WhatsAppFloat />
