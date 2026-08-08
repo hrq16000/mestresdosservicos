@@ -7,6 +7,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import PageBreadcrumbs from "./PageBreadcrumbs";
 import MidPriceCTA from "./MidPriceCTA";
 import CategoryPricingBlock from "./CategoryPricingBlock";
 import FacilitiesNav from "./FacilitiesNav";
