@@ -47,6 +47,33 @@ const cidades = CIDADES.map((key) => {
 const MAP_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=-49.55%2C-25.68%2C-48.95%2C-25.20&layer=mapnik&marker=-25.4284%2C-49.2733";
 
+const FAQS = [
+  {
+    q: "Quais cidades e bairros vocês atendem em Curitiba e região?",
+    a: "Atendemos Curitiba e a Região Metropolitana — São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara. A lista de bairros por cidade está nesta página. Regiões limítrofes costumam ser atendidas mediante confirmação prévia.",
+  },
+  {
+    q: "Meu bairro não aparece na lista. Vocês atendem mesmo assim?",
+    a: "Em muitos casos sim. Envie o bairro e o CEP pelo WhatsApp que confirmamos a cobertura e a janela de atendimento disponível antes de qualquer deslocamento.",
+  },
+  {
+    q: "Em quanto tempo consigo atendimento no meu bairro?",
+    a: "O prazo depende da agenda do dia, do tipo de serviço e da distância. Após a triagem com fotos ou vídeos pelo WhatsApp, informamos a janela de atendimento possível antes de fechar o orçamento.",
+  },
+  {
+    q: "Como confirmo que o atendimento no meu endereço está garantido?",
+    a: "A confirmação é feita pelo WhatsApp: enviamos por escrito o endereço, a janela de atendimento, o escopo do serviço e o valor de referência. Só há deslocamento após esse aceite.",
+  },
+  {
+    q: "Preciso enviar fotos ou vídeos antes do atendimento?",
+    a: "Sim. A triagem com mídia é obrigatória em todos os pedidos. Ela evita visita desnecessária, reduz o tempo de diagnóstico e deixa o orçamento mais preciso.",
+  },
+  {
+    q: "O deslocamento até bairros mais distantes tem custo adicional?",
+    a: "Pode haver custo adicional conforme a distância e o horário. Qualquer acréscimo é informado por escrito no WhatsApp antes do agendamento — nunca depois do serviço.",
+  },
+];
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -74,6 +101,15 @@ const schema = {
         position: i + 1,
         name: c.name,
         item: `https://www.mestredosservicos.com.br/${c.slug}`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${CANONICAL}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
   ],
