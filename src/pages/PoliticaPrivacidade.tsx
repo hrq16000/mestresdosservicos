@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     q: "Vocês usam cookies?",
-    a: "Usamos cookies essenciais de funcionamento e cookies de medição de audiência, aceitos pelo banner de consentimento. Você pode recusar os não essenciais sem perder acesso ao site.",
+    a: "Usamos cookies essenciais de funcionamento e cookies de medição de audiência, aceitos pelo banner de consentimento. Também podemos exibir anúncios de terceiros (incluindo Google), que usam cookies próprios — os detalhes e as formas de recusa estão na Política de Cookies e Anúncios. Você pode recusar os não essenciais sem perder acesso ao site.",
   },
 ];
 
@@ -168,6 +168,8 @@ const PoliticaPrivacidade = () => (
                 <Link to="/termos-orcamento-pre-aprovado" className="underline">Termos, Condições e Valores</Link>
                 {" · "}
                 <Link to="/politica-pecas-do-cliente" className="underline">Política de peças do cliente</Link>
+                {" · "}
+                <Link to="/politica-de-cookies-e-anuncios" className="underline">Cookies e Anúncios</Link>
               </p>
             </div>
           </div>
