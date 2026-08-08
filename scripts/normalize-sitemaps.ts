@@ -13,7 +13,7 @@ import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const ROOT = path.resolve(process.cwd(), "public");
-const TODAY = new Date().toISOString().slice(0, 10);
+
 
 const appSource = fs.readFileSync(path.resolve(process.cwd(), "src/App.tsx"), "utf8");
 const routes = Array.from(appSource.matchAll(/path="([^"]+)"/g)).map((m) => m[1]);
