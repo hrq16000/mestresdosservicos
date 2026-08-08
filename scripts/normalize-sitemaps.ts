@@ -106,7 +106,8 @@ for (const file of ordered) {
 const indexXml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
   `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-  ...kept.map((f) => `  <sitemap><loc>${SITE}/${f}</loc><lastmod>${TODAY}</lastmod></sitemap>`),
+  // Sem <lastmod>: a data de build não é sinal de alteração real de conteúdo.
+  ...kept.map((f) => `  <sitemap><loc>${SITE}/${f}</loc></sitemap>`),
   `</sitemapindex>`,
   ``,
 ].join("\n");
