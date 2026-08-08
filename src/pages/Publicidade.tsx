@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import PublicidadeLeadForm from "@/components/PublicidadeLeadForm";
+import MidiaKitDownloadButton from "@/components/MidiaKitDownloadButton";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/publicidade";
 const WA =
@@ -51,6 +53,18 @@ const midiaKit = [
 
 const faqs = [
   {
+    q: "Quais formatos estão disponíveis e como é a aprovação da peça?",
+    a: "Display responsivo, patrocínio de seção, presença por localidade e publieditorial. Toda peça passa por revisão editorial antes de entrar no ar: verificamos rotulagem de publicidade, ausência de promessas irreais e adequação ao contexto técnico da página.",
+  },
+  {
+    q: "Qual é o prazo entre a aprovação e a veiculação?",
+    a: "Após o aceite da proposta e o envio da arte ou do briefing, a publicação ocorre na próxima janela de deploy do portal. Datas e posicionamentos são confirmados por escrito no WhatsApp comercial antes da veiculação.",
+  },
+  {
+    q: "Posso escolher territórios específicos?",
+    a: "Sim. É possível concentrar a exposição em páginas de uma cidade ou conjunto de bairros de Curitiba e Região Metropolitana, conforme a disponibilidade do quadro abaixo.",
+  },
+  {
     q: "Vocês divulgam números de tráfego auditados?",
     a: "Compartilhamos os relatórios da conta de analytics diretamente com o anunciante interessado, mediante contato comercial. Não publicamos estimativas não verificadas nesta página.",
   },
@@ -66,6 +80,14 @@ const faqs = [
     q: "Como contrato um espaço?",
     a: "Fale pelo WhatsApp (41) 9 9745-2053 ou pela página de Contato informando formato desejado, período e região de interesse. Retornamos com disponibilidade e condições.",
   },
+];
+
+const disponibilidade: { local: string; formatos: string; status: string }[] = [
+  { local: "Curitiba", formatos: "Display, patrocínio de seção, publieditorial", status: "Consultar disponibilidade" },
+  { local: "São José dos Pinhais", formatos: "Display, presença por localidade", status: "Consultar disponibilidade" },
+  { local: "Pinhais / Colombo", formatos: "Display, presença por localidade", status: "Consultar disponibilidade" },
+  { local: "Araucária / Campo Largo", formatos: "Display, presença por localidade", status: "Consultar disponibilidade" },
+  { local: "Piraquara", formatos: "Display", status: "Consultar disponibilidade" },
 ];
 
 const schema = {
