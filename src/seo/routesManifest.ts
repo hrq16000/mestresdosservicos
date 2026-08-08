@@ -871,6 +871,13 @@ PRERENDER_ROUTES.push(
     schemas: [localBusiness],
   },
   {
+    path: "/areas-atendidas",
+    title: "Áreas atendidas: cidades e bairros | Mestre dos Serviços",
+    description:
+      "Mapa e lista completa das cidades e bairros atendidos em Curitiba e Região Metropolitana: elétrica, hidráulica, pintura, TI, CFTV e assistência técnica.",
+    schemas: [localBusiness],
+  },
+  {
     path: "/termos-orcamento-pre-aprovado",
     title: "Termos de orçamento pré-aprovado | Mestre dos Serviços",
     description: "Termos da política de orçamento pré-aprovado, taxa de visita técnica e diagnóstico de eletrodomésticos. Conformidade com o CDC.",

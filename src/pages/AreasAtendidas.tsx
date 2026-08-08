@@ -1,0 +1,185 @@
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
+import { MapPin } from "lucide-react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import { locations } from "@/data/locations";
+
+const CANONICAL = "https://www.mestredosservicos.com.br/areas-atendidas";
+
+const CIDADES = [
+  "curitiba",
+  "sao-jose-dos-pinhais",
+  "pinhais",
+  "colombo",
+  "araucaria",
+  "campo-largo",
+  "piraquara",
+] as const;
+
+type CityKey = (typeof CIDADES)[number];
+
+const slugify = (v: string) =>
+  v
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const cidades = CIDADES.map((key) => {
+  const l = (locations as Record<string, { name: string; slug: string; neighborhoods: string[] }>)[key];
+  if (!l) return l;
+  // Dedupe por slug: a fonte tem bairros repetidos em algumas cidades.
+  const seen = new Set<string>();
+  const neighborhoods = l.neighborhoods.filter((b) => {
+    const s = slugify(b);
+    if (seen.has(s)) return false;
+    seen.add(s);
+    return true;
+  });
+  return { ...l, neighborhoods };
+}).filter(Boolean);
+
+const MAP_SRC =
+  "https://www.openstreetmap.org/export/embed.html?bbox=-49.55%2C-25.68%2C-48.95%2C-25.20&layer=mapnik&marker=-25.4284%2C-49.2733";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${CANONICAL}#webpage`,
+      url: CANONICAL,
+      name: "Áreas atendidas | Mestre dos Serviços",
+      description:
+        "Mapa e lista completa de cidades e bairros atendidos pela Mestre dos Serviços em Curitiba e Região Metropolitana.",
+      publisher: { "@id": "https://www.mestredosservicos.com.br/#organization" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: "https://www.mestredosservicos.com.br/" },
+        { "@type": "ListItem", position: 2, name: "Áreas atendidas", item: CANONICAL },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      name: "Cidades atendidas",
+      itemListElement: cidades.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.name,
+        item: `https://www.mestredosservicos.com.br/${c.slug}`,
+      })),
+    },
+  ],
+};
+
+const AreasAtendidas = () => (
+  <>
+    <Helmet>
+      <title>Áreas atendidas: cidades e bairros | Mestre dos Serviços</title>
+      <meta
+        name="description"
+        content="Veja no mapa e na lista completa todas as cidades e bairros atendidos em Curitiba e Região Metropolitana: elétrica, hidráulica, pintura, TI, CFTV e assistência técnica."
+      />
+      <link rel="canonical" href={CANONICAL} />
+      <meta property="og:title" content="Áreas atendidas | Mestre dos Serviços" />
+      <meta property="og:url" content={CANONICAL} />
+      <meta property="og:type" content="website" />
+      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+    </Helmet>
+
+    <Header />
+
+    <main id="main-content" className="bg-background">
+      <section className="border-b border-border bg-muted/30">
+        <div className="container mx-auto max-w-5xl px-4 py-10 md:py-14">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Cobertura</p>
+          <h1 className="mt-2 text-2xl font-bold leading-tight text-foreground md:text-4xl">
+            Áreas atendidas em Curitiba e Região Metropolitana
+          </h1>
+          <p className="mt-3 max-w-3xl text-sm text-muted-foreground md:text-base">
+            Equipe própria com deslocamento diário por Curitiba e cidades vizinhas. Confira abaixo o mapa da área de
+            atuação e a lista de bairros por cidade — se o seu bairro não aparecer, fale conosco: em muitos casos
+            atendemos regiões limítrofes no mesmo dia.
+          </p>
+          <div className="mt-5">
+            <WhatsAppCTAButton
+              surface="areas_atendidas_hero"
+              placement="hero"
+              label="Confirmar atendimento no meu bairro"
+              showNotice
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="container mx-auto max-w-5xl px-4 py-10">
+        <h2 className="text-xl font-bold text-foreground md:text-2xl">Mapa da área de atuação</h2>
+        <div className="mt-4 overflow-hidden rounded-lg border border-border">
+          <iframe
+            title="Mapa da área atendida pela Mestre dos Serviços em Curitiba e Região Metropolitana"
+            src={MAP_SRC}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-[320px] w-full md:h-[420px]"
+          />
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">
+          Mapa base: OpenStreetMap. Raio aproximado de atendimento a partir de Curitiba.
+        </p>
+      </section>
+
+      <section className="border-t border-border bg-muted/20">
+        <div className="container mx-auto max-w-5xl px-4 py-10">
+          <h2 className="text-xl font-bold text-foreground md:text-2xl">Cidades e bairros atendidos</h2>
+          <div className="mt-6 space-y-8">
+            {cidades.map((c) => (
+              <article key={c.slug} id={c.slug}>
+                <h3 className="flex items-center gap-2 text-base font-semibold text-foreground">
+                  <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <Link to={`/${c.slug}`} className="underline-offset-2 hover:underline">
+                    {c.name}
+                  </Link>
+                  <span className="text-xs font-normal text-muted-foreground">
+                    ({c.neighborhoods.length} bairros listados)
+                  </span>
+                </h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {c.neighborhoods.map((b) => (
+                    <li
+                      key={`${c.slug}-${slugify(b)}`}
+                      className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-xs text-card-foreground"
+                    >
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 text-sm text-muted-foreground">
+            Veja também{" "}
+            <Link to="/cidades-atendidas" className="underline font-semibold">
+              cidades atendidas
+            </Link>{" "}
+            e{" "}
+            <Link to="/bairros-atendidos" className="underline font-semibold">
+              bairros atendidos
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+    <WhatsAppFloat />
+  </>
+);
+
+export default AreasAtendidas;

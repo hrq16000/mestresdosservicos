@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import MidiaKitDownloadButton from "@/components/MidiaKitDownloadButton";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
 import logo from "@/assets/logo.webp";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
@@ -149,6 +150,12 @@ const Footer = () => {
             <Link to="/publicidade" className="underline font-semibold">
               Publicidade e patrocínio
             </Link>.
+          </p>
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-3 text-xs">
+            <Link to="/areas-atendidas" className="underline font-semibold">
+              Áreas atendidas
+            </Link>
+            <MidiaKitDownloadButton surface="footer_midiakit" label="Mídia kit (PDF)" className="text-xs" />
           </p>
           {/* Atalhos do site */}
           <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-secondary-foreground/80">
