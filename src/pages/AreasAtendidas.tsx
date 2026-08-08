@@ -183,7 +183,7 @@ const AreasAtendidas = () => (
       </section>
 
       <section className="border-t border-border bg-muted/20">
-        <div className="container mx-auto max-w-5xl px-4 py-10">
+        <div className="container mx-auto max-w-5xl px-4 py-10" id="cidades-e-bairros">
           <h2 className="text-xl font-bold text-foreground md:text-2xl">Cidades e bairros atendidos</h2>
           <div className="mt-6 space-y-8">
             {cidades.map((c) => (
@@ -207,6 +207,16 @@ const AreasAtendidas = () => (
                     </li>
                   ))}
                 </ul>
+                <div className="mt-3">
+                  <WhatsAppCTAButton
+                    surface="areas_atendidas_cidade"
+                    placement="mid"
+                    size="sm"
+                    variant="outline"
+                    defaultCity={c.name}
+                    label={`Confirmar atendimento em ${c.name}`}
+                  />
+                </div>
               </article>
             ))}
           </div>
