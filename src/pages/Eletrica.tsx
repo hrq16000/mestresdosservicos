@@ -35,10 +35,10 @@ const Eletrica = () => {
   return (
     <>
       <Helmet>
-        <title>Eletricista Residencial e Predial em Curitiba e Região | Mestre dos Serviços</title>
+        <title>Eletricista em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Eletricista residencial, predial e emergencial em Curitiba, São José dos Pinhais, Pinhais, Colombo e em todo o Brasil via rede de parceiros. Instalação, conserto, quadros elétricos Schneider/Siemens/WEG, disjuntores, laudos NR-10 e bairros nobres. Desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
+          content="Eletricista residencial e predial em Curitiba e região: instalações, quadros, disjuntores e laudos NR-10. A partir de R$ 99,99. WhatsApp (41) 99745-2053."
         />
         <meta name="keywords" content="eletricista curitiba, eletricista residencial, eletricista predial, instalação elétrica, quadro schneider, disjuntor siemens, weg, laudo nr-10, eletricista são josé dos pinhais, eletricista pinhais, eletricista emergência, eletricista brasil" />
         <meta property="og:title" content="Eletricista 24h em Curitiba e Brasil | Mestre dos Serviços" />
