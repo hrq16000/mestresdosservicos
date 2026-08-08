@@ -184,7 +184,8 @@ const BlogPost = () => {
                 width={1200}
                 height={800}
                 loading="eager"
-                fetchPriority="high"
+                // @ts-expect-error React 18 DOM só reconhece o atributo em minúsculas
+                fetchpriority="high"
                 decoding="async" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "/blog/placeholder.svg"; (e.currentTarget as HTMLImageElement).onerror = null; }}
                 className="w-full h-full object-cover"
               />

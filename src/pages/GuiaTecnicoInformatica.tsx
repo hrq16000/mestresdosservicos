@@ -19,6 +19,7 @@ const SUMARIO = [
   { id: "temperatura", label: "Temperatura e limpeza" },
   { id: "quando-chamar", label: "Quando chamar um técnico" },
   { id: "faq", label: "Perguntas frequentes" },
+  { id: "proximos-passos", label: "Próximos passos" },
 ];
 
 const BLOCOS = [
@@ -103,6 +104,30 @@ const FAQ = [
   {
     q: "Quanto custam os serviços rápidos de informática?",
     a: "Serviços rápidos partem de R$ 99,99 por 30 minutos. Serviços com peça, bancada ou escopo maior são orçados após a triagem, sempre com aprovação prévia.",
+  },
+  {
+    q: "Meu notebook liga mas a tela fica preta — o que isso indica?",
+    a: "Tela preta com ventoinha girando costuma apontar para vídeo, cabo flat ou memória mal encaixada. O teste que separa os casos é ligar um monitor externo: se a imagem aparece nele, o problema está na tela ou no flat; se não aparece, a investigação vai para memória, vídeo ou placa-mãe.",
+  },
+  {
+    q: "Formatar o computador apaga meus arquivos?",
+    a: "A formatação recria o sistema e apaga a partição escolhida. Por isso, fazemos backup verificado dos arquivos antes de qualquer instalação limpa e conferimos a restauração com você ao final do serviço.",
+  },
+  {
+    q: "Quanto tempo demora uma formatação com backup?",
+    a: "Na maior parte dos casos, entre duas e quatro horas, dependendo do volume de dados e da velocidade do disco. Máquinas com disco mecânico e muitos arquivos podem levar mais tempo — informamos a estimativa ainda na triagem.",
+  },
+  {
+    q: "O Wi-Fi cai só em alguns cômodos. É problema do provedor?",
+    a: "Quase sempre não. Queda localizada é cobertura: posição do roteador, paredes, interferência de canal ou equipamento antigo. A solução costuma ser reposicionamento, troca de canal, repetidor bem posicionado ou sistema mesh, avaliado no local.",
+  },
+  {
+    q: "Vocês atendem empresas e condomínios?",
+    a: "Sim. Atendemos chamados avulsos e contratos recorrentes de suporte, redes e backup para escritórios, clínicas, comércios e condomínios em Curitiba e região metropolitana, com escopo e valor autorizados antes da execução.",
+  },
+  {
+    q: "É seguro entregar o equipamento com meus dados dentro?",
+    a: "Sim. Registramos a ordem de serviço, trabalhamos apenas no escopo autorizado e não acessamos arquivos pessoais além do necessário para o reparo. Quando há risco de perda de dados, o backup é feito antes de qualquer intervenção.",
   },
 ];
 
@@ -290,6 +315,46 @@ const GuiaTecnicoInformatica = () => {
                       </div>
                     ))}
                   </dl>
+                </section>
+
+                <section id="proximos-passos" className="scroll-mt-24 mt-12">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-3">
+                    Próximos passos
+                  </h2>
+                  <p className="text-muted-foreground mb-5 max-w-2xl">
+                    Se o diagnóstico deste guia apontou o caminho, o passo seguinte é a triagem. Envie
+                    fotos e vídeos do equipamento e do sintoma pelo WhatsApp — com esse material
+                    definimos escopo e faixa de valor antes de qualquer deslocamento ou cobrança.
+                  </p>
+                  <div className="rounded-2xl border border-border bg-card p-5 md:p-6">
+                    <ol className="space-y-2 text-sm text-muted-foreground mb-5 list-decimal pl-5">
+                      <li>Descreva o sintoma e quando ele começou.</li>
+                      <li>Envie fotos do equipamento e um vídeo curto da falha acontecendo.</li>
+                      <li>Receba escopo, prazo e faixa de valor — só então autorize a execução.</li>
+                    </ol>
+                    <WhatsAppCTAButton
+                      defaultService="Informática"
+                      defaultCity="Curitiba"
+                      placement="final"
+                      showNotice
+                      surface="guia_informatica_proximos_passos"
+                    />
+                    <p className="text-xs text-muted-foreground mt-4">
+                      Prefere ler antes de contratar?{" "}
+                      <Link to="/informatica-curitiba" className="underline font-medium">
+                        assistência de informática em Curitiba
+                      </Link>
+                      ,{" "}
+                      <Link to="/formatacao-computador" className="underline font-medium">
+                        formatação com backup
+                      </Link>{" "}
+                      e{" "}
+                      <Link to="/upgrade-hardware" className="underline font-medium">
+                        upgrade de SSD e memória
+                      </Link>
+                      .
+                    </p>
+                  </div>
                 </section>
               </div>
             </div>

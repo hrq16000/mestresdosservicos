@@ -1794,6 +1794,13 @@ export const ARTICLES: BlogArticle[] = [
       <h2>Como funciona o diagnóstico no Mestre dos Serviços</h2>
       <p>Você manda fotos e um vídeo curto do sintoma pelo WhatsApp, fazemos a triagem, informamos a faixa de valor e só depois da sua autorização escrita o serviço começa. O atendimento cobre Curitiba e região metropolitana; veja também nossa página de <a href="/informatica-curitiba">assistência técnica em informática em Curitiba</a> e o <a href="/guia-tecnico-informatica">guia técnico de informática</a> com o passo a passo completo do cluster.</p>
       <p>Se o diagnóstico apontar componente eletrônico, o caminho é o <a href="/servicos/conserto-placa">reparo de placa</a>; se for lentidão e sistema, a rota é <a href="/formatacao-computador">formatação com backup</a> ou <a href="/upgrade-hardware">upgrade de SSD e memória</a>.</p>
+      <h2>Próximos passos</h2>
+      <ol>
+        <li>Anote o sintoma exato: LED acende? ventoinha gira? aparece imagem em monitor externo?</li>
+        <li>Grave um vídeo curto da tentativa de ligar e tire fotos do carregador e da etiqueta do modelo.</li>
+        <li>Envie tudo pelo WhatsApp para triagem — devolvemos escopo, prazo e faixa de valor antes de qualquer deslocamento.</li>
+      </ol>
+      <p>Atendimento em Curitiba e região metropolitana: <a href="/informatica-curitiba">assistência de informática em Curitiba</a> e <a href="/manutencao-notebook">manutenção de notebook</a>.</p>
     `,
     faq: [
       { q: "Notebook não liga e não acende nenhum LED. É placa-mãe?", a: "Nem sempre. Antes de concluir isso, teste outra tomada, outro carregador compatível e faça o hard reset segurando o botão de energia por 30 segundos sem fonte e sem bateria. Só depois disso o diagnóstico eletrônico faz sentido." },
@@ -1848,6 +1855,13 @@ export const ARTICLES: BlogArticle[] = [
       <h2>Ordem recomendada de investimento</h2>
       <p>Se o orçamento é curto, siga esta sequência: limpeza de inicialização e verificação de malware, depois limpeza interna e pasta térmica, depois SSD, depois memória. Trocar a máquina inteira só se justifica quando o processador já não atende ao uso ou quando a soma dos reparos passa de metade do valor de um equipamento equivalente — e dizemos isso com franqueza no diagnóstico.</p>
       <p>Precisa de ajuda para descobrir o gargalo do seu equipamento? Veja o <a href="/guia-tecnico-informatica">guia técnico de informática</a>, a página de <a href="/informatica-curitiba">assistência em informática em Curitiba</a> ou fale com a nossa <a href="/suporte-tecnico">equipe de suporte técnico</a>.</p>
+      <h2>Próximos passos</h2>
+      <ol>
+        <li>Abra o Gerenciador de Tarefas e anote qual recurso fica em 100%: disco, memória ou CPU.</li>
+        <li>Fotografe a tela do gerenciador e a configuração do equipamento (Sistema &gt; Sobre).</li>
+        <li>Envie pelo WhatsApp para triagem: indicamos o gargalo real e a faixa de valor antes de executar.</li>
+      </ol>
+      <p>Rotas diretas: <a href="/upgrade-hardware">upgrade de SSD e memória</a>, <a href="/formatacao-computador">formatação com backup</a> e <a href="/suporte-tecnico">suporte técnico</a>.</p>
     `,
     faq: [
       { q: "Trocar o HD por SSD deixa o computador mais rápido mesmo?", a: "Sim, e costuma ser o upgrade de maior impacto percebido em máquinas com disco mecânico. Inicialização, abertura de programas e resposta do sistema melhoram de forma bem visível, mesmo sem trocar processador." },
