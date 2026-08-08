@@ -34,9 +34,9 @@ export function usePriceOverrides(category?: PriceCategory) {
     let cancelled = false;
     (async () => {
       const { data: rows, error } = await supabase.rpc("get_service_price_overrides_public");
-      if (cancelled || error || !data) return;
+      if (cancelled || error || !rows) return;
       const next: OverridesMap = { ...(readCache() ?? {}) };
-      const data = (rows ?? []).filter((row) => (category ? row.key.startsWith(`${category}.`) : true));
+      const data = rows.filter((row) => (category ? row.key.startsWith(`${category}.`) : true));
       for (const row of data as Array<{ key: string; price?: string | null; duration?: string | null; item?: string | null }>) {
         const partial: Partial<CatalogPriceItem> = {};
         if (row.price) partial.price = row.price;
