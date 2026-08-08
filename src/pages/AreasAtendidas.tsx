@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { locations } from "@/data/locations";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/areas-atendidas";
@@ -98,6 +99,10 @@ const AreasAtendidas = () => (
     <main id="main-content" className="bg-background">
       <section className="border-b border-border bg-muted/30">
         <div className="container mx-auto max-w-5xl px-4 py-10 md:py-14">
+          <PageBreadcrumbs
+            className="mb-4"
+            items={[{ name: "Início", href: "/" }, { name: "Áreas atendidas" }]}
+          />
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Cobertura</p>
           <h1 className="mt-2 text-2xl font-bold leading-tight text-foreground md:text-4xl">
             Áreas atendidas em Curitiba e Região Metropolitana

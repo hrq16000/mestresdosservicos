@@ -7,6 +7,7 @@ import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
+import PageBreadcrumbs from "./PageBreadcrumbs";
 import MidPriceCTA from "./MidPriceCTA";
 import CategoryPricingBlock from "./CategoryPricingBlock";
 import FacilitiesNav from "./FacilitiesNav";
@@ -277,6 +278,15 @@ const ServicePageTemplate = ({
           {/* Hero */}
           <section className="bg-hero py-16 md:py-24">
             <div className="container">
+              <PageBreadcrumbs
+                tone="inverted"
+                className="mb-6"
+                items={[
+                  { name: "Início", href: "/" },
+                  { name: "Serviços", href: "/servicos" },
+                  { name: title },
+                ]}
+              />
               <div className="max-w-3xl mx-auto text-center">
                 <div className="w-20 h-20 mx-auto mb-6 bg-secondary/20 rounded-2xl flex items-center justify-center">
                   <Icon className="h-10 w-10 text-secondary" />
