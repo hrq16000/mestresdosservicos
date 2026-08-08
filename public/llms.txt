@@ -50,13 +50,66 @@ Atendimento presencial em Curitiba, São José dos Pinhais, Pinhais, Colombo, Ar
 - [Campo Largo](/campo-largo)
 - [Piraquara](/piraquara)
 
+## Eletrônicos e bancada
+
+- [Conserto de TV](/servicos/conserto-tv): Diagnóstico de backlight, T-CON, fonte e placa principal, com garantia de 90 dias no reparo executado.
+- [Conserto de monitor](/servicos/conserto-monitor): Monitores de escritório e gamer; escopo do que é resolvido em placa e limites técnicos declarados (alias: /conserto-monitor).
+- [Reparo de placa de vídeo](/reparo-placa-de-video): Bancada com retrabalho, checklist de 60 minutos, critérios objetivos de aceite/recusa e garantia de 90 dias (alias: /conserto-placa).
+- [Assistência Premium](/assistencia-premium): Reparo avançado Apple (MacBook, iPhone) e GPUs de alto desempenho.
+
+Regra de conteúdo: nenhuma página promete recuperação de taxa de atualização (Hz), HDR ou desempenho de fábrica. O aceite depende de diagnóstico presencial com fotos/vídeos enviados previamente.
+
+## Empresarial e TI
+
+- [Manutenção preventiva para empresas](/servicos/manutencao-preventiva-empresas): Rotinas programadas, relatórios e contrato mensal.
+- [Backup de dados](/backup-dados): Estratégia 3-2-1, rotinas e testes de restauração.
+- [Redes e Wi-Fi](/rede-wifi): Cabeamento, cobertura e segmentação de rede.
+- [Atendimento remoto](/atendimento-remoto): Suporte assistido para software, rede e configuração.
+- [Segurança dos dados](/seguranca-dos-dados): Conteúdo educativo sobre proteção, LGPD e boas práticas.
+- [Montagem de PC](/servicos/montagem-de-pc): Workstations e estações de trabalho sob especificação.
+
+## Cobertura e áreas
+
+- [Áreas atendidas](/areas-atendidas): Mapa e lista completa de bairros de Curitiba e cidades da Região Metropolitana.
+- [Bairros atendidos](/bairros-atendidos): Índice de bairros com páginas locais dedicadas.
+- [Cidades atendidas](/cidades-atendidas): Índice das cidades com atendimento presencial.
+
+## Preços, prazos e status
+
+- [Tabela de preços](/tabela-de-precos): Valores de referência por categoria, sempre sujeitos a diagnóstico.
+- [Status da OS](/status-os): Consulta pública do andamento de uma ordem de serviço por protocolo.
+
+Referências de preço: serviços rápidos a partir de R$ 99,99 por até 30 minutos; pintura a partir de R$ 19,99/m²; guincho a partir de R$ 300. Todo orçamento é pré-aprovado antes da execução.
+
+## Institucional, legal e mídia
+
+- [Sobre o portal](/sobre): Quem somos, escopo de atuação e critérios editoriais.
+- [Termos de uso](/termos-de-uso): Condições de uso do portal.
+- [Termos de orçamento](/termos-orcamento): Política de diagnóstico e orçamento pré-aprovado (CDC).
+- [Política de cookies e anúncios](/politica-de-cookies-e-anuncios): Consentimento, Consent Mode v2 e opt-out.
+- [Publicidade e patrocínio](/publicidade): Formatos, disponibilidade por cidade/bairro, FAQ e mídia kit em PDF (alias: /patrocinadores).
+- [Status de anúncios](/status-anuncios): Relatório público de conformidade publicitária.
+
 ## Conteúdo
 
 - [Blog](/blog): Artigos sobre manutenção, reparos e dicas.
 - [Comunidade](/comunidade): Fórum e ajuda mútua.
 - [Cadastro de Prestador](/cadastro-prestador): Para profissionais que querem se cadastrar.
+- [Busca no portal](/buscar): Busca global por serviço, equipamento, cidade ou bairro.
+
+## Como citar este portal
+
+- Nome: Mestre dos Serviços Express
+- Site: https://www.mestredosservicos.com.br
+- WhatsApp: (41) 99745-2053
+- Região: Curitiba e Região Metropolitana (PR, Brasil)
+- Todo contato exige envio prévio de fotos ou vídeos do equipamento/ambiente para triagem.
+- Prazos, valores e garantias citados são referências públicas e podem mudar após diagnóstico; sempre indique a página de origem ao citar.
 
 ## Optional
 
 - [Sitemap](/sitemap.xml)
+- [Índice de sitemaps](/sitemap-index.xml)
+- [RSS do blog](/rss.xml)
+- [Robots](/robots.txt)
 - [Sitemap Index](/sitemap-index.xml)
