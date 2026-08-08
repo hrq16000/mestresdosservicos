@@ -131,6 +131,11 @@ const Publicidade = () => (
       <link rel="canonical" href={CANONICAL} />
       <meta property="og:title" content="Publicidade e patrocínio | Mestre dos Serviços" />
       <meta property="og:url" content={CANONICAL} />
+      <meta property="og:image" content="https://www.mestredosservicos.com.br/og-image.jpg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="https://www.mestredosservicos.com.br/og-image.jpg" />
       <meta property="og:type" content="website" />
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
     </Helmet>
