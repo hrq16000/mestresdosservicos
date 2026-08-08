@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PublicidadeLeadForm from "@/components/PublicidadeLeadForm";
 import MidiaKitDownloadButton from "@/components/MidiaKitDownloadButton";
+import { trackClick } from "@/lib/track";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/publicidade";
 const WA =
@@ -131,6 +132,11 @@ const Publicidade = () => (
       <link rel="canonical" href={CANONICAL} />
       <meta property="og:title" content="Publicidade e patrocínio | Mestre dos Serviços" />
       <meta property="og:url" content={CANONICAL} />
+      <meta property="og:image" content="https://www.mestredosservicos.com.br/og-image.jpg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="https://www.mestredosservicos.com.br/og-image.jpg" />
       <meta property="og:type" content="website" />
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
     </Helmet>
@@ -151,8 +157,33 @@ const Publicidade = () => (
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <a href={WA} target="_blank" rel="noopener noreferrer" data-wa-cta="publicidade">
+              <a
+                href={WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-cta="publicidade"
+                data-cta-surface="publicidade_hero"
+                data-cta-placement="hero"
+              >
                 <MessageCircle className="mr-2 h-4 w-4" /> Falar com o comercial
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <a
+                href="mailto:contato@mestredosservicos.com.br?subject=Proposta%20de%20m%C3%ADdia"
+                data-cta-surface="publicidade_hero"
+                data-cta-placement="hero"
+                onClick={() =>
+                  trackClick({
+                    event: "email_click",
+                    category: "conversion",
+                    surface: "publicidade_hero",
+                    label: "email_comercial",
+                    placement: "hero",
+                  })
+                }
+              >
+                Enviar e-mail comercial
               </a>
             </Button>
             <Button asChild variant="outline" size="lg">

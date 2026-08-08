@@ -108,6 +108,23 @@ export function trackClick(params: TrackParams) {
       viewport_bucket: viewportBucket,
       viewport_width: w,
       traffic_origin: trafficOrigin,
+      device_type: w < 768 ? "mobile" : w < 1024 ? "tablet" : "desktop",
+      lead_channel: (() => {
+        // Origem comercial do clique: Ads (gclid/utm paid), SEO local (busca
+        // orgânica em rota de cidade/bairro), SEO geral, ou direto/referral.
+        const qs = new URLSearchParams(window.location.search);
+        const utms = getUtms() as Record<string, string | undefined>;
+        const medium = (utms.utm_medium || qs.get("utm_medium") || "").toLowerCase();
+        if (qs.get("gclid") || qs.get("wbraid") || qs.get("gbraid")) return "google_ads";
+        if (/cpc|ppc|paid/.test(medium)) return "paid";
+        const isLocalRoute = /^\/(curitiba|sao-jose-dos-pinhais|pinhais|colombo|araucaria|campo-largo|piraquara|tecnicos|bairros-atendidos|cidades-atendidas|areas-atendidas)/.test(
+          window.location.pathname,
+        );
+        if (trafficOrigin === "google" || trafficOrigin === "bing") {
+          return isLocalRoute ? "seo_local" : "seo_organico";
+        }
+        return isLocalRoute ? "local_direto" : trafficOrigin;
+      })(),
       ...persisted,
       page_path: window.location.pathname,
       timestamp: Date.now(),
