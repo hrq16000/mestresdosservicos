@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
-import { trackWhatsApp } from "@/lib/track";
+import { trackWhatsApp, trackPhone } from "@/lib/track";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 
 const WhatsAppFloat = () => {
@@ -24,6 +24,18 @@ const WhatsAppFloat = () => {
             Atendendo agora
           </span>
         )}
+        {/* Ligação direta — só no desktop, onde não há barra fixa inferior. */}
+        <a
+          href="tel:+5541997452053"
+          data-cta-surface="float_desktop"
+          data-cta-placement="float"
+          onClick={() => trackPhone({ surface: "float_desktop", label: "Ligar agora", placement: "float" })}
+          className="hidden md:inline-flex items-center gap-2 bg-background text-foreground border border-border px-4 py-3 rounded-full shadow-lg hover:bg-muted transition-all hover:scale-105"
+          aria-label="Ligar agora para (41) 9 9745-2053"
+        >
+          <Phone className="h-5 w-5" />
+          <span className="font-semibold">Ligar agora</span>
+        </a>
         <button
           onClick={() => {
             trackWhatsApp({ surface: "float", label: "Fale agora — resposta em minutos", placement: "float" });
