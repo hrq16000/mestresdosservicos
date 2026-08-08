@@ -10,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import {
   ARTICLES,
   getArticle,
-  TODAY_ISO,
+  getArticleDates,
   getArticleCover,
   buildCoverSrc,
 } from "@/data/blogArticles";
@@ -89,8 +89,8 @@ const BlogPost = () => {
     description: article.excerpt,
     keywords: article.keywords,
     inLanguage: "pt-BR",
-    datePublished: TODAY_ISO,
-    dateModified: TODAY_ISO,
+    datePublished: published,
+    dateModified: modified,
     author: [{ "@type": "Organization", name: "Mestre dos Serviços", url: SITE }],
     publisher: {
       "@type": "Organization",
@@ -153,8 +153,8 @@ const BlogPost = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={absCover} />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-        <meta property="article:published_time" content={TODAY_ISO} />
-        <meta property="article:modified_time" content={TODAY_ISO} />
+        <meta property="article:published_time" content={published} />
+        <meta property="article:modified_time" content={modified} />
         <meta property="article:section" content={article.category} />
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
