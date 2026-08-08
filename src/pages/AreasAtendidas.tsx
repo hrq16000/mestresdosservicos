@@ -142,13 +142,11 @@ const AreasAtendidas = () => (
                 </h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {c.neighborhoods.map((b) => (
-                    <li key={`${c.slug}-${b}`}>
-                      <Link
-                        to={`/${c.slug}/${slugify(b)}`}
-                        className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-xs text-card-foreground hover:border-primary hover:text-primary"
-                      >
-                        {b}
-                      </Link>
+                    <li
+                      key={`${c.slug}-${slugify(b)}`}
+                      className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-xs text-card-foreground"
+                    >
+                      {b}
                     </li>
                   ))}
                 </ul>
