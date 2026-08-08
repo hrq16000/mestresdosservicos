@@ -11,13 +11,90 @@ import { Card, CardContent } from "@/components/ui/card";
 import TrustStrip from "@/components/TrustStrip";
 import PageTableOfContents from "@/components/PageTableOfContents";
 import QuickPriceEstimator from "@/components/QuickPriceEstimator";
+import PageBreadcrumbs from "@/components/PageBreadcrumbs";
+import InternalLinkHub from "@/components/InternalLinkHub";
+import ContextualServiceLinks from "@/components/ContextualServiceLinks";
 
 const TOC = [
   { id: "estimativa-rapida", label: "Estimativa rápida em 3 perguntas" },
   { id: "modalidades", label: "Modalidades e valores" },
   { id: "condicoes", label: "Condições e políticas" },
   { id: "tabela-servicos", label: "Preços por serviço" },
+  { id: "perguntas-frequentes", label: "Perguntas frequentes sobre preços" },
 ];
+
+const SITE = "https://www.mestredosservicos.com.br";
+
+const FAQ = [
+  {
+    q: "A estimativa em 3 perguntas já é o valor final?",
+    a: "Não. É uma faixa de referência com base na modalidade e no escopo informados. O valor final é confirmado após a triagem com fotos ou vídeo e depende do diagnóstico, sempre com aprovação prévia antes de qualquer execução.",
+  },
+  {
+    q: "Como funciona o valor a partir de R$ 99,99?",
+    a: "Esse é o valor de referência da janela de Serviço Rápido, de até 30 minutos, com diagnóstico inicial incluso. Serviços que exigem mais tempo entram na modalidade estendida, com orçamento por escrito antes de começar.",
+  },
+  {
+    q: "Peças e materiais estão inclusos?",
+    a: "Não. Peças, materiais e eventuais taxas de deslocamento são cotados à parte e informados antes da aprovação, conforme o Código de Defesa do Consumidor.",
+  },
+  {
+    q: "Em quanto tempo consigo o atendimento?",
+    a: "A janela é definida na triagem, conforme a agenda do dia, o bairro e a disponibilidade de peças. Casos urgentes são avaliados por prioridade — não trabalhamos com promessa de horário antes da confirmação.",
+  },
+  {
+    q: "Vocês atendem meu bairro?",
+    a: "Atendemos Curitiba e região metropolitana. A lista de bairros e cidades confirmadas está na página de áreas atendidas.",
+  },
+  {
+    q: "Como é a garantia?",
+    a: "O serviço executado tem garantia de mão de obra; peças seguem a garantia do fabricante. As condições completas estão na página de garantias.",
+  },
+];
+
+const RELATED_LINKS = [
+  {
+    to: "/tabela-de-precos",
+    anchor: "Tabela de preços completa por serviço",
+    hint: "Referências item a item, atualizadas pelo painel.",
+  },
+  {
+    to: "/como-funciona",
+    anchor: "Como funciona o atendimento passo a passo",
+    hint: "Do WhatsApp à triagem, diagnóstico e execução.",
+  },
+  {
+    to: "/modelos-whatsapp",
+    anchor: "Mensagens prontas para pedir orçamento",
+    hint: "Copie o modelo do seu serviço e agilize a triagem.",
+  },
+  {
+    to: "/areas-atendidas",
+    anchor: "Bairros e cidades atendidas",
+    hint: "Confirme a cobertura antes de agendar.",
+  },
+];
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+        { "@type": "ListItem", position: 2, name: "Preços", item: `${SITE}/precos` },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+  ],
+};
 
 const tiers = [
   {
@@ -75,12 +152,17 @@ const Precos = () => {
           content="Serviços a partir de R$ 99,99 com até 30 minutos. Orçamento sem compromisso pelo WhatsApp."
         />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/precos" />
+        <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
         <Header />
         <main id="main-content" className="flex-1">
           <section className="container py-10 md:py-16">
+            <PageBreadcrumbs
+              className="mb-4"
+              items={[{ name: "Início", href: "/" }, { name: "Preços" }]}
+            />
             <div className="max-w-3xl mx-auto text-center">
               <span className="inline-flex items-center gap-2 bg-primary/10 px-4 py-2 rounded-full text-sm font-semibold text-primary mb-4">
                 <Clock className="h-4 w-4" /> Atendimento rápido em Curitiba e região
@@ -178,6 +260,25 @@ const Precos = () => {
           <div id="tabela-servicos" className="scroll-mt-24">
             <PriceSection />
           </div>
+
+          <section id="perguntas-frequentes" className="scroll-mt-24 container py-10 md:py-14">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-5">
+                Perguntas frequentes sobre preços e prazos
+              </h2>
+              <dl className="space-y-4">
+                {FAQ.map((f) => (
+                  <div key={f.q} className="rounded-lg border border-border/60 p-4">
+                    <dt className="font-semibold">{f.q}</dt>
+                    <dd className="text-sm text-muted-foreground mt-1">{f.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
+          <ContextualServiceLinks title="Continue pelo seu cenário" links={RELATED_LINKS} />
+          <InternalLinkHub title="Páginas úteis antes de decidir" exclude={["/precos", "/tabela-de-precos", "/areas-atendidas"]} />
         </main>
         <FacilitiesNav currentPath="/precos" />
         <Footer />
