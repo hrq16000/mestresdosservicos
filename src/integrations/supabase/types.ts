@@ -1338,6 +1338,16 @@ export type Database = {
           title: string
         }[]
       }
+      get_service_price_overrides_public: {
+        Args: never
+        Returns: {
+          category: string
+          duration: string
+          item: string
+          key: string
+          price: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
