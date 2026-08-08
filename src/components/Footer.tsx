@@ -150,6 +150,12 @@ const Footer = () => {
               Publicidade e patrocínio
             </Link>.
           </p>
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-3 text-xs">
+            <Link to="/areas-atendidas" className="underline font-semibold">
+              Áreas atendidas
+            </Link>
+            <MidiaKitDownloadButton surface="footer_midiakit" label="Mídia kit (PDF)" className="text-xs" />
+          </p>
           {/* Atalhos do site */}
           <nav className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-secondary-foreground/80">
             <a href="/#servicos" onClick={handleAnchorClick("servicos")} className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary-foreground/60 rounded px-1">Serviços</a>
