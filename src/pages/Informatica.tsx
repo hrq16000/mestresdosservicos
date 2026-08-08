@@ -3,6 +3,7 @@ import { Monitor } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema";
+import InformaticaClusterLinks from "@/components/InformaticaClusterLinks";
 import { pillarContent } from "@/data/pillarServices";
 
 const Informatica = () => {
@@ -73,13 +74,16 @@ const Informatica = () => {
         faqs={rich.faqs}
         aggregateRating={rich.aggregateRating}
         extraSections={
-          <LocalBusinessSchema
-            name="Mestre dos Serviços — TI e Informática"
-            description="Assistência técnica de informática em Curitiba e RM. Avulso R$ 99,99/30min, pacote 2h R$ 299, diagnóstico com coleta a partir de R$ 360."
-            city="Curitiba"
-            url="https://www.mestredosservicos.com.br/informatica"
-            service="TI e Informática"
-          />
+          <>
+            <LocalBusinessSchema
+              name="Mestre dos Serviços — TI e Informática"
+              description="Assistência técnica de informática em Curitiba e RM. Avulso R$ 99,99/30min, pacote 2h R$ 299, diagnóstico com coleta a partir de R$ 360."
+              city="Curitiba"
+              url="https://www.mestredosservicos.com.br/informatica"
+              service="TI e Informática"
+            />
+            <InformaticaClusterLinks currentPath="/informatica" limit={8} />
+          </>
         }
         schemaData={{
           serviceName: "TI e Informática",
