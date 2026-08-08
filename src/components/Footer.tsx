@@ -138,6 +138,10 @@ const Footer = () => {
               Cookies e Anúncios
             </Link>{" "}
             ·{" "}
+            <Link to="/status-anuncios" className="underline font-semibold">
+              Status de anúncios
+            </Link>{" "}
+            ·{" "}
             <Link to="/sobre" className="underline font-semibold">
               Sobre nós
             </Link>.
