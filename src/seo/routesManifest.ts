@@ -258,6 +258,14 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     schemas: [localBusiness],
   },
   {
+    path: "/modelos-whatsapp",
+    title: "Mensagens prontas para WhatsApp por serviço | Mestre dos Serviços",
+    description:
+      "Modelos de mensagem para copiar e colar no WhatsApp: vírus, formatação, SSD e memória, Wi-Fi, suporte empresarial e urgência. Informações certas antes da triagem.",
+    keywords: "mensagem pronta whatsapp assistência técnica, pedir orçamento whatsapp curitiba, triagem whatsapp",
+    schemas: [localBusiness],
+  },
+  {
     path: "/tecnicos",
     title: "Técnicos especializados em Curitiba e Região | Mestre dos Serviços",
     description:
