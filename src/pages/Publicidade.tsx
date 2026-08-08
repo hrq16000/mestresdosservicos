@@ -156,8 +156,33 @@ const Publicidade = () => (
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <a href={WA} target="_blank" rel="noopener noreferrer" data-wa-cta="publicidade">
+              <a
+                href={WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-cta="publicidade"
+                data-cta-surface="publicidade_hero"
+                data-cta-placement="hero"
+              >
                 <MessageCircle className="mr-2 h-4 w-4" /> Falar com o comercial
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <a
+                href="mailto:contato@mestredosservicos.com.br?subject=Proposta%20de%20m%C3%ADdia"
+                data-cta-surface="publicidade_hero"
+                data-cta-placement="hero"
+                onClick={() =>
+                  trackClick({
+                    event: "email_click",
+                    category: "conversion",
+                    surface: "publicidade_hero",
+                    label: "email_comercial",
+                    placement: "hero",
+                  })
+                }
+              >
+                Enviar e-mail comercial
               </a>
             </Button>
             <Button asChild variant="outline" size="lg">
