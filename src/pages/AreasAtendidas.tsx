@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
+import InternalLinkHub from "@/components/InternalLinkHub";
 import { locations } from "@/data/locations";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/areas-atendidas";
@@ -266,6 +267,11 @@ const AreasAtendidas = () => (
           </div>
         </div>
       </section>
+
+      <InternalLinkHub
+        title="Links úteis para decidir mais rápido"
+        exclude={["/areas-atendidas"]}
+      />
     </main>
 
     <Footer />
