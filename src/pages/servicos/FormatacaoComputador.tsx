@@ -8,6 +8,7 @@ import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 import TrustStrip from "@/components/TrustStrip";
 import PageTableOfContents from "@/components/PageTableOfContents";
 import EditorialCallout from "@/components/EditorialCallout";
+import InformaticaClusterLinks from "@/components/InformaticaClusterLinks";
 
 const TOC = [
   { id: "incluido", label: "O que está incluído" },
@@ -179,6 +180,8 @@ const FormatacaoComputador = () => {
               <WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" />
             </div>
           </section>
+
+          <InformaticaClusterLinks currentPath="/formatacao-computador" />
         </main>
         <PriceWhatsAppCTA />
         <Footer />

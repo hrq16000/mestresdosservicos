@@ -13,7 +13,7 @@ import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const ROOT = path.resolve(process.cwd(), "public");
-const TODAY = new Date().toISOString().slice(0, 10);
+
 
 const appSource = fs.readFileSync(path.resolve(process.cwd(), "src/App.tsx"), "utf8");
 const routes = Array.from(appSource.matchAll(/path="([^"]+)"/g)).map((m) => m[1]);
@@ -106,7 +106,8 @@ for (const file of ordered) {
 const indexXml = [
   `<?xml version="1.0" encoding="UTF-8"?>`,
   `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
-  ...kept.map((f) => `  <sitemap><loc>${SITE}/${f}</loc><lastmod>${TODAY}</lastmod></sitemap>`),
+  // Sem <lastmod>: a data de build não é sinal de alteração real de conteúdo.
+  ...kept.map((f) => `  <sitemap><loc>${SITE}/${f}</loc></sitemap>`),
   `</sitemapindex>`,
   ``,
 ].join("\n");

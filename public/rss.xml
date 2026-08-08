@@ -6,12 +6,28 @@
     <atom:link href="https://www.mestredosservicos.com.br/rss.xml" rel="self" type="application/rss+xml" />
     <description>Guias e dicas práticas sobre serviços técnicos, reparos e manutenção residencial em Curitiba e região metropolitana.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Sun, 10 May 2026 11:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 08 Aug 2026 11:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Notebook não liga: as 8 causas mais comuns e o que fazer antes de chamar técnico</title>
+      <link>https://www.mestredosservicos.com.br/blog/notebook-nao-liga-o-que-fazer</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/notebook-nao-liga-o-que-fazer</guid>
+      <pubDate>Sat, 08 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>Guia prático para identificar se o problema é fonte, bateria, memória, tela ou placa-mãe — com testes seguros que você mesmo pode fazer em casa antes de pagar diagnóstico.</description>
+    </item>
+    <item>
+      <title>Computador lento: como descobrir a causa real e resolver sem trocar de máquina</title>
+      <link>https://www.mestredosservicos.com.br/blog/computador-lento-como-resolver</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/computador-lento-como-resolver</guid>
+      <pubDate>Sat, 08 Aug 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>Disco, memória, temperatura, programas de inicialização ou vírus? Um método em etapas para achar o gargalo do PC lento e escolher entre limpeza, SSD, upgrade de RAM ou formatação.</description>
+    </item>
     <item>
       <title>Como escolher um eletricista confiável em Curitiba em 2026</title>
       <link>https://www.mestredosservicos.com.br/blog/como-escolher-eletricista-curitiba</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/como-escolher-eletricista-curitiba</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Elétrica</category>
       <description>Checklist completo: registro, garantia escrita, orçamento por etapas, materiais com nota e como evitar gambiarras que custam caro depois.</description>
     </item>
@@ -19,7 +35,7 @@
       <title>Desentupimento de emergência: quando chamar um profissional?</title>
       <link>https://www.mestredosservicos.com.br/blog/desentupimento-emergencia-quando-chamar</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/desentupimento-emergencia-quando-chamar</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Hidráulica</category>
       <description>Sinais de entupimento na rede de esgoto, riscos de tentar resolver com produtos químicos e o que esperar de um serviço com hidrojato.</description>
     </item>
@@ -27,7 +43,7 @@
       <title>Marido de aluguel: o que faz, preço médio e quando vale a pena</title>
       <link>https://www.mestredosservicos.com.br/blog/marido-de-aluguel-o-que-faz</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/marido-de-aluguel-o-que-faz</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Marido de Aluguel</category>
       <description>Da fixação de prateleira à troca de fechadura. Lista completa de serviços, valores médios em Curitiba e como não cair em ciladas.</description>
     </item>
@@ -35,7 +51,7 @@
       <title>Montagem de móveis Tok&amp;Stok, Mobly e MadeiraMadeira: tempo e preço</title>
       <link>https://www.mestredosservicos.com.br/blog/montagem-moveis-planejados-tok-stok-mobly</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/montagem-moveis-planejados-tok-stok-mobly</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Montagem</category>
       <description>Tempo médio, ferramentas necessárias, dicas para não furar a parede errada e por que vale contratar um montador profissional.</description>
     </item>
@@ -43,7 +59,7 @@
       <title>Manutenção preventiva elétrica: economia e segurança em casa</title>
       <link>https://www.mestredosservicos.com.br/blog/manutencao-preventiva-eletrica-residencial</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/manutencao-preventiva-eletrica-residencial</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Elétrica</category>
       <description>Como uma revisão anual evita curtos, incêndios e contas de luz altas. Roteiro do que o eletricista deve checar.</description>
     </item>
@@ -51,7 +67,7 @@
       <title>Como funciona o orçamento pré-aprovado para reparo técnico</title>
       <link>https://www.mestredosservicos.com.br/blog/como-funciona-orcamento-pre-aprovado</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/como-funciona-orcamento-pre-aprovado</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Assistência Técnica</category>
       <description>Entenda a taxa de R$ 99,99 do diagnóstico em bancada, a janela de 24h e o valor mínimo de R$ 299,99 após a coleta.</description>
     </item>
@@ -59,7 +75,7 @@
       <title>Reparo de MacBook e iPhone em Curitiba: o que avaliar antes</title>
       <link>https://www.mestredosservicos.com.br/blog/reparo-macbook-iphone-curitiba</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/reparo-macbook-iphone-curitiba</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Premium</category>
       <description>Peças originais x compatíveis, garantia, prazos, lacre técnico e logística reversa. O guia para não perder a placa-mãe do seu Mac.</description>
     </item>
@@ -67,7 +83,7 @@
       <title>CFTV residencial: quantas câmeras a sua casa realmente precisa?</title>
       <link>https://www.mestredosservicos.com.br/blog/cftv-residencial-quantas-cameras</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/cftv-residencial-quantas-cameras</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>CFTV</category>
       <description>Posicionamento ideal, resolução, gravação em nuvem x DVR e LGPD para câmeras voltadas à rua.</description>
     </item>
@@ -75,7 +91,7 @@
       <title>Pintura interna em Curitiba: quanto custa o m² em 2026</title>
       <link>https://www.mestredosservicos.com.br/blog/pintura-interna-quanto-custa-2026</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/pintura-interna-quanto-custa-2026</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Pintura</category>
       <description>Tabela atualizada por tipo de parede, demãos, mão de obra e dicas para receber o ambiente sem retoques pendentes.</description>
     </item>
@@ -83,7 +99,7 @@
       <title>Formatação de notebook com backup seguro: passo a passo</title>
       <link>https://www.mestredosservicos.com.br/blog/formatacao-notebook-com-backup-seguro</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/formatacao-notebook-com-backup-seguro</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Informática</category>
       <description>Como preservar fotos, e-mails e licenças antes de formatar. Diferença entre reset, formatação e instalação limpa.</description>
     </item>
@@ -91,7 +107,7 @@
       <title>Acer ou Lenovo: qual é o melhor notebook em 2026? (comparativo)</title>
       <link>https://www.mestredosservicos.com.br/blog/acer-vs-lenovo-melhor-notebook-2026</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/acer-vs-lenovo-melhor-notebook-2026</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Informática</category>
       <description>Comparamos as duas marcas que dominam o varejo brasileiro em design, durabilidade, suporte técnico, autonomia e custo-benefício para 2026.</description>
     </item>
@@ -99,7 +115,7 @@
       <title>Conserto de placa-mãe de notebook em Curitiba: vale a pena ou trocar?</title>
       <link>https://www.mestredosservicos.com.br/blog/conserto-placa-mae-notebook-curitiba</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/conserto-placa-mae-notebook-curitiba</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Assistência Técnica</category>
       <description>Quando o reparo BGA, reflow ou troca de chip compensa, quanto custa em Curitiba e como evitar perder dados durante o processo.</description>
     </item>
@@ -107,7 +123,7 @@
       <title>TV com tela quebrada: vale a pena consertar em 2026?</title>
       <link>https://www.mestredosservicos.com.br/blog/tv-com-tela-quebrada-vale-a-pena-consertar</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/tv-com-tela-quebrada-vale-a-pena-consertar</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Assistência Técnica</category>
       <description>Quando o conserto de display LCD/OLED compensa, qual a diferença entre tela trincada por dentro e por fora, e o que evitar.</description>
     </item>
@@ -115,7 +131,7 @@
       <title>Ar-condicionado não gela: 7 causas e quando chamar o técnico</title>
       <link>https://www.mestredosservicos.com.br/blog/ar-condicionado-nao-gela-causas-conserto</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/ar-condicionado-nao-gela-causas-conserto</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Assistência Técnica</category>
       <description>Vazamento de gás, sensor, capacitor, evaporadora suja — entenda os sintomas e o que pode ser resolvido com manutenção simples.</description>
     </item>
@@ -123,7 +139,7 @@
       <title>Geladeira fazendo barulho: quando se preocupar e quando é normal</title>
       <link>https://www.mestredosservicos.com.br/blog/geladeira-fazendo-barulho-quando-preocupar</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/geladeira-fazendo-barulho-quando-preocupar</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Assistência Técnica</category>
       <description>Estalos, zumbidos, gotejamento, vibração — entenda cada som e identifique se é só ajuste, troca de peça ou compressor com defeito.</description>
     </item>
@@ -131,7 +147,7 @@
       <title>Máquina de lavar não centrifuga: 6 causas e como o técnico resolve</title>
       <link>https://www.mestredosservicos.com.br/blog/maquina-de-lavar-nao-centrifuga-causas</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/maquina-de-lavar-nao-centrifuga-causas</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Assistência Técnica</category>
       <description>Sensor de tampa, bomba de drenagem, correia, motor, placa eletrônica — diagnóstico passo a passo para máquinas Brastemp, Consul, LG e Electrolux.</description>
     </item>
@@ -139,15 +155,15 @@
       <title>iPhone com bateria viciada: quando trocar e como saber a saúde</title>
       <link>https://www.mestredosservicos.com.br/blog/iphone-bateria-viciada-quando-trocar</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/iphone-bateria-viciada-quando-trocar</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Assistência Técnica</category>
-      <description>Como ler a saúde da bateria, o que significa &apos;manutenção necessária&apos; e diferença entre bateria original Apple, certificada e paralela.</description>
+      <description>Como ler a saúde da bateria, o que significa 'manutenção necessária' e diferença entre bateria original Apple, certificada e paralela.</description>
     </item>
     <item>
       <title>A altura do modem faz diferença? Como o local do roteador acelera a internet</title>
       <link>https://www.mestredosservicos.com.br/blog/altura-do-modem-faz-diferenca-internet-lenta</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/altura-do-modem-faz-diferenca-internet-lenta</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Internet e Redes</category>
       <description>Onde colocar o modem/roteador para melhorar Wi-Fi, distância de paredes, altura ideal e por que ele NÃO deve ficar no chão atrás do sofá.</description>
     </item>
@@ -155,15 +171,15 @@
       <title>Internet lenta: é o modem, o cabo de fibra ou a operadora? Como descobrir</title>
       <link>https://www.mestredosservicos.com.br/blog/internet-lenta-modem-ou-operadora-como-descobrir</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/internet-lenta-modem-ou-operadora-como-descobrir</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Internet e Redes</category>
       <description>Diagnóstico passo a passo para descobrir se o problema é no roteador, no cabo de fibra, no plano contratado ou na operadora — sem cair em conversa de vendedor.</description>
     </item>
     <item>
-      <title>TVs TCL e Roku &apos;mortas&apos; por atualização: tem conserto sim — e vale a pena</title>
+      <title>TVs TCL e Roku 'mortas' por atualização: tem conserto sim — e vale a pena</title>
       <link>https://www.mestredosservicos.com.br/blog/tcl-roku-tvs-bricadas-atualizacao-software-tem-conserto</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/tcl-roku-tvs-bricadas-atualizacao-software-tem-conserto</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Eletrônicos</category>
       <description>Ação coletiva nos EUA acusa Roku e TCL de inutilizar TVs com firmware mal testado. No Brasil o defeito é o mesmo: tela preta, reboot infinito, não liga. O reparo existe, custa mais de R$ 1.500 e nós fazemos.</description>
     </item>
@@ -171,7 +187,7 @@
       <title>TV não liga: o que significa o LED vermelho piscando — e quanto custa o conserto</title>
       <link>https://www.mestredosservicos.com.br/blog/tv-nao-liga-led-vermelho-piscando-conserto-curitiba</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/tv-nao-liga-led-vermelho-piscando-conserto-curitiba</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Eletrônicos</category>
       <description>TV apertou o botão e nada? LED apagado, piscando ou aceso fixo cada um significa um defeito diferente. Veja o diagnóstico, faixas de preço (até mais de R$ 1.500) e quando vale a pena consertar.</description>
     </item>
@@ -179,7 +195,7 @@
       <title>TV com tela preta mas com som: backlight queimado ou T-CON? Quanto custa o conserto</title>
       <link>https://www.mestredosservicos.com.br/blog/tv-tela-preta-com-som-backlight-tcon-conserto</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/tv-tela-preta-com-som-backlight-tcon-conserto</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Eletrônicos</category>
       <description>Se você ouve o som da TV mas a tela está totalmente preta, o defeito é eletrônico — e tem conserto. Veja como diferenciar backlight de T-CON, faixas de R$ 600 a R$ 2.200 e quando vale a pena.</description>
     </item>
@@ -187,9 +203,161 @@
       <title>TV reinicia em loop infinito (loop de reboot): firmware corrompido ou eMMC queimado</title>
       <link>https://www.mestredosservicos.com.br/blog/tv-loop-reboot-reinicia-sozinha-firmware-emmc</link>
       <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/tv-loop-reboot-reinicia-sozinha-firmware-emmc</guid>
-      <pubDate>Sun, 10 May 2026 11:00:00 GMT</pubDate>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
       <category>Eletrônicos</category>
       <description>Smart TV liga, mostra o logo, dá tela preta e volta para o logo — sem parar. É loop de reboot. Veja por que acontece (atualização mal feita, eMMC saturado), faixas de R$ 800 a R$ 2.800 e como reparar.</description>
+    </item>
+    <item>
+      <title>Casa container de 2 dormitórios por R$ 76.500: vale a pena em Curitiba?</title>
+      <link>https://www.mestredosservicos.com.br/blog/casa-container-2-dormitorios-r-76500</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/casa-container-2-dormitorios-r-76500</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Construção</category>
+      <description>Caso real de Boituva (SP): 30 m², elétrica, hidráulica, pintura e esquadrias prontas. Como adaptar esse modelo para terrenos em Curitiba e região.</description>
+    </item>
+    <item>
+      <title>Casa container suspensa de R$ 150 mil: como o modelo elevado economiza em terreno irregular</title>
+      <link>https://www.mestredosservicos.com.br/blog/casa-container-suspensa-150-mil-parana</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/casa-container-suspensa-150-mil-parana</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Construção</category>
+      <description>Estrutura sobre estais de aço evita movimentação de terra e libera o solo. Quando faz sentido optar por container suspenso em Curitiba e litoral.</description>
+    </item>
+    <item>
+      <title>Casa de steel frame de 60 m² em 40 a 90 dias por R$ 2.800/m²: vale a pena em Curitiba?</title>
+      <link>https://www.mestredosservicos.com.br/blog/steel-frame-60m2-curitiba-2800-m2</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/steel-frame-60m2-curitiba-2800-m2</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Construção</category>
+      <description>Sistema construtivo industrializado promete obra 4× mais rápida e só 1% de desperdício. Veja prazos reais, custos ocultos e quem deve indicar.</description>
+    </item>
+    <item>
+      <title>Vasos sanitários inteligentes: como funcionam e quanto custa instalar em Curitiba</title>
+      <link>https://www.mestredosservicos.com.br/blog/vasos-sanitarios-inteligentes-instalacao-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/vasos-sanitarios-inteligentes-instalacao-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Hidráulica</category>
+      <description>Modelos com bidê integrado, secador, assento aquecido e sensor já chegaram ao Brasil. Veja preço, requisitos elétricos e hidráulicos e como instalar com segurança.</description>
+    </item>
+    <item>
+      <title>Revolução dos provedores: a internet do seu bairro vai virar sua operadora de celular</title>
+      <link>https://www.mestredosservicos.com.br/blog/provedores-internet-bairro-viram-operadora-celular-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/provedores-internet-bairro-viram-operadora-celular-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Internet e Redes</category>
+      <description>Anatel liberou MVNOs regionais e provedores de fibra de Curitiba já testam planos de celular com fibra + 4G/5G no mesmo CNPJ. O que muda para você.</description>
+    </item>
+    <item>
+      <title>Instalação de ar-condicionado split em Curitiba: preço, prazo e garantia em 2026</title>
+      <link>https://www.mestredosservicos.com.br/blog/instalacao-ar-condicionado-split-curitiba-preco-2026</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/instalacao-ar-condicionado-split-curitiba-preco-2026</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Elétrica</category>
+      <description>Quanto custa instalar 9.000, 12.000 e 18.000 BTUs em Curitiba e São José dos Pinhais, com infraestrutura, vácuo e teste de pressão completos.</description>
+    </item>
+    <item>
+      <title>Conserto de máquina de lavar em São José dos Pinhais: guia completo 2026</title>
+      <link>https://www.mestredosservicos.com.br/blog/conserto-maquina-de-lavar-sao-jose-dos-pinhais</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/conserto-maquina-de-lavar-sao-jose-dos-pinhais</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Assistência Técnica</category>
+      <description>Defeitos mais comuns em Brastemp, Consul, LG, Samsung e Electrolux, preço médio em SJP e quando vale mais a pena trocar do que consertar.</description>
+    </item>
+    <item>
+      <title>Pasta térmica de ouro e prata vs pasta barata: por que uma dura 10 anos e a outra nem 3 meses</title>
+      <link>https://www.mestredosservicos.com.br/blog/pasta-termica-ouro-prata-vs-barata-durabilidade</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/pasta-termica-ouro-prata-vs-barata-durabilidade</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>Comparativo técnico real: pasta térmica premium à base de prata e partículas de ouro pode passar de 10 anos com uma única gota; pasta genérica resseca em 90 dias e vira 'pasta de dente'. Veja temperaturas, marcas e o teste que fazemos em Curitiba.</description>
+    </item>
+    <item>
+      <title>Manutenção de PC gamer em Curitiba: o que precisa ser feito a cada 6 meses</title>
+      <link>https://www.mestredosservicos.com.br/blog/manutencao-pc-gamer-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/manutencao-pc-gamer-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>Limpeza dos coolers, troca de pasta térmica, atualização de drivers, undervolt da GPU e checagem dos thermal pads. Guia completo para PC e notebook gamer em Curitiba e São José dos Pinhais.</description>
+    </item>
+    <item>
+      <title>Manutenção de computador comum em Curitiba: lentidão, travamentos e o que realmente resolve em 2026</title>
+      <link>https://www.mestredosservicos.com.br/blog/manutencao-computador-comum-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/manutencao-computador-comum-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>PC comum lento não é problema de RAM em 90% dos casos. Veja o checklist real de manutenção: SSD, formatação limpa, drivers, descarte de bloatware e quando vale upgrade vs novo.</description>
+    </item>
+    <item>
+      <title>Limpeza interna de PC e notebook em Curitiba: como é feita, periodicidade e por que faz tanta diferença</title>
+      <link>https://www.mestredosservicos.com.br/blog/limpeza-interna-pc-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/limpeza-interna-pc-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>Poeira, pelo de pet e fumaça de cigarro reduzem em até 30% a vida útil dos componentes. Veja o passo a passo da limpeza profissional, ferramentas certas e por que aspirador de pó é proibido.</description>
+    </item>
+    <item>
+      <title>Suporte remoto em Curitiba via AnyDesk e RustDesk: o que dá pra resolver sem o técnico ir até você</title>
+      <link>https://www.mestredosservicos.com.br/blog/suporte-remoto-anydesk-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/suporte-remoto-anydesk-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>Configuração de e-mail, instalação de programas, remoção de vírus, configuração de impressora, ajuste de Windows e Office. Suporte remoto seguro a partir de R$ 80 a sessão, com nota fiscal.</description>
+    </item>
+    <item>
+      <title>Assistência técnica de informática em Curitiba: tudo que fazemos em PC, notebook, console e servidor</title>
+      <link>https://www.mestredosservicos.com.br/blog/assistencia-tecnica-informatica-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/assistencia-tecnica-informatica-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Informática</category>
+      <description>Hub completo: manutenção preventiva, formatação, recuperação de dados, troca de tela de notebook, reparo de placa-mãe nível chip, montagem de PC e suporte remoto. Atendimento em Curitiba, SJP e Pinhais.</description>
+    </item>
+    <item>
+      <title>O que é facilities? Guia completo para condomínios e empresas em 2026</title>
+      <link>https://www.mestredosservicos.com.br/blog/o-que-e-facilities-guia-completo</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/o-que-e-facilities-guia-completo</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Facilities</category>
+      <description>Definição, diferença entre hard e soft services, benefícios para condomínios e empresas e como avaliar uma empresa de facilities em Curitiba.</description>
+    </item>
+    <item>
+      <title>Como contratar uma empresa de facilities em Curitiba: checklist 2026</title>
+      <link>https://www.mestredosservicos.com.br/blog/como-contratar-empresa-de-facilities-em-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/como-contratar-empresa-de-facilities-em-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Facilities</category>
+      <description>Checklist prático para síndicos, administradoras e gestores prediais escolherem a empresa certa de manutenção predial em Curitiba sem cair em armadilhas.</description>
+    </item>
+    <item>
+      <title>PMOC de ar-condicionado em Curitiba: o que diz a Lei 13.589 e como cumprir em 2026</title>
+      <link>https://www.mestredosservicos.com.br/blog/pmoc-ar-condicionado-curitiba-guia</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/pmoc-ar-condicionado-curitiba-guia</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Facilities</category>
+      <description>Plano de Manutenção, Operação e Controle (PMOC) é obrigatório para edifícios coletivos. Veja escopo, periodicidade, registros mínimos e como implantar sem dor.</description>
+    </item>
+    <item>
+      <title>Manutenção predial preventiva x corretiva: como equilibrar custo e risco em Curitiba</title>
+      <link>https://www.mestredosservicos.com.br/blog/manutencao-predial-preventiva-corretiva-curitiba</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/manutencao-predial-preventiva-corretiva-curitiba</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Facilities</category>
+      <description>Quanto investir em preventiva, quando aceitar corretiva e como montar um plano anual realista para condomínios e empresas em Curitiba e RMC.</description>
+    </item>
+    <item>
+      <title>Como contratar uma empresa de facilities em Curitiba: checklist de seleção em 10 critérios</title>
+      <link>https://www.mestredosservicos.com.br/blog/como-contratar-empresa-facilities-curitiba-checklist</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/como-contratar-empresa-facilities-curitiba-checklist</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Facilities</category>
+      <description>Antes de assinar contrato com qualquer empresa de facilities em Curitiba, valide CNPJ, ART, NR-10, NR-35, NFS-e, SLA escrito e cobertura de seguro.</description>
+    </item>
+    <item>
+      <title>Zeladoria predial em Curitiba: o que faz, quanto custa e como medir qualidade</title>
+      <link>https://www.mestredosservicos.com.br/blog/zeladoria-predial-curitiba-o-que-faz</link>
+      <guid isPermaLink="true">https://www.mestredosservicos.com.br/blog/zeladoria-predial-curitiba-o-que-faz</guid>
+      <pubDate>Sat, 09 May 2026 11:00:00 GMT</pubDate>
+      <category>Facilities</category>
+      <description>Zelador, porteiro e auxiliar de manutenção têm escopos diferentes. Entenda o que esperar, custo médio e KPIs para avaliar a zeladoria do seu condomínio.</description>
     </item>
   </channel>
 </rss>

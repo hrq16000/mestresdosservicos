@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Monitor } from "lucide-react";
 import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplate";
+import InformaticaClusterLinks from "@/components/InformaticaClusterLinks";
 import { locations, services } from "@/data/locations";
 
 const InformaticaCuritiba = () => {
@@ -20,6 +21,13 @@ const InformaticaCuritiba = () => {
         description="Assistência técnica em informática em Curitiba. Formatação, upgrades, manutenção, redes Wi-Fi."
         services={services.informatica.services}
         neighborhoods={locations.curitiba.neighborhoods}
+        extraContent={
+          <InformaticaClusterLinks
+            currentPath="/informatica-curitiba"
+            title="Serviços de informática relacionados em Curitiba"
+            subtitle="Escolha o serviço adequado ao seu caso — atendimento em domicílio na capital e região metropolitana, com triagem por fotos e vídeos."
+          />
+        }
       />
     </>
   );
