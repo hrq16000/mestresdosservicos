@@ -105,6 +105,7 @@ const Contato = lazy(() => import("./pages/Contato"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const Auth = lazy(() => import("./pages/Auth"));
+const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 const Construcao = lazy(() => import("./pages/Construcao"));
 const ConstrucaoCategoria = lazy(() => import("./pages/ConstrucaoCategoria"));
 const Eletronicos = lazy(() => import("./pages/Eletronicos"));
@@ -833,6 +834,7 @@ const App = () => (
             <Route path="/blog/categoria/:categorySlug/:cidadeSlug" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
             <Route path="/construcao" element={<Construcao />} />
             <Route path="/construcao/:slug" element={<ConstrucaoCategoria />} />
             <Route path="/construcao/:slug/:bairro" element={<ConstrucaoCategoriaBairro />} />
