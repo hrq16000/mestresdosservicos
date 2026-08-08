@@ -255,6 +255,8 @@ const TermosOrcamento = lazy(() => import("./pages/TermosOrcamento"));
 const PoliticaPecasCliente = lazy(() => import("./pages/PoliticaPecasCliente"));
 const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade"));
 const TermosDeUso = lazy(() => import("./pages/TermosDeUso"));
+const Sobre = lazy(() => import("./pages/Sobre"));
+const PoliticaCookiesAnuncios = lazy(() => import("./pages/PoliticaCookiesAnuncios"));
 const TermosEletronicos = lazy(() => import("./pages/TermosEletronicos"));
 const MontagemComoFunciona = lazy(() => import("./pages/servicos/MontagemComoFunciona"));
 const OrganizacaoTiEscritorios = lazy(() => import("./pages/guias/OrganizacaoTiEscritorios"));
@@ -790,6 +792,9 @@ const App = () => (
             <Route path="/politica-de-privacidade" element={<PoliticaPrivacidade />} />
             <Route path="/termos-eletronicos-e-informatica" element={<TermosEletronicos />} />
             <Route path="/termos-de-uso" element={<TermosDeUso />} />
+            <Route path="/sobre" element={<Sobre />} />
+            <Route path="/politica-de-cookies-e-anuncios" element={<PoliticaCookiesAnuncios />} />
+            <Route path="/politica-de-cookies" element={<Navigate to="/politica-de-cookies-e-anuncios" replace />} />
             <Route path="/termos" element={<Navigate to="/termos-de-uso" replace />} />
             <Route path="/ordem-de-servico" element={<OrdemDeServico />} />
             <Route path="/acompanhar-os" element={<AcompanharOS />} />

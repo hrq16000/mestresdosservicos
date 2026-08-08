@@ -132,6 +132,14 @@ const Footer = () => {
             ·{" "}
             <Link to="/termos-de-uso" className="underline font-semibold">
               Termos de Uso
+            </Link>{" "}
+            ·{" "}
+            <Link to="/politica-de-cookies-e-anuncios" className="underline font-semibold">
+              Cookies e Anúncios
+            </Link>{" "}
+            ·{" "}
+            <Link to="/sobre" className="underline font-semibold">
+              Sobre nós
             </Link>.
           </p>
           {/* Atalhos do site */}
