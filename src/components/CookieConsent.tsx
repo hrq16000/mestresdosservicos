@@ -86,7 +86,7 @@ const CookieConsent = () => {
           </Link>
         </p>
       </div>
-      <div className="mt-2 flex items-center justify-end gap-2">
+      <div className="mt-2 flex flex-wrap items-center justify-end gap-2">
         <Button
           size="sm"
           variant="outline"
