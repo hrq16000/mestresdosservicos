@@ -1745,7 +1745,130 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Atende condomínio pequeno?", a: "Sim, temos pacote part-time (4h ou 6h/dia) para condomínios com menos de 40 unidades." },
     ],
   },
+  {
+    slug: "notebook-nao-liga-o-que-fazer",
+    title: "Notebook não liga: as 8 causas mais comuns e o que fazer antes de chamar técnico",
+    excerpt:
+      "Guia prático para identificar se o problema é fonte, bateria, memória, tela ou placa-mãe — com testes seguros que você mesmo pode fazer em casa antes de pagar diagnóstico.",
+    keywords:
+      "notebook nao liga, notebook nao liga o que fazer, notebook liga e desliga, tela preta notebook, conserto notebook curitiba",
+    category: "Informática",
+    readTime: "9 min",
+    publishedAt: "2026-08-08",
+    updatedAt: "2026-08-08",
+    cover: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+    contentHtml: `
+      <p>Quando o <strong>notebook não liga</strong>, a primeira reação costuma ser imaginar o pior — placa-mãe queimada e orçamento alto. Na prática, mais da metade dos casos que chegam à nossa bancada em Curitiba se resolve em fonte, bateria, contato de memória ou botão de energia. Este guia mostra, em ordem, como separar o que é simples do que é reparo eletrônico.</p>
+      <h2>Antes de tudo: identifique o sintoma exato</h2>
+      <p>"Não liga" descreve pelo menos quatro cenários diferentes, e cada um aponta para uma família de causas:</p>
+      <ul>
+        <li><strong>Nada acontece</strong> — nenhum LED, nenhum som de cooler.</li>
+        <li><strong>Liga e desliga</strong> em 2 a 5 segundos.</li>
+        <li><strong>Liga, mas fica com a tela preta</strong> (cooler girando, teclado iluminado).</li>
+        <li><strong>Liga e trava</strong> na logomarca do fabricante ou reinicia sozinho.</li>
+      </ul>
+      <p>Anote qual é o seu antes de continuar — e, se for chamar a assistência, mande essa descrição junto com um vídeo curto do que acontece ao apertar o botão.</p>
+      <h2>1. Fonte, cabo e tomada</h2>
+      <p>É a causa número um. O LED de carga apagado indica que a energia não está chegando. Teste outra tomada, olhe se o cabo tem dobra acentuada perto do plugue e verifique se o "tijolinho" da fonte esquenta. Fontes genéricas com tensão incorreta também impedem a partida mesmo com LED aceso.</p>
+      <h2>2. Bateria inchada ou em proteção</h2>
+      <p>Bateria de lítio em curto ou inchada pode travar o circuito de partida. Se o notebook tiver bateria removível, retire-a e tente ligar só na fonte. Se a base estiver estufada, com o touchpad "subindo" ou a tampa desalinhada, <strong>pare de usar o equipamento</strong> — bateria inchada é risco térmico e precisa de substituição imediata.</p>
+      <h2>3. Carga residual na placa (hard reset)</h2>
+      <p>Desligue o notebook, tire a fonte, remova a bateria quando for possível e segure o botão de energia por 30 segundos. Isso descarrega capacitores e destrava boa parte dos casos de "morte súbita" após queda de energia. É o teste mais seguro e barato da lista.</p>
+      <h2>4. Memória RAM com mau contato</h2>
+      <p>Notebook que liga, apita ou fica com a tela preta e cooler acelerado costuma estar sem memória reconhecida. Oxidação nos contatos e módulos meio soltos após transporte são comuns. Em máquinas com dois pentes, testar um de cada vez isola o módulo defeituoso — serviço rápido de bancada, geralmente resolvido na mesma visita.</p>
+      <h2>5. Tela, cabo flat ou inversor</h2>
+      <p>Se o notebook dá sinal de vida (LED, som do Windows, HD trabalhando) mas a tela permanece escura, conecte um monitor externo pela HDMI. Imagem no monitor externo indica problema de painel, cabo flat ou backlight — o restante da máquina está saudável.</p>
+      <h2>6. Armazenamento com defeito</h2>
+      <p>HD com setores ruins ou SSD com falha de controladora deixam o notebook travado na logomarca ou em reinício infinito. Antes de qualquer formatação, exija espelhamento dos dados: reinstalar o sistema por cima de um disco falhando costuma custar os arquivos do cliente.</p>
+      <h2>7. Superaquecimento e desligamento por proteção</h2>
+      <p>Pasta térmica ressecada e dissipador entupido fazem o processador atingir o limite térmico e desligar em segundos. Sintoma clássico: liga normalmente pela manhã e "não liga mais" depois de meia hora de uso. A solução é limpeza interna com troca de pasta térmica, não a troca da placa.</p>
+      <h2>8. Placa-mãe: mosfet, chip de energia ou trilha oxidada</h2>
+      <p>Quando todos os itens acima foram descartados, sobra o reparo eletrônico em nível de componente. Líquido derramado, surto elétrico e carregadores fora de especificação são as origens mais frequentes. Aqui o caminho é bancada com fonte ajustável, microscópio e medição ponto a ponto — e o reparo pontual quase sempre sai bem mais barato que a troca da placa inteira.</p>
+      <h2>O que NÃO fazer</h2>
+      <ul>
+        <li>Insistir no botão de energia dezenas de vezes com cheiro de queimado no ar.</li>
+        <li>Abrir a máquina com bateria conectada.</li>
+        <li>Usar carregador de outro modelo "porque o plugue encaixa".</li>
+        <li>Secar notebook molhado no secador ou no arroz e ligar em seguida — a corrosão continua trabalhando.</li>
+      </ul>
+      <h2>Como funciona o diagnóstico no Mestre dos Serviços</h2>
+      <p>Você manda fotos e um vídeo curto do sintoma pelo WhatsApp, fazemos a triagem, informamos a faixa de valor e só depois da sua autorização escrita o serviço começa. O atendimento cobre Curitiba e região metropolitana; veja também nossa página de <a href="/informatica-curitiba">assistência técnica em informática em Curitiba</a> e o <a href="/guia-tecnico-informatica">guia técnico de informática</a> com o passo a passo completo do cluster.</p>
+      <p>Se o diagnóstico apontar componente eletrônico, o caminho é o <a href="/servicos/conserto-placa">reparo de placa</a>; se for lentidão e sistema, a rota é <a href="/formatacao-computador">formatação com backup</a> ou <a href="/upgrade-hardware">upgrade de SSD e memória</a>.</p>
+    `,
+    faq: [
+      { q: "Notebook não liga e não acende nenhum LED. É placa-mãe?", a: "Nem sempre. Antes de concluir isso, teste outra tomada, outro carregador compatível e faça o hard reset segurando o botão de energia por 30 segundos sem fonte e sem bateria. Só depois disso o diagnóstico eletrônico faz sentido." },
+      { q: "Notebook liga e desliga em poucos segundos. O que costuma ser?", a: "Os casos mais comuns são bateria em proteção, memória com mau contato e superaquecimento por pasta térmica ressecada. Curto em circuito de energia da placa também produz esse sintoma e exige bancada." },
+      { q: "A tela fica preta mas o cooler gira. Preciso trocar a tela?", a: "Conecte um monitor externo. Se a imagem aparecer nele, o problema está no painel, no cabo flat ou no backlight, e a placa está funcionando. Sem imagem em nenhum dos dois, a investigação vai para memória e vídeo." },
+      { q: "Perco meus arquivos no conserto?", a: "Não trabalhamos com formatação sem autorização. Sempre que o disco ainda responde, fazemos a cópia dos dados antes de qualquer intervenção no sistema, e isso fica registrado na ordem de serviço." },
+      { q: "Quanto custa o diagnóstico em Curitiba?", a: "Serviços rápidos partem de R$ 99,99 por 30 minutos em domicílio. Casos que exigem bancada seguem a política de coleta e diagnóstico, sempre com orçamento pré-aprovado antes da execução." },
+      { q: "Vale a pena consertar um notebook antigo?", a: "Depende da relação entre o valor do reparo e o de um equipamento equivalente. Quando o orçamento passa de cerca de 50% do valor de mercado da máquina, indicamos comparar com a compra e dizemos isso abertamente." },
+    ],
+  },
+  {
+    slug: "computador-lento-como-resolver",
+    title: "Computador lento: como descobrir a causa real e resolver sem trocar de máquina",
+    excerpt:
+      "Disco, memória, temperatura, programas de inicialização ou vírus? Um método em etapas para achar o gargalo do PC lento e escolher entre limpeza, SSD, upgrade de RAM ou formatação.",
+    keywords:
+      "computador lento, pc lento como resolver, notebook lento, otimizar computador, upgrade ssd curitiba, formatacao computador curitiba",
+    category: "Informática",
+    readTime: "10 min",
+    publishedAt: "2026-08-08",
+    updatedAt: "2026-08-08",
+    cover: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7",
+    contentHtml: `
+      <p>Computador lento raramente tem uma causa só. Na maior parte dos atendimentos em Curitiba encontramos uma combinação: disco mecânico saturado, memória insuficiente para o uso real, dezenas de programas iniciando junto com o sistema e cooler tomado de poeira. A boa notícia é que quase sempre dá para recuperar a máquina por uma fração do preço de uma nova — desde que o gargalo seja identificado antes de gastar.</p>
+      <h2>Passo 1: descubra qual recurso está no limite</h2>
+      <p>Abra o Gerenciador de Tarefas (Ctrl + Shift + Esc), vá em Desempenho e use o computador normalmente por alguns minutos. O item que fica cravado perto de 100% é o seu gargalo:</p>
+      <ul>
+        <li><strong>Disco em 100%</strong> — HD mecânico no fim da vida ou sistema fragmentado. O SSD resolve.</li>
+        <li><strong>Memória em 90% ou mais</strong> — falta RAM para o seu uso; o sistema começa a paginar no disco.</li>
+        <li><strong>CPU alta em repouso</strong> — processo indevido, atualização travada ou malware.</li>
+        <li><strong>Tudo baixo e mesmo assim lento</strong> — quase sempre temperatura e redução de desempenho por proteção térmica.</li>
+      </ul>
+      <h2>Passo 2: o disco é o vilão em 7 de cada 10 casos</h2>
+      <p>Um HD comum de 5400 rpm entrega dezenas de vezes menos operações por segundo que um SSD moderno. Trocar por SSD costuma ser o upgrade com maior impacto percebido: o tempo de inicialização cai de minutos para segundos, e programas que travavam ao abrir passam a responder. Discos com setores realocados também explicam travamentos aleatórios que parecem "vírus".</p>
+      <h2>Passo 3: memória compatível com o uso real</h2>
+      <p>Navegador com muitas abas, planilhas grandes e videoconferência simultânea consomem bem mais do que 8 GB. Antes de comprar, é preciso conferir tipo, frequência, número de slots e limite da placa — comprar o pente errado é o desperdício mais comum de quem tenta resolver sozinho.</p>
+      <h2>Passo 4: inicialização e serviços em segundo plano</h2>
+      <p>Na aba Inicializar do Gerenciador de Tarefas, desative o que não precisa subir com o sistema: atualizadores de fabricante, clientes de nuvem duplicados, launchers de jogos e barras de navegador. Cada item removido devolve memória e tempo de boot.</p>
+      <h2>Passo 5: temperatura e limpeza interna</h2>
+      <p>Poeira no dissipador e pasta térmica ressecada fazem o processador reduzir a frequência para não desligar. O sintoma clássico é a máquina rápida nos primeiros minutos e arrastada depois. Limpeza interna com troca de pasta térmica devolve o desempenho original sem trocar nenhuma peça.</p>
+      <h2>Passo 6: malware, extensões e "otimizadores"</h2>
+      <p>Mineradores, extensões de navegador e programas que prometem acelerar o PC são causas frequentes de lentidão. Uma varredura com ferramenta confiável e a remoção das extensões desconhecidas costumam liberar boa parte da CPU. Desconfie de qualquer software pago que prometa milagre com um clique.</p>
+      <h2>Passo 7: quando formatar é realmente a melhor saída</h2>
+      <p>Formatação faz sentido quando o sistema acumulou anos de instalações, tem erro de atualização recorrente ou passou por infecção séria. Feita corretamente, inclui backup verificado antes, instalação limpa, drivers oficiais e restauração dos dados — e não substitui um disco defeituoso, que precisa ser trocado de qualquer forma.</p>
+      <h2>Quanto custa cada caminho</h2>
+      <ul>
+        <li>Serviços rápidos de otimização e limpeza de inicialização: a partir de R$ 99,99 por 30 minutos.</li>
+        <li>Limpeza interna com troca de pasta térmica: orçada após triagem, conforme o modelo.</li>
+        <li><a href="/upgrade-hardware">Upgrade de SSD ou memória</a>: mão de obra mais a peça escolhida por você, com nota.</li>
+        <li><a href="/formatacao-computador">Formatação com backup</a>: escopo definido antes, com lista do que será preservado.</li>
+      </ul>
+      <h2>Ordem recomendada de investimento</h2>
+      <p>Se o orçamento é curto, siga esta sequência: limpeza de inicialização e verificação de malware, depois limpeza interna e pasta térmica, depois SSD, depois memória. Trocar a máquina inteira só se justifica quando o processador já não atende ao uso ou quando a soma dos reparos passa de metade do valor de um equipamento equivalente — e dizemos isso com franqueza no diagnóstico.</p>
+      <p>Precisa de ajuda para descobrir o gargalo do seu equipamento? Veja o <a href="/guia-tecnico-informatica">guia técnico de informática</a>, a página de <a href="/informatica-curitiba">assistência em informática em Curitiba</a> ou fale com a nossa <a href="/suporte-tecnico">equipe de suporte técnico</a>.</p>
+    `,
+    faq: [
+      { q: "Trocar o HD por SSD deixa o computador mais rápido mesmo?", a: "Sim, e costuma ser o upgrade de maior impacto percebido em máquinas com disco mecânico. Inicialização, abertura de programas e resposta do sistema melhoram de forma bem visível, mesmo sem trocar processador." },
+      { q: "Quanta memória RAM é suficiente hoje?", a: "Para uso de escritório com navegador e videoconferência, 16 GB é o patamar confortável. 8 GB ainda funciona em uso leve, e edição de vídeo ou máquinas virtuais pedem 32 GB ou mais." },
+      { q: "Formatar resolve computador lento?", a: "Resolve quando a lentidão vem do sistema, de infecções ou de anos de instalações acumuladas. Se a causa for disco defeituoso, memória insuficiente ou superaquecimento, a formatação melhora pouco e por pouco tempo." },
+      { q: "Programas otimizadores de PC funcionam?", a: "Na maioria dos casos não, e vários pioram o problema ao instalar serviços extras em segundo plano. Ajuste de inicialização, verificação de malware e correção do gargalo real entregam resultado melhor." },
+      { q: "Computador esquenta e fica lento. É problema grave?", a: "Normalmente é poeira no dissipador e pasta térmica ressecada, o que faz o processador reduzir a frequência para se proteger. Limpeza interna com troca de pasta térmica costuma restabelecer o desempenho." },
+      { q: "Vocês atendem em domicílio em Curitiba?", a: "Sim, atendemos em Curitiba e região metropolitana, incluindo São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. O envio de fotos e vídeos do cenário é obrigatório para a triagem." },
+    ],
+  },
 ];
+
+/** Data editorial padrão quando o artigo não declara datas próprias. */
+const FALLBACK_DATE = TODAY_ISO;
+
+/** Datas reais do artigo — usadas em JSON-LD, feeds e sitemap (sem data de build). */
+export const getArticleDates = (a: BlogArticle) => {
+  const published = a.publishedAt || FALLBACK_DATE;
+  const modified = a.updatedAt || published;
+  return { published, modified };
+};
 
 export const getArticle = (slug: string) => ARTICLES.find((a) => a.slug === slug);
 
