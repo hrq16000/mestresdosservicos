@@ -100,7 +100,7 @@ const Header = () => {
             height={80}
             decoding="async"
             // LCP candidate no topo da página: prioriza o download
-            fetchPriority="high"
+            {...{ fetchpriority: "high" }}
           />
           <span className="sr-only">Mestre dos Serviços</span>
         </Link>
