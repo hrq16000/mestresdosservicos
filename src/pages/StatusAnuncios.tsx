@@ -6,11 +6,12 @@ import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, AlertTriangle, RefreshCw } from "lucide-react";
-import { ADSENSE_CLIENT, hasAdsConsent, resetAdsConsent } from "@/lib/ads";
+import { ADSENSE_CLIENT, hasAdsConsent, readConsentPreferences, resetAdsConsent } from "@/lib/ads";
 
 const PUBLISHER = "pub-3762170279587706";
 
 type Check = { label: string; ok: boolean; detail: string };
+type DeployReport = { generatedAt: string; status: string; checks: Array<{ id: string; ok: boolean; detail: string }> };
 
 const Row = ({ label, ok, detail }: Check) => (
   <div className="flex items-start gap-3 py-3 border-b last:border-b-0">
@@ -75,14 +76,29 @@ const StatusAnuncios = () => {
       detail: meta ? meta : "Metatag ausente no <head>.",
     });
 
+    try {
+      const reportResponse = await fetch("/relatorios/ads-seo-status.json", { cache: "no-store" });
+      const report = reportResponse.ok ? await reportResponse.json() as DeployReport : null;
+      result.push({
+        label: "Gate do último deploy",
+        ok: report?.status === "ok",
+        detail: report
+          ? `${report.checks.filter((check) => check.ok).length}/${report.checks.length} verificações aprovadas em ${new Date(report.generatedAt).toLocaleString("pt-BR")}.`
+          : "Relatório do deploy ainda não publicado.",
+      });
+    } catch {
+      result.push({ label: "Gate do último deploy", ok: false, detail: "Relatório do deploy indisponível." });
+    }
+
     // 3) consentimento e carregamento do script
     const granted = hasAdsConsent();
+    const preferences = readConsentPreferences();
     result.push({
       label: "Consentimento de anúncios (LGPD)",
       ok: true,
       detail: granted
         ? "Aceito — personalização liberada (Consent Mode v2: granted)."
-        : "Não aceito — anúncios personalizados bloqueados (Consent Mode v2: denied).",
+        : `Bloqueado — anúncios personalizados denied; analytics ${preferences.analytics ? "granted" : "denied"}.`,
     });
     result.push({
       label: "Script adsbygoogle carregado",

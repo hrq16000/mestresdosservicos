@@ -254,6 +254,45 @@ export type Database = {
         }
         Relationships: []
       }
+      consent_preferences: {
+        Row: {
+          ad_personalization: boolean
+          ad_storage: boolean
+          ad_user_data: boolean
+          analytics_storage: boolean
+          created_at: string
+          id: string
+          page_path: string | null
+          policy_version: string
+          session_id: string
+          user_agent: string | null
+        }
+        Insert: {
+          ad_personalization?: boolean
+          ad_storage?: boolean
+          ad_user_data?: boolean
+          analytics_storage?: boolean
+          created_at?: string
+          id?: string
+          page_path?: string | null
+          policy_version?: string
+          session_id: string
+          user_agent?: string | null
+        }
+        Update: {
+          ad_personalization?: boolean
+          ad_storage?: boolean
+          ad_user_data?: boolean
+          analytics_storage?: boolean
+          created_at?: string
+          id?: string
+          page_path?: string | null
+          policy_version?: string
+          session_id?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       construction_reviews: {
         Row: {
           author_name: string
