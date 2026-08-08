@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, Phone } from "lucide-react";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
-import { trackWhatsApp, trackPhone } from "@/lib/track";
+import { trackWhatsApp } from "@/lib/track";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 
 const WhatsAppFloat = () => {
