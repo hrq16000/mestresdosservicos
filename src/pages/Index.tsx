@@ -204,10 +204,10 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Mestre dos Serviços | Soluções Completas para Residências, Empresas e Condomínios</title>
+        <title>Mestre dos Serviços | Reparos em Curitiba e Região</title>
         <meta
           name="description"
-          content="Assistência técnica, reparos rápidos e projetos completos. Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região. A partir de R$ 99,99. WhatsApp: (41) 99745-2053"
+          content="Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região. A partir de R$ 99,99. WhatsApp (41) 99745-2053."
         />
         <meta name="keywords" content="marido de aluguel, assistência técnica, eletricista, encanador, pintor, conserto geladeira, curitiba, são josé dos pinhais" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br" />
