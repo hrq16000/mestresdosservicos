@@ -6,7 +6,6 @@
  */
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 
 const FILE = resolve("public/llms.txt");
 const REQUIRED_SECTIONS = [
@@ -22,7 +21,11 @@ for (const section of REQUIRED_SECTIONS) {
   if (!content.includes(section)) errors.push(`Seção obrigatória ausente: ${section}`);
 }
 
-const known = new Set(PRERENDER_ROUTES.map((r) => r.path.replace(/\/$/, "") || "/"));
+// Fonte da verdade para 404: as rotas declaradas no router.
+const appSource = readFileSync(resolve("src/App.tsx"), "utf8");
+const known = new Set(
+  [...appSource.matchAll(/path="([^"]+)"/g)].map((m) => m[1].replace(/\/$/, "") || "/"),
+);
 const seen = new Set<string>();
 const linkRe = /\]\((\/[^)\s]*)\)/g;
 let match: RegExpExecArray | null;
