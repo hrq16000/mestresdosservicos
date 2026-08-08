@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { LucideIcon, Check, MapPin, Clock, BadgeDollarSign, ShieldCheck, Star, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
