@@ -194,6 +194,66 @@ export type Database = {
         }
         Relationships: []
       }
+      click_events: {
+        Row: {
+          attribution_channel: string | null
+          city: string | null
+          created_at: string
+          cta_location: string | null
+          equipment_type: string | null
+          event_type: string
+          funnel_stage: string | null
+          id: string
+          metadata: Json
+          neighborhood: string | null
+          path: string
+          service: string | null
+          session_id: string | null
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          viewport_bucket: string | null
+        }
+        Insert: {
+          attribution_channel?: string | null
+          city?: string | null
+          created_at?: string
+          cta_location?: string | null
+          equipment_type?: string | null
+          event_type: string
+          funnel_stage?: string | null
+          id?: string
+          metadata?: Json
+          neighborhood?: string | null
+          path: string
+          service?: string | null
+          session_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          viewport_bucket?: string | null
+        }
+        Update: {
+          attribution_channel?: string | null
+          city?: string | null
+          created_at?: string
+          cta_location?: string | null
+          equipment_type?: string | null
+          event_type?: string
+          funnel_stage?: string | null
+          id?: string
+          metadata?: Json
+          neighborhood?: string | null
+          path?: string
+          service?: string | null
+          session_id?: string | null
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          viewport_bucket?: string | null
+        }
+        Relationships: []
+      }
       construction_reviews: {
         Row: {
           author_name: string

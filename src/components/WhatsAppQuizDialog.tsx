@@ -20,7 +20,7 @@ import { uploadQuizMedia } from "@/lib/quizUpload";
 import { toast } from "sonner";
 import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
 import { introForService, locationLine } from "@/lib/whatsappTemplates";
-import { trackWhatsApp, trackQuizSubmit, trackQuizFastPath, trackQuizStepSkipped, trackQuizInvalidParams } from "@/lib/track";
+import { trackWhatsApp, trackQuizSubmit, trackQuizFastPath, trackQuizStepSkipped, trackQuizInvalidParams, trackQuizStep } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
@@ -849,6 +849,12 @@ const WhatsAppQuizDialog = ({
 
   const handleNext = () => {
     setAttempted((a) => ({ ...a, [step]: true }));
+    const emitStep = (to: number | string) =>
+      trackQuizStep(to, {
+        service,
+        city: city === "Outra" ? customCity : city,
+        neighborhood,
+      });
     if (step === 1) {
       if (focusFirstInvalid(["service", "problem"])) return;
       if (isFastPath) {
@@ -861,6 +867,7 @@ const WhatsAppQuizDialog = ({
           label: "fast_path_skip_step2",
         });
         setStep(3);
+        emitStep(3);
         return;
       }
     } else if (step === 2) {
@@ -868,17 +875,20 @@ const WhatsAppQuizDialog = ({
       if (step2Sub === 0) {
         if (focusFirstInvalid(["urgency"])) return;
         setStep2Sub(1);
+        emitStep("2.1");
         return;
       }
       if (step2Sub === 1) {
         if (focusFirstInvalid(["propertyType", "city", "neighborhood"])) return;
         setStep2Sub(2);
+        emitStep("2.2");
         return;
       }
       // step2Sub === 2: endereço/fotos são opcionais — segue para step 3
       setStep2Sub(0);
     }
     setStep(step + 1);
+    emitStep(step + 1);
   };
 
   const reset = () => {
