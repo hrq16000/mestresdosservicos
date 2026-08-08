@@ -340,6 +340,13 @@ const PREMIUM_HUBS: { base: string; name: string; desc: (city: string) => string
   },
 ];
 for (const hub of PREMIUM_HUBS) {
+  PRERENDER_ROUTES.push(
+    service(
+      hub.name,
+      hub.base,
+      hub.desc("Curitiba e Região Metropolitana")
+    )
+  );
   for (const c of CITIES) {
     PRERENDER_ROUTES.push(
       service(hub.name, `${hub.base}-${c.slug}`, hub.desc(c.name), c.name)
