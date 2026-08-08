@@ -454,6 +454,7 @@ const App = () => (
             <Route path="/interfones/:citySlug/:bairroSlug" element={<InterfonesLocal />} />
             <Route path="/outra-cidade" element={<OutraCidade />} />
             <Route path="/buscar" element={<Buscar />} />
+            <Route path="/busca" element={<Navigate to="/buscar" replace />} />
             <Route path="/tecnicos/:servicoSlug/:bairroCidadeSlug" element={<TecnicosBairro />} />
             <Route path="/assistencia-tecnica" element={<AssistenciaTecnica />} />
             
