@@ -315,6 +315,46 @@ const GuiaTecnicoInformatica = () => {
                     ))}
                   </dl>
                 </section>
+
+                <section id="proximos-passos" className="scroll-mt-24 mt-12">
+                  <h2 className="font-display text-2xl md:text-3xl font-bold text-primary mb-3">
+                    Próximos passos
+                  </h2>
+                  <p className="text-muted-foreground mb-5 max-w-2xl">
+                    Se o diagnóstico deste guia apontou o caminho, o passo seguinte é a triagem. Envie
+                    fotos e vídeos do equipamento e do sintoma pelo WhatsApp — com esse material
+                    definimos escopo e faixa de valor antes de qualquer deslocamento ou cobrança.
+                  </p>
+                  <div className="rounded-2xl border border-border bg-card p-5 md:p-6">
+                    <ol className="space-y-2 text-sm text-muted-foreground mb-5 list-decimal pl-5">
+                      <li>Descreva o sintoma e quando ele começou.</li>
+                      <li>Envie fotos do equipamento e um vídeo curto da falha acontecendo.</li>
+                      <li>Receba escopo, prazo e faixa de valor — só então autorize a execução.</li>
+                    </ol>
+                    <WhatsAppCTAButton
+                      defaultService="Informática"
+                      defaultCity="Curitiba"
+                      placement="final"
+                      showNotice
+                      surface="guia_informatica_proximos_passos"
+                    />
+                    <p className="text-xs text-muted-foreground mt-4">
+                      Prefere ler antes de contratar?{" "}
+                      <Link to="/informatica-curitiba" className="underline font-medium">
+                        assistência de informática em Curitiba
+                      </Link>
+                      ,{" "}
+                      <Link to="/formatacao-computador" className="underline font-medium">
+                        formatação com backup
+                      </Link>{" "}
+                      e{" "}
+                      <Link to="/upgrade-hardware" className="underline font-medium">
+                        upgrade de SSD e memória
+                      </Link>
+                      .
+                    </p>
+                  </div>
+                </section>
               </div>
             </div>
           </section>
