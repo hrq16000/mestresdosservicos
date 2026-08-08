@@ -1,4 +1,4 @@
-import { ARTICLES, TODAY_ISO, getCategories, type BlogFAQ } from "../data/blogArticles";
+import { ARTICLES, TODAY_ISO, getArticleDates, getCategories, type BlogFAQ } from "../data/blogArticles";
 import { BAIRRO_SERVICOS } from "../data/bairroServicos";
 import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
 import { CIDADES_ATENDIDAS } from "../data/cidadesAtendidas";
@@ -1039,6 +1039,7 @@ for (const r of CAPITAIS_POR_REGIAO) {
 // Append blog articles automatically
 for (const a of ARTICLES) {
   const url = `${SITE}/blog/${a.slug}`;
+  const { published, modified } = getArticleDates(a);
   const cover = a.cover && a.cover.includes("unsplash.com")
     ? `${a.cover.split("?")[0]}?auto=format&fit=crop&w=1200&h=800&q=80`
     : a.cover || DEFAULT_OG;
@@ -1058,8 +1059,8 @@ for (const a of ARTICLES) {
         description: a.excerpt,
         keywords: a.keywords,
         inLanguage: "pt-BR",
-        datePublished: TODAY_ISO,
-        dateModified: TODAY_ISO,
+        datePublished: published,
+        dateModified: modified,
         author: { "@type": "Organization", name: "Mestre dos Serviços", url: SITE },
         publisher: {
           "@type": "Organization",
