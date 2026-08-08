@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PublicidadeLeadForm from "@/components/PublicidadeLeadForm";
 import MidiaKitDownloadButton from "@/components/MidiaKitDownloadButton";
+import { trackClick } from "@/lib/track";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/publicidade";
 const WA =
