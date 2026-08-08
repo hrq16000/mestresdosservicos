@@ -223,6 +223,21 @@
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // Consent Mode v2 — padrão negado até o aceite explícito no banner (LGPD).
+      (function () {
+        var granted = false;
+        try { granted = localStorage.getItem('mds_consent') === 'granted'; } catch (e) {}
+        var v = granted ? 'granted' : 'denied';
+        gtag('consent', 'default', {
+          ad_storage: v,
+          ad_user_data: v,
+          ad_personalization: v,
+          analytics_storage: v,
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500
+        });
+      })();
       gtag('js', new Date());
 
       gtag('config', 'AW-17779990894');
