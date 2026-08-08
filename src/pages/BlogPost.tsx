@@ -74,6 +74,7 @@ const BlogPost = () => {
   if (!article) return <Navigate to="/blog" replace />;
 
   const url = `${SITE}/blog/${article.slug}`;
+  const { published, modified } = getArticleDates(article);
   const coverRaw = getArticleCover(article);
   const cover1200 = buildCoverSrc(coverRaw, 1200, 800);
   const cover800 = buildCoverSrc(coverRaw, 800);
