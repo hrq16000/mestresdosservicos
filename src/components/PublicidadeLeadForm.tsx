@@ -48,6 +48,7 @@ const PublicidadeLeadForm = () => {
       `Cidade/bairro de interesse: ${local || "(não informado)"}`,
       `Tipo de anúncio: ${tipo}`,
     ].join("\n");
+    // quiz-allowed: envio explícito do formulário de proposta de mídia (B2B), não é fluxo de serviço técnico com triagem de fotos.
     window.open(`https://wa.me/5541997452053?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   };
 
