@@ -844,6 +844,20 @@ PRERENDER_ROUTES.push(
     schemas: [localBusiness],
   },
   {
+    path: "/sobre",
+    title: "Sobre nós | Mestre dos Serviços — Curitiba e Região",
+    description:
+      "Conheça a Mestre dos Serviços: equipe técnica de Curitiba e Região Metropolitana, área de atuação, padrão editorial do conteúdo e regras de transparência comercial.",
+    schemas: [localBusiness],
+  },
+  {
+    path: "/politica-de-cookies-e-anuncios",
+    title: "Política de Cookies e Anúncios | Mestre dos Serviços",
+    description:
+      "Quais cookies usamos, como funcionam os anúncios de terceiros (incluindo Google e cookie DART) e como recusar ou personalizar a publicidade exibida neste site.",
+    schemas: [localBusiness],
+  },
+  {
     path: "/termos-orcamento-pre-aprovado",
     title: "Termos de orçamento pré-aprovado | Mestre dos Serviços",
     description: "Termos da política de orçamento pré-aprovado, taxa de visita técnica e diagnóstico de eletrodomésticos. Conformidade com o CDC.",
