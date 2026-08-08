@@ -805,6 +805,7 @@ const App = () => (
             <Route path="/sobre" element={<Sobre />} />
             <Route path="/publicidade" element={<Publicidade />} />
             <Route path="/areas-atendidas" element={<AreasAtendidas />} />
+            <Route path="/patrocinadores" element={<Navigate to="/publicidade" replace />} />
             <Route path="/politica-de-cookies-e-anuncios" element={<PoliticaCookiesAnuncios />} />
             <Route path="/status-anuncios" element={<StatusAnuncios />} />
             <Route path="/politica-de-cookies" element={<Navigate to="/politica-de-cookies-e-anuncios" replace />} />
