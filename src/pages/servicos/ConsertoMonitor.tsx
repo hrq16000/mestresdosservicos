@@ -23,7 +23,10 @@ const WPP = "5541997452053";
 
 const TOC = [
   { id: "escopo", label: "Valor, prazo e escopo" },
+  { id: "gamer", label: "Monitor gamer: o que é possível" },
   { id: "provas", label: "Provas reais de atendimento" },
+  { id: "garantia", label: "Garantia de 90 dias e limites" },
+  { id: "placa", label: "Quando a falha é de placa" },
   { id: "agendamento", label: "Agendamento pelo WhatsApp" },
   { id: "faq", label: "Perguntas frequentes" },
 ];
@@ -72,6 +75,18 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "Quando é necessária visita técnica ou orçamento personalizado?",
     a: "Quando há suspeita de painel danificado, monitores profissionais/curvos acima de 32\", instalações em bancada empresarial ou parque com vários equipamentos. Nesses casos agendamos inspeção e o orçamento sai por escrito antes de qualquer execução.",
+  },
+  {
+    q: "Conserto de monitor gamer mantém a taxa de atualização e o HDR originais?",
+    a: "Não prometemos manter ou recuperar Hz, HDR, sincronização adaptativa ou fidelidade de cor. Esses recursos dependem do painel e do firmware do fabricante. Reparamos falhas elétricas e eletrônicas (fonte, backlight, conectores, placa lógica) e informamos por escrito o que não é recuperável.",
+  },
+  {
+    q: "Quando o problema é resolvido em nível de placa?",
+    a: "Quando a falha está na placa lógica, na fonte interna ou no controlador de imagem (curto, capacitor estufado, trilha rompida, componente queimado). Nesses casos o serviço segue como reparo eletrônico em nível de componente — veja a página de conserto de placa.",
+  },
+  {
+    q: "O que a garantia de 90 dias cobre no conserto de monitor?",
+    a: "Cobre a mão de obra executada e a peça substituída, exclusivamente sobre o defeito descrito na ordem de serviço. Não cobre novos defeitos, mau uso, queda, líquidos, surtos elétricos, painel trincado, intervenção de terceiros ou remoção do lacre de serviço.",
   },
 ];
 
@@ -265,6 +280,158 @@ const ConsertoMonitor = () => {
             />
           </div>
 
+          <section className="py-8 bg-background">
+            <div className="container max-w-4xl grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-border/60 p-4">
+                <h3 className="font-semibold mb-3">Checklist do teste final (registrado em foto)</h3>
+                <ul className="space-y-2 text-sm">
+                  {[
+                    "Ligamento e retenção de imagem por, no mínimo, 60 minutos em bancada",
+                    "Teste de tela cheia em branco, preto e cores sólidas para pixels e manchas",
+                    "Teste de backlight em ambiente escuro (uniformidade e vazamento)",
+                    "Teste de entrada HDMI e DisplayPort com cabo e fonte alternativos",
+                    "Medição da fonte interna e conferência de aquecimento após o reparo",
+                  ].map((t) => (
+                    <li key={t} className="flex gap-2">
+                      <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="rounded-xl border border-border/60 p-4">
+                <h3 className="font-semibold mb-3">O que podemos recusar (e informamos antes)</h3>
+                <ul className="space-y-2 text-sm">
+                  {[
+                    "Painel trincado, com infiltração ou manchas físicas irreversíveis",
+                    "Equipamento com oxidação severa ou reparo anterior malfeito",
+                    "Monitores em garantia de fábrica ou com lacre do fabricante",
+                    "Casos em que o custo da peça se aproxima do valor de um aparelho novo",
+                  ].map((t) => (
+                    <li key={t} className="flex gap-2">
+                      <X className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="gamer" className="scroll-mt-24 py-12 bg-muted/30">
+            <div className="container max-w-4xl">
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                Monitor gamer: o que é possível e o que não prometemos
+              </h2>
+              <p className="text-muted-foreground text-sm mb-6 max-w-3xl">
+                Atendemos monitores gamer (144 Hz, 165 Hz, curvos, ultrawide) com o mesmo processo de
+                bancada. O reparo é elétrico e eletrônico — não altera nem restaura características do
+                painel definidas pelo fabricante.
+              </p>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-xl border border-border/60 bg-card p-4">
+                  <h3 className="font-semibold mb-3">O que conseguimos tratar</h3>
+                  <ul className="space-y-2 text-sm">
+                    {[
+                      "Monitor gamer que não liga ou entra em ciclo de reinício",
+                      "Falha de fonte interna, capacitores e conectores de alimentação",
+                      "Backlight apagado com imagem visível apenas sob lanterna",
+                      "Entradas HDMI/DisplayPort com mau contato ou sem sinal",
+                    ].map((t) => (
+                      <li key={t} className="flex gap-2">
+                        <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-xl border border-border/60 bg-card p-4">
+                  <h3 className="font-semibold mb-3">O que não prometemos</h3>
+                  <ul className="space-y-2 text-sm">
+                    {[
+                      "Manter, recuperar ou aumentar taxa de atualização (Hz)",
+                      "Restaurar HDR, sincronização adaptativa ou perfil de cor de fábrica",
+                      "Corrigir ghosting, uniformidade ou pixels mortos do painel",
+                      "Substituir painel gamer sem orçamento personalizado por escrito",
+                    ].map((t) => (
+                      <li key={t} className="flex gap-2">
+                        <X className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="garantia" className="scroll-mt-24 py-12 bg-background">
+            <div className="container max-w-4xl">
+              <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+                Garantia de 90 dias: o que cobre e quando não se aplica
+              </h2>
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-xl border border-border/60 p-4">
+                  <h3 className="font-semibold mb-3">Coberto por 90 dias</h3>
+                  <ul className="space-y-2 text-sm">
+                    {[
+                      "Mão de obra executada sobre o defeito descrito na ordem de serviço",
+                      "Peça substituída por nós, no mesmo ponto de falha",
+                      "Reincidência do mesmo sintoma dentro do prazo, sem custo de nova bancada",
+                    ].map((t) => (
+                      <li key={t} className="flex gap-2">
+                        <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-xl border border-border/60 p-4">
+                  <h3 className="font-semibold mb-3">Não coberto</h3>
+                  <ul className="space-y-2 text-sm">
+                    {[
+                      "Defeito diferente do registrado na ordem de serviço",
+                      "Queda, impacto, líquidos, umidade, insetos ou mau uso",
+                      "Surto elétrico, raio ou instalação elétrica irregular no local",
+                      "Painel trincado ou degradação natural do painel e do backlight",
+                      "Abertura, intervenção de terceiros ou remoção do lacre de serviço",
+                    ].map((t) => (
+                      <li key={t} className="flex gap-2">
+                        <X className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                        <span>{t}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <p className="mt-4 text-xs text-muted-foreground">
+                A garantia é registrada por escrito na ordem de serviço, com data e descrição do reparo.
+                Não há garantia universal sobre o equipamento inteiro — apenas sobre o que foi executado.
+              </p>
+            </div>
+          </section>
+
+          <section id="placa" className="scroll-mt-24 py-10 bg-muted/30">
+            <div className="container max-w-4xl">
+              <div className="rounded-2xl border border-border/60 bg-card p-5">
+                <h2 className="font-display text-xl md:text-2xl font-bold mb-2">
+                  A falha é do monitor ou da placa?
+                </h2>
+                <p className="text-sm text-muted-foreground mb-4">
+                  Se o monitor liga e responde em outro computador, o problema costuma estar na placa de
+                  vídeo ou na placa-mãe do seu PC. Nesses casos o atendimento correto é reparo eletrônico
+                  em nível de componente, não conserto de monitor.
+                </p>
+                <a
+                  href="/reparo-placa-de-video"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  Ver conserto de placa (vídeo, mãe e eletrônica) →
+                </a>
+              </div>
+            </div>
+          </section>
+
           <section id="agendamento" className="scroll-mt-24 py-12 bg-background">
             <div className="container max-w-2xl">
               <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
@@ -402,6 +569,9 @@ const ConsertoMonitor = () => {
                 </a>
                 <a href="/informatica" className="rounded-xl border border-border/60 p-4 text-center hover:bg-muted">
                   TI &amp; Informática
+                </a>
+                <a href="/reparo-placa-de-video" className="rounded-xl border border-border/60 p-4 text-center hover:bg-muted sm:col-span-3">
+                  Conserto de placa de vídeo e placa-mãe
                 </a>
               </div>
             </div>
