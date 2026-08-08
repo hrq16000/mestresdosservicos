@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Cookie } from "lucide-react";
+import { loadAdSense } from "@/lib/ads";
 
 const STORAGE_KEY = "mds_consent";
 
@@ -18,6 +19,7 @@ const CookieConsent = () => {
     try {
       const v = localStorage.getItem(STORAGE_KEY);
       if (!v) setVisible(true);
+      if (v === "granted") loadAdSense();
     } catch {
       /* noop */
     }
@@ -29,6 +31,7 @@ const CookieConsent = () => {
       window.dispatchEvent(
         new CustomEvent("mds-consent-change", { detail: value })
       );
+      if (value === "granted") loadAdSense();
     } catch {
       /* noop */
     }

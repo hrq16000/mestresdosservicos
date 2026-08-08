@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "prebuild": "node scripts/check-catalog-parity.mjs && bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/normalize-sitemaps.ts && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs && bunx tsx scripts/check-local-images.ts && bunx tsx scripts/check-meta-uniqueness.ts && bunx tsx scripts/report-faq-parity.ts",
+    "check:adstxt": "node scripts/check-adstxt.mjs",
+    "prebuild": "node scripts/check-adstxt.mjs && node scripts/check-catalog-parity.mjs && bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/normalize-sitemaps.ts && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs && bunx tsx scripts/check-local-images.ts && bunx tsx scripts/check-meta-uniqueness.ts && bunx tsx scripts/report-faq-parity.ts",
     "gen:sitemap-auto": "bunx tsx scripts/gen-sitemap-auto.ts",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
