@@ -257,6 +257,7 @@ const PoliticaPecasCliente = lazy(() => import("./pages/PoliticaPecasCliente"));
 const PoliticaPrivacidade = lazy(() => import("./pages/PoliticaPrivacidade"));
 const TermosDeUso = lazy(() => import("./pages/TermosDeUso"));
 const Sobre = lazy(() => import("./pages/Sobre"));
+const Publicidade = lazy(() => import("./pages/Publicidade"));
 const PoliticaCookiesAnuncios = lazy(() => import("./pages/PoliticaCookiesAnuncios"));
 const StatusAnuncios = lazy(() => import("./pages/StatusAnuncios"));
 const TermosEletronicos = lazy(() => import("./pages/TermosEletronicos"));
@@ -801,6 +802,7 @@ const App = () => (
             <Route path="/termos-eletronicos-e-informatica" element={<TermosEletronicos />} />
             <Route path="/termos-de-uso" element={<TermosDeUso />} />
             <Route path="/sobre" element={<Sobre />} />
+            <Route path="/publicidade" element={<Publicidade />} />
             <Route path="/politica-de-cookies-e-anuncios" element={<PoliticaCookiesAnuncios />} />
             <Route path="/status-anuncios" element={<StatusAnuncios />} />
             <Route path="/politica-de-cookies" element={<Navigate to="/politica-de-cookies-e-anuncios" replace />} />
