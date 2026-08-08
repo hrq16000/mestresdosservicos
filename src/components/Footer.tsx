@@ -144,6 +144,10 @@ const Footer = () => {
             ·{" "}
             <Link to="/sobre" className="underline font-semibold">
               Sobre nós
+            </Link>{" "}
+            ·{" "}
+            <Link to="/publicidade" className="underline font-semibold">
+              Publicidade e patrocínio
             </Link>.
           </p>
           {/* Atalhos do site */}
