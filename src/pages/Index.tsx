@@ -13,6 +13,7 @@ import CityQuickChips from "@/components/CityQuickChips";
 import MobileStickyCTA from "@/components/MobileStickyCTA";
 import HomeSymptomsBlock from "@/components/HomeSymptomsBlock";
 import TrustStrip from "@/components/TrustStrip";
+import InternalLinkHub from "@/components/InternalLinkHub";
 
 // Below-the-fold: lazy-loaded to improve LCP/INP
 const ClientTypes = lazy(() => import("@/components/ClientTypes"));
@@ -249,6 +250,7 @@ const Index = () => {
             <LocationsSection />
             <TopServicesByCitySection />
           </Suspense>
+          <InternalLinkHub title="Continue por aqui" />
         </main>
         <Footer />
         <WhatsAppFloat />
