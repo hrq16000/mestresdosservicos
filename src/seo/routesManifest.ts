@@ -864,6 +864,13 @@ PRERENDER_ROUTES.push(
     schemas: [localBusiness],
   },
   {
+    path: "/publicidade",
+    title: "Publicidade e patrocínio | Mestre dos Serviços",
+    description:
+      "Anuncie no portal Mestre dos Serviços: formatos de anúncio, posições recomendadas, cobertura em Curitiba e RMC, regras editoriais e contato comercial.",
+    schemas: [localBusiness],
+  },
+  {
     path: "/termos-orcamento-pre-aprovado",
     title: "Termos de orçamento pré-aprovado | Mestre dos Serviços",
     description: "Termos da política de orçamento pré-aprovado, taxa de visita técnica e diagnóstico de eletrodomésticos. Conformidade com o CDC.",
