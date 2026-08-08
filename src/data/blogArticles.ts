@@ -11,6 +11,10 @@ export interface BlogArticle {
   category: string;
   readTime: string;
   cover?: string;
+  /** Data real de publicação (ISO). Sem valor, cai no padrão editorial. */
+  publishedAt?: string;
+  /** Data real da última revisão de conteúdo (ISO). */
+  updatedAt?: string;
   /** Conteúdo principal em HTML simples (parágrafos, listas, h2/h3). */
   contentHtml: string;
   faq: BlogFAQ[];
