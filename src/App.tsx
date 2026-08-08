@@ -277,6 +277,7 @@ const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel")
 const PrecosPanel = lazy(() => import("./pages/admin/PrecosPanel"));
 const Precos = lazy(() => import("./pages/Precos"));
 const ComoFunciona = lazy(() => import("./pages/ComoFunciona"));
+const ModelosWhatsApp = lazy(() => import("./pages/ModelosWhatsApp"));
 const TabelaPrecos = lazy(() => import("./pages/TabelaPrecos"));
 const Comunidade = lazy(() => import("./pages/Comunidade"));
 const CadastroPrestador = lazy(() => import("./pages/CadastroPrestador"));
@@ -828,6 +829,7 @@ const App = () => (
             <Route path="/admin/precos" element={<PrecosPanel />} />
             <Route path="/precos" element={<Precos />} />
             <Route path="/como-funciona" element={<ComoFunciona />} />
+            <Route path="/modelos-whatsapp" element={<ModelosWhatsApp />} />
             <Route path="/tabela-de-precos" element={<TabelaPrecos />} />
             <Route path="/comunidade" element={<Comunidade />} />
             <Route path="/cadastro-prestador" element={<CadastroPrestador />} />
