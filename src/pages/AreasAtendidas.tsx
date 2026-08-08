@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import { locations } from "@/data/locations";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/areas-atendidas";
