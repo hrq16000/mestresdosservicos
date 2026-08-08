@@ -158,6 +158,7 @@ const Publicidade = () => (
             <Button asChild variant="outline" size="lg">
               <Link to="/contato">Enviar proposta pelo formulário</Link>
             </Button>
+            <MidiaKitDownloadButton surface="publicidade_hero" className="border-border" />
           </div>
         </div>
       </section>
@@ -208,6 +209,50 @@ const Publicidade = () => (
           Métricas detalhadas de audiência são enviadas sob solicitação, extraídas diretamente da conta de analytics do
           portal. Não divulgamos estimativas sem comprovação.
         </p>
+        <div className="mt-4">
+          <MidiaKitDownloadButton surface="publicidade_midiakit" className="border-border" />
+        </div>
+      </section>
+
+      <section className="border-t border-border bg-muted/20">
+        <div className="container mx-auto max-w-4xl px-4 py-10">
+          <h2 className="text-xl font-bold text-foreground md:text-2xl">Disponibilidade por cidade e bairro</h2>
+          <div className="mt-4 overflow-x-auto rounded-lg border border-border bg-card">
+            <table className="w-full text-left text-sm">
+              <caption className="sr-only">Formatos disponíveis por localidade</caption>
+              <thead className="bg-muted/40 text-xs uppercase tracking-wide text-muted-foreground">
+                <tr>
+                  <th scope="col" className="px-4 py-3">Localidade</th>
+                  <th scope="col" className="px-4 py-3">Formatos</th>
+                  <th scope="col" className="px-4 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {disponibilidade.map((d) => (
+                  <tr key={d.local}>
+                    <th scope="row" className="px-4 py-3 font-semibold text-card-foreground">{d.local}</th>
+                    <td className="px-4 py-3 text-muted-foreground">{d.formatos}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{d.status}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Como confirmar datas e posicionamentos: envie o período desejado e a localidade pelo formulário abaixo ou
+            pelo WhatsApp comercial. Respondemos com as posições livres na janela solicitada e a confirmação por escrito
+            antes da veiculação. Consulte também as{" "}
+            <Link to="/areas-atendidas" className="underline font-semibold">áreas atendidas</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="container mx-auto max-w-4xl px-4 py-10">
+        <h2 className="text-xl font-bold text-foreground md:text-2xl">Solicitar proposta de mídia</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Informe segmento, região e formato desejado — retornamos com disponibilidade e condições.
+        </p>
+        <PublicidadeLeadForm />
       </section>
 
       <section className="border-t border-border bg-muted/20">
