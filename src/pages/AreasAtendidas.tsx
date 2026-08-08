@@ -47,6 +47,33 @@ const cidades = CIDADES.map((key) => {
 const MAP_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=-49.55%2C-25.68%2C-48.95%2C-25.20&layer=mapnik&marker=-25.4284%2C-49.2733";
 
+const FAQS = [
+  {
+    q: "Quais cidades e bairros vocês atendem em Curitiba e região?",
+    a: "Atendemos Curitiba e a Região Metropolitana — São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara. A lista de bairros por cidade está nesta página. Regiões limítrofes costumam ser atendidas mediante confirmação prévia.",
+  },
+  {
+    q: "Meu bairro não aparece na lista. Vocês atendem mesmo assim?",
+    a: "Em muitos casos sim. Envie o bairro e o CEP pelo WhatsApp que confirmamos a cobertura e a janela de atendimento disponível antes de qualquer deslocamento.",
+  },
+  {
+    q: "Em quanto tempo consigo atendimento no meu bairro?",
+    a: "O prazo depende da agenda do dia, do tipo de serviço e da distância. Após a triagem com fotos ou vídeos pelo WhatsApp, informamos a janela de atendimento possível antes de fechar o orçamento.",
+  },
+  {
+    q: "Como confirmo que o atendimento no meu endereço está garantido?",
+    a: "A confirmação é feita pelo WhatsApp: enviamos por escrito o endereço, a janela de atendimento, o escopo do serviço e o valor de referência. Só há deslocamento após esse aceite.",
+  },
+  {
+    q: "Preciso enviar fotos ou vídeos antes do atendimento?",
+    a: "Sim. A triagem com mídia é obrigatória em todos os pedidos. Ela evita visita desnecessária, reduz o tempo de diagnóstico e deixa o orçamento mais preciso.",
+  },
+  {
+    q: "O deslocamento até bairros mais distantes tem custo adicional?",
+    a: "Pode haver custo adicional conforme a distância e o horário. Qualquer acréscimo é informado por escrito no WhatsApp antes do agendamento — nunca depois do serviço.",
+  },
+];
+
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -74,6 +101,15 @@ const schema = {
         position: i + 1,
         name: c.name,
         item: `https://www.mestredosservicos.com.br/${c.slug}`,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${CANONICAL}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
       })),
     },
   ],
@@ -125,6 +161,13 @@ const AreasAtendidas = () => (
 
       <section className="container mx-auto max-w-5xl px-4 py-10">
         <h2 className="text-xl font-bold text-foreground md:text-2xl">Mapa da área de atuação</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Se o mapa não carregar (conexão instável ou navegação sem JavaScript), a{" "}
+          <a href="#cidades-e-bairros" className="underline font-semibold">
+            lista completa de cidades e bairros
+          </a>{" "}
+          logo abaixo traz exatamente a mesma cobertura em texto.
+        </p>
         <div className="mt-4 overflow-hidden rounded-lg border border-border">
           <iframe
             title="Mapa da área atendida pela Mestre dos Serviços em Curitiba e Região Metropolitana"
@@ -140,7 +183,7 @@ const AreasAtendidas = () => (
       </section>
 
       <section className="border-t border-border bg-muted/20">
-        <div className="container mx-auto max-w-5xl px-4 py-10">
+        <div className="container mx-auto max-w-5xl px-4 py-10" id="cidades-e-bairros">
           <h2 className="text-xl font-bold text-foreground md:text-2xl">Cidades e bairros atendidos</h2>
           <div className="mt-6 space-y-8">
             {cidades.map((c) => (
@@ -164,6 +207,16 @@ const AreasAtendidas = () => (
                     </li>
                   ))}
                 </ul>
+                <div className="mt-3">
+                  <WhatsAppCTAButton
+                    surface="areas_atendidas_cidade"
+                    placement="mid"
+                    size="sm"
+                    variant="outline"
+                    defaultCity={c.name}
+                    label={`Confirmar atendimento em ${c.name}`}
+                  />
+                </div>
               </article>
             ))}
           </div>
@@ -178,6 +231,32 @@ const AreasAtendidas = () => (
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      <section className="border-t border-border">
+        <div className="container mx-auto max-w-5xl px-4 py-10">
+          <h2 className="text-xl font-bold text-foreground md:text-2xl">
+            Perguntas frequentes sobre cobertura e atendimento
+          </h2>
+          <div className="mt-6 divide-y divide-border rounded-lg border border-border bg-card">
+            {FAQS.map((f) => (
+              <details key={f.q} className="group px-4 py-3">
+                <summary className="cursor-pointer list-none text-sm font-semibold text-card-foreground md:text-base">
+                  {f.q}
+                </summary>
+                <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <div className="mt-6">
+            <WhatsAppCTAButton
+              surface="areas_atendidas_faq"
+              placement="final"
+              label="Confirmar cobertura no meu endereço"
+              showNotice
+            />
+          </div>
         </div>
       </section>
     </main>
