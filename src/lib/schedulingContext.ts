@@ -94,17 +94,12 @@ export const schedulingTrackParams = (ctx: SchedulingContext) => ({
 });
 
 /**
- * URL de fallback: mesma rota + contexto explícito em query, para abrir a
- * triagem em nova aba caso o popup seja bloqueado ou falhe ao montar.
+ * URL de fallback: mesma rota + hash de agendamento, para abrir a triagem em
+ * nova aba caso o popup seja bloqueado ou falhe ao montar. O contexto viaja
+ * pelo snapshot em sessionStorage (mesma origem), sem inventar cidade/bairro
+ * na query nem disparar validações de link incompleto.
  */
 export const schedulingFallbackUrl = (ctx: SchedulingContext): string => {
-  const params = new URLSearchParams(
-    typeof window !== "undefined" ? window.location.search : "",
-  );
-  if (ctx.service) params.set("servico", ctx.service);
-  if (ctx.subService) params.set("equipamento", ctx.subService);
-  if (ctx.city) params.set("cidade", ctx.city);
-  if (ctx.neighborhood) params.set("bairro", ctx.neighborhood);
-  const qs = params.toString();
-  return `${ctx.path}${qs ? `?${qs}` : ""}#agendamento`;
+  const search = typeof window !== "undefined" ? window.location.search : "";
+  return `${ctx.path}${search}#agendamento`;
 };
