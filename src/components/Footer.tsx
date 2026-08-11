@@ -158,6 +158,9 @@ const Footer = () => {
             <Link to="/ajuda-urgente" className="underline font-semibold">
               Ajuda urgente agora
             </Link>
+            <Link to="/precos-e-politicas" className="underline font-semibold">
+              Preços e políticas
+            </Link>
             <MidiaKitDownloadButton surface="footer_midiakit" label="Mídia kit (PDF)" className="text-xs" />
           </p>
           {/* Atalhos do site */}
