@@ -1,9 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
 import { detectByIP, getUserLocation } from "@/lib/userLocation";
 import { logLocationConsent } from "@/lib/locationConsent";
+import {
+  buildSchedulingContext,
+  loadSchedulingContext,
+  saveSchedulingContext,
+  schedulingFallbackUrl,
+  schedulingTrackParams,
+  type SchedulingContext,
+} from "@/lib/schedulingContext";
 
 /**
  * Intercepta globalmente cliques em links do WhatsApp (wa.me / api.whatsapp.com)
@@ -99,6 +107,38 @@ const scrubVisiblePhones = (root: Node) => {
 const GlobalWhatsAppQuizInterceptor = () => {
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  // Contexto pré-selecionado (serviço/sintoma/cidade/bairro) do deep link.
+  const [schedCtx, setSchedCtx] = useState<SchedulingContext | null>(null);
+  const fallbackTimer = useRef<number | null>(null);
+
+  /**
+   * Abre a triagem já com o contexto da página de origem, registra o evento
+   * com rota + UTM/campanha e programa um fallback: se o popup não montar
+   * (bloqueio do navegador, erro de chunk), reabre em nova aba mantendo rota
+   * e contexto salvo em sessionStorage.
+   */
+  const openScheduling = (surface: string, label?: string) => {
+    const ctx = buildSchedulingContext();
+    saveSchedulingContext(ctx);
+    setSchedCtx(ctx);
+    trackQuizOpen({ surface, label, ...schedulingTrackParams(ctx) });
+    setOpen(true);
+
+    if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
+    fallbackTimer.current = window.setTimeout(() => {
+      const mounted = document.querySelector('[role="dialog"]');
+      if (mounted || document.hidden) return;
+      const url = schedulingFallbackUrl(ctx);
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) window.location.href = url;
+    }, 3000);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
+    };
+  }, []);
 
   // Geolocalização silenciosa por IP (uma vez por sessão / dispositivo).
   useEffect(() => {
@@ -154,8 +194,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
       const hashOnly = href.startsWith("#") ? href.toLowerCase() : "";
       if (hashOnly && SCHEDULING_HASHES.has(hashOnly)) {
         e.preventDefault();
-        trackQuizOpen({ surface: "scheduling_anchor", label: hashOnly });
-        setOpen(true);
+        openScheduling("scheduling_anchor", hashOnly);
         return;
       }
       const isWa = /https?:\/\/(wa\.me|api\.whatsapp\.com)/i.test(href);
@@ -171,8 +210,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
         surface: isTel ? "global_intercept_tel" : "global_intercept",
         label: anchor.textContent?.trim().slice(0, 60),
       });
-      trackQuizOpen({ surface: isTel ? "global_intercept_tel" : "global_intercept" });
-      setOpen(true);
+      openScheduling(isTel ? "global_intercept_tel" : "global_intercept");
     };
 
     document.addEventListener("click", onClick, true);
@@ -183,8 +221,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
   // (substitui chamadas window.open(wa.me...) que escapam ao listener de click).
   useEffect(() => {
     const onOpen = () => {
-      trackQuizOpen({ surface: "global_event" });
-      setOpen(true);
+      openScheduling("global_event");
     };
     window.addEventListener("mds-open-quiz", onOpen);
     return () => window.removeEventListener("mds-open-quiz", onOpen);
@@ -196,8 +233,20 @@ const GlobalWhatsAppQuizInterceptor = () => {
     const openFromHash = () => {
       const hash = (window.location.hash || "").toLowerCase();
       if (!SCHEDULING_HASHES.has(hash)) return;
-      trackQuizOpen({ surface: "scheduling_deeplink", label: hash });
-      setOpen(true);
+      // Restauração após reload: reaproveita o snapshot da mesma rota
+      // (serviço, sintoma e localidade) em vez de recomeçar do zero.
+      const restored = loadSchedulingContext();
+      if (restored) {
+        setSchedCtx(restored);
+        trackQuizOpen({
+          surface: "scheduling_restore",
+          label: hash,
+          ...schedulingTrackParams(restored),
+        });
+        setOpen(true);
+        return;
+      }
+      openScheduling("scheduling_deeplink", hash);
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
@@ -208,6 +257,9 @@ const GlobalWhatsAppQuizInterceptor = () => {
     <WhatsAppQuizDialog
       open={open}
       onOpenChange={setOpen}
+      defaultService={schedCtx?.service}
+      defaultCity={schedCtx?.city}
+      defaultNeighborhood={schedCtx?.neighborhood}
     />
   );
 };
