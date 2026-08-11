@@ -8,6 +8,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "./components/GlobalWhatsAppQuizInterceptor";
 import GlobalLocationPrompt from "./components/GlobalLocationPrompt";
 import GlobalCtaTracking from "./components/GlobalCtaTracking";
+import SchedulingSchema from "./components/SchedulingSchema";
 import CanonicalManager from "./components/CanonicalManager";
 import ErrorBoundary from "./components/ErrorBoundary";
 import RouteLoader from "./components/RouteLoader";
@@ -422,6 +423,7 @@ const App = () => (
           <GlobalWhatsAppQuizInterceptor />
           <GlobalLocationPrompt />
           <GlobalCtaTracking />
+          <SchedulingSchema />
           <CanonicalManager />
           <CookieConsent />
           <Suspense fallback={<RouteLoader />}>
