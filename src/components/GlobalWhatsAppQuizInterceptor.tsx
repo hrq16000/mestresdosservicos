@@ -127,11 +127,11 @@ const GlobalWhatsAppQuizInterceptor = () => {
     if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
     fallbackTimer.current = window.setTimeout(() => {
       const mounted = document.querySelector('[role="dialog"]');
-      if (mounted) return;
+      if (mounted || document.hidden) return;
       const url = schedulingFallbackUrl(ctx);
       const win = window.open(url, "_blank", "noopener,noreferrer");
       if (!win) window.location.href = url;
-    }, 1600);
+    }, 3000);
   };
 
   useEffect(() => {
