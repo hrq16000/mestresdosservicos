@@ -73,6 +73,13 @@ export const INFORMATICA_CLUSTER: ClusterLink[] = [
     photo: "photo-1498050108023-c5249f4df085",
     alt: "Estação de trabalho com computador e código exibido na tela",
   },
+  {
+    to: "/servicos/conserto-monitor",
+    label: "Conserto de monitor",
+    description: "Tela sem imagem, listras, backlight e troca de placa.",
+    photo: "photo-1527443224154-c4a3942d3acf",
+    alt: "Monitor de computador aberto sobre bancada durante reparo técnico",
+  },
 ];
 
 interface Props {
