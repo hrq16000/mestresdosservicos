@@ -70,7 +70,8 @@ const SchedulingSchema = () => {
     );
 
     // BreadcrumbList de fallback (apenas se a página não tiver o seu).
-    const raf = requestAnimationFrame(() => {
+    // Espera o Helmet da página montar o próprio BreadcrumbList antes de decidir.
+    const raf = window.setTimeout(() => {
       const hasOwn = Array.from(
         document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]'),
       ).some(
@@ -95,10 +96,10 @@ const SchedulingSchema = () => {
         { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement },
         "breadcrumb-fallback",
       );
-    });
+    }, 1500);
 
     return () => {
-      cancelAnimationFrame(raf);
+      window.clearTimeout(raf);
       nodes.forEach((n) => n.remove());
     };
   }, [location.pathname]);
