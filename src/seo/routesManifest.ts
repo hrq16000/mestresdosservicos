@@ -4,7 +4,6 @@ import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
 import { CIDADES_ATENDIDAS } from "../data/cidadesAtendidas";
 import { CASES_PREDIAIS } from "../data/casesPrediais";
 import {
-import { NAP } from "@/data/nap";
   buildCidadesBreadcrumb,
   buildCidadesFaqSchema,
   buildCidadesItemList,
@@ -12,6 +11,7 @@ import { NAP } from "@/data/nap";
   buildBairrosFaqSchema,
   buildBairrosItemList,
 } from "../lib/locationSchemas";
+import { NAP } from "../data/nap";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const DEFAULT_OG = `${SITE}/og-image.jpg`;
