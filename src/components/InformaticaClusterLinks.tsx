@@ -74,6 +74,13 @@ export const INFORMATICA_CLUSTER: ClusterLink[] = [
     alt: "Estação de trabalho com computador e código exibido na tela",
   },
   {
+    to: "/como-escolher-tecnico-preco-prazo",
+    label: "Como escolher pelo preço e prazo",
+    description: "Comparativo de orçamento, prazo, garantia e registro antes de contratar.",
+    photo: "photo-1454165804606-c3d57bc86b40",
+    alt: "Mesa de trabalho com notebook, planilha e anotações de orçamento",
+  },
+  {
     to: "/servicos/conserto-monitor",
     label: "Conserto de monitor",
     description: "Tela sem imagem, listras, backlight e troca de placa.",
