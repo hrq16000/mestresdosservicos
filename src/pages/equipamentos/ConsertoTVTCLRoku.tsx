@@ -24,6 +24,7 @@ import TVCostEstimator from "@/components/TVCostEstimator";
 import type { TVEstimatorContext } from "@/components/TVCostEstimator";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
+import { NAP } from "@/data/nap";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/conserto-tv-tcl-roku`;
@@ -168,7 +169,7 @@ const localBusiness = {
   image: HERO_IMG,
   url: URL,
   telephone: "+5541997452053",
-  priceRange: "R$ 90 – R$ 3.500",
+  priceRange: NAP.priceRange,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Curitiba",

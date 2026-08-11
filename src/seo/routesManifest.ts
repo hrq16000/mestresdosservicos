@@ -4,6 +4,7 @@ import { CAPITAIS_POR_REGIAO } from "../data/capitaisBrasil";
 import { CIDADES_ATENDIDAS } from "../data/cidadesAtendidas";
 import { CASES_PREDIAIS } from "../data/casesPrediais";
 import {
+import { NAP } from "@/data/nap";
   buildCidadesBreadcrumb,
   buildCidadesFaqSchema,
   buildCidadesItemList,
@@ -56,7 +57,7 @@ const localBusiness: Record<string, unknown> = {
   telephone: "+5541997452053",
   image: `${SITE}/og-image.jpg`,
   logo: `${SITE}/logo.jpg`,
-  priceRange: "R$ 99,99 - R$ 5.000",
+  priceRange: NAP.priceRange,
   address: POSTAL_ADDRESS,
   geo: { "@type": "GeoCoordinates", latitude: -25.4284, longitude: -49.2733 },
   hasMap: "https://maps.google.com/?q=Curitiba,PR",
@@ -1042,7 +1043,7 @@ for (const r of CAPITAIS_POR_REGIAO) {
           },
           areaServed: { "@type": "City", name: c.nome, addressRegion: c.uf, addressCountry: "BR" },
           serviceType: ["Eletricista", "Encanador", "Pintor", "Marido de Aluguel", "Informática", "CFTV"],
-          priceRange: "R$$",
+          priceRange: NAP.priceRange,
           offers: {
             "@type": "AggregateOffer",
             priceCurrency: "BRL",
@@ -1230,7 +1231,7 @@ for (const bs of BAIRRO_SERVICOS) {
         name: `Mestre dos Serviços - ${bs.servicoLabel} ${bs.bairro}`,
         url: `${SITE}${bs.path}`,
         telephone: "+5541997452053",
-        priceRange: "R$ 99,99 - R$ 5.000",
+        priceRange: NAP.priceRange,
         image: `${SITE}/og-image.jpg`,
         address: {
           "@type": "PostalAddress",

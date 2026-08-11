@@ -7,6 +7,7 @@ import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import LocalServiceGallery from "@/components/LocalServiceGallery";
 import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
+import { NAP } from "@/data/nap";
 
 const SERVICOS = [
   { icon: Zap, nome: "Eletricista", desc: "Instalações, tomadas, disjuntores, curto-circuito." },
@@ -44,7 +45,7 @@ const CapitalPage = () => {
     },
     areaServed: { "@type": "City", name: capital.nome, addressRegion: capital.uf, addressCountry: "BR" },
     serviceType: SERVICOS.map((s) => s.nome),
-    priceRange: "R$$",
+    priceRange: NAP.priceRange,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "BRL",
