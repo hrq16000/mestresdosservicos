@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { ALL_BRANDS, BRANDS_BY_NICHE, getBrandsForNiches, type NicheKey } from "@/data/brandsByNiche";
+import { NAP, NAP_OPENING_HOURS_SPEC } from "@/data/nap";
 
 interface Props {
   name: string;
@@ -70,15 +71,12 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
         name,
         description,
         url,
-        telephone: "+5541997452053",
-        priceRange: "R$ 99,99+",
+        telephone: NAP.telephone,
+        priceRange: NAP.priceRange,
         foundingDate: "1999",
         slogan: "Especialistas locais desde 1999",
-        sameAs: [
-          "https://wa.me/5541997452053",
-          "https://www.mestredosservicos.com.br",
-        ],
-        image: "https://www.mestredosservicos.com.br/og-image.jpg",
+        sameAs: [...NAP.sameAs],
+        image: NAP.image,
         brand: brandList,
         makesOffer: brandList.map((b) => ({
           "@type": "Offer",
@@ -92,8 +90,8 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
         address: {
           "@type": "PostalAddress",
           addressLocality: city,
-          addressRegion: "PR",
-          addressCountry: "BR",
+          addressRegion: NAP.address.addressRegion,
+          addressCountry: NAP.address.addressCountry,
         },
         geo: geoNode,
         hasMap: `https://www.google.com/maps/search/?api=1&query=${geo.lat},${geo.lng}`,
@@ -112,12 +110,7 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
           bestRating: "5",
           worstRating: "1",
         },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          opens: "08:00",
-          closes: "20:00",
-        },
+        openingHoursSpecification: NAP_OPENING_HOURS_SPEC,
       },
       ...(service
         ? [

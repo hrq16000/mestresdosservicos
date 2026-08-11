@@ -308,6 +308,16 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     schemas: [localBusiness],
   },
   {
+    path: "/precos-e-politicas",
+    title: "Preços e Políticas: Aceite, Recusa e Garantia | Mestre",
+    description:
+      "Critérios de aceite e recusa de serviço, política de cobrança e escopo da garantia de 90 dias em Curitiba e região — tudo claro antes de você chamar pelo WhatsApp.",
+    keywords:
+      "politica de garantia assistencia tecnica curitiba, criterios de aceite de servico, taxa de visita tecnica, orcamento gratuito whatsapp",
+    ogType: "article",
+    schemas: [localBusiness],
+  },
+  {
     path: "/ajuda-urgente",
     title: "Ajuda Urgente Agora | Técnico de Emergência em Curitiba",
     description:
