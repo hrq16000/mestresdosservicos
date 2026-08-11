@@ -26,6 +26,13 @@ const isExcludedRoute = (pathname: string) => {
   return false;
 };
 
+/**
+ * Âncoras que abrem a triagem diretamente (deep-link de agendamento).
+ * Permite divulgar links como https://.../informatica-curitiba#agendamento
+ * em Google Business Profile, anúncios e assinaturas de e-mail.
+ */
+const SCHEDULING_HASHES = new Set(["#agendamento", "#triagem", "#orcamento", "#whatsapp"]);
+
 // Variações do número que devem ser ocultadas globalmente do DOM visível.
 const PHONE_PATTERNS: RegExp[] = [
   /\(?41\)?\s*9?\s*9745[-\s.]?2053/g,
