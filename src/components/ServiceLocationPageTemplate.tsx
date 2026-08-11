@@ -16,6 +16,7 @@ import type { NicheKey } from "@/data/brandsByNiche";
 import { usePriceOverrides } from "@/hooks/usePriceOverrides";
 import type { PriceCategory } from "@/config/servicePriceCatalog";
 import LocalServiceGallery from "./LocalServiceGallery";
+import PageBreadcrumbs from "./PageBreadcrumbs";
 
 interface ServiceLocationPageTemplateProps {
   service: string;
@@ -181,6 +182,15 @@ const ServiceLocationPageTemplate = ({
         {/* Hero */}
         <section className="bg-hero py-16 md:py-24">
           <div className="container">
+            <PageBreadcrumbs
+              tone="inverted"
+              className="mb-6"
+              items={[
+                { name: "Início", href: "/" },
+                { name: service, href: `/${serviceSlug}` },
+                { name: city },
+              ]}
+            />
             <div className="max-w-3xl mx-auto text-center">
               <div className="flex items-center justify-center gap-3 mb-6">
                 <div className="w-16 h-16 bg-secondary/20 rounded-2xl flex items-center justify-center">
