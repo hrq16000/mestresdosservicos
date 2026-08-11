@@ -83,7 +83,7 @@ const Informatica = () => {
               url="https://www.mestredosservicos.com.br/informatica"
               service="TI e Informática"
             />
-            <InformaticaClusterLinks currentPath="/informatica" limit={8} />
+            <InformaticaClusterLinks currentPath="/informatica" limit={9} />
           </>
         }
         schemaData={{
