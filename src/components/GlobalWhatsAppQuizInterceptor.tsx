@@ -26,6 +26,13 @@ const isExcludedRoute = (pathname: string) => {
   return false;
 };
 
+/**
+ * Âncoras que abrem a triagem diretamente (deep-link de agendamento).
+ * Permite divulgar links como https://.../informatica-curitiba#agendamento
+ * em Google Business Profile, anúncios e assinaturas de e-mail.
+ */
+const SCHEDULING_HASHES = new Set(["#agendamento", "#triagem", "#orcamento", "#whatsapp"]);
+
 // Variações do número que devem ser ocultadas globalmente do DOM visível.
 const PHONE_PATTERNS: RegExp[] = [
   /\(?41\)?\s*9?\s*9745[-\s.]?2053/g,
@@ -143,6 +150,14 @@ const GlobalWhatsAppQuizInterceptor = () => {
       if (anchor.closest("[data-no-quiz='true']")) return;
 
       const href = anchor.getAttribute("href") || "";
+      // Deep-link de agendamento (#agendamento, #triagem…): abre a triagem em popup.
+      const hashOnly = href.startsWith("#") ? href.toLowerCase() : "";
+      if (hashOnly && SCHEDULING_HASHES.has(hashOnly)) {
+        e.preventDefault();
+        trackQuizOpen({ surface: "scheduling_anchor", label: hashOnly });
+        setOpen(true);
+        return;
+      }
       const isWa = /https?:\/\/(wa\.me|api\.whatsapp\.com)/i.test(href);
       const isTel = /^tel:/i.test(href);
       if (!isWa && !isTel) return;
@@ -174,6 +189,20 @@ const GlobalWhatsAppQuizInterceptor = () => {
     window.addEventListener("mds-open-quiz", onOpen);
     return () => window.removeEventListener("mds-open-quiz", onOpen);
   }, []);
+
+  // Deep-link direto por URL: /qualquer-rota#agendamento abre a triagem no load
+  // e também quando o hash muda durante a navegação.
+  useEffect(() => {
+    const openFromHash = () => {
+      const hash = (window.location.hash || "").toLowerCase();
+      if (!SCHEDULING_HASHES.has(hash)) return;
+      trackQuizOpen({ surface: "scheduling_deeplink", label: hash });
+      setOpen(true);
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [location.pathname]);
 
   return (
     <WhatsAppQuizDialog
