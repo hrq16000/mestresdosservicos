@@ -1,4 +1,5 @@
 /**
+import { NAP } from "@/data/nap";
  * Service + LocalBusiness JSON-LD para a página de Conserto de TV.
  * Renderizado uma única vez por página (em ConsertoTV.tsx). Validado em
  * src/test/tvRepairSchema.test.ts (estrutura mínima para Rich Results).

@@ -15,6 +15,7 @@ import { SERVICOS_BAIRRO, getBairroEntry, getOutrosBairrosMesmoServico } from "@
 import { getBairrosVizinhos, getRegiao, REGIAO_LABEL } from "@/data/bairroVizinhos";
 import { trackClick } from "@/lib/track";
 import { warmRoute } from "@/lib/warmRoute";
+import { NAP } from "@/data/nap";
 
 const SITE = "https://www.mestredosservicos.com.br";
 
@@ -75,8 +76,8 @@ const localBusinessSchema = (data: BairroServicoEntry) => ({
   "@id": `${SITE}${data.path}#business`,
   name: `Mestre dos Serviços - ${data.servicoLabel} ${data.bairro}`,
   url: `${SITE}${data.path}`,
-  telephone: "+5541997452053",
-  priceRange: "R$ 99,99 - R$ 5.000",
+  telephone: NAP.telephone,
+  priceRange: NAP.priceRange,
   image: `${SITE}/og-image.jpg`,
   address: {
     "@type": "PostalAddress",
@@ -110,7 +111,7 @@ const serviceSchema = (data: BairroServicoEntry) => ({
     "@type": "LocalBusiness",
     "@id": `${SITE}${data.path}#business`,
     name: "Mestre dos Serviços",
-    telephone: "+5541997452053",
+    telephone: NAP.telephone,
   },
   areaServed: [
     { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
