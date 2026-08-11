@@ -296,6 +296,16 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     ogType: "article",
     schemas: [localBusiness],
   },
+  {
+    path: "/como-escolher-tecnico-preco-prazo",
+    title: "Como Escolher o Profissional pelo Preço e Prazo | Guia",
+    description:
+      "Guia comparativo para escolher técnico em Curitiba: como comparar orçamento, prazo de diagnóstico, garantia por escrito e registro de ordem de serviço antes de contratar.",
+    keywords:
+      "como escolher tecnico de informatica, comparar orcamento conserto, prazo de conserto, garantia de servico curitiba",
+    ogType: "article",
+    schemas: [localBusiness],
+  },
 ];
 
 // ---- Páginas por cidade (hubs principais) ----
