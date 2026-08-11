@@ -71,8 +71,8 @@ const InterfonesLocal = () => {
     ? `Interfones em ${bairro.name} (${city.name}): Instalação e Conserto | Mestre dos Serviços`
     : `Interfones em ${city.name}: Instalação, Conserto e Manutenção | Mestre dos Serviços`;
   const description = bairro
-    ? `Conserto e instalação de interfone em ${bairro.name}, ${city.name}: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco. Plantão 24h. WhatsApp (41) 99745-2053.`
-    : `Conserto e instalação de interfone em ${city.name}: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco. Plantão 24h. WhatsApp (41) 99745-2053.`;
+    ? `Conserto e instalação de interfone em ${bairro.name}, ${city.name}: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco. Plantão 24h. WhatsApp.`
+    : `Conserto e instalação de interfone em ${city.name}: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco. Plantão 24h. WhatsApp.`;
 
   const faqs = [
     {

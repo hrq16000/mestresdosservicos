@@ -51,7 +51,7 @@ const SobreCFTV = () => {
   ];
 
   const process = [
-    "Entre em contato pelo WhatsApp (41) 99745-2053 para agendar visita técnica.",
+    "Entre em contato pelo WhatsApp para agendar visita técnica.",
     "Fazemos uma avaliação do local e identificamos os pontos críticos.",
     "Apresentamos projeto personalizado com orçamento detalhado.",
     "Com a aprovação, realizamos a instalação com acabamento profissional.",
@@ -75,7 +75,7 @@ const SobreCFTV = () => {
       process={process}
       brands={brands}
       metaTitle="Sobre CFTV e Segurança Eletrônica Curitiba | Mestre dos Serviços"
-      metaDescription="Conheça nossos serviços de CFTV em Curitiba. Câmeras de segurança, alarmes, cerca elétrica. Acesso remoto pelo celular. WhatsApp: (41) 99745-2053"
+      metaDescription="Conheça nossos serviços de CFTV em Curitiba. Câmeras de segurança, alarmes, cerca elétrica. Acesso remoto pelo celular. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/sobre-cftv"
       serviceName="CFTV"
     />

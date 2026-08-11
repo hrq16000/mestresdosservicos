@@ -8,7 +8,7 @@ const EletricistaCampoLargo = () => {
     <>
       <Helmet>
         <title>Eletricista em Campo Largo | Serviços Elétricos | Mestre dos Serviços</title>
-        <meta name="description" content="Eletricista em Campo Largo. Instalação elétrica, tomadas, disjuntores, luminárias. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Eletricista em Campo Largo. Instalação elétrica, tomadas, disjuntores, luminárias. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/eletricista-campo-largo" />
       </Helmet>
       <ServiceLocationPageTemplate

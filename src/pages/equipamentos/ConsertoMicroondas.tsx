@@ -9,7 +9,7 @@ const ConsertoMicroondas = () => {
     <>
       <Helmet>
         <title>Conserto de Micro-ondas Curitiba | Mestre dos Serviços</title>
-        <meta name="description" content="Conserto de micro-ondas em Curitiba e região. Todas as marcas: Electrolux, Brastemp, Consul, LG, Samsung. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Conserto de micro-ondas em Curitiba e região. Todas as marcas: Electrolux, Brastemp, Consul, LG, Samsung. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-micro-ondas" />
       </Helmet>
       <EquipmentPageTemplate

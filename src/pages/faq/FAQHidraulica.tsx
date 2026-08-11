@@ -29,7 +29,7 @@ const FAQHidraulica = () => {
     },
     {
       question: "Atendem emergências hidráulicas?",
-      answer: "Sim! Atendemos emergências como cano estourado, vazamento grave e entupimento urgente. Entre em contato pelo WhatsApp (41) 99745-2053 para atendimento prioritário.",
+      answer: "Sim! Atendemos emergências como cano estourado, vazamento grave e entupimento urgente. Entre em contato pelo WhatsApp para atendimento prioritário.",
     },
     {
       question: "Vocês instalam torneiras e misturadores?",
@@ -61,7 +61,7 @@ const FAQHidraulica = () => {
       icon={Droplets}
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Encanador Curitiba | Perguntas e Respostas | Mestre dos Serviços"
-      metaDescription="Perguntas frequentes sobre serviços de encanador em Curitiba. Vazamentos, desentupimentos, instalações hidráulicas. WhatsApp: (41) 99745-2053"
+      metaDescription="Perguntas frequentes sobre serviços de encanador em Curitiba. Vazamentos, desentupimentos, instalações hidráulicas. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/faq-hidraulica"
       serviceName="Encanador"
     />

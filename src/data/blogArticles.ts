@@ -698,7 +698,7 @@ export const ARTICLES: BlogArticle[] = [
       </ol>
       <h2>E os direitos do consumidor?</h2>
       <p>Pelo <a href="/termos-orcamento-pre-aprovado">Código de Defesa do Consumidor (art. 26)</a>, você tem direito a reclamar de <strong>vício oculto</strong> em até 90 dias <em>depois de descoberto</em> — e o defeito da TV TCL/Roku que "morre" após atualização caracteriza vício do produto. Vale a pena abrir reclamação na <a href="https://www.consumidor.gov.br" target="_blank" rel="noopener">Consumidor.gov.br</a> e no Procon-PR antes de pagar reparo do próprio bolso. Se a fabricante negar, mandamos a TV para conserto independente e você ainda pode pleitear o ressarcimento na Justiça do Consumidor (Juizado Especial, sem advogado até 20 salários mínimos).</p>
-      <p><strong>Nós fazemos esse reparo em Curitiba.</strong> Mande seu modelo de TV e o defeito pelo WhatsApp <a href="https://wa.me/5541997452053">(41) 99745-2053</a> — em até 30 minutos te respondemos com previsão técnica e faixa de preço.</p>
+      <p><strong>Nós fazemos esse reparo em Curitiba.</strong> Mande seu modelo de TV e o defeito pelo WhatsApp <a href="https://wa.me/5541997452053">WhatsApp</a> — em até 30 minutos te respondemos com previsão técnica e faixa de preço.</p>
     `,
     faq: [
       {
@@ -915,7 +915,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Escritório/atelier rápido para autônomos.</li>
         <li>Locação por temporada (Airbnb) com acabamento diferenciado.</li>
       </ul>
-      <p>Antes de comprar, peça projeto elétrico e hidráulico assinado e exija ART do fornecedor. Para a parte interna em Curitiba, fale com o Mestre dos Serviços pelo WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Antes de comprar, peça projeto elétrico e hidráulico assinado e exija ART do fornecedor. Para a parte interna em Curitiba, fale com o Mestre dos Serviços pelo WhatsApp.</p>
     `,
     faq: [
       { q: "Casa container precisa de alvará na prefeitura de Curitiba?", a: "Sim. A prefeitura de Curitiba trata casa container como edificação permanente quando fixada no solo. É preciso projeto, ART do responsável técnico e habite-se ao final." },
@@ -952,7 +952,7 @@ export const ARTICLES: BlogArticle[] = [
       <h2>Quando faz sentido em Curitiba e região</h2>
       <p>Para chácaras em <strong>Mandirituba, Tijucas do Sul, Piraquara e Quatro Barras</strong>, o modelo elevado costuma sair mais barato que terraplanar. Já em loteamentos urbanos de Curitiba, o radier convencional (no chão) compensa pelo custo da estrutura metálica.</p>
       <h2>O que entregamos</h2>
-      <p>O Mestre dos Serviços executa a parte elétrica, hidráulica, aterramento, instalação de ar-condicionado split, CFTV e iluminação externa da casa container suspensa. Trabalhamos com NBR 5410, garantia escrita de 90 dias e nota fiscal. Orçamento pelo WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>O Mestre dos Serviços executa a parte elétrica, hidráulica, aterramento, instalação de ar-condicionado split, CFTV e iluminação externa da casa container suspensa. Trabalhamos com NBR 5410, garantia escrita de 90 dias e nota fiscal. Orçamento pelo WhatsApp.</p>
     `,
     faq: [
       { q: "Casa container suspensa precisa de fundação?", a: "Sim. Cada coluna apoia em sapata isolada de concreto armado, dimensionada por engenheiro civil conforme o solo do lote." },
@@ -996,7 +996,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Quem quer paredes "maciças" para sensação de isolamento ou pendurar carga pesada sem reforço.</li>
       </ul>
       <h2>Onde entramos</h2>
-      <p>Casas em steel frame ainda precisam de elétrica, hidráulica, ar-condicionado e CFTV — e isso dentro de paredes leves exige prática para não rasgar OSB sem necessidade. O Mestre dos Serviços já executou instalações em casas de steel frame em Curitiba e Pinhais, com selagem de passantes contra umidade. Orçamento pelo WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Casas em steel frame ainda precisam de elétrica, hidráulica, ar-condicionado e CFTV — e isso dentro de paredes leves exige prática para não rasgar OSB sem necessidade. O Mestre dos Serviços já executou instalações em casas de steel frame em Curitiba e Pinhais, com selagem de passantes contra umidade. Orçamento pelo WhatsApp.</p>
     `,
     faq: [
       { q: "Steel frame é seguro contra fogo?", a: "Sim. O conjunto OSB + drywall + lã mineral atinge TRRF (tempo de resistência ao fogo) de 30 a 60 minutos, equivalente a alvenaria convencional. Aço estrutural é incombustível." },
@@ -1040,7 +1040,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Em quedas de energia, alguns modelos travam a tampa. Verifique se tem descarga manual de emergência.</li>
         <li>Filtro do bico precisa ser limpo a cada 3 meses (água de Curitiba tem cálcio).</li>
       </ul>
-      <p>Atendemos instalação completa de vaso inteligente em Curitiba e região com hidráulico + eletricista no mesmo dia. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Atendemos instalação completa de vaso inteligente em Curitiba e região com hidráulico + eletricista no mesmo dia. WhatsApp.</p>
     `,
     faq: [
       { q: "Posso instalar um vaso inteligente em qualquer banheiro?", a: "Quase sempre sim, desde que haja espaço para tomada aterrada com DR a até 1,2 m e pressão d'água adequada. Em apartamentos antigos pode ser preciso adaptar o ponto elétrico." },
@@ -1071,7 +1071,7 @@ export const ARTICLES: BlogArticle[] = [
       <p>Antes de portar o número, peça um <strong>chip teste de 7 dias</strong> ao provedor. Em Curitiba, regiões como Cidade Industrial, Tatuquara e bairros de borda de SJP ainda têm pontos cegos.</p>
       <h2>O risco real</h2>
       <p>Se o provedor regional fechar (consolidação do setor é forte), você fica sem internet E sem celular ao mesmo tempo. Mantenha um chip secundário de uma operadora grande como backup — custa R$ 10/mês em pré-pago.</p>
-      <p>Precisa instalar fibra, melhorar o sinal de Wi-Fi em casa ou montar uma rede mesh? Nossa equipe de TI atende Curitiba e região via WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Precisa instalar fibra, melhorar o sinal de Wi-Fi em casa ou montar uma rede mesh? Nossa equipe de TI atende Curitiba e região via WhatsApp.</p>
     `,
     faq: [
       { q: "Posso portar meu número da Vivo para uma MVNO de provedor de bairro?", a: "Sim. A portabilidade é garantida pela Anatel e leva até 3 dias úteis. O número permanece o mesmo." },
@@ -1108,7 +1108,7 @@ export const ARTICLES: BlogArticle[] = [
       <h2>Atenção ao "instalador barato"</h2>
       <p>Instalação sem vácuo de pelo menos 30 minutos com bomba de duplo estágio mata o compressor em 2-3 anos. Exija o relatório de vácuo e teste de pressão com nitrogênio. <strong>Sem isso, não há garantia do fabricante.</strong></p>
       <h2>Prazo</h2>
-      <p>Em média, 3 a 5 horas por equipamento. Multisplit pode levar 1 dia inteiro. Trabalhamos com agendamento por WhatsApp e equipe própria em Curitiba e São José dos Pinhais. Fale conosco: <strong>(41) 99745-2053</strong>.</p>
+      <p>Em média, 3 a 5 horas por equipamento. Multisplit pode levar 1 dia inteiro. Trabalhamos com agendamento por WhatsApp e equipe própria em Curitiba e São José dos Pinhais. Fale conosco: WhatsApp.</p>
     `,
     faq: [
       { q: "Vocês fornecem o ar-condicionado ou só instalam?", a: "Apenas instalação. O cliente compra o equipamento (recomendamos modelos inverter de marcas conhecidas) e nós fornecemos a infraestrutura, vácuo e start-up com garantia." },
@@ -1142,7 +1142,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Quando o gabinete está corroído por vazamento crônico.</li>
       </ul>
       <h2>Atendimento em São José dos Pinhais</h2>
-      <p>Atendemos todos os bairros de SJP — Centro, Afonso Pena, Cidade Jardim, Águas Belas, Cruzeiro, Iná, Boneca do Iguaçu, Borda do Campo, Costeira e mais. Visita técnica a partir de R$ 99,99 (até 30 minutos), com diagnóstico e orçamento pré-aprovado antes de qualquer reparo. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Atendemos todos os bairros de SJP — Centro, Afonso Pena, Cidade Jardim, Águas Belas, Cruzeiro, Iná, Boneca do Iguaçu, Borda do Campo, Costeira e mais. Visita técnica a partir de R$ 99,99 (até 30 minutos), com diagnóstico e orçamento pré-aprovado antes de qualquer reparo. WhatsApp.</p>
     `,
     faq: [
       { q: "Quanto cobra a visita técnica em São José dos Pinhais?", a: "A visita com diagnóstico parte de R$ 99,99 (até 30 minutos). Se o conserto for aprovado, esse valor é abatido do total do serviço." },
@@ -1228,7 +1228,7 @@ export const ARTICLES: BlogArticle[] = [
       <h2>Quanto custa a troca profissional em Curitiba e SJP</h2>
       <p>No <strong>Mestre dos Serviços</strong>, o serviço de troca de pasta térmica em desktop sai a partir de R$ 99,99 (pasta Arctic MX-4 inclusa). Notebook gamer (com desmontagem completa, limpeza dos coolers, troca dos thermal pads e pasta premium) varia de R$ 180 a R$ 320 dependendo do modelo. Console PS5/Xbox Series X com pasta de prata: R$ 220 a R$ 280.</p>
       <p>Garantia escrita de 90 dias e relatório com fotos antes e depois. Aproveite para combinar com a <a href="/blog/limpeza-interna-pc-curitiba">limpeza interna completa do PC</a> e a <a href="/blog/manutencao-pc-gamer-curitiba">manutenção preventiva de PC gamer</a>.</p>
-      <p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. WhatsApp.</p>
     `,
     faq: [
       { q: "Pasta térmica de ouro existe mesmo ou é marketing?", a: "Existe. Marcas como IC Diamond e Coollaboratory adicionam micropartículas de ouro e diamante porque o ouro não oxida — mantendo a condutividade estável por mais de 10 anos. Não é marketing, é química." },
@@ -1275,7 +1275,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Notebook gamer (desmontagem completa + pasta + pads): R$ 280 a R$ 450.</li>
         <li>Water cooling custom (drenagem, troca de líquido e biocida): R$ 350 a R$ 600.</li>
       </ul>
-      <p>Atendimento na nossa oficina ou na sua casa em Curitiba, São José dos Pinhais e Pinhais. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Atendimento na nossa oficina ou na sua casa em Curitiba, São José dos Pinhais e Pinhais. WhatsApp.</p>
     `,
     faq: [
       { q: "Com que frequência preciso fazer manutenção no PC gamer?", a: "A cada 6 meses para limpeza e a cada 18-24 meses para troca de pasta térmica e thermal pads. Notebook gamer pede manutenção a cada 8 meses." },
@@ -1329,7 +1329,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Formatação com backup e instalação de programas básicos: R$ 150.</li>
         <li>Upgrade SSD 240 GB com clonagem do sistema: R$ 250 (peça inclusa).</li>
       </ul>
-      <p>Atendimento em domicílio em Curitiba, SJP e Pinhais. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Atendimento em domicílio em Curitiba, SJP e Pinhais. WhatsApp.</p>
     `,
     faq: [
       { q: "Vocês fazem backup antes da formatação?", a: "Sim, sempre. Backup completo dos documentos, fotos, vídeos, favoritos e e-mails. Só formatamos depois da sua aprovação por escrito." },
@@ -1380,7 +1380,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Limpeza notebook completa (desmontagem total): R$ 130 a R$ 220.</li>
         <li>Console PS5/Xbox Series X (com pasta de prata): R$ 220 a R$ 280.</li>
       </ul>
-      <p>Combine com a <a href="/blog/manutencao-pc-gamer-curitiba">manutenção semestral de PC gamer</a> e ganhe desconto. Atendimento em Curitiba, SJP, Pinhais, Colombo, Araucária e Campo Largo. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Combine com a <a href="/blog/manutencao-pc-gamer-curitiba">manutenção semestral de PC gamer</a> e ganhe desconto. Atendimento em Curitiba, SJP, Pinhais, Colombo, Araucária e Campo Largo. WhatsApp.</p>
     `,
     faq: [
       { q: "De quanto em quanto tempo preciso fazer a limpeza interna?", a: "Casa sem pet/fumante: a cada 8-12 meses. Casa com pet ou fumante: a cada 4-6 meses. Notebook gamer: a cada 6 meses sempre." },
@@ -1441,7 +1441,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Pacote 4 sessões/mês (residencial): R$ 240.</li>
         <li>Pacote empresarial (até 5 PCs, ilimitado): R$ 450/mês.</li>
       </ul>
-      <p>Atendimento todos os dias das 8h às 22h. WhatsApp <strong>(41) 99745-2053</strong>.</p>
+      <p>Atendimento todos os dias das 8h às 22h. WhatsApp.</p>
     `,
     faq: [
       { q: "Suporte remoto é seguro?", a: "Sim, desde que você inicie o pedido. Você precisa aceitar manualmente o acesso, e quando fecha o programa o acesso é encerrado. Nunca dê código a quem ligou pra você sem ser pedido." },
@@ -1493,7 +1493,7 @@ export const ARTICLES: BlogArticle[] = [
       </ul>
 
       <h2>Como solicitar</h2>
-      <p>WhatsApp <strong>(41) 99745-2053</strong> com foto do problema (se possível) ou descrição do que está acontecendo. Respondemos em minutos das 8h às 22h, todos os dias.</p>
+      <p>WhatsApp com foto do problema (se possível) ou descrição do que está acontecendo. Respondemos em minutos das 8h às 22h, todos os dias.</p>
     `,
     faq: [
       { q: "Vocês atendem empresas e residências?", a: "Sim, ambos. Para empresas oferecemos contratos mensais com SLA. Para residências atendemos sob demanda com visita técnica a partir de R$ 99,99." },

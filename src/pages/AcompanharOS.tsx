@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: "Não encontrei minha OS. O que fazer?",
-    a: "Confira o formato do protocolo e os 4 dígitos do WhatsApp usados na abertura. Persistindo, fale conosco pelo WhatsApp (41) 99745-2053.",
+    a: "Confira o formato do protocolo e os 4 dígitos do WhatsApp usados na abertura. Persistindo, fale conosco pelo WhatsApp.",
   },
 ];
 
@@ -216,7 +216,7 @@ const AcompanharOS = () => {
                   </Button>
                   <Button asChild size="sm" variant="outline">
                     <a href="tel:+5541997452053">
-                      <Phone className="h-4 w-4 mr-2" /> (41) 99745-2053
+                      <Phone className="h-4 w-4 mr-2" /> WhatsApp
                     </a>
                   </Button>
                 </div>

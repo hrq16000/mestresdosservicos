@@ -8,7 +8,7 @@ const CFTVSaoJose = () => {
     <>
       <Helmet>
         <title>Instalação de Câmeras CFTV São José dos Pinhais | Mestre dos Serviços</title>
-        <meta name="description" content="Instalação de câmeras e CFTV em São José dos Pinhais. Câmeras de segurança, DVR, alarmes. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Instalação de câmeras e CFTV em São José dos Pinhais. Câmeras de segurança, DVR, alarmes. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/cftv-sao-jose-dos-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate

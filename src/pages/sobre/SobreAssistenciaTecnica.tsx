@@ -51,7 +51,7 @@ const SobreAssistenciaTecnica = () => {
   ];
 
   const process = [
-    "Entre em contato pelo WhatsApp (41) 99745-2053 e descreva o problema do seu equipamento.",
+    "Entre em contato pelo WhatsApp e descreva o problema do seu equipamento.",
     "Agendamos uma visita técnica gratuita para o dia e horário mais conveniente.",
     "O técnico vai até sua casa, faz o diagnóstico e apresenta o orçamento detalhado.",
     "Com a aprovação, realizamos o conserto. A maioria dos reparos é feita na hora.",
@@ -76,7 +76,7 @@ const SobreAssistenciaTecnica = () => {
       process={process}
       brands={brands}
       metaTitle="Sobre Assistência Técnica Eletrodomésticos Curitiba | Mestre dos Serviços"
-      metaDescription="Conheça nossos serviços de assistência técnica em Curitiba. Conserto de geladeira, máquina de lavar, TV, ar-condicionado. Atendimento em domicílio. WhatsApp: (41) 99745-2053"
+      metaDescription="Conheça nossos serviços de assistência técnica em Curitiba. Conserto de geladeira, máquina de lavar, TV, ar-condicionado. Atendimento em domicílio. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/sobre-assistencia-tecnica"
       serviceName="Assistência Técnica"
     />

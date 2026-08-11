@@ -132,7 +132,7 @@ const BackupDados = () => {
         <title>Backup de Dados Curitiba | Proteção de Arquivos | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Serviço profissional de backup de dados em Curitiba. Backup em nuvem, HD externo, automatizado. Proteja suas fotos, documentos e arquivos importantes. WhatsApp: (41) 99745-2053"
+          content="Serviço profissional de backup de dados em Curitiba. Backup em nuvem, HD externo, automatizado. Proteja suas fotos, documentos e arquivos importantes. WhatsApp"
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/backup-dados" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>

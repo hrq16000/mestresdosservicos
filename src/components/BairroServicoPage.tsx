@@ -24,7 +24,7 @@ const SERVICO_CONTEUDO: Record<string, { intro: string; itens: string[]; faq: { 
     itens: ["Troca de disjuntor e DR", "Instalação de tomadas e interruptores", "Diagnóstico de curto-circuito", "Quadro de distribuição", "Aterramento e SPDA"],
     faq: [
       { q: "Quanto custa um eletricista?", a: "A partir de R$ 99,99 para serviços de até 30 minutos. Visita técnica e orçamento gratuitos." },
-      { q: "Atendem urgência elétrica?", a: "Sim, atendimento rápido em até 90 minutos no bairro pelo WhatsApp (41) 99745-2053." },
+      { q: "Atendem urgência elétrica?", a: "Sim, atendimento rápido em até 90 minutos no bairro pelo WhatsApp." },
     ],
   },
   encanador: {

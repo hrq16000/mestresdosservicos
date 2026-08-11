@@ -72,7 +72,7 @@ export const generateQuickChecklistPdf = async (slug: string) => {
   doc.text(`Checklist rapido - ${data.titulo}`, 14, 12);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text("Mestre dos Servicos - Curitiba e Regiao - WhatsApp (41) 9 9745-2053", 14, 19);
+  doc.text("Mestre dos Servicos - Curitiba e Regiao - WhatsApp", 14, 19);
 
   let y = 36;
   doc.setTextColor(...CINZA);

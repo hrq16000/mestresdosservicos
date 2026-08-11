@@ -79,7 +79,7 @@ const MontagemMoveis = () => {
     },
     {
       question: "Atendem aos finais de semana?",
-      answer: "Atendemos de domingo a quinta-feira, das 10h às 22h. Para sábados, consulte disponibilidade pelo WhatsApp (41) 99745-2053.",
+      answer: "Atendemos de domingo a quinta-feira, das 10h às 22h. Para sábados, consulte disponibilidade pelo WhatsApp.",
     },
   ];
 
@@ -136,7 +136,7 @@ const MontagemMoveis = () => {
         <title>Montagem de Móveis Curitiba | Montador Profissional | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Montagem e desmontagem de móveis em Curitiba e região. Guarda-roupas, camas, estantes, mesas. Montador profissional. Móveis de todas as lojas. WhatsApp: (41) 99745-2053"
+          content="Montagem e desmontagem de móveis em Curitiba e região. Guarda-roupas, camas, estantes, mesas. Montador profissional. Móveis de todas as lojas. WhatsApp"
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis" />
         <meta property="og:title" content="Montagem de Móveis Curitiba | Montador Profissional" />

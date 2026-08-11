@@ -125,7 +125,7 @@ const Blog = () => {
     ? `Blog — ${activeCategory}`
     : "Blog Mestre dos Serviços";
   const subheading = activeCategory && cityName
-    ? `Guias, dicas e profissionais de ${activeCategory.toLowerCase()} em ${cityName}. Atendimento Mestre dos Serviços via WhatsApp (41) 99745-2053.`
+    ? `Guias, dicas e profissionais de ${activeCategory.toLowerCase()} em ${cityName}. Atendimento Mestre dos Serviços via WhatsApp.`
     : activeCategory
     ? `Guias, dicas e tutoriais sobre ${activeCategory.toLowerCase()} em Curitiba e região.`
     : "Guias práticos, comparativos de preço e dicas profissionais para escolher bem o serviço técnico certo em Curitiba e região.";

@@ -49,7 +49,7 @@ const FAQAssistenciaTecnica = () => {
     },
     {
       question: "Como faço para agendar uma visita técnica?",
-      answer: "Para agendar uma visita técnica, basta entrar em contato pelo WhatsApp (41) 99745-2053 ou ligar para o mesmo número. Informamos os horários disponíveis e agendamos a visita para o dia e horário mais conveniente para você. Atendimento das 10h às 22h.",
+      answer: "Para agendar uma visita técnica, basta entrar em contato pelo WhatsApp ou ligar para o mesmo número. Informamos os horários disponíveis e agendamos a visita para o dia e horário mais conveniente para você. Atendimento das 10h às 22h.",
     },
     {
       question: "Atendem aos finais de semana?",

@@ -35,7 +35,7 @@ const MontagemMoveisAguaVerde = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis Água Verde Curitiba | Montador | Mestre dos Serviços</title>
-        <meta name="description" content="Montagem de móveis no Água Verde, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem de móveis no Água Verde, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-agua-verde-curitiba" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>

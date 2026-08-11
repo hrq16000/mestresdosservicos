@@ -34,7 +34,7 @@ const EletronicosCategoriaBairro = () => {
     },
     {
       q: `Quanto tempo para o técnico chegar em ${b.bairro}?`,
-      a: `Conforme a agenda, o atendimento em ${b.bairro} costuma ocorrer no mesmo dia ou no dia seguinte. Confirme pelo WhatsApp (41) 99745-2053.`,
+      a: `Conforme a agenda, o atendimento em ${b.bairro} costuma ocorrer no mesmo dia ou no dia seguinte. Confirme pelo WhatsApp.`,
     },
     {
       q: `O orçamento em ${b.bairro} tem custo?`,

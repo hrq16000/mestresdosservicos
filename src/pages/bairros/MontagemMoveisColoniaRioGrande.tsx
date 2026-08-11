@@ -6,7 +6,7 @@ const MontagemMoveisColoniaRioGrande = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis Colônia Rio Grande | Montador Profissional</title>
-        <meta name="description" content="Montagem de móveis na Colônia Rio Grande em São José dos Pinhais. Montador profissional para guarda-roupas, cozinhas, escritórios. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem de móveis na Colônia Rio Grande em São José dos Pinhais. Montador profissional para guarda-roupas, cozinhas, escritórios. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-colonia-rio-grande-sao-jose" />
         <meta name="keywords" content="montagem móveis colônia rio grande, montador móveis são josé, montar guarda-roupa colônia" />
       </Helmet>

@@ -82,7 +82,7 @@ export class ErrorBoundary extends Component<Props, State> {
               href="https://wa.me/5541997452053"
               style={{ color: "#1e3a5f", textDecoration: "underline" }}
             >
-              (41) 99745-2053
+              WhatsApp
             </a>
             .
           </p>

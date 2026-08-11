@@ -51,7 +51,7 @@ const SobreEletrica = () => {
   ];
 
   const process = [
-    "Entre em contato pelo WhatsApp (41) 99745-2053 e descreva o serviço que precisa.",
+    "Entre em contato pelo WhatsApp e descreva o serviço que precisa.",
     "Agendamos uma visita técnica gratuita para avaliar o serviço.",
     "Apresentamos orçamento detalhado com materiais e mão de obra.",
     "Com a aprovação, realizamos o serviço com qualidade e segurança.",
@@ -75,7 +75,7 @@ const SobreEletrica = () => {
       process={process}
       brands={brands}
       metaTitle="Sobre Eletricista Profissional Curitiba | Mestre dos Serviços"
-      metaDescription="Conheça nossos serviços de eletricista em Curitiba. Instalações, reparos, troca de fiação, quadro de luz. Atendimento em domicílio. WhatsApp: (41) 99745-2053"
+      metaDescription="Conheça nossos serviços de eletricista em Curitiba. Instalações, reparos, troca de fiação, quadro de luz. Atendimento em domicílio. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/sobre-eletrica"
       serviceName="Eletricista"
     />

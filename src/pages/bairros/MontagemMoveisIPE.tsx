@@ -6,7 +6,7 @@ const MontagemMoveisIPE = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis Ipê São José dos Pinhais | Montador Profissional</title>
-        <meta name="description" content="Montagem de móveis no Ipê em São José dos Pinhais. Montador profissional para guarda-roupas, cozinhas, escritórios. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem de móveis no Ipê em São José dos Pinhais. Montador profissional para guarda-roupas, cozinhas, escritórios. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-ipe-sao-jose" />
         <meta name="keywords" content="montagem móveis ipê são josé, montador móveis ipê, montar guarda-roupa são josé" />
       </Helmet>

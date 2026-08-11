@@ -8,7 +8,7 @@ const InformaticaCampoLargo = () => {
     <>
       <Helmet>
         <title>Assistência Técnica Informática Campo Largo | Mestre dos Serviços</title>
-        <meta name="description" content="Assistência técnica em informática em Campo Largo. Formatação, upgrades, redes Wi-Fi, suporte técnico. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Assistência técnica em informática em Campo Largo. Formatação, upgrades, redes Wi-Fi, suporte técnico. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/informatica-campo-largo" />
       </Helmet>
       <ServiceLocationPageTemplate

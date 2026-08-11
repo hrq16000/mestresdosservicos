@@ -71,7 +71,7 @@ const scrubVisiblePhones = (root: Node) => {
     });
 
     // Esconde links/botões que ficaram completamente vazios após o scrub
-    // (ex.: <a href="tel:..."><Phone/>(41) 9 9745-2053</a> com só o ícone restante).
+    // (ex.: <a href="tel:..."><Phone/>WhatsApp</a> com só o ícone restante).
     try {
       const candidates = (root as Element).querySelectorAll?.(
         'a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]'

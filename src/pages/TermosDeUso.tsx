@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     q: "Como faço uma reclamação ou exerço meus direitos?",
-    a: "Fale pelo WhatsApp (41) 99745-2053 informando o número da Ordem de Serviço. Pedidos relacionados a dados pessoais seguem o prazo e o procedimento da Política de Privacidade.",
+    a: "Fale pelo WhatsApp informando o número da Ordem de Serviço. Pedidos relacionados a dados pessoais seguem o prazo e o procedimento da Política de Privacidade.",
   },
 ];
 

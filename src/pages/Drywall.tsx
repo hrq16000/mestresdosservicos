@@ -32,7 +32,7 @@ const Drywall = () => {
     <>
       <Helmet>
         <title>Drywall em Curitiba: Divisórias, Forro e Sancas | Mestre dos Serviços</title>
-        <meta name="description" content="Instalação de drywall em Curitiba e RM: divisórias, forro rebaixado, sancas de LED, painéis ripados e isolamento acústico. Knauf, Placo, Gypsum. WhatsApp (41) 99745-2053." />
+        <meta name="description" content="Instalação de drywall em Curitiba e RM: divisórias, forro rebaixado, sancas de LED, painéis ripados e isolamento acústico. Knauf, Placo, Gypsum. WhatsApp." />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/drywall" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Drywall em Curitiba: Divisórias, Forro e Sancas" />

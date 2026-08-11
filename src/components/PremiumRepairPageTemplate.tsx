@@ -132,7 +132,7 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
     <>
       <Helmet>
         <title>{config.title} {city} | Reparo Especializado | Mestre dos Serviços</title>
-        <meta name="description" content={`${config.title} em ${city}. ${config.description} Orçamento grátis. WhatsApp: (41) 99745-2053`} />
+        <meta name="description" content={`${config.title} em ${city}. ${config.description} Orçamento grátis. WhatsApp`} />
         <link rel="canonical" href={`https://www.mestredosservicos.com.br/reparo-${type}-${citySlug}`} />
         <meta name="keywords" content={`${config.keywords}, ${city.toLowerCase()}`} />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>

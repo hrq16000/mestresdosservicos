@@ -16,7 +16,7 @@ const LINHAS: [string, string][] = [
   ["Posicoes", "Topo de conteudo, meio de artigo, sidebar desktop e rodape de paginas locais"],
   ["O que nao aceitamos", "Anuncios enganosos, conteudo adulto, jogos de azar, emprestimo predatorio e falsas garantias"],
   ["Privacidade", "Scripts de anuncio carregam apenas apos consentimento (Consent Mode v2)"],
-  ["Contato comercial", "WhatsApp (41) 9 9745-2053 - www.mestredosservicos.com.br/publicidade"],
+  ["Contato comercial", "WhatsApp - www.mestredosservicos.com.br/publicidade"],
 ];
 
 interface Props {

@@ -65,7 +65,7 @@ const FormatacaoComputador = () => {
     <>
       <Helmet>
         <title>Formatação de Computador Curitiba | A partir de R$ 99,99 | Mestre dos Serviços</title>
-        <meta name="description" content="Formatação de computador em Curitiba e região. Windows 10/11, backup de dados, instalação de programas. Atendimento em domicílio. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Formatação de computador em Curitiba e região. Windows 10/11, backup de dados, instalação de programas. Atendimento em domicílio. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/formatacao-computador" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>

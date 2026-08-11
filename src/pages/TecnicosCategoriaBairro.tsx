@@ -26,7 +26,7 @@ const TecnicosCategoriaBairro = () => {
 
   const localFaqs = [
     { q: `Vocês atendem em ${b.bairro}, ${b.cidade}?`, a: `Sim, ${b.bairro} é uma das regiões em que o serviço de ${cat.serviceName.toLowerCase()} é atendido com prioridade.` },
-    { q: `Qual o prazo de atendimento em ${b.bairro}?`, a: `Conforme a agenda, conseguimos atender em ${b.bairro} no mesmo dia ou em até 24h. Confirmamos pelo WhatsApp (41) 99745-2053.` },
+    { q: `Qual o prazo de atendimento em ${b.bairro}?`, a: `Conforme a agenda, conseguimos atender em ${b.bairro} no mesmo dia ou em até 24h. Confirmamos pelo WhatsApp.` },
     { q: `O orçamento em ${b.bairro} tem custo?`, a: `Avaliação inicial pelo WhatsApp é gratuita. Diagnósticos técnicos podem ter custo simbólico abatido se o serviço for aprovado.` },
     ...cat.faqs,
   ];

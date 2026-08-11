@@ -10,7 +10,7 @@ const ConsertoMaquinaLavarColombo = () => {
     <>
       <Helmet>
         <title>Conserto de Máquina de Lavar Colombo | Mestre dos Serviços</title>
-        <meta name="description" content="Conserto de máquina de lavar em Colombo. Brastemp, Consul, Electrolux, Samsung, LG. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Conserto de máquina de lavar em Colombo. Brastemp, Consul, Electrolux, Samsung, LG. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-maquina-de-lavar-colombo" />
       </Helmet>
       <EquipmentPageTemplate

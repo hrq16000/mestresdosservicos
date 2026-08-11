@@ -8,7 +8,7 @@ const AssistenciaTecnicaAraucaria = () => {
     <>
       <Helmet>
         <title>Assistência Técnica Araucária | Mestre dos Serviços</title>
-        <meta name="description" content="Assistência técnica em Araucária. Conserto de eletrodomésticos, linha branca, linha marrom, ferramentas. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Assistência técnica em Araucária. Conserto de eletrodomésticos, linha branca, linha marrom, ferramentas. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-tecnica-araucaria" />
       </Helmet>
       <ServiceLocationPageTemplate

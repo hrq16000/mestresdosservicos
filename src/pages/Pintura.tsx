@@ -43,7 +43,7 @@ const Pintura = () => {
         <title>Pintor Residencial e Predial em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Pintor residencial, comercial e predial em Curitiba, São José dos Pinhais, Pinhais, Colombo e em todo o Brasil via rede de parceiros. Pintura interna, externa, textura, grafiato e pós-obra com tintas Suvinil, Coral, Sherwin-Williams e Eucatex. Bairros nobres com acabamento de alto padrão desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
+          content="Pintor residencial, comercial e predial em Curitiba, São José dos Pinhais, Pinhais, Colombo e em todo o Brasil via rede de parceiros. Pintura interna, externa, textura, grafiato e pós-obra com tintas Suvinil, Coral, Sherwin-Williams e Eucatex. Bairros nobres com acabamento de alto padrão desde 1999. A partir de R$ 99,99. WhatsApp."
         />
         <meta name="keywords" content="pintor curitiba, pintura residencial, pintura predial, tinta suvinil, tinta coral, sherwin williams, eucatex, textura grafiato, pintor são josé dos pinhais, pintor pinhais, pintor brasil" />
         <meta property="og:title" content="Pintor de Alto Padrão em Curitiba e Brasil | Mestre dos Serviços" />

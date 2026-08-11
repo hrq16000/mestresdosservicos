@@ -382,7 +382,7 @@ const TermosOrcamento = () => {
                     rel="noopener noreferrer"
                     className="text-primary underline"
                   >
-                    WhatsApp (41) 99745-2053
+                    WhatsApp
                   </a>
                 </p>
               </div>

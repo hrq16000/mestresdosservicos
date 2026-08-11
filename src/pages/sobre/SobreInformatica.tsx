@@ -75,7 +75,7 @@ const SobreInformatica = () => {
       process={process}
       brands={brands}
       metaTitle="Sobre Assistência Técnica em Informática Curitiba | Mestre dos Serviços"
-      metaDescription="Conheça nossos serviços de informática em Curitiba. Formatação, manutenção de PC e notebook, upgrades, redes Wi-Fi. Atendimento em domicílio. WhatsApp: (41) 99745-2053"
+      metaDescription="Conheça nossos serviços de informática em Curitiba. Formatação, manutenção de PC e notebook, upgrades, redes Wi-Fi. Atendimento em domicílio. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/sobre-informatica"
       serviceName="Informática"
     />

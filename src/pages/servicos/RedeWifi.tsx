@@ -162,7 +162,7 @@ const RedeWifi = () => {
     <>
       <Helmet>
         <title>Configuração de Rede Wi-Fi Curitiba | Instalação de Roteador | Mestre dos Serviços</title>
-        <meta name="description" content="Instalação e configuração de rede Wi-Fi em Curitiba. Roteador, mesh, repetidor, cabeamento. Resolva internet lenta. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Instalação e configuração de rede Wi-Fi em Curitiba. Roteador, mesh, repetidor, cabeamento. Resolva internet lenta. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/rede-wifi" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

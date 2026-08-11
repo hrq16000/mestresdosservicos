@@ -71,7 +71,7 @@ const ConfiguracaoWifiCuritiba = () => (
   <>
     <Helmet>
       <title>Configuração de Wi-Fi em Curitiba | Roteador, Mesh e Cabeamento | R$ 99,99</title>
-      <meta name="description" content="Instalação e configuração de Wi-Fi em Curitiba: roteador, mesh, repetidor e cabeamento estruturado. Corrige internet lenta e Smart TV sem conexão. A partir de R$ 99,99. WhatsApp (41) 99745-2053." />
+      <meta name="description" content="Instalação e configuração de Wi-Fi em Curitiba: roteador, mesh, repetidor e cabeamento estruturado. Corrige internet lenta e Smart TV sem conexão. A partir de R$ 99,99. WhatsApp." />
       <link rel="canonical" href={URL} />
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

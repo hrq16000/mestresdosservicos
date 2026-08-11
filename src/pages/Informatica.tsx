@@ -49,7 +49,7 @@ const Informatica = () => {
         <title>Assistência Técnica em Informática em Curitiba e Brasil | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Assistência técnica em informática em Curitiba, região metropolitana e em todo o Brasil via rede de parceiros. Formatação, upgrades SSD/RAM (Kingston, Crucial, Samsung), redes Wi-Fi (TP-Link, Intelbras, Asus), suporte para Dell, Lenovo, Acer, HP, Apple. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
+          content="Assistência técnica em informática em Curitiba, região metropolitana e em todo o Brasil via rede de parceiros. Formatação, upgrades SSD/RAM (Kingston, Crucial, Samsung), redes Wi-Fi (TP-Link, Intelbras, Asus), suporte para Dell, Lenovo, Acer, HP, Apple. A partir de R$ 99,99. WhatsApp."
         />
         <meta name="keywords" content="assistência técnica informática curitiba, formatação notebook, upgrade ssd kingston, ssd samsung, memória crucial, roteador tp-link, intelbras, asus, dell, lenovo, hp, acer, apple, suporte técnico brasil" />
         <meta property="og:title" content="Assistência Técnica em Informática | Curitiba e Brasil" />

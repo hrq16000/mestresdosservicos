@@ -30,7 +30,7 @@ const MontagemMoveisSaoJose = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis São José dos Pinhais | Montador | Mestre dos Serviços</title>
-        <meta name="description" content="Montagem e desmontagem de móveis em São José dos Pinhais. Guarda-roupas, camas, estantes, mesas. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem e desmontagem de móveis em São José dos Pinhais. Guarda-roupas, camas, estantes, mesas. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-sao-jose-dos-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate

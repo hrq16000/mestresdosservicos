@@ -15,7 +15,7 @@ const MontagemMoveisCentroPinhais = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis Centro Pinhais | Montador | Mestre dos Serviços</title>
-        <meta name="description" content="Montagem de móveis no Centro de Pinhais. Guarda-roupas, camas, estantes. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem de móveis no Centro de Pinhais. Guarda-roupas, camas, estantes. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-centro-pinhais" />
       </Helmet>
       <div className="min-h-screen flex flex-col">

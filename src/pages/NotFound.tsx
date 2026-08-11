@@ -133,7 +133,7 @@ const NotFound = () => {
                   variant="whatsapp"
                   size="lg"
                   fullWidth
-                  label="WhatsApp: (41) 9 9745-2053"
+                  label="WhatsApp"
                 />
               </div>
             </div>

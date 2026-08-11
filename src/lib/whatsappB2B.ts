@@ -2,7 +2,7 @@
  * WhatsApp B2B — links diretos com mensagem pré-preenchida por segmento.
  *
  * Estratégia operacional:
- * - Hoje usamos o mesmo número do varejo ((41) 9 9745-2053).
+ * - Hoje usamos o mesmo número do varejo (WhatsApp).
  * - O segmento é codificado no início da mensagem ("[B2B • Condomínio]")
  *   para que o atendente direcione o lead ao funil B2B e o tracking
  *   diferencie claramente leads B2B de leads do varejo.

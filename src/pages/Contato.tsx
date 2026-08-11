@@ -84,7 +84,7 @@ const Contato = () => {
         <title>Contato e Agendamento | Mestre dos Serviços Curitiba</title>
         <meta
           name="description"
-          content="Agende seu serviço com a Mestre dos Serviços. Assistência técnica em informática a partir de R$ 99,99. WhatsApp: (41) 99745-2053"
+          content="Agende seu serviço com a Mestre dos Serviços. Assistência técnica em informática a partir de R$ 99,99. WhatsApp"
         />
       </Helmet>
 

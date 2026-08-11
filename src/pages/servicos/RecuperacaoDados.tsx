@@ -64,7 +64,7 @@ const RecuperacaoDados = () => {
         <title>Recuperação de Dados Curitiba | HD, SSD, Pendrive | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Recuperação de dados em Curitiba. Recuperamos arquivos de HD, SSD, pendrive, cartão de memória. Fotos, documentos, vídeos. Diagnóstico gratuito. WhatsApp: (41) 99745-2053"
+          content="Recuperação de dados em Curitiba. Recuperamos arquivos de HD, SSD, pendrive, cartão de memória. Fotos, documentos, vídeos. Diagnóstico gratuito. WhatsApp"
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/recuperacao-dados" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>

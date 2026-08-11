@@ -52,7 +52,7 @@ export const generatePcOrderPdf = async (input: PcOrderInput) => {
   doc.text("Pré-Ordem de Serviço — Montagem de computador", 14, 12);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text("Mestre dos Serviços • Curitiba e Região Metropolitana • WhatsApp (41) 9 9745-2053", 14, 19);
+  doc.text("Mestre dos Serviços • Curitiba e Região Metropolitana • WhatsApp", 14, 19);
 
   let y = 36;
   doc.setTextColor(...AZUL);

@@ -71,7 +71,7 @@ export const generateOsStatusPdf = async (input: OsPdfInput) => {
   doc.text("Acompanhamento da Ordem de Serviço", M, 12);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text("Mestre dos Serviços • Curitiba e Região Metropolitana • WhatsApp (41) 9 9745-2053", M, 19);
+  doc.text("Mestre dos Serviços • Curitiba e Região Metropolitana • WhatsApp", M, 19);
 
   let y = 36;
   const line = (label: string, value: string) => {

@@ -8,7 +8,7 @@ const EncanadorAraucaria = () => {
     <>
       <Helmet>
         <title>Encanador em Araucária | Serviços Hidráulicos | Mestre dos Serviços</title>
-        <meta name="description" content="Encanador em Araucária. Conserto de vazamentos, instalação de louças, torneiras, chuveiros. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Encanador em Araucária. Conserto de vazamentos, instalação de louças, torneiras, chuveiros. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/encanador-araucaria" />
       </Helmet>
       <ServiceLocationPageTemplate

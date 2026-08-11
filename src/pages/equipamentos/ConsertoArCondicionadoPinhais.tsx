@@ -10,7 +10,7 @@ const ConsertoArCondicionadoPinhais = () => {
     <>
       <Helmet>
         <title>Conserto de Ar-Condicionado Pinhais | Mestre dos Serviços</title>
-        <meta name="description" content="Conserto de ar-condicionado em Pinhais. Split, janela, inverter. LG, Samsung, Electrolux. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Conserto de ar-condicionado em Pinhais. Split, janela, inverter. LG, Samsung, Electrolux. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-ar-condicionado-pinhais" />
       </Helmet>
       <EquipmentPageTemplate

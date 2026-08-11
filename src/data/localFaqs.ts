@@ -17,7 +17,7 @@ export interface LocalFaqOptions {
   partnerNetwork?: boolean;
 }
 
-const WHATSAPP = "(41) 99745-2053";
+const WHATSAPP = "WhatsApp";
 
 export function getLocalFaqs({
   city,

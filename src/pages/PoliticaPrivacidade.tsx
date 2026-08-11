@@ -46,7 +46,7 @@ const direitos = [
 const faqs = [
   {
     q: "Como solicito a exclusão dos meus dados e arquivos?",
-    a: "Envie a solicitação pelo WhatsApp (41) 99745-2053 informando o número da Ordem de Serviço. Confirmamos o atendimento em até 15 dias, com registro do que foi excluído e do que deve ser retido por obrigação legal.",
+    a: "Envie a solicitação pelo WhatsApp informando o número da Ordem de Serviço. Confirmamos o atendimento em até 15 dias, com registro do que foi excluído e do que deve ser retido por obrigação legal.",
   },
   {
     q: "As fotos e vídeos que eu enviar podem ser publicados?",
