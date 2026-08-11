@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Gauge } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import QuickChecklistDownload from "@/components/QuickChecklistDownload";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import ProblemSignals from "@/components/ProblemSignals";
@@ -249,6 +250,8 @@ const ComputadorLento = () => {
                   />
                 </div>
               </div>
+
+              <QuickChecklistDownload slug="computador-lento" surface="artigo_computador_lento" />
 
               <div id="faq" className="scroll-mt-24">
                 <h2 className="font-display text-xl md:text-2xl font-bold mb-3">Perguntas frequentes</h2>
