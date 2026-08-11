@@ -14,6 +14,7 @@ import RelatedHubsSection from "./RelatedHubsSection";
 import { constructionBairros } from "@/data/constructionBairros";
 import { Flag } from "lucide-react";
 import { toast } from "sonner";
+import { NAP } from "@/data/nap";
 
 export interface HubConfig {
   name: string;          // e.g. "Construção" or "Eletrônicos"
@@ -190,7 +191,7 @@ const ConstructionPageTemplate = ({
     provider: {
       "@type": "LocalBusiness",
       name: "Mestre dos Serviços",
-      telephone: "+5541997452053",
+      telephone: NAP.telephone,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Curitiba",
@@ -232,9 +233,9 @@ const ConstructionPageTemplate = ({
     "@type": "LocalBusiness",
     name: `Mestre dos Serviços${bairro && cidade ? ` — ${bairro}, ${cidade}` : ""}`,
     image: heroImage,
-    telephone: "+5541997452053",
+    telephone: NAP.telephone,
     url,
-    priceRange: "R$",
+    priceRange: NAP.priceRange,
     address: {
       "@type": "PostalAddress",
       addressLocality: cidade ?? "Curitiba",

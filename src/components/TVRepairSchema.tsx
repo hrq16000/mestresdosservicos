@@ -3,6 +3,8 @@
  * Renderizado uma única vez por página (em ConsertoTV.tsx). Validado em
  * src/test/tvRepairSchema.test.ts (estrutura mínima para Rich Results).
  */
+import { NAP } from "@/data/nap";
+
 const SERVICE_AREAS = [
   "Curitiba",
   "São José dos Pinhais",
@@ -25,8 +27,8 @@ export const buildTVServiceSchema = () => ({
     "@type": "LocalBusiness",
     name: "Mestre dos Serviços",
     image: "https://www.mestredosservicos.com.br/og-image.jpg",
-    telephone: "+55-41-99745-2053",
-    priceRange: "R$ 99 - R$ 1.200",
+    telephone: NAP.telephone,
+    priceRange: NAP.priceRange,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Curitiba",
