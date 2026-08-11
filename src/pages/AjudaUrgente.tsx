@@ -109,7 +109,7 @@ const AjudaUrgente = () => {
         <main id="main-content">
           <section className="bg-primary/5 border-b border-border py-8">
             <div className="container mx-auto px-4">
-              <PageBreadcrumbs items={[{ label: "Ajuda urgente agora" }]} />
+              <PageBreadcrumbs items={[{ name: "Início", href: "/" }, { name: "Ajuda urgente agora" }]} />
               <h1 className="font-display text-3xl md:text-4xl font-bold mt-3 mb-3">
                 Ajuda urgente agora em Curitiba e região
               </h1>
