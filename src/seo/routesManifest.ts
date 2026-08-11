@@ -306,6 +306,15 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     ogType: "article",
     schemas: [localBusiness],
   },
+  {
+    path: "/ajuda-urgente",
+    title: "Ajuda Urgente Agora | Técnico de Emergência em Curitiba",
+    description:
+      "Precisa de técnico agora em Curitiba e região? Confirme a disponibilidade da janela de emergência, descreva o problema e fale direto no WhatsApp ou por telefone.",
+    keywords:
+      "tecnico de emergencia curitiba, ajuda urgente agora, eletricista emergencia curitiba, encanador urgente curitiba",
+    schemas: [localBusiness],
+  },
 ];
 
 // ---- Páginas por cidade (hubs principais) ----

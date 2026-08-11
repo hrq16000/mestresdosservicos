@@ -268,6 +268,7 @@ const OrganizacaoTiEscritorios = lazy(() => import("./pages/guias/OrganizacaoTiE
 const ComoEscolherWorkstation = lazy(() => import("./pages/guias/ComoEscolherWorkstation"));
 const GuiaTecnicoInformatica = lazy(() => import("./pages/GuiaTecnicoInformatica"));
 const ComoEscolherTecnico = lazy(() => import("./pages/ComoEscolherTecnico"));
+const AjudaUrgente = lazy(() => import("./pages/AjudaUrgente"));
 const OrdemDeServico = lazy(() => import("./pages/OrdemDeServico"));
 const AcompanharOS = lazy(() => import("./pages/AcompanharOS"));
 const StatusOS = lazy(() => import("./pages/StatusOS"));
@@ -444,6 +445,7 @@ const App = () => (
             <Route path="/informatica" element={<Informatica />} />
             <Route path="/guia-tecnico-informatica" element={<GuiaTecnicoInformatica />} />
             <Route path="/como-escolher-tecnico-preco-prazo" element={<ComoEscolherTecnico />} />
+            <Route path="/ajuda-urgente" element={<AjudaUrgente />} />
             <Route path="/cftv" element={<CFTV />} />
             <Route path="/fechaduras" element={<Fechaduras />} />
             <Route path="/chaveiro" element={<Navigate to="/fechaduras" replace />} />
