@@ -223,6 +223,7 @@ const AjudaUrgente = () => {
                 <Button asChild size="lg" variant="outline" className="gap-2">
                   <a
                     href={`tel:${PHONE}`}
+                    aria-label="Ligar para (41) 9 9745-2053"
                     onClick={() =>
                       trackPhone({
                         surface: "ajuda_urgente",
