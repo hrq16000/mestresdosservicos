@@ -12,7 +12,9 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 
 const CHECK = process.argv.includes("--check");
-const ROOTS = ["src/assets", "public"].filter((d) => existsSync(d));
+const ROOTS = ["src/assets", "public/blog"].filter((d) => existsSync(d));
+// Ícones, splashes, OG e relatórios têm tamanho/formato fixos — fora do pipeline de fotos.
+const EXCLUDE = /(^|\/)(icons|reports|favicon|og-image|placeholder)/i;
 const MAX_WIDTH = 1600;
 const RASTER = new Set([".jpg", ".jpeg", ".png"]);
 
@@ -44,6 +46,7 @@ for (const root of ROOTS) {
   for (const file of walk(root)) {
     const ext = extname(file).toLowerCase();
     if (!RASTER.has(ext)) continue;
+    if (EXCLUDE.test(file)) continue;
 
     const width = ffprobeWidth(file);
     const tooWide = width > MAX_WIDTH;
