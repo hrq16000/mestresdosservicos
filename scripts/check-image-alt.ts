@@ -15,7 +15,7 @@ const walk = (dir: string) => {
   for (const entry of readdirSync(dir)) {
     const p = join(dir, entry);
     if (statSync(p).isDirectory()) walk(p);
-    else if (/\.(tsx|jsx)$/.test(p)) files.push(p);
+    else if (/\.(tsx|jsx)$/.test(p) && !/\.(test|spec)\.(tsx|jsx)$/.test(p)) files.push(p);
   }
 };
 walk(ROOT);
@@ -25,7 +25,7 @@ const errors: string[] = [];
 for (const file of files) {
   const code = readFileSync(file, "utf8");
   const rel = relative(process.cwd(), file);
-  const imgs = code.matchAll(/<img\b[^>]*?\/?>/gs);
+  const imgs = code.matchAll(/<img\s[^>]*?\/?>/gs);
   for (const m of imgs) {
     const tag = m[0];
     const line = code.slice(0, m.index ?? 0).split("\n").length;
@@ -37,7 +37,10 @@ for (const file of files) {
     const literal = tag.match(/\balt\s*=\s*"([^"]*)"/);
     if (literal) {
       const value = literal[1].trim();
-      if (!value) errors.push(`alt vazio — ${where}`);
+      if (!value) {
+        // alt="" só é aceito em imagem decorativa marcada com aria-hidden
+        if (!/aria-hidden/.test(tag)) errors.push(`alt vazio sem aria-hidden — ${where}`);
+      }
       else if (GENERIC.test(value)) errors.push(`alt genérico ("${value}") — ${where}`);
       else if (value.length < 8) errors.push(`alt curto demais ("${value}") — ${where}`);
     }

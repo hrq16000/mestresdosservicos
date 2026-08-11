@@ -28,6 +28,7 @@ const RouteLoader = ({ delayMs = 90 }: { delayMs?: number }) => {
         <img
           src={logo}
           alt=""
+          aria-hidden="true"
           width={72}
           height={72}
           decoding="async"
