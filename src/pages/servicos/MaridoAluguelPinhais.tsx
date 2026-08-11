@@ -8,7 +8,7 @@ const MaridoAluguelPinhais = () => {
     <>
       <Helmet>
         <title>Marido de Aluguel em Pinhais | Mestre dos Serviços</title>
-        <meta name="description" content="Marido de aluguel em Pinhais. Montagem de móveis, instalações, pequenos reparos. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Marido de aluguel em Pinhais. Montagem de móveis, instalações, pequenos reparos. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/marido-de-aluguel-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate

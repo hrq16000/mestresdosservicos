@@ -61,7 +61,7 @@ const ConstructionPageTemplate = ({
   const bairroFaqs = bairro && cidade ? [
     {
       q: `Vocês atendem ${serviceName.toLowerCase()} em ${bairro}, ${cidade}?`,
-      a: `Sim. Atendemos ${bairro} e toda a região de ${cidade} com equipe local. Solicite um orçamento pelo WhatsApp (41) 99745-2053 informando seu endereço para recebermos o profissional certo no menor prazo.`,
+      a: `Sim. Atendemos ${bairro} e toda a região de ${cidade} com equipe local. Solicite um orçamento pelo WhatsApp informando seu endereço para recebermos o profissional certo no menor prazo.`,
     },
     {
       q: `Qual o prazo médio para chegar em ${bairro}?`,

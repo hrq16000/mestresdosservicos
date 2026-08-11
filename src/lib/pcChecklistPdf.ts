@@ -46,7 +46,7 @@ export const generatePcChecklistPdf = async (input: PcChecklistInput = {}) => {
   doc.text("Checklist final de entrega — PC Gamer / Desktop", 14, 12);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-  doc.text("Mestre dos Serviços • Curitiba e Região Metropolitana • WhatsApp (41) 9 9745-2053", 14, 19);
+  doc.text("Mestre dos Serviços • Curitiba e Região Metropolitana • WhatsApp", 14, 19);
 
   y = 36;
   doc.setTextColor(...CINZA);

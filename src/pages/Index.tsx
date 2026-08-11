@@ -208,7 +208,7 @@ const Index = () => {
         <title>Mestre dos Serviços | Reparos em Curitiba e Região</title>
         <meta
           name="description"
-          content="Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região. A partir de R$ 99,99. WhatsApp (41) 99745-2053."
+          content="Elétrica, hidráulica, pintura, TI, CFTV e conserto de eletrodomésticos em Curitiba e região. A partir de R$ 99,99. WhatsApp."
         />
         <meta name="keywords" content="marido de aluguel, assistência técnica, eletricista, encanador, pintor, conserto geladeira, curitiba, são josé dos pinhais" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br" />

@@ -99,7 +99,7 @@ const EnterpriseHero = ({
             />
             <Button asChild variant="outline" size="xl" className="bg-transparent text-primary-foreground border-primary-foreground/40 hover:bg-primary-foreground/10">
               <a href="tel:+5541997452053" data-cta-surface={ctaSurface} data-cta-placement="hero">
-                <Phone className="h-4 w-4 mr-2" aria-hidden /> (41) 99745-2053
+                <Phone className="h-4 w-4 mr-2" aria-hidden /> WhatsApp
               </a>
             </Button>
           </div>

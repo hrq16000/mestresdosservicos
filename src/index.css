@@ -519,3 +519,33 @@
 }
 /* Some o shell est\u00e1tico assim que o React hidrata */
 :where([data-app-shell]) { display: none !important; }
+
+/* ── Barra de rolagem com identidade da marca ───────────────────────────── */
+@layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--secondary)) hsl(var(--muted));
+  }
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--secondary)) 0%,
+      hsl(var(--primary)) 100%
+    );
+    border-radius: 9999px;
+    border: 3px solid hsl(var(--muted));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--secondary));
+  }
+  ::-webkit-scrollbar-corner {
+    background: hsl(var(--muted));
+  }
+}

@@ -8,7 +8,7 @@ const CFTVCampoLargo = () => {
     <>
       <Helmet>
         <title>Instalação de Câmeras e CFTV em Campo Largo | Mestre dos Serviços</title>
-        <meta name="description" content="Instalação de câmeras e CFTV em Campo Largo. Câmeras de segurança, DVR, alarmes, cerca elétrica. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Instalação de câmeras e CFTV em Campo Largo. Câmeras de segurança, DVR, alarmes, cerca elétrica. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/cftv-campo-largo" />
       </Helmet>
       <ServiceLocationPageTemplate

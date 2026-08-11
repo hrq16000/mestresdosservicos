@@ -10,7 +10,7 @@ const ConsertoArCondicionado = () => {
     <>
       <Helmet>
         <title>Conserto de Ar-Condicionado Curitiba | Mestre dos Serviços</title>
-        <meta name="description" content="Conserto de ar-condicionado em Curitiba e região. Split, janela, inverter. LG, Samsung, Electrolux. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Conserto de ar-condicionado em Curitiba e região. Split, janela, inverter. LG, Samsung, Electrolux. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-ar-condicionado" />
       </Helmet>
       <div className="container mx-auto px-4 pt-6">

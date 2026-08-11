@@ -18,7 +18,7 @@ const SaoJoseDosPinhais = () => {
         <title>Marido de Aluguel em São José dos Pinhais | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Marido de aluguel em São José dos Pinhais. Serviços de elétrica, hidráulica, pintura, montagem de móveis. A partir de R$ 99,99. WhatsApp: (41) 9745-2053"
+          content="Marido de aluguel em São José dos Pinhais. Serviços de elétrica, hidráulica, pintura, montagem de móveis. A partir de R$ 99,99. WhatsApp"
         />
       </Helmet>
       <LocationPageTemplate city="São José dos Pinhais" neighborhoods={neighborhoods} />

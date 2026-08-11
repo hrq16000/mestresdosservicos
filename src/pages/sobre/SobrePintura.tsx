@@ -51,7 +51,7 @@ const SobrePintura = () => {
   ];
 
   const process = [
-    "Entre em contato pelo WhatsApp (41) 99745-2053 e descreva o serviço.",
+    "Entre em contato pelo WhatsApp e descreva o serviço.",
     "Agendamos uma visita para medir a área e avaliar o estado das paredes.",
     "Apresentamos orçamento detalhado com prazos e valores.",
     "Com a aprovação, iniciamos a preparação e pintura.",
@@ -75,7 +75,7 @@ const SobrePintura = () => {
       process={process}
       brands={brands}
       metaTitle="Sobre Pintor Profissional Curitiba | Mestre dos Serviços"
-      metaDescription="Conheça nossos serviços de pintura em Curitiba. Pintura residencial, comercial, textura, grafiato. Acabamento profissional. WhatsApp: (41) 99745-2053"
+      metaDescription="Conheça nossos serviços de pintura em Curitiba. Pintura residencial, comercial, textura, grafiato. Acabamento profissional. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/sobre-pintura"
       serviceName="Pintor"
     />

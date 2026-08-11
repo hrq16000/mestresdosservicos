@@ -19,7 +19,7 @@ export function buildProjectSpecMarkdown(): string {
 
   // 1. Contato
   lines.push(`## 1. Contato e cobertura`);
-  lines.push(`- **WhatsApp principal:** (41) 9 9745-2053`);
+  lines.push(`- **WhatsApp principal:** WhatsApp`);
   lines.push(`- **Site:** https://www.mestredosservicos.com.br`);
   lines.push(`- **Atendimento próprio:** Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo`);
   lines.push(`- **Cobertura via parceiros:** todas as 27 capitais (valores podem variar)`);
@@ -163,7 +163,7 @@ export function buildCapitalSpecMarkdown(slug: string): string {
     "",
     `- **URL pública:** ${url}`,
     `- **Cobertura:** ${tag}`,
-    `- **WhatsApp:** (41) 9 9745-2053`,
+    `- **WhatsApp:** WhatsApp`,
     "",
     `## Quiz — pré-preenchimento automático`,
     `- Cidade: \`${cap.nome}\``,

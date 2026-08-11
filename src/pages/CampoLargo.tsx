@@ -15,7 +15,7 @@ const CampoLargo = () => {
         <title>Marido de Aluguel em Campo Largo | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Marido de aluguel em Campo Largo. Serviços de elétrica, hidráulica, pintura, montagem de móveis e mais. A partir de R$ 99,99. WhatsApp: (41) 9745-2053"
+          content="Marido de aluguel em Campo Largo. Serviços de elétrica, hidráulica, pintura, montagem de móveis e mais. A partir de R$ 99,99. WhatsApp"
         />
       </Helmet>
       <LocationPageTemplate city="Campo Largo" neighborhoods={neighborhoods} />

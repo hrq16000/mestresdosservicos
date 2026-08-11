@@ -15,7 +15,7 @@ const MontagemMoveisAfonsoPena = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis Afonso Pena São José dos Pinhais | Montador | Mestre dos Serviços</title>
-        <meta name="description" content="Montagem de móveis no Afonso Pena, São José dos Pinhais. Guarda-roupas, camas, estantes. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem de móveis no Afonso Pena, São José dos Pinhais. Guarda-roupas, camas, estantes. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-afonso-pena-sao-jose" />
       </Helmet>
       <div className="min-h-screen flex flex-col">

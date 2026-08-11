@@ -64,7 +64,7 @@ const LimpezaVirus = () => {
         <title>Remoção de Vírus Curitiba | Limpeza de Malware | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Remoção profissional de vírus e malware em Curitiba. Limpeza completa, instalação de antivírus, proteção em tempo real. A partir de R$ 99,99. WhatsApp: (41) 99745-2053"
+          content="Remoção profissional de vírus e malware em Curitiba. Limpeza completa, instalação de antivírus, proteção em tempo real. A partir de R$ 99,99. WhatsApp"
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/limpeza-virus" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>

@@ -10,7 +10,7 @@ const ConsertoTVPinhais = () => {
     <>
       <Helmet>
         <title>Conserto de TV Pinhais | LED, LCD, Smart TV | Mestre dos Serviços</title>
-        <meta name="description" content="Conserto de TV em Pinhais. LED, LCD, Smart TV. Samsung, LG, Sony, Philips. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Conserto de TV em Pinhais. LED, LCD, Smart TV. Samsung, LG, Sony, Philips. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-tv-pinhais" />
       </Helmet>
       <EquipmentPageTemplate

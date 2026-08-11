@@ -123,7 +123,7 @@ const SuporteTecnico = () => {
     <>
       <Helmet>
         <title>Suporte Técnico em Informática Curitiba | Remoto e Presencial | Mestre dos Serviços</title>
-        <meta name="description" content="Suporte técnico em informática em Curitiba. Atendimento remoto e presencial. Resolução de problemas de PC, internet, vírus. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Suporte técnico em informática em Curitiba. Atendimento remoto e presencial. Resolução de problemas de PC, internet, vírus. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/suporte-tecnico" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>

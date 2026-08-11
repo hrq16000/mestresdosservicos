@@ -111,7 +111,7 @@ export const generatePmocPreviewPdf = async (input: PmocPdfInput): Promise<JsPDF
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(9);
   doc.text(
-    "Mestre dos Serviços • www.mestredosservicos.com.br • WhatsApp B2B (41) 9 9745-2053",
+    "Mestre dos Serviços • www.mestredosservicos.com.br • WhatsApp B2B",
     pageW / 2,
     292,
     { align: "center" },

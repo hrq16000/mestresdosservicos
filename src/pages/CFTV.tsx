@@ -37,7 +37,7 @@ const CFTV = () => {
         <title>CFTV e Alarmes em Curitiba | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Instalação de câmeras CFTV, alarmes, interfonia e fechaduras digitais em Curitiba e região. A partir de R$ 99,99. WhatsApp (41) 99745-2053."
+          content="Instalação de câmeras CFTV, alarmes, interfonia e fechaduras digitais em Curitiba e região. A partir de R$ 99,99. WhatsApp."
         />
         <meta name="keywords" content="instalação cftv curitiba, câmeras intelbras, câmeras hikvision, giga security, vivotek, dahua, conserto alarmes intelbras, instalação interfonia hdl, vídeo porteiro intelbras, fechadura digital intelbras, cftv são josé dos pinhais, cftv condomínio, cftv brasil" />
         <meta property="og:title" content="CFTV Intelbras e Hikvision em Curitiba e Brasil | Mestre dos Serviços" />

@@ -88,7 +88,7 @@ const ManutencaoNotebook = () => {
     <>
       <Helmet>
         <title>Manutenção de Notebook Curitiba | Conserto e Upgrade | Mestre dos Serviços</title>
-        <meta name="description" content="Manutenção de notebook em Curitiba. Troca de tela, teclado, bateria, upgrade SSD e RAM. Dell, HP, Lenovo, Asus. Atendimento em domicílio. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Manutenção de notebook em Curitiba. Troca de tela, teclado, bateria, upgrade SSD e RAM. Dell, HP, Lenovo, Asus. Atendimento em domicílio. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/manutencao-notebook" />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       </Helmet>

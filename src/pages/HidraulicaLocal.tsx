@@ -76,8 +76,8 @@ const HidraulicaLocal = () => {
     ? `Encanador em ${bairro.name} (${city.name}): Vazamento, Desentupimento e Aquecedor | Mestre dos Serviços`
     : `Encanador em ${city.name}: Vazamento, Desentupimento e Aquecedor 24h | Mestre dos Serviços`;
   const description = bairro
-    ? `Encanador em ${bairro.name}, ${city.name}: vazamento, desentupimento, troca de torneira, chuveiro e instalação de aquecedor Bosch/Rinnai. A partir de R$ 99,99. WhatsApp (41) 99745-2053.`
-    : `Encanador em ${city.name}: vazamento, desentupimento, troca de louças e metais Deca/Docol, instalação de aquecedor Bosch/Rinnai. Plantão 24h. A partir de R$ 99,99. WhatsApp (41) 99745-2053.`;
+    ? `Encanador em ${bairro.name}, ${city.name}: vazamento, desentupimento, troca de torneira, chuveiro e instalação de aquecedor Bosch/Rinnai. A partir de R$ 99,99. WhatsApp.`
+    : `Encanador em ${city.name}: vazamento, desentupimento, troca de louças e metais Deca/Docol, instalação de aquecedor Bosch/Rinnai. Plantão 24h. A partir de R$ 99,99. WhatsApp.`;
 
   const faqs = [
     {

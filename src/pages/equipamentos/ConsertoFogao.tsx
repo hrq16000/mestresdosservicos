@@ -9,7 +9,7 @@ const ConsertoFogao = () => {
     <>
       <Helmet>
         <title>Conserto de Fogão Curitiba | Cooktop e Forno | Mestre dos Serviços</title>
-        <meta name="description" content="Conserto de fogão e cooktop em Curitiba e região. Brastemp, Consul, Electrolux, Atlas. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Conserto de fogão e cooktop em Curitiba e região. Brastemp, Consul, Electrolux, Atlas. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-fogao" />
       </Helmet>
       <EquipmentPageTemplate

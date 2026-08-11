@@ -8,7 +8,7 @@ const PintorCuritiba = () => {
     <>
       <Helmet>
         <title>Pintor em Curitiba | Serviços de Pintura | Mestre dos Serviços</title>
-        <meta name="description" content="Pintor em Curitiba. Pintura residencial e comercial, acabamento de alto padrão, textura. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Pintor em Curitiba. Pintura residencial e comercial, acabamento de alto padrão, textura. A partir de R$ 99,99. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/pintor-curitiba" />
       </Helmet>
       <ServiceLocationPageTemplate

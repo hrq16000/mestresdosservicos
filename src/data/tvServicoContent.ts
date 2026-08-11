@@ -98,7 +98,7 @@ export function tvSmartFaqsFor(place: string, cityLabel?: string): TVFaqEntry[] 
   return [
     {
       q: `Como funciona o conserto de TV Smart em ${region}?`,
-      a: `Envie fotos/vídeo do defeito e o modelo pelo WhatsApp (41) 99745-2053. Confirmamos o valor (a partir de R$ 299,99) e agendamos visita em domicílio no mesmo dia em ${region} para TVs acima de 42". Diagnóstico documentado e garantia de 90 dias na mão de obra.`,
+      a: `Envie fotos/vídeo do defeito e o modelo pelo WhatsApp. Confirmamos o valor (a partir de R$ 299,99) e agendamos visita em domicílio no mesmo dia em ${region} para TVs acima de 42". Diagnóstico documentado e garantia de 90 dias na mão de obra.`,
     },
     {
       q: `Vocês trocam tela de TV Smart em ${region}?`,

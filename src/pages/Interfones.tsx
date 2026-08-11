@@ -176,7 +176,7 @@ const Interfones = () => {
         <title>Interfones em Curitiba: Instalação, Conserto e Manutenção | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Instalação e conserto de interfones em Curitiba e RM: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco, Thevear. Plantão 24h. WhatsApp (41) 99745-2053."
+          content="Instalação e conserto de interfones em Curitiba e RM: residencial, condomínio, videoporteiro e IP. Intelbras, HDL, Amelco, Thevear. Plantão 24h. WhatsApp."
         />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/interfones" />
         <meta property="og:type" content="website" />

@@ -189,7 +189,7 @@ const FAQS = [
   },
   {
     q: "Como aciono a garantia?",
-    a: "Pelo WhatsApp B2B (41) 9 9745-2053 ou abrindo um chamado em /facilities/abrir-chamado citando o número de protocolo do serviço original. Em até 24h úteis (B2C) ou conforme SLA contratado (B2B) enviamos técnico ou laudo.",
+    a: "Pelo WhatsApp B2B ou abrindo um chamado em /facilities/abrir-chamado citando o número de protocolo do serviço original. Em até 24h úteis (B2C) ou conforme SLA contratado (B2B) enviamos técnico ou laudo.",
   },
 ];
 

@@ -31,7 +31,7 @@ const ArCondicionado = () => {
     <>
       <Helmet>
         <title>Ar-Condicionado em Curitiba | Instalação e Manutenção</title>
-        <meta name="description" content="Instalação, higienização, recarga de gás e conserto de ar-condicionado split e piso-teto em Curitiba e região. WhatsApp (41) 99745-2053." />
+        <meta name="description" content="Instalação, higienização, recarga de gás e conserto de ar-condicionado split e piso-teto em Curitiba e região. WhatsApp." />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/ar-condicionado" />
         <meta property="og:title" content="Ar-Condicionado em Curitiba | Instalação e Manutenção" />
         <meta property="og:description" content="Split e piso-teto: instalação com vácuo e teste de pressão, higienização química, recarga de gás e conserto em Curitiba e região." />

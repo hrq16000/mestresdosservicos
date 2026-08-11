@@ -31,7 +31,7 @@ const AlarmesPilar = () => {
     <>
       <Helmet>
         <title>Alarmes Residenciais e Comerciais em Curitiba | Mestre dos Serviços</title>
-        <meta name="description" content="Instalação de alarmes Intelbras e JFL em Curitiba e RM: sensores, sirenes, app no celular e monitoramento 24h. Residências, comércio e condomínios. WhatsApp (41) 99745-2053." />
+        <meta name="description" content="Instalação de alarmes Intelbras e JFL em Curitiba e RM: sensores, sirenes, app no celular e monitoramento 24h. Residências, comércio e condomínios. WhatsApp." />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/alarmes-pilar" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Alarmes Residenciais e Comerciais em Curitiba" />

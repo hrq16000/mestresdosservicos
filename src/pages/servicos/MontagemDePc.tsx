@@ -228,7 +228,7 @@ const MontagemDePc = () => (
       <title>Montagem de PC Gamer e Computador em Curitiba | Testes Antes da Entrega</title>
       <meta
         name="description"
-        content="Montagem de computador e PC Gamer em Curitiba com avaliação de compatibilidade, BIOS/UEFI, drivers oficiais e testes de memória, temperatura e estabilidade. Aceitamos peças do cliente. WhatsApp (41) 99745-2053."
+        content="Montagem de computador e PC Gamer em Curitiba com avaliação de compatibilidade, BIOS/UEFI, drivers oficiais e testes de memória, temperatura e estabilidade. Aceitamos peças do cliente. WhatsApp."
       />
       <link rel="canonical" href={URL} />
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>

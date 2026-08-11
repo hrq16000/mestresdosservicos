@@ -10,7 +10,7 @@ const ConsertoGeladeiraColombo = () => {
     <>
       <Helmet>
         <title>Conserto de Geladeira Colombo | Mestre dos Serviços</title>
-        <meta name="description" content="Conserto de geladeira em Colombo. Brastemp, Consul, Electrolux, Samsung, LG. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Conserto de geladeira em Colombo. Brastemp, Consul, Electrolux, Samsung, LG. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/conserto-geladeira-colombo" />
       </Helmet>
       <EquipmentPageTemplate

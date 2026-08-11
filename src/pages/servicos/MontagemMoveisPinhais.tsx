@@ -27,7 +27,7 @@ const MontagemMoveisPinhais = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis Pinhais | Montador Profissional | Mestre dos Serviços</title>
-        <meta name="description" content="Montagem e desmontagem de móveis em Pinhais. Guarda-roupas, camas, estantes, mesas. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem e desmontagem de móveis em Pinhais. Guarda-roupas, camas, estantes, mesas. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-pinhais" />
       </Helmet>
       <ServiceLocationPageTemplate

@@ -77,12 +77,12 @@ export class ErrorBoundary extends Component<Props, State> {
           </p>
           <p style={{ fontSize: 14, marginBottom: 24, color: "#475569" }}>
             Você pode tentar novamente ou voltar à página inicial. Se precisar
-            de ajuda imediata, fale conosco no WhatsApp{" "}
+            de ajuda imediata,{" "}
             <a
               href="https://wa.me/5541997452053"
               style={{ color: "#1e3a5f", textDecoration: "underline" }}
             >
-              (41) 99745-2053
+              fale conosco no WhatsApp
             </a>
             .
           </p>

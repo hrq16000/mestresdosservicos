@@ -105,7 +105,7 @@ const Fechaduras = () => {
         <title>Chaveiro 24h e Troca de Fechadura em Curitiba | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Chaveiro 24h em Curitiba e RM. Abertura sem dano, troca de fechadura, troca de segredo, instalação de fechadura digital biométrica Yale, Intelbras, Tedge. Atendimento a condomínios. A partir de R$ 99,99. WhatsApp (41) 99745-2053."
+          content="Chaveiro 24h em Curitiba e RM. Abertura sem dano, troca de fechadura, troca de segredo, instalação de fechadura digital biométrica Yale, Intelbras, Tedge. Atendimento a condomínios. A partir de R$ 99,99. WhatsApp."
         />
         <meta
           name="keywords"

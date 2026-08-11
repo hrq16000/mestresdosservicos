@@ -61,7 +61,7 @@ const FAQEletrica = () => {
       icon={Zap}
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Eletricista Curitiba | Perguntas e Respostas | Mestre dos Serviços"
-      metaDescription="Perguntas frequentes sobre serviços de eletricista em Curitiba. Instalações, reparos, troca de fiação. Tire suas dúvidas! WhatsApp: (41) 99745-2053"
+      metaDescription="Perguntas frequentes sobre serviços de eletricista em Curitiba. Instalações, reparos, troca de fiação. Tire suas dúvidas! WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/faq-eletrica"
       serviceName="Eletricista"
     />

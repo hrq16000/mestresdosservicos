@@ -37,7 +37,7 @@ const MaridoDeAluguel = () => {
         <title>Marido de Aluguel em Curitiba | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Marido de aluguel em Curitiba e região. Montagem de móveis, fixação de TVs, pequenos consertos. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+          content="Marido de aluguel em Curitiba e região. Montagem de móveis, fixação de TVs, pequenos consertos. A partir de R$ 99,99. Ligue: WhatsApp"
         />
       </Helmet>
       <ServicePageTemplate

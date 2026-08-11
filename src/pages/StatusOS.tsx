@@ -71,7 +71,7 @@ const FAQ = [
   },
   {
     q: "O prazo estourou. O que fazer?",
-    a: "Quando uma etapa passa do SLA o indicador fica vermelho. Fale conosco no WhatsApp (41) 99745-2053 informando o protocolo.",
+    a: "Quando uma etapa passa do SLA o indicador fica vermelho. Fale conosco no WhatsApp informando o protocolo.",
   },
   {
     q: "Como meus dados são tratados nesta consulta?",
@@ -144,7 +144,7 @@ const StatusOS = () => {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!valid) {
-      setError("Informe o WhatsApp com DDD — exemplo: (41) 9 9745-2053.");
+      setError("Informe o WhatsApp com DDD — exemplo: WhatsApp.");
       return;
     }
     if (!consent) {
@@ -223,7 +223,7 @@ const StatusOS = () => {
                     id="status-phone"
                     value={phone}
                     onChange={(e) => setPhone(maskPhone(e.target.value))}
-                    placeholder="(41) 9 9745-2053"
+                    placeholder="WhatsApp"
                     inputMode="tel"
                     autoComplete="tel"
                     maxLength={20}
@@ -291,7 +291,7 @@ const StatusOS = () => {
                   </Button>
                   <Button asChild size="sm" variant="outline">
                     <a href="tel:+5541997452053">
-                      <Phone className="h-4 w-4 mr-2" /> (41) 99745-2053
+                      <Phone className="h-4 w-4 mr-2" /> WhatsApp
                     </a>
                   </Button>
                 </div>

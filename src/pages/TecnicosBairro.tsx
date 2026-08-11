@@ -25,7 +25,7 @@ const TecnicosBairro = () => {
   const where = `${bairro.name}, ${bairro.cityName}`;
   const url = `${BASE}/tecnicos/${servico.slug}/${bairroCidadeSlug}`;
   const title = `${servico.name} em ${bairro.name} (${bairro.cityName}) | Mestre dos Serviços`;
-  const description = `${servico.name} em ${where}: ${servico.description} A partir de R$ 99,99 (até 30 min). Garantia CDC e nota fiscal. WhatsApp (41) 99745-2053.`;
+  const description = `${servico.name} em ${where}: ${servico.description} A partir de R$ 99,99 (até 30 min). Garantia CDC e nota fiscal. WhatsApp.`;
 
   const baseFaqs = [
     {

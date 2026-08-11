@@ -70,7 +70,7 @@ const Guincho = () => {
         <title>Guincho 24h em Curitiba e RM | A partir de R$ 300 (até 15 km)</title>
         <meta
           name="description"
-          content="Guincho 24h em Curitiba e Região Metropolitana. A partir de R$ 300,00 para até 15 km — varia conforme horário e distância. Pane seca, reboque de moto, sinistro e remoção de garagem. WhatsApp (41) 99745-2053."
+          content="Guincho 24h em Curitiba e Região Metropolitana. A partir de R$ 300,00 para até 15 km — varia conforme horário e distância. Pane seca, reboque de moto, sinistro e remoção de garagem. WhatsApp."
         />
         <meta
           name="keywords"

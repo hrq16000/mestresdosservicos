@@ -135,7 +135,7 @@ function bairroRoute(opts: {
 }): PrerenderRoute {
   const { serviceName, bairro, cityName, citySlug, path } = opts;
   const city = CITIES.find((c) => c.slug === citySlug);
-  const desc = `${serviceName} no bairro ${bairro}, ${cityName}: atendimento rápido, orçamento sem compromisso e garantia escrita. WhatsApp (41) 99745-2053.`;
+  const desc = `${serviceName} no bairro ${bairro}, ${cityName}: atendimento rápido, orçamento sem compromisso e garantia escrita. WhatsApp.`;
   return {
     path,
     title: `${serviceName} no ${bairro} - ${cityName} | Mestre dos Serviços`,
@@ -283,7 +283,7 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     path: "/contato",
     title: "Contato e WhatsApp | Mestre dos Serviços Curitiba",
     description:
-      "Fale agora com a equipe Mestre dos Serviços via WhatsApp (41) 99745-2053. Atendimento rápido em Curitiba e região metropolitana.",
+      "Fale agora com a equipe Mestre dos Serviços via WhatsApp. Atendimento rápido em Curitiba e região metropolitana.",
     schemas: [localBusiness],
   },
   {
@@ -322,7 +322,7 @@ for (const c of CITIES) {
   PRERENDER_ROUTES.push({
     path: `/${c.slug}`,
     title: `Serviços técnicos em ${c.name} | Mestre dos Serviços`,
-    description: `Eletricista, encanador, pintor, marido de aluguel, informática, CFTV e assistência técnica em ${c.name}. Orçamento rápido pelo WhatsApp (41) 99745-2053.`,
+    description: `Eletricista, encanador, pintor, marido de aluguel, informática, CFTV e assistência técnica em ${c.name}. Orçamento rápido pelo WhatsApp.`,
     keywords: `serviços ${c.name.toLowerCase()}, eletricista ${c.name.toLowerCase()}, encanador ${c.name.toLowerCase()}`,
     schemas: [
       {
@@ -1182,7 +1182,7 @@ for (const cat of getCategories()) {
     PRERENDER_ROUTES.push({
       path: `/blog/categoria/${cat.slug}/${citySlug}`,
       title: `${cat.name} em ${cityName} — Dicas e profissionais | Mestre dos Serviços`,
-      description: `Tudo sobre ${cat.name.toLowerCase()} em ${cityName}: artigos, preços de referência, sinais de alerta e quando chamar a Mestre dos Serviços. WhatsApp (41) 99745-2053.`,
+      description: `Tudo sobre ${cat.name.toLowerCase()} em ${cityName}: artigos, preços de referência, sinais de alerta e quando chamar a Mestre dos Serviços. WhatsApp.`,
       keywords: `${cat.name.toLowerCase()} ${cityName.toLowerCase()}, dicas ${cat.name.toLowerCase()} ${cityName.toLowerCase()}, blog`,
       schemas: [
         {
@@ -1215,7 +1215,7 @@ for (const cat of getCategories()) {
 }
 // ---- 72 páginas locais bairro × serviço (manifesto SSG) ----
 for (const bs of BAIRRO_SERVICOS) {
-  const desc = `${bs.servicoLabel} no bairro ${bs.bairro}, ${bs.cidade}: atendimento rápido, orçamento sem compromisso e garantia escrita. WhatsApp (41) 99745-2053. A partir de R$ 99,99.`;
+  const desc = `${bs.servicoLabel} no bairro ${bs.bairro}, ${bs.cidade}: atendimento rápido, orçamento sem compromisso e garantia escrita. WhatsApp. A partir de R$ 99,99.`;
   PRERENDER_ROUTES.push({
     path: bs.path,
     title: `${bs.servicoLabel} no ${bs.bairro} - ${bs.cidade} | Mestre dos Serviços`,

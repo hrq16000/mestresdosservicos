@@ -43,7 +43,7 @@ const MontagemMoveisBacacheri = () => {
     <>
       <Helmet>
         <title>Montagem de Móveis Bacacheri Curitiba | Montador Profissional | Mestre dos Serviços</title>
-        <meta name="description" content="Montagem de móveis no Bacacheri, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. Orçamento grátis. WhatsApp: (41) 99745-2053" />
+        <meta name="description" content="Montagem de móveis no Bacacheri, Curitiba. Guarda-roupas, camas, estantes, móveis planejados. Orçamento grátis. WhatsApp" />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-bacacheri-curitiba" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>

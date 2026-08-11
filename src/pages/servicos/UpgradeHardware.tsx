@@ -64,7 +64,7 @@ const UpgradeHardware = () => {
         <title>Upgrade de Hardware Curitiba | RAM, SSD, Placa de Vídeo | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Upgrade de hardware em Curitiba. Instalação de memória RAM, SSD, placa de vídeo. Acelere seu computador! A partir de R$ 79,99. WhatsApp: (41) 99745-2053"
+          content="Upgrade de hardware em Curitiba. Instalação de memória RAM, SSD, placa de vídeo. Acelere seu computador! A partir de R$ 79,99. WhatsApp"
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/upgrade-hardware" />
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>

@@ -79,7 +79,7 @@ const faqs = [
   },
   {
     q: "Como contrato um espaço?",
-    a: "Fale pelo WhatsApp (41) 9 9745-2053 ou pela página de Contato informando formato desejado, período e região de interesse. Retornamos com disponibilidade e condições.",
+    a: "Fale pelo WhatsApp ou pela página de Contato informando formato desejado, período e região de interesse. Retornamos com disponibilidade e condições.",
   },
 ];
 

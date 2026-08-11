@@ -21,7 +21,7 @@ export default function ConfiguracaoWifiCidade() {
       serviceType="Configuração de Wi-Fi"
       serviceTitle={`Configuração de Wi-Fi em ${info.name}`}
       metaTitle={`Configuração de Wi-Fi em ${info.name} | Roteador, Mesh e Cabeamento | R$ 99,99`}
-      metaDescription={`Instalação e configuração de Wi-Fi em ${info.name}: roteador, mesh, repetidor e cabeamento estruturado. Corrige internet lenta e Smart TV sem conexão. A partir de R$ 99,99. WhatsApp (41) 99745-2053.`}
+      metaDescription={`Instalação e configuração de Wi-Fi em ${info.name}: roteador, mesh, repetidor e cabeamento estruturado. Corrige internet lenta e Smart TV sem conexão. A partir de R$ 99,99. WhatsApp.`}
       city={info.name}
       icon={Wifi}
       heroHighlight="Roteador, mesh e cabeamento — a partir de R$ 99,99"

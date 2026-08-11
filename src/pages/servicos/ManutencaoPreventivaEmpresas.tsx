@@ -120,7 +120,7 @@ const ManutencaoPreventivaEmpresas = () => {
         <title>Manutenção Preventiva de Computadores para Empresas em Curitiba</title>
         <meta
           name="description"
-          content="Manutenção preventiva de computadores empresariais em Curitiba: inspeção planejada, inventário, riscos, prioridades e recomendações registradas. WhatsApp (41) 99745-2053."
+          content="Manutenção preventiva de computadores empresariais em Curitiba: inspeção planejada, inventário, riscos, prioridades e recomendações registradas. WhatsApp."
         />
         <link rel="canonical" href={`${SITE}${PATH}`} />
         <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>

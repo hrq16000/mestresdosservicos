@@ -90,7 +90,7 @@ const SECOES: { titulo: string; itens: { n: string; t: string; d: string }[] }[]
     itens: [
       { n: "7.1", t: "Vínculo obrigatório", d: "Garantias estendidas (5, 15 e 30 anos) só permanecem válidas com contrato de manutenção preventiva ativo no escopo correspondente." },
       { n: "7.2", t: "Perda de garantia", d: "Interrupção do contrato preventivo, intervenção de terceiros ou mau uso anulam a garantia estendida — garantia legal (CDC 90 dias) permanece." },
-      { n: "7.3", t: "Acionamento", d: "Abertura via WhatsApp B2B (41) 9 9745-2053 ou /facilities/abrir-chamado com número de protocolo." },
+      { n: "7.3", t: "Acionamento", d: "Abertura via WhatsApp B2B ou /facilities/abrir-chamado com número de protocolo." },
     ],
   },
 ];
@@ -105,7 +105,7 @@ const ATA_MODELO = [
 ];
 
 const FOOTER_TEXT =
-  "Mestre dos Serviços • www.mestredosservicos.com.br • WhatsApp B2B (41) 9 9745-2053";
+  "Mestre dos Serviços • www.mestredosservicos.com.br • WhatsApp B2B";
 
 const renderHeader = (doc: JsPDFType, titulo: string) => {
   const pageW = doc.internal.pageSize.getWidth();

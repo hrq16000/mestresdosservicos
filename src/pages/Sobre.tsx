@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "Como falo com a empresa?",
-    a: "O canal principal é o WhatsApp (41) 9 9745-2053, das 8h às 20h. Também é possível usar o formulário da página de Contato. Respondemos solicitações de dados pessoais (LGPD) em até 15 dias.",
+    a: "O canal principal é o WhatsApp, das 8h às 20h. Também é possível usar o formulário da página de Contato. Respondemos solicitações de dados pessoais (LGPD) em até 15 dias.",
   },
   {
     q: "O conteúdo do site é publicidade?",
@@ -132,7 +132,7 @@ const Sobre = () => (
             <div className="rounded-xl border bg-card p-5 text-sm text-muted-foreground space-y-2">
               <p><strong className="text-foreground">Nome:</strong> Mestre dos Serviços</p>
               <p><strong className="text-foreground">Base de operação:</strong> Curitiba — Paraná — Brasil</p>
-              <p><strong className="text-foreground">Atendimento:</strong> WhatsApp (41) 9 9745-2053 — todos os dias, 8h às 20h</p>
+              <p><strong className="text-foreground">Atendimento:</strong> WhatsApp — todos os dias, 8h às 20h</p>
               <p>
                 <strong className="text-foreground">Canais:</strong>{" "}
                 <Link to="/contato" className="underline">Página de contato</Link>

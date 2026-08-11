@@ -66,7 +66,7 @@ const ConsertoTVSmartCuritiba = () => (
   <>
     <Helmet>
       <title>Conserto de TV Smart em Curitiba | Domicílio | A partir de R$ 99,99</title>
-      <meta name="description" content="Conserto de TV Smart em Curitiba em domicílio. Samsung, LG, Sony, TCL. Diagnóstico R$ 99,99 (até 30 min). Mão de obra a partir de R$ 299,99. Garantia 90 dias. WhatsApp (41) 99745-2053." />
+      <meta name="description" content="Conserto de TV Smart em Curitiba em domicílio. Samsung, LG, Sony, TCL. Diagnóstico R$ 99,99 (até 30 min). Mão de obra a partir de R$ 299,99. Garantia 90 dias. WhatsApp." />
       <link rel="canonical" href={URL} />
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

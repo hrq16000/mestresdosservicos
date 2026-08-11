@@ -20,7 +20,7 @@ const Curitiba = () => {
         <title>Mestre dos Serviços em Curitiba | Eletricista, Encanador, Pintor, CFTV e Marido de Aluguel</title>
         <meta
           name="description"
-          content="Eletricista, encanador, pintor, instalação de CFTV/alarmes, marido de aluguel e montagem de móveis em Curitiba e todos os bairros. Profissionais qualificados, atendimento desde 1999. A partir de R$ 99,99. WhatsApp: (41) 99745-2053."
+          content="Eletricista, encanador, pintor, instalação de CFTV/alarmes, marido de aluguel e montagem de móveis em Curitiba e todos os bairros. Profissionais qualificados, atendimento desde 1999. A partir de R$ 99,99. WhatsApp."
         />
         <meta name="keywords" content="serviços curitiba, eletricista curitiba, encanador curitiba, pintor curitiba, cftv curitiba, marido de aluguel curitiba, montagem de móveis curitiba" />
       </Helmet>

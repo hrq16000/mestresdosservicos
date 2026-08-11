@@ -49,7 +49,7 @@ const FAQPintura = () => {
     },
     {
       question: "Atendem aos finais de semana?",
-      answer: "Atendemos de domingo a quinta-feira, das 10h às 22h. Para serviços de sexta e sábado, consulte disponibilidade pelo WhatsApp (41) 99745-2053.",
+      answer: "Atendemos de domingo a quinta-feira, das 10h às 22h. Para serviços de sexta e sábado, consulte disponibilidade pelo WhatsApp.",
     },
   ];
 
@@ -61,7 +61,7 @@ const FAQPintura = () => {
       icon={Paintbrush}
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Pintor Curitiba | Perguntas e Respostas | Mestre dos Serviços"
-      metaDescription="Perguntas frequentes sobre serviços de pintura em Curitiba. Pintura residencial, textura, grafiato, fachadas. WhatsApp: (41) 99745-2053"
+      metaDescription="Perguntas frequentes sobre serviços de pintura em Curitiba. Pintura residencial, textura, grafiato, fachadas. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/faq-pintura"
       serviceName="Pintor"
     />

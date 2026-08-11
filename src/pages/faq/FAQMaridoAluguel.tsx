@@ -61,7 +61,7 @@ const FAQMaridoAluguel = () => {
       icon={Wrench}
       faqs={faqs}
       metaTitle="Dúvidas Frequentes Marido de Aluguel Curitiba | Perguntas e Respostas | Mestre dos Serviços"
-      metaDescription="Perguntas frequentes sobre marido de aluguel em Curitiba. Montagem de móveis, instalações, pequenos reparos. WhatsApp: (41) 99745-2053"
+      metaDescription="Perguntas frequentes sobre marido de aluguel em Curitiba. Montagem de móveis, instalações, pequenos reparos. WhatsApp"
       canonicalUrl="https://www.mestredosservicos.com.br/faq-marido-de-aluguel"
       serviceName="Marido de Aluguel"
     />

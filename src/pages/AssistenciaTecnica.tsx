@@ -206,7 +206,7 @@ const AssistenciaTecnica = () => {
         <title>Assistência Técnica Curitiba | Conserto de Eletrodomésticos | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Assistência técnica em Curitiba e região. Conserto de eletrodomésticos, linha branca, linha marrom, eletrônicos e ferramentas. A partir de R$ 99,99. Ligue: (41) 9745-2053"
+          content="Assistência técnica em Curitiba e região. Conserto de eletrodomésticos, linha branca, linha marrom, eletrônicos e ferramentas. A partir de R$ 99,99. Ligue: WhatsApp"
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-tecnica" />
       </Helmet>

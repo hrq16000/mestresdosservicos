@@ -155,7 +155,7 @@ const Hidraulica = () => {
         <title>Encanador 24h em Curitiba e Região | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Encanador em Curitiba e região: vazamentos, desentupimento, louças, chuveiros e aquecedores. A partir de R$ 99,99. WhatsApp (41) 99745-2053."
+          content="Encanador em Curitiba e região: vazamentos, desentupimento, louças, chuveiros e aquecedores. A partir de R$ 99,99. WhatsApp."
         />
         <meta name="keywords" content="encanador curitiba, hidráulica curitiba, conserto vazamento, desentupimento, instalação aquecedor bosch, aquecedor rinnai, louça deca, metais docol, chuveiro lorenzetti, encanador são josé dos pinhais, encanador emergência, encanador brasil" />
         <meta property="og:title" content="Encanador 24h em Curitiba e Brasil | Mestre dos Serviços" />
