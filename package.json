@@ -62,6 +62,8 @@
     "check:image-budget": "bunx tsx scripts/check-image-budget.ts",
     "photos:scrub": "node scripts/scrub-photo-metadata.mjs",
     "photos:audit": "node scripts/scrub-photo-metadata.mjs --check",
+    "photos:optimize": "node scripts/optimize-photos.mjs",
+    "check:photos": "node scripts/scrub-photo-metadata.mjs --check && node scripts/optimize-photos.mjs --check",
     "check:lh-mobile": "bunx @lhci/cli autorun --config=lighthouserc.mobile.json",
     "check:lh-desktop": "bunx @lhci/cli autorun --config=lighthouserc.desktop.json"
   },
