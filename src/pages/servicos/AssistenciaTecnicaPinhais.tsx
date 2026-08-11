@@ -4,25 +4,25 @@ import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplat
 import { locations, services } from "@/data/locations";
 
 const AssistenciaTecnicaPinhais = () => {
- return (
- <>
- <Helmet>
- <title>Assistência Técnica Pinhais | Mestre dos Serviços</title>
- <meta name="description" content="Assistência técnica em Pinhais. Conserto de eletrodomésticos, linha branca, linha marrom, ferramentas. A partir de R$ 99,99. WhatsApp" />
- <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-tecnica-pinhais" />
- </Helmet>
- <ServiceLocationPageTemplate
- service="Assistência Técnica"
- serviceSlug="assistencia-tecnica"
- city="Pinhais"
- citySlug="pinhais"
- icon={Settings}
- description="Assistência técnica em Pinhais. Conserto de eletrodomésticos, linha branca, linha marrom e ferramentas."
- services={services["assistencia-tecnica"].services}
- neighborhoods={locations.pinhais.neighborhoods}
- />
- </>
- );
+  return (
+    <>
+      <Helmet>
+        <title>Assistência Técnica Pinhais | Mestre dos Serviços</title>
+        <meta name="description" content="Assistência técnica em Pinhais. Conserto de eletrodomésticos, linha branca, linha marrom, ferramentas. A partir de R$ 99,99. WhatsApp: (41) 99745-2053" />
+        <link rel="canonical" href="https://www.mestredosservicos.com.br/assistencia-tecnica-pinhais" />
+      </Helmet>
+      <ServiceLocationPageTemplate
+        service="Assistência Técnica"
+        serviceSlug="assistencia-tecnica"
+        city="Pinhais"
+        citySlug="pinhais"
+        icon={Settings}
+        description="Assistência técnica em Pinhais. Conserto de eletrodomésticos, linha branca, linha marrom e ferramentas."
+        services={services["assistencia-tecnica"].services}
+        neighborhoods={locations.pinhais.neighborhoods}
+      />
+    </>
+  );
 };
 
 export default AssistenciaTecnicaPinhais;
