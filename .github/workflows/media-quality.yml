@@ -1,0 +1,22 @@
+name: Media Quality (alt text + budget de imagens)
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  media-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Alt text (sem alt vazio, genérico ou placeholder)
+        run: bun run check:image-alt
+      - name: Budget de imagens (peso por arquivo e total)
+        run: bun run check:image-budget
