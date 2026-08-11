@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "check:adstxt": "node scripts/check-adstxt.mjs",
-    "prebuild": "tsc -p tsconfig.app.json --noEmit && bunx vitest run src/test/routeModules.test.ts && node scripts/check-adstxt.mjs && node scripts/check-catalog-parity.mjs && bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-feeds.ts && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/normalize-sitemaps.ts && node scripts/check-ads-seo-compliance.mjs && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs && bunx tsx scripts/check-local-images.ts && bunx tsx scripts/check-meta-uniqueness.ts && bunx tsx scripts/report-faq-parity.ts && bunx tsx scripts/check-llms-txt.ts",
+    "prebuild": "tsc -p tsconfig.app.json --noEmit && bunx vitest run src/test/routeModules.test.ts && node scripts/check-adstxt.mjs && node scripts/check-catalog-parity.mjs && bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-feeds.ts && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/normalize-sitemaps.ts && node scripts/check-ads-seo-compliance.mjs && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs && bunx tsx scripts/check-local-images.ts && bunx tsx scripts/check-meta-uniqueness.ts && bunx tsx scripts/report-faq-parity.ts && bunx tsx scripts/check-llms-txt.ts && bunx tsx scripts/check-nap-consistency.ts",
     "gen:feeds": "bunx tsx scripts/gen-feeds.ts",
     "gen:sitemap-auto": "bunx tsx scripts/gen-sitemap-auto.ts",
     "build:dev": "vite build --mode development",
@@ -56,7 +56,12 @@
     "check:catalog-parity": "node scripts/check-catalog-parity.mjs",
     "check:imports": "tsc -p tsconfig.app.json --noEmit",
     "check:route-modules": "bunx vitest run src/test/routeModules.test.ts",
-    "check:llms-txt": "bunx tsx scripts/check-llms-txt.ts"
+    "check:llms-txt": "bunx tsx scripts/check-llms-txt.ts",
+    "check:nap": "bunx tsx scripts/check-nap-consistency.ts",
+    "photos:scrub": "node scripts/scrub-photo-metadata.mjs",
+    "photos:audit": "node scripts/scrub-photo-metadata.mjs --check",
+    "check:lh-mobile": "bunx @lhci/cli autorun --config=lighthouserc.mobile.json",
+    "check:lh-desktop": "bunx @lhci/cli autorun --config=lighthouserc.desktop.json"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",
