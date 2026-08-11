@@ -9,40 +9,40 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceWhatsAppCTA from "@/components/PriceWhatsAppCTA";
 
 const MontagemMoveisVargemGrande = () => {
-  const services = ["Montagem de guarda-roupas", "Montagem de camas e beliches", "Montagem de estantes", "Montagem de mesas", "Montagem de escrivaninhas", "Desmontagem para mudança", "Remontagem pós-mudança", "Móveis planejados"];
+ const services = ["Montagem de guarda-roupas", "Montagem de camas e beliches", "Montagem de estantes", "Montagem de mesas", "Montagem de escrivaninhas", "Desmontagem para mudança", "Remontagem pós-mudança", "Móveis planejados"];
 
-  return (
-    <>
-      <Helmet>
-        <title>Montagem de Móveis Vargem Grande Pinhais | Montador | Mestre dos Serviços</title>
-        <meta name="description" content="Montagem de móveis na Vargem Grande, Pinhais. Guarda-roupas, camas, estantes. WhatsApp: (41) 99745-2053" />
-        <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-vargem-grande-pinhais" />
-      </Helmet>
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main id="main-content" className="flex-1">
-          <section className="bg-hero py-16 md:py-24">
-            <div className="container">
-              <div className="max-w-3xl mx-auto text-center">
-                <div className="w-16 h-16 mx-auto mb-6 bg-secondary/20 rounded-2xl flex items-center justify-center"><Armchair className="h-8 w-8 text-secondary" /></div>
-                <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">Montagem de Móveis na Vargem Grande</h1>
-                <p className="text-secondary text-xl font-semibold mb-2">Pinhais - PR</p>
-                <p className="text-primary-foreground/80 text-lg mb-8">Montador profissional no bairro Vargem Grande.</p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
-                </div>
-              </div>
-            </div>
-          </section>
-          <nav className="bg-muted/30 py-3 border-b border-border/50"><div className="container"><ol className="flex items-center gap-2 text-sm text-muted-foreground flex-wrap"><li><Link to="/" className="hover:text-primary">Início</Link></li><span>/</span><li><Link to="/montagem-moveis" className="hover:text-primary">Montagem de Móveis</Link></li><span>/</span><li><Link to="/montagem-moveis-pinhais" className="hover:text-primary">Pinhais</Link></li><span>/</span><li className="text-foreground">Vargem Grande</li></ol></div></nav>
-          <section className="py-16 bg-background"><div className="container"><h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Serviços de Montagem</h2><div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">{services.map((service, index) => (<div key={index} className="flex items-center gap-3 bg-muted/50 rounded-xl p-4 border border-border/50"><div className="w-8 h-8 bg-secondary/20 rounded-lg flex items-center justify-center flex-shrink-0"><Check className="h-4 w-4 text-primary" /></div><span className="text-foreground">{service}</span></div>))}</div></div></section>
-          <section className="py-16 bg-secondary"><div className="container text-center"><h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">Móvel chegou na Vargem Grande?</h2><p className="text-secondary-foreground/80 mb-6">Orçamento grátis!</p><WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" /></div></section>
-        </main>
-        <PriceWhatsAppCTA />
-        <Footer /><WhatsAppFloat />
-      </div>
-    </>
-  );
+ return (
+ <>
+ <Helmet>
+ <title>Montagem de Móveis Vargem Grande Pinhais | Montador | Mestre dos Serviços</title>
+ <meta name="description" content="Montagem de móveis na Vargem Grande, Pinhais. Guarda-roupas, camas, estantes. WhatsApp" />
+ <link rel="canonical" href="https://www.mestredosservicos.com.br/montagem-moveis-vargem-grande-pinhais" />
+ </Helmet>
+ <div className="min-h-screen flex flex-col">
+ <Header />
+ <main id="main-content" className="flex-1">
+ <section className="bg-hero py-16 md:py-24">
+ <div className="container">
+ <div className="max-w-3xl mx-auto text-center">
+ <div className="w-16 h-16 mx-auto mb-6 bg-secondary/20 rounded-2xl flex items-center justify-center"><Armchair className="h-8 w-8 text-secondary" /></div>
+ <h1 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-4">Montagem de Móveis na Vargem Grande</h1>
+ <p className="text-secondary text-xl font-semibold mb-2">Pinhais - PR</p>
+ <p className="text-primary-foreground/80 text-lg mb-8">Montador profissional no bairro Vargem Grande.</p>
+ <div className="flex flex-col sm:flex-row gap-4 justify-center">
+ <WhatsAppCTAButton placement="hero" variant="hero" size="xl" noticeClassName="text-primary-foreground/70" />
+ </div>
+ </div>
+ </div>
+ </section>
+ <nav className="bg-muted/30 py-3 border-b border-border/50"><div className="container"><ol className="flex items-center gap-2 text-sm text-muted-foreground flex-wrap"><li><Link to="/" className="hover:text-primary">Início</Link></li><span>/</span><li><Link to="/montagem-moveis" className="hover:text-primary">Montagem de Móveis</Link></li><span>/</span><li><Link to="/montagem-moveis-pinhais" className="hover:text-primary">Pinhais</Link></li><span>/</span><li className="text-foreground">Vargem Grande</li></ol></div></nav>
+ <section className="py-16 bg-background"><div className="container"><h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">Serviços de Montagem</h2><div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">{services.map((service, index) => (<div key={index} className="flex items-center gap-3 bg-muted/50 rounded-xl p-4 border border-border/50"><div className="w-8 h-8 bg-secondary/20 rounded-lg flex items-center justify-center flex-shrink-0"><Check className="h-4 w-4 text-primary" /></div><span className="text-foreground">{service}</span></div>))}</div></div></section>
+ <section className="py-16 bg-secondary"><div className="container text-center"><h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-4">Móvel chegou na Vargem Grande?</h2><p className="text-secondary-foreground/80 mb-6">Orçamento grátis!</p><WhatsAppCTAButton placement="final" variant="default" size="xl" noticeClassName="text-secondary-foreground/80" /></div></section>
+ </main>
+ <PriceWhatsAppCTA />
+ <Footer /><WhatsAppFloat />
+ </div>
+ </>
+ );
 };
 
 export default MontagemMoveisVargemGrande;
