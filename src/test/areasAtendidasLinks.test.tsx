@@ -5,9 +5,11 @@ import { HelmetProvider } from "react-helmet-async";
 import AreasAtendidas from "@/pages/AreasAtendidas";
 import { bairroInternalPath, allBairroInternalPaths } from "@/data/areaLinks";
 
+const helmetContext: { helmet?: { script: { toString(): string } } } = {};
+
 const renderPage = () =>
   render(
-    <HelmetProvider>
+    <HelmetProvider context={helmetContext}>
       <MemoryRouter initialEntries={["/areas-atendidas"]}>
         <AreasAtendidas />
       </MemoryRouter>
@@ -43,13 +45,16 @@ describe("/areas-atendidas — links internos e JSON-LD", () => {
   });
 
   it("emite um único bloco JSON-LD, sem FAQPage/BreadcrumbList duplicados", () => {
-    const { container } = renderPage();
-    const inline = Array.from(container.querySelectorAll('script[type="application/ld+json"]'));
-    const head = Array.from(document.head.querySelectorAll('script[type="application/ld+json"]'));
-    const blocks = [...inline, ...head].map((s) => JSON.parse(s.textContent || "{}"));
+    renderPage();
+    const html = helmetContext.helmet?.script.toString() ?? "";
+    const blocks = [...html.matchAll(/application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
+      JSON.parse(m[1]),
+    );
+    expect(blocks).toHaveLength(1);
     const types = blocks.flatMap((b) => (b["@graph"] ?? [b]).map((n: { "@type": string }) => n["@type"]));
     expect(types.filter((t) => t === "FAQPage")).toHaveLength(1);
     expect(types.filter((t) => t === "BreadcrumbList")).toHaveLength(1);
     expect(types.filter((t) => t === "LocalBusiness")).toHaveLength(0);
+    expect(types.filter((t) => t === "ItemList")).toHaveLength(2);
   });
 });
