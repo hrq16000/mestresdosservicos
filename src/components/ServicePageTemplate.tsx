@@ -172,11 +172,13 @@ const ServicePageTemplate = ({
       "@type": "Offer",
       "priceCurrency": "BRL",
       "availability": "https://schema.org/InStock",
+      "url": schemaData.serviceUrl,
+      "price": schemaMinPrice.toFixed(2),
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "minPrice": "99.99",
+        "minPrice": schemaMinPrice.toFixed(2),
         "priceCurrency": "BRL",
-        "description": "A partir de R$ 99,99 por até 30 minutos"
+        "description": schemaMinPriceLabel
       }
     },
     "hasOfferCatalog": {
