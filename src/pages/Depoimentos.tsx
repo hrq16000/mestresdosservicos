@@ -176,7 +176,7 @@ const Depoimentos = () => {
                   {r.photo_url ? (
                     <img
                       src={r.photo_url}
-                      alt={`Foto do serviço de ${r.servico}`}
+                      alt={`Registro real do atendimento de ${r.servico} feito pela equipe Mestre dos Serviços em Curitiba`}
                       width={44}
                       height={44}
                       loading="lazy"

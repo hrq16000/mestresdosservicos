@@ -934,7 +934,7 @@ export const pillarContent: Record<string, PillarContent> = {
           "Sim. Temos planos a partir de R$ 1.480/mês com até 8 horas de atendimento presencial + remoto ilimitado, monitoramento de backup e relatório mensal. Atendemos escritórios, consultórios e comércio em Curitiba e RM.",
       },
       {
-        question: "Qual a garantia do serviço?",
+        question: "Qual a garantia do reparo de informática?",
         answer:
           "90 dias na mão de obra (CDC Art. 26). Se o problema voltar dentro desse prazo, voltamos sem cobrar. Peças seguem garantia do fabricante (Kingston/Crucial/Samsung normalmente 3–5 anos).",
       },

@@ -28,6 +28,10 @@ type Agg = {
   submits: number;
   total: number;
   conversionRate: number;
+  /** Etapa 1 → 2: popup abriu → clicou no WhatsApp */
+  rateOpenToClick: number;
+  /** Etapa 2 → 3: clicou no WhatsApp → envio da triagem ou ligação */
+  rateClickToAction: number;
 };
 
 const PERIODS = [
@@ -46,6 +50,8 @@ const emptyAgg = (key: string): Agg => ({
   submits: 0,
   total: 0,
   conversionRate: 0,
+  rateOpenToClick: 0,
+  rateClickToAction: 0,
 });
 
 const aggregate = (rows: Row[], keyOf: (r: Row) => string): Agg[] => {
@@ -66,13 +72,16 @@ const aggregate = (rows: Row[], keyOf: (r: Row) => string): Agg[] => {
     .map((a) => ({
       ...a,
       conversionRate: a.popupOpens > 0 ? (a.submits / a.popupOpens) * 100 : 0,
+      rateOpenToClick: a.popupOpens > 0 ? ((a.whatsappClicks + a.calls) / a.popupOpens) * 100 : 0,
+      rateClickToAction:
+        a.whatsappClicks + a.calls > 0 ? ((a.submits + a.calls) / (a.whatsappClicks + a.calls)) * 100 : 0,
     }))
     .sort((a, b) => b.submits - a.submits || b.total - a.total);
 };
 
 const toCsv = (rows: Agg[], label: string) =>
   [
-    `${label},aberturas_popup,cliques_whatsapp,chamadas,envios,total,taxa_conversao_%`,
+    `${label},aberturas_popup,cliques_whatsapp,chamadas,envios,total,popup_para_clique_%,clique_para_acao_%,taxa_conversao_total_%`,
     ...rows.map((r) =>
       [
         `"${r.key.replace(/"/g, '""')}"`,
@@ -81,6 +90,8 @@ const toCsv = (rows: Agg[], label: string) =>
         r.calls,
         r.submits,
         r.total,
+        r.rateOpenToClick.toFixed(1),
+        r.rateClickToAction.toFixed(1),
         r.conversionRate.toFixed(1),
       ].join(","),
     ),
@@ -107,7 +118,13 @@ const AggTable = ({ rows, label, highlight }: { rows: Agg[]; label: string; high
             <th className="py-2 px-2 text-right">WhatsApp</th>
             <th className="py-2 px-2 text-right">Chamadas</th>
             <th className="py-2 px-2 text-right">Envios</th>
-            <th className="py-2 pl-2 text-right">Conversão</th>
+            <th className="py-2 px-2 text-right" title="Popup abriu → clicou no WhatsApp/ligação">
+              Popup → clique
+            </th>
+            <th className="py-2 px-2 text-right" title="Clicou → enviou triagem ou ligou">
+              Clique → ação
+            </th>
+            <th className="py-2 pl-2 text-right">Conversão total</th>
           </tr>
         </thead>
         <tbody>
@@ -127,6 +144,8 @@ const AggTable = ({ rows, label, highlight }: { rows: Agg[]; label: string; high
               <td className="py-2 px-2 text-right tabular-nums">{r.whatsappClicks}</td>
               <td className="py-2 px-2 text-right tabular-nums">{r.calls}</td>
               <td className="py-2 px-2 text-right tabular-nums">{r.submits}</td>
+              <td className="py-2 px-2 text-right tabular-nums">{r.rateOpenToClick.toFixed(1)}%</td>
+              <td className="py-2 px-2 text-right tabular-nums">{r.rateClickToAction.toFixed(1)}%</td>
               <td className="py-2 pl-2 text-right tabular-nums">{r.conversionRate.toFixed(1)}%</td>
             </tr>
           ))}
