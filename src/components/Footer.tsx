@@ -155,6 +155,9 @@ const Footer = () => {
             <Link to="/areas-atendidas" className="underline font-semibold">
               Áreas atendidas
             </Link>
+            <Link to="/diretorio-de-localidades" className="underline font-semibold">
+              Diretório de localidades
+            </Link>
             <Link to="/ajuda-urgente" className="underline font-semibold">
               Ajuda urgente agora
             </Link>
