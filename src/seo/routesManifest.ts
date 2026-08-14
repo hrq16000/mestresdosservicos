@@ -109,6 +109,18 @@ function serviceSchema(name: string, path: string, description: string, cityName
       serviceUrl: `${SITE}${path}`,
       servicePhone: "+5541997452053",
     },
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "BRL",
+      url: `${SITE}${path}`,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: 99.99,
+        priceCurrency: "BRL",
+        description: "A partir de R$ 99,99 por até 30 minutos",
+      },
+    },
   };
 }
 
@@ -122,7 +134,21 @@ function service(name: string, path: string, description: string, cityName?: str
       ? `${name.toLowerCase()}, ${cityName.toLowerCase()}, paraná`
       : `${name.toLowerCase()}, curitiba, são josé dos pinhais, pinhais, colombo, araucária, campo largo`,
     ogType: "website",
-    schemas: [serviceSchema(name, path, description, cityName), localBusiness],
+    schemas: [
+      serviceSchema(name, path, description, cityName),
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+          ...(cityName
+            ? [{ "@type": "ListItem", position: 2, name: cityName, item: `${SITE}${path}` }]
+            : []),
+          { "@type": "ListItem", position: cityName ? 3 : 2, name, item: `${SITE}${path}` },
+        ],
+      },
+      localBusiness,
+    ],
   };
 }
 
