@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { logFrontendError } from "@/lib/errorMonitor";
+import { buildWhatsAppUrl, openWhatsApp } from "@/lib/whatsappOpen";
 
 interface Props {
   children: ReactNode;
@@ -15,6 +16,8 @@ interface Props {
 interface State {
   hasError: boolean;
   error?: Error;
+  /** true quando o navegador bloqueou o window.open — mostramos link clicável. */
+  popupBlocked?: boolean;
   /** Protocolo curto do incidente, exibido no fallback e enviado no WhatsApp. */
   protocol?: string;
 }
@@ -52,14 +55,22 @@ export class ErrorBoundary extends Component<Props, State> {
     window.location.href = "/";
   };
 
-  /** Abre o WhatsApp já com rota e protocolo do erro no texto. */
-  private handleSupport = () => {
+  /** Texto de suporte com rota e protocolo do incidente. */
+  private supportText = () => {
     const route =
       typeof window !== "undefined" ? window.location.pathname + window.location.search : "/";
     const protocol = this.state.protocol ?? "ERR-SEM-PROTOCOLO";
-    const text = `Olá! Encontrei um erro no site.%0A%0AProtocolo: ${protocol}%0APágina: ${route}%0A%0APodem me ajudar?`;
-    // quiz-allowed: fallback de erro — a app quebrou, o quiz/interceptor não está disponível
-    window.open(`https://wa.me/5541997452053?text=${text}`, "_blank", "noopener");
+    return `Olá! Encontrei um erro no site.\n\nProtocolo: ${protocol}\nPágina: ${route}\n\nPodem me ajudar?`;
+  };
+
+  /**
+   * Abre o WhatsApp pelo helper canônico (`@/lib/whatsappOpen`). O quiz não está
+   * disponível aqui — a árvore React já quebrou — por isso o helper carrega a
+   * marcação `// quiz-allowed` exigida pelo gate do interceptor.
+   */
+  private handleSupport = () => {
+    const ok = openWhatsApp(this.supportText());
+    if (!ok) this.setState({ popupBlocked: true });
   };
 
   render() {
@@ -145,6 +156,20 @@ export class ErrorBoundary extends Component<Props, State> {
               Voltar ao início
             </button>
           </div>
+          {this.state.popupBlocked && (
+            <p style={{ marginTop: 16, fontSize: 14 }}>
+              O navegador bloqueou a abertura automática.{" "}
+              <a
+                href={buildWhatsAppUrl(this.supportText())}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="error-support-whatsapp-link"
+                style={{ color: "#0b6b2f", fontWeight: 700, textDecoration: "underline" }}
+              >
+                Abrir o WhatsApp manualmente
+              </a>
+            </p>
+          )}
           {import.meta.env.DEV && this.state.error ? (
             <pre
               style={{

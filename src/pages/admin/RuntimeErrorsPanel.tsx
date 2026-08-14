@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ArrowLeft, RefreshCw, Trash2, Filter } from "lucide-react";
+import { ArrowLeft, RefreshCw, Trash2, Filter, Download } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -43,6 +43,29 @@ export default function RuntimeErrorsPanel() {
     () => Array.from(new Set(records.map((r) => r.route ?? "—"))).sort(),
     [records],
   );
+
+  /** Exporta os registros filtrados (com stack) em CSV para auditoria rápida. */
+  const exportCsv = () => {
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const header = ["data", "rota", "tipo", "tooltip", "mensagem", "stack", "componentStack", "url"];
+    const rows = filtered.map((r) => [
+      r.timestamp ?? "",
+      r.route ?? "",
+      r.type ?? "",
+      isTooltip(r) ? "sim" : "nao",
+      r.message,
+      r.stack ?? "",
+      r.componentStack ?? "",
+      r.url ?? "",
+    ]);
+    const csv = [header, ...rows].map((row) => row.map(esc).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `runtime-errors-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
 
   return (
     <>
@@ -91,6 +114,10 @@ export default function RuntimeErrorsPanel() {
               onClick={() => setOnlyTooltip((v) => !v)}
             >
               Somente {TOOLTIP_TAG}
+            </Button>
+            <Button variant="outline" size="sm" onClick={exportCsv} disabled={filtered.length === 0}>
+              <Download className="h-4 w-4 mr-2" />
+              Exportar CSV
             </Button>
             <Button variant="outline" size="sm" onClick={load}>
               <RefreshCw className="h-4 w-4 mr-2" />
