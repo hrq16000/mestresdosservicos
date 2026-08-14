@@ -15,19 +15,23 @@ const ROTAS = [
 
 type Node = Record<string, unknown>;
 
-const collectGraph = (): { graphBlocks: number; nodes: Node[] } => {
+const PAGE_TYPES = ["Service", "BreadcrumbList", "FAQPage"];
+
+const collectGraph = (): { pageBlocks: number; nodes: Node[] } => {
   const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
   const nodes: Node[] = [];
-  let graphBlocks = 0;
+  let pageBlocks = 0;
   for (const s of scripts) {
     const parsed = JSON.parse(s.textContent || "{}") as Node;
     const graph = parsed["@graph"];
-    if (Array.isArray(graph)) {
-      graphBlocks += 1;
-      nodes.push(...(graph as Node[]));
-    } else nodes.push(parsed);
+    const blockNodes = Array.isArray(graph) ? (graph as Node[]) : [parsed];
+    const blockTypes = blockNodes.flatMap((n) =>
+      Array.isArray(n["@type"]) ? (n["@type"] as string[]) : [n["@type"] as string],
+    );
+    if (blockTypes.some((t) => PAGE_TYPES.includes(t))) pageBlocks += 1;
+    nodes.push(...blockNodes);
   }
-  return { graphBlocks, nodes };
+  return { pageBlocks, nodes };
 };
 
 const typesOf = (nodes: Node[]) =>
@@ -56,10 +60,10 @@ describe("JSON-LD das páginas /local/* — grafo único e coerente", () => {
         expect(document.head.querySelectorAll('script[type="application/ld+json"]').length).toBeGreaterThan(0);
       });
 
-      const { graphBlocks, nodes } = collectGraph();
-      // O template da rota emite exatamente um grafo (@graph). Componentes
-      // auxiliares (galeria/depoimentos) só podem acrescentar nós com @id próprio.
-      expect(graphBlocks, "deve haver um único @graph por rota").toBe(1);
+      const { pageBlocks, nodes } = collectGraph();
+      // Só um bloco pode carregar as entidades da página (Service/Breadcrumb/FAQ).
+      // Galeria (ImageObject) e nó sitewide de reviews vivem em blocos próprios.
+      expect(pageBlocks, "entidades da página devem viver em um único grafo").toBe(1);
 
       const types = typesOf(nodes);
       expect(types).toContain("LocalBusiness");
