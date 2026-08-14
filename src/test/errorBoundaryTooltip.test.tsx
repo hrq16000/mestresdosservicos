@@ -41,7 +41,7 @@ describe("ErrorBoundary + tooltips", () => {
     fireEvent.click(screen.getByTestId("error-support-whatsapp"));
     const url = String(open.mock.calls[0][0]);
     expect(url).toContain("https://wa.me/");
-    expect(url).toContain("Protocolo:%20ERR-");
+    expect(url).toMatch(/Protocolo: ERR-/);
     expect(url).toContain(`Página: ${window.location.pathname}`);
   });
 
