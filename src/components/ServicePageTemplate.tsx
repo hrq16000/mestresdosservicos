@@ -68,6 +68,8 @@ interface ServicePageTemplateProps {
   notIncluded?: string[];
   /** Reference price table. */
   priceTable?: PriceRow[];
+  /** Preço mínimo (BRL) exposto no schema Offer. Se ausente, é derivado do priceTable. */
+  offerMinPrice?: number;
   /** FAQ list — rendered visually + as FAQPage schema. */
   faqs?: FaqItem[];
   /** Aggregate rating injected into Service schema. */
@@ -95,6 +97,7 @@ const ServicePageTemplate = ({
   included,
   notIncluded,
   priceTable,
+  offerMinPrice,
   faqs,
   aggregateRating,
   midSlot,
