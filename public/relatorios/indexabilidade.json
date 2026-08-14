@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-08-14T22:31:15.171Z",
-  "indexaveis": 1233,
+  "generatedAt": "2026-08-14T22:31:51.563Z",
+  "indexaveis": 1239,
   "noindex": 1,
-  "problemas": 6,
+  "problemas": 0,
   "rows": [
     {
       "path": "/",
@@ -546,45 +546,33 @@
     },
     {
       "path": "/conserto-som-audio",
-      "status": "problema",
-      "issues": [
-        "ausente dos sitemaps"
-      ]
+      "status": "indexavel",
+      "issues": []
     },
     {
       "path": "/conserto-micro-system",
-      "status": "problema",
-      "issues": [
-        "ausente dos sitemaps"
-      ]
+      "status": "indexavel",
+      "issues": []
     },
     {
       "path": "/conserto-radio",
-      "status": "problema",
-      "issues": [
-        "ausente dos sitemaps"
-      ]
+      "status": "indexavel",
+      "issues": []
     },
     {
       "path": "/conserto-caixa-de-som",
-      "status": "problema",
-      "issues": [
-        "ausente dos sitemaps"
-      ]
+      "status": "indexavel",
+      "issues": []
     },
     {
       "path": "/conserto-fonte-scooter",
-      "status": "problema",
-      "issues": [
-        "ausente dos sitemaps"
-      ]
+      "status": "indexavel",
+      "issues": []
     },
     {
       "path": "/conserto-amplificador",
-      "status": "problema",
-      "issues": [
-        "ausente dos sitemaps"
-      ]
+      "status": "indexavel",
+      "issues": []
     },
     {
       "path": "/faq-eletrica",

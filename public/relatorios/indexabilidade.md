@@ -4,9 +4,9 @@ Gerado por `scripts/audit-indexability.ts` — 1240 rotas.
 
 | Métrica | Valor |
 | --- | --- |
-| Indexáveis sem pendência | 1233 |
+| Indexáveis sem pendência | 1239 |
 | Noindex intencional (admin/transacional) | 1 |
-| Com pendência | 6 |
+| Com pendência | 0 |
 | Canonical autorreferente no domínio único | OK |
 | Páginas sem H1 detectável | 8 |
 
@@ -14,12 +14,6 @@ Gerado por `scripts/audit-indexability.ts` — 1240 rotas.
 
 | Página | Status | Pendências |
 | --- | --- | --- |
-| `/conserto-amplificador` | problema | ausente dos sitemaps |
-| `/conserto-caixa-de-som` | problema | ausente dos sitemaps |
-| `/conserto-fonte-scooter` | problema | ausente dos sitemaps |
-| `/conserto-micro-system` | problema | ausente dos sitemaps |
-| `/conserto-radio` | problema | ausente dos sitemaps |
-| `/conserto-som-audio` | problema | ausente dos sitemaps |
 | `/` | indexavel | — |
 | `/ajuda-urgente` | indexavel | — |
 | `/araucaria` | indexavel | — |
@@ -182,11 +176,13 @@ Gerado por `scripts/audit-indexability.ts` — 1240 rotas.
 | `/colombo` | indexavel | — |
 | `/como-escolher-tecnico-preco-prazo` | indexavel | — |
 | `/como-funciona` | indexavel | — |
+| `/conserto-amplificador` | indexavel | — |
 | `/conserto-ar-condicionado` | indexavel | — |
 | `/conserto-ar-condicionado-colombo` | indexavel | — |
 | `/conserto-ar-condicionado-curitiba` | indexavel | — |
 | `/conserto-ar-condicionado-pinhais` | indexavel | — |
 | `/conserto-ar-condicionado-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-caixa-de-som` | indexavel | — |
 | `/conserto-ferramentas` | indexavel | — |
 | `/conserto-ferramentas-colombo` | indexavel | — |
 | `/conserto-ferramentas-curitiba` | indexavel | — |
@@ -197,6 +193,7 @@ Gerado por `scripts/audit-indexability.ts` — 1240 rotas.
 | `/conserto-fogao-curitiba` | indexavel | — |
 | `/conserto-fogao-pinhais` | indexavel | — |
 | `/conserto-fogao-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-fonte-scooter` | indexavel | — |
 | `/conserto-geladeira` | indexavel | — |
 | `/conserto-geladeira-colombo` | indexavel | — |
 | `/conserto-geladeira-curitiba` | indexavel | — |
@@ -212,6 +209,9 @@ Gerado por `scripts/audit-indexability.ts` — 1240 rotas.
 | `/conserto-micro-ondas-curitiba` | indexavel | — |
 | `/conserto-micro-ondas-pinhais` | indexavel | — |
 | `/conserto-micro-ondas-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-micro-system` | indexavel | — |
+| `/conserto-radio` | indexavel | — |
+| `/conserto-som-audio` | indexavel | — |
 | `/conserto-tv` | indexavel | — |
 | `/conserto-tv-colombo` | indexavel | — |
 | `/conserto-tv-curitiba` | indexavel | — |
