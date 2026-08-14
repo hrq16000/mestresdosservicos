@@ -110,6 +110,23 @@ const GlobalWhatsAppQuizInterceptor = () => {
   // Contexto pré-selecionado (serviço/sintoma/cidade/bairro) do deep link.
   const [schedCtx, setSchedCtx] = useState<SchedulingContext | null>(null);
   const fallbackTimer = useRef<number | null>(null);
+  // Marca que o usuário já interagiu (fechou) — impede fallback pós-dispensa.
+  const dismissedRef = useRef(false);
+
+  const clearFallback = () => {
+    if (fallbackTimer.current) {
+      window.clearTimeout(fallbackTimer.current);
+      fallbackTimer.current = null;
+    }
+  };
+
+  const handleOpenChange = (next: boolean) => {
+    if (!next) {
+      dismissedRef.current = true;
+      clearFallback();
+    }
+    setOpen(next);
+  };
 
   /**
    * Abre a triagem já com o contexto da página de origem, registra o evento
@@ -122,21 +139,25 @@ const GlobalWhatsAppQuizInterceptor = () => {
     saveSchedulingContext(ctx);
     setSchedCtx(ctx);
     trackQuizOpen({ surface, label, ...schedulingTrackParams(ctx) });
+    dismissedRef.current = false;
     setOpen(true);
 
-    if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
+    clearFallback();
     fallbackTimer.current = window.setTimeout(() => {
+      fallbackTimer.current = null;
+      // Se o usuário fechou o popup, não reabrir nada.
+      if (dismissedRef.current) return;
       const mounted = document.querySelector('[role="dialog"]');
       if (mounted || document.hidden) return;
       const url = schedulingFallbackUrl(ctx);
       const win = window.open(url, "_blank", "noopener,noreferrer");
       if (!win) window.location.href = url;
-    }, 3000);
+    }, 8000);
   };
 
   useEffect(() => {
     return () => {
-      if (fallbackTimer.current) window.clearTimeout(fallbackTimer.current);
+      clearFallback();
     };
   }, []);
 
@@ -256,7 +277,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
   return (
     <WhatsAppQuizDialog
       open={open}
-      onOpenChange={setOpen}
+      onOpenChange={handleOpenChange}
       defaultService={schedCtx?.service}
       defaultCity={schedCtx?.city}
       defaultNeighborhood={schedCtx?.neighborhood}
