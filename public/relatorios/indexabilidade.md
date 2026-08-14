@@ -1,12 +1,12 @@
 # Auditoria de indexabilidade
 
-Gerado por `scripts/audit-indexability.ts` — 1233 rotas.
+Gerado por `scripts/audit-indexability.ts` — 1234 rotas.
 
 | Métrica | Valor |
 | --- | --- |
-| Indexáveis sem pendência | 280 |
+| Indexáveis sem pendência | 1233 |
 | Noindex intencional (admin/transacional) | 1 |
-| Com pendência | 952 |
+| Com pendência | 0 |
 | Canonical autorreferente no domínio único | OK |
 | Páginas sem H1 detectável | 8 |
 
@@ -14,307 +14,307 @@ Gerado por `scripts/audit-indexability.ts` — 1233 rotas.
 
 | Página | Status | Pendências |
 | --- | --- | --- |
-| `/ajuda-urgente` | problema | ausente dos sitemaps |
-| `/assistencia-tecnica-araucaria` | problema | órfã — sem link interno apontando |
-| `/assistencia-tecnica-campo-largo` | problema | órfã — sem link interno apontando |
-| `/assistencia-tecnica-colombo` | problema | órfã — sem link interno apontando |
-| `/assistencia-tecnica-curitiba` | problema | órfã — sem link interno apontando |
-| `/assistencia-tecnica-pinhais` | problema | órfã — sem link interno apontando |
-| `/assistencia-tecnica-piraquara` | problema | órfã — sem link interno apontando |
-| `/assistencia-tecnica-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/blog/categoria/construcao` | problema | órfã — sem link interno apontando |
-| `/blog/categoria/internet-e-redes` | problema | órfã — sem link interno apontando |
-| `/blog/categoria/montagem` | problema | órfã — sem link interno apontando |
-| `/blog/categoria/premium` | problema | órfã — sem link interno apontando |
-| `/como-escolher-tecnico-preco-prazo` | problema | ausente dos sitemaps; órfã — sem link interno apontando |
-| `/conserto-ar-condicionado-colombo` | problema | órfã — sem link interno apontando |
-| `/conserto-ar-condicionado-curitiba` | problema | órfã — sem link interno apontando |
-| `/conserto-ar-condicionado-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-ar-condicionado-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-ferramentas-colombo` | problema | órfã — sem link interno apontando |
-| `/conserto-ferramentas-curitiba` | problema | órfã — sem link interno apontando |
-| `/conserto-ferramentas-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-ferramentas-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-fogao-colombo` | problema | órfã — sem link interno apontando |
-| `/conserto-fogao-curitiba` | problema | órfã — sem link interno apontando |
-| `/conserto-fogao-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-fogao-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-geladeira-colombo` | problema | órfã — sem link interno apontando |
-| `/conserto-geladeira-curitiba` | problema | órfã — sem link interno apontando |
-| `/conserto-geladeira-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-geladeira-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-maquina-de-lavar-colombo` | problema | órfã — sem link interno apontando |
-| `/conserto-maquina-de-lavar-curitiba` | problema | órfã — sem link interno apontando |
-| `/conserto-maquina-de-lavar-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-micro-ondas-colombo` | problema | órfã — sem link interno apontando |
-| `/conserto-micro-ondas-curitiba` | problema | órfã — sem link interno apontando |
-| `/conserto-micro-ondas-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-micro-ondas-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-tv-colombo` | problema | órfã — sem link interno apontando |
-| `/conserto-tv-curitiba` | problema | órfã — sem link interno apontando |
-| `/conserto-tv-pinhais` | problema | órfã — sem link interno apontando |
-| `/conserto-tv-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/construcao` | problema | órfã — sem link interno apontando |
-| `/faq-assistencia-tecnica` | problema | órfã — sem link interno apontando |
-| `/faq-cftv` | problema | órfã — sem link interno apontando |
-| `/faq-eletrica` | problema | órfã — sem link interno apontando |
-| `/faq-hidraulica` | problema | órfã — sem link interno apontando |
-| `/faq-informatica` | problema | órfã — sem link interno apontando |
-| `/faq-marido-de-aluguel` | problema | órfã — sem link interno apontando |
-| `/faq-montagem-moveis` | problema | órfã — sem link interno apontando |
-| `/faq-pintura` | problema | órfã — sem link interno apontando |
-| `/informatica-araucaria` | problema | órfã — sem link interno apontando |
-| `/informatica-campo-largo` | problema | órfã — sem link interno apontando |
-| `/informatica-colombo` | problema | órfã — sem link interno apontando |
-| `/informatica-pinhais` | problema | órfã — sem link interno apontando |
-| `/informatica-piraquara` | problema | órfã — sem link interno apontando |
-| `/informatica-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-abranches-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-afonso-pena-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-agua-verde-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-aguas-belas-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-alto-boqueirao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-alto-da-gloria-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-alto-da-xv-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-alto-taruma-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-aristocrata-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-atuba-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-atuba-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-augusta-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-aviacao-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-bacacheri-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-bairro-alto-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-barreirinha-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-batel-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-bigorrilho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-boa-vista-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-bom-jesus-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-boqueirao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-boqueirao-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-borda-do-campo-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-braga-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-butiatuvinha-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cabral-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cachoeira-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-caiua-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cajuru-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-campina-do-siqueirao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-campo-comprido-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-campo-de-santana-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-campo-largo-da-roseira-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-capao-da-imbuia-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-capao-raso-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-caximba-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-araucaria-araucaria` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-campo-largo-campo-largo` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-civico-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-colombo-colombo` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-centro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cidade-industrial-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cidade-jardim-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-colonia-rio-grande-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-costeira-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cristal-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cristo-rei-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-cruzeiro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-del-rey-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-dom-rodrigo-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-emiliano-perneta-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-estancia-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-fanny-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-fazendinha-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-ganchinho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-guabirotuba-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-guaira-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-guarituba-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-guatupe-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-hauer-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-hugo-lange-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-independencia-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-ipe-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-amelia-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-bela-vista-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-botanico-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-claudia-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-das-americas-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-esmeralda-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-italia-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-karla-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-jardim-social-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-juveve-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-lamenha-grande-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-lamenha-pequena-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-lindoia-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-maria-antonieta-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-marumbi-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-merces-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-miringuava-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-mossungue-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-novo-mundo-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-orleans-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-ouro-fino-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-palmital-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-parolin-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-pedro-moro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-pilarzinho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-pinheirinho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-planta-aracatuba-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-planta-deodoro-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-pompeia-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-portao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-prado-velho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-quissisana-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-reboucas-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-recreio-da-serra-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-riacho-doce-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-riacho-doce-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-rio-pequeno-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-riviera-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-roseira-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-san-pietro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-santa-candida-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-santa-felicidade-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-santa-monica-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-santa-quiteria-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-santo-inacio-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-braz-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-cristovao-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-francisco-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-joao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-lourenco-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-marcos-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-miguel-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sao-pedro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sitio-cercado-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-sitio-cercado-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-taruma-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-tatuquara-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-tingui-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-uberaba-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-umbara-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-vargem-grande-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-vila-fuck-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-vila-izabel-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-vila-macedo-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/cftv-vista-alegre-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-weissopolis-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/cftv-xaxim-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/cftv-zacarias-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-abranches-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-afonso-pena-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-agua-verde-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-aguas-belas-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-alto-boqueirao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-alto-da-gloria-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-alto-da-xv-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-alto-taruma-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-aristocrata-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-atuba-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-atuba-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-augusta-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-aviacao-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-bacacheri-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-bairro-alto-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-barreirinha-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-bigorrilho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-boa-vista-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-bom-jesus-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-boqueirao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-boqueirao-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-borda-do-campo-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-braga-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-butiatuvinha-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cabral-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cachoeira-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-caiua-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cajuru-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-campina-do-siqueirao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-campo-comprido-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-campo-de-santana-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-campo-largo-da-roseira-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-capao-da-imbuia-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-capao-raso-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-caximba-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-araucaria-araucaria` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-campo-largo-campo-largo` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-civico-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-colombo-colombo` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-centro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cidade-industrial-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cidade-jardim-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-colonia-rio-grande-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-costeira-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cristal-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cristo-rei-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-cruzeiro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-del-rey-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-dom-rodrigo-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-emiliano-perneta-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-estancia-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-fanny-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-fazendinha-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-ganchinho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-guabirotuba-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-guaira-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-guarituba-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-guatupe-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-hauer-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-hugo-lange-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-independencia-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-ipe-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-amelia-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-bela-vista-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-botanico-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-claudia-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-das-americas-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-esmeralda-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-italia-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-karla-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-jardim-social-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-juveve-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-lamenha-grande-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-lamenha-pequena-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-lindoia-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-maria-antonieta-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-marumbi-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-merces-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-miringuava-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-mossungue-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-novo-mundo-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-orleans-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-ouro-fino-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-palmital-pinhais-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-parolin-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-pedro-moro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-pilarzinho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-pinheirinho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-planta-aracatuba-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-planta-deodoro-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-pompeia-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-portao-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-prado-velho-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-quissisana-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-reboucas-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-recreio-da-serra-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-riacho-doce-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-riacho-doce-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-rio-pequeno-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-riviera-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-roseira-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-san-pietro-sjp-sao-jose-dos-pinhais` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-santa-candida-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-santa-felicidade-curitiba` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-santa-monica-piraquara-piraquara` | problema | órfã — sem link interno apontando |
-| `/local/eletricista-santa-quiteria-curitiba` | problema | órfã — sem link interno apontando |
-| … | +933 rotas | ver JSON |
+| `/` | indexavel | — |
+| `/ajuda-urgente` | indexavel | — |
+| `/araucaria` | indexavel | — |
+| `/assistencia-premium` | indexavel | — |
+| `/assistencia-tecnica` | indexavel | — |
+| `/assistencia-tecnica-araucaria` | indexavel | — |
+| `/assistencia-tecnica-campo-largo` | indexavel | — |
+| `/assistencia-tecnica-colombo` | indexavel | — |
+| `/assistencia-tecnica-curitiba` | indexavel | — |
+| `/assistencia-tecnica-empresas-curitiba` | indexavel | — |
+| `/assistencia-tecnica-pinhais` | indexavel | — |
+| `/assistencia-tecnica-piraquara` | indexavel | — |
+| `/assistencia-tecnica-sao-jose-dos-pinhais` | indexavel | — |
+| `/atendimento-remoto` | indexavel | — |
+| `/backup-dados` | indexavel | — |
+| `/bairro/afonso-pena-sao-jose` | indexavel | — |
+| `/bairro/agua-verde-curitiba` | indexavel | — |
+| `/bairro/batel-curitiba` | indexavel | — |
+| `/bairro/boa-vista-curitiba` | indexavel | — |
+| `/bairro/boqueirao-curitiba` | indexavel | — |
+| `/bairro/cajuru-curitiba` | indexavel | — |
+| `/bairro/centro-araucaria` | indexavel | — |
+| `/bairro/centro-campo-largo` | indexavel | — |
+| `/bairro/centro-colombo` | indexavel | — |
+| `/bairro/centro-curitiba` | indexavel | — |
+| `/bairro/centro-pinhais` | indexavel | — |
+| `/bairro/centro-sao-jose` | indexavel | — |
+| `/bairro/portao-curitiba` | indexavel | — |
+| `/bairro/santa-felicidade-curitiba` | indexavel | — |
+| `/bairro/xaxim-curitiba` | indexavel | — |
+| `/blog` | indexavel | — |
+| `/blog/categoria/cftv` | indexavel | — |
+| `/blog/categoria/cftv/curitiba` | indexavel | — |
+| `/blog/categoria/cftv/pinhais` | indexavel | — |
+| `/blog/categoria/cftv/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/construcao` | indexavel | — |
+| `/blog/categoria/construcao/curitiba` | indexavel | — |
+| `/blog/categoria/construcao/pinhais` | indexavel | — |
+| `/blog/categoria/construcao/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/eletrica` | indexavel | — |
+| `/blog/categoria/eletrica/curitiba` | indexavel | — |
+| `/blog/categoria/eletrica/pinhais` | indexavel | — |
+| `/blog/categoria/eletrica/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/eletronicos` | indexavel | — |
+| `/blog/categoria/eletronicos/curitiba` | indexavel | — |
+| `/blog/categoria/eletronicos/pinhais` | indexavel | — |
+| `/blog/categoria/eletronicos/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/facilities/pinhais` | indexavel | — |
+| `/blog/categoria/facilities/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/hidraulica` | indexavel | — |
+| `/blog/categoria/hidraulica/curitiba` | indexavel | — |
+| `/blog/categoria/hidraulica/pinhais` | indexavel | — |
+| `/blog/categoria/hidraulica/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/internet-e-redes` | indexavel | — |
+| `/blog/categoria/internet-e-redes/curitiba` | indexavel | — |
+| `/blog/categoria/internet-e-redes/pinhais` | indexavel | — |
+| `/blog/categoria/internet-e-redes/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/marido-de-aluguel` | indexavel | — |
+| `/blog/categoria/marido-de-aluguel/curitiba` | indexavel | — |
+| `/blog/categoria/marido-de-aluguel/pinhais` | indexavel | — |
+| `/blog/categoria/marido-de-aluguel/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/montagem` | indexavel | — |
+| `/blog/categoria/montagem/curitiba` | indexavel | — |
+| `/blog/categoria/montagem/pinhais` | indexavel | — |
+| `/blog/categoria/montagem/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/pintura` | indexavel | — |
+| `/blog/categoria/pintura/curitiba` | indexavel | — |
+| `/blog/categoria/pintura/pinhais` | indexavel | — |
+| `/blog/categoria/pintura/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/premium` | indexavel | — |
+| `/blog/categoria/premium/curitiba` | indexavel | — |
+| `/blog/categoria/premium/pinhais` | indexavel | — |
+| `/blog/categoria/premium/sao-jose-dos-pinhais` | indexavel | — |
+| `/campo-largo` | indexavel | — |
+| `/cases-b2b` | indexavel | — |
+| `/cftv` | indexavel | — |
+| `/colombo` | indexavel | — |
+| `/como-escolher-tecnico-preco-prazo` | indexavel | — |
+| `/como-funciona` | indexavel | — |
+| `/conserto-ar-condicionado` | indexavel | — |
+| `/conserto-ar-condicionado-colombo` | indexavel | — |
+| `/conserto-ar-condicionado-curitiba` | indexavel | — |
+| `/conserto-ar-condicionado-pinhais` | indexavel | — |
+| `/conserto-ar-condicionado-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-ferramentas` | indexavel | — |
+| `/conserto-ferramentas-colombo` | indexavel | — |
+| `/conserto-ferramentas-curitiba` | indexavel | — |
+| `/conserto-ferramentas-pinhais` | indexavel | — |
+| `/conserto-ferramentas-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-fogao` | indexavel | — |
+| `/conserto-fogao-colombo` | indexavel | — |
+| `/conserto-fogao-curitiba` | indexavel | — |
+| `/conserto-fogao-pinhais` | indexavel | — |
+| `/conserto-fogao-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-geladeira` | indexavel | — |
+| `/conserto-geladeira-colombo` | indexavel | — |
+| `/conserto-geladeira-curitiba` | indexavel | — |
+| `/conserto-geladeira-pinhais` | indexavel | — |
+| `/conserto-geladeira-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-maquina-de-lavar` | indexavel | — |
+| `/conserto-maquina-de-lavar-colombo` | indexavel | — |
+| `/conserto-maquina-de-lavar-curitiba` | indexavel | — |
+| `/conserto-maquina-de-lavar-pinhais` | indexavel | — |
+| `/conserto-maquina-de-lavar-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-micro-ondas` | indexavel | — |
+| `/conserto-micro-ondas-colombo` | indexavel | — |
+| `/conserto-micro-ondas-curitiba` | indexavel | — |
+| `/conserto-micro-ondas-pinhais` | indexavel | — |
+| `/conserto-micro-ondas-sao-jose-dos-pinhais` | indexavel | — |
+| `/conserto-tv` | indexavel | — |
+| `/conserto-tv-colombo` | indexavel | — |
+| `/conserto-tv-curitiba` | indexavel | — |
+| `/conserto-tv-pinhais` | indexavel | — |
+| `/conserto-tv-sao-jose-dos-pinhais` | indexavel | — |
+| `/contato` | indexavel | — |
+| `/curitiba` | indexavel | — |
+| `/eletrica` | indexavel | — |
+| `/facilities` | indexavel | — |
+| `/facilities/abrir-chamado` | indexavel | — |
+| `/facilities/alto-padrao` | indexavel | — |
+| `/facilities/cases` | indexavel | — |
+| `/facilities/cases/cftv-portaria-remota-condominio-centro-sao-jose-dos-pinhais` | indexavel | — |
+| `/facilities/cases/infiltracao-laje-condominio-batel-curitiba` | indexavel | — |
+| `/facilities/cases/modernizacao-quadro-eletrico-condominio-portao-curitiba` | indexavel | — |
+| `/facilities/cases/pmoc-condominio-afonso-pena-sao-jose-dos-pinhais` | indexavel | — |
+| `/facilities/cases/reforma-cobertura-alto-padrao-ecoville-curitiba` | indexavel | — |
+| `/facilities/cases/vistoria-reparos-pre-locacao-imobiliaria-agua-verde-curitiba` | indexavel | — |
+| `/facilities/checklist-pmoc` | indexavel | — |
+| `/facilities/condominios` | indexavel | — |
+| `/facilities/garantia-15-anos` | indexavel | — |
+| `/facilities/garantia-30-anos` | indexavel | — |
+| `/facilities/imobiliarias` | indexavel | — |
+| `/facilities/manutencao-predial-curitiba` | indexavel | — |
+| `/facilities/o-que-e-facilities` | indexavel | — |
+| `/facilities/zeladoria-predial-curitiba` | indexavel | — |
+| `/faq-assistencia-tecnica` | indexavel | — |
+| `/faq-cftv` | indexavel | — |
+| `/faq-eletrica` | indexavel | — |
+| `/faq-hidraulica` | indexavel | — |
+| `/faq-informatica` | indexavel | — |
+| `/faq-marido-de-aluguel` | indexavel | — |
+| `/faq-montagem-moveis` | indexavel | — |
+| `/faq-pintura` | indexavel | — |
+| `/garantias` | indexavel | — |
+| `/guia-tecnico-informatica` | indexavel | — |
+| `/hidraulica` | indexavel | — |
+| `/informatica` | indexavel | — |
+| `/informatica-araucaria` | indexavel | — |
+| `/informatica-campo-largo` | indexavel | — |
+| `/informatica-colombo` | indexavel | — |
+| `/informatica-curitiba` | indexavel | — |
+| `/informatica-pinhais` | indexavel | — |
+| `/informatica-piraquara` | indexavel | — |
+| `/informatica-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-abranches-curitiba` | indexavel | — |
+| `/local/cftv-afonso-pena-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-agua-verde-curitiba` | indexavel | — |
+| `/local/cftv-aguas-belas-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-alto-boqueirao-curitiba` | indexavel | — |
+| `/local/cftv-alto-da-gloria-curitiba` | indexavel | — |
+| `/local/cftv-alto-da-xv-curitiba` | indexavel | — |
+| `/local/cftv-alto-taruma-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-aristocrata-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-atuba-curitiba` | indexavel | — |
+| `/local/cftv-atuba-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-augusta-curitiba` | indexavel | — |
+| `/local/cftv-aviacao-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-bacacheri-curitiba` | indexavel | — |
+| `/local/cftv-bairro-alto-curitiba` | indexavel | — |
+| `/local/cftv-barreirinha-curitiba` | indexavel | — |
+| `/local/cftv-batel-curitiba` | indexavel | — |
+| `/local/cftv-bigorrilho-curitiba` | indexavel | — |
+| `/local/cftv-boa-vista-curitiba` | indexavel | — |
+| `/local/cftv-bom-jesus-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-boqueirao-curitiba` | indexavel | — |
+| `/local/cftv-boqueirao-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-borda-do-campo-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-braga-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-butiatuvinha-curitiba` | indexavel | — |
+| `/local/cftv-cabral-curitiba` | indexavel | — |
+| `/local/cftv-cachoeira-curitiba` | indexavel | — |
+| `/local/cftv-caiua-curitiba` | indexavel | — |
+| `/local/cftv-cajuru-curitiba` | indexavel | — |
+| `/local/cftv-campina-do-siqueirao-curitiba` | indexavel | — |
+| `/local/cftv-campo-comprido-curitiba` | indexavel | — |
+| `/local/cftv-campo-de-santana-curitiba` | indexavel | — |
+| `/local/cftv-campo-largo-da-roseira-curitiba` | indexavel | — |
+| `/local/cftv-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-capao-da-imbuia-curitiba` | indexavel | — |
+| `/local/cftv-capao-raso-curitiba` | indexavel | — |
+| `/local/cftv-caximba-curitiba` | indexavel | — |
+| `/local/cftv-centro-araucaria-araucaria` | indexavel | — |
+| `/local/cftv-centro-campo-largo-campo-largo` | indexavel | — |
+| `/local/cftv-centro-civico-curitiba` | indexavel | — |
+| `/local/cftv-centro-colombo-colombo` | indexavel | — |
+| `/local/cftv-centro-curitiba` | indexavel | — |
+| `/local/cftv-centro-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-centro-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-centro-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-cidade-industrial-curitiba` | indexavel | — |
+| `/local/cftv-cidade-jardim-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-colonia-rio-grande-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-costeira-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-cristal-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-cristo-rei-curitiba` | indexavel | — |
+| `/local/cftv-cruzeiro-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-del-rey-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-dom-rodrigo-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-emiliano-perneta-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-estancia-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-fanny-curitiba` | indexavel | — |
+| `/local/cftv-fazendinha-curitiba` | indexavel | — |
+| `/local/cftv-ganchinho-curitiba` | indexavel | — |
+| `/local/cftv-guabirotuba-curitiba` | indexavel | — |
+| `/local/cftv-guaira-curitiba` | indexavel | — |
+| `/local/cftv-guarituba-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-guatupe-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-hauer-curitiba` | indexavel | — |
+| `/local/cftv-hugo-lange-curitiba` | indexavel | — |
+| `/local/cftv-independencia-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-ipe-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-jardim-amelia-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-jardim-bela-vista-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-jardim-botanico-curitiba` | indexavel | — |
+| `/local/cftv-jardim-claudia-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-jardim-das-americas-curitiba` | indexavel | — |
+| `/local/cftv-jardim-esmeralda-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-jardim-italia-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-jardim-karla-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-jardim-social-curitiba` | indexavel | — |
+| `/local/cftv-juveve-curitiba` | indexavel | — |
+| `/local/cftv-lamenha-grande-curitiba` | indexavel | — |
+| `/local/cftv-lamenha-pequena-curitiba` | indexavel | — |
+| `/local/cftv-lindoia-curitiba` | indexavel | — |
+| `/local/cftv-maria-antonieta-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-marumbi-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-merces-curitiba` | indexavel | — |
+| `/local/cftv-miringuava-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-mossungue-curitiba` | indexavel | — |
+| `/local/cftv-novo-mundo-curitiba` | indexavel | — |
+| `/local/cftv-orleans-curitiba` | indexavel | — |
+| `/local/cftv-ouro-fino-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-palmital-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-parolin-curitiba` | indexavel | — |
+| `/local/cftv-pedro-moro-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-pilarzinho-curitiba` | indexavel | — |
+| `/local/cftv-pinheirinho-curitiba` | indexavel | — |
+| `/local/cftv-planta-aracatuba-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-planta-deodoro-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-pompeia-curitiba` | indexavel | — |
+| `/local/cftv-portao-curitiba` | indexavel | — |
+| `/local/cftv-prado-velho-curitiba` | indexavel | — |
+| `/local/cftv-quissisana-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-reboucas-curitiba` | indexavel | — |
+| `/local/cftv-recreio-da-serra-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-riacho-doce-curitiba` | indexavel | — |
+| `/local/cftv-riacho-doce-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-rio-pequeno-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-riviera-curitiba` | indexavel | — |
+| `/local/cftv-roseira-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-san-pietro-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-santa-candida-curitiba` | indexavel | — |
+| `/local/cftv-santa-felicidade-curitiba` | indexavel | — |
+| `/local/cftv-santa-monica-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-santa-quiteria-curitiba` | indexavel | — |
+| `/local/cftv-santo-inacio-curitiba` | indexavel | — |
+| `/local/cftv-sao-braz-curitiba` | indexavel | — |
+| `/local/cftv-sao-cristovao-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-sao-francisco-curitiba` | indexavel | — |
+| `/local/cftv-sao-joao-curitiba` | indexavel | — |
+| `/local/cftv-sao-lourenco-curitiba` | indexavel | — |
+| `/local/cftv-sao-marcos-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-sao-miguel-curitiba` | indexavel | — |
+| `/local/cftv-sao-pedro-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-sitio-cercado-curitiba` | indexavel | — |
+| `/local/cftv-sitio-cercado-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/local/cftv-taruma-curitiba` | indexavel | — |
+| `/local/cftv-tatuquara-curitiba` | indexavel | — |
+| `/local/cftv-tingui-curitiba` | indexavel | — |
+| `/local/cftv-uberaba-curitiba` | indexavel | — |
+| `/local/cftv-umbara-curitiba` | indexavel | — |
+| `/local/cftv-vargem-grande-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-vila-fuck-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-vila-izabel-curitiba` | indexavel | — |
+| `/local/cftv-vila-macedo-piraquara-piraquara` | indexavel | — |
+| `/local/cftv-vista-alegre-curitiba` | indexavel | — |
+| `/local/cftv-weissopolis-pinhais-pinhais` | indexavel | — |
+| `/local/cftv-xaxim-curitiba` | indexavel | — |
+| `/local/cftv-zacarias-sjp-sao-jose-dos-pinhais` | indexavel | — |
+| `/mapa-do-site` | indexavel | — |
+| `/marido-de-aluguel` | indexavel | — |
+| `/modelos-whatsapp` | indexavel | — |
+| `/montagem-moveis` | indexavel | — |
+| `/montagem-moveis-agua-verde-curitiba` | indexavel | — |
+| `/montagem-moveis-araucaria` | indexavel | — |
+| `/montagem-moveis-batel-curitiba` | indexavel | — |
+| `/montagem-moveis-campo-largo` | indexavel | — |
+| `/montagem-moveis-centro-curitiba` | indexavel | — |
+| `/montagem-moveis-colombo` | indexavel | — |
+| `/montagem-moveis-curitiba` | indexavel | — |
+| … | +934 rotas | ver JSON |
 
 ## Páginas sem H1 detectável
 
