@@ -58,7 +58,7 @@ describe("gate do quiz-interceptor", () => {
   it("o helper carrega a marcação // quiz-allowed", () => {
     const src = readFileSync("src/lib/whatsappOpen.ts", "utf8");
     const lines = src.split("\n");
-    const idx = lines.findIndex((l) => /window\.open\s*\(/.test(l) && !/@returns/.test(l));
+    const idx = lines.findIndex((l) => /=\s*window\.open\s*\(/.test(l));
     expect(idx).toBeGreaterThan(-1);
     expect(`${lines[idx - 1]}${lines[idx - 2] ?? ""}`).toContain("quiz-allowed");
   });
