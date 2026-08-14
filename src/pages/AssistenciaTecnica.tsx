@@ -260,6 +260,9 @@ const AssistenciaTecnica = () => {
         services={services}
         benefits={benefits}
         relatedLinks={relatedLinks}
+        priceTable={priceTable}
+        faqs={faqs}
+        offerMinPrice={99.99}
         midSlot={<PrecisoTecnicoBanner variant="default" />}
         extraSections={extraSections}
         schemaData={{
