@@ -8,7 +8,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
 import { Button } from "@/components/ui/button";
 import { CASES_PREDIAIS } from "@/data/casesPrediais";
-import { CASE_BAIRROS, CASE_SEGMENTS, SEGMENT_LABEL } from "@/data/casesByService";
+import { CASE_BAIRROS, CASE_SEGMENTS, CASE_SERVICES, SEGMENT_LABEL } from "@/data/casesByService";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/cases-b2b`;
@@ -28,15 +28,18 @@ const SCHEMA = {
 const CasosB2B = () => {
   const [segment, setSegment] = useState<"all" | (typeof CASE_SEGMENTS)[number]>("all");
   const [bairro, setBairro] = useState<string>("all");
+  const [service, setService] = useState<string>("all");
 
   const items = useMemo(
     () =>
       CASES_PREDIAIS.filter((c) => {
         if (segment !== "all" && c.segmento !== segment) return false;
         if (bairro !== "all" && `${c.bairro} — ${c.cidade}` !== bairro) return false;
+        if (service !== "all" && !c.servicosRelacionados.some((s) => s.to === service))
+          return false;
         return true;
       }),
-    [segment, bairro],
+    [segment, bairro, service],
   );
 
   return (
@@ -139,6 +142,31 @@ const CasosB2B = () => {
                     </button>
                   ))}
                 </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    onClick={() => setService("all")}
+                    className={`px-3 py-1 rounded-full border text-xs font-semibold transition ${
+                      service === "all"
+                        ? "bg-accent text-accent-foreground border-accent"
+                        : "bg-card border-border text-foreground/70 hover:border-accent/40"
+                    }`}
+                  >
+                    Todos os serviços
+                  </button>
+                  {CASE_SERVICES.map((s) => (
+                    <button
+                      key={s.to}
+                      onClick={() => setService(s.to)}
+                      className={`px-3 py-1 rounded-full border text-xs font-semibold transition ${
+                        service === s.to
+                          ? "bg-accent text-accent-foreground border-accent"
+                          : "bg-card border-border text-foreground/70 hover:border-accent/40"
+                      }`}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -147,7 +175,7 @@ const CasosB2B = () => {
             <div className="container max-w-6xl">
               {items.length === 0 ? (
                 <p className="text-center text-foreground/65">
-                  Nenhum case com esses filtros — ajuste o segmento ou bairro acima.
+                  Nenhum case com esses filtros — ajuste o segmento, bairro ou serviço acima.
                 </p>
               ) : (
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -162,6 +190,7 @@ const CasosB2B = () => {
                       segment: segmentFunnel,
                       city: `${c.bairro}, ${c.cidade}`,
                       fromCase: c.slug,
+                      service: c.servicosRelacionados[0]?.label ?? "",
                       scroll: "1",
                     }).toString()}`;
                     return (
