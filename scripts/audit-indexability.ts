@@ -119,6 +119,17 @@ const isDynamicallyLinked = (path: string) => {
   return false;
 };
 
+/**
+ * Mapa do site em HTML (/mapa-do-site) renderiza um link para cada rota do
+ * manifesto — elimina páginas órfãs por definição. Só vale se a página existir
+ * e realmente iterar PRERENDER_ROUTES.
+ */
+const siteMapPage = resolve("src/pages/MapaDoSite.tsx");
+const HTML_SITEMAP_COVERS_ALL =
+  existsSync(siteMapPage) &&
+  /PRERENDER_ROUTES/.test(readFileSync(siteMapPage, "utf8")) &&
+  /<Link\s+to=\{r\.path\}/.test(readFileSync(siteMapPage, "utf8"));
+
 type Status = "indexavel" | "noindex-intencional" | "problema";
 type Row = { path: string; status: Status; issues: string[] };
 
@@ -135,8 +146,8 @@ for (const route of PRERENDER_ROUTES) {
   if (!route.title || route.title.length < 10) issues.push("title ausente/curto");
   if (!route.description || route.description.length < 50) issues.push("description ausente/curta");
   if (!sitemapUrls.has(path)) issues.push("ausente dos sitemaps");
-  if (!linkedPaths.has(path) && !isDynamicallyLinked(path))
-    issues.push("órfã — sem link interno apontando");
+  const linked = linkedPaths.has(path) || isDynamicallyLinked(path) || HTML_SITEMAP_COVERS_ALL;
+  if (!linked) issues.push("órfã — sem link interno apontando");
   if (!route.schemas?.length) issues.push("sem JSON-LD");
 
   rows.push({ path, status: issues.length ? "problema" : "indexavel", issues });
