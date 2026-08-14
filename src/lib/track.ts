@@ -311,6 +311,21 @@ export const trackSearch = (extra: Omit<TrackParams, "event"> = {}) =>
 export const trackPdfDownload = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "pdf_download", category: "conversion", ...extra });
 
+/**
+ * Funil de urgência (banner "atendendo agora", plantão 24h, emergência).
+ * `stage` = trigger | view | click, para medir da exibição até a conversão.
+ */
+export const trackUrgency = (
+  stage: "trigger" | "view" | "click",
+  extra: Omit<TrackParams, "event"> = {},
+) =>
+  trackClick({
+    event: "urgency_funnel",
+    category: stage === "click" ? "conversion" : "engagement",
+    label: stage,
+    ...extra,
+  });
+
 /** Upload de foto/vídeo obrigatório concluído em quiz/wizard. */
 export const trackMediaUpload = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "media_upload", category: "engagement", ...extra });
