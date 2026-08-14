@@ -33,12 +33,31 @@ const BAIRRO_ROUTES = [
   { path: "/bairro/agua-verde-curitiba", cidade: "Curitiba", bairro: "Água Verde" },
 ];
 
+/** O banner de cookies também é role=dialog e atrapalha os seletores. */
+async function fecharCookies(page: Page) {
+  const btn = page.getByRole("button", { name: /só analytics|aceitar todos|recusar/i }).first();
+  if (await btn.isVisible().catch(() => false)) await btn.click().catch(() => {});
+}
+
 async function abrirTriagem(page: Page) {
+  await fecharCookies(page);
   const cta = page.getByTestId("whatsapp-cta-button").first();
   await expect(cta).toBeVisible({ timeout: 20_000 });
   await cta.click();
-  const dialog = page.getByRole("dialog").first();
+  const dialog = page.getByRole("dialog").last();
   await expect(dialog).toBeVisible({ timeout: 20_000 });
+  return dialog;
+}
+
+/**
+ * A triagem abre numa tela de introdução ("Entendi, começar"). Este helper
+ * avança até a etapa 1 real, onde serviço/cidade/bairro já vêm pré-preenchidos.
+ */
+async function avancarParaEtapa1(page: Page) {
+  const dialog = await abrirTriagem(page);
+  const comecar = page.getByRole("button", { name: /entendi, começar/i }).first();
+  if (await comecar.isVisible().catch(() => false)) await comecar.click();
+  await expect(page.getByTestId("quiz-context-summary").first()).toBeVisible({ timeout: 15_000 });
   return dialog;
 }
 
@@ -54,10 +73,12 @@ test.describe("Matriz de CTAs de WhatsApp — mensagem pré-preenchida", () => {
       page.on("pageerror", (e) => erros.push(e.message));
       await page.goto(rota.path, { waitUntil: "domcontentloaded" });
 
-      const dialog = await abrirTriagem(page);
+      await avancarParaEtapa1(page);
       // A triagem já deve exibir o serviço do contexto da rota (chip, resumo
       // ou opção pré-selecionada) — sem exigir digitação do usuário.
-      await expect(dialog).toContainText(rota.servico, { timeout: 15_000 });
+      await expect(page.getByTestId("quiz-context-summary").first()).toContainText(rota.servico, {
+        timeout: 15_000,
+      });
 
       expect(erros, `erros de runtime em ${rota.path}: ${erros.join(" | ")}`).toHaveLength(0);
     });
@@ -66,8 +87,9 @@ test.describe("Matriz de CTAs de WhatsApp — mensagem pré-preenchida", () => {
   for (const b of BAIRRO_ROUTES) {
     test(`cidade e bairro pré-preenchidos em ${b.path}`, async ({ page }) => {
       await page.goto(b.path, { waitUntil: "domcontentloaded" });
-      const dialog = await abrirTriagem(page);
-      const texto = (await dialog.textContent()) || "";
+      await avancarParaEtapa1(page);
+      const texto =
+        (await page.getByTestId("quiz-context-summary").first().textContent()) || "";
       expect(texto).toMatch(new RegExp(b.bairro.split(" ")[0], "i"));
       expect(texto).toMatch(/curitiba/i);
     });

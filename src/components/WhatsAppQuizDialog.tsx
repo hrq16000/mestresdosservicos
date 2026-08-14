@@ -1225,7 +1225,10 @@ const WhatsAppQuizDialog = ({
             </div>
           )}
           {step === 1 && (inferredService || inferredCity || inferredNeighborhood) && (
-            <div className="mt-2 flex items-start gap-2 text-xs bg-secondary/15 border border-secondary/30 rounded-lg p-2">
+            <div
+              data-testid="quiz-context-summary"
+              className="mt-2 flex items-start gap-2 text-xs bg-secondary/15 border border-secondary/30 rounded-lg p-2"
+            >
               <CheckCircle2 className="h-3.5 w-3.5 text-secondary shrink-0 mt-0.5" />
               <span className="text-foreground/80">
                 Detectamos que você está vendo
