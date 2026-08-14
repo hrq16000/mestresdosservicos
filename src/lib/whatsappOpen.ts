@@ -2,8 +2,9 @@
  * Helper único para abrir o WhatsApp de forma PROGRAMÁTICA.
  *
  * ── Regras do gate `scripts/check-quiz-interceptor.ts` ────────────────────────
- * Todo `window.open("https://wa.me/…")`, `location.href = "wa.me|tel:"`,
- * `location.assign/replace(...)` quebra o build, porque burla o
+ * Qualquer navegação programática para wa.me / api.whatsapp.com / tel:
+ * (via window·open, location·href, location·assign ou location·replace)
+ * quebra o build, porque burla o
  * `GlobalWhatsAppQuizInterceptor` (que garante triagem + aceite dos termos).
  *
  * Só passam no gate as chamadas que caem em UMA destas condições:
