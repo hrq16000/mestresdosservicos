@@ -284,6 +284,7 @@ const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel")
 const PrecosPanel = lazy(() => import("./pages/admin/PrecosPanel"));
 const RuntimeErrorsPanel = lazy(() => import("./pages/admin/RuntimeErrorsPanel"));
 const ManifestoProvasPanel = lazy(() => import("./pages/admin/ManifestoProvasPanel"));
+const MatrizP0Panel = lazy(() => import("./pages/admin/MatrizP0Panel"));
 const GoogleBusinessPanel = lazy(() => import("./pages/admin/GoogleBusinessPanel"));
 const Precos = lazy(() => import("./pages/Precos"));
 const ComoFunciona = lazy(() => import("./pages/ComoFunciona"));
@@ -357,6 +358,12 @@ const CFTVCampoLargoPage = lazy(() => import("./pages/servicos/CFTVCampoLargo"))
 const ConsertoGeladeira = lazy(() => import("./pages/equipamentos/ConsertoGeladeira"));
 const ConsertoMaquinaLavar = lazy(() => import("./pages/equipamentos/ConsertoMaquinaLavar"));
 const ConsertoMicroondas = lazy(() => import("./pages/equipamentos/ConsertoMicroondas"));
+const ConsertoSomAudio = lazy(() => import("./pages/equipamentos/ConsertoSomAudio"));
+const ConsertoMicroSystem = lazy(() => import("./pages/equipamentos/ConsertoMicroSystem"));
+const ConsertoRadio = lazy(() => import("./pages/equipamentos/ConsertoRadio"));
+const ConsertoCaixaDeSom = lazy(() => import("./pages/equipamentos/ConsertoCaixaDeSom"));
+const ConsertoFonteScooter = lazy(() => import("./pages/equipamentos/ConsertoFonteScooter"));
+const ConsertoAmplificador = lazy(() => import("./pages/equipamentos/ConsertoAmplificador"));
 const ConsertoTV = lazy(() => import("./pages/equipamentos/ConsertoTV"));
 const ConsertoTelaTV = lazy(() => import("./pages/equipamentos/ConsertoTelaTV"));
 const ConsertoTVSmartCuritiba = lazy(() => import("./pages/servicos/ConsertoTVSmartCuritiba"));
@@ -728,6 +735,12 @@ const App = () => (
             <Route path="/conserto-geladeira" element={<ConsertoGeladeira />} />
             <Route path="/conserto-maquina-de-lavar" element={<ConsertoMaquinaLavar />} />
             <Route path="/conserto-micro-ondas" element={<ConsertoMicroondas />} />
+            <Route path="/conserto-som-audio" element={<ConsertoSomAudio />} />
+            <Route path="/conserto-micro-system" element={<ConsertoMicroSystem />} />
+            <Route path="/conserto-radio" element={<ConsertoRadio />} />
+            <Route path="/conserto-caixa-de-som" element={<ConsertoCaixaDeSom />} />
+            <Route path="/conserto-fonte-scooter" element={<ConsertoFonteScooter />} />
+            <Route path="/conserto-amplificador" element={<ConsertoAmplificador />} />
             <Route path="/conserto-tv" element={<ConsertoTV />} />
             <Route path="/conserto-tela-tv" element={<ConsertoTelaTV />} />
             <Route path="/conserto-display-tv" element={<ConsertoTelaTV />} />
@@ -846,6 +859,7 @@ const App = () => (
             <Route path="/admin/precos" element={<PrecosPanel />} />
             <Route path="/admin/runtime-errors" element={<RuntimeErrorsPanel />} />
             <Route path="/admin/manifesto-provas" element={<ManifestoProvasPanel />} />
+            <Route path="/admin/matriz-p0" element={<MatrizP0Panel />} />
             <Route path="/admin/google-business" element={<GoogleBusinessPanel />} />
             <Route path="/precos" element={<Precos />} />
             <Route path="/como-funciona" element={<ComoFunciona />} />

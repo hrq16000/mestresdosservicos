@@ -269,6 +269,9 @@ const AdminPanel = () => {
                   <a href="/admin/seo"><Search className="h-4 w-4" /> SEO</a>
                 </Button>
                 <Button asChild variant="outline" size="sm" className="gap-2">
+                  <a href="/admin/matriz-p0"><FileText className="h-4 w-4" /> Matriz Mestre — P0</a>
+                </Button>
+                <Button asChild variant="outline" size="sm" className="gap-2">
                   <a href="/admin/parceiros"><FileText className="h-4 w-4" /> Parceiros</a>
                 </Button>
                 <Button asChild variant="outline" size="sm" className="gap-2">
