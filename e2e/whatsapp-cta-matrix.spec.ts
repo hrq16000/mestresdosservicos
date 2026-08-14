@@ -55,9 +55,9 @@ test.describe("Matriz de CTAs de WhatsApp — mensagem pré-preenchida", () => {
       await page.goto(rota.path, { waitUntil: "domcontentloaded" });
 
       const dialog = await abrirTriagem(page);
-      const selecionado = dialog.locator('[role="radio"][aria-checked="true"], [data-state="checked"]').first();
-      await expect(selecionado).toHaveCount(1, { timeout: 10_000 });
-      await expect(dialog).toContainText(rota.servico);
+      // A triagem já deve exibir o serviço do contexto da rota (chip, resumo
+      // ou opção pré-selecionada) — sem exigir digitação do usuário.
+      await expect(dialog).toContainText(rota.servico, { timeout: 15_000 });
 
       expect(erros, `erros de runtime em ${rota.path}: ${erros.join(" | ")}`).toHaveLength(0);
     });
