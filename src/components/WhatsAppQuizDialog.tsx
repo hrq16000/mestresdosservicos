@@ -1600,6 +1600,7 @@ const WhatsAppQuizDialog = ({
                       className="text-[10px] text-muted-foreground hover:text-foreground underline"
                       onClick={() => {
                         setLocationSource("manual");
+                        manualLocationRef.current = true;
                         setCity("");
                         setCustomCity("");
                         setNeighborhood("");
@@ -1616,6 +1617,8 @@ const WhatsAppQuizDialog = ({
                   value={city === "Outra" ? customCity : city}
                   onChange={(e) => {
                     setLocationSource("manual");
+                    manualLocationRef.current = true;
+                    setGeoFallback(false);
                     setAddressConfirmed(false);
                     const v = e.target.value;
                     if (CITIES.includes(v) && v !== "Outra") {
@@ -1655,6 +1658,8 @@ const WhatsAppQuizDialog = ({
                   value={neighborhood}
                   onChange={(e) => {
                     setNeighborhood(e.target.value);
+                    manualLocationRef.current = true;
+                    setGeoFallback(false);
                     setAddressConfirmed(false);
                   }}
                   placeholder={BAIRRO_HINT_BY_SERVICE[service] || "Ex: Batel, Centro…"}
