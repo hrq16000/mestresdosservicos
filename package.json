@@ -57,6 +57,7 @@
     "check:imports": "tsc -p tsconfig.app.json --noEmit",
     "check:route-modules": "bunx vitest run src/test/routeModules.test.ts",
     "check:llms-txt": "bunx tsx scripts/check-llms-txt.ts",
+    "check:phone-visibility": "bunx tsx scripts/check-phone-visibility.ts",
     "check:nap": "bunx tsx scripts/check-nap-consistency.ts",
     "check:image-alt": "bunx tsx scripts/check-image-alt.ts",
     "check:image-budget": "bunx tsx scripts/check-image-budget.ts",

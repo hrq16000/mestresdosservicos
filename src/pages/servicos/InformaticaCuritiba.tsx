@@ -53,7 +53,7 @@ const InformaticaCuritiba = () => {
         extraFaqs={FAQS_CURITIBA}
         extraContent={
           <>
-            <ServiceAreaMapCuritiba className="bg-muted/30" />
+            <ServiceAreaMapCuritiba className="bg-muted/30" service="Assistência Técnica em Informática" />
             <InformaticaClusterLinks
             currentPath="/informatica-curitiba"
             title="Serviços de informática relacionados em Curitiba"
