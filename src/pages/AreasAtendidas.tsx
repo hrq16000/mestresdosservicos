@@ -10,6 +10,7 @@ import InternalLinkHub from "@/components/InternalLinkHub";
 import ServiceAreaMapCuritiba from "@/components/ServiceAreaMapCuritiba";
 import BairroQuizChips from "@/components/BairroQuizChips";
 import { locations } from "@/data/locations";
+import { bairroInternalPath } from "@/data/areaLinks";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/areas-atendidas";
 
@@ -116,6 +117,23 @@ const schema = {
         name: c.name,
         item: `https://www.mestredosservicos.com.br/${c.slug}`,
       })),
+    },
+    // ItemList exclusiva dos bairros COM página indexável. Não replica o
+    // LocalBusiness/Service das páginas de bairro — cada rota emite o seu.
+    {
+      "@type": "ItemList",
+      "@id": `${CANONICAL}#bairros`,
+      name: "Bairros com página de atendimento",
+      itemListElement: cidades
+        .flatMap((c) =>
+          c.neighborhoods
+            .map((b) => {
+              const p = bairroInternalPath(c.slug, b);
+              return p ? { name: `${b}, ${c.name}`, item: `https://www.mestredosservicos.com.br${p}` } : null;
+            })
+            .filter(Boolean) as { name: string; item: string }[],
+        )
+        .map((entry, i) => ({ "@type": "ListItem", position: i + 1, ...entry })),
     },
     {
       "@type": "FAQPage",

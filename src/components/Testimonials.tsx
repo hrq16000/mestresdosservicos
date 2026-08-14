@@ -214,7 +214,9 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
   const reviewSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": "https://www.mestredosservicos.com.br/#business",
+    // Mesmo @id do LocalBusiness sitewide declarado em index.html: o Google
+    // funde os nós em uma única entidade em vez de contar duas empresas.
+    "@id": "https://www.mestredosservicos.com.br/#localbusiness",
     name: "Mestre dos Serviços",
     url: "https://www.mestredosservicos.com.br/",
     aggregateRating: {

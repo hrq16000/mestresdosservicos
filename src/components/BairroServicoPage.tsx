@@ -107,12 +107,9 @@ const serviceSchema = (data: BairroServicoEntry) => ({
   name: `${data.servicoLabel} no ${data.bairro}, ${data.cidade}`,
   serviceType: data.servicoLabel,
   url: `${SITE}${data.path}`,
-  provider: {
-    "@type": "LocalBusiness",
-    "@id": `${SITE}${data.path}#business`,
-    name: "Mestre dos Serviços",
-    telephone: NAP.telephone,
-  },
+  // Referência pura por @id: o nó LocalBusiness completo é declarado uma única
+  // vez no grafo desta rota — evita duplicar a entidade de negócio.
+  provider: { "@id": `${SITE}${data.path}#business` },
   areaServed: [
     { "@type": "Place", name: `${data.bairro}, ${data.cidade}` },
     { "@type": "City", name: data.cidade },
@@ -247,10 +244,15 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description.slice(0, 160)} />
         <meta property="og:url" content={url} />
-        <script type="application/ld+json">{JSON.stringify(localBusinessSchema(data))}</script>
-        <script type="application/ld+json">{JSON.stringify(serviceSchema(data))}</script>
-        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
-        <script type="application/ld+json">{JSON.stringify(breadcrumb)}</script>
+        {/* Um único bloco JSON-LD por rota (grafo), sem repetir entidades. */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [localBusinessSchema(data), serviceSchema(data), faqSchema, breadcrumb].map(
+              ({ "@context": _ctx, ...node }) => node,
+            ),
+          })}
+        </script>
       </Helmet>
       <Header />
       <main id="main-content">

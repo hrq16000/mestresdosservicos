@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-08-14T17:09:40.313Z",
-  "indexaveis": 1233,
+  "generatedAt": "2026-08-14T22:31:51.563Z",
+  "indexaveis": 1239,
   "noindex": 1,
   "problemas": 0,
   "rows": [
@@ -541,6 +541,36 @@
     },
     {
       "path": "/conserto-ferramentas-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-som-audio",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-micro-system",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-radio",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-caixa-de-som",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-fonte-scooter",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-amplificador",
       "status": "indexavel",
       "issues": []
     },
