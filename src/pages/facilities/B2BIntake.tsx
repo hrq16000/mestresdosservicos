@@ -135,6 +135,11 @@ const B2BIntake = () => {
   const initialSegment = (params.get("segment") as B2BSegment) || "condominio";
   const initialCity = params.get("city") || "";
   const initialOrg = params.get("org") || "";
+  const initialService = params.get("service") || "";
+  const initialCaseSlug = params.get("fromCase") || "";
+  const initialMessage = initialService
+    ? `Olá! Vi o case ${initialCaseSlug || "publicado"} e preciso de um escopo parecido de ${initialService}${initialCity ? ` em ${initialCity}` : ""}. Podem avaliar?`
+    : "";
 
   const [segmento, setSegmento] = useState<B2BSegment>(
     (["condominio", "imobiliaria", "empresa", "alto_padrao", "garantia", "lead_magnet_pmoc"] as B2BSegment[]).includes(initialSegment)
@@ -539,6 +544,7 @@ const B2BIntake = () => {
                   rows={5}
                   maxLength={2000}
                   placeholder="Ex: Condomínio residencial com 14 splits, vazamento na garagem, troca de 2 quadros elétricos e plantão 24h aos finais de semana."
+                  defaultValue={initialMessage}
                   className="mt-2"
                   aria-invalid={!!errors.mensagem}
                 />
