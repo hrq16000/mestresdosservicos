@@ -1259,7 +1259,7 @@ const WhatsAppQuizDialog = ({
             >
               <CheckCircle2 className="h-3.5 w-3.5 text-secondary shrink-0 mt-0.5" />
               <span className="text-foreground/80">
-                Detectamos que você está vendo
+                {inferredService ? "Detectamos que você está vendo" : "Atendimento"}
                 {inferredService ? <> <strong>{inferredService}</strong></> : null}
                 {inferredNeighborhood ? <> em <strong>{inferredNeighborhood}</strong></> : inferredCity ? <> em <strong>{inferredCity}</strong></> : null}
                 {inferredNeighborhood && inferredCity ? <>, <strong>{inferredCity}</strong></> : null}
