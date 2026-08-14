@@ -49,7 +49,7 @@ export default function RuntimeErrorsPanel() {
     const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const header = ["data", "rota", "tipo", "tooltip", "mensagem", "stack", "componentStack", "url"];
     const rows = filtered.map((r) => [
-      r.at ?? "",
+      r.timestamp ?? "",
       r.route ?? "",
       r.type ?? "",
       isTooltip(r) ? "sim" : "nao",
