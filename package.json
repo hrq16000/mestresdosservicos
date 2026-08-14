@@ -8,7 +8,7 @@
     "build": "vite build",
     "report:schemas-bairros": "bunx tsx scripts/report-schemas-bairros-facilities.ts",
     "check:adstxt": "node scripts/check-adstxt.mjs",
-    "prebuild": "tsc -p tsconfig.app.json --noEmit && bunx vitest run src/test/routeModules.test.ts && node scripts/check-adstxt.mjs && node scripts/check-catalog-parity.mjs && bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-feeds.ts && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/normalize-sitemaps.ts && node scripts/check-ads-seo-compliance.mjs && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs && bunx tsx scripts/check-local-images.ts && bunx tsx scripts/check-meta-uniqueness.ts && bunx tsx scripts/report-faq-parity.ts && bunx tsx scripts/check-llms-txt.ts && bunx tsx scripts/check-nap-consistency.ts && bunx tsx scripts/check-image-alt.ts && bunx tsx scripts/check-image-budget.ts && bunx vitest run src/test/faqUniqueness.test.ts src/test/errorBoundaryTooltip.test.tsx src/test/errorBoundaryWhatsApp.test.tsx src/test/ctaWhatsAppCopy.test.tsx src/test/buildDedupe.test.ts && bunx tsx scripts/check-real-media.ts && bunx tsx scripts/check-areas-links.ts && bunx tsx scripts/audit-indexability.ts",
+    "prebuild": "tsc -p tsconfig.app.json --noEmit && bunx vitest run src/test/routeModules.test.ts && node scripts/check-adstxt.mjs && node scripts/check-catalog-parity.mjs && bun scripts/check-quiz-interceptor.ts && node scripts/check-content-consistency.mjs && bunx tsx scripts/gen-feeds.ts && bunx tsx scripts/gen-sitemap-auto.ts && bunx tsx scripts/normalize-sitemaps.ts && node scripts/check-ads-seo-compliance.mjs && bunx tsx scripts/validate-schemas.ts && bunx vitest run src/test/locationSchemas.test.ts && node scripts/check-indexnow.mjs && bunx tsx scripts/check-local-images.ts && bunx tsx scripts/check-meta-uniqueness.ts && bunx tsx scripts/report-faq-parity.ts && bunx tsx scripts/check-llms-txt.ts && bunx tsx scripts/check-nap-consistency.ts && bunx tsx scripts/check-image-alt.ts && bunx tsx scripts/check-image-budget.ts && bunx vitest run src/test/faqUniqueness.test.ts src/test/errorBoundaryTooltip.test.tsx src/test/errorBoundaryWhatsApp.test.tsx src/test/ctaWhatsAppCopy.test.tsx src/test/buildDedupe.test.ts src/test/localGraphIntegrity.test.tsx && bunx tsx scripts/check-real-media.ts && bunx tsx scripts/check-areas-links.ts && bunx tsx scripts/audit-indexability.ts",
     "gen:feeds": "bunx tsx scripts/gen-feeds.ts",
     "gen:sitemap-auto": "bunx tsx scripts/gen-sitemap-auto.ts",
     "build:dev": "vite build --mode development",
@@ -74,6 +74,7 @@
     "audit:route-schemas": "tsx scripts/audit-route-schemas.ts",
     "check:faq-unique": "bunx vitest run src/test/faqUniqueness.test.ts",
     "check:react-dedupe": "bunx vitest run src/test/buildDedupe.test.ts",
+    "check:local-graph": "bunx vitest run src/test/localGraphIntegrity.test.tsx",
     "check:error-boundary": "bunx vitest run src/test/errorBoundaryTooltip.test.tsx"
   },
   "dependencies": {

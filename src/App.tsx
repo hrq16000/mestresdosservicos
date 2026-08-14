@@ -222,6 +222,7 @@ const SitemapStatusPanel = lazy(() => import("./pages/admin/SitemapStatusPanel")
 const ConversoesPanel = lazy(() => import("./pages/admin/ConversoesPanel"));
 const AnalyticsConversaoPanel = lazy(() => import("./pages/admin/AnalyticsConversaoPanel"));
 const MapaDoSite = lazy(() => import("./pages/MapaDoSite"));
+const DiretorioLocalidades = lazy(() => import("./pages/DiretorioLocalidades"));
 const QuizVsModalPanel = lazy(() => import("./pages/admin/QuizVsModalPanel"));
 const ParceirosPanel = lazy(() => import("./pages/admin/ParceirosPanel"));
 const SolicitacoesPanel = lazy(() => import("./pages/admin/SolicitacoesPanel"));
@@ -613,6 +614,7 @@ const App = () => (
             <Route path="/admin/conversoes" element={<ConversoesPanel />} />
             <Route path="/admin/analytics-conversao" element={<AnalyticsConversaoPanel />} />
             <Route path="/mapa-do-site" element={<MapaDoSite />} />
+            <Route path="/diretorio-de-localidades" element={<DiretorioLocalidades />} />
             <Route path="/admin/quiz-vs-modal" element={<QuizVsModalPanel />} />
             <Route path="/admin/parceiros" element={<ParceirosPanel />} />
             <Route path="/admin/solicitacoes" element={<SolicitacoesPanel />} />

@@ -1,11 +1,16 @@
 {
-  "generatedAt": "2026-08-14T22:31:51.563Z",
-  "indexaveis": 1239,
+  "generatedAt": "2026-08-14T23:19:14.041Z",
+  "indexaveis": 1240,
   "noindex": 1,
   "problemas": 0,
   "rows": [
     {
       "path": "/",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/diretorio-de-localidades",
       "status": "indexavel",
       "issues": []
     },

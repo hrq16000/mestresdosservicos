@@ -213,6 +213,11 @@
     <priority>0.6</priority>
   </url>
 <url>
+    <loc>https://www.mestredosservicos.com.br/diretorio-de-localidades</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+<url>
     <loc>https://www.mestredosservicos.com.br/eletrica</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
