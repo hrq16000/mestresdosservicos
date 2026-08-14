@@ -11,7 +11,11 @@ const PATTERNS = [
 ];
 
 /** Linhas que carregam o número em contexto técnico permitido. */
-const ALLOW_LINE = /(wa\.me|api\.whatsapp\.com|tel:|telephone|whatsapp\.com\/send|"phone"|PHONE\s*=)/i;
+const ALLOW_LINE =
+  /(wa\.me|api\.whatsapp\.com|tel:|whatsapp\.com\/send|["']?telephone["']?\s*:|telefone\s*:|whatsapp\s*:)/i;
+
+/** Constantes/regex técnicas (`const WPP = "55..."`), nunca renderizadas como texto. */
+const ALLOW_CONST = /(?:const|let|var|export const)\s+[A-Za-z_$][\w$]*\s*(?::[^=]+)?=\s*["'`/]/;
 
 const FILES = [
   ...globSync("src/**/*.{ts,tsx}", { exclude: (p) => /\.test\./.test(p) }),
@@ -31,7 +35,7 @@ for (const file of FILES) {
   }
   content.split("\n").forEach((line, i) => {
     if (!PATTERNS.some((re) => re.test(line))) return;
-    if (ALLOW_LINE.test(line)) return;
+    if (ALLOW_LINE.test(line) || ALLOW_CONST.test(line)) return;
     violations.push(`${file}:${i + 1} → ${line.trim().slice(0, 140)}`);
   });
 }
