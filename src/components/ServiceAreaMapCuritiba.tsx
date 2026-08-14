@@ -66,6 +66,7 @@ const ServiceAreaMapCuritiba = ({
     for (const r of RINGS) {
       const hit = r.bairros.find((b) => {
         const n = normalizeBairro(b);
+        if (!n || n.length < 3) return b.toLowerCase() === query.trim().toLowerCase();
         return n === q || n.includes(q) || q.includes(n);
       });
       if (hit) return { ring: r, bairro: hit };
