@@ -282,6 +282,7 @@ const ComoAvaliar = lazy(() => import("./pages/ComoAvaliar"));
 const ExcluirMeusDados = lazy(() => import("./pages/ExcluirMeusDados"));
 const OrdensServicoPanel = lazy(() => import("./pages/admin/OrdensServicoPanel"));
 const PrecosPanel = lazy(() => import("./pages/admin/PrecosPanel"));
+const RuntimeErrorsPanel = lazy(() => import("./pages/admin/RuntimeErrorsPanel"));
 const ManifestoProvasPanel = lazy(() => import("./pages/admin/ManifestoProvasPanel"));
 const GoogleBusinessPanel = lazy(() => import("./pages/admin/GoogleBusinessPanel"));
 const Precos = lazy(() => import("./pages/Precos"));
@@ -843,6 +844,7 @@ const App = () => (
             <Route path="/exclusao-de-dados" element={<Navigate to="/excluir-meus-dados" replace />} />
             <Route path="/admin/ordens-servico" element={<OrdensServicoPanel />} />
             <Route path="/admin/precos" element={<PrecosPanel />} />
+            <Route path="/admin/runtime-errors" element={<RuntimeErrorsPanel />} />
             <Route path="/admin/manifesto-provas" element={<ManifestoProvasPanel />} />
             <Route path="/admin/google-business" element={<GoogleBusinessPanel />} />
             <Route path="/precos" element={<Precos />} />

@@ -4,48 +4,104 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import PriceDisclaimer from "@/components/PriceDisclaimer";
+import type { PriceRow } from "@/data/servicoEnrichment";
 import {
-  montagemMoveisEnrichment,
-  assistenciaTecnicaEnrichment,
-  eletricistaEnrichment,
-  type PriceRow,
-} from "@/data/servicoEnrichment";
+  SERVICE_PRICE_CATALOG,
+  PRICE_CATEGORY_LABEL,
+  PRICE_CATEGORIES,
+  startingAt,
+  type PriceCategory,
+} from "@/config/servicePriceCatalog";
 
 interface TableGroup {
   title: string;
   slug: string;
+  href: string;
   intro: string;
   rows: PriceRow[];
   ctaService: string;
   detalhes?: string;
 }
 
-const groups: TableGroup[] = [
-  {
-    title: "Montagem de móveis",
-    slug: "montagem-moveis",
-    intro:
-      "Preços por peça (mão de obra). Móveis planejados são cobrados por m². Envie foto do manual ou da caixa pelo WhatsApp para orçamento fechado.",
-    rows: montagemMoveisEnrichment("Curitiba").priceTable,
+const GROUP_META: Record<
+  PriceCategory,
+  { href: string; ctaService: string; intro: string }
+> = {
+  "montagem-moveis": {
+    href: "/montagem-moveis",
     ctaService: "Montagem de móveis",
-  },
-  {
-    title: "Assistência técnica (TV Smart, eletrodomésticos, ar-condicionado)",
-    slug: "assistencia-tecnica",
     intro:
-      "Reparo em domicílio para TVs acima de 42\" e eletrodomésticos maiores. Coleta em bancada para eletrônicos portáteis. Peças cobradas à parte.",
-    rows: assistenciaTecnicaEnrichment("Curitiba").priceTable,
-    ctaService: "Assistência técnica",
+      "Valores iniciais por peça (mão de obra). Móveis planejados são cobrados por m². Envie foto do manual ou da caixa pelo WhatsApp para fechar o orçamento.",
   },
-  {
-    title: "Eletricista (residencial e comercial)",
-    slug: "eletrica",
-    intro:
-      "Eletricistas com NR-10. Preços por serviço/ponto — material (cabo, disjuntor, tomada) cobrado à parte com nota fiscal.",
-    rows: eletricistaEnrichment("Curitiba").priceTable,
+  eletrica: {
+    href: "/eletrica",
     ctaService: "Eletricista",
+    intro:
+      "Eletricistas com NR-10. Valor inicial por serviço/ponto — material (cabo, disjuntor, tomada) cobrado à parte com nota fiscal. Serviços rápidos em até 30 minutos; emergências com janela de 2h e plantão 24h.",
   },
-];
+  hidraulica: {
+    href: "/hidraulica",
+    ctaService: "Encanador / hidráulica",
+    intro:
+      "Desentupimentos, vazamentos e trocas de louças e metais. Valor inicial de mão de obra; peças à parte. Emergência com vazamento ativo tem janela de 2h.",
+  },
+  "assistencia-tecnica": {
+    href: "/assistencia-tecnica",
+    ctaService: "Assistência técnica",
+    intro:
+      'Reparo em domicílio para TVs acima de 42" e eletrodomésticos maiores. Coleta em bancada para eletrônicos portáteis. Peças cobradas à parte.',
+  },
+  pintura: {
+    href: "/pintura",
+    ctaService: "Pintura",
+    intro:
+      "Valor inicial de R$ 19,99/m² em pintura interna (duas demãos, mão de obra). Medição confirmada no local; tinta e material à parte. Retoques rápidos a partir de R$ 99,99 por até 30 minutos.",
+  },
+  "interfone-cftv": {
+    href: "/interfones",
+    ctaService: "Interfone e CFTV",
+    intro:
+      "Instalação e reparo de interfones, vídeo porteiros, fechaduras eletrônicas e câmeras. Valor inicial por ponto; equipamento e cabos à parte.",
+  },
+  "redes-cabeamento": {
+    href: "/rede-wifi",
+    ctaService: "Redes e Wi-Fi",
+    intro:
+      "Passagem de cabos, pontos de rede, roteadores, mesh e organização de rack. Valor inicial por ponto ou metro em infraestrutura existente.",
+  },
+  "ar-condicionado": {
+    href: "/ar-condicionado",
+    ctaService: "Ar-condicionado",
+    intro:
+      "Limpeza, higienização, instalação, recarga de gás e PMOC. Valor inicial por equipamento; tubulação adicional e suportes à parte.",
+  },
+  informatica: {
+    href: "/informatica",
+    ctaService: "Informática",
+    intro:
+      "Formatação, limpeza, upgrades e reparo de placas em bancada. Valor inicial de mão de obra, com laudo antes de qualquer aprovação de peça.",
+  },
+  "marido-de-aluguel": {
+    href: "/marido-de-aluguel",
+    ctaService: "Marido de aluguel",
+    intro:
+      "Pequenos reparos e serviços gerais. Acionamento mínimo de R$ 99,99 por até 30 minutos, com hora técnica adicional quando o serviço se estende.",
+  },
+};
+
+const groups: TableGroup[] = PRICE_CATEGORIES.filter((c) =>
+  SERVICE_PRICE_CATALOG.some((i) => i.category === c),
+).map((category) => ({
+  title: PRICE_CATEGORY_LABEL[category],
+  slug: category,
+  href: GROUP_META[category].href,
+  intro: GROUP_META[category].intro,
+  ctaService: GROUP_META[category].ctaService,
+  rows: SERVICE_PRICE_CATALOG.filter((i) => i.category === category).map(
+    ({ item, price, note }) => ({ item, price, note }),
+  ),
+}));
 
 const TabelaPrecos = () => {
   const url = "https://www.mestredosservicos.com.br/tabela-de-precos";
@@ -158,7 +214,7 @@ const TabelaPrecos = () => {
                   <thead className="bg-muted/50 text-xs md:text-sm uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="px-4 py-3">Item / serviço</th>
-                      <th className="px-4 py-3">A partir de</th>
+                      <th className="px-4 py-3">Valor inicial</th>
                       <th className="px-4 py-3 hidden md:table-cell">Observação</th>
                     </tr>
                   </thead>
@@ -166,7 +222,7 @@ const TabelaPrecos = () => {
                     {g.rows.map((row, i) => (
                       <tr key={i} className="border-t border-border/50">
                         <td className="px-4 py-3 font-medium text-foreground">{row.item}</td>
-                        <td className="px-4 py-3 text-primary font-semibold">{row.price}</td>
+                        <td className="px-4 py-3 text-primary font-semibold">{startingAt(row.price)}</td>
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">
                           {row.note ?? "—"}
                         </td>
@@ -175,6 +231,7 @@ const TabelaPrecos = () => {
                   </tbody>
                 </table>
               </div>
+              <PriceDisclaimer className="mt-4" />
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <WhatsAppCTAButton
                   defaultService={g.ctaService}
@@ -184,7 +241,7 @@ const TabelaPrecos = () => {
                   size="lg"
                 />
                 <Link
-                  to={`/${g.slug}`}
+                  to={g.href}
                   className="text-sm text-primary underline underline-offset-4 hover:text-primary/80"
                 >
                   Ver página completa de {g.title.toLowerCase()}

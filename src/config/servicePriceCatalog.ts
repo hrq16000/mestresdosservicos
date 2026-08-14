@@ -19,14 +19,47 @@ export interface CatalogPriceItem {
   note?: string;
 }
 
-export type PriceCategory = "montagem-moveis" | "eletrica" | "hidraulica" | "assistencia-tecnica";
+export type PriceCategory =
+  | "montagem-moveis"
+  | "eletrica"
+  | "hidraulica"
+  | "assistencia-tecnica"
+  | "pintura"
+  | "interfone-cftv"
+  | "redes-cabeamento"
+  | "ar-condicionado"
+  | "informatica"
+  | "marido-de-aluguel";
 
 export const PRICE_CATEGORY_LABEL: Record<PriceCategory, string> = {
   "montagem-moveis": "Montagem de Móveis",
   "eletrica": "Eletricista",
   "hidraulica": "Hidráulica / Encanador",
   "assistencia-tecnica": "Assistência Técnica",
+  "pintura": "Pintura",
+  "interfone-cftv": "Interfone / CFTV",
+  "redes-cabeamento": "Redes, Wi-Fi e Passagem de Cabos",
+  "ar-condicionado": "Ar-condicionado",
+  "informatica": "Informática",
+  "marido-de-aluguel": "Marido de Aluguel",
 };
+
+/**
+ * Todos os valores do catálogo são VALORES INICIAIS ("a partir de").
+ * O valor final varia conforme complexidade do serviço, deslocamento
+ * e materiais — texto padronizado em `PRICE_DISCLAIMER`.
+ */
+export const PRICE_DISCLAIMER =
+  "Valor inicial. O valor final varia conforme a complexidade do serviço, o deslocamento e os materiais utilizados — confirmado por escrito no WhatsApp antes de iniciar.";
+
+/** Versão curta para cards, CTAs e microcopy. */
+export const PRICE_DISCLAIMER_SHORT =
+  "Valor inicial — varia conforme complexidade, deslocamento e materiais.";
+
+/** Prefixa um preço com o rótulo de valor inicial ("A partir de R$ ..."). */
+export function startingAt(price: string): string {
+  return /a partir de/i.test(price) ? price : `A partir de ${price}`;
+}
 
 // Helper para gerar chave slug a partir do nome do item.
 const k = (category: PriceCategory, slug: string) => `${category}.${slug}`;
@@ -57,7 +90,87 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("eletrica", "aterramento"), category: "eletrica", item: "Aterramento residencial", price: "R$ 399,99", duration: "2h a 4h" },
   { key: k("eletrica", "laudo"), category: "eletrica", item: "Laudo elétrico NBR 5410 / NR-10", price: "R$ 599,99", duration: "1 a 3 dias úteis", note: "Emissão de ART sob orçamento" },
   { key: k("eletrica", "emergencia"), category: "eletrica", item: "Atendimento emergencial (queda, curto)", price: "R$ 199,99", duration: "em até 90 min", note: "Conforme agenda" },
+
+  // ---------------- HIDRÁULICA ----------------
+  { key: k("hidraulica", "diagnostico"), category: "hidraulica", item: "Visita técnica / diagnóstico hidráulico", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("hidraulica", "desentupimento-pia"), category: "hidraulica", item: "Desentupimento de pia ou tanque", price: "R$ 149,99", duration: "até 60 min", note: "Sem quebra-quebra" },
+  { key: k("hidraulica", "desentupimento-vaso"), category: "hidraulica", item: "Desentupimento de vaso sanitário", price: "R$ 199,99", duration: "45 min a 1h30" },
+  { key: k("hidraulica", "torneira"), category: "hidraulica", item: "Troca de torneira / registro", price: "R$ 99,99", duration: "até 30 min", note: "Material à parte" },
+  { key: k("hidraulica", "sifao"), category: "hidraulica", item: "Troca de sifão / engate flexível", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("hidraulica", "caixa-acoplada"), category: "hidraulica", item: "Reparo de caixa acoplada", price: "R$ 149,99", duration: "45 min a 1h" },
+  { key: k("hidraulica", "vaso-instalacao"), category: "hidraulica", item: "Instalação de vaso sanitário", price: "R$ 249,99", duration: "1h30 a 2h30" },
+  { key: k("hidraulica", "chuveiro-ducha"), category: "hidraulica", item: "Instalação de ducha / chuveiro (hidráulico)", price: "R$ 149,99", duration: "até 60 min" },
+  { key: k("hidraulica", "caca-vazamento"), category: "hidraulica", item: "Caça-vazamento (sem quebra)", price: "R$ 349,99", duration: "1h a 3h", note: "Geofone/câmera conforme o caso" },
+  { key: k("hidraulica", "reparo-vazamento"), category: "hidraulica", item: "Reparo de vazamento em tubulação", price: "R$ 299,99", duration: "1h a 4h", note: "Alvenaria e acabamento à parte" },
+  { key: k("hidraulica", "caixa-dagua"), category: "hidraulica", item: "Limpeza de caixa d'água (até 1000L)", price: "R$ 299,99", duration: "1h30 a 2h30", note: "Com laudo de limpeza" },
+  { key: k("hidraulica", "emergencia"), category: "hidraulica", item: "Emergência hidráulica (vazamento ativo)", price: "R$ 249,99", duration: "em até 2h", note: "Janela 2h conforme agenda" },
+
+  // ---------------- ASSISTÊNCIA TÉCNICA ----------------
+  { key: k("assistencia-tecnica", "diagnostico"), category: "assistencia-tecnica", item: "Diagnóstico em domicílio", price: "R$ 99,99", duration: "até 30 min", note: "Abatido no conserto aprovado" },
+  { key: k("assistencia-tecnica", "tv-placa"), category: "assistencia-tecnica", item: "Reparo de placa de TV (fonte/main)", price: "R$ 299,99", duration: "2 a 5 dias úteis", note: "Peças à parte" },
+  { key: k("assistencia-tecnica", "tv-backlight"), category: "assistencia-tecnica", item: "Troca de backlight de TV LED", price: "R$ 399,99", duration: "1 a 3 dias úteis" },
+  { key: k("assistencia-tecnica", "tv-tela"), category: "assistencia-tecnica", item: "Troca de tela / display", price: "R$ 899,99", duration: "3 a 7 dias úteis", note: "Sob disponibilidade da peça" },
+  { key: k("assistencia-tecnica", "suporte-tv"), category: "assistencia-tecnica", item: "Instalação de TV em suporte", price: "R$ 149,99", duration: "até 60 min" },
+  { key: k("assistencia-tecnica", "eletrodomestico"), category: "assistencia-tecnica", item: "Reparo de eletrodoméstico (máquina, geladeira)", price: "R$ 249,99", duration: "1h a 3h", note: "Peças à parte" },
+  { key: k("assistencia-tecnica", "microondas"), category: "assistencia-tecnica", item: "Reparo de micro-ondas / forno elétrico", price: "R$ 199,99", duration: "1 a 3 dias úteis" },
+
+  // ---------------- PINTURA ----------------
+  { key: k("pintura", "parede-m2"), category: "pintura", item: "Pintura de parede interna (por m²)", price: "R$ 19,99/m²", duration: "sob medição", note: "Duas demãos, material à parte" },
+  { key: k("pintura", "teto-m2"), category: "pintura", item: "Pintura de teto (por m²)", price: "R$ 24,99/m²", duration: "sob medição" },
+  { key: k("pintura", "externa-m2"), category: "pintura", item: "Pintura externa / fachada (por m²)", price: "R$ 29,99/m²", duration: "sob medição", note: "Andaime conforme necessidade" },
+  { key: k("pintura", "textura-m2"), category: "pintura", item: "Textura / grafiato (por m²)", price: "R$ 39,99/m²", duration: "sob medição" },
+  { key: k("pintura", "massa-m2"), category: "pintura", item: "Massa corrida / emassamento (por m²)", price: "R$ 24,99/m²", duration: "sob medição" },
+  { key: k("pintura", "retoque"), category: "pintura", item: "Retoque rápido / pequeno reparo", price: "R$ 99,99", duration: "até 30 min", note: "Atendimento mínimo" },
+  { key: k("pintura", "porta"), category: "pintura", item: "Pintura de porta ou batente (unidade)", price: "R$ 149,99", duration: "1h a 2h" },
+  { key: k("pintura", "grade"), category: "pintura", item: "Pintura de grade / portão metálico", price: "R$ 199,99", duration: "2h a 4h", note: "Inclui lixamento básico" },
+
+  // ---------------- INTERFONE / CFTV ----------------
+  { key: k("interfone-cftv", "interfone-troca"), category: "interfone-cftv", item: "Troca de interfone (unidade interna)", price: "R$ 149,99", duration: "até 60 min" },
+  { key: k("interfone-cftv", "interfone-reparo"), category: "interfone-cftv", item: "Reparo de interfone (sem áudio/imagem)", price: "R$ 149,99", duration: "45 min a 2h" },
+  { key: k("interfone-cftv", "videoporteiro"), category: "interfone-cftv", item: "Instalação de vídeo porteiro", price: "R$ 299,99", duration: "1h30 a 3h", note: "Equipamento à parte" },
+  { key: k("interfone-cftv", "fechadura"), category: "interfone-cftv", item: "Instalação de fechadura eletrônica", price: "R$ 249,99", duration: "1h a 2h" },
+  { key: k("interfone-cftv", "camera"), category: "interfone-cftv", item: "Instalação de câmera CFTV (por ponto)", price: "R$ 199,99", duration: "1h a 2h", note: "Cabo e conectores à parte" },
+  { key: k("interfone-cftv", "dvr"), category: "interfone-cftv", item: "Instalação/configuração de DVR ou NVR", price: "R$ 299,99", duration: "1h30 a 3h", note: "Inclui acesso remoto" },
+  { key: k("interfone-cftv", "manutencao-cftv"), category: "interfone-cftv", item: "Manutenção de sistema CFTV existente", price: "R$ 199,99", duration: "1h a 3h" },
+
+  // ---------------- REDES / CABEAMENTO ----------------
+  { key: k("redes-cabeamento", "cabo-ponto"), category: "redes-cabeamento", item: "Passagem de cabo de rede (por ponto)", price: "R$ 149,99", duration: "45 min a 2h", note: "Cabo à parte" },
+  { key: k("redes-cabeamento", "cabo-metro"), category: "redes-cabeamento", item: "Passagem de cabos em infra existente (por metro)", price: "R$ 14,99/m", duration: "sob projeto" },
+  { key: k("redes-cabeamento", "roteador"), category: "redes-cabeamento", item: "Instalação e configuração de roteador", price: "R$ 129,99", duration: "até 60 min" },
+  { key: k("redes-cabeamento", "mesh"), category: "redes-cabeamento", item: "Configuração de rede mesh (até 3 pontos)", price: "R$ 249,99", duration: "1h30 a 3h" },
+  { key: k("redes-cabeamento", "site-survey"), category: "redes-cabeamento", item: "Diagnóstico de Wi-Fi / site survey", price: "R$ 99,99", duration: "até 30 min", note: "Relatório de cobertura" },
+  { key: k("redes-cabeamento", "rack"), category: "redes-cabeamento", item: "Organização de rack e patch panel", price: "R$ 399,99", duration: "3h a 6h" },
+  { key: k("redes-cabeamento", "fibra"), category: "redes-cabeamento", item: "Lançamento de fibra interna / fusão", price: "R$ 499,99", duration: "sob projeto" },
+
+  // ---------------- AR-CONDICIONADO ----------------
+  { key: k("ar-condicionado", "limpeza-split"), category: "ar-condicionado", item: "Limpeza de split (até 12.000 BTUs)", price: "R$ 199,99", duration: "1h a 1h30" },
+  { key: k("ar-condicionado", "higienizacao"), category: "ar-condicionado", item: "Higienização completa com bactericida", price: "R$ 249,99", duration: "1h30 a 2h" },
+  { key: k("ar-condicionado", "instalacao-split"), category: "ar-condicionado", item: "Instalação de split (até 12.000 BTUs)", price: "R$ 599,99", duration: "3h a 5h", note: "Até 3m de tubulação" },
+  { key: k("ar-condicionado", "recarga-gas"), category: "ar-condicionado", item: "Recarga de gás", price: "R$ 349,99", duration: "1h30 a 3h", note: "Após teste de estanqueidade" },
+  { key: k("ar-condicionado", "desinstalacao"), category: "ar-condicionado", item: "Desinstalação com recolhimento de gás", price: "R$ 299,99", duration: "1h30 a 3h" },
+  { key: k("ar-condicionado", "pmoc"), category: "ar-condicionado", item: "Manutenção preventiva PMOC (por equipamento)", price: "R$ 179,99", duration: "1h a 2h", note: "Contrato B2B" },
+
+  // ---------------- INFORMÁTICA ----------------
+  { key: k("informatica", "diagnostico"), category: "informatica", item: "Diagnóstico de notebook / desktop", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("informatica", "formatacao"), category: "informatica", item: "Formatação com backup e drivers", price: "R$ 199,99", duration: "1 a 2 dias úteis" },
+  { key: k("informatica", "limpeza"), category: "informatica", item: "Limpeza interna + pasta térmica", price: "R$ 149,99", duration: "1 a 2 dias úteis" },
+  { key: k("informatica", "upgrade"), category: "informatica", item: "Upgrade de SSD / memória (mão de obra)", price: "R$ 129,99", duration: "até 60 min", note: "Peças à parte" },
+  { key: k("informatica", "placa-notebook"), category: "informatica", item: "Reparo de placa-mãe de notebook", price: "R$ 399,99", duration: "3 a 7 dias úteis", note: "Após laudo de bancada" },
+  { key: k("informatica", "gpu"), category: "informatica", item: "Reparo de placa de vídeo", price: "R$ 449,99", duration: "3 a 7 dias úteis" },
+  { key: k("informatica", "recuperacao-dados"), category: "informatica", item: "Recuperação de dados (lógica)", price: "R$ 499,99", duration: "2 a 7 dias úteis", note: "Sem êxito, sem custo de recuperação" },
+
+  // ---------------- MARIDO DE ALUGUEL ----------------
+  { key: k("marido-de-aluguel", "servico-rapido"), category: "marido-de-aluguel", item: "Serviço rápido (até 30 min)", price: "R$ 99,99", duration: "até 30 min", note: "Valor mínimo de acionamento" },
+  { key: k("marido-de-aluguel", "hora-tecnica"), category: "marido-de-aluguel", item: "Hora técnica adicional", price: "R$ 129,99", duration: "1h" },
+  { key: k("marido-de-aluguel", "prateleira"), category: "marido-de-aluguel", item: "Fixação de prateleira / quadro / varão", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("marido-de-aluguel", "porta-ajuste"), category: "marido-de-aluguel", item: "Ajuste de porta, dobradiça ou fechadura", price: "R$ 129,99", duration: "até 60 min" },
+  { key: k("marido-de-aluguel", "silicone"), category: "marido-de-aluguel", item: "Aplicação de silicone / rejunte pontual", price: "R$ 149,99", duration: "1h a 2h" },
+  { key: k("marido-de-aluguel", "pia-bancada"), category: "marido-de-aluguel", item: "Instalação de pia, cuba ou bancada", price: "R$ 249,99", duration: "1h30 a 3h" },
+  { key: k("marido-de-aluguel", "diaria"), category: "marido-de-aluguel", item: "Diária de serviços gerais (8h)", price: "R$ 699,99", duration: "8h", note: "Lista de tarefas combinada" },
 ];
+
+/** Categorias com itens cadastrados, na ordem de exibição. */
+export const PRICE_CATEGORIES = Object.keys(PRICE_CATEGORY_LABEL) as PriceCategory[];
 
 export function itemsByCategory(category: PriceCategory): CatalogPriceItem[] {
   return SERVICE_PRICE_CATALOG.filter((i) => i.category === category);

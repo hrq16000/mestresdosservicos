@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   SERVICE_PRICE_CATALOG,
   PRICE_CATEGORY_LABEL,
+  PRICE_CATEGORIES,
   type CatalogPriceItem,
   type PriceCategory,
 } from "@/config/servicePriceCatalog";
@@ -24,7 +25,10 @@ type OverrideRow = {
   note: string | null;
 };
 
-const CATEGORIES: PriceCategory[] = ["montagem-moveis", "eletrica"];
+// Todas as categorias com itens cadastrados no catálogo canônico.
+const CATEGORIES: PriceCategory[] = PRICE_CATEGORIES.filter((c) =>
+  SERVICE_PRICE_CATALOG.some((i) => i.category === c),
+);
 
 export default function PrecosPanel() {
   const navigate = useNavigate();

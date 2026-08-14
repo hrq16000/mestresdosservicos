@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { cn } from "@/lib/utils";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
+import { startingCopyFor } from "@/config/serviceStartingCopy";
 
 type ButtonProps = React.ComponentProps<typeof Button>;
 
@@ -63,6 +64,11 @@ interface WhatsAppCTAButtonProps {
   pageGlow?: string;
   /** Sobrescreve a "surface" usada nos eventos de tracking. Default: "cta_button". */
   surface?: string;
+  /**
+   * Exibe o microcopy de valor inicial + janela de atendimento do serviço.
+   * Ativo por padrão sempre que `defaultService` casar com o catálogo.
+   */
+  showPriceHint?: boolean;
 }
 
 /**
@@ -85,6 +91,7 @@ const WhatsAppCTAButton = ({
   containerClassName,
   icon,
   showNotice = false,
+  showPriceHint = true,
   fullWidth = false,
   placement = "hero",
   pageGlow,
@@ -101,6 +108,8 @@ const WhatsAppCTAButton = ({
     const root = document.documentElement;
     if (!root.dataset.pageGlow) root.dataset.pageGlow = glow;
   }, [pageGlow]);
+
+  const priceHint = startingCopyFor(defaultService);
 
   return (
     <div className={cn("flex max-w-full flex-col items-center gap-1.5", fullWidth && "w-full", containerClassName)}>
@@ -142,6 +151,14 @@ const WhatsAppCTAButton = ({
         {icon ?? <MessageCircle className="h-5 w-5 shrink-0" />}
         <span className="min-w-0">{resolvedLabel}</span>
       </Button>
+      {showPriceHint && priceHint && (
+        <p
+          className="text-[11px] leading-tight text-center max-w-xs opacity-90"
+          data-testid="cta-price-hint"
+        >
+          {priceHint.line}. Valor final varia conforme complexidade, deslocamento e materiais.
+        </p>
+      )}
       {showNotice && (
         <p
           className={cn(

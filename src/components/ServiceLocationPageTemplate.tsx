@@ -1,3 +1,5 @@
+import PriceDisclaimer from "@/components/PriceDisclaimer";
+import { startingAt } from "@/config/servicePriceCatalog";
 import type { ReactNode } from "react";
 import { LucideIcon, Check, MapPin, Clock, BadgeDollarSign, ShieldCheck, Star, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -257,8 +259,10 @@ const ServiceLocationPageTemplate = ({
             <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-4">
               <BadgeDollarSign className="h-6 w-6 text-primary" />
               <div>
-                <p className="font-semibold text-foreground">A partir de R$ 99,99</p>
-                <p className="text-xs text-muted-foreground">Até 30 minutos de serviço</p>
+                <p className="font-semibold text-foreground">Valor inicial R$ 99,99</p>
+                <p className="text-xs text-muted-foreground">
+                  Até 30 minutos de serviço — valor final conforme complexidade, deslocamento e materiais
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-4">
@@ -332,17 +336,18 @@ const ServiceLocationPageTemplate = ({
           <section className="py-16 bg-background" aria-labelledby="precos-heading">
             <div className="container max-w-4xl">
               <h2 id="precos-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
-                Preços de referência — {service} em {city}
+                Valores iniciais — {service} em {city}
               </h2>
               <p className="text-center text-muted-foreground mb-8">
-                Valores por item apenas para orientação. O orçamento final é confirmado por WhatsApp após envio de fotos.
+                Valores iniciais por item, apenas para orientação. O valor final varia conforme
+                complexidade, deslocamento e materiais, e é confirmado por WhatsApp após o envio de fotos.
               </p>
               <div className="overflow-hidden rounded-2xl border border-border/60 bg-card">
                 <table className="w-full text-left">
                   <thead className="bg-muted/50 text-sm uppercase tracking-wide text-muted-foreground">
                     <tr>
                       <th className="px-4 py-3">Item / serviço</th>
-                      <th className="px-4 py-3">Preço a partir de</th>
+                      <th className="px-4 py-3">Valor inicial</th>
                       <th className="px-4 py-3 hidden sm:table-cell">Tempo estimado</th>
                       <th className="px-4 py-3 hidden md:table-cell">Observação</th>
                     </tr>
@@ -351,7 +356,7 @@ const ServiceLocationPageTemplate = ({
                     {mergedPriceTable.map((row, i) => (
                       <tr key={i} className="border-t border-border/50">
                         <td className="px-4 py-3 font-medium text-foreground">{row.item}</td>
-                        <td className="px-4 py-3 text-primary font-semibold">{row.price}</td>
+                        <td className="px-4 py-3 text-primary font-semibold">{startingAt(row.price)}</td>
                         <td className="px-4 py-3 text-muted-foreground hidden sm:table-cell">{row.duration ?? "—"}</td>
                         <td className="px-4 py-3 text-muted-foreground hidden md:table-cell">{row.note ?? "—"}</td>
                       </tr>
@@ -359,6 +364,7 @@ const ServiceLocationPageTemplate = ({
                   </tbody>
                 </table>
               </div>
+              <PriceDisclaimer className="mt-4 justify-center text-center" />
               <p className="text-xs text-muted-foreground text-center mt-4">
                 Valores conforme <Link to="/termos-orcamento" className="underline">Termos de Orçamento</Link>. Diagnóstico/visita técnica: R$ 99,99 (até 30 min).
               </p>
