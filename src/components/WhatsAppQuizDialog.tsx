@@ -1591,6 +1591,16 @@ const WhatsAppQuizDialog = ({
               )}
             </div>
             <div className="grid grid-cols-2 gap-2">
+              {geoFallback && !city && !customCity && (
+                <div
+                  data-testid="quiz-location-fallback"
+                  className="col-span-2 rounded-md border border-secondary/40 bg-secondary/10 px-2.5 py-2 text-[11px] leading-snug text-foreground/90"
+                  role="status"
+                >
+                  Não conseguimos identificar sua região automaticamente.{" "}
+                  <strong>Informe cidade e bairro abaixo</strong> — a mensagem do WhatsApp já sai pronta com esses dados.
+                </div>
+              )}
               <div>
                 <Label className="mb-1 block text-xs flex items-center justify-between gap-1">
                   <span>Cidade</span>
