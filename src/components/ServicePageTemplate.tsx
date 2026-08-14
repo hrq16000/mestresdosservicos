@@ -1,3 +1,5 @@
+import PriceDisclaimer from "@/components/PriceDisclaimer";
+import { startingAt } from "@/config/servicePriceCatalog";
 import { LucideIcon, Check, X, Star, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
@@ -142,9 +144,11 @@ const ServicePageTemplate = ({
     .filter((n) => Number.isFinite(n) && n > 0) as number[];
   const schemaMinPrice =
     offerMinPrice ?? (parsedTablePrices.length > 0 ? Math.min(...parsedTablePrices) : 99.99);
-  const schemaMinPriceLabel = `A partir de R$ ${schemaMinPrice
+  const schemaMinPriceLabel = `Valor inicial a partir de R$ ${schemaMinPrice
     .toFixed(2)
-    .replace(".", ",")}${schemaMinPrice === 99.99 ? " por até 30 minutos" : ""}`;
+    .replace(".", ",")}${
+    schemaMinPrice === 99.99 ? " por até 30 minutos" : ""
+  }. O valor final varia conforme complexidade, deslocamento e materiais.`;
 
   const serviceSchema = schemaData ? {
     "@context": "https://schema.org",
@@ -451,17 +455,18 @@ const ServicePageTemplate = ({
               <div className="container">
                 <div className="max-w-4xl mx-auto">
                   <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
-                    Preços de referência
+                    Valores iniciais de referência
                   </h2>
                   <p className="text-center text-foreground/60 mb-8 text-sm">
-                    Valores a partir de R$ 99,99 (até 30 min). Orçamento final após diagnóstico — sem obrigação.
+                    Valor inicial a partir de R$ 99,99 (até 30 min). O valor final varia conforme
+                    complexidade, deslocamento e materiais — confirmado por escrito antes de iniciar.
                   </p>
                   <div className="overflow-hidden rounded-xl border border-border/50 bg-card">
                     <table className="w-full text-left">
                       <thead className="bg-muted/50">
                         <tr>
                           <th className="px-4 py-3 text-sm font-semibold text-foreground">Serviço</th>
-                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-right">A partir de</th>
+                          <th className="px-4 py-3 text-sm font-semibold text-foreground text-right">Valor inicial</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -473,12 +478,15 @@ const ServicePageTemplate = ({
                                 <div className="text-xs text-foreground/60 mt-0.5">{row.note}</div>
                               )}
                             </td>
-                            <td className="px-4 py-3 text-right font-semibold text-foreground">{row.price}</td>
+                            <td className="px-4 py-3 text-right font-semibold text-foreground">
+                              {startingAt(row.price)}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
+                  <PriceDisclaimer className="mt-4 justify-center text-center" />
                 </div>
               </div>
             </section>

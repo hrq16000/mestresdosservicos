@@ -1,3 +1,5 @@
+import PriceDisclaimer from "@/components/PriceDisclaimer";
+import { startingAt } from "@/config/servicePriceCatalog";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { Clock, ShieldCheck, type LucideIcon } from "lucide-react";
@@ -174,7 +176,7 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
           <section className="py-16 bg-background">
             <div className="container max-w-4xl">
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
-                Preços e duração estimada em {props.neighborhood ? `${props.neighborhood}, ` : ""}
+                Valores iniciais e duração estimada em {props.neighborhood ? `${props.neighborhood}, ` : ""}
                 {props.city}
               </h2>
               <div className="rounded-xl border bg-card overflow-x-auto">
@@ -182,7 +184,7 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
                   <thead className="bg-muted/50">
                     <tr>
                       <th className="p-4 text-sm font-semibold">Serviço</th>
-                      <th className="p-4 text-sm font-semibold">Preço</th>
+                      <th className="p-4 text-sm font-semibold">Valor inicial</th>
                       <th className="p-4 text-sm font-semibold">Duração</th>
                     </tr>
                   </thead>
@@ -190,7 +192,7 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
                     {props.priceTable.map((r) => (
                       <tr key={r.item} className="border-t">
                         <td className="p-4">{r.item}</td>
-                        <td className="p-4 font-semibold text-primary">{r.price}</td>
+                        <td className="p-4 font-semibold text-primary">{startingAt(r.price)}</td>
                         <td className="p-4 text-muted-foreground">
                           <span className="inline-flex items-center gap-2">
                             <Clock className="h-4 w-4" />
@@ -202,6 +204,7 @@ export default function TVServicePageTemplate(props: TVServicePageProps) {
                   </tbody>
                 </table>
               </div>
+              <PriceDisclaimer className="mt-4 justify-center text-center" />
               {props.priceFootnote && (
                 <p className="text-xs text-muted-foreground mt-3">{props.priceFootnote}</p>
               )}

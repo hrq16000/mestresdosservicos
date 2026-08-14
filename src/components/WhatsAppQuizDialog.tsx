@@ -1,3 +1,4 @@
+import { whatsappPriceLine, startingCopyFor } from "@/config/serviceStartingCopy";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2, ChevronDown } from "lucide-react";
@@ -1041,6 +1042,7 @@ const WhatsAppQuizDialog = ({
       warrantyConditions,
       `*Descrição do problema/necessidade:* ${problem}`,
       `*Urgência:* ${urgency}`,
+      whatsappPriceLine(service, neighborhood) ? `*Valor inicial:* ${whatsappPriceLine(service, neighborhood)}` : "",
       `*Tipo de imóvel:* ${propertyType}`,
       locationLine(finalCity, neighborhood),
       address ? `*Endereço:* ${address}` : "",
