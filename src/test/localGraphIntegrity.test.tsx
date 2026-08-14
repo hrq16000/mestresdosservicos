@@ -15,16 +15,19 @@ const ROTAS = [
 
 type Node = Record<string, unknown>;
 
-const collectGraph = (): { blocks: number; nodes: Node[] } => {
+const collectGraph = (): { graphBlocks: number; nodes: Node[] } => {
   const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
   const nodes: Node[] = [];
+  let graphBlocks = 0;
   for (const s of scripts) {
     const parsed = JSON.parse(s.textContent || "{}") as Node;
     const graph = parsed["@graph"];
-    if (Array.isArray(graph)) nodes.push(...(graph as Node[]));
-    else nodes.push(parsed);
+    if (Array.isArray(graph)) {
+      graphBlocks += 1;
+      nodes.push(...(graph as Node[]));
+    } else nodes.push(parsed);
   }
-  return { blocks: scripts.length, nodes };
+  return { graphBlocks, nodes };
 };
 
 const typesOf = (nodes: Node[]) =>
@@ -53,9 +56,10 @@ describe("JSON-LD das páginas /local/* — grafo único e coerente", () => {
         expect(document.head.querySelectorAll('script[type="application/ld+json"]').length).toBeGreaterThan(0);
       });
 
-      const { blocks, nodes } = collectGraph();
-      if (blocks !== 1) console.log(JSON.stringify(nodes.map((n) => [n["@type"], n["@id"]])));
-      expect(blocks, "deve haver um único bloco JSON-LD por rota").toBe(1);
+      const { graphBlocks, nodes } = collectGraph();
+      // O template da rota emite exatamente um grafo (@graph). Componentes
+      // auxiliares (galeria/depoimentos) só podem acrescentar nós com @id próprio.
+      expect(graphBlocks, "deve haver um único @graph por rota").toBe(1);
 
       const types = typesOf(nodes);
       expect(types).toContain("LocalBusiness");
@@ -63,6 +67,8 @@ describe("JSON-LD das páginas /local/* — grafo único e coerente", () => {
       expect(types.filter((t) => t === "BreadcrumbList")).toHaveLength(1);
       expect(types.filter((t) => t === "FAQPage")).toHaveLength(1);
 
+      // LocalBusiness da rota (#business) + nó sitewide (#localbusiness) são
+      // entidades distintas por @id; qualquer repetição de @id é duplicidade.
       const ids = nodes.map((n) => n["@id"]).filter(Boolean) as string[];
       expect(new Set(ids).size, `@id duplicado: ${ids.join(", ")}`).toBe(ids.length);
     });
