@@ -54,6 +54,7 @@ describe("JSON-LD das páginas /local/* — grafo único e coerente", () => {
       });
 
       const { blocks, nodes } = collectGraph();
+      if (blocks !== 1) console.log(JSON.stringify(nodes.map((n) => [n["@type"], n["@id"]])));
       expect(blocks, "deve haver um único bloco JSON-LD por rota").toBe(1);
 
       const types = typesOf(nodes);
