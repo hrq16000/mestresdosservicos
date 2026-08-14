@@ -207,6 +207,14 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     schemas: [localBusiness],
   },
   {
+    path: "/mapa-do-site",
+    title: "Mapa do site | Mestre dos Serviços",
+    description:
+      "Índice completo das páginas do Mestre dos Serviços: serviços, bairros de Curitiba e região, técnicos, eletrônicos, construção, facilities e conteúdo.",
+    keywords: "mapa do site, indice de paginas, mestre dos servicos curitiba",
+    ogType: "website",
+  },
+  {
     path: "/problemas/notebook-nao-liga",
     title: "Notebook não liga: sinais e causas possíveis | Mestre dos Serviços",
     description:
