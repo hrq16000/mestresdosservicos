@@ -12,7 +12,7 @@ const PATTERNS = [
 
 /** Linhas que carregam o número em contexto técnico permitido. */
 const ALLOW_LINE =
-  /(wa\.me|api\.whatsapp\.com|tel:|whatsapp\.com\/send|["']?telephone["']?\s*:|telefone\s*:|whatsapp\s*:)/i;
+  /(wa\.me|api\.whatsapp\.com|tel:|whatsapp\.com\/send|["']?telephone["']?\s*:|telefone\s*:|whatsapp\s*:|servicePhone\s*:|^\s*\/[^\/]*\d{10,}[^\/]*\/[gimsuy]*,?\s*$)/i;
 
 /** Constantes/regex técnicas (`const WPP = "55..."`), nunca renderizadas como texto. */
 const ALLOW_CONST = /(?:const|let|var|export const)\s+[A-Za-z_$][\w$]*\s*(?::[^=]+)?=\s*["'`/]/;
