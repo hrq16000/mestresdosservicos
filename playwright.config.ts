@@ -10,6 +10,11 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     video: "retain-on-failure",
+    // Permite apontar para um Chromium do sistema (ex.: sandboxes sem as libs
+    // do binário baixado pelo Playwright). Ignorado quando a env não existe.
+    launchOptions: process.env.PW_CHROMIUM_PATH
+      ? { executablePath: process.env.PW_CHROMIUM_PATH, args: ["--no-sandbox"] }
+      : {},
   },
   webServer: {
     command: "bunx vite preview --host 127.0.0.1 --port 4173",
