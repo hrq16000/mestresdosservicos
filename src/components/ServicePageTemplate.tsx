@@ -128,6 +128,24 @@ const ServicePageTemplate = ({
     "Orçamento sem compromisso",
   ];
 
+  /**
+   * Preço do Offer alinhado aos cards visíveis: usa `offerMinPrice` quando
+   * informado, senão o menor valor da tabela de preços exibida na página.
+   * Fallback: R$ 99,99 (mínimo de acionamento por até 30 minutos).
+   */
+  const parsedTablePrices = (priceTable ?? [])
+    .map((r) => {
+      const m = r.price.replace(/\./g, "").match(/(\d+),(\d{2})|(\d+)/);
+      if (!m) return NaN;
+      return m[1] ? Number(`${m[1]}.${m[2]}`) : Number(m[3]);
+    })
+    .filter((n) => Number.isFinite(n) && n > 0) as number[];
+  const schemaMinPrice =
+    offerMinPrice ?? (parsedTablePrices.length > 0 ? Math.min(...parsedTablePrices) : 99.99);
+  const schemaMinPriceLabel = `A partir de R$ ${schemaMinPrice
+    .toFixed(2)
+    .replace(".", ",")}${schemaMinPrice === 99.99 ? " por até 30 minutos" : ""}`;
+
   const serviceSchema = schemaData ? {
     "@context": "https://schema.org",
     "@type": "Service",
