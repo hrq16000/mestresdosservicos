@@ -73,7 +73,8 @@
     "check:lh-desktop": "bunx @lhci/cli autorun --config=lighthouserc.desktop.json",
     "audit:route-schemas": "tsx scripts/audit-route-schemas.ts",
     "check:faq-unique": "bunx vitest run src/test/faqUniqueness.test.ts",
-    "check:react-dedupe": "bunx vitest run src/test/buildDedupe.test.ts src/test/localGraphIntegrity.test.tsx",
+    "check:react-dedupe": "bunx vitest run src/test/buildDedupe.test.ts",
+    "check:local-graph": "bunx vitest run src/test/localGraphIntegrity.test.tsx",
     "check:error-boundary": "bunx vitest run src/test/errorBoundaryTooltip.test.tsx"
   },
   "dependencies": {
