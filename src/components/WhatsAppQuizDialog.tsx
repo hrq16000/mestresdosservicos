@@ -554,6 +554,17 @@ const WhatsAppQuizDialog = ({
   const geoBtnRef = useRef<HTMLButtonElement>(null);
   // Garante que tentamos auto-detectar apenas uma vez por abertura
   const autoGeoTriedRef = useRef(false);
+  /**
+   * Precedência de localização na triagem:
+   *   1) contexto ativo da página/rota ou props (defaultCity/defaultNeighborhood)
+   *   2) captura silenciosa de Geo/IP feita AGORA (prevalece sobre histórico)
+   *   3) perfil histórico salvo no localStorage (apenas como preenchimento inicial)
+   *   4) digitação manual do usuário (sempre soberana depois de editar)
+   */
+  const manualLocationRef = useRef(false);
+  const historicalCityRef = useRef(false);
+  /** true quando a captura silenciosa falhou (API bloqueada/offline). */
+  const [geoFallback, setGeoFallback] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
