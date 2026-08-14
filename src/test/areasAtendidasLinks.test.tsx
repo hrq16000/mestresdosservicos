@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import AreasAtendidas from "@/pages/AreasAtendidas";
@@ -46,13 +46,15 @@ describe("/areas-atendidas — links internos e JSON-LD", () => {
     expect(new Set(all).size).toBe(all.length);
   });
 
-  it("emite um único bloco JSON-LD, sem FAQPage/BreadcrumbList duplicados", () => {
+  it("emite um único bloco JSON-LD, sem FAQPage/BreadcrumbList duplicados", async () => {
     renderPage();
-    const html = helmetContext.helmet?.script.toString() ?? "";
-    const blocks = [...html.matchAll(/application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) =>
-      JSON.parse(m[1]),
-    );
-    expect(blocks).toHaveLength(1);
+    let blocks: Record<string, unknown>[] = [];
+    await waitFor(() => {
+      blocks = Array.from(document.head.querySelectorAll('script[type="application/ld+json"]')).map((s) =>
+        JSON.parse(s.textContent || "{}"),
+      );
+      expect(blocks.length).toBe(1);
+    });
     const types = blocks.flatMap((b) => (b["@graph"] ?? [b]).map((n: { "@type": string }) => n["@type"]));
     expect(types.filter((t) => t === "FAQPage")).toHaveLength(1);
     expect(types.filter((t) => t === "BreadcrumbList")).toHaveLength(1);
