@@ -40,9 +40,10 @@ describe("ErrorBoundary + tooltips", () => {
     );
     fireEvent.click(screen.getByTestId("error-support-whatsapp"));
     const url = String(open.mock.calls[0][0]);
+    const decoded = decodeURIComponent(url);
     expect(url).toContain("https://wa.me/");
-    expect(url).toMatch(/Protocolo: ERR-/);
-    expect(url).toContain(`Página: ${window.location.pathname}`);
+    expect(decoded).toMatch(/Protocolo: ERR-/);
+    expect(decoded).toContain(`Página: ${window.location.pathname}`);
   });
 
   it("SafeTooltipProvider degrada apenas os tooltips e mantém o conteúdo", () => {
