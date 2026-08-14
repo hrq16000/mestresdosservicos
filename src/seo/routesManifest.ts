@@ -465,6 +465,19 @@ for (const e of EQUIPMENT_HUBS) {
 }
 
 // ---- FAQ pages ----
+// ---- Cluster de áudio (som, micro system, rádio, caixas, fontes de scooter) ----
+const AUDIO_HUBS: { base: string; name: string; desc: string }[] = [
+  { base: "/conserto-som-audio", name: "Conserto de som e áudio", desc: "Conserto de micro system, rádio, caixa de som, amplificador e fonte de scooter em Curitiba e região, com bancada, teste sob carga e mão de obra a partir de R$ 99,99." },
+  { base: "/conserto-micro-system", name: "Conserto de micro system", desc: "Conserto de micro system e mini system em Curitiba: não liga, sem som, CD não lê, USB e Bluetooth sem função, com mão de obra a partir de R$ 99,99." },
+  { base: "/conserto-radio", name: "Conserto de rádio e som automotivo", desc: "Conserto de rádio antigo, receiver, rádio-relógio e som automotivo em Curitiba: sem áudio, chiado, display apagado e reinício no volume alto." },
+  { base: "/conserto-caixa-de-som", name: "Conserto de caixa de som", desc: "Conserto de caixa de som Bluetooth, ativa, amplificada e de festa em Curitiba: não carrega, sem som, chiado e alto-falante rasgado." },
+  { base: "/conserto-fonte-scooter", name: "Conserto de fonte de scooter e patinete", desc: "Conserto de carregador e fonte de scooter, patinete e bike elétrica em Curitiba: LED apagado, fonte esquentando e carga que não completa." },
+  { base: "/conserto-amplificador", name: "Conserto de amplificador e mesa de som", desc: "Conserto de amplificador, módulo de potência, receiver e mesa de som em Curitiba: proteção acionada, canal mudo, ruído e superaquecimento." },
+];
+for (const a of AUDIO_HUBS) {
+  PRERENDER_ROUTES.push(service(a.name, a.base, a.desc));
+}
+
 const FAQ_HUBS: { path: string; service: string }[] = [
   { path: "/faq-eletrica", service: "Eletricista" },
   { path: "/faq-hidraulica", service: "Encanador" },
