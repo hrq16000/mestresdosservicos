@@ -591,6 +591,9 @@ const WhatsAppQuizDialog = ({
     // 1) Carrega localização global salva (selector / GPS / IP) como fallback
     const saved = getUserLocation();
     if (saved) {
+      // Dado histórico: entra só como preenchimento inicial e pode ser
+      // sobrescrito pela captura silenciosa desta triagem.
+      if (!defaultCity && !ctx.city && saved.city) historicalCityRef.current = true;
       if (!defaultCity && saved.city) setCity((c) => c || saved.city);
       if (!defaultNeighborhood && saved.neighborhood) {
         const cityForMatch = saved.city || defaultCity || "";
@@ -630,26 +633,37 @@ const WhatsAppQuizDialog = ({
     } catch {}
     // 3) Tenta IP em background sempre que ainda não houver cidade resolvida
     //    (não trava o quiz se falhar — usuário pode digitar manualmente)
-    if (defaultCity || defaultNeighborhood || ctx.city) setLocationSource((s) => s || "page");
-    setTimeout(() => {
-      setCity((cur) => {
-        if (cur) return cur;
-        detectByIP()
-          .then((r) => {
-            if (!r?.city) return;
-            setCity((c) => {
-              if (c) return c;
-              if (CITIES.includes(r.city)) return r.city;
-              setCustomCity(r.city);
-              return "Outra";
-            });
-            setDetectedHint({ city: r.city, source: "ip", dismissed: false });
-            setLocationSource((s) => s || "ip");
-          })
-          .catch(() => {});
-        return cur;
-      });
-    }, 0);
+    const hasActiveContext = !!(defaultCity || defaultNeighborhood || ctx.city);
+    manualLocationRef.current = false;
+    setGeoFallback(false);
+    if (hasActiveContext) {
+      setLocationSource((s) => s || "page");
+    } else {
+      // Captura silenciosa (Geo/IP + provedor) — invisível para o usuário.
+      // O que for detectado agora prevalece sobre o perfil histórico salvo.
+      void detectByIP()
+        .then((r) => {
+          if (manualLocationRef.current) return;
+          if (!r?.city) {
+            setGeoFallback(true);
+            return;
+          }
+          const cityChanged = savedCityRef.current && savedCityRef.current !== r.city;
+          if (CITIES.includes(r.city)) {
+            setCity(r.city);
+            setCustomCity("");
+          } else {
+            setCity("Outra");
+            setCustomCity(r.city);
+          }
+          if (r.neighborhood) setNeighborhood(r.neighborhood);
+          else if (historicalCityRef.current && cityChanged) setNeighborhood("");
+          historicalCityRef.current = false;
+          setDetectedHint({ city: r.city, source: "ip", dismissed: false });
+          setLocationSource("ip");
+        })
+        .catch(() => setGeoFallback(true));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
