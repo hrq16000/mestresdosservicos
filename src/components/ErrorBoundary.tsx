@@ -58,6 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
       typeof window !== "undefined" ? window.location.pathname + window.location.search : "/";
     const protocol = this.state.protocol ?? "ERR-SEM-PROTOCOLO";
     const text = `Olá! Encontrei um erro no site.%0A%0AProtocolo: ${protocol}%0APágina: ${route}%0A%0APodem me ajudar?`;
+    // quiz-allowed: fallback de erro — a app quebrou, o quiz/interceptor não está disponível
     window.open(`https://wa.me/5541997452053?text=${text}`, "_blank", "noopener");
   };
 
