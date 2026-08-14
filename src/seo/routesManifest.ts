@@ -207,6 +207,29 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
     schemas: [localBusiness],
   },
   {
+    path: "/diretorio-de-localidades",
+    title: "Diretório de localidades: cidades e bairros | Mestre dos Serviços",
+    description:
+      "Diretório de navegação do Mestre dos Serviços: encontre a página do seu bairro e do serviço técnico em Curitiba, São José dos Pinhais, Pinhais, Colombo e região.",
+    keywords: "diretorio de bairros curitiba, indice de localidades, bairros atendidos curitiba",
+    ogType: "website",
+    schemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Diretório de localidades",
+            item: `${SITE}/diretorio-de-localidades`,
+          },
+        ],
+      },
+    ],
+  },
+  {
     path: "/mapa-do-site",
     title: "Mapa do site | Mestre dos Serviços",
     description:

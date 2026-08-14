@@ -98,7 +98,7 @@ const DiretorioLocalidades = () => {
       <main id="main-content" className="flex-1">
         <section className="border-b border-border/40 py-10 md:py-14">
           <div className="container max-w-5xl">
-            <PageBreadcrumbs items={[{ label: "Diretório de localidades" }]} />
+            <PageBreadcrumbs items={[{ name: "Início", href: "/" }, { name: "Diretório de localidades" }]} />
             <h1 className="font-display text-3xl md:text-4xl font-bold mb-3">
               Diretório de localidades atendidas
             </h1>
