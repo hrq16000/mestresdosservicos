@@ -15,6 +15,8 @@ interface Props {
 interface State {
   hasError: boolean;
   error?: Error;
+  /** Protocolo curto do incidente, exibido no fallback e enviado no WhatsApp. */
+  protocol?: string;
 }
 
 /**
@@ -26,13 +28,16 @@ export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
 
   static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+    const protocol = `ERR-${Date.now().toString(36).toUpperCase()}`;
+    return { hasError: true, error, protocol };
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     logFrontendError({
       type: "render",
-      message: `${this.props.boundary ? `[${this.props.boundary}] ` : ""}${error.message}`,
+      message: `${this.props.boundary ? `[${this.props.boundary}] ` : ""}${error.message}${
+        this.state.protocol ? ` (protocolo ${this.state.protocol})` : ""
+      }`,
       stack: error.stack,
       componentStack: info.componentStack ?? undefined,
       url: typeof window !== "undefined" ? window.location.href : "",
@@ -40,11 +45,20 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   private handleRetry = () => {
-    this.setState({ hasError: false, error: undefined });
+    this.setState({ hasError: false, error: undefined, protocol: undefined });
   };
 
   private handleHome = () => {
     window.location.href = "/";
+  };
+
+  /** Abre o WhatsApp já com rota e protocolo do erro no texto. */
+  private handleSupport = () => {
+    const route =
+      typeof window !== "undefined" ? window.location.pathname + window.location.search : "/";
+    const protocol = this.state.protocol ?? "ERR-SEM-PROTOCOLO";
+    const text = `Olá! Encontrei um erro no site.%0A%0AProtocolo: ${protocol}%0APágina: ${route}%0A%0APodem me ajudar?`;
+    window.open(`https://wa.me/5541997452053?text=${text}`, "_blank", "noopener");
   };
 
   render() {
@@ -75,18 +89,30 @@ export class ErrorBoundary extends Component<Props, State> {
           <p style={{ fontSize: 16, marginBottom: 8 }}>
             Tivemos um problema ao carregar esta página. Já registramos o erro.
           </p>
-          <p style={{ fontSize: 14, marginBottom: 24, color: "#475569" }}>
-            Você pode tentar novamente ou voltar à página inicial. Se precisar
-            de ajuda imediata,{" "}
-            <a
-              href="https://wa.me/5541997452053"
-              style={{ color: "#1e3a5f", textDecoration: "underline" }}
-            >
-              fale conosco no WhatsApp
-            </a>
-            .
+          <p style={{ fontSize: 14, marginBottom: 8, color: "#475569" }}>
+            Você pode tentar novamente, voltar à página inicial ou falar com a
+            equipe informando o protocolo abaixo.
+          </p>
+          <p style={{ fontSize: 13, marginBottom: 24, color: "#475569" }}>
+            Protocolo: <strong>{this.state.protocol ?? "—"}</strong>
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <button
+              type="button"
+              onClick={this.handleSupport}
+              data-testid="error-support-whatsapp"
+              style={{
+                padding: "10px 18px",
+                background: "#25D366",
+                color: "#0b2e13",
+                border: 0,
+                borderRadius: 8,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              Falar no WhatsApp
+            </button>
             <button
               type="button"
               onClick={this.handleRetry}
