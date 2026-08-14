@@ -68,6 +68,8 @@ interface ServicePageTemplateProps {
   notIncluded?: string[];
   /** Reference price table. */
   priceTable?: PriceRow[];
+  /** Preço mínimo (BRL) exposto no schema Offer. Se ausente, é derivado do priceTable. */
+  offerMinPrice?: number;
   /** FAQ list — rendered visually + as FAQPage schema. */
   faqs?: FaqItem[];
   /** Aggregate rating injected into Service schema. */
@@ -95,6 +97,7 @@ const ServicePageTemplate = ({
   included,
   notIncluded,
   priceTable,
+  offerMinPrice,
   faqs,
   aggregateRating,
   midSlot,
@@ -124,6 +127,24 @@ const ServicePageTemplate = ({
     "Equipamentos profissionais",
     "Orçamento sem compromisso",
   ];
+
+  /**
+   * Preço do Offer alinhado aos cards visíveis: usa `offerMinPrice` quando
+   * informado, senão o menor valor da tabela de preços exibida na página.
+   * Fallback: R$ 99,99 (mínimo de acionamento por até 30 minutos).
+   */
+  const parsedTablePrices = (priceTable ?? [])
+    .map((r) => {
+      const m = r.price.replace(/\./g, "").match(/(\d+),(\d{2})|(\d+)/);
+      if (!m) return NaN;
+      return m[1] ? Number(`${m[1]}.${m[2]}`) : Number(m[3]);
+    })
+    .filter((n) => Number.isFinite(n) && n > 0) as number[];
+  const schemaMinPrice =
+    offerMinPrice ?? (parsedTablePrices.length > 0 ? Math.min(...parsedTablePrices) : 99.99);
+  const schemaMinPriceLabel = `A partir de R$ ${schemaMinPrice
+    .toFixed(2)
+    .replace(".", ",")}${schemaMinPrice === 99.99 ? " por até 30 minutos" : ""}`;
 
   const serviceSchema = schemaData ? {
     "@context": "https://schema.org",
@@ -169,11 +190,13 @@ const ServicePageTemplate = ({
       "@type": "Offer",
       "priceCurrency": "BRL",
       "availability": "https://schema.org/InStock",
+      "url": schemaData.serviceUrl,
+      "price": schemaMinPrice.toFixed(2),
       "priceSpecification": {
         "@type": "PriceSpecification",
-        "minPrice": "99.99",
+        "minPrice": schemaMinPrice.toFixed(2),
         "priceCurrency": "BRL",
-        "description": "A partir de R$ 99,99 por até 30 minutos"
+        "description": schemaMinPriceLabel
       }
     },
     "hasOfferCatalog": {

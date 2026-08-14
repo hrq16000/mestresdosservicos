@@ -32,6 +32,48 @@ const AssistenciaTecnica = () => {
     "Atendimento residencial e comercial",
   ];
 
+  const priceTable = [
+    { item: "Diagnóstico em bancada (linha marrom/eletrônicos)", price: "R$ 99,99", note: "Abatido do conserto quando aprovado" },
+    { item: "Visita técnica em domicílio (linha branca)", price: "R$ 299,00", note: "Até 2h de atendimento, taxa abatida no reparo" },
+    { item: "Troca de resistência / termostato (lava e seca, forno)", price: "R$ 349,00", note: "Peça sob orçamento" },
+    { item: "Reparo de placa eletrônica (micro-ondas, lavadora)", price: "R$ 399,00", note: "Após diagnóstico em bancada" },
+    { item: "Conserto de fonte / backlight de TV", price: "R$ 449,00", note: "Painel danificado é orçado à parte" },
+    { item: "Recarga de gás e higienização de ar-condicionado", price: "R$ 499,00", note: "Split até 12.000 BTUs" },
+  ];
+
+  const faqs = [
+    {
+      question: "Quanto custa o diagnóstico de um eletrodoméstico em Curitiba?",
+      answer:
+        "O diagnóstico em bancada custa R$ 99,99 e a visita técnica em domicílio R$ 299,00 (até 2h). Nos dois casos a taxa é abatida do valor do conserto quando o orçamento é aprovado. Você recebe o orçamento por escrito antes de qualquer execução.",
+    },
+    {
+      question: "Vocês consertam linha branca e linha marrom?",
+      answer:
+        "Sim. Atendemos geladeira, freezer, lava-roupas, lava e seca, fogão, cooktop e micro-ondas (linha branca) e também TV, som, home theater e videogame (linha marrom), além de ferramentas elétricas como furadeira, serra e lixadeira.",
+    },
+    {
+      question: "Qual é a garantia do conserto?",
+      answer:
+        "Consertos a partir de R$ 300 têm 90 dias de garantia em mão de obra. As peças seguem a garantia do fabricante (mínimo de 90 dias, conforme art. 26 do CDC). Reincidência do mesmo defeito dentro do prazo é corrigida sem custo.",
+    },
+    {
+      question: "Em quanto tempo o aparelho fica pronto?",
+      answer:
+        "Reparos simples em domicílio são concluídos na mesma visita. Serviços em bancada levam de 2 a 5 dias úteis, dependendo da disponibilidade da peça. Informamos o prazo junto com o orçamento.",
+    },
+    {
+      question: "Preciso enviar fotos ou vídeos antes do atendimento?",
+      answer:
+        "Sim. A triagem por foto/vídeo no WhatsApp é obrigatória: ela permite identificar o modelo, o sintoma e levar as peças corretas já na primeira visita, reduzindo custo e tempo de reparo.",
+    },
+    {
+      question: "Vocês atendem fora de Curitiba?",
+      answer:
+        "Atendemos Curitiba e região metropolitana: São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara. Deslocamentos acima de 20 km podem ter taxa adicional informada no orçamento.",
+    },
+  ];
+
   const relatedLinks = [
     { label: "FAQ - Assistência Técnica", href: "/faq-assistencia-tecnica" },
     { label: "Sobre Assistência Técnica", href: "/sobre-assistencia-tecnica" },
@@ -218,6 +260,9 @@ const AssistenciaTecnica = () => {
         services={services}
         benefits={benefits}
         relatedLinks={relatedLinks}
+        priceTable={priceTable}
+        faqs={faqs}
+        offerMinPrice={99.99}
         midSlot={<PrecisoTecnicoBanner variant="default" />}
         extraSections={extraSections}
         schemaData={{

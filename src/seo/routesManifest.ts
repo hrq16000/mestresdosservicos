@@ -109,6 +109,18 @@ function serviceSchema(name: string, path: string, description: string, cityName
       serviceUrl: `${SITE}${path}`,
       servicePhone: "+5541997452053",
     },
+    offers: {
+      "@type": "Offer",
+      availability: "https://schema.org/InStock",
+      priceCurrency: "BRL",
+      url: `${SITE}${path}`,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: 99.99,
+        priceCurrency: "BRL",
+        description: "A partir de R$ 99,99 por até 30 minutos",
+      },
+    },
   };
 }
 
@@ -122,7 +134,21 @@ function service(name: string, path: string, description: string, cityName?: str
       ? `${name.toLowerCase()}, ${cityName.toLowerCase()}, paraná`
       : `${name.toLowerCase()}, curitiba, são josé dos pinhais, pinhais, colombo, araucária, campo largo`,
     ogType: "website",
-    schemas: [serviceSchema(name, path, description, cityName), localBusiness],
+    schemas: [
+      serviceSchema(name, path, description, cityName),
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+          ...(cityName
+            ? [{ "@type": "ListItem", position: 2, name: cityName, item: `${SITE}${path}` }]
+            : []),
+          { "@type": "ListItem", position: cityName ? 3 : 2, name, item: `${SITE}${path}` },
+        ],
+      },
+      localBusiness,
+    ],
   };
 }
 
@@ -1446,4 +1472,40 @@ PRERENDER_ROUTES.push({
 for (const r of PRERENDER_ROUTES) {
   if (r.title && r.title.length > 70) r.title = smartTrim(r.title, 70);
   if (r.description && r.description.length > 165) r.description = smartTrim(r.description, 165);
+}
+
+/**
+ * Garantia de cobertura: toda rota (exceto a home) publica um BreadcrumbList.
+ * Rotas que já declaram o próprio breadcrumb são preservadas; as demais
+ * recebem uma trilha derivada do path.
+ */
+const hasBreadcrumb = (schemas: Array<Record<string, unknown>> = []): boolean =>
+  JSON.stringify(schemas).includes('"BreadcrumbList"');
+
+const titleCase = (segment: string) =>
+  segment
+    .split("-")
+    .map((w) => (w.length > 2 ? w.charAt(0).toUpperCase() + w.slice(1) : w))
+    .join(" ");
+
+for (const r of PRERENDER_ROUTES) {
+  if (r.path === "/" || hasBreadcrumb(r.schemas)) continue;
+  const segments = r.path.split("/").filter(Boolean);
+  const itemListElement: Record<string, unknown>[] = [
+    { "@type": "ListItem", position: 1, name: "Início", item: SITE },
+  ];
+  let acc = "";
+  segments.forEach((seg, i) => {
+    acc += `/${seg}`;
+    itemListElement.push({
+      "@type": "ListItem",
+      position: i + 2,
+      name: titleCase(decodeURIComponent(seg)),
+      item: `${SITE}${acc}`,
+    });
+  });
+  r.schemas = [
+    ...(r.schemas ?? []),
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement },
+  ];
 }

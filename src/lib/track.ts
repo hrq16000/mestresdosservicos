@@ -8,6 +8,9 @@ const FUNNEL_MAP: Record<string, FunnelEventType> = {
   whatsapp_quiz_step_skipped: "wa_funnel_step",
   whatsapp_quiz_submit: "wa_funnel_submit",
   whatsapp_click: "wa_click",
+  // Chamadas telefônicas entram como clique de CTA, diferenciadas por
+  // `metadata.channel = "call"` para o painel de conversão consolidado.
+  phone_click: "wa_click",
 };
 
 /**
@@ -150,6 +153,8 @@ export function trackClick(params: TrackParams) {
           label: params.label,
           surface: params.surface,
           step: params.value,
+          channel: params.event === "phone_click" ? "call" : "whatsapp",
+          event: params.event,
         },
       });
     }
