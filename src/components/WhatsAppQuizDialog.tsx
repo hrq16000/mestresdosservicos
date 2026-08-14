@@ -563,6 +563,8 @@ const WhatsAppQuizDialog = ({
    */
   const manualLocationRef = useRef(false);
   const historicalCityRef = useRef(false);
+  /** Cidade vinda do perfil histórico (para saber se a captura atual difere). */
+  const savedCityRef = useRef<string>("");
   /** true quando a captura silenciosa falhou (API bloqueada/offline). */
   const [geoFallback, setGeoFallback] = useState(false);
 
