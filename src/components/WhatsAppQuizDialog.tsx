@@ -596,6 +596,7 @@ const WhatsAppQuizDialog = ({
       // Dado histórico: entra só como preenchimento inicial e pode ser
       // sobrescrito pela captura silenciosa desta triagem.
       if (!defaultCity && !ctx.city && saved.city) historicalCityRef.current = true;
+      savedCityRef.current = saved.city || "";
       if (!defaultCity && saved.city) setCity((c) => c || saved.city);
       if (!defaultNeighborhood && saved.neighborhood) {
         const cityForMatch = saved.city || defaultCity || "";
