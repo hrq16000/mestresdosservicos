@@ -39,7 +39,16 @@ const GENERIC_ALT = /^(imagem|foto|photo|banner|logo|icone|ícone|thumbnail|plac
 const CONTEXT_HINT =
   /(curitiba|pinhais|colombo|araucária|araucaria|campo largo|piraquara|são josé|sao jose|servi[çc]o|técnic|tecnic|reparo|instala|manuten|el[eé]tric|hidr[aá]ulic|pintura|montagem|cftv|inform[aá]tica|assist[eê]ncia|equipe|bancada|atendimento)/i;
 
-type Issue = { page: string; line: number; problem: string; detail: string };
+type Issue = {
+  page: string;
+  line: number;
+  problem: string;
+  detail: string;
+  /** Caminho do arquivo de imagem reprovado (quando aplicável). */
+  asset?: string;
+  /** Como corrigir antes do merge. */
+  fix: string;
+};
 const issues: Issue[] = [];
 const creditByFile = new Map(IMAGE_CREDITS.map((c) => [c.file, c]));
 
@@ -54,18 +63,39 @@ for (const page of PAGES) {
     const assetPath = m[1];
     const file = assetPath.split("/").pop()!;
     if (AI_HINT.test(file)) {
-      issues.push({ page, line: lineAt(m.index ?? 0), problem: "asset com nome sugestivo de IA", detail: file });
+      issues.push({
+        page,
+        line: lineAt(m.index ?? 0),
+        problem: "asset com nome sugestivo de IA",
+        detail: file,
+        asset: assetPath.replace("@/", "src/"),
+        fix: "Substitua por foto real do atendimento (src/assets/services/) e registre em src/data/imageCredits.ts com realPhoto: true.",
+      });
       continue;
     }
     const credit = creditByFile.get(file);
     if (!credit) {
       if (assetPath.includes("/assets/services/")) {
-        issues.push({ page, line: lineAt(m.index ?? 0), problem: "asset sem registro de crédito", detail: file });
+        issues.push({
+          page,
+          line: lineAt(m.index ?? 0),
+          problem: "asset sem registro de crédito",
+          detail: file,
+          asset: assetPath.replace("@/", "src/"),
+          fix: `Adicione uma entrada { file: "${file}", realPhoto: true, ... } em src/data/imageCredits.ts.`,
+        });
       }
       continue;
     }
     if (!credit.realPhoto) {
-      issues.push({ page, line: lineAt(m.index ?? 0), problem: "asset marcado como não-real (IA)", detail: file });
+      issues.push({
+        page,
+        line: lineAt(m.index ?? 0),
+        problem: "asset marcado como não-real (IA)",
+        detail: file,
+        asset: assetPath.replace("@/", "src/"),
+        fix: "Troque por mídia real aprovada (/admin/analise-midia-real) ou marque realPhoto: true apenas se a foto for autoral/licenciada.",
+      });
     }
   }
 
@@ -75,7 +105,7 @@ for (const page of PAGES) {
     const tag = m[0];
     const line = lineAt(m.index ?? 0);
     if (!/\balt\s*=/.test(tag)) {
-      issues.push({ page, line, problem: "<img> sem alt", detail: tag.slice(0, 70) });
+      issues.push({ page, line, problem: "<img> sem alt", detail: tag.slice(0, 70), fix: "Adicione alt descritivo com serviço + cidade (mín. 4 palavras)." });
       continue;
     }
     const literal = tag.match(/\balt\s*=\s*"([^"]*)"/);
@@ -83,19 +113,19 @@ for (const page of PAGES) {
     const value = (literal?.[1] ?? template?.[1] ?? "").replace(/\$\{[^}]*\}/g, " ").trim();
     if (!literal && !template) continue; // alt vindo de variável/prop — coberto por check:image-alt
     if (!value) {
-      issues.push({ page, line, problem: "alt vazio", detail: tag.slice(0, 70) });
+      issues.push({ page, line, problem: "alt vazio", detail: tag.slice(0, 70), fix: "Preencha o alt com serviço + cidade (mín. 4 palavras)." });
       continue;
     }
     if (GENERIC_ALT.test(value)) {
-      issues.push({ page, line, problem: "alt genérico", detail: value });
+      issues.push({ page, line, problem: "alt genérico", detail: value, fix: 'Evite iniciar com "imagem/foto/banner"; descreva o serviço executado e o local.' });
       continue;
     }
     if (value.split(/\s+/).filter(Boolean).length < 4 && !template) {
-      issues.push({ page, line, problem: "alt curto demais para SEO (< 4 palavras)", detail: value });
+      issues.push({ page, line, problem: "alt curto demais para SEO (< 4 palavras)", detail: value, fix: "Use ao menos 4 palavras citando o serviço e a cidade/bairro." });
       continue;
     }
     if (!CONTEXT_HINT.test(value) && !template) {
-      issues.push({ page, line, problem: "alt sem contexto de serviço/local", detail: value });
+      issues.push({ page, line, problem: "alt sem contexto de serviço/local", detail: value, fix: "Cite explicitamente o serviço (elétrica, pintura, CFTV…) ou a cidade atendida." });
     }
   }
 }
@@ -115,17 +145,45 @@ const lines = [
 ];
 
 if (issues.length) {
-  lines.push("", "## Detalhamento", "", "| Página | Linha | Problema | Detalhe |", "| --- | --- | --- | --- |");
-  for (const i of issues) lines.push(`| \`${i.page}\` | ${i.line} | ${i.problem} | ${i.detail.replace(/\|/g, "/")} |`);
+  lines.push(
+    "",
+    "## Detalhamento",
+    "",
+    "| Página | Linha | Imagem | Problema | Detalhe | Como corrigir |",
+    "| --- | --- | --- | --- | --- | --- |",
+  );
+  for (const i of issues)
+    lines.push(
+      `| \`${i.page}\` | ${i.line} | ${i.asset ? `\`${i.asset}\`` : "—"} | ${i.problem} | ${i.detail.replace(/\|/g, "/")} | ${i.fix.replace(/\|/g, "/")} |`,
+    );
 }
 
 mkdirSync(resolve("public/relatorios"), { recursive: true });
 writeFileSync(resolve("public/relatorios/midia-real.md"), lines.join("\n") + "\n");
 
+writeFileSync(
+  resolve("public/relatorios/midia-real.json"),
+  JSON.stringify({ generatedAt: new Date().toISOString(), pages: PAGES, images: imgCount, issues }, null, 2) + "\n",
+);
+
 if (issues.length) {
-  console.error(`check:real-media falhou — ${issues.length} não conformidades:`);
-  for (const i of issues) console.error(` - ${i.page}:${i.line} — ${i.problem}: ${i.detail}`);
-  console.error("Relatório: public/relatorios/midia-real.md");
+  console.error(`\ncheck:real-media FALHOU — ${issues.length} não conformidade(s) de mídia real/alt text:\n`);
+  for (const i of issues) {
+    const where = `${i.page}:${i.line}`;
+    console.error(`✖ ${where}`);
+    console.error(`  imagem : ${i.asset ?? "(sem asset — <img> inline)"}`);
+    console.error(`  motivo : ${i.problem}`);
+    console.error(`  detalhe: ${i.detail}`);
+    console.error(`  corrija: ${i.fix}\n`);
+    // Anotação nativa do GitHub Actions: aponta arquivo e linha no diff do PR.
+    console.error(
+      `::error file=${i.page},line=${i.line},title=check:real-media — ${i.problem}::${
+        i.asset ? `${i.asset} — ` : ""
+      }${i.detail} | Correção: ${i.fix}`,
+    );
+  }
+  console.error("Relatórios: public/relatorios/midia-real.md e public/relatorios/midia-real.json");
+  console.error("Revisão assistida: /admin/analise-midia-real");
   process.exit(1);
 }
 
