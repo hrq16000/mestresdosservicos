@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Check, Clock, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HubFAQSection from "@/components/HubFAQSection";
+import { HUB_FAQS } from "@/data/hubFaqs";
 import FacilitiesNav from "@/components/FacilitiesNav";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import PriceSection from "@/components/PriceSection";
@@ -279,7 +281,8 @@ const Precos = () => {
 
           <ContextualServiceLinks title="Continue pelo seu cenário" links={RELATED_LINKS} />
           <InternalLinkHub title="Páginas úteis antes de decidir" exclude={["/precos", "/tabela-de-precos", "/areas-atendidas"]} />
-        </main>
+                <HubFAQSection faqs={HUB_FAQS.precos} subtitle="Como funciona a tabela de preços e o que altera o valor final." />
+</main>
         <FacilitiesNav currentPath="/precos" />
         <Footer />
         <WhatsAppFloat />

@@ -2,6 +2,8 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HubFAQSection from "@/components/HubFAQSection";
+import { HUB_FAQS } from "@/data/hubFaqs";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { tecnicosCategories } from "@/data/tecnicosCategories";
@@ -93,7 +95,8 @@ const Tecnicos = () => {
               </div>
             </div>
           </section>
-        </main>
+                <HubFAQSection faqs={HUB_FAQS.tecnicos} subtitle="Equipe própria, identificada e com garantia contratual." />
+</main>
         <Footer />
         <WhatsAppFloat />
       </div>

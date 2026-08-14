@@ -1,6 +1,8 @@
 import { Helmet } from "react-helmet-async";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import HubFAQSection from "@/components/HubFAQSection";
+import { HUB_FAQS } from "@/data/hubFaqs";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ServicesSection from "@/components/ServicesSection";
 import PriceSection from "@/components/PriceSection";
@@ -191,7 +193,8 @@ const Servicos = () => {
           </section>
 
           <PriceSection />
-        </main>
+                <HubFAQSection faqs={HUB_FAQS.servicos} subtitle="Como escolher, combinar e agendar os serviços." />
+</main>
         <Footer />
         <WhatsAppFloat />
       </div>
