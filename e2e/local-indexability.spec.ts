@@ -44,6 +44,15 @@ test.describe("JSON-LD das rotas /local/*", () => {
   for (const rota of ROTAS.filter((r) => r.startsWith("/local/"))) {
     test(`grafo único e sem @id duplicado: ${rota}`, async ({ page }) => {
       await page.goto(rota, { waitUntil: "domcontentloaded" });
+      // Helmet injeta o grafo da rota após a hidratação.
+      await page.waitForFunction(
+        () =>
+          [...document.querySelectorAll('script[type="application/ld+json"]')].some((s) =>
+            (s.textContent || "").includes("#service"),
+          ),
+        undefined,
+        { timeout: 15_000 },
+      );
       const blocos = await page.locator('script[type="application/ld+json"]').allTextContents();
       const nodes = flat(blocos.map((b) => JSON.parse(b)));
 
