@@ -124,6 +124,15 @@ const GlobalWhatsAppQuizInterceptor = () => {
     if (!next) {
       dismissedRef.current = true;
       clearFallback();
+      // Remove o hash de agendamento para que fechar não reabra depois.
+      try {
+        const hash = (window.location.hash || "").toLowerCase();
+        if (SCHEDULING_HASHES.has(hash)) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch {
+        /* noop */
+      }
     }
     setOpen(next);
   };
