@@ -5,7 +5,9 @@ import { HelmetProvider } from "react-helmet-async";
 import AreasAtendidas from "@/pages/AreasAtendidas";
 import { bairroInternalPath, allBairroInternalPaths } from "@/data/areaLinks";
 
-const helmetContext: { helmet?: { script: { toString(): string } } } = {};
+import type { HelmetServerState } from "react-helmet-async";
+
+const helmetContext: { helmet?: HelmetServerState } = {};
 
 const renderPage = () =>
   render(
