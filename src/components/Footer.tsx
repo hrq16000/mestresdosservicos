@@ -194,7 +194,7 @@ const Footer = () => {
               <img
                 src={logo}
                 alt="Mestre dos Serviços"
-                className="h-20 md:h-24 w-auto object-contain"
+                className="h-16 md:h-20 w-auto object-contain bg-background rounded-lg p-2"
                 width={280}
                 height={96}
                 loading="lazy"
