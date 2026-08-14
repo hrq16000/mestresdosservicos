@@ -301,6 +301,16 @@ const AreasAtendidas = () => (
         </div>
       </section>
 
+      <section className="py-8 border-t border-border/40">
+        <div className="container max-w-4xl text-sm text-muted-foreground">
+          Procurando a página exata do seu bairro e serviço? Consulte o{" "}
+          <Link to="/diretorio-de-localidades" className="underline font-medium text-foreground">
+            diretório completo de localidades
+          </Link>{" "}
+          — índice cidade → bairro → serviço.
+        </div>
+      </section>
+
       <InternalLinkHub
         title="Links úteis para decidir mais rápido"
         exclude={["/areas-atendidas"]}
