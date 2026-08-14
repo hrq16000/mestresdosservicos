@@ -41,3 +41,10 @@ export const SEGMENT_LABEL: Record<CasoPredial["segmento"], string> = {
   empresa: "Empresa",
   alto_padrao: "Alto padrão",
 };
+
+/** Serviços presentes nos cases (rota canônica + rótulo) para filtro público. */
+export const CASE_SERVICES: { to: string; label: string }[] = Array.from(
+  new Map(
+    CASES_PREDIAIS.flatMap((c) => c.servicosRelacionados).map((s) => [s.to, s]),
+  ).values(),
+).sort((a, b) => a.label.localeCompare(b.label, "pt-BR"));
