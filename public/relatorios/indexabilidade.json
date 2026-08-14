@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-08-14T17:09:40.313Z",
+  "generatedAt": "2026-08-14T22:31:15.171Z",
   "indexaveis": 1233,
   "noindex": 1,
-  "problemas": 0,
+  "problemas": 6,
   "rows": [
     {
       "path": "/",
@@ -543,6 +543,48 @@
       "path": "/conserto-ferramentas-colombo",
       "status": "indexavel",
       "issues": []
+    },
+    {
+      "path": "/conserto-som-audio",
+      "status": "problema",
+      "issues": [
+        "ausente dos sitemaps"
+      ]
+    },
+    {
+      "path": "/conserto-micro-system",
+      "status": "problema",
+      "issues": [
+        "ausente dos sitemaps"
+      ]
+    },
+    {
+      "path": "/conserto-radio",
+      "status": "problema",
+      "issues": [
+        "ausente dos sitemaps"
+      ]
+    },
+    {
+      "path": "/conserto-caixa-de-som",
+      "status": "problema",
+      "issues": [
+        "ausente dos sitemaps"
+      ]
+    },
+    {
+      "path": "/conserto-fonte-scooter",
+      "status": "problema",
+      "issues": [
+        "ausente dos sitemaps"
+      ]
+    },
+    {
+      "path": "/conserto-amplificador",
+      "status": "problema",
+      "issues": [
+        "ausente dos sitemaps"
+      ]
     },
     {
       "path": "/faq-eletrica",

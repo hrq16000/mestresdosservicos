@@ -1,12 +1,12 @@
 # Auditoria de indexabilidade
 
-Gerado por `scripts/audit-indexability.ts` — 1234 rotas.
+Gerado por `scripts/audit-indexability.ts` — 1240 rotas.
 
 | Métrica | Valor |
 | --- | --- |
 | Indexáveis sem pendência | 1233 |
 | Noindex intencional (admin/transacional) | 1 |
-| Com pendência | 0 |
+| Com pendência | 6 |
 | Canonical autorreferente no domínio único | OK |
 | Páginas sem H1 detectável | 8 |
 
@@ -14,9 +14,16 @@ Gerado por `scripts/audit-indexability.ts` — 1234 rotas.
 
 | Página | Status | Pendências |
 | --- | --- | --- |
+| `/conserto-amplificador` | problema | ausente dos sitemaps |
+| `/conserto-caixa-de-som` | problema | ausente dos sitemaps |
+| `/conserto-fonte-scooter` | problema | ausente dos sitemaps |
+| `/conserto-micro-system` | problema | ausente dos sitemaps |
+| `/conserto-radio` | problema | ausente dos sitemaps |
+| `/conserto-som-audio` | problema | ausente dos sitemaps |
 | `/` | indexavel | — |
 | `/ajuda-urgente` | indexavel | — |
 | `/araucaria` | indexavel | — |
+| `/areas-atendidas` | indexavel | — |
 | `/assistencia-premium` | indexavel | — |
 | `/assistencia-tecnica` | indexavel | — |
 | `/assistencia-tecnica-araucaria` | indexavel | — |
@@ -44,7 +51,18 @@ Gerado por `scripts/audit-indexability.ts` — 1234 rotas.
 | `/bairro/portao-curitiba` | indexavel | — |
 | `/bairro/santa-felicidade-curitiba` | indexavel | — |
 | `/bairro/xaxim-curitiba` | indexavel | — |
+| `/bairros-atendidos` | indexavel | — |
 | `/blog` | indexavel | — |
+| `/blog/acer-vs-lenovo-melhor-notebook-2026` | indexavel | — |
+| `/blog/altura-do-modem-faz-diferenca-internet-lenta` | indexavel | — |
+| `/blog/ar-condicionado-nao-gela-causas-conserto` | indexavel | — |
+| `/blog/assistencia-tecnica-informatica-curitiba` | indexavel | — |
+| `/blog/casa-container-2-dormitorios-r-76500` | indexavel | — |
+| `/blog/casa-container-suspensa-150-mil-parana` | indexavel | — |
+| `/blog/categoria/assistencia-tecnica` | indexavel | — |
+| `/blog/categoria/assistencia-tecnica/curitiba` | indexavel | — |
+| `/blog/categoria/assistencia-tecnica/pinhais` | indexavel | — |
+| `/blog/categoria/assistencia-tecnica/sao-jose-dos-pinhais` | indexavel | — |
 | `/blog/categoria/cftv` | indexavel | — |
 | `/blog/categoria/cftv/curitiba` | indexavel | — |
 | `/blog/categoria/cftv/pinhais` | indexavel | — |
@@ -61,12 +79,18 @@ Gerado por `scripts/audit-indexability.ts` — 1234 rotas.
 | `/blog/categoria/eletronicos/curitiba` | indexavel | — |
 | `/blog/categoria/eletronicos/pinhais` | indexavel | — |
 | `/blog/categoria/eletronicos/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/facilities` | indexavel | — |
+| `/blog/categoria/facilities/curitiba` | indexavel | — |
 | `/blog/categoria/facilities/pinhais` | indexavel | — |
 | `/blog/categoria/facilities/sao-jose-dos-pinhais` | indexavel | — |
 | `/blog/categoria/hidraulica` | indexavel | — |
 | `/blog/categoria/hidraulica/curitiba` | indexavel | — |
 | `/blog/categoria/hidraulica/pinhais` | indexavel | — |
 | `/blog/categoria/hidraulica/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/categoria/informatica` | indexavel | — |
+| `/blog/categoria/informatica/curitiba` | indexavel | — |
+| `/blog/categoria/informatica/pinhais` | indexavel | — |
+| `/blog/categoria/informatica/sao-jose-dos-pinhais` | indexavel | — |
 | `/blog/categoria/internet-e-redes` | indexavel | — |
 | `/blog/categoria/internet-e-redes/curitiba` | indexavel | — |
 | `/blog/categoria/internet-e-redes/pinhais` | indexavel | — |
@@ -87,9 +111,74 @@ Gerado por `scripts/audit-indexability.ts` — 1234 rotas.
 | `/blog/categoria/premium/curitiba` | indexavel | — |
 | `/blog/categoria/premium/pinhais` | indexavel | — |
 | `/blog/categoria/premium/sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/cftv-residencial-quantas-cameras` | indexavel | — |
+| `/blog/como-contratar-empresa-de-facilities-em-curitiba` | indexavel | — |
+| `/blog/como-contratar-empresa-facilities-curitiba-checklist` | indexavel | — |
+| `/blog/como-escolher-eletricista-curitiba` | indexavel | — |
+| `/blog/como-funciona-orcamento-pre-aprovado` | indexavel | — |
+| `/blog/computador-lento-como-resolver` | indexavel | — |
+| `/blog/conserto-maquina-de-lavar-sao-jose-dos-pinhais` | indexavel | — |
+| `/blog/conserto-placa-mae-notebook-curitiba` | indexavel | — |
+| `/blog/desentupimento-emergencia-quando-chamar` | indexavel | — |
+| `/blog/formatacao-notebook-com-backup-seguro` | indexavel | — |
+| `/blog/geladeira-fazendo-barulho-quando-preocupar` | indexavel | — |
+| `/blog/instalacao-ar-condicionado-split-curitiba-preco-2026` | indexavel | — |
+| `/blog/internet-lenta-modem-ou-operadora-como-descobrir` | indexavel | — |
+| `/blog/iphone-bateria-viciada-quando-trocar` | indexavel | — |
+| `/blog/limpeza-interna-pc-curitiba` | indexavel | — |
+| `/blog/manutencao-computador-comum-curitiba` | indexavel | — |
+| `/blog/manutencao-pc-gamer-curitiba` | indexavel | — |
+| `/blog/manutencao-predial-preventiva-corretiva-curitiba` | indexavel | — |
+| `/blog/manutencao-preventiva-eletrica-residencial` | indexavel | — |
+| `/blog/maquina-de-lavar-nao-centrifuga-causas` | indexavel | — |
+| `/blog/marido-de-aluguel-o-que-faz` | indexavel | — |
+| `/blog/montagem-moveis-planejados-tok-stok-mobly` | indexavel | — |
+| `/blog/notebook-nao-liga-o-que-fazer` | indexavel | — |
+| `/blog/o-que-e-facilities-guia-completo` | indexavel | — |
+| `/blog/pasta-termica-ouro-prata-vs-barata-durabilidade` | indexavel | — |
+| `/blog/pintura-interna-quanto-custa-2026` | indexavel | — |
+| `/blog/pmoc-ar-condicionado-curitiba-guia` | indexavel | — |
+| `/blog/provedores-internet-bairro-viram-operadora-celular-curitiba` | indexavel | — |
+| `/blog/reparo-macbook-iphone-curitiba` | indexavel | — |
+| `/blog/steel-frame-60m2-curitiba-2800-m2` | indexavel | — |
+| `/blog/suporte-remoto-anydesk-curitiba` | indexavel | — |
+| `/blog/tcl-roku-tvs-bricadas-atualizacao-software-tem-conserto` | indexavel | — |
+| `/blog/tv-com-tela-quebrada-vale-a-pena-consertar` | indexavel | — |
+| `/blog/tv-loop-reboot-reinicia-sozinha-firmware-emmc` | indexavel | — |
+| `/blog/tv-nao-liga-led-vermelho-piscando-conserto-curitiba` | indexavel | — |
+| `/blog/tv-tela-preta-com-som-backlight-tcon-conserto` | indexavel | — |
+| `/blog/vasos-sanitarios-inteligentes-instalacao-curitiba` | indexavel | — |
+| `/blog/zeladoria-predial-curitiba-o-que-faz` | indexavel | — |
 | `/campo-largo` | indexavel | — |
+| `/capital/aracaju` | indexavel | — |
+| `/capital/belem` | indexavel | — |
+| `/capital/belo-horizonte` | indexavel | — |
+| `/capital/boa-vista` | indexavel | — |
+| `/capital/brasilia` | indexavel | — |
+| `/capital/campo-grande` | indexavel | — |
+| `/capital/cuiaba` | indexavel | — |
+| `/capital/florianopolis` | indexavel | — |
+| `/capital/fortaleza` | indexavel | — |
+| `/capital/goiania` | indexavel | — |
+| `/capital/joao-pessoa` | indexavel | — |
+| `/capital/macapa` | indexavel | — |
+| `/capital/maceio` | indexavel | — |
+| `/capital/manaus` | indexavel | — |
+| `/capital/natal` | indexavel | — |
+| `/capital/palmas` | indexavel | — |
+| `/capital/porto-alegre` | indexavel | — |
+| `/capital/porto-velho` | indexavel | — |
+| `/capital/recife` | indexavel | — |
+| `/capital/rio-branco` | indexavel | — |
+| `/capital/rio-de-janeiro` | indexavel | — |
+| `/capital/salvador` | indexavel | — |
+| `/capital/sao-luis` | indexavel | — |
+| `/capital/sao-paulo` | indexavel | — |
+| `/capital/teresina` | indexavel | — |
+| `/capital/vitoria` | indexavel | — |
 | `/cases-b2b` | indexavel | — |
 | `/cftv` | indexavel | — |
+| `/cidades-atendidas` | indexavel | — |
 | `/colombo` | indexavel | — |
 | `/como-escolher-tecnico-preco-prazo` | indexavel | — |
 | `/como-funciona` | indexavel | — |
@@ -225,96 +314,7 @@ Gerado por `scripts/audit-indexability.ts` — 1234 rotas.
 | `/local/cftv-emiliano-perneta-pinhais-pinhais` | indexavel | — |
 | `/local/cftv-estancia-pinhais-pinhais` | indexavel | — |
 | `/local/cftv-fanny-curitiba` | indexavel | — |
-| `/local/cftv-fazendinha-curitiba` | indexavel | — |
-| `/local/cftv-ganchinho-curitiba` | indexavel | — |
-| `/local/cftv-guabirotuba-curitiba` | indexavel | — |
-| `/local/cftv-guaira-curitiba` | indexavel | — |
-| `/local/cftv-guarituba-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-guatupe-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-hauer-curitiba` | indexavel | — |
-| `/local/cftv-hugo-lange-curitiba` | indexavel | — |
-| `/local/cftv-independencia-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-ipe-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-jardim-amelia-pinhais-pinhais` | indexavel | — |
-| `/local/cftv-jardim-bela-vista-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-jardim-botanico-curitiba` | indexavel | — |
-| `/local/cftv-jardim-claudia-pinhais-pinhais` | indexavel | — |
-| `/local/cftv-jardim-das-americas-curitiba` | indexavel | — |
-| `/local/cftv-jardim-esmeralda-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-jardim-italia-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-jardim-karla-pinhais-pinhais` | indexavel | — |
-| `/local/cftv-jardim-social-curitiba` | indexavel | — |
-| `/local/cftv-juveve-curitiba` | indexavel | — |
-| `/local/cftv-lamenha-grande-curitiba` | indexavel | — |
-| `/local/cftv-lamenha-pequena-curitiba` | indexavel | — |
-| `/local/cftv-lindoia-curitiba` | indexavel | — |
-| `/local/cftv-maria-antonieta-pinhais-pinhais` | indexavel | — |
-| `/local/cftv-marumbi-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-merces-curitiba` | indexavel | — |
-| `/local/cftv-miringuava-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-mossungue-curitiba` | indexavel | — |
-| `/local/cftv-novo-mundo-curitiba` | indexavel | — |
-| `/local/cftv-orleans-curitiba` | indexavel | — |
-| `/local/cftv-ouro-fino-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-palmital-pinhais-pinhais` | indexavel | — |
-| `/local/cftv-parolin-curitiba` | indexavel | — |
-| `/local/cftv-pedro-moro-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-pilarzinho-curitiba` | indexavel | — |
-| `/local/cftv-pinheirinho-curitiba` | indexavel | — |
-| `/local/cftv-planta-aracatuba-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-planta-deodoro-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-pompeia-curitiba` | indexavel | — |
-| `/local/cftv-portao-curitiba` | indexavel | — |
-| `/local/cftv-prado-velho-curitiba` | indexavel | — |
-| `/local/cftv-quissisana-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-reboucas-curitiba` | indexavel | — |
-| `/local/cftv-recreio-da-serra-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-riacho-doce-curitiba` | indexavel | — |
-| `/local/cftv-riacho-doce-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-rio-pequeno-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-riviera-curitiba` | indexavel | — |
-| `/local/cftv-roseira-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-san-pietro-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-santa-candida-curitiba` | indexavel | — |
-| `/local/cftv-santa-felicidade-curitiba` | indexavel | — |
-| `/local/cftv-santa-monica-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-santa-quiteria-curitiba` | indexavel | — |
-| `/local/cftv-santo-inacio-curitiba` | indexavel | — |
-| `/local/cftv-sao-braz-curitiba` | indexavel | — |
-| `/local/cftv-sao-cristovao-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-sao-francisco-curitiba` | indexavel | — |
-| `/local/cftv-sao-joao-curitiba` | indexavel | — |
-| `/local/cftv-sao-lourenco-curitiba` | indexavel | — |
-| `/local/cftv-sao-marcos-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-sao-miguel-curitiba` | indexavel | — |
-| `/local/cftv-sao-pedro-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-sitio-cercado-curitiba` | indexavel | — |
-| `/local/cftv-sitio-cercado-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/local/cftv-taruma-curitiba` | indexavel | — |
-| `/local/cftv-tatuquara-curitiba` | indexavel | — |
-| `/local/cftv-tingui-curitiba` | indexavel | — |
-| `/local/cftv-uberaba-curitiba` | indexavel | — |
-| `/local/cftv-umbara-curitiba` | indexavel | — |
-| `/local/cftv-vargem-grande-pinhais-pinhais` | indexavel | — |
-| `/local/cftv-vila-fuck-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-vila-izabel-curitiba` | indexavel | — |
-| `/local/cftv-vila-macedo-piraquara-piraquara` | indexavel | — |
-| `/local/cftv-vista-alegre-curitiba` | indexavel | — |
-| `/local/cftv-weissopolis-pinhais-pinhais` | indexavel | — |
-| `/local/cftv-xaxim-curitiba` | indexavel | — |
-| `/local/cftv-zacarias-sjp-sao-jose-dos-pinhais` | indexavel | — |
-| `/mapa-do-site` | indexavel | — |
-| `/marido-de-aluguel` | indexavel | — |
-| `/modelos-whatsapp` | indexavel | — |
-| `/montagem-moveis` | indexavel | — |
-| `/montagem-moveis-agua-verde-curitiba` | indexavel | — |
-| `/montagem-moveis-araucaria` | indexavel | — |
-| `/montagem-moveis-batel-curitiba` | indexavel | — |
-| `/montagem-moveis-campo-largo` | indexavel | — |
-| `/montagem-moveis-centro-curitiba` | indexavel | — |
-| `/montagem-moveis-colombo` | indexavel | — |
-| `/montagem-moveis-curitiba` | indexavel | — |
-| … | +934 rotas | ver JSON |
+| … | +940 rotas | ver JSON |
 
 ## Páginas sem H1 detectável
 
