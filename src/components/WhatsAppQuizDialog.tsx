@@ -554,6 +554,19 @@ const WhatsAppQuizDialog = ({
   const geoBtnRef = useRef<HTMLButtonElement>(null);
   // Garante que tentamos auto-detectar apenas uma vez por abertura
   const autoGeoTriedRef = useRef(false);
+  /**
+   * Precedência de localização na triagem:
+   *   1) contexto ativo da página/rota ou props (defaultCity/defaultNeighborhood)
+   *   2) captura silenciosa de Geo/IP feita AGORA (prevalece sobre histórico)
+   *   3) perfil histórico salvo no localStorage (apenas como preenchimento inicial)
+   *   4) digitação manual do usuário (sempre soberana depois de editar)
+   */
+  const manualLocationRef = useRef(false);
+  const historicalCityRef = useRef(false);
+  /** Cidade vinda do perfil histórico (para saber se a captura atual difere). */
+  const savedCityRef = useRef<string>("");
+  /** true quando a captura silenciosa falhou (API bloqueada/offline). */
+  const [geoFallback, setGeoFallback] = useState(false);
 
   // Carrega progresso salvo do localStorage ao abrir
   useEffect(() => {
@@ -580,6 +593,10 @@ const WhatsAppQuizDialog = ({
     // 1) Carrega localização global salva (selector / GPS / IP) como fallback
     const saved = getUserLocation();
     if (saved) {
+      // Dado histórico: entra só como preenchimento inicial e pode ser
+      // sobrescrito pela captura silenciosa desta triagem.
+      if (!defaultCity && !ctx.city && saved.city) historicalCityRef.current = true;
+      savedCityRef.current = saved.city || "";
       if (!defaultCity && saved.city) setCity((c) => c || saved.city);
       if (!defaultNeighborhood && saved.neighborhood) {
         const cityForMatch = saved.city || defaultCity || "";
@@ -619,26 +636,37 @@ const WhatsAppQuizDialog = ({
     } catch {}
     // 3) Tenta IP em background sempre que ainda não houver cidade resolvida
     //    (não trava o quiz se falhar — usuário pode digitar manualmente)
-    if (defaultCity || defaultNeighborhood || ctx.city) setLocationSource((s) => s || "page");
-    setTimeout(() => {
-      setCity((cur) => {
-        if (cur) return cur;
-        detectByIP()
-          .then((r) => {
-            if (!r?.city) return;
-            setCity((c) => {
-              if (c) return c;
-              if (CITIES.includes(r.city)) return r.city;
-              setCustomCity(r.city);
-              return "Outra";
-            });
-            setDetectedHint({ city: r.city, source: "ip", dismissed: false });
-            setLocationSource((s) => s || "ip");
-          })
-          .catch(() => {});
-        return cur;
-      });
-    }, 0);
+    const hasActiveContext = !!(defaultCity || defaultNeighborhood || ctx.city);
+    manualLocationRef.current = false;
+    setGeoFallback(false);
+    if (hasActiveContext) {
+      setLocationSource((s) => s || "page");
+    } else {
+      // Captura silenciosa (Geo/IP + provedor) — invisível para o usuário.
+      // O que for detectado agora prevalece sobre o perfil histórico salvo.
+      void detectByIP()
+        .then((r) => {
+          if (manualLocationRef.current) return;
+          if (!r?.city) {
+            setGeoFallback(true);
+            return;
+          }
+          const cityChanged = savedCityRef.current && savedCityRef.current !== r.city;
+          if (CITIES.includes(r.city)) {
+            setCity(r.city);
+            setCustomCity("");
+          } else {
+            setCity("Outra");
+            setCustomCity(r.city);
+          }
+          if (r.neighborhood) setNeighborhood(r.neighborhood);
+          else if (historicalCityRef.current && cityChanged) setNeighborhood("");
+          historicalCityRef.current = false;
+          setDetectedHint({ city: r.city, source: "ip", dismissed: false });
+          setLocationSource("ip");
+        })
+        .catch(() => setGeoFallback(true));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -1231,7 +1259,7 @@ const WhatsAppQuizDialog = ({
             >
               <CheckCircle2 className="h-3.5 w-3.5 text-secondary shrink-0 mt-0.5" />
               <span className="text-foreground/80">
-                Detectamos que você está vendo
+                {inferredService ? "Detectamos que você está vendo" : "Atendimento"}
                 {inferredService ? <> <strong>{inferredService}</strong></> : null}
                 {inferredNeighborhood ? <> em <strong>{inferredNeighborhood}</strong></> : inferredCity ? <> em <strong>{inferredCity}</strong></> : null}
                 {inferredNeighborhood && inferredCity ? <>, <strong>{inferredCity}</strong></> : null}
@@ -1563,6 +1591,16 @@ const WhatsAppQuizDialog = ({
               )}
             </div>
             <div className="grid grid-cols-2 gap-2">
+              {geoFallback && !city && !customCity && (
+                <div
+                  data-testid="quiz-location-fallback"
+                  className="col-span-2 rounded-md border border-secondary/40 bg-secondary/10 px-2.5 py-2 text-[11px] leading-snug text-foreground/90"
+                  role="status"
+                >
+                  Não conseguimos identificar sua região automaticamente.{" "}
+                  <strong>Informe cidade e bairro abaixo</strong> — a mensagem do WhatsApp já sai pronta com esses dados.
+                </div>
+              )}
               <div>
                 <Label className="mb-1 block text-xs flex items-center justify-between gap-1">
                   <span>Cidade</span>
@@ -1572,6 +1610,7 @@ const WhatsAppQuizDialog = ({
                       className="text-[10px] text-muted-foreground hover:text-foreground underline"
                       onClick={() => {
                         setLocationSource("manual");
+                        manualLocationRef.current = true;
                         setCity("");
                         setCustomCity("");
                         setNeighborhood("");
@@ -1588,6 +1627,8 @@ const WhatsAppQuizDialog = ({
                   value={city === "Outra" ? customCity : city}
                   onChange={(e) => {
                     setLocationSource("manual");
+                    manualLocationRef.current = true;
+                    setGeoFallback(false);
                     setAddressConfirmed(false);
                     const v = e.target.value;
                     if (CITIES.includes(v) && v !== "Outra") {
@@ -1627,6 +1668,8 @@ const WhatsAppQuizDialog = ({
                   value={neighborhood}
                   onChange={(e) => {
                     setNeighborhood(e.target.value);
+                    manualLocationRef.current = true;
+                    setGeoFallback(false);
                     setAddressConfirmed(false);
                   }}
                   placeholder={BAIRRO_HINT_BY_SERVICE[service] || "Ex: Batel, Centro…"}

@@ -14,6 +14,16 @@ const FUNNEL_MAP: Record<string, FunnelEventType> = {
 };
 
 /**
+ * Nomes canônicos de conversão no GA4. Mantemos os eventos legados
+ * (`whatsapp_click` / `phone_click`) para não quebrar relatórios antigos e
+ * espelhamos cada disparo com o nome novo usado nas conversões do GA4.
+ */
+const GA4_ALIAS: Record<string, string> = {
+  whatsapp_click: "click_whatsapp",
+  phone_click: "click_call",
+};
+
+/**
  * Click/conversion tracking helper.
  * Envia para Google Ads (gtag) + dataLayer (GTM/GA4) sem quebrar se nada existir.
  */
@@ -136,6 +146,14 @@ export function trackClick(params: TrackParams) {
     window.dataLayer.push(payload);
     if (typeof window.gtag === "function") {
       window.gtag("event", params.event, payload);
+    }
+    // Espelho com o nome canônico de conversão (segmentado por device_type,
+    // lead_channel — SEO local vs Google Ads — e viewport_bucket).
+    const alias = GA4_ALIAS[params.event];
+    if (alias) {
+      const aliasPayload = { ...payload, event: alias, source_event: params.event };
+      window.dataLayer.push(aliasPayload);
+      if (typeof window.gtag === "function") window.gtag("event", alias, aliasPayload);
     }
     // Persistência do funil no backend (somente os 4 eventos da allowlist).
     const funnelType = FUNNEL_MAP[params.event];
@@ -292,6 +310,21 @@ export const trackSearch = (extra: Omit<TrackParams, "event"> = {}) =>
 /** Download de PDF (pré-OS, checklist, tabela) — mede material entregue ao lead. */
 export const trackPdfDownload = (extra: Omit<TrackParams, "event"> = {}) =>
   trackClick({ event: "pdf_download", category: "conversion", ...extra });
+
+/**
+ * Funil de urgência (banner "atendendo agora", plantão 24h, emergência).
+ * `stage` = trigger | view | click, para medir da exibição até a conversão.
+ */
+export const trackUrgency = (
+  stage: "trigger" | "view" | "click",
+  extra: Omit<TrackParams, "event"> = {},
+) =>
+  trackClick({
+    event: "urgency_funnel",
+    category: stage === "click" ? "conversion" : "engagement",
+    label: stage,
+    ...extra,
+  });
 
 /** Upload de foto/vídeo obrigatório concluído em quiz/wizard. */
 export const trackMediaUpload = (extra: Omit<TrackParams, "event"> = {}) =>

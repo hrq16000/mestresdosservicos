@@ -7,6 +7,8 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import InternalLinkHub from "@/components/InternalLinkHub";
+import ServiceAreaMapCuritiba from "@/components/ServiceAreaMapCuritiba";
+import BairroQuizChips from "@/components/BairroQuizChips";
 import { locations } from "@/data/locations";
 
 const CANONICAL = "https://www.mestredosservicos.com.br/areas-atendidas";
@@ -47,6 +49,17 @@ const cidades = CIDADES.map((key) => {
 
 const MAP_SRC =
   "https://www.openstreetmap.org/export/embed.html?bbox=-49.55%2C-25.68%2C-48.95%2C-25.20&layer=mapnik&marker=-25.4284%2C-49.2733";
+
+/** Estimativa operacional média de deslocamento por cidade (não é promessa contratual). */
+const ETA_POR_CIDADE: Record<string, string> = {
+  curitiba: "25 a 60 min",
+  "sao-jose-dos-pinhais": "45 a 80 min",
+  pinhais: "40 a 70 min",
+  colombo: "45 a 80 min",
+  araucaria: "50 a 90 min",
+  "campo-largo": "60 a 100 min",
+  piraquara: "60 a 100 min",
+};
 
 const FAQS = [
   {
@@ -181,6 +194,7 @@ const AreasAtendidas = () => (
         <p className="mt-2 text-xs text-muted-foreground">
           Mapa base: OpenStreetMap. Raio aproximado de atendimento a partir de Curitiba.
         </p>
+        <ServiceAreaMapCuritiba className="mt-8" />
       </section>
 
       <section className="border-t border-border bg-muted/20">
@@ -197,17 +211,18 @@ const AreasAtendidas = () => (
                   <span className="text-xs font-normal text-muted-foreground">
                     ({c.neighborhoods.length} bairros listados)
                   </span>
+                  <span className="inline-flex items-center rounded-full bg-secondary/15 px-2 py-0.5 text-[11px] font-medium text-foreground/80">
+                    Deslocamento estimado: {ETA_POR_CIDADE[c.slug] ?? "sob consulta"}
+                  </span>
                 </h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {c.neighborhoods.map((b) => (
-                    <li
-                      key={`${c.slug}-${slugify(b)}`}
-                      className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-xs text-card-foreground"
-                    >
-                      {b}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Clique no seu bairro para abrir a triagem com a localidade já preenchida.
+                </p>
+                <BairroQuizChips
+                  city={c.name}
+                  citySlug={c.slug}
+                  neighborhoods={c.neighborhoods}
+                />
                 <div className="mt-3">
                   <WhatsAppCTAButton
                     surface="areas_atendidas_cidade"
