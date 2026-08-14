@@ -9,8 +9,8 @@ const ROTAS = [
   "/local/eletricista-batel-curitiba",
   "/local/encanador-centro-curitiba",
   "/local/pintor-agua-verde-curitiba",
-  "/local/marido-centro-pinhais",
-  "/local/cftv-centro-araucaria",
+  "/local/marido-centro-pinhais-pinhais",
+  "/local/cftv-centro-araucaria-araucaria",
 ];
 
 type Node = Record<string, unknown>;

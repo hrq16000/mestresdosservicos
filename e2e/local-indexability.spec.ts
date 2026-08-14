@@ -11,9 +11,9 @@ const ROTAS = [
   "/local/eletricista-batel-curitiba",
   "/local/encanador-centro-curitiba",
   "/local/pintor-agua-verde-curitiba",
-  "/local/marido-centro-pinhais",
-  "/local/informatica-centro-colombo",
-  "/local/cftv-centro-araucaria",
+  "/local/marido-centro-pinhais-pinhais",
+  "/local/informatica-centro-colombo-colombo",
+  "/local/cftv-centro-araucaria-araucaria",
   "/areas-atendidas",
   "/diretorio-de-localidades",
 ];
