@@ -15,7 +15,7 @@ const SITE = "https://www.mestredosservicos.com.br";
 const ROOT = path.resolve(process.cwd(), "public");
 
 
-const appSource = fs.readFileSync(path.resolve(process.cwd(), "src/App.tsx"), "utf8");
+const appSource = fs.readFileSync(path.resolve(process.cwd(), "scripts/.generated/route-manifest.txt"), "utf8");
 const routes = Array.from(appSource.matchAll(/path="([^"]+)"/g)).map((m) => m[1]);
 const staticRoutes = new Set(routes.filter((r) => !r.includes(":") && !r.includes("*")));
 const dynamicRoutes = routes

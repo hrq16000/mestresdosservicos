@@ -30,7 +30,7 @@ if (errors.length) {
 }
 
 // ---------- escopo: exatamente três páginas, zero URL nova ----------
-const app = fs.readFileSync("src/App.tsx", "utf8");
+const app = fs.readFileSync("scripts/.generated/route-manifest.txt", "utf8");
 for (const p of Object.values(PAGES)) {
   if (!app.includes(`path="${p.route}"`)) errors.push(`Rota não registrada em App.tsx: ${p.route}`);
 }

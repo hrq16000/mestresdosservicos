@@ -23,7 +23,7 @@ if (indexable.length > MAX_INDEXABLE_GUIDES) {
   errors.push(`Mais de ${MAX_INDEXABLE_GUIDES} guias indexáveis registrados (${indexable.length}).`);
 }
 
-const appTsx = read("src/App.tsx");
+const appTsx = read("scripts/.generated/route-manifest.txt");
 const sitemap = read("public/sitemap-services.xml");
 const today = new Date().toISOString().slice(0, 10);
 
@@ -31,7 +31,7 @@ for (const e of indexable) {
   const src = read(e.file);
   if (!src) { errors.push(`${e.slug}: arquivo ${e.file} não encontrado.`); continue; }
 
-  if (!appTsx.includes(`path="${e.slug}"`)) errors.push(`${e.slug}: rota ausente em src/App.tsx.`);
+  if (!appTsx.includes(`path="${e.slug}"`)) errors.push(`${e.slug}: rota ausente em scripts/.generated/route-manifest.txt.`);
   if (!src.includes(e.canonical)) errors.push(`${e.slug}: canonical ausente na página.`);
   if (!sitemap.includes(e.canonical)) errors.push(`${e.slug}: canonical ausente no sitemap.`);
   if (e.reviewedAt > today) errors.push(`${e.slug}: reviewedAt no futuro (${e.reviewedAt}).`);

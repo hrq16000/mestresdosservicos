@@ -82,7 +82,7 @@ for (const [label, path] of Object.entries(PAGES)) {
 }
 
 // Não pode existir rota nova para as URLs da rodada.
-const app = readFileSync("src/App.tsx", "utf8");
+const app = readFileSync("scripts/.generated/route-manifest.txt", "utf8");
 for (const p of ["/servicos/manutencao-de-computador", "/servicos/upgrade-ssd-ram", "/servicos/redes-e-wifi"]) {
   const line = app.split("\n").find((l) => l.includes(`path="${p}"`));
   if (line && !line.includes("Navigate")) errors.push(`Rota ${p} deixou de ser redirect — escopo proíbe rota nova.`);
