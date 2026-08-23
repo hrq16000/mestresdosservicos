@@ -54,6 +54,10 @@ interface WhatsAppCTAButtonProps {
   size?: ButtonProps["size"];
   className?: string;
   noticeClassName?: string;
+  /** Override de cor do microcopy de valor inicial ("price hint"). Sem override
+   *  ele herda o --foreground do ancestral — em seções escuras (bg-hero) fica
+   *  ilegível. Passe text-primary-foreground/80 nesses contextos. */
+  priceHintClassName?: string;
   containerClassName?: string;
   icon?: ReactNode;
   showNotice?: boolean;
@@ -88,6 +92,7 @@ const WhatsAppCTAButton = ({
   size = "lg",
   className,
   noticeClassName,
+  priceHintClassName,
   containerClassName,
   icon,
   showNotice = false,
@@ -153,7 +158,10 @@ const WhatsAppCTAButton = ({
       </Button>
       {showPriceHint && priceHint && (
         <p
-          className="text-[11px] leading-tight text-center max-w-xs opacity-90"
+          className={cn(
+            "text-[11px] leading-tight text-center max-w-xs opacity-90",
+            priceHintClassName
+          )}
           data-testid="cta-price-hint"
         >
           {priceHint.line}. Valor final varia conforme complexidade, deslocamento e materiais.
