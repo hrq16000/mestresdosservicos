@@ -117,7 +117,7 @@ const WhatsAppCTAButton = ({
   const priceHint = startingCopyFor(defaultService);
 
   return (
-    <div className={cn("flex max-w-full flex-col items-center gap-1.5", fullWidth && "w-full", containerClassName)}>
+    <div className={cn("group flex max-w-full flex-col items-center gap-1.5", fullWidth && "w-full", containerClassName)}>
       <Button
         variant={variant}
         size={size}
@@ -126,11 +126,12 @@ const WhatsAppCTAButton = ({
         className={cn(
           // max-w-full + wrap evitam overflow horizontal em telas de 360/390px,
           // onde o rótulo longo do CTA estourava a viewport.
-          "gap-2 cta-shine cta-glow max-w-full whitespace-normal text-balance h-auto min-h-11 py-3",
+          "gap-2 cta-shine cta-glow interactive max-w-full whitespace-normal text-balance h-auto min-h-11 py-3",
           placement === "mid" && "shadow-md",
           fullWidth && "w-full",
           className
         )}
+
         onClick={() => {
           trackWhatsApp({
             surface,
@@ -164,16 +165,19 @@ const WhatsAppCTAButton = ({
             // tailwind-merge, então `priceHintClassName` sempre vence o padrão.
             // Chip com superfície própria (bg-card opaco): garante contraste AA
             // em qualquer seção — clara, escura (bg-hero) ou amarela — sem
-            // depender do que o ancestral define.
-            "text-[11px] leading-tight text-center max-w-xs rounded-md bg-card px-2 py-0.5 text-card-foreground",
+            // depender do que o ancestral define. Hover/focus/loading apenas
+            // reforçam a superfície (ver [data-price-hint] em styles.css).
+            "text-[11px] leading-tight text-center max-w-xs rounded-md bg-card px-2 py-0.5 text-card-foreground shadow-sm",
             priceHintClassName
           )}
           data-testid="cta-price-hint"
           data-price-hint="true"
+          data-loading={open ? "true" : "false"}
         >
           {priceHint.line}. Valor final varia conforme complexidade, deslocamento e materiais.
         </p>
       )}
+
       {showNotice && (
         <p
           className={cn(

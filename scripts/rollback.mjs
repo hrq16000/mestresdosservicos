@@ -1,34 +1,64 @@
 #!/usr/bin/env node
 /**
- * Rollback manual para a última build estável.
- * Use quando o health-check falhar e o rollback automático não rodar
- * (ex.: ambiente onde dist/ é regerado externamente).
+ * Rollback com um único comando.
  *
- * Como funciona:
- *  1. Health-check pós-build copia a build aprovada para
- *     .lovable/last-good-build/ e grava metadados em
- *     .lovable/last-good-build.json (release + timestamp).
- *  2. Este script copia .lovable/last-good-build/ → dist/ e imprime a
- *     release restaurada.
+ *   bun run rollback                 → restaura a última release estável
+ *   bun run rollback -- --tag <tag>  → restaura uma release específica
+ *   bun run rollback -- --list       → lista as releases disponíveis
  *
- * Uso:
- *   node scripts/rollback.mjs
+ * As releases são gravadas por scripts/release-tag.mjs (rodado no postbuild)
+ * em .lovable/releases/<tag>/, com índice em .lovable/releases.json.
+ * Fallback: .lovable/last-good-build/ (fluxo antigo do health-check).
  */
 import { existsSync, readFileSync, cpSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 
-const ROOT = resolve(process.cwd(), "dist");
-const BACKUP = resolve(process.cwd(), ".lovable/last-good-build");
-const MANIFEST = resolve(process.cwd(), ".lovable/last-good-build.json");
+const args = process.argv.slice(2);
+const arg = (n) => {
+  const i = args.indexOf(`--${n}`);
+  return i >= 0 ? args[i + 1] : undefined;
+};
 
-if (!existsSync(BACKUP) || !existsSync(MANIFEST)) {
-  console.error("❌ Nenhuma build estável encontrada em .lovable/last-good-build.");
-  console.error("   Rode `npm run build` em uma versão sabidamente boa antes.");
+const ROOT = process.cwd();
+const DIST = resolve(ROOT, "dist");
+const RELEASES_DIR = resolve(ROOT, ".lovable/releases");
+const INDEX = resolve(ROOT, ".lovable/releases.json");
+const LEGACY_BACKUP = resolve(ROOT, ".lovable/last-good-build");
+const LEGACY_MANIFEST = resolve(ROOT, ".lovable/last-good-build.json");
+
+const index = existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, "utf8")) : { releases: [] };
+
+if (args.includes("--list")) {
+  if (!index.releases.length) console.log("Nenhuma release versionada. Fallback: .lovable/last-good-build/");
+  index.releases.forEach((r, i) => console.log(`${i === 0 ? "→" : " "} ${r.tag}  ${r.timestamp}  ${r.commit ?? ""}`));
+  process.exit(0);
+}
+
+const wantedTag = arg("tag");
+const chosen = wantedTag
+  ? index.releases.find((r) => r.tag === wantedTag)
+  : index.releases[0];
+
+let source = null;
+let label = null;
+
+if (chosen && existsSync(resolve(RELEASES_DIR, chosen.tag))) {
+  source = resolve(RELEASES_DIR, chosen.tag);
+  label = `${chosen.tag} (${chosen.timestamp})`;
+} else if (!wantedTag && existsSync(LEGACY_BACKUP) && existsSync(LEGACY_MANIFEST)) {
+  const manifest = JSON.parse(readFileSync(LEGACY_MANIFEST, "utf8"));
+  source = LEGACY_BACKUP;
+  label = `${manifest.release} (${manifest.timestamp})`;
+}
+
+if (!source) {
+  console.error("❌ Nenhuma build estável encontrada para restaurar.");
+  console.error("   Liste as opções com: bun run rollback -- --list");
   process.exit(1);
 }
 
-const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
-console.log(`↩️  Restaurando release ${manifest.release} (build ${manifest.timestamp})…`);
-rmSync(ROOT, { recursive: true, force: true });
-cpSync(BACKUP, ROOT, { recursive: true });
+console.log(`↩️  Restaurando release ${label}…`);
+rmSync(DIST, { recursive: true, force: true });
+cpSync(source, DIST, { recursive: true });
 console.log("✅ Rollback concluído. Publique novamente para promover a build estável.");
+console.log("   Valide com: bun run smoke:prod");

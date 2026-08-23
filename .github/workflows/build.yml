@@ -93,7 +93,15 @@ jobs:
       - name: Gate operacional — montagem de PC (fail-closed)
         run: bun run check:pc-assembly-service | tee reports/pc-assembly.txt
 
+      - name: Relatório de QA consolidado (rotas, status, redirects, exceções)
+        if: always()
+        run: |
+          (bun run dev > reports/dev-server.log 2>&1 &) 
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8080/ && break; sleep 2; done
+          node scripts/qa-report.mjs --base http://localhost:8080 --soft | tee reports/qa-console.txt
+
       - name: JSON-LD schema reports
+
         if: always()
         run: |
           mkdir -p reports
@@ -122,7 +130,7 @@ jobs:
             echo ""
             echo "Baixe o artifact **seo-validation-reports** acima e abra os arquivos abaixo:"
             echo ""
-            for f in city-routes.txt social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt internal-links.txt; do
+            for f in qa-report.md city-routes.txt social-report.html social-report.json redirects.txt social-previews.txt brand-schemas.txt schemas.txt bairro-schemas.txt cta-coverage.txt internal-links.txt; do
               if [ -f "reports/$f" ]; then
                 size=$(stat -c%s "reports/$f" 2>/dev/null || echo "?")
                 echo "- \`reports/$f\` (${size} bytes)"
@@ -178,6 +186,12 @@ jobs:
       - run: bunx playwright test
       - name: GA4 tracking mobile (WhatsApp + Ligação)
         run: bun run test:e2e:ga4
+      - name: Contraste WCAG do price hint + botão WhatsApp
+        run: bunx playwright test e2e/price-hint-contrast.spec.ts
+      - name: Core Web Vitals — cluster /local/* e diretório
+        run: bunx playwright test e2e/local-cluster-vitals.spec.ts
+      - name: Rich Results / schema.org — /local/* e diretório
+        run: bunx playwright test e2e/rich-results-local.spec.ts
       - if: always()
         uses: actions/upload-artifact@v4
         with:

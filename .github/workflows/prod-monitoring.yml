@@ -1,0 +1,39 @@
+name: Monitoramento de produção (uptime, latência, indexação)
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Build & Prerender"]
+    types: [completed]
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROD_BASE_URL: https://mestredosservicos.com.br
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+      MAX_LATENCY_MS: "3000"
+      MAX_ERROR_RATE: "0.02"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+
+      - name: Smoke test de produção (rotas críticas, redirects, robots/sitemap)
+        run: node scripts/smoke-prod.mjs --base "$PROD_BASE_URL"
+
+      - name: Uptime + latência (thresholds e alerta)
+        run: node scripts/prod-monitor.mjs --base "$PROD_BASE_URL"
+
+      - name: Indexação do cluster de localidades (GSC signals)
+        run: node scripts/gsc-local-monitor.mjs --base "$PROD_BASE_URL" --sample 40
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prod-monitoring-reports
+          path: reports/
+          retention-days: 30

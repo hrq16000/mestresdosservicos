@@ -35,7 +35,7 @@
     "check:health": "node scripts/health-check.mjs",
     "test:e2e:facilities": "playwright test e2e/facilities-prefetch.spec.ts e2e/facilities-a11y.spec.ts",
     "report:a11y": "node scripts/a11y-coverage-report.mjs",
-    "postbuild": "node scripts/health-check.mjs && bunx tsx scripts/gen-sitemap-images.ts && node scripts/check-ads-seo-compliance.mjs",
+    "postbuild": "node scripts/health-check.mjs && bunx tsx scripts/gen-sitemap-images.ts && node scripts/check-ads-seo-compliance.mjs && node scripts/release-tag.mjs",
     "check:city-routes": "bunx tsx scripts/validate-city-routes.ts",
     "test:e2e:ga4": "playwright test e2e/ga4-mobile-tracking.spec.ts --project=\"Mobile Chrome\"",
     "check:pc-assembly-service": "node scripts/check-pc-assembly-service.mjs",
@@ -83,7 +83,18 @@
     "db:stop": "supabase stop",
     "db:reset": "supabase db reset",
     "db:diff": "supabase db diff",
-    "functions:serve": "supabase functions serve --env-file .env.local"
+    "functions:serve": "supabase functions serve --env-file .env.local",
+    "qa:report": "node scripts/qa-report.mjs",
+    "qa:report:staging": "node scripts/qa-report.mjs --base http://localhost:8080 --soft",
+    "smoke:prod": "node scripts/smoke-prod.mjs",
+    "release:tag": "node scripts/release-tag.mjs",
+    "release:list": "node scripts/release-tag.mjs --list",
+    "rollback": "node scripts/rollback.mjs",
+    "check:rich-results": "playwright test e2e/rich-results-local.spec.ts",
+    "monitor:gsc-local": "node scripts/gsc-local-monitor.mjs",
+    "monitor:prod": "node scripts/prod-monitor.mjs",
+    "test:e2e:vitals": "playwright test e2e/local-cluster-vitals.spec.ts",
+    "test:e2e:price-hint": "playwright test e2e/price-hint-contrast.spec.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"
