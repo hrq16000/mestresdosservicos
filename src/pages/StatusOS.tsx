@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
@@ -108,7 +109,7 @@ const StatusOS = () => {
     }
     const slowTimer = setTimeout(() => setSlow(true), 4000);
     try {
-      const { data, error: fnError } = await supabase.functions.invoke("os-status-lookup", {
+      const { data, error: fnError } = await invokeFunction("os-status-lookup", {
         body: { phone: raw, consent: true },
       });
       if (fnError) throw fnError;

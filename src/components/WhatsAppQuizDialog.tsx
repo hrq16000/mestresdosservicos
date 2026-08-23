@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { whatsappPriceLine, startingCopyFor } from "@/config/serviceStartingCopy";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "@/lib/router-compat";
@@ -1158,7 +1159,7 @@ const WhatsAppQuizDialog = ({
         detected_source: "modal",
       } as any);
       // Alerta imediato no WhatsApp do admin (CallMeBot)
-      supabase.functions.invoke("notify-admin", {
+      invokeFunction("notify-admin", {
         body: {
           type: "quiz",
           data: {

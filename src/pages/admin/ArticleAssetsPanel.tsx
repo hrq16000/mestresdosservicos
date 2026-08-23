@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { supabase } from "@/integrations/supabase/client";
@@ -56,7 +57,7 @@ const ArticleAssetsPanel = () => {
     setRunning(true);
     try {
       const slugs = INFORMATICA_SLUGS();
-      const { data, error } = await supabase.functions.invoke("match-article-assets", {
+      const { data, error } = await invokeFunction("match-article-assets", {
         body: { slugs, prefix: prefix || undefined, dryRun, threshold, minMargin },
       });
       if (error) throw error;

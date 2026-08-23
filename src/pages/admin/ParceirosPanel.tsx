@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { useNavigate } from "@/lib/router-compat";
@@ -100,7 +101,7 @@ const ParceirosPanel = () => {
     if (error) return alert(`Erro: ${error.message}`);
     setRows((rs) => rs.map((r) => (r.id === id ? { ...r, status: next } : r)));
     if (row && (next === "approved" || next === "rejected")) {
-      supabase.functions.invoke("notify-admin", {
+      invokeFunction("notify-admin", {
         body: {
           type: "partner_status",
           data: {

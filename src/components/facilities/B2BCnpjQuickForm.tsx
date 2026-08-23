@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { z } from "zod";
@@ -77,7 +78,7 @@ const B2BCnpjQuickForm = ({
     const data = parsed.data;
 
     try {
-      const { data: resp, error } = await supabase.functions.invoke("b2b-intake", {
+      const { data: resp, error } = await invokeFunction("b2b-intake", {
         body: {
           nome: data.nome,
           organizacao: data.organizacao,

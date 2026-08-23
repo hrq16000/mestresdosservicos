@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
@@ -135,7 +136,7 @@ const QuizPhotosPanel = () => {
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
+      const { data, error } = await invokeFunction("quiz-upload", { body: fd });
       if (error || !data?.url) {
         toast.error("Falha no reupload: " + (error?.message || "sem URL"));
         return;

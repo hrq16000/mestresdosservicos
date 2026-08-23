@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useMemo, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { z } from "zod";
@@ -123,7 +124,7 @@ const LeadMagnetPMOC = () => {
       // registra no log e o usuário pode usar o link de confirmação manual
       // exibido na tela de sucesso.
       try {
-        await supabase.functions.invoke("pmoc-send-confirmation", {
+        await invokeFunction("pmoc-send-confirmation", {
           body: {
             email: parsed.data.email,
             nome: parsed.data.nome,

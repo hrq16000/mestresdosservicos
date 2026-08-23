@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { Helmet } from "@/lib/helmet-compat";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { Link } from "@/lib/router-compat";
@@ -261,7 +262,7 @@ const SeoPanel = () => {
     setInspectLhBusy(true);
     try {
       const url = `${SITE}${path === "/" ? "" : path}`;
-      const { error } = await supabase.functions.invoke("lighthouse-run", {
+      const { error } = await invokeFunction("lighthouse-run", {
         body: { urls: [url], strategy: "mobile" },
       });
       if (error) throw error;
@@ -383,7 +384,7 @@ const SeoPanel = () => {
   const runLighthouse = async () => {
     setLhBusy(true);
     try {
-      const { data, error } = await supabase.functions.invoke("lighthouse-run", {
+      const { data, error } = await invokeFunction("lighthouse-run", {
         body: { strategy: "mobile" },
       });
       if (error) throw error;

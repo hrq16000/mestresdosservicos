@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
@@ -66,7 +67,7 @@ const MeuCadastroPrestador = () => {
     setNotFound(false);
     setReg(null);
     try {
-      const { data, error } = await supabase.functions.invoke("partner-self-service", {
+      const { data, error } = await invokeFunction("partner-self-service", {
         body: { action: "lookup", phone: digits },
       });
       if (error) throw error;
@@ -96,7 +97,7 @@ const MeuCadastroPrestador = () => {
     const last4 = digits.slice(-4);
     setSaving(true);
     try {
-      const { data, error } = await supabase.functions.invoke("partner-self-service", {
+      const { data, error } = await invokeFunction("partner-self-service", {
         body: {
           action: "update",
           phone: digits,
