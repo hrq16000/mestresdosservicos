@@ -154,7 +154,7 @@ export function initWebVitals() {
   // Patch pushState/replaceState para detectar navegação react-router.
   for (const m of ["pushState", "replaceState"] as const) {
     const orig = history[m];
-    history[m] = function (...args: Parameters<typeof orig>) {
+    history[m] = function (this: History, ...args: Parameters<typeof orig>) {
       const r = orig.apply(this, args);
       setTimeout(checkRoute, 0);
       return r;

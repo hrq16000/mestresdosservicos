@@ -12,6 +12,10 @@ import {
   Link as TSLink,
   Navigate as TSNavigate,
   Outlet as TSOutlet,
+  RouterProvider,
+  createRootRoute,
+  createRouter,
+  createMemoryHistory,
 } from "@tanstack/react-router";
 import { useMemo, useCallback, forwardRef, type ComponentProps, type ReactNode } from "react";
 
@@ -153,6 +157,42 @@ export function Navigate({ to, replace, state }: { to: string; replace?: boolean
 
 export const Outlet = TSOutlet;
 
-// ---------- NavLink (minimal) ----------
+// ---------- NavLink (react-router-dom compat, com className funcional) ----------
 
-export const NavLink = Link;
+export type NavLinkRenderProps = { isActive: boolean; isPending: boolean };
+
+export type NavLinkProps = Omit<LinkProps, "className"> & {
+  className?: string | ((props: NavLinkRenderProps) => string);
+  end?: boolean;
+};
+
+export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(function NavLink(
+  { to, className, end, ...rest },
+  ref,
+) {
+  const loc = tsLocation();
+  const { pathname } = parseTo(to);
+  const isActive = end ? loc.pathname === pathname : loc.pathname === pathname || loc.pathname.startsWith(`${pathname}/`);
+  const resolved = typeof className === "function" ? className({ isActive, isPending: false }) : className;
+  return <Link ref={ref} to={to} className={resolved} aria-current={isActive ? "page" : undefined} {...rest} />;
+});
+
+// ---------- MemoryRouter (somente para testes) ----------
+
+export function MemoryRouter({
+  children,
+  initialEntries,
+}: {
+  children?: ReactNode;
+  initialEntries?: string[];
+}) {
+  const router = useMemo(() => {
+    const rootRoute = createRootRoute({ component: () => <>{children}</> });
+    return createRouter({
+      routeTree: rootRoute,
+      history: createMemoryHistory({ initialEntries: initialEntries ?? ["/"] }),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return <RouterProvider router={router as never} />;
+}
