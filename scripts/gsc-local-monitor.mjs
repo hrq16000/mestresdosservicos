@@ -46,11 +46,24 @@ const sample = (list, n) =>
 async function inspect(route) {
   try {
     const res = await fetch(`${BASE}${route}`, { headers: { "user-agent": "MDS-GSC-Monitor/1.0" } });
-    const html = res.status === 200 ? await res.text() : "";
+    const html = res.status === 200 ? (await res.text()).replace(/\u0000/g, "") : "";
     const canonical = (html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i) || [])[1] ?? null;
     const noindex = /<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html);
     const canonicalSelf = canonical ? canonical.replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "") === route.replace(/\/$/, "") : false;
-    return { route, status: res.status, canonical, canonicalSelf, noindex, indexable: res.status === 200 && !noindex && canonicalSelf };
+    // O canonical é injetado no head durante a hidratação (helmet-compat), então
+    // pode não aparecer no HTML bruto. Isso é um aviso (o Googlebot renderiza JS),
+    // não um bloqueio: o bloqueio é status != 200, noindex ou canonical apontando
+    // para outra URL.
+    const clientCanonicalOnly = !canonical;
+    return {
+      route,
+      status: res.status,
+      canonical,
+      canonicalSelf,
+      clientCanonicalOnly,
+      noindex,
+      indexable: res.status === 200 && !noindex && (canonicalSelf || clientCanonicalOnly),
+    };
   } catch (err) {
     return { route, status: 0, error: String(err.message), indexable: false };
   }
@@ -67,6 +80,7 @@ const run = async () => {
   const indexable = results.filter((r) => r.indexable).length;
   const rate = results.length ? indexable / results.length : 0;
   const issues = results.filter((r) => !r.indexable);
+  const warnings = results.filter((r) => r.indexable && r.clientCanonicalOnly);
 
   const report = {
     base: BASE,
@@ -77,12 +91,14 @@ const run = async () => {
     rate: Number(rate.toFixed(4)),
     threshold: THRESHOLD,
     issues,
+    warnings: warnings.map((w) => ({ route: w.route, warning: "canonical injetado no client (ausente no HTML bruto)" })),
   };
 
   mkdirSync(resolve(process.cwd(), "reports"), { recursive: true });
   writeFileSync("reports/gsc-local-monitor.json", JSON.stringify(report, null, 2));
 
   console.log(`   indexáveis: ${indexable}/${results.length} (${(rate * 100).toFixed(1)}%)`);
+  if (warnings.length) console.log(`   ⚠️  ${warnings.length} rota(s) com canonical apenas no client (renderização JS necessária)`);
   issues.forEach((i) => console.log(`   ⚠️  ${i.route} → status ${i.status}${i.noindex ? " noindex" : ""}${i.canonicalSelf === false ? " canonical≠self" : ""}`));
 
   if (rate < THRESHOLD) {
