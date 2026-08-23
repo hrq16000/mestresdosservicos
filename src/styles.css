@@ -667,3 +667,124 @@
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
+
+/* =====================================================================
+   Motion Principles (design-motion-principles)
+   - Durações curtas e consistentes, easing padronizado
+   - Toda animação respeita prefers-reduced-motion
+   ===================================================================== */
+:root {
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+}
+
+@layer utilities {
+  /* Entrada padrão de blocos/rotas */
+  .motion-enter {
+    animation: motion-enter var(--dur-base) var(--ease-emphasized) both;
+  }
+  @keyframes motion-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* Saída padrão */
+  .motion-exit {
+    animation: motion-exit var(--dur-fast) var(--ease-exit) both;
+  }
+  @keyframes motion-exit {
+    from { opacity: 1; transform: none; }
+    to   { opacity: 0; transform: translateY(-6px); }
+  }
+
+  /* Superfície de carregamento (skeleton shimmer) */
+  .skeleton-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .skeleton-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, hsl(var(--foreground)) 8%, transparent),
+      transparent
+    );
+    animation: skeleton-shimmer 1.4s var(--ease-standard) infinite;
+  }
+  @keyframes skeleton-shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  /* Barra de progresso indeterminada */
+  .progress-indeterminate::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 40%;
+    border-radius: inherit;
+    background: hsl(var(--primary));
+    animation: progress-indeterminate 1.1s var(--ease-standard) infinite;
+  }
+  @keyframes progress-indeterminate {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+
+  /* Interações: transição consistente em elementos clicáveis */
+  .interactive {
+    transition:
+      transform var(--dur-fast) var(--ease-standard),
+      box-shadow var(--dur-fast) var(--ease-standard),
+      background-color var(--dur-fast) var(--ease-standard),
+      color var(--dur-fast) var(--ease-standard),
+      opacity var(--dur-fast) var(--ease-standard);
+  }
+  .interactive:hover { transform: translateY(-1px); }
+  .interactive:active { transform: translateY(0) scale(0.99); }
+
+  /* Price hint do CTA de WhatsApp — mantém superfície opaca (contraste AA)
+     em hover/focus/loading, inclusive sobre bg-hero. */
+  [data-price-hint] {
+    transition:
+      background-color var(--dur-fast) var(--ease-standard),
+      box-shadow var(--dur-fast) var(--ease-standard),
+      opacity var(--dur-fast) var(--ease-standard);
+  }
+  .group:hover [data-price-hint],
+  .group:focus-within [data-price-hint],
+  [data-price-hint][data-loading="true"] {
+    /* nunca reduzir opacidade: só reforçar a superfície */
+    opacity: 1;
+    background-color: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  }
+  [data-price-hint][data-loading="true"] {
+    animation: price-hint-pulse 1.2s var(--ease-standard) infinite;
+  }
+  @keyframes price-hint-pulse {
+    0%, 100% { box-shadow: 0 1px 2px rgb(0 0 0 / 0.18); }
+    50%      { box-shadow: 0 1px 8px rgb(0 0 0 / 0.28); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion-enter,
+    .motion-exit,
+    .skeleton-shimmer::after,
+    .progress-indeterminate::after,
+    [data-price-hint][data-loading="true"] {
+      animation: none !important;
+    }
+    .interactive:hover,
+    .interactive:active { transform: none; }
+  }
+}
