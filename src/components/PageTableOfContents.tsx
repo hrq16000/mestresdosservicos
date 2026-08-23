@@ -50,7 +50,7 @@ const PageTableOfContents = ({ items, title = "Nesta página", className }: Prop
           <li key={item.id} className="break-inside-avoid">
             <a
               href={`#${item.id}`}
-              className="block py-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              className="block py-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded"
             >
               {item.label}
             </a>

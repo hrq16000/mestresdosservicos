@@ -39,7 +39,7 @@ const FacilitiesInlineLinks = ({
               onMouseEnter={() => prefetchRoute(to)}
               onFocus={() => prefetchRoute(to)}
               onTouchStart={() => prefetchRoute(to)}
-              className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1.5 text-xs md:text-sm text-foreground hover:border-primary/50 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1.5 text-xs md:text-sm text-foreground hover:border-primary/50 hover:text-primary transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             >
               {label}
             </Link>

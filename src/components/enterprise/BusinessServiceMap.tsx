@@ -18,7 +18,7 @@ const BusinessServiceMap = ({ entries, className }: { entries: BusinessServiceEn
       <li key={e.to}>
         <Link
           to={e.to}
-          className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group flex items-start gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ArrowRight className="h-4 w-4 mt-1 shrink-0 text-secondary" aria-hidden />
           <span>

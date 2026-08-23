@@ -116,7 +116,7 @@ export default function PrecisoTecnicoBanner({
         rel="noopener noreferrer sponsored"
         aria-label="Acessar PrecisoDeUmTecnico.com — assistência técnica"
         onClick={handleClick}
-        className="relative block group focus:outline-none focus:ring-4 focus:ring-primary/40 rounded-2xl w-full max-w-full"
+        className="relative block group focus:outline-hidden focus:ring-4 focus:ring-primary/40 rounded-2xl w-full max-w-full"
         data-track="banner-preciso-tecnico"
         data-variant={variant}
       >
