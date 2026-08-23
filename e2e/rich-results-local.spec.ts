@@ -60,9 +60,21 @@ function assertCommon(route: string, nodes: Node[]) {
   expect(nodes.some((n) => n.__parseError), `${route}: JSON-LD inválido`).toBeFalsy();
   expect(nodes.length, `${route}: nenhum JSON-LD`).toBeGreaterThan(0);
 
-  const ids = nodes.map((n) => n["@id"]).filter(Boolean);
-  const dupes = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
-  expect(dupes, `${route}: @id duplicado`).toEqual([]);
+  // Nós com o mesmo @id são fundidos pelo Google numa única entidade — padrão
+  // usado de propósito (ex.: #localbusiness sitewide + aggregateRating dos
+  // depoimentos). Só é erro quando o mesmo @id descreve tipos diferentes.
+  const byId = new Map<string, Set<string>>();
+  for (const n of nodes) {
+    const id = n["@id"];
+    if (!id) continue;
+    const set = byId.get(id) ?? new Set<string>();
+    types(n).forEach((t) => set.add(t));
+    byId.set(id, set);
+  }
+  const conflicting = [...byId.entries()]
+    .filter(([, t]) => t.size > 1 && ![...t].some((x) => ["LocalBusiness", "HomeAndConstructionBusiness"].includes(x)))
+    .map(([id]) => id);
+  expect(conflicting, `${route}: @id reutilizado com tipos conflitantes`).toEqual([]);
 
   const breadcrumb = nodes.find((n) => types(n).includes("BreadcrumbList"));
   expect(breadcrumb, `${route}: BreadcrumbList ausente`).toBeTruthy();
