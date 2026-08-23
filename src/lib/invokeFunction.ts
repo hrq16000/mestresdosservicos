@@ -23,9 +23,11 @@ const PORTED = new Set([
   "sitemap-status",
 ]);
 
-export type InvokeResult<T = unknown> = { data: T | null; error: { message: string } | null };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type InvokeResult<T = any> = { data: T | null; error: { message: string } | null };
 
-export async function invokeFunction<T = unknown>(
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export async function invokeFunction<T = any>(
   name: string,
   options?: { body?: unknown },
 ): Promise<InvokeResult<T>> {
