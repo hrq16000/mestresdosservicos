@@ -14,7 +14,7 @@ describe("WhatsAppCTAButton — price hint", () => {
   it("usa cor explícita por padrão (não herda o foreground do ancestral)", () => {
     renderCta();
     const hint = screen.getByTestId("cta-price-hint");
-    expect(hint.className).toContain("text-muted-foreground");
+    expect(hint.className).toContain("text-card-foreground");
   });
 
   it("priceHintClassName sobrescreve a cor padrão (fundo escuro)", () => {
@@ -23,6 +23,6 @@ describe("WhatsAppCTAButton — price hint", () => {
     expect(hint.className).toContain("text-primary-foreground/90");
     // tailwind-merge precisa remover o token padrão, senão a ordem no CSS decide
     // a cor e o texto volta a ficar ilegível sobre bg-hero.
-    expect(hint.className).not.toContain("text-muted-foreground");
+    expect(hint.className).not.toContain("text-card-foreground");
   });
 });
