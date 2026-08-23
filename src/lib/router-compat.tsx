@@ -12,7 +12,7 @@ import {
   Link as TSLink,
   Navigate as TSNavigate,
   Outlet as TSOutlet,
-  RouterProvider,
+  RouterContextProvider,
   createRootRoute,
   createRouter,
   createMemoryHistory,
@@ -178,6 +178,8 @@ export const NavLink = forwardRef<HTMLAnchorElement, NavLinkProps>(function NavL
 });
 
 // ---------- MemoryRouter (somente para testes) ----------
+// Usa RouterContextProvider: fornece o contexto do router de forma síncrona,
+// renderizando os children imediatamente (RouterProvider monta async).
 
 export function MemoryRouter({
   children,
@@ -187,12 +189,12 @@ export function MemoryRouter({
   initialEntries?: string[];
 }) {
   const router = useMemo(() => {
-    const rootRoute = createRootRoute({ component: () => <>{children}</> });
+    const rootRoute = createRootRoute({});
     return createRouter({
       routeTree: rootRoute,
       history: createMemoryHistory({ initialEntries: initialEntries ?? ["/"] }),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  return <RouterProvider router={router as never} />;
+  return <RouterContextProvider router={router as never}>{children}</RouterContextProvider>;
 }
