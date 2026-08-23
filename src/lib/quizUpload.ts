@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { supabase } from "@/integrations/supabase/client";
 import { isSignedUploadEnabled } from "@/lib/featureFlags";
 
@@ -10,7 +11,7 @@ export type QuizUploadResult = { url: string; path?: string };
 async function uploadViaServiceRole(file: File): Promise<QuizUploadResult> {
   const fd = new FormData();
   fd.append("file", file);
-  const { data, error } = await supabase.functions.invoke("quiz-upload", { body: fd });
+  const { data, error } = await invokeFunction("quiz-upload", { body: fd });
   if (error) throw new Error(error.message || "Falha na função quiz-upload");
   if (!data?.url) throw new Error("Resposta sem URL do arquivo");
   return { url: data.url as string, path: data.path as string | undefined };
@@ -22,7 +23,7 @@ async function uploadViaServiceRole(file: File): Promise<QuizUploadResult> {
  * Storage, sem passar pela service role nem pela função.
  */
 async function uploadViaSignedUrl(file: File): Promise<QuizUploadResult> {
-  const { data: created, error: createErr } = await supabase.functions.invoke("quiz-signed-upload", {
+  const { data: created, error: createErr } = await invokeFunction("quiz-signed-upload", {
     body: { action: "create", name: file.name, type: file.type, size: file.size },
   });
   if (createErr) throw new Error(createErr.message || "Falha ao solicitar upload assinado");
@@ -33,7 +34,7 @@ async function uploadViaSignedUrl(file: File): Promise<QuizUploadResult> {
     .uploadToSignedUrl(created.path, created.token, file, { contentType: file.type });
   if (upErr) throw new Error(`Falha no envio ao storage: ${upErr.message}`);
 
-  const { data: done, error: finErr } = await supabase.functions.invoke("quiz-signed-upload", {
+  const { data: done, error: finErr } = await invokeFunction("quiz-signed-upload", {
     body: { action: "finalize", path: created.path },
   });
   if (finErr) throw new Error(finErr.message || "Falha ao confirmar upload");

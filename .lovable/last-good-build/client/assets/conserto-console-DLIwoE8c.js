@@ -1,1 +1,0 @@
-import{t as e}from"./ConsertoVideoGame-BxUk9eSb.js";var t=e;export{t as component};

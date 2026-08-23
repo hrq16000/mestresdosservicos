@@ -1,0 +1,1 @@
+import{t as e}from"./AlarmesPage-CBuxD2lk.js";var t=e;export{t as component};

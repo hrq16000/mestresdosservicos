@@ -391,6 +391,7 @@ import { Route as ServicosRedesEWifiRouteImport } from './routes/servicos/redes-
 import { Route as ServicosUpgradeSsdRamRouteImport } from './routes/servicos/upgrade-ssd-ram'
 import { Route as TecnicosSlugRouteImport } from './routes/tecnicos/$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiFnNameRouteImport } from './routes/api/fn/$name'
 import { Route as BlogCategoriaCategorySlugRouteImport } from './routes/blog/categoria/$categorySlug'
 import { Route as ConsertoTvSmartBairroCidadeBairroRouteImport } from './routes/conserto-tv-smart-bairro/$cidade/$bairro'
 import { Route as ConstrucaoSlugBairroRouteImport } from './routes/construcao/$slug/$bairro'
@@ -2432,6 +2433,11 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFnNameRoute = ApiFnNameRouteImport.update({
+  id: '/api/fn/$name',
+  path: '/api/fn/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogCategoriaCategorySlugRoute =
   BlogCategoriaCategorySlugRouteImport.update({
     id: '/categoria/$categorySlug',
@@ -2874,6 +2880,7 @@ export interface FileRoutesByFullPath {
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
   '/conserto-tv-smart-bairro/$cidade/$bairro': typeof ConsertoTvSmartBairroCidadeBairroRoute
   '/construcao/$slug/$bairro': typeof ConstrucaoSlugBairroRoute
@@ -3268,6 +3275,7 @@ export interface FileRoutesByTo {
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
   '/conserto-tv-smart-bairro/$cidade/$bairro': typeof ConsertoTvSmartBairroCidadeBairroRoute
   '/construcao/$slug/$bairro': typeof ConstrucaoSlugBairroRoute
@@ -3663,6 +3671,7 @@ export interface FileRoutesById {
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
   '/conserto-tv-smart-bairro/$cidade/$bairro': typeof ConsertoTvSmartBairroCidadeBairroRoute
   '/construcao/$slug/$bairro': typeof ConstrucaoSlugBairroRoute
@@ -4059,6 +4068,7 @@ export interface FileRouteTypes {
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
     | '/.lovable/oauth/consent'
+    | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
     | '/conserto-tv-smart-bairro/$cidade/$bairro'
     | '/construcao/$slug/$bairro'
@@ -4453,6 +4463,7 @@ export interface FileRouteTypes {
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
     | '/.lovable/oauth/consent'
+    | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
     | '/conserto-tv-smart-bairro/$cidade/$bairro'
     | '/construcao/$slug/$bairro'
@@ -4847,6 +4858,7 @@ export interface FileRouteTypes {
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
     | '/.lovable/oauth/consent'
+    | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
     | '/conserto-tv-smart-bairro/$cidade/$bairro'
     | '/construcao/$slug/$bairro'
@@ -5186,6 +5198,7 @@ export interface RootRouteChildren {
   ProblemasComputadorLentoRoute: typeof ProblemasComputadorLentoRoute
   ProblemasNotebookNaoLigaRoute: typeof ProblemasNotebookNaoLigaRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiFnNameRoute: typeof ApiFnNameRoute
   ConsertoTvSmartBairroCidadeBairroRoute: typeof ConsertoTvSmartBairroCidadeBairroRoute
 }
 
@@ -7865,6 +7878,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/fn/$name': {
+      id: '/api/fn/$name'
+      path: '/api/fn/$name'
+      fullPath: '/api/fn/$name'
+      preLoaderRoute: typeof ApiFnNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/categoria/$categorySlug': {
       id: '/blog/categoria/$categorySlug'
       path: '/categoria/$categorySlug'
@@ -8586,6 +8606,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProblemasComputadorLentoRoute: ProblemasComputadorLentoRoute,
   ProblemasNotebookNaoLigaRoute: ProblemasNotebookNaoLigaRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiFnNameRoute: ApiFnNameRoute,
   ConsertoTvSmartBairroCidadeBairroRoute:
     ConsertoTvSmartBairroCidadeBairroRoute,
 }

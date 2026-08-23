@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "@/lib/router-compat";
 import { z } from "zod";
@@ -270,7 +271,7 @@ const B2BIntake = () => {
           fromCase: params.get("fromCase") ?? null,
         },
       });
-      void supabase.functions.invoke("notify-b2b-lead", {
+      void invokeFunction("notify-b2b-lead", {
         body: {
           protocol,
           segmento: SEGMENT_TO_DB[segmento],

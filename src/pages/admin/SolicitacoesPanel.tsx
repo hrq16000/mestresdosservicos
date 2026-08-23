@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -143,7 +144,7 @@ const SolicitacoesPanel = () => {
     setRows((r) => r.map((x) => (x.id === id ? { ...x, status } : x)));
     toast.success("Status atualizado");
     if (row) {
-      supabase.functions.invoke("notify-admin", {
+      invokeFunction("notify-admin", {
         body: {
           type: "quiz_status",
           data: {

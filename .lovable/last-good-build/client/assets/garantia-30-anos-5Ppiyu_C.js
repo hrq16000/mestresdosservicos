@@ -1,0 +1,1 @@
+import e from"./Garantia30Anos-BmawPiNe.js";var t=e;export{t as component};

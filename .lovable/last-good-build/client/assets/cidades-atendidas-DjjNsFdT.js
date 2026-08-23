@@ -1,0 +1,1 @@
+import e from"./CidadesAtendidas-kxgxPJop.js";var t=e;export{t as component};

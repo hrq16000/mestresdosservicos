@@ -1,0 +1,1 @@
+import{t as e}from"./TrocaTelaTVCuritiba-6snnKi8a.js";var t=e;export{t as component};

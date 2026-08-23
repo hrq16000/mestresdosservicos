@@ -1,0 +1,1 @@
+import e from"./AssistenciaPremium-ZerSfGxw.js";var t=e;export{t as component};

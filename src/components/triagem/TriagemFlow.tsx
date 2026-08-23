@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import {
@@ -221,7 +222,7 @@ export const TriagemFlow = () => {
         }
         const fd = new FormData();
         fd.append("file", file);
-        const { data, error } = await supabase.functions.invoke("quiz-upload", {
+        const { data, error } = await invokeFunction("quiz-upload", {
           body: fd,
         });
         const serverMsg =

@@ -1,0 +1,1 @@
+import e from"./ZeladoriaPredialCuritiba-DosTEVBH.js";var t=e;export{t as component};

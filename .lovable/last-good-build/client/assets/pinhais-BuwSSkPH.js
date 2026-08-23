@@ -1,1 +1,0 @@
-import e from"./Pinhais-BdmfoCK7.js";var t=e;export{t as component};

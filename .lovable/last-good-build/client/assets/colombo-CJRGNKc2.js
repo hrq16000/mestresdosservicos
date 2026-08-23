@@ -1,0 +1,1 @@
+import e from"./Colombo-CzPyUAf_.js";var t=e;export{t as component};

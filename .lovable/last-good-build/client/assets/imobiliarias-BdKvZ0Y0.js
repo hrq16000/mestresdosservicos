@@ -1,0 +1,1 @@
+import e from"./FacilitiesImobiliarias-avspT2Us.js";var t=e;export{t as component};

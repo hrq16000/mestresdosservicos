@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { Helmet } from "@/lib/helmet-compat";
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
@@ -59,7 +60,7 @@ const SitemapStatusPanel = () => {
   const run = useCallback(async (silent: boolean) => {
     setLoading(true);
     try {
-      const { data: res, error } = await supabase.functions.invoke("sitemap-status", {
+      const { data: res, error } = await invokeFunction("sitemap-status", {
         body: { silent },
       });
       if (error) throw error;

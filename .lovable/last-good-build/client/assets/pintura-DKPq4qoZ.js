@@ -1,0 +1,1 @@
+import e from"./Pintura-Cub18jTU.js";var t=e;export{t as component};

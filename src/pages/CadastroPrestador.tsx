@@ -1,3 +1,4 @@
+import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
@@ -167,7 +168,7 @@ const CadastroPrestador = () => {
       } as any);
       if (error) throw error;
       // Alerta imediato para o admin via WhatsApp
-      supabase.functions.invoke("notify-admin", {
+      invokeFunction("notify-admin", {
         body: {
           type: "partner",
           data: {

@@ -7,6 +7,7 @@
  * - Detecta "tela branca" pós-mount após 4s sem nodes renderizados no #root.
  */
 
+import { invokeFunction } from "@/lib/invokeFunction";
 import { supabase } from "@/integrations/supabase/client";
 
 export type FrontendErrorType =
@@ -219,7 +220,7 @@ async function sendToBackend(record: FrontendErrorRecord) {
   try {
     const critical = CRITICAL_TYPES.includes(record.type);
     const escalate = critical && shouldEscalate(record.type);
-    await supabase.functions.invoke("notify-admin", {
+    await invokeFunction("notify-admin", {
       body: {
         type: "frontend_error",
         kind: "frontend_error",

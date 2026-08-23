@@ -1,1 +1,0 @@
-import{t as e}from"./InterfoniaPage-CTkMAqDj.js";var t=e;export{t as component};

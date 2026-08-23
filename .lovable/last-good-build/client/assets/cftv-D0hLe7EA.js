@@ -1,0 +1,1 @@
+import e from"./CFTV-DP5-W0-G.js";var t=e;export{t as component};

@@ -1,0 +1,1 @@
+import e from"./Precos-DrmAASXt.js";var t=e;export{t as component};

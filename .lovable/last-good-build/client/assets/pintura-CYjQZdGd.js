@@ -1,1 +1,0 @@
-import e from"./Pintura-2JhySzHX.js";var t=e;export{t as component};

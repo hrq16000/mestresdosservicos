@@ -159,10 +159,17 @@ const WhatsAppCTAButton = ({
       {showPriceHint && priceHint && (
         <p
           className={cn(
-            "text-[11px] leading-tight text-center max-w-xs opacity-90",
+            // Cor explícita (token) em vez de herdar o --foreground do ancestral:
+            // em seções escuras a herança deixava o texto ilegível. `cn` usa
+            // tailwind-merge, então `priceHintClassName` sempre vence o padrão.
+            // Chip com superfície própria (bg-card opaco): garante contraste AA
+            // em qualquer seção — clara, escura (bg-hero) ou amarela — sem
+            // depender do que o ancestral define.
+            "text-[11px] leading-tight text-center max-w-xs rounded-md bg-card px-2 py-0.5 text-card-foreground",
             priceHintClassName
           )}
           data-testid="cta-price-hint"
+          data-price-hint="true"
         >
           {priceHint.line}. Valor final varia conforme complexidade, deslocamento e materiais.
         </p>

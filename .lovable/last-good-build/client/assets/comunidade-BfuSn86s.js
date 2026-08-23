@@ -1,1 +1,0 @@
-import e from"./Comunidade-CS5Tx3Kn.js";var t=e;export{t as component};
