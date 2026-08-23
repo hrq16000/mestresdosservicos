@@ -119,6 +119,7 @@ const AudioRepairPageTemplate = ({ topic }: Props) => {
                 size="xl"
                 label={`Falar sobre ${topic.short.toLowerCase()} no WhatsApp`}
                 noticeClassName="text-primary-foreground/70"
+                priceHintClassName="text-primary-foreground/80"
                 showNotice
               />
             </div>
@@ -268,6 +269,7 @@ const AudioRepairPageTemplate = ({ topic }: Props) => {
                 variant="hero"
                 size="xl"
                 noticeClassName="text-primary-foreground/70"
+                priceHintClassName="text-primary-foreground/80"
               />
             </div>
           </div>
