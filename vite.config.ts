@@ -8,9 +8,9 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/supabase/vite";
 
 const buildRelease =
-  process.env.LOVABLE_BUILD_SHA ||
-  process.env.VERCEL_GIT_COMMIT_SHA ||
-  process.env.GITHUB_SHA ||
+  process.env["LOVABLE_BUILD_SHA"] ||
+  process.env["VERCEL_GIT_COMMIT_SHA"] ||
+  process.env["GITHUB_SHA"] ||
   new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
 
 export default defineConfig({
