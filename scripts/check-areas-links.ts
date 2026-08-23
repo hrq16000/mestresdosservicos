@@ -8,7 +8,7 @@ import path from "node:path";
 import { allBairroInternalPaths } from "../src/data/areaLinks";
 
 const ROOT = process.cwd();
-const app = fs.readFileSync(path.join(ROOT, "src/App.tsx"), "utf8");
+const app = fs.readFileSync(path.join(ROOT, "scripts/.generated/route-manifest.txt"), "utf8");
 const sitemapXml = fs
   .readdirSync(path.join(ROOT, "public"))
   .filter((f) => f.startsWith("sitemap") && f.endsWith(".xml"))

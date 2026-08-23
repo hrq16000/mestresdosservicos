@@ -1,0 +1,18 @@
+{"functions": [
+  {"name": "b2b-intake", "classification": "internal-only", "signal": "invoked from 1 src/ file", "outcome": "left"},
+  {"name": "indexnow-ping", "classification": "cron target", "signal": "referenced in supabase/migrations (net.http_post) + 2 src/ invokes", "outcome": "left"},
+  {"name": "lighthouse-run", "classification": "internal-only", "signal": "invoked from 2 src/ files (admin panel)", "outcome": "left"},
+  {"name": "match-article-assets", "classification": "internal-only", "signal": "invoked from 1 src/ file (admin panel)", "outcome": "left"},
+  {"name": "mcp", "classification": "MCP server", "signal": "imports @lovable.dev/mcp-js, JSON-RPC handler, external agent callers", "outcome": "left"},
+  {"name": "notify-admin", "classification": "internal-only", "signal": "invoked from 5 src/ files", "outcome": "left"},
+  {"name": "notify-b2b-lead", "classification": "internal-only", "signal": "invoked from 1 src/ file", "outcome": "left"},
+  {"name": "os-status-lookup", "classification": "internal-only", "signal": "invoked from 1 src/ file (public OS status page)", "outcome": "left"},
+  {"name": "partner-self-service", "classification": "internal-only", "signal": "invoked from 2 src/ files", "outcome": "left"},
+  {"name": "pmoc-send-confirmation", "classification": "internal-only", "signal": "invoked from 1 src/ file", "outcome": "left"},
+  {"name": "quiz-delete", "classification": "unknown", "signal": "no internal call sites found in src/", "outcome": "left"},
+  {"name": "quiz-signed-upload", "classification": "internal-only", "signal": "invoked from 2 src/ files", "outcome": "left"},
+  {"name": "quiz-upload", "classification": "internal-only", "signal": "invoked from 3 src/ files", "outcome": "left"},
+  {"name": "seo-cron-local", "classification": "cron target", "signal": "name matches cron pattern, no src/ invokes", "outcome": "left"},
+  {"name": "sitemap-refresh", "classification": "cron target", "signal": "referenced in supabase/migrations (net.http_post)", "outcome": "left"},
+  {"name": "sitemap-status", "classification": "internal-only", "signal": "invoked from 1 src/ file (admin panel)", "outcome": "left"}
+]}

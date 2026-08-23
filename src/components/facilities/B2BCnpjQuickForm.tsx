@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { z } from "zod";
 import { Building2, Loader2, MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";

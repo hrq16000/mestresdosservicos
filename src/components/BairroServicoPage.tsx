@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { MapPin, Check, Star, Clock, Shield } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";

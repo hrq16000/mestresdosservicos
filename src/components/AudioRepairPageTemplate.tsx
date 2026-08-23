@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { CheckCircle2, Wrench, ShieldCheck, Music4 } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";

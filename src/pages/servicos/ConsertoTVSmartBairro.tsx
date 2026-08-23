@@ -1,4 +1,4 @@
-import { Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "@/lib/router-compat";
 import { Tv } from "lucide-react";
 import TVServicePageTemplate from "@/components/TVServicePageTemplate";
 import {

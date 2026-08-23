@@ -1,7 +1,7 @@
 import PriceDisclaimer from "@/components/PriceDisclaimer";
 import { startingAt } from "@/config/servicePriceCatalog";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Clock, ShieldCheck, type LucideIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

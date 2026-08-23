@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import NotFound from "./NotFound";
 import SiloLocalTemplate from "@/components/SiloLocalTemplate";
 import { SILOS, SILO_CITIES } from "@/data/silosLocais";

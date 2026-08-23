@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Zap, Wrench, PaintBucket, Hammer, Monitor, Camera, Armchair } from "lucide-react";
 
 const SERVICES = [

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter } from "@/lib/router-compat";
 import { HelmetProvider } from "react-helmet-async";
 import NeighborhoodPageTemplate from "@/components/NeighborhoodPageTemplate";
 import LocationPageTemplate from "@/components/LocationPageTemplate";

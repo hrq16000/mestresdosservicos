@@ -2,7 +2,7 @@ import PriceDisclaimer from "@/components/PriceDisclaimer";
 import { startingAt } from "@/config/servicePriceCatalog";
 import type { ReactNode } from "react";
 import { LucideIcon, Check, MapPin, Clock, BadgeDollarSign, ShieldCheck, Star, Sparkles, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";

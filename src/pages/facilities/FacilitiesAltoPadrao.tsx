@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Home, Gem, Lock, UserCheck, Sparkles, CheckCircle2 } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";

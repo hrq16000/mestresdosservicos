@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams } from "@/lib/router-compat";
 import NotFound from "./NotFound";
 import BrandCityPageTemplate from "@/components/BrandCityPageTemplate";
 import { findBrandCity } from "@/data/brandCityCatalog";

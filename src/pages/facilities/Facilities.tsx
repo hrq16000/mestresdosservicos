@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import {
   Building2, ShieldCheck, Wrench, Zap, Droplets, PaintBucket, Wind, Camera, Sofa, Sparkles,
   CheckCircle2, Users, Briefcase, Home,

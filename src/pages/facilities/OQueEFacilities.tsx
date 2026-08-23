@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Briefcase, CheckCircle2, Layers, Building2, ShieldCheck, Wrench } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";

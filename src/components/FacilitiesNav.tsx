@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import type { LucideIcon } from "lucide-react";
 import { prefetchRoute } from "@/lib/routePrefetch";
 import {

@@ -60,7 +60,7 @@ const sourceByFile = new Map(srcFiles.map((f) => [f, readFileSync(f, "utf8")]));
 const allSource = [...sourceByFile.values()].join("\n");
 
 const NOINDEX_ROUTES = new Set<string>();
-const appTsx = readFileSync(resolve("src/App.tsx"), "utf8");
+const appTsx = readFileSync(resolve("scripts/.generated/route-manifest.txt"), "utf8");
 for (const [file, code] of sourceByFile) {
   if (!/name="robots"[^>]*noindex|content="noindex/.test(code)) continue;
   const componentName = file.split("/").pop()!.replace(/\.tsx?$/, "");

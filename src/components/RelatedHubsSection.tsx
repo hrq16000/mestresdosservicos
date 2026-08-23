@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Building2, Cpu, Wrench } from "lucide-react";
 import { constructionCategories } from "@/data/constructionCategories";
 import { electronicsCategories } from "@/data/electronicsCategories";

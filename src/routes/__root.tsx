@@ -63,8 +63,8 @@ const LOCAL_BUSINESS_JSONLD = JSON.stringify({
   url: SITE,
   image: `${SITE}/og-image.jpg`,
   logo: `${SITE}/logo.jpg`,
-  telephone: "+55-41-99745-2053",
-  priceRange: "R$ 99,99 - R$ 5.000",
+  telephone: "+5541997452053",
+  priceRange: "R$ 99,99+",
   description:
     "Serviços técnicos completos: elétrica, hidráulica, pintura, marido de aluguel, montagem de móveis, TI, CFTV, conserto de eletrodomésticos e reparo Apple/MacBook/iPhone em Curitiba e região metropolitana.",
   address: {
@@ -106,7 +106,7 @@ const ORGANIZATION_JSONLD = JSON.stringify({
   image: `${SITE}/og-image.jpg`,
   vatID: "41.723.708/0001-58",
   taxID: "41.723.708/0001-58",
-  telephone: "+55-41-99745-2053",
+  telephone: "+5541997452053",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Curitiba",
@@ -124,7 +124,7 @@ const ORGANIZATION_JSONLD = JSON.stringify({
   contactPoint: [
     {
       "@type": "ContactPoint",
-      telephone: "+55-41-99745-2053",
+      telephone: "+5541997452053",
       contactType: "customer service",
       areaServed: "BR",
       availableLanguage: ["Portuguese"],

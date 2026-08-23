@@ -11,10 +11,9 @@ describe("dedupe de React no build", () => {
   const vite = readFileSync(resolve("vite.config.ts"), "utf8");
   const pkg = JSON.parse(readFileSync(resolve("package.json"), "utf8"));
 
-  it("vite.config declara dedupe de react/react-dom/jsx-runtime", () => {
-    expect(vite).toMatch(/dedupe:\s*\[[^\]]*"react"/);
-    expect(vite).toMatch(/dedupe:\s*\[[^\]]*"react-dom"/);
-    expect(vite).toMatch(/dedupe:\s*\[[^\]]*"react\/jsx-runtime"/);
+  it("usa o wrapper @lovable.dev/vite-tanstack-config (dedupe de React embutido)", () => {
+    // Pós-migração TanStack Start: o wrapper já inclui React/TanStack dedupe.
+    expect(vite).toMatch(/from\s+"@lovable\.dev\/vite-tanstack-config"/);
   });
 
   it("não há alias de react no vite.config", () => {

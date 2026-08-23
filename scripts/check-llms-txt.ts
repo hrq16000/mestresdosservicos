@@ -22,7 +22,7 @@ for (const section of REQUIRED_SECTIONS) {
 }
 
 // Fonte da verdade para 404: as rotas declaradas no router.
-const appSource = readFileSync(resolve("src/App.tsx"), "utf8");
+const appSource = readFileSync(resolve("scripts/.generated/route-manifest.txt"), "utf8");
 const known = new Set(
   [...appSource.matchAll(/path="([^"]+)"/g)].map((m) => m[1].replace(/\/$/, "") || "/"),
 );

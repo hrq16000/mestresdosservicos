@@ -6,7 +6,7 @@ import SafeTooltipProvider from "@/components/SafeTooltipProvider";
 vi.mock("@/lib/errorMonitor", () => ({ logFrontendError: vi.fn() }));
 
 /** Componente de tooltip que estoura no render, simulando dispatcher nulo. */
-const BrokenTooltip = (): JSX.Element => {
+const BrokenTooltip = (): React.ReactElement => {
   throw new Error("Cannot read properties of null (reading 'useRef')");
 };
 

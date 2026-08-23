@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { z } from "zod";
 import { BellRing, CheckCircle2, ClipboardList, ShieldCheck, MessageCircle, Download, MailCheck } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";

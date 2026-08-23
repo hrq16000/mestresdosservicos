@@ -1,4 +1,4 @@
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams, Navigate } from "@/lib/router-compat";
 import { MapPin, Clock, ShieldCheck, Check, X, ArrowRight, ClipboardList } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
