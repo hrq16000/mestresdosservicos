@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { CheckCircle2, HelpCircle, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 

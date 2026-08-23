@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import MidiaKitDownloadButton from "@/components/MidiaKitDownloadButton";
 import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
 import logo from "@/assets/logo.webp";

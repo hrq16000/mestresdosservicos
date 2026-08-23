@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Camera, MapPin, ShieldCheck } from "lucide-react";
 import { getCasesByService, type ServiceRoute } from "@/data/casesByService";
 

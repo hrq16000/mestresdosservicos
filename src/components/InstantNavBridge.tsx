@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { prewarmTopRoutes } from "@/lib/warmRoute";
 import { installInstantNav } from "@/lib/instantNav";
 

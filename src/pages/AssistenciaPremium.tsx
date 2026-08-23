@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Laptop, Smartphone, MonitorSpeaker, Gamepad2, Cpu, MessageCircle, Phone, Check, Zap, Shield, Clock, Award, Truck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

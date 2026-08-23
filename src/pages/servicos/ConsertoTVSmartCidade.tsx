@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "@/lib/router-compat";
 import { Tv } from "lucide-react";
 import TVServicePageTemplate from "@/components/TVServicePageTemplate";
 import { findCidade, TV_SMART_BAIRROS_POR_CIDADE, bairroLabel } from "@/data/tvServicoCidades";

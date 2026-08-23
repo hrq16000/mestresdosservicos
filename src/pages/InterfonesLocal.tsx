@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "@/lib/router-compat";
 import { Helmet } from "react-helmet-async";
 import { Check, MapPin, PhoneCall } from "lucide-react";
 import Header from "@/components/Header";

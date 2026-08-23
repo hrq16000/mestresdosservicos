@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Building2, FolderLock, Users, CalendarClock, MonitorCog, Repeat, ShieldAlert, ClipboardCheck, ListChecks, MonitorSmartphone, Wifi, ShieldCheck, Headphones, Map } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

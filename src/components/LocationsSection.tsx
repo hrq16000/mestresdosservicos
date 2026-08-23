@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import {
   Armchair, Users, MapPin, Globe2, Building2, FileText, Wallet, ShieldCheck,
   ChevronDown, MessageCircle, Loader2,

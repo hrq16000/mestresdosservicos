@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Armchair, MessageCircle, Phone, Check } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";

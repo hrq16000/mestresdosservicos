@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { CheckCircle2, Phone, Clock, User, MessageCircle, Loader2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
 import { validateAttempt, markRateLimit, honeypotStyle } from "@/lib/antiSpam";
 import MediaRequiredNotice from "@/components/MediaRequiredNotice";

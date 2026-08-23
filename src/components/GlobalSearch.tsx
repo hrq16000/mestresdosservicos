@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "@/lib/router-compat";
 import { Search, Wrench, MapPin, Tag, BookOpen } from "lucide-react";
 import {
   CommandDialog,

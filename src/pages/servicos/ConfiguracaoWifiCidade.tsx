@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "@/lib/router-compat";
 import { Wifi } from "lucide-react";
 import TVServicePageTemplate from "@/components/TVServicePageTemplate";
 import { findCidade } from "@/data/tvServicoCidades";

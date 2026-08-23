@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link, useParams, useSearchParams, Navigate } from "react-router-dom";
+import { Link, useParams, useSearchParams, Navigate } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FacilitiesNav from "@/components/FacilitiesNav";

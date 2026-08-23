@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "@/lib/router-compat";
 import { tecnicosCategories } from "@/data/tecnicosCategories";
 import ConstructionPageTemplate, { HubConfig } from "@/components/ConstructionPageTemplate";
 import NotFound from "./NotFound";

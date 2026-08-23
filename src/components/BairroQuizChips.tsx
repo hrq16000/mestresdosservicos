@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { MapPin, MessageCircle } from "lucide-react";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";

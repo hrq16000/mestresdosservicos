@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Clock, MapPin, Search } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { Input } from "@/components/ui/input";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { cn } from "@/lib/utils";

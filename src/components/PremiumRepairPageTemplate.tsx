@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Laptop, Smartphone, Cpu, ChevronRight, MessageCircle, Phone, CheckCircle2, Wrench, Shield, Truck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppFloat from "./WhatsAppFloat";

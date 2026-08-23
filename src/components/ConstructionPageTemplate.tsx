@@ -7,7 +7,7 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { constructionCategories } from "@/data/constructionCategories";
 import { supabase } from "@/integrations/supabase/client";
 import RelatedHubsSection from "./RelatedHubsSection";

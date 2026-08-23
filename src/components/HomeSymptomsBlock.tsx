@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/router-compat";
 import { ArrowRight, Stethoscope } from "lucide-react";
 
 /** Sintomas apontando somente para rotas existentes e canônicas. */
