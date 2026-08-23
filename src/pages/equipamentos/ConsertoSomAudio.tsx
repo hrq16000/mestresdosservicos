@@ -128,6 +128,7 @@ const ConsertoSomAudio = () => {
               size="xl"
               showNotice
               noticeClassName="text-primary-foreground/70"
+              priceHintClassName="text-primary-foreground/80"
             />
           </div>
         </section>
@@ -232,6 +233,7 @@ const ConsertoSomAudio = () => {
                 variant="hero"
                 size="xl"
                 noticeClassName="text-primary-foreground/70"
+                priceHintClassName="text-primary-foreground/80"
               />
             </div>
           </div>
