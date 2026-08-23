@@ -1,0 +1,1 @@
+import e from"./ConstrucaoCategoria-59vC-VRw.js";var t=e;export{t as component};

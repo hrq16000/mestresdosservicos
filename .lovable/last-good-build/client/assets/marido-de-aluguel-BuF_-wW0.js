@@ -1,1 +1,0 @@
-import e from"./MaridoDeAluguel-DFp_A17r.js";var t=e;export{t as component};

@@ -1,1 +1,0 @@
-import e from"./InterfonesLocal-CiT3Lpi2.js";var t=e;export{t as component};

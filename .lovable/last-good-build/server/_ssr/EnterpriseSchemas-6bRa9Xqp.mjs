@@ -1,6 +1,6 @@
+import { t as Helmet } from "./helmet-compat-Bh18Yclf.mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
-import { t as Helmet } from "../_libs/react-helmet-async+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/EnterpriseSchemas-BLc5_vc6.js
+//#region node_modules/.nitro/vite/services/ssr/assets/EnterpriseSchemas-6bRa9Xqp.js
 var import_jsx_runtime = require_jsx_runtime();
 var SITE = "https://www.mestredosservicos.com.br";
 /**

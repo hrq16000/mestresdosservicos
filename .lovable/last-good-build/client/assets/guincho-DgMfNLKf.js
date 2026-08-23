@@ -1,0 +1,1 @@
+import e from"./Guincho-Bg7ApTz4.js";var t=e;export{t as component};

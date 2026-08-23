@@ -1,12 +1,12 @@
 import { a as __toESM } from "./_runtime.mjs";
 import { u as require_react } from "./_libs/@floating-ui/react-dom+[...].mjs";
+import { t as Helmet } from "./_ssr/helmet-compat-Bh18Yclf.mjs";
 import { b as require_jsx_runtime } from "./_libs/@radix-ui/react-accordion+[...].mjs";
 import { o as useSearchParams } from "./_ssr/router-compat-CKnoI-jC.mjs";
 import { t as Button } from "./_ssr/button-CrpCI1CI.mjs";
 import { n as supabase } from "./_ssr/client-BTWyry7t.mjs";
-import { t as Helmet } from "./_libs/react-helmet-async+[...].mjs";
 import { t as Card } from "./_ssr/card-C1lk71_d.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/_._lovable.oauth.consent-wDm1zb9T.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_._lovable.oauth.consent-n6aO0fyQ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var oauth = () => supabase.auth.oauth;

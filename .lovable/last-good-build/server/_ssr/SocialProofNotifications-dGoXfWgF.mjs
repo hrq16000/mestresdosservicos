@@ -2,11 +2,11 @@ import { a as __toESM } from "../_runtime.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
 import { t as cn } from "./utils-C_uf36nf.mjs";
-import { t as Label } from "./label-DBD1bRRP.mjs";
 import { t as __exportAll } from "./rolldown-runtime-D7D4PA-g.mjs";
 import { Fn as Clock, Gt as Info, Ot as MapPin, f as Users, n as X } from "../_libs/lucide-react.mjs";
+import { t as Label } from "./label-DBD1bRRP.mjs";
 import { t as Switch } from "./switch-BXNTxolN.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/SocialProofNotifications-BK0YX5t6.js
+//#region node_modules/.nitro/vite/services/ssr/assets/SocialProofNotifications-dGoXfWgF.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SocialProofNotifications_exports = /* @__PURE__ */ __exportAll({
@@ -22,10 +22,11 @@ var DEFAULT_CITIES = [
 	"Campo Largo"
 ];
 var useNotificationPreferences = () => {
-	const [isEnabled, setIsEnabled] = (0, import_react.useState)(() => {
+	const [isEnabled, setIsEnabled] = (0, import_react.useState)(true);
+	(0, import_react.useEffect)(() => {
 		const saved = localStorage.getItem("socialProofEnabled");
-		return saved !== null ? saved === "true" : true;
-	});
+		if (saved !== null) setIsEnabled(saved === "true");
+	}, []);
 	const toggleEnabled = (value) => {
 		setIsEnabled(value);
 		localStorage.setItem("socialProofEnabled", String(value));

@@ -1,7 +1,7 @@
+import { t as Helmet } from "./helmet-compat-Bh18Yclf.mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
-import { t as Helmet } from "../_libs/react-helmet-async+[...].mjs";
 import { i as AccordionTrigger, n as AccordionContent, r as AccordionItem, t as Accordion } from "./accordion-DTbIrDBg.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/HomeFAQ-LgaVJA79.js
+//#region node_modules/.nitro/vite/services/ssr/assets/HomeFAQ-D0qIseQS.js
 var import_jsx_runtime = require_jsx_runtime();
 var faqs = [
 	{

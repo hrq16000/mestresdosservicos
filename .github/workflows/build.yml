@@ -78,6 +78,9 @@ jobs:
       - name: Validar sitemaps & manifesto SEO
         run: bun run check:sitemaps
 
+      - name: Gate robots.txt (Allow /, bloqueio /admin+/auth, sitemaps existentes)
+        run: bun run check:robots | tee reports/robots.txt
+
       - name: Sitemap + canônicos + HTTP 200 (rotas cidade/bairro)
         run: bun run check:city-routes | tee reports/city-routes.txt
 

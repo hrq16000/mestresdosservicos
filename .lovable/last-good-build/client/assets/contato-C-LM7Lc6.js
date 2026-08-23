@@ -1,1 +1,0 @@
-import e from"./Contato-c4A3ypFu.js";var t=e;export{t as component};

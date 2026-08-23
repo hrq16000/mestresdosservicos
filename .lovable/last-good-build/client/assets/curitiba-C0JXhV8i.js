@@ -1,0 +1,1 @@
+import e from"./Curitiba-DXE47xyB.js";var t=e;export{t as component};

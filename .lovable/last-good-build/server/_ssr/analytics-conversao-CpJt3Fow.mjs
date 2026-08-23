@@ -1,14 +1,14 @@
 import { a as __toESM } from "../_runtime.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
+import { t as Helmet } from "./helmet-compat-Bh18Yclf.mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
 import { t as Button } from "./button-CrpCI1CI.mjs";
 import { n as supabase } from "./client-BTWyry7t.mjs";
 import { On as Download, Y as RefreshCw, y as Trophy } from "../_libs/lucide-react.mjs";
-import { t as Helmet } from "../_libs/react-helmet-async+[...].mjs";
 import { i as CardTitle, n as CardContent, r as CardHeader, t as Card } from "./card-C1lk71_d.mjs";
 import { i as TabsTrigger, n as TabsContent, r as TabsList, t as Tabs } from "./tabs-B4ZFfXyf.mjs";
 import { t as Badge } from "./badge-DDdsxPGp.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/analytics-conversao-CB4BeNKp.js
+//#region node_modules/.nitro/vite/services/ssr/assets/analytics-conversao-CpJt3Fow.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var PERIODS = [

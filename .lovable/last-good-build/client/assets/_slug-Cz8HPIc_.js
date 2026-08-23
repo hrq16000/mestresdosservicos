@@ -1,0 +1,1 @@
+import e from"./EletronicosCategoria-BONg97oJ.js";var t=e;export{t as component};

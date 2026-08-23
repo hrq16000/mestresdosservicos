@@ -1,0 +1,1 @@
+import e from"./CFTV-BrLaSwri.js";var t=e;export{t as component};

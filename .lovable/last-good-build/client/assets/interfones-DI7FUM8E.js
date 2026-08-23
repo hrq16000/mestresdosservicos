@@ -1,0 +1,1 @@
+import e from"./Interfones-CnU6JMiN.js";var t=e;export{t as component};

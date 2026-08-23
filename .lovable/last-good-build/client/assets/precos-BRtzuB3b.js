@@ -1,0 +1,1 @@
+import e from"./Precos-CFYA8EUn.js";var t=e;export{t as component};

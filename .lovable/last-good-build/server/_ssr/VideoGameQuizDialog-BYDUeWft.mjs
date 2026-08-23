@@ -2,9 +2,9 @@ import { a as __toESM } from "../_runtime.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
 import { t as Button } from "./button-CrpCI1CI.mjs";
+import { Ct as MessageCircle, sn as Gamepad2, vr as ArrowRight, yr as ArrowLeft } from "../_libs/lucide-react.mjs";
 import { t as Input } from "./input-DZABqqwC.mjs";
 import { t as Label } from "./label-DBD1bRRP.mjs";
-import { Ct as MessageCircle, sn as Gamepad2, vr as ArrowRight, yr as ArrowLeft } from "../_libs/lucide-react.mjs";
 import { a as DialogHeader, i as DialogFooter, n as DialogContent, o as DialogTitle, r as DialogDescription, t as Dialog } from "./dialog-s-1huv4W.mjs";
 import { t as MediaRequiredNotice } from "./MediaRequiredNotice-9rGkr82_.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/VideoGameQuizDialog-BYDUeWft.js

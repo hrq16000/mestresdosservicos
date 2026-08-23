@@ -1,14 +1,14 @@
 import { a as __toESM } from "../_runtime.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
+import { t as Helmet } from "./helmet-compat-Bh18Yclf.mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
 import { i as useNavigate$1, t as Link$1 } from "./router-compat-CKnoI-jC.mjs";
 import { t as Button } from "./button-CrpCI1CI.mjs";
 import { n as supabase } from "./client-BTWyry7t.mjs";
 import { Ft as LoaderCircle, Y as RefreshCw, yr as ArrowLeft } from "../_libs/lucide-react.mjs";
-import { t as Helmet } from "../_libs/react-helmet-async+[...].mjs";
 import { a as SelectValue, i as SelectTrigger, n as SelectContent, r as SelectItem, t as Select } from "./select-D9SeQV2-.mjs";
 import { a as XAxis, c as Bar, d as ResponsiveContainer, f as Tooltip, i as YAxis, l as Pie, n as BarChart, o as Line, p as Legend, r as LineChart, s as CartesianGrid, t as PieChart, u as Cell } from "../_libs/recharts+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/metricas-byuD-fU5.js
+//#region node_modules/.nitro/vite/services/ssr/assets/metricas-D78nLn2w.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var COLORS = [
