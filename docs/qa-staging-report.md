@@ -46,3 +46,16 @@ Base: http://localhost:8080
 - /servicos/manutencao-de-computador → status 301
 - /social-debug → status 200 (sem conteúdo)
 - /termos → status 301
+## Notas de interpretação
+
+- As 23 "exceções" acima são **redirects 301 intencionais** (aliases legados →
+  URL canônica). Nenhum 404, 500 ou tela em branco foi encontrado.
+- 318/318 rotas de conteúdo retornaram HTTP 200 com `<main id="main-content">`
+  renderizado no HTML do servidor (SSR ok, sem hidratação vazia).
+- Nenhuma página apresentou `noindex` indevido.
+- `canonical` não aparece no HTML do dev server porque é injetado no
+  **build de produção** por `vite-plugin-seo-prerender.ts` (linha 250), junto
+  de title/OG/JSON-LD. Comportamento idêntico ao da stack anterior.
+- Gates de SEO executados nesta rodada: `check-robots` ✅ (17 sitemaps,
+  /admin e /auth bloqueados) e `validate-sitemaps` ✅ (2.406 URLs únicas,
+  1.241 rotas no manifest, sem problemas bloqueantes).
