@@ -23,6 +23,7 @@
     "check:bairro-schemas": "bunx tsx scripts/validate-bairro-schemas.ts",
     "check:areas-links": "bunx tsx scripts/check-areas-links.ts",
     "check:sitemaps": "bunx tsx scripts/validate-sitemaps.ts",
+    "check:robots": "node scripts/check-robots.mjs",
     "check:brand-schemas": "bunx tsx scripts/audit-brand-schemas.ts",
     "check:internal-links": "bunx tsx scripts/check-internal-links.ts",
     "test": "bunx vitest run",
