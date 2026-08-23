@@ -1,0 +1,1 @@
+import e from"./BairroServicoPage-o44--tls.js";var t=e;export{t as component};

@@ -1,0 +1,1 @@
+import e from"./ZeladoriaPredialCuritiba-DiLGwulR.js";var t=e;export{t as component};

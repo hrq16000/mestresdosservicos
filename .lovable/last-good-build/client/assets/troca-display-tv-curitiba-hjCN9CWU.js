@@ -1,1 +1,0 @@
-import{t as e}from"./TrocaTelaTVCuritiba-DHx1_pVH.js";var t=e;export{t as component};

@@ -1,0 +1,1 @@
+import e from"./Drywall-CyKhifGl.js";var t=e;export{t as component};

@@ -1,1 +1,0 @@
-import e from"./ConstrucaoCategoria-zvhdwvNA.js";var t=e;export{t as component};

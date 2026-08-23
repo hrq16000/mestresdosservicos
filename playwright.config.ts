@@ -17,9 +17,12 @@ export default defineConfig({
       : {},
   },
   webServer: {
-    command: "bunx vite preview --host 127.0.0.1 --port 4173",
+    // TanStack Start: `vite preview` não suporta o layout nitro (dist/server/index.mjs),
+    // então os E2E rodam contra o dev server SSR (mesmo pipeline de hidratação).
+    command: "bunx vite dev --host 127.0.0.1 --port 4173",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
   },
   projects: [
     { name: "Desktop Chrome", use: { ...devices["Desktop Chrome"] } },

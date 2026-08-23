@@ -1,1 +1,0 @@
-import e from"./Curitiba-BaKWIcel.js";var t=e;export{t as component};

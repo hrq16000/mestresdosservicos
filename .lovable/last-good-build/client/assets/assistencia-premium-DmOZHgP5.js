@@ -1,0 +1,1 @@
+import e from"./AssistenciaPremium-D3fXzpg-.js";var t=e;export{t as component};

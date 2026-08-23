@@ -1,0 +1,1 @@
+import{t as e}from"./ConfiguracaoWifiCuritiba-BTMDy4RC.js";var t=e;export{t as component};

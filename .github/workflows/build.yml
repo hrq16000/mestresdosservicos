@@ -170,6 +170,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
       - run: bun run build
+      - name: Gate de hidratação SSR (mismatch/loops/blank pages)
+        run: bunx playwright test e2e/hydration.spec.ts
       - run: bunx playwright test
       - name: GA4 tracking mobile (WhatsApp + Ligação)
         run: bun run test:e2e:ga4

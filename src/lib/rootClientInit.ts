@@ -71,42 +71,59 @@ export function initRootClient() {
   };
   window.addEventListener("popstate", applyRouteClass);
 
+  /**
+   * IMPORTANTE (SSR/hidratação): o scroll-reveal muta o DOM (data-reveal +
+   * classes) em nós renderizados pelo servidor. Se isso rodar enquanto o React
+   * ainda hidrata subtrees lazy/Suspense, gera hydration mismatch. Por isso o
+   * setup só começa depois do `load` da página + um ciclo de idle — quando a
+   * hidratação inicial já terminou — e o MutationObserver só marca nós novos
+   * (renderizados no cliente), nunca durante a hidratação.
+   */
   const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (!reduced) {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-revealed");
-            io.unobserve(e.target);
+    const startReveal = () => {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-revealed");
+              io.unobserve(e.target);
+            }
           }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      );
 
-    const tag = (root: ParentNode) => {
-      // Não aplica scroll-reveal em rotas administrativas (UX/operacional)
-      if (window.location.pathname.startsWith("/admin")) return;
-      // Não aplica scroll-reveal em páginas de bairro×serviço (/local)
-      // — prioriza LCP/CLS estáveis para SEO local.
-      if (window.location.pathname.startsWith("/local")) return;
-      root.querySelectorAll<HTMLElement>("section:not([data-reveal])").forEach((el) => {
-        // Skip se estiver dentro de áreas críticas/admin marcadas com data-no-reveal
-        if (el.closest("[data-no-reveal]")) return;
-        el.setAttribute("data-reveal", "");
-        io.observe(el);
+      const tag = (root: ParentNode) => {
+        // Não aplica scroll-reveal em rotas administrativas (UX/operacional)
+        if (window.location.pathname.startsWith("/admin")) return;
+        // Não aplica scroll-reveal em páginas de bairro×serviço (/local)
+        // — prioriza LCP/CLS estáveis para SEO local.
+        if (window.location.pathname.startsWith("/local")) return;
+        root.querySelectorAll<HTMLElement>("section:not([data-reveal])").forEach((el) => {
+          // Skip se estiver dentro de áreas críticas/admin marcadas com data-no-reveal
+          if (el.closest("[data-no-reveal]")) return;
+          el.setAttribute("data-reveal", "");
+          io.observe(el);
+        });
+      };
+
+      tag(document);
+      const mo = new MutationObserver((mutations) => {
+        for (const m of mutations) {
+          m.addedNodes.forEach((n) => {
+            if (n.nodeType === 1) tag(n as HTMLElement);
+          });
+        }
       });
+      mo.observe(document.body, { childList: true, subtree: true });
     };
 
-    tag(document);
-    const mo = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        m.addedNodes.forEach((n) => {
-          if (n.nodeType === 1) tag(n as HTMLElement);
-        });
-      }
-    });
-    mo.observe(document.body, { childList: true, subtree: true });
+    const scheduleReveal = () => ric(startReveal);
+    if (document.readyState === "complete") {
+      scheduleReveal();
+    } else {
+      window.addEventListener("load", scheduleReveal, { once: true });
+    }
   }
 }

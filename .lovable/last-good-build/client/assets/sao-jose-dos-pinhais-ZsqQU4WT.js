@@ -1,1 +1,0 @@
-import e from"./SaoJoseDosPinhais-h7JmTuIM.js";var t=e;export{t as component};

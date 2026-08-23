@@ -1,1 +1,0 @@
-import e from"./FacilitiesCondominios-ChKkFfk-.js";var t=e;export{t as component};

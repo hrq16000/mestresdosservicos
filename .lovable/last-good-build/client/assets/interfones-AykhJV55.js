@@ -1,0 +1,1 @@
+import e from"./Interfones-OEIUchz3.js";var t=e;export{t as component};

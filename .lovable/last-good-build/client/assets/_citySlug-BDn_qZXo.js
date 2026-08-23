@@ -1,1 +1,0 @@
-import e from"./InterfonesLocal-wXgBaDNI.js";var t=e;export{t as component};

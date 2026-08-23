@@ -1,0 +1,1 @@
+import e from"./AssistenciaTecnica-C3iFehir.js";var t=e;export{t as component};

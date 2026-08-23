@@ -1,1 +1,0 @@
-import e from"./FacilitiesImobiliarias-CCK6TR3Q.js";var t=e;export{t as component};
