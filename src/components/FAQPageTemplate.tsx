@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import {
   Accordion,
   AccordionContent,

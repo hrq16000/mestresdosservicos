@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Headphones, Check, Clock, Shield, Users, MonitorSmartphone, Repeat, Wifi, ClipboardCheck, Workflow, AlertTriangle } from "lucide-react";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";

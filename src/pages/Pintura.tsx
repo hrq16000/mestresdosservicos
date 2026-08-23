@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { PaintBucket } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import LocalBusinessSchema from "@/components/LocalBusinessSchema";

@@ -1,6 +1,6 @@
 import { ShieldCheck, Check, X, Wrench, AlertTriangle, FileText } from "lucide-react";
 import { Link } from "@/lib/router-compat";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";

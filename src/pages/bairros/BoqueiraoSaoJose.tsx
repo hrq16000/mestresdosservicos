@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import NeighborhoodPageTemplate from "@/components/NeighborhoodPageTemplate";
 
 const BoqueiraoSaoJose = () => {

@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Refrigerator } from "lucide-react";
 import EquipmentPageTemplate from "@/components/EquipmentPageTemplate";
 import { equipmentData } from "@/data/equipment";

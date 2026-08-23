@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 import { LucideIcon, CheckCircle2 } from "lucide-react";
 import Header from "./Header";

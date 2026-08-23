@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import { Star, Quote, Loader2, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";

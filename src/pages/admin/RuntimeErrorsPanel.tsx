@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import { ArrowLeft, RefreshCw, Trash2, Filter, Download } from "lucide-react";
 import Header from "@/components/Header";

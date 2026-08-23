@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Navigate } from "@/lib/router-compat";
 import { TriagemFlow } from "@/components/triagem/TriagemFlow";
 import { isTriageEnabled } from "@/lib/featureFlags";

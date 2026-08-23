@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { useParams, Link, Navigate } from "@/lib/router-compat";
 import { MapPin, Wrench, Zap, Droplet, Paintbrush, Hammer, Monitor, Camera, Clock, ShieldCheck } from "lucide-react";
 import Header from "@/components/Header";

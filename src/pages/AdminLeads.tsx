@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "@/lib/router-compat";
 import Header from "@/components/Header";

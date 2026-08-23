@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import { CheckCircle2, Wrench, ShieldCheck, Music4 } from "lucide-react";
 import Header from "./Header";

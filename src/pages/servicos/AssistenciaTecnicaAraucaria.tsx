@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Settings } from "lucide-react";
 import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplate";
 import { locations, services } from "@/data/locations";

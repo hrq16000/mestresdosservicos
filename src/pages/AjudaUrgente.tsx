@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, Clock, MessageCircle, Phone } from "lucide-react";
 import Header from "@/components/Header";

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "@/lib/router-compat";
-import { HelmetProvider } from "react-helmet-async";
+import { HelmetProvider } from "@/lib/helmet-compat";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { startingCopyFor, whatsappPriceLine } from "@/config/serviceStartingCopy";
 

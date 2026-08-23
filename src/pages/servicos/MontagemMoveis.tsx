@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Armchair, MessageCircle, Check, Phone, Clock, Shield, Award, Truck, Wrench, Package, Home, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";

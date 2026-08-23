@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { useEffect, useState } from "react";
 import { Check, Phone, MapPin, Clock, ShieldCheck, Star, ArrowRight } from "lucide-react";
 import Header from "./Header";

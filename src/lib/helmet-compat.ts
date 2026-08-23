@@ -3,7 +3,7 @@
  * O module runner SSR do Vite não resolve named exports de CJS,
  * então importamos o default e re-exportamos os símbolos usados no app.
  */
-import pkg from "react-helmet-async";
+import pkg from "@/lib/helmet-compat";
 
 type HelmetPkg = typeof import("react-helmet-async");
 
