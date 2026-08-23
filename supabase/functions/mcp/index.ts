@@ -3,10 +3,10 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.26.3";
 
 // src/lib/mcp/tools/list-leads.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.26.3";
 import { z } from "npm:zod@^3.24.2";
 
 // src/lib/mcp/supabase.ts
@@ -90,7 +90,7 @@ var list_leads_default = defineTool({
 });
 
 // src/lib/mcp/tools/list-b2b-leads.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.26.3";
 import { z as z2 } from "npm:zod@^3.24.2";
 var list_b2b_leads_default = defineTool2({
   name: "list_b2b_leads",
@@ -121,7 +121,7 @@ var list_b2b_leads_default = defineTool2({
 });
 
 // src/lib/mcp/tools/list-service-orders.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.26.3";
 import { z as z3 } from "npm:zod@^3.24.2";
 var list_service_orders_default = defineTool3({
   name: "list_service_orders",
@@ -145,7 +145,7 @@ var list_service_orders_default = defineTool3({
 });
 
 // src/lib/mcp/tools/get-service-order.ts
-import { defineTool as defineTool4, ToolError } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool as defineTool4, ToolError } from "npm:@lovable.dev/mcp-js@0.26.3";
 import { z as z4 } from "npm:zod@^3.24.2";
 var get_service_order_default = defineTool4({
   name: "get_service_order",
@@ -172,7 +172,7 @@ var get_service_order_default = defineTool4({
 });
 
 // src/lib/mcp/tools/list-quiz-submissions.ts
-import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.26.1";
+import { defineTool as defineTool5 } from "npm:@lovable.dev/mcp-js@0.26.3";
 import { z as z5 } from "npm:zod@^3.24.2";
 var list_quiz_submissions_default = defineTool5({
   name: "list_quiz_submissions",
@@ -215,5 +215,5 @@ var mcp_default = defineMcp({
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.26.1/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.26.3/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));
