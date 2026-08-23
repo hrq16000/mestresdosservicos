@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-08-23T03:15:47.831Z",
-  "indexaveis": 1240,
-  "noindex": 1,
+  "generatedAt": "2026-08-23T04:49:33.391Z",
+  "indexaveis": 1241,
+  "noindex": 0,
   "problemas": 0,
   "rows": [
     {
@@ -801,10 +801,8 @@
     },
     {
       "path": "/chamado/consulta",
-      "status": "noindex-intencional",
-      "issues": [
-        "rota privada/transacional — fora do índice por decisão"
-      ]
+      "status": "indexavel",
+      "issues": []
     },
     {
       "path": "/montagem-moveis-batel-curitiba",
