@@ -1,3 +1,4 @@
+import { externalFetch } from "../externalFetch.server";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -158,7 +159,7 @@ async function probe(site: string, path: string, critical: boolean, expect?: Reg
 async function notifySlack(text: string) {
   const hook = process.env['SLACK_ALERT_WEBHOOK_URL'];
   if (!hook) return "slack: não configurado";
-  const res = await fetch(hook, {
+  const res = await externalFetch("slack", hook, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text }),
@@ -169,7 +170,7 @@ async function notifySlack(text: string) {
 async function notifyPagerDuty(site: string, summary: string, severity: string, details: unknown) {
   const key = process.env['PAGERDUTY_ROUTING_KEY'];
   if (!key) return "pagerduty: não configurado";
-  const res = await fetch("https://events.pagerduty.com/v2/enqueue", {
+  const res = await externalFetch("pagerduty", "https://events.pagerduty.com/v2/enqueue", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({

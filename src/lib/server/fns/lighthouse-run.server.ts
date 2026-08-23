@@ -1,3 +1,4 @@
+import { externalFetch } from "../externalFetch.server";
 import { createClient } from '@supabase/supabase-js';
 
 const corsHeaders = {
@@ -21,7 +22,7 @@ async function runOne(url: string, strategy: string) {
   );
   const apiKey = process.env['PAGESPEED_API_KEY'];
   if (apiKey) u.searchParams.set("key", apiKey);
-  const r = await fetch(u.toString());
+  const r = await externalFetch("pagespeed", u.toString());
   if (!r.ok) throw new Error(`PSI ${r.status}: ${await r.text()}`);
   const j = await r.json();
   const cats = j.lighthouseResult?.categories ?? {};

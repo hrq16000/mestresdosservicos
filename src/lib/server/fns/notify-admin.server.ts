@@ -1,3 +1,4 @@
+import { externalFetch } from "../externalFetch.server";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -69,7 +70,7 @@ async function sendCallMeBot(message: string): Promise<{ ok: boolean; status: nu
   }
   const cleanPhone = phone.replace(/\D/g, "");
   const url = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encodeURIComponent(message)}&apikey=${apikey}`;
-  const res = await fetch(url, { method: "GET" });
+  const res = await externalFetch("callmebot", url, { method: "GET" });
   const body = await res.text();
   return { ok: res.ok, status: res.status, body: body.slice(0, 300) };
 }
@@ -82,7 +83,7 @@ async function sendAlertEmail(subject: string, html: string): Promise<{ ok: bool
   // falha silenciosamente e seguimos só com WhatsApp + log.
   try {
     const url = `${process.env['SUPABASE_URL']}/functions/v1/send-transactional-email`;
-    const res = await fetch(url, {
+    const res = await externalFetch("email:frontend-error-alert", url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

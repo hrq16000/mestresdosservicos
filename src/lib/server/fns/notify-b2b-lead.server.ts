@@ -1,3 +1,4 @@
+import { externalFetch } from "../externalFetch.server";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -81,7 +82,7 @@ async function sendCallMeBot(message: string) {
   if (!phone || !apikey) return { ok: false, status: 0, body: "callmebot secrets missing" };
   const cleanPhone = phone.replace(/\D/g, "");
   const url = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encodeURIComponent(message)}&apikey=${apikey}`;
-  const res = await fetch(url, { method: "GET" });
+  const res = await externalFetch("callmebot", url, { method: "GET" });
   const body = await res.text();
   return { ok: res.ok, status: res.status, body: body.slice(0, 300) };
 }
@@ -96,7 +97,7 @@ async function sendAdminEmail(p: Payload) {
   try {
     const supabaseUrl = process.env['SUPABASE_URL'];
     if (!supabaseUrl) return { ok: false, status: 0, body: "no supabase url" };
-    const res = await fetch(`${supabaseUrl}/functions/v1/send-transactional-email`, {
+    const res = await externalFetch("email:b2b-lead-admin", `${supabaseUrl}/functions/v1/send-transactional-email`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
