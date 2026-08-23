@@ -123,7 +123,7 @@ const FacilitiesNav = ({
                   onFocus={() => prefetchRoute(to)}
                   onTouchStart={() => prefetchRoute(to)}
                   aria-label={`${label} — ${desc}`}
-                  className="group flex h-full flex-col gap-1 rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group flex h-full flex-col gap-1 rounded-xl border border-border bg-card p-4 hover:border-primary/40 hover:shadow-sm transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className="flex items-center gap-2">
                     <span className="inline-flex w-8 h-8 items-center justify-center rounded-lg bg-secondary/15 text-primary">

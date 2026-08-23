@@ -121,7 +121,7 @@ const BairrosAtendidos = () => {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveChip(chip)}
-                    className={`px-3 py-1.5 rounded-full text-sm border transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${active ? "bg-primary text-primary-foreground border-primary" : "bg-card text-foreground border-border hover:bg-muted"}`}
+                    className={`px-3 py-1.5 rounded-full text-sm border transition focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${active ? "bg-primary text-primary-foreground border-primary" : "bg-card text-foreground border-border hover:bg-muted"}`}
                   >
                     {chip}
                   </button>
@@ -158,7 +158,7 @@ const BairrosAtendidos = () => {
                           <li key={`${b.citySlug}-${b.bairroSlug}`}>
                             <Link
                               to={`/${b.citySlug}`}
-                              className="block px-3 py-2 rounded-md border border-border bg-card hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              className="block px-3 py-2 rounded-md border border-border bg-card hover:bg-muted focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                             >
                               {b.bairro}
                             </Link>
@@ -180,7 +180,7 @@ const BairrosAtendidos = () => {
             <div className="space-y-3">
               {faqs.map((f, i) => (
                 <details key={i} className="rounded-lg border border-border bg-card p-4 open:shadow-sm">
-                  <summary className="cursor-pointer font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded">
+                  <summary className="cursor-pointer font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring rounded">
                     {f.q}
                   </summary>
                   <p className="mt-2 text-sm text-foreground/75 leading-relaxed">{f.a}</p>

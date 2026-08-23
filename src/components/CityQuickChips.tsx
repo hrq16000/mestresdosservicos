@@ -97,7 +97,7 @@ const CityQuickChips = () => {
           aria-label="Lista completa de cidades e bairros atendidos"
         >
           <summary
-            className="list-none cursor-pointer select-none text-center py-2 rounded-lg hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors [&::-webkit-details-marker]:hidden"
+            className="list-none cursor-pointer select-none text-center py-2 rounded-lg hover:bg-muted/50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-colors [&::-webkit-details-marker]:hidden"
             aria-controls="cidades-bairros-content"
           >
             <span className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-foreground/80">

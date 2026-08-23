@@ -1,0 +1,26 @@
+{
+  "customizations": [
+    { "token": "--background/--foreground/--card/--popover/--primary/--secondary/--muted/--accent/--destructive/--border/--input/--ring (HSL triples, light + dark)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--navy, --navy-light, --navy-dark", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--gold, --gold-light, --gold-dark, --cream", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--gradient-hero, --gradient-gold, --gradient-card", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "--shadow-sm, --shadow-md, --shadow-lg, --shadow-gold (branded)", "source": "src/index.css", "reappliedIn": "src/styles.css (:root, with Tailwind shadow scale inlined via @theme inline to avoid collision)" },
+    { "token": "--radius: 0.75rem + rounded-sm/md/lg mapping", "source": "src/index.css + tailwind.config.ts", "reappliedIn": "src/styles.css (@theme inline radius scale)" },
+    { "token": "colors navy/gold/cream + semantic hsl(var()) utilities (bg-primary, text-gold, etc.)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css (@theme inline --color-*)" },
+    { "token": "font-sans (Inter), font-display (Montserrat)", "source": "tailwind.config.ts + src/index.css", "reappliedIn": "src/styles.css (@theme inline --font-*) + body/h1-h6 base rules" },
+    { "token": "@import './fonts.css'", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "container (center, 2rem padding, 1400px cap)", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css (@utility container)" },
+    { "token": "animate-accordion-down/up, animate-fade-in, animate-slide-in-right, animate-pulse-glow, animate-float + keyframes", "source": "tailwind.config.ts", "reappliedIn": "src/styles.css (@theme inline --animate-* + @keyframes)" },
+    { "token": ".text-gradient, .bg-hero, .bg-gold-gradient, .shadow-card, .shadow-card-hover, .shadow-gold", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "[data-reveal] scroll-reveal system + stagger + subtle-rise", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".card-lift, .cta-shine, .cta-glow + data-page-glow variants + cta-glow-pulse", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".hero-reveal, .story-link, img.zoomable, global button press/hover transitions", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "prefers-reduced-motion hardening (route-admin/route-local, animate-pulse-glow, WhatsApp float)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "body.route-home section spacing, body.route-local LCP/CLS optimizations (content-visibility, hero min-height)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "body.has-mobile-cta sticky CTA spacing + WhatsAppFloat hide", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ":target anchor-pulse + mds-anchor-pulse chips highlight (@layer components)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": ".route-loader-pulse + [data-app-shell] hide", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "branded scrollbar (scrollbar-width/color + ::-webkit-scrollbar rules)", "source": "src/index.css", "reappliedIn": "src/styles.css" },
+    { "token": "html scroll-behavior smooth + scroll-padding-top 80px, * { border-color: hsl(var(--border)) }", "source": "src/index.css", "reappliedIn": "src/styles.css" }
+  ]
+}

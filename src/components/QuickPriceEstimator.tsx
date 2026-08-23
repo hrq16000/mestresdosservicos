@@ -134,7 +134,7 @@ const QuickPriceEstimator = () => {
                         type="button"
                         aria-pressed={active}
                         onClick={() => select(step.id, option.id)}
-                        className={`rounded-full border px-3 py-2 text-sm transition min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                        className={`rounded-full border px-3 py-2 text-sm transition min-h-11 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring ${
                           active
                             ? "bg-primary text-primary-foreground border-primary"
                             : "bg-card text-foreground border-border hover:bg-muted"

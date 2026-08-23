@@ -725,7 +725,7 @@ export const TriagemFlow = () => {
                     <button
                       type="button"
                       onClick={() => setStep("dados")}
-                      className="text-xs font-semibold text-primary underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                      className="text-xs font-semibold text-primary underline-offset-4 hover:underline rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                       aria-label="Editar dados da solicitação"
                     >
                       Editar dados
@@ -884,7 +884,7 @@ export const TriagemFlow = () => {
                       const url = `https://wa.me/${WHATSAPP_NUMBER}`;
                       window.open(url, "_blank", "noopener,noreferrer");
                     }}
-                    className="text-primary font-semibold underline-offset-4 hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    className="text-primary font-semibold underline-offset-4 hover:underline rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
                     toque aqui
                   </button>
