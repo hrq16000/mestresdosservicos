@@ -82,14 +82,17 @@ export function useParams<T extends Record<string, string | undefined> = Record<
   // Deriva os params das matches ativas sem lançar quando não há match
   // (react-router devolve {} fora de uma rota; testes com MemoryRouter dependem disso).
   return useRouterState({
-    select: (s) => {
+    select: (s: {
+      matches: Array<{ params?: Record<string, string> }>;
+      pendingMatches?: Array<{ params?: Record<string, string> }>;
+    }) => {
       const matches = s.matches.length > 0 ? s.matches : (s.pendingMatches ?? []);
       return matches.reduce<Record<string, string | undefined>>(
-        (acc, m) => Object.assign(acc, (m as { params?: Record<string, string> }).params),
+        (acc, m) => Object.assign(acc, m.params),
         {},
       );
     },
-  }) as T;
+  } as never) as T;
 }
 
 
