@@ -1,0 +1,1 @@
+import e from"./Comunidade-BIHSLKQa.js";var t=e;export{t as component};

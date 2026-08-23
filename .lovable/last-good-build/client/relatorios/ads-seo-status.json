@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-08-23T04:51:39.349Z",
+  "publisherId": "pub-3762170279587706",
+  "status": "ok",
+  "checks": [
+    {
+      "id": "ads_txt",
+      "ok": true,
+      "detail": "Publisher pub-3762170279587706"
+    },
+    {
+      "id": "adsense_meta",
+      "ok": true,
+      "detail": "ca-pub-3762170279587706"
+    },
+    {
+      "id": "consent_default",
+      "ok": true,
+      "detail": "Consent Mode v2 negado por padrão"
+    },
+    {
+      "id": "jsonld_cookies_breadcrumb",
+      "ok": true,
+      "detail": "BreadcrumbList com lista de itens"
+    },
+    {
+      "id": "jsonld_cookies_faq",
+      "ok": true,
+      "detail": "FAQPage usa a mesma lista exibida no conteúdo"
+    },
+    {
+      "id": "jsonld_privacidade_breadcrumb",
+      "ok": true,
+      "detail": "BreadcrumbList com lista de itens"
+    },
+    {
+      "id": "jsonld_privacidade_faq",
+      "ok": true,
+      "detail": "FAQPage usa a mesma lista exibida no conteúdo"
+    },
+    {
+      "id": "sitemap_images_dedup",
+      "ok": true,
+      "detail": "Sem sitemap de imagens paralelo com URLs duplicadas"
+    }
+  ]
+}

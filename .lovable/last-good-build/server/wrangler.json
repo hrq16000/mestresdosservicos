@@ -1,0 +1,20 @@
+{
+  "compatibility_date": "2026-08-23",
+  "main": "index.mjs",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "../client"
+  },
+  "name": "vite-react-shadcn-ts",
+  "compatibility_flags": [],
+  "no_bundle": true,
+  "rules": [
+    {
+      "type": "ESModule",
+      "globs": [
+        "**/*.mjs",
+        "**/*.js"
+      ]
+    }
+  ]
+}

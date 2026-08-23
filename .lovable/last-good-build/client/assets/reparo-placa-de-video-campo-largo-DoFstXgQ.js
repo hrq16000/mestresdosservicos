@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DE3RlOCf.js";import{t}from"./PremiumRepairPageTemplate-ImUuliK8.js";var n=e(),r=()=>(0,n.jsx)(t,{city:`Campo Largo`,citySlug:`campo-largo`,type:`placa-de-video`});export{r as component};

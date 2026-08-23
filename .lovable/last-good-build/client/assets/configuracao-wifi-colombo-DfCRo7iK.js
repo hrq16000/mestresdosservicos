@@ -1,0 +1,1 @@
+import{t as e}from"./ConfiguracaoWifiCidade-BT3Cx0_j.js";var t=e;export{t as component};

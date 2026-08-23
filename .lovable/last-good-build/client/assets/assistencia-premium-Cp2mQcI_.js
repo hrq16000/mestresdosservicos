@@ -1,0 +1,1 @@
+var e=`/assets/assistencia-premium-DIJhOkvG.jpg`;export{e as t};

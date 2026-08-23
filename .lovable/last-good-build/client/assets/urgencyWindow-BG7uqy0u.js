@@ -1,0 +1,1 @@
+var e=(e=new Date)=>{try{let t=new Intl.DateTimeFormat(`en-US`,{hour:`numeric`,hour12:!1,timeZone:`America/Sao_Paulo`}),n=parseInt(t.format(e),10);return Number.isFinite(n)&&n>=6&&n<16}catch{return!0}};export{e as t};

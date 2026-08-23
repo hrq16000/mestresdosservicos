@@ -1,0 +1,1 @@
+import e from"./Informatica-9pzWenLr.js";var t=e;export{t as component};
