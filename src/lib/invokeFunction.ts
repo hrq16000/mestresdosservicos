@@ -23,6 +23,19 @@ const PORTED = new Set([
   "sitemap-status",
 ]);
 
+/**
+ * Funções que só fazem sentido com internet (ping de indexação, cron de SEO).
+ * Em modo local elas são simuladas — nada sai da máquina.
+ */
+const EXTERNAL_ONLY = new Set(["indexnow-ping", "sitemap-refresh", "seo-cron-local"]);
+
+function isLocalOffline(): boolean {
+  const flag = String(import.meta.env.VITE_LOCAL_OFFLINE ?? "").toLowerCase();
+  if (flag === "true" || flag === "1") return true;
+  const url = String(import.meta.env.VITE_SUPABASE_URL ?? "");
+  return url.includes("127.0.0.1") || url.includes("localhost");
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type InvokeResult<T = any> = { data: T | null; error: { message: string } | null };
 
@@ -31,7 +44,13 @@ export async function invokeFunction<T = any>(
   name: string,
   options?: { body?: unknown },
 ): Promise<InvokeResult<T>> {
+  if (isLocalOffline() && EXTERNAL_ONLY.has(name)) {
+    console.log(`[offline-mock] ${name} → simulado com sucesso`, options?.body ?? null);
+    return { data: { ok: true, mocked: true } as unknown as T, error: null };
+  }
+
   if (!PORTED.has(name)) {
+
     const { data, error } = await supabase.functions.invoke(name, options as never);
     return { data: (data ?? null) as T | null, error: error ? { message: error.message } : null };
   }
