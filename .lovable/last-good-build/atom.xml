@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <title>Blog Mestre dos Serviços</title>
+  <subtitle>Guias e dicas práticas sobre serviços técnicos, reparos e manutenção residencial em Curitiba e região metropolitana.</subtitle>
+  <id>https://www.mestredosservicos.com.br/blog</id>
+  <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog" />
+  <link rel="self" type="application/atom+xml" href="https://www.mestredosservicos.com.br/atom.xml" />
+  <updated>2026-08-08T11:00:00.000Z</updated>
+  <author><name>Mestre dos Serviços</name><uri>https://www.mestredosservicos.com.br</uri></author>
+  <entry>
+    <title>Notebook não liga: as 8 causas mais comuns e o que fazer antes de chamar técnico</title>
+    <id>https://www.mestredosservicos.com.br/blog/notebook-nao-liga-o-que-fazer</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/notebook-nao-liga-o-que-fazer" />
+    <published>2026-08-08T11:00:00.000Z</published>
+    <updated>2026-08-08T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Guia prático para identificar se o problema é fonte, bateria, memória, tela ou placa-mãe — com testes seguros que você mesmo pode fazer em casa antes de pagar diagnóstico.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Computador lento: como descobrir a causa real e resolver sem trocar de máquina</title>
+    <id>https://www.mestredosservicos.com.br/blog/computador-lento-como-resolver</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/computador-lento-como-resolver" />
+    <published>2026-08-08T11:00:00.000Z</published>
+    <updated>2026-08-08T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Disco, memória, temperatura, programas de inicialização ou vírus? Um método em etapas para achar o gargalo do PC lento e escolher entre limpeza, SSD, upgrade de RAM ou formatação.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Como escolher um eletricista confiável em Curitiba em 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/como-escolher-eletricista-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/como-escolher-eletricista-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Elétrica" />
+    <summary type="text">Checklist completo: registro, garantia escrita, orçamento por etapas, materiais com nota e como evitar gambiarras que custam caro depois.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Desentupimento de emergência: quando chamar um profissional?</title>
+    <id>https://www.mestredosservicos.com.br/blog/desentupimento-emergencia-quando-chamar</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/desentupimento-emergencia-quando-chamar" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Hidráulica" />
+    <summary type="text">Sinais de entupimento na rede de esgoto, riscos de tentar resolver com produtos químicos e o que esperar de um serviço com hidrojato.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Marido de aluguel: o que faz, preço médio e quando vale a pena</title>
+    <id>https://www.mestredosservicos.com.br/blog/marido-de-aluguel-o-que-faz</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/marido-de-aluguel-o-que-faz" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Marido de Aluguel" />
+    <summary type="text">Da fixação de prateleira à troca de fechadura. Lista completa de serviços, valores médios em Curitiba e como não cair em ciladas.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Montagem de móveis Tok&amp;Stok, Mobly e MadeiraMadeira: tempo e preço</title>
+    <id>https://www.mestredosservicos.com.br/blog/montagem-moveis-planejados-tok-stok-mobly</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/montagem-moveis-planejados-tok-stok-mobly" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Montagem" />
+    <summary type="text">Tempo médio, ferramentas necessárias, dicas para não furar a parede errada e por que vale contratar um montador profissional.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1567016526105-22da7c13161a?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Manutenção preventiva elétrica: economia e segurança em casa</title>
+    <id>https://www.mestredosservicos.com.br/blog/manutencao-preventiva-eletrica-residencial</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/manutencao-preventiva-eletrica-residencial" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Elétrica" />
+    <summary type="text">Como uma revisão anual evita curtos, incêndios e contas de luz altas. Roteiro do que o eletricista deve checar.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Como funciona o orçamento pré-aprovado para reparo técnico</title>
+    <id>https://www.mestredosservicos.com.br/blog/como-funciona-orcamento-pre-aprovado</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/como-funciona-orcamento-pre-aprovado" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Entenda a taxa de R$ 99,99 do diagnóstico em bancada, a janela de 24h e o valor mínimo de R$ 299,99 após a coleta.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Reparo de MacBook e iPhone em Curitiba: o que avaliar antes</title>
+    <id>https://www.mestredosservicos.com.br/blog/reparo-macbook-iphone-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/reparo-macbook-iphone-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Premium" />
+    <summary type="text">Peças originais x compatíveis, garantia, prazos, lacre técnico e logística reversa. O guia para não perder a placa-mãe do seu Mac.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>CFTV residencial: quantas câmeras a sua casa realmente precisa?</title>
+    <id>https://www.mestredosservicos.com.br/blog/cftv-residencial-quantas-cameras</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/cftv-residencial-quantas-cameras" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="CFTV" />
+    <summary type="text">Posicionamento ideal, resolução, gravação em nuvem x DVR e LGPD para câmeras voltadas à rua.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Pintura interna em Curitiba: quanto custa o m² em 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/pintura-interna-quanto-custa-2026</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/pintura-interna-quanto-custa-2026" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Pintura" />
+    <summary type="text">Tabela atualizada por tipo de parede, demãos, mão de obra e dicas para receber o ambiente sem retoques pendentes.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Formatação de notebook com backup seguro: passo a passo</title>
+    <id>https://www.mestredosservicos.com.br/blog/formatacao-notebook-com-backup-seguro</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/formatacao-notebook-com-backup-seguro" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Como preservar fotos, e-mails e licenças antes de formatar. Diferença entre reset, formatação e instalação limpa.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Acer ou Lenovo: qual é o melhor notebook em 2026? (comparativo)</title>
+    <id>https://www.mestredosservicos.com.br/blog/acer-vs-lenovo-melhor-notebook-2026</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/acer-vs-lenovo-melhor-notebook-2026" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Comparamos as duas marcas que dominam o varejo brasileiro em design, durabilidade, suporte técnico, autonomia e custo-benefício para 2026.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Conserto de placa-mãe de notebook em Curitiba: vale a pena ou trocar?</title>
+    <id>https://www.mestredosservicos.com.br/blog/conserto-placa-mae-notebook-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/conserto-placa-mae-notebook-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Quando o reparo BGA, reflow ou troca de chip compensa, quanto custa em Curitiba e como evitar perder dados durante o processo.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/covers/conserto-placa-mae-notebook-curitiba.webp" />
+  </entry>
+  <entry>
+    <title>TV com tela quebrada: vale a pena consertar em 2026?</title>
+    <id>https://www.mestredosservicos.com.br/blog/tv-com-tela-quebrada-vale-a-pena-consertar</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/tv-com-tela-quebrada-vale-a-pena-consertar" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Quando o conserto de display LCD/OLED compensa, qual a diferença entre tela trincada por dentro e por fora, e o que evitar.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/covers/tv-com-tela-quebrada-vale-a-pena-consertar.webp" />
+  </entry>
+  <entry>
+    <title>Ar-condicionado não gela: 7 causas e quando chamar o técnico</title>
+    <id>https://www.mestredosservicos.com.br/blog/ar-condicionado-nao-gela-causas-conserto</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/ar-condicionado-nao-gela-causas-conserto" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Vazamento de gás, sensor, capacitor, evaporadora suja — entenda os sintomas e o que pode ser resolvido com manutenção simples.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/covers/ar-condicionado-nao-gela-causas-conserto.webp" />
+  </entry>
+  <entry>
+    <title>Geladeira fazendo barulho: quando se preocupar e quando é normal</title>
+    <id>https://www.mestredosservicos.com.br/blog/geladeira-fazendo-barulho-quando-preocupar</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/geladeira-fazendo-barulho-quando-preocupar" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Estalos, zumbidos, gotejamento, vibração — entenda cada som e identifique se é só ajuste, troca de peça ou compressor com defeito.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/covers/geladeira-fazendo-barulho-quando-preocupar.webp" />
+  </entry>
+  <entry>
+    <title>Máquina de lavar não centrifuga: 6 causas e como o técnico resolve</title>
+    <id>https://www.mestredosservicos.com.br/blog/maquina-de-lavar-nao-centrifuga-causas</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/maquina-de-lavar-nao-centrifuga-causas" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Sensor de tampa, bomba de drenagem, correia, motor, placa eletrônica — diagnóstico passo a passo para máquinas Brastemp, Consul, LG e Electrolux.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/covers/maquina-de-lavar-nao-centrifuga-causas.webp" />
+  </entry>
+  <entry>
+    <title>iPhone com bateria viciada: quando trocar e como saber a saúde</title>
+    <id>https://www.mestredosservicos.com.br/blog/iphone-bateria-viciada-quando-trocar</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/iphone-bateria-viciada-quando-trocar" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Como ler a saúde da bateria, o que significa 'manutenção necessária' e diferença entre bateria original Apple, certificada e paralela.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/covers/iphone-bateria-viciada-quando-trocar.webp" />
+  </entry>
+  <entry>
+    <title>A altura do modem faz diferença? Como o local do roteador acelera a internet</title>
+    <id>https://www.mestredosservicos.com.br/blog/altura-do-modem-faz-diferenca-internet-lenta</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/altura-do-modem-faz-diferenca-internet-lenta" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Internet e Redes" />
+    <summary type="text">Onde colocar o modem/roteador para melhorar Wi-Fi, distância de paredes, altura ideal e por que ele NÃO deve ficar no chão atrás do sofá.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1606765962248-7ff407b51667?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Internet lenta: é o modem, o cabo de fibra ou a operadora? Como descobrir</title>
+    <id>https://www.mestredosservicos.com.br/blog/internet-lenta-modem-ou-operadora-como-descobrir</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/internet-lenta-modem-ou-operadora-como-descobrir" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Internet e Redes" />
+    <summary type="text">Diagnóstico passo a passo para descobrir se o problema é no roteador, no cabo de fibra, no plano contratado ou na operadora — sem cair em conversa de vendedor.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1606765962248-7ff407b51667?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>TVs TCL e Roku 'mortas' por atualização: tem conserto sim — e vale a pena</title>
+    <id>https://www.mestredosservicos.com.br/blog/tcl-roku-tvs-bricadas-atualizacao-software-tem-conserto</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/tcl-roku-tvs-bricadas-atualizacao-software-tem-conserto" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Eletrônicos" />
+    <summary type="text">Ação coletiva nos EUA acusa Roku e TCL de inutilizar TVs com firmware mal testado. No Brasil o defeito é o mesmo: tela preta, reboot infinito, não liga. O reparo existe, custa mais de R$ 1.500 e nós fazemos.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1546054454-aa26e2b734c7?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>TV não liga: o que significa o LED vermelho piscando — e quanto custa o conserto</title>
+    <id>https://www.mestredosservicos.com.br/blog/tv-nao-liga-led-vermelho-piscando-conserto-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/tv-nao-liga-led-vermelho-piscando-conserto-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Eletrônicos" />
+    <summary type="text">TV apertou o botão e nada? LED apagado, piscando ou aceso fixo cada um significa um defeito diferente. Veja o diagnóstico, faixas de preço (até mais de R$ 1.500) e quando vale a pena consertar.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>TV com tela preta mas com som: backlight queimado ou T-CON? Quanto custa o conserto</title>
+    <id>https://www.mestredosservicos.com.br/blog/tv-tela-preta-com-som-backlight-tcon-conserto</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/tv-tela-preta-com-som-backlight-tcon-conserto" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Eletrônicos" />
+    <summary type="text">Se você ouve o som da TV mas a tela está totalmente preta, o defeito é eletrônico — e tem conserto. Veja como diferenciar backlight de T-CON, faixas de R$ 600 a R$ 2.200 e quando vale a pena.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1601944179066-29786cb9d32a?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>TV reinicia em loop infinito (loop de reboot): firmware corrompido ou eMMC queimado</title>
+    <id>https://www.mestredosservicos.com.br/blog/tv-loop-reboot-reinicia-sozinha-firmware-emmc</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/tv-loop-reboot-reinicia-sozinha-firmware-emmc" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Eletrônicos" />
+    <summary type="text">Smart TV liga, mostra o logo, dá tela preta e volta para o logo — sem parar. É loop de reboot. Veja por que acontece (atualização mal feita, eMMC saturado), faixas de R$ 800 a R$ 2.800 e como reparar.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Casa container de 2 dormitórios por R$ 76.500: vale a pena em Curitiba?</title>
+    <id>https://www.mestredosservicos.com.br/blog/casa-container-2-dormitorios-r-76500</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/casa-container-2-dormitorios-r-76500" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Construção" />
+    <summary type="text">Caso real de Boituva (SP): 30 m², elétrica, hidráulica, pintura e esquadrias prontas. Como adaptar esse modelo para terrenos em Curitiba e região.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/casa-container-2-dormitorios.jpg" />
+  </entry>
+  <entry>
+    <title>Casa container suspensa de R$ 150 mil: como o modelo elevado economiza em terreno irregular</title>
+    <id>https://www.mestredosservicos.com.br/blog/casa-container-suspensa-150-mil-parana</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/casa-container-suspensa-150-mil-parana" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Construção" />
+    <summary type="text">Estrutura sobre estais de aço evita movimentação de terra e libera o solo. Quando faz sentido optar por container suspenso em Curitiba e litoral.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/casa-container-suspensa.jpg" />
+  </entry>
+  <entry>
+    <title>Casa de steel frame de 60 m² em 40 a 90 dias por R$ 2.800/m²: vale a pena em Curitiba?</title>
+    <id>https://www.mestredosservicos.com.br/blog/steel-frame-60m2-curitiba-2800-m2</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/steel-frame-60m2-curitiba-2800-m2" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Construção" />
+    <summary type="text">Sistema construtivo industrializado promete obra 4× mais rápida e só 1% de desperdício. Veja prazos reais, custos ocultos e quem deve indicar.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/casa-steel-frame.jpg" />
+  </entry>
+  <entry>
+    <title>Vasos sanitários inteligentes: como funcionam e quanto custa instalar em Curitiba</title>
+    <id>https://www.mestredosservicos.com.br/blog/vasos-sanitarios-inteligentes-instalacao-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/vasos-sanitarios-inteligentes-instalacao-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Hidráulica" />
+    <summary type="text">Modelos com bidê integrado, secador, assento aquecido e sensor já chegaram ao Brasil. Veja preço, requisitos elétricos e hidráulicos e como instalar com segurança.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/vaso-sanitario-inteligente.jpg" />
+  </entry>
+  <entry>
+    <title>Revolução dos provedores: a internet do seu bairro vai virar sua operadora de celular</title>
+    <id>https://www.mestredosservicos.com.br/blog/provedores-internet-bairro-viram-operadora-celular-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/provedores-internet-bairro-viram-operadora-celular-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Internet e Redes" />
+    <summary type="text">Anatel liberou MVNOs regionais e provedores de fibra de Curitiba já testam planos de celular com fibra + 4G/5G no mesmo CNPJ. O que muda para você.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/provedores-internet-bairro.jpg" />
+  </entry>
+  <entry>
+    <title>Instalação de ar-condicionado split em Curitiba: preço, prazo e garantia em 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/instalacao-ar-condicionado-split-curitiba-preco-2026</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/instalacao-ar-condicionado-split-curitiba-preco-2026" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Elétrica" />
+    <summary type="text">Quanto custa instalar 9.000, 12.000 e 18.000 BTUs em Curitiba e São José dos Pinhais, com infraestrutura, vácuo e teste de pressão completos.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/instalacao-ar-condicionado-curitiba.jpg" />
+  </entry>
+  <entry>
+    <title>Conserto de máquina de lavar em São José dos Pinhais: guia completo 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/conserto-maquina-de-lavar-sao-jose-dos-pinhais</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/conserto-maquina-de-lavar-sao-jose-dos-pinhais" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Assistência Técnica" />
+    <summary type="text">Defeitos mais comuns em Brastemp, Consul, LG, Samsung e Electrolux, preço médio em SJP e quando vale mais a pena trocar do que consertar.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/conserto-maquina-lavar-sjp.jpg" />
+  </entry>
+  <entry>
+    <title>Pasta térmica de ouro e prata vs pasta barata: por que uma dura 10 anos e a outra nem 3 meses</title>
+    <id>https://www.mestredosservicos.com.br/blog/pasta-termica-ouro-prata-vs-barata-durabilidade</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/pasta-termica-ouro-prata-vs-barata-durabilidade" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Comparativo técnico real: pasta térmica premium à base de prata e partículas de ouro pode passar de 10 anos com uma única gota; pasta genérica resseca em 90 dias e vira 'pasta de dente'. Veja temperaturas, marcas e o teste que fazemos em Curitiba.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/pasta-termica-aplicacao.jpg" />
+  </entry>
+  <entry>
+    <title>Manutenção de PC gamer em Curitiba: o que precisa ser feito a cada 6 meses</title>
+    <id>https://www.mestredosservicos.com.br/blog/manutencao-pc-gamer-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/manutencao-pc-gamer-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Limpeza dos coolers, troca de pasta térmica, atualização de drivers, undervolt da GPU e checagem dos thermal pads. Guia completo para PC e notebook gamer em Curitiba e São José dos Pinhais.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/pc-gamer-rgb.jpg" />
+  </entry>
+  <entry>
+    <title>Manutenção de computador comum em Curitiba: lentidão, travamentos e o que realmente resolve em 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/manutencao-computador-comum-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/manutencao-computador-comum-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">PC comum lento não é problema de RAM em 90% dos casos. Veja o checklist real de manutenção: SSD, formatação limpa, drivers, descarte de bloatware e quando vale upgrade vs novo.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/manutencao-computador-tecnico.jpg" />
+  </entry>
+  <entry>
+    <title>Limpeza interna de PC e notebook em Curitiba: como é feita, periodicidade e por que faz tanta diferença</title>
+    <id>https://www.mestredosservicos.com.br/blog/limpeza-interna-pc-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/limpeza-interna-pc-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Poeira, pelo de pet e fumaça de cigarro reduzem em até 30% a vida útil dos componentes. Veja o passo a passo da limpeza profissional, ferramentas certas e por que aspirador de pó é proibido.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/limpeza-interna-pc-fan.jpg" />
+  </entry>
+  <entry>
+    <title>Suporte remoto em Curitiba via AnyDesk e RustDesk: o que dá pra resolver sem o técnico ir até você</title>
+    <id>https://www.mestredosservicos.com.br/blog/suporte-remoto-anydesk-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/suporte-remoto-anydesk-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Configuração de e-mail, instalação de programas, remoção de vírus, configuração de impressora, ajuste de Windows e Office. Suporte remoto seguro a partir de R$ 80 a sessão, com nota fiscal.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/suporte-remoto-helpdesk.jpg" />
+  </entry>
+  <entry>
+    <title>Assistência técnica de informática em Curitiba: tudo que fazemos em PC, notebook, console e servidor</title>
+    <id>https://www.mestredosservicos.com.br/blog/assistencia-tecnica-informatica-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/assistencia-tecnica-informatica-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Informática" />
+    <summary type="text">Hub completo: manutenção preventiva, formatação, recuperação de dados, troca de tela de notebook, reparo de placa-mãe nível chip, montagem de PC e suporte remoto. Atendimento em Curitiba, SJP e Pinhais.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://www.mestredosservicos.com.br/blog/assistencia-tecnica-solda.jpg" />
+  </entry>
+  <entry>
+    <title>O que é facilities? Guia completo para condomínios e empresas em 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/o-que-e-facilities-guia-completo</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/o-que-e-facilities-guia-completo" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Facilities" />
+    <summary type="text">Definição, diferença entre hard e soft services, benefícios para condomínios e empresas e como avaliar uma empresa de facilities em Curitiba.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Como contratar uma empresa de facilities em Curitiba: checklist 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/como-contratar-empresa-de-facilities-em-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/como-contratar-empresa-de-facilities-em-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Facilities" />
+    <summary type="text">Checklist prático para síndicos, administradoras e gestores prediais escolherem a empresa certa de manutenção predial em Curitiba sem cair em armadilhas.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>PMOC de ar-condicionado em Curitiba: o que diz a Lei 13.589 e como cumprir em 2026</title>
+    <id>https://www.mestredosservicos.com.br/blog/pmoc-ar-condicionado-curitiba-guia</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/pmoc-ar-condicionado-curitiba-guia" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Facilities" />
+    <summary type="text">Plano de Manutenção, Operação e Controle (PMOC) é obrigatório para edifícios coletivos. Veja escopo, periodicidade, registros mínimos e como implantar sem dor.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Manutenção predial preventiva x corretiva: como equilibrar custo e risco em Curitiba</title>
+    <id>https://www.mestredosservicos.com.br/blog/manutencao-predial-preventiva-corretiva-curitiba</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/manutencao-predial-preventiva-corretiva-curitiba" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Facilities" />
+    <summary type="text">Quanto investir em preventiva, quando aceitar corretiva e como montar um plano anual realista para condomínios e empresas em Curitiba e RMC.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Como contratar uma empresa de facilities em Curitiba: checklist de seleção em 10 critérios</title>
+    <id>https://www.mestredosservicos.com.br/blog/como-contratar-empresa-facilities-curitiba-checklist</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/como-contratar-empresa-facilities-curitiba-checklist" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Facilities" />
+    <summary type="text">Antes de assinar contrato com qualquer empresa de facilities em Curitiba, valide CNPJ, ART, NR-10, NR-35, NFS-e, SLA escrito e cobertura de seguro.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+  <entry>
+    <title>Zeladoria predial em Curitiba: o que faz, quanto custa e como medir qualidade</title>
+    <id>https://www.mestredosservicos.com.br/blog/zeladoria-predial-curitiba-o-que-faz</id>
+    <link rel="alternate" type="text/html" href="https://www.mestredosservicos.com.br/blog/zeladoria-predial-curitiba-o-que-faz" />
+    <published>2026-05-09T11:00:00.000Z</published>
+    <updated>2026-05-09T11:00:00.000Z</updated>
+    <category term="Facilities" />
+    <summary type="text">Zelador, porteiro e auxiliar de manutenção têm escopos diferentes. Entenda o que esperar, custo médio e KPIs para avaliar a zeladoria do seu condomínio.</summary>
+    <link rel="enclosure" type="image/jpeg" href="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&amp;fit=crop&amp;fm=webp&amp;w=1200&amp;h=800&amp;q=80" />
+  </entry>
+</feed>

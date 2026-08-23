@@ -1,1 +1,0 @@
-import{C as a}from"./casesPrediais-Dw9VtRL6.js";const i=o=>a.filter(r=>r.servicosRelacionados.some(e=>e.to===o)),t=Array.from(new Set(a.map(o=>o.segmento))),m=Array.from(new Set(a.map(o=>`${o.bairro} — ${o.cidade}`))).sort(),n={condominio:"Condomínio",imobiliaria:"Imobiliária",empresa:"Empresa",alto_padrao:"Alto padrão"};export{t as C,n as S,m as a,i as g};
