@@ -23,10 +23,10 @@ describe("integridade dos UTMs até o GA4", () => {
     const { trackWhatsApp } = await import("@/lib/track");
     trackWhatsApp({ surface: "hero", service: "Eletricista", neighborhood: "Batel", city: "Curitiba" });
     const ev = (window.dataLayer as Record<string, unknown>[]).at(-1)!;
-    expect(ev.utm_source).toBe("google");
-    expect(ev.utm_medium).toBe("cpc");
-    expect(ev.utm_campaign).toBe("eletricista-ctba");
-    expect(ev.gclid).toBe("ABC123");
+    expect(ev["utm_source"]).toBe("google");
+    expect(ev["utm_medium"]).toBe("cpc");
+    expect(ev["utm_campaign"]).toBe("eletricista-ctba");
+    expect(ev["gclid"]).toBe("ABC123");
   });
 
   it("mantém os mesmos UTMs em cliques de ligação e em retries", async () => {
@@ -35,7 +35,7 @@ describe("integridade dos UTMs até o GA4", () => {
     trackPhone({ surface: "sticky" });
     trackPhone({ surface: "sticky" });
     const evs = window.dataLayer as Record<string, unknown>[];
-    const utms = evs.map((e) => `${e.utm_source}|${e.utm_medium}|${e.utm_campaign}|${e.gclid}`);
+    const utms = evs.map((e) => `${e["utm_source"]}|${e["utm_medium"]}|${e["utm_campaign"]}|${e["gclid"]}`);
     expect(new Set(utms).size).toBe(1);
     expect(utms[0]).toBe("google|cpc|eletricista-ctba|ABC123");
   });
