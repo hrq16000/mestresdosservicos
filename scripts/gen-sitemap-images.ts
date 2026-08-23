@@ -9,7 +9,8 @@ import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 import { IMAGE_CREDITS } from "../src/data/imageCredits";
 
 const SITE = "https://www.mestredosservicos.com.br";
-const DIST = resolve("dist");
+// Layout TanStack Start: assets estáticos vivem em dist/client
+const DIST = existsSync(resolve("dist/client")) ? resolve("dist/client") : resolve("dist");
 if (!existsSync(DIST)) {
   console.error("❌ dist/ não encontrado — rode depois do build.");
   process.exit(1);
