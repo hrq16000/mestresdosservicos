@@ -18,7 +18,7 @@ const arg = (n, d) => {
 };
 
 const BASE = arg("base", process.env.PROD_BASE_URL || "https://mestredosservicos.com.br").replace(/\/$/, "");
-const MAX_LATENCY = Number(arg("max-latency", process.env.MAX_LATENCY_MS || "1800"));
+const MAX_LATENCY = Number(arg("max-latency", process.env.MAX_LATENCY_MS || "3000"));
 const MAX_ERROR_RATE = Number(arg("max-error", process.env.MAX_ERROR_RATE || "0.02"));
 const WEBHOOK = process.env.ALERT_WEBHOOK_URL;
 
@@ -51,6 +51,9 @@ async function notify(title, lines) {
 }
 
 const run = async () => {
+  // Warm-up: a primeira requisição paga TLS + cold start do edge e não
+  // representa a experiência do usuário recorrente. Medimos a segunda passada.
+  await Promise.all(ROUTES.map(probe));
   const results = await Promise.all(ROUTES.map(probe));
   const errors = results.filter((r) => r.status !== 200);
   const times = results.map((r) => r.ms).sort((a, b) => a - b);

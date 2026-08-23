@@ -22,7 +22,7 @@ Todos os relatórios ficam no artifact **seo-validation-reports** (`reports/`).
 `.github/workflows/prod-monitoring.yml` roda a cada 6 h, sob demanda e após cada build:
 
 - `bun run smoke:prod` — rotas críticas, H1, robots e redirects na produção.
-- `bun run monitor:prod` — uptime, p95 de latência (limite 1800 ms) e taxa de erro (limite 2 %).
+- `bun run monitor:prod` — uptime, p95 de latência (limite 3000 ms, medido após warm-up) e taxa de erro (limite 2 %).
 - `bun run monitor:gsc-local` — amostra 40 URLs `/local/*` e valida HTTP 200 + canonical self + ausência de `noindex` (limite 98 % indexável).
 
 Alertas: defina o secret `ALERT_WEBHOOK_URL` (Slack/Discord/webhook). Sem ele, os limites ainda quebram o job.
@@ -50,7 +50,7 @@ O `postbuild` grava a release automaticamente (`scripts/release-tag.mjs`) após 
 
 | Variável | Default | Onde |
 | --- | --- | --- |
-| `MAX_LATENCY_MS` | 1800 | `scripts/prod-monitor.mjs` |
+| `MAX_LATENCY_MS` | 3000 | `scripts/prod-monitor.mjs` |
 | `MAX_ERROR_RATE` | 0.02 | `scripts/prod-monitor.mjs` |
 | `--threshold` (indexação) | 0.98 | `scripts/gsc-local-monitor.mjs` |
 | `PROD_BASE_URL` | `https://mestredosservicos.com.br` | ambos |

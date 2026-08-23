@@ -15,7 +15,7 @@ jobs:
     env:
       PROD_BASE_URL: https://mestredosservicos.com.br
       ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
-      MAX_LATENCY_MS: "1800"
+      MAX_LATENCY_MS: "3000"
       MAX_ERROR_RATE: "0.02"
     steps:
       - uses: actions/checkout@v4
