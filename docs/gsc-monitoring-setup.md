@@ -54,3 +54,12 @@ O `postbuild` grava a release automaticamente (`scripts/release-tag.mjs`) após 
 | `MAX_ERROR_RATE` | 0.02 | `scripts/prod-monitor.mjs` |
 | `--threshold` (indexação) | 0.98 | `scripts/gsc-local-monitor.mjs` |
 | `PROD_BASE_URL` | `https://mestredosservicos.com.br` | ambos |
+
+## 5. Observação conhecida — canonical no HTML bruto
+
+O `<link rel="canonical">` e a meta `robots` são injetados durante a hidratação
+(helmet-compat), portanto não aparecem no HTML servido antes do JS. O Googlebot
+renderiza JS e enxerga os valores corretos (validado em produção), por isso o
+`monitor:gsc-local` trata essa ausência como **aviso**, e não como falha. Falha
+apenas quando: status != 200, `noindex` presente ou canonical apontando para
+outra URL.
