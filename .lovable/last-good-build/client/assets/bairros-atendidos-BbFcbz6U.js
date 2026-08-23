@@ -1,0 +1,1 @@
+import e from"./BairrosAtendidos-DjKcXBDR.js";var t=e;export{t as component};

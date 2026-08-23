@@ -1,0 +1,1 @@
+import e from"./Comunidade-DezvGxva.js";var t=e;export{t as component};

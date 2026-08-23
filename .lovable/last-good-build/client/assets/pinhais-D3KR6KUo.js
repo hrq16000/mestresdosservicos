@@ -1,0 +1,1 @@
+import e from"./Pinhais-W8zTSe-2.js";var t=e;export{t as component};

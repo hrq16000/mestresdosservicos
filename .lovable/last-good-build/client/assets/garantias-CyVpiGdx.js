@@ -1,0 +1,1 @@
+import e from"./Garantias-BgbtiSTT.js";var t=e;export{t as component};

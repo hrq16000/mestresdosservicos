@@ -1,0 +1,1 @@
+import e from"./Fechaduras-BL2KNHsq.js";var t=e;export{t as component};

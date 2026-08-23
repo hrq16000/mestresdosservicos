@@ -1,0 +1,1 @@
+import e from"./CasosPrediais-DeLBd5EE.js";var t=e;export{t as component};

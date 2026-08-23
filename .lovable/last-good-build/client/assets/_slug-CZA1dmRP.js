@@ -1,0 +1,1 @@
+import e from"./ConstrucaoCategoria-xiObDSoc.js";var t=e;export{t as component};

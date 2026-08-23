@@ -1,1 +1,0 @@
-import e from"./OQueEFacilities-Bhd-sOyz.js";var t=e;export{t as component};

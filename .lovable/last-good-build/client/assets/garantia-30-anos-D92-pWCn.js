@@ -1,1 +1,0 @@
-import e from"./Garantia30Anos-D7dTNR5N.js";var t=e;export{t as component};

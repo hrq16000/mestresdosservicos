@@ -1,0 +1,1 @@
+import e from"./TabelaPrecos-DvLCgajR.js";var t=e;export{t as component};

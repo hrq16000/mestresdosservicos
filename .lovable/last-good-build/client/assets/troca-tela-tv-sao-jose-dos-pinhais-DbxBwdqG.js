@@ -1,0 +1,1 @@
+import{t as e}from"./TrocaTelaTVCidade-CRa3bVlc.js";var t=e;export{t as component};

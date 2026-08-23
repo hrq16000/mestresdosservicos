@@ -1,1 +1,0 @@
-import e from"./TabelaPrecos-B2SbmTtL.js";var t=e;export{t as component};

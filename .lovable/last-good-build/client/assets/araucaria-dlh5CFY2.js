@@ -1,0 +1,1 @@
+import e from"./Araucaria-Ck95cx1T.js";var t=e;export{t as component};

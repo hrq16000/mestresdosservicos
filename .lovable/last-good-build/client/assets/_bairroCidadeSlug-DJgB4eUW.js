@@ -1,1 +1,0 @@
-import e from"./TecnicosBairro-Bgh2MVYF.js";var t=e;export{t as component};

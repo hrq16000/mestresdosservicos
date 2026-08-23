@@ -1,0 +1,1 @@
+import e from"./Guincho-B_AUYLrM.js";var t=e;export{t as component};

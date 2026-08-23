@@ -1,1 +1,0 @@
-import e from"./Drywall-CwL--XM2.js";var t=e;export{t as component};

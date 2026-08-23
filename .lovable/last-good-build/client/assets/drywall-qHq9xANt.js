@@ -1,0 +1,1 @@
+import e from"./Drywall-DSHuKYCO.js";var t=e;export{t as component};

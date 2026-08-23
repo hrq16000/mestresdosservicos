@@ -1,0 +1,1 @@
+import e from"./CampoLargo-Bt0yvkel.js";var t=e;export{t as component};

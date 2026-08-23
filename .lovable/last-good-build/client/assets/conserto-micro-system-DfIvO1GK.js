@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DE3RlOCf.js";import{r as t}from"./audioRepair-B1H6QSB7.js";import{t as n}from"./AudioRepairPageTemplate-CYFZ6Fta.js";var r=e(),i=()=>(0,r.jsx)(n,{topic:t(`conserto-micro-system`)});export{i as component};

@@ -1,1 +1,0 @@
-import e from"./Colombo-C39yGLLR.js";var t=e;export{t as component};

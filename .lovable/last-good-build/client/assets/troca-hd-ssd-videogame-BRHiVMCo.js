@@ -1,0 +1,1 @@
+import{t as e}from"./TrocaHDSSDConsole-C-93V2tv.js";var t=e;export{t as component};
