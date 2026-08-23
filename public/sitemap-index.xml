@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-auto.xml</loc></sitemap>
   <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-blog.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-construcao.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-services.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-locations.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-neighborhoods.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-servicos-cidade.xml</loc></sitemap>
   <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-eletronicos.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-facilities.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-construcao.xml</loc></sitemap>
   <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-hidraulica.xml</loc></sitemap>
   <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-interfones.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-locations.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-marcas-silos.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-neighborhoods.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-premium.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-services.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-servicos-cidade.xml</loc></sitemap>
-  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-tecnicos-bairros.xml</loc></sitemap>
   <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-tecnicos.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-tecnicos-bairros.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-marcas-silos.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-facilities.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-premium.xml</loc></sitemap>
+  <sitemap><loc>https://www.mestredosservicos.com.br/sitemap-auto.xml</loc></sitemap>
 </sitemapindex>
