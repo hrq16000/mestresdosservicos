@@ -11,8 +11,9 @@ const read = (p) => readFileSync(resolve(ROOT, p), "utf8");
 const ads = read("public/ads.txt");
 add("ads_txt", ads.includes(`google.com, ${PUB}, DIRECT, f08c47fec0942fa0`), `Publisher ${PUB}`);
 
-const index = read("index.html");
-add("adsense_meta", index.includes(`<meta name="google-adsense-account" content="${CLIENT}">`), CLIENT);
+// Pós-migração TanStack Start: o <head> vive em src/routes/__root.tsx (head()).
+const index = read("src/routes/__root.tsx");
+add("adsense_meta", index.includes(`name: "google-adsense-account"`) && index.includes(CLIENT), CLIENT);
 add("consent_default", index.includes("ad_storage: v") && index.includes("ad_personalization: v") && index.includes("'denied'"), "Consent Mode v2 negado por padrão");
 
 for (const [route, file] of [
