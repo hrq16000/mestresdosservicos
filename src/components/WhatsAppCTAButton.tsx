@@ -159,10 +159,14 @@ const WhatsAppCTAButton = ({
       {showPriceHint && priceHint && (
         <p
           className={cn(
-            "text-[11px] leading-tight text-center max-w-xs opacity-90",
+            // Cor explícita (token) em vez de herdar o --foreground do ancestral:
+            // em seções escuras a herança deixava o texto ilegível. `cn` usa
+            // tailwind-merge, então `priceHintClassName` sempre vence o padrão.
+            "text-[11px] leading-tight text-center max-w-xs text-muted-foreground",
             priceHintClassName
           )}
           data-testid="cta-price-hint"
+          data-price-hint="true"
         >
           {priceHint.line}. Valor final varia conforme complexidade, deslocamento e materiais.
         </p>
