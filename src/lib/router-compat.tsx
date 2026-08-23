@@ -6,8 +6,7 @@
 import {
   useNavigate as tsNavigate,
   useLocation as tsLocation,
-  useParams as tsParams,
-  useSearch as tsSearch,
+  useRouterState,
   useRouter,
   Link as TSLink,
   Navigate as TSNavigate,
@@ -80,7 +79,17 @@ export function useLocation() {
 // ---------- useParams ----------
 
 export function useParams<T extends Record<string, string | undefined> = Record<string, string | undefined>>(): T {
-  return tsParams({ strict: false } as never) as T;
+  // Deriva os params das matches ativas sem lançar quando não há match
+  // (react-router devolve {} fora de uma rota; testes com MemoryRouter dependem disso).
+  return useRouterState({
+    select: (s) => {
+      const matches = s.matches.length > 0 ? s.matches : (s.pendingMatches ?? []);
+      return matches.reduce<Record<string, string | undefined>>(
+        (acc, m) => Object.assign(acc, (m as { params?: Record<string, string> }).params),
+        {},
+      );
+    },
+  }) as T;
 }
 
 
