@@ -1,1 +1,0 @@
-import{t as e}from"./AlarmesPage--1h2Uxtc.js";var t=e;export{t as component};

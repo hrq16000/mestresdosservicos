@@ -1,12 +1,12 @@
 import { a as __toESM, r as __exportAll } from "../_runtime.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
+import { t as Helmet } from "./helmet-compat-Bh18Yclf.mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
 import { t as __exportAll$1 } from "./rolldown-runtime-D7D4PA-g.mjs";
 import { n as supabase } from "./client-BTWyry7t.mjs";
 import { Cn as ExternalLink, Gn as ChevronUp, Jn as ChevronDown, O as Star, Q as Quote } from "../_libs/lucide-react.mjs";
-import { t as Helmet } from "../_libs/react-helmet-async+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/Testimonials-nC8sRX7t.js
-var Testimonials_nC8sRX7t_exports = /* @__PURE__ */ __exportAll({
+//#region node_modules/.nitro/vite/services/ssr/assets/Testimonials-DlYixlsU.js
+var Testimonials_DlYixlsU_exports = /* @__PURE__ */ __exportAll({
 	n: () => Testimonials_exports,
 	t: () => Testimonials
 });
@@ -381,4 +381,4 @@ var Testimonials = ({ cidade, bairroSlug, title } = {}) => {
 	});
 };
 //#endregion
-export { Testimonials_nC8sRX7t_exports as n, Testimonials as t };
+export { Testimonials_DlYixlsU_exports as n, Testimonials as t };

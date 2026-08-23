@@ -1,0 +1,1 @@
+import e from"./Facilities-CdYv9QKG.js";var t=e;export{t as component};

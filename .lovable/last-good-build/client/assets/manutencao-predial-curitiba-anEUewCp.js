@@ -1,0 +1,1 @@
+import e from"./ManutencaoPredialCuritiba-D3ud4o12.js";var t=e;export{t as component};

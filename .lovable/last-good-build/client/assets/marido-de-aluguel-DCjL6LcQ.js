@@ -1,0 +1,1 @@
+import e from"./MaridoDeAluguel-SBSj6jrF.js";var t=e;export{t as component};

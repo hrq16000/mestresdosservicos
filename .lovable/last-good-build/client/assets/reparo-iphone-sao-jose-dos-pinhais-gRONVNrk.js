@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-DE3RlOCf.js";import{t}from"./PremiumRepairPageTemplate-ImUuliK8.js";var n=e(),r=()=>(0,n.jsx)(t,{city:`São José dos Pinhais`,citySlug:`sao-jose-dos-pinhais`,type:`iphone`});export{r as component};

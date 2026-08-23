@@ -1,11 +1,11 @@
+import { t as Helmet } from "./helmet-compat-Bh18Yclf.mjs";
 import { b as require_jsx_runtime } from "../_libs/@radix-ui/react-accordion+[...].mjs";
 import { t as Link$1 } from "./router-compat-CKnoI-jC.mjs";
 import { t as Button } from "./button-CrpCI1CI.mjs";
 import { s as trackCommunity } from "./track-BM69EJCD.mjs";
 import { Ct as MessageCircle, Ot as MapPin, P as ShieldCheck, en as Handshake, f as Users, k as Sparkles, x as TriangleAlert } from "../_libs/lucide-react.mjs";
-import { t as Helmet } from "../_libs/react-helmet-async+[...].mjs";
 import { i as AccordionTrigger, n as AccordionContent, r as AccordionItem, t as Accordion } from "./accordion-DTbIrDBg.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/Comunidade-CnxInJhz.js
+//#region node_modules/.nitro/vite/services/ssr/assets/Comunidade-BPw3HTsh.js
 var import_jsx_runtime = require_jsx_runtime();
 var COMMUNITY_URL = "https://chat.whatsapp.com/Kfhxluk8mb7BRGNIuMoLdt";
 var FAQ = [

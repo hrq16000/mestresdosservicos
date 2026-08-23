@@ -1,1 +1,0 @@
-import e from"./TabelaPrecos-SsYaOfJl.js";var t=e;export{t as component};

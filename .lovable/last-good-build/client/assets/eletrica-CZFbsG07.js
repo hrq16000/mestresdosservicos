@@ -1,0 +1,1 @@
+import e from"./Eletrica-D8xvnLOv.js";var t=e;export{t as component};

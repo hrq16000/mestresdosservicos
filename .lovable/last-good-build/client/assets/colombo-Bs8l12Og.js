@@ -1,1 +1,0 @@
-import e from"./Colombo-CDYmVEob.js";var t=e;export{t as component};

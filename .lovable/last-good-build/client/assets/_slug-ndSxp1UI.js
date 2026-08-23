@@ -1,0 +1,1 @@
+import e from"./BairroServicoPage-BS-b1Eff.js";var t=e;export{t as component};

@@ -1,0 +1,1 @@
+import e from"./FacilitiesImobiliarias-BqpX8DTO.js";var t=e;export{t as component};

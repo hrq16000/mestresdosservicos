@@ -1,1 +1,0 @@
-import{t as e}from"./TrocaHDSSDConsole-UnS5lsl8.js";var t=e;export{t as component};

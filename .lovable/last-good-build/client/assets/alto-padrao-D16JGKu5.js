@@ -1,1 +1,0 @@
-import e from"./FacilitiesAltoPadrao-49tVCjzg.js";var t=e;export{t as component};

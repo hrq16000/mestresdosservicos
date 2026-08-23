@@ -1,0 +1,1 @@
+import e from"./Garantias-CBQdwr7b.js";var t=e;export{t as component};

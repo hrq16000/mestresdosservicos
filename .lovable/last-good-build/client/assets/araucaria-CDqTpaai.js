@@ -1,0 +1,1 @@
+import e from"./Araucaria-BMgVRD3T.js";var t=e;export{t as component};
