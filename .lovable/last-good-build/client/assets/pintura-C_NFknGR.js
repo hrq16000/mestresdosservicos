@@ -1,1 +1,0 @@
-import e from"./Pintura-zu_gs2Ji.js";var t=e;export{t as component};

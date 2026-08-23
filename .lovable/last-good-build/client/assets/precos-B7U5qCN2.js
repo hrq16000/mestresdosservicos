@@ -1,1 +1,0 @@
-import e from"./Precos-CY9Ls5z-.js";var t=e;export{t as component};

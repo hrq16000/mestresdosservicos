@@ -1,0 +1,1 @@
+import e from"./Guincho-CKyaOByo.js";var t=e;export{t as component};

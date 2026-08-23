@@ -1,0 +1,1 @@
+import e from"./Garantia30Anos-DODEKip1.js";var t=e;export{t as component};

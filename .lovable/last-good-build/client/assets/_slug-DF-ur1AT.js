@@ -1,0 +1,1 @@
+import e from"./ConstrucaoCategoria-456P08z6.js";var t=e;export{t as component};

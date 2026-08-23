@@ -1,1 +1,0 @@
-import e from"./CasosPrediais-CN4cjTI9.js";var t=e;export{t as component};

@@ -1,0 +1,1 @@
+import e from"./HidraulicaLocal-YHhs4Ldx.js";var t=e;export{t as component};

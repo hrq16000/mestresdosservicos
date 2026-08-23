@@ -1,1 +1,0 @@
-import{t as e}from"./InterfoniaPage-_l2jlX2P.js";var t=e;export{t as component};

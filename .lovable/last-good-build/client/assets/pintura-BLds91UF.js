@@ -1,0 +1,1 @@
+import e from"./Pintura--KX3rGRO.js";var t=e;export{t as component};

@@ -1,0 +1,1 @@
+import e from"./B2BIntake-C1nbYXKx.js";var t=e;export{t as component};

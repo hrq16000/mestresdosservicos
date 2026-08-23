@@ -1,0 +1,1 @@
+import e from"./Fechaduras-nETPcK6m.js";var t=e;export{t as component};

@@ -1,1 +1,0 @@
-import e from"./Servicos-S1fHGc1v.js";var t=e;export{t as component};

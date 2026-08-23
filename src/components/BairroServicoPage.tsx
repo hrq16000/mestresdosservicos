@@ -1,5 +1,6 @@
 import { Helmet } from "@/lib/helmet-compat";
-import { Link, useParams, Navigate } from "@/lib/router-compat";
+import { Link, useParams } from "@/lib/router-compat";
+import NotFound from "@/pages/NotFound";
 import { MapPin, Check, Star, Clock, Shield } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -133,7 +134,9 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
   // a entrada a partir do dataset BAIRRO_SERVICOS (carregado neste chunk).
   const data = dataProp ?? getBairroEntry(params.slug ?? "");
   if (!data) {
-    return <Navigate to="/404" replace />;
+    // Slug inexistente: renderiza o NotFound diretamente. Navegar para "/404"
+    // (rota que não existe) causava loop de redirecionamento no cliente.
+    return <NotFound />;
   }
   const c = SERVICO_CONTEUDO[data.servicoKey];
   const title = `${data.servicoLabel} no ${data.bairro} - ${data.cidade} | Mestre dos Serviços`;
