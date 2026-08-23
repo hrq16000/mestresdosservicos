@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import { HardDrive, MessageCircle, Check, Phone, Shield, Clock, Award, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";

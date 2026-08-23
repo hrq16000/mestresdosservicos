@@ -1,6 +1,6 @@
 import { MapPin, MessageCircle, Phone, Check, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair, Star, ShieldCheck, Clock, BadgeCheck, ChevronRight } from "lucide-react";
 import { Link, useLocation } from "@/lib/router-compat";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Button } from "@/components/ui/button";
 import Header from "./Header";
 import Footer from "./Footer";

@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-08-23T04:51:51.964Z",
+  "pages": [
+    "src/pages/Sobre.tsx",
+    "src/pages/Depoimentos.tsx",
+    "src/pages/ComoFunciona.tsx",
+    "src/pages/CasosB2B.tsx",
+    "src/pages/Comunidade.tsx",
+    "src/pages/AreasAtendidas.tsx",
+    "src/pages/ComoEscolherTecnico.tsx",
+    "src/components/LocalServiceGallery.tsx"
+  ],
+  "images": 2,
+  "issues": []
+}

@@ -1,0 +1,1 @@
+var e=`/assets/assistencia-tecnica-E1pPC9ET.jpg`;export{e as t};

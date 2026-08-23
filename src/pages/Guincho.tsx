@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Truck } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import NeighborhoodWhatsAppCTA from "@/components/NeighborhoodWhatsAppCTA";

@@ -38,7 +38,12 @@ const report = {
   checks,
 };
 
-for (const base of ["public", ...(existsSync(resolve(ROOT, "dist")) ? ["dist"] : [])]) {
+const distBase = existsSync(resolve(ROOT, "dist/client"))
+  ? "dist/client"
+  : existsSync(resolve(ROOT, "dist"))
+    ? "dist"
+    : null;
+for (const base of ["public", ...(distBase ? [distBase] : [])]) {
   const out = resolve(ROOT, base, "relatorios", "ads-seo-status.json");
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, JSON.stringify(report, null, 2) + "\n");

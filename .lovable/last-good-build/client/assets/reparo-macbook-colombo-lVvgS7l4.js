@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DE3RlOCf.js";import{t}from"./PremiumRepairPageTemplate-ImUuliK8.js";var n=e(),r=()=>(0,n.jsx)(t,{city:`Colombo`,citySlug:`colombo`,type:`macbook`});export{r as component};

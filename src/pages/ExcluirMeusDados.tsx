@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import { ShieldCheck, Trash2, Clock, FileCheck2, AlertTriangle } from "lucide-react";
 import Header from "@/components/Header";

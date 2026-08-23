@@ -1,0 +1,1 @@
+import e from"./AssistenciaPremium-CzYlnJZK.js";var t=e;export{t as component};

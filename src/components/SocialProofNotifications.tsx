@@ -16,11 +16,15 @@ const DEFAULT_CITIES = [
 ];
 
 // Hook para gerenciar preferências de notificação
+// Lê localStorage em useEffect (não no initializer) para não quebrar o SSR
+// nem causar hydration mismatch em visitantes que desativaram os avisos.
 const useNotificationPreferences = () => {
-  const [isEnabled, setIsEnabled] = useState(() => {
+  const [isEnabled, setIsEnabled] = useState(true);
+
+  useEffect(() => {
     const saved = localStorage.getItem("socialProofEnabled");
-    return saved !== null ? saved === "true" : true;
-  });
+    if (saved !== null) setIsEnabled(saved === "true");
+  }, []);
 
   const toggleEnabled = (value: boolean) => {
     setIsEnabled(value);

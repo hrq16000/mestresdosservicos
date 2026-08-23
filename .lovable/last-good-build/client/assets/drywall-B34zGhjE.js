@@ -1,0 +1,1 @@
+import e from"./Drywall-BUb6VYNb.js";var t=e;export{t as component};

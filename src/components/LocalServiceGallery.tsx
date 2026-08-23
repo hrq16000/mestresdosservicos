@@ -6,7 +6,7 @@ import informaticaImg from "@/assets/services/informatica.jpg";
 import cftvImg from "@/assets/services/cftv.jpg";
 import montagemMoveisImg from "@/assets/services/montagem-moveis.jpg";
 import assistenciaTecnicaImg from "@/assets/services/assistencia-tecnica.jpg";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { getImageCredit } from "@/data/imageCredits";
 
 const SITE = "https://www.mestredosservicos.com.br";

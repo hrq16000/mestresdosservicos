@@ -1,0 +1,1 @@
+import e from"./TabelaPrecos-C205W4eQ.js";var t=e;export{t as component};

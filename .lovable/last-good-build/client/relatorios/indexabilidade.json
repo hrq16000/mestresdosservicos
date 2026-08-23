@@ -1,0 +1,6213 @@
+{
+  "generatedAt": "2026-08-23T04:51:53.936Z",
+  "indexaveis": 1241,
+  "noindex": 0,
+  "problemas": 0,
+  "rows": [
+    {
+      "path": "/",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/diretorio-de-localidades",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/mapa-do-site",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/problemas/notebook-nao-liga",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/problemas/computador-lento",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/eletrica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/hidraulica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/pintura",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/marido-de-aluguel",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/cftv",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-premium",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/precos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/como-funciona",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/modelos-whatsapp",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/contato",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/guia-tecnico-informatica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/como-escolher-tecnico-preco-prazo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/precos-e-politicas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/ajuda-urgente",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/informatica-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-macbook-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-macbook-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-macbook-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-macbook-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-macbook-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-macbook-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-macbook-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-iphone-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-iphone-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-iphone-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-iphone-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-iphone-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-iphone-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-iphone-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/reparo-placa-de-video-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-geladeira",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-geladeira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-geladeira-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-geladeira-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-geladeira-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-maquina-de-lavar",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-maquina-de-lavar-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-maquina-de-lavar-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-maquina-de-lavar-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-maquina-de-lavar-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-micro-ondas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-micro-ondas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-micro-ondas-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-micro-ondas-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-micro-ondas-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-tv",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-tv-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-tv-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-tv-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-tv-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ar-condicionado",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ar-condicionado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ar-condicionado-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ar-condicionado-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ar-condicionado-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-fogao",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-fogao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-fogao-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-fogao-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-fogao-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ferramentas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ferramentas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ferramentas-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ferramentas-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-ferramentas-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-som-audio",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-micro-system",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-radio",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-caixa-de-som",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-fonte-scooter",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/conserto-amplificador",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-eletrica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-hidraulica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-pintura",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-marido-de-aluguel",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-informatica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-cftv",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-assistencia-tecnica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/faq-montagem-moveis",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/centro-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/afonso-pena-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/centro-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/centro-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/centro-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairro/centro-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/condominios",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/imobiliarias",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/alto-padrao",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/o-que-e-facilities",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/manutencao-predial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/zeladoria-predial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/garantias",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/cases-b2b",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/pmoc/verificar",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/cases",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/cases/infiltracao-laje-condominio-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/cases/modernizacao-quadro-eletrico-condominio-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/cases/pmoc-condominio-afonso-pena-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/cases/vistoria-reparos-pre-locacao-imobiliaria-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/cases/cftv-portaria-remota-condominio-centro-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/cases/reforma-cobertura-alto-padrao-ecoville-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/garantia-15-anos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/garantia-30-anos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/checklist-pmoc",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/facilities/abrir-chamado",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/chamado/consulta",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-bacacheri-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-novo-mundo-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-pinheirinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-capao-raso-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-sitio-cercado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-cic-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-tatuquara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-uberaba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-merces-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-jardim-botanico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-centro-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-afonso-pena-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-guatupe-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-cidade-jardim-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-boqueirao-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-cruzeiro-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-pedro-moro-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-ipe-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-colonia-rio-grande-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-aristocrata-sao-jose",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-centro-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-maracana-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-atuba-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-roca-grande-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-osasco-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-palmital-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-guaraituba-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-alto-maracana-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-centro-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-vargem-grande-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-weissopolis-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-emiliano-perneta-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-estancia-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-maria-antonieta-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-vila-taruma-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-centro-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-chapada-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-iguacu-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-costeira-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-thomaz-coelho-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-cachoeira-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-centro-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-ferraria-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-rondinha-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-sao-silvestre-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/montagem-moveis-jardim-bom-pastor-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre-eletrica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre-hidraulica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre-pintura",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre-marido-de-aluguel",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre-informatica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre-cftv",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre-assistencia-tecnica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/locais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/servicos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/construcao",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/eletronicos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/termos-de-uso",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/sobre",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/politica-de-cookies-e-anuncios",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/publicidade",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/areas-atendidas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/termos-orcamento-pre-aprovado",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/cidades-atendidas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/bairros-atendidos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/hub-prestadores",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/florianopolis",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/porto-alegre",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/sao-paulo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/rio-de-janeiro",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/belo-horizonte",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/vitoria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/brasilia",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/goiania",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/cuiaba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/campo-grande",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/salvador",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/recife",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/fortaleza",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/natal",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/joao-pessoa",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/maceio",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/aracaju",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/teresina",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/sao-luis",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/manaus",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/belem",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/porto-velho",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/rio-branco",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/boa-vista",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/macapa",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/capital/palmas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/como-escolher-eletricista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/desentupimento-emergencia-quando-chamar",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/marido-de-aluguel-o-que-faz",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/montagem-moveis-planejados-tok-stok-mobly",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/manutencao-preventiva-eletrica-residencial",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/como-funciona-orcamento-pre-aprovado",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/reparo-macbook-iphone-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/cftv-residencial-quantas-cameras",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/pintura-interna-quanto-custa-2026",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/formatacao-notebook-com-backup-seguro",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/acer-vs-lenovo-melhor-notebook-2026",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/conserto-placa-mae-notebook-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/tv-com-tela-quebrada-vale-a-pena-consertar",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/ar-condicionado-nao-gela-causas-conserto",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/geladeira-fazendo-barulho-quando-preocupar",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/maquina-de-lavar-nao-centrifuga-causas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/iphone-bateria-viciada-quando-trocar",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/altura-do-modem-faz-diferenca-internet-lenta",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/internet-lenta-modem-ou-operadora-como-descobrir",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/tcl-roku-tvs-bricadas-atualizacao-software-tem-conserto",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/tv-nao-liga-led-vermelho-piscando-conserto-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/tv-tela-preta-com-som-backlight-tcon-conserto",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/tv-loop-reboot-reinicia-sozinha-firmware-emmc",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/casa-container-2-dormitorios-r-76500",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/casa-container-suspensa-150-mil-parana",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/steel-frame-60m2-curitiba-2800-m2",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/vasos-sanitarios-inteligentes-instalacao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/provedores-internet-bairro-viram-operadora-celular-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/instalacao-ar-condicionado-split-curitiba-preco-2026",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/conserto-maquina-de-lavar-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/pasta-termica-ouro-prata-vs-barata-durabilidade",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/manutencao-pc-gamer-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/manutencao-computador-comum-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/limpeza-interna-pc-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/suporte-remoto-anydesk-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/assistencia-tecnica-informatica-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/o-que-e-facilities-guia-completo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/como-contratar-empresa-de-facilities-em-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/pmoc-ar-condicionado-curitiba-guia",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/manutencao-predial-preventiva-corretiva-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/como-contratar-empresa-facilities-curitiba-checklist",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/zeladoria-predial-curitiba-o-que-faz",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/notebook-nao-liga-o-que-fazer",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/computador-lento-como-resolver",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/informatica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/informatica/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/informatica/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/informatica/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/assistencia-tecnica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/assistencia-tecnica/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/assistencia-tecnica/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/assistencia-tecnica/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/facilities",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/facilities/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/facilities/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/facilities/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletronicos",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletronicos/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletronicos/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletronicos/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletrica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletrica/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletrica/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/eletrica/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/internet-e-redes",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/internet-e-redes/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/internet-e-redes/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/internet-e-redes/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/construcao",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/construcao/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/construcao/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/construcao/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/hidraulica",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/hidraulica/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/hidraulica/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/hidraulica/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/marido-de-aluguel",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/marido-de-aluguel/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/marido-de-aluguel/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/marido-de-aluguel/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/montagem",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/montagem/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/montagem/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/montagem/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/premium",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/premium/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/premium/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/premium/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/cftv",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/cftv/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/cftv/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/cftv/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/pintura",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/pintura/curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/pintura/sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/blog/categoria/pintura/pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-alto-da-xv-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-alto-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-augusta-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-bacacheri-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-bairro-alto-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-barreirinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cachoeira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-caiua-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-campina-do-siqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-campo-comprido-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-campo-de-santana-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-capao-da-imbuia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-capao-raso-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-civico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cidade-industrial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-fanny-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-fazendinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-ganchinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-guabirotuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-guaira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-hauer-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-hugo-lange-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-botanico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-das-americas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-social-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-lamenha-pequena-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-lindoia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-merces-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-mossungue-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-novo-mundo-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-orleans-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-parolin-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-pilarzinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-pinheirinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-prado-velho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-reboucas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-riviera-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-santa-candida-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-santa-quiteria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-santo-inacio-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-braz-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-francisco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-joao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-lourenco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-miguel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sitio-cercado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-taruma-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-tatuquara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-tingui-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-uberaba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-umbara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-vila-izabel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-vista-alegre-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-abranches-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-atuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-butiatuvinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-campo-largo-da-roseira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-caximba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-lamenha-grande-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-pompeia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-riacho-doce-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-afonso-pena-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-aviacao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-aguas-belas-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-aristocrata-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-bom-jesus-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-borda-do-campo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-boqueirao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-braga-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cidade-jardim-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-colonia-rio-grande-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-costeira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cristal-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-cruzeiro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-del-rey-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-dom-rodrigo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-guatupe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-independencia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-ipe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-italia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-miringuava-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-ouro-fino-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-pedro-moro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-quissisana-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-riacho-doce-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-rio-pequeno-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-san-pietro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-cristovao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-marcos-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sao-pedro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-sitio-cercado-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-zacarias-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-alto-taruma-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-atuba-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-emiliano-perneta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-estancia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-amelia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-claudia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-karla-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-maria-antonieta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-palmital-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-vargem-grande-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-weissopolis-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-planta-deodoro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-vila-macedo-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-guarituba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-planta-aracatuba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-bela-vista-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-santa-monica-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-recreio-da-serra-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-jardim-esmeralda-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-vila-fuck-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-roseira-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-marumbi-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-colombo-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-araucaria-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/eletricista-centro-campo-largo-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-alto-da-xv-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-alto-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-augusta-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-bacacheri-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-bairro-alto-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-barreirinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cachoeira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-caiua-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-campina-do-siqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-campo-comprido-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-campo-de-santana-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-capao-da-imbuia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-capao-raso-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-civico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cidade-industrial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-fanny-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-fazendinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-ganchinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-guabirotuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-guaira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-hauer-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-hugo-lange-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-botanico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-das-americas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-social-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-lamenha-pequena-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-lindoia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-merces-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-mossungue-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-novo-mundo-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-orleans-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-parolin-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-pilarzinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-pinheirinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-prado-velho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-reboucas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-riviera-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-santa-candida-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-santa-quiteria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-santo-inacio-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-braz-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-francisco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-joao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-lourenco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-miguel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sitio-cercado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-taruma-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-tatuquara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-tingui-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-uberaba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-umbara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-vila-izabel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-vista-alegre-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-abranches-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-atuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-butiatuvinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-campo-largo-da-roseira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-caximba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-lamenha-grande-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-pompeia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-riacho-doce-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-afonso-pena-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-aviacao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-aguas-belas-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-aristocrata-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-bom-jesus-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-borda-do-campo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-boqueirao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-braga-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cidade-jardim-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-colonia-rio-grande-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-costeira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cristal-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-cruzeiro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-del-rey-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-dom-rodrigo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-guatupe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-independencia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-ipe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-italia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-miringuava-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-ouro-fino-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-pedro-moro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-quissisana-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-riacho-doce-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-rio-pequeno-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-san-pietro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-cristovao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-marcos-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sao-pedro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-sitio-cercado-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-zacarias-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-alto-taruma-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-atuba-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-emiliano-perneta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-estancia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-amelia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-claudia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-karla-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-maria-antonieta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-palmital-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-vargem-grande-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-weissopolis-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-planta-deodoro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-vila-macedo-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-guarituba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-planta-aracatuba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-bela-vista-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-santa-monica-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-recreio-da-serra-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-jardim-esmeralda-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-vila-fuck-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-roseira-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-marumbi-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-colombo-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-araucaria-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/encanador-centro-campo-largo-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-alto-da-xv-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-alto-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-augusta-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-bacacheri-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-bairro-alto-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-barreirinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cachoeira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-caiua-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-campina-do-siqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-campo-comprido-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-campo-de-santana-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-capao-da-imbuia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-capao-raso-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-civico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cidade-industrial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-fanny-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-fazendinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-ganchinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-guabirotuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-guaira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-hauer-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-hugo-lange-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-botanico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-das-americas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-social-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-lamenha-pequena-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-lindoia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-merces-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-mossungue-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-novo-mundo-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-orleans-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-parolin-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-pilarzinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-pinheirinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-prado-velho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-reboucas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-riviera-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-santa-candida-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-santa-quiteria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-santo-inacio-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-braz-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-francisco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-joao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-lourenco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-miguel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sitio-cercado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-taruma-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-tatuquara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-tingui-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-uberaba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-umbara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-vila-izabel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-vista-alegre-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-abranches-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-atuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-butiatuvinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-campo-largo-da-roseira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-caximba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-lamenha-grande-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-pompeia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-riacho-doce-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-afonso-pena-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-aviacao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-aguas-belas-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-aristocrata-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-bom-jesus-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-borda-do-campo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-boqueirao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-braga-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cidade-jardim-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-colonia-rio-grande-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-costeira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cristal-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-cruzeiro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-del-rey-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-dom-rodrigo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-guatupe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-independencia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-ipe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-italia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-miringuava-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-ouro-fino-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-pedro-moro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-quissisana-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-riacho-doce-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-rio-pequeno-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-san-pietro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-cristovao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-marcos-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sao-pedro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-sitio-cercado-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-zacarias-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-alto-taruma-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-atuba-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-emiliano-perneta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-estancia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-amelia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-claudia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-karla-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-maria-antonieta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-palmital-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-vargem-grande-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-weissopolis-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-planta-deodoro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-vila-macedo-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-guarituba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-planta-aracatuba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-bela-vista-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-santa-monica-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-recreio-da-serra-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-jardim-esmeralda-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-vila-fuck-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-roseira-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-marumbi-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-colombo-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-araucaria-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/pintor-centro-campo-largo-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-alto-da-xv-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-alto-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-augusta-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-bacacheri-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-bairro-alto-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-barreirinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cachoeira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-caiua-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-campina-do-siqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-campo-comprido-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-campo-de-santana-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-capao-da-imbuia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-capao-raso-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-civico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cidade-industrial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-fanny-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-fazendinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-ganchinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-guabirotuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-guaira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-hauer-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-hugo-lange-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-botanico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-das-americas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-social-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-lamenha-pequena-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-lindoia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-merces-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-mossungue-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-novo-mundo-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-orleans-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-parolin-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-pilarzinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-pinheirinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-prado-velho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-reboucas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-riviera-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-santa-candida-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-santa-quiteria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-santo-inacio-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-braz-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-francisco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-joao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-lourenco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-miguel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sitio-cercado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-taruma-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-tatuquara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-tingui-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-uberaba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-umbara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-vila-izabel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-vista-alegre-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-abranches-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-atuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-butiatuvinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-campo-largo-da-roseira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-caximba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-lamenha-grande-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-pompeia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-riacho-doce-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-afonso-pena-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-aviacao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-aguas-belas-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-aristocrata-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-bom-jesus-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-borda-do-campo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-boqueirao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-braga-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cidade-jardim-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-colonia-rio-grande-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-costeira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cristal-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-cruzeiro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-del-rey-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-dom-rodrigo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-guatupe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-independencia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-ipe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-italia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-miringuava-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-ouro-fino-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-pedro-moro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-quissisana-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-riacho-doce-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-rio-pequeno-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-san-pietro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-cristovao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-marcos-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sao-pedro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-sitio-cercado-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-zacarias-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-alto-taruma-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-atuba-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-emiliano-perneta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-estancia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-amelia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-claudia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-karla-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-maria-antonieta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-palmital-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-vargem-grande-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-weissopolis-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-planta-deodoro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-vila-macedo-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-guarituba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-planta-aracatuba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-bela-vista-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-santa-monica-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-recreio-da-serra-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-jardim-esmeralda-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-vila-fuck-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-roseira-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-marumbi-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-colombo-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-araucaria-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/marido-centro-campo-largo-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-alto-da-xv-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-alto-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-augusta-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-bacacheri-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-bairro-alto-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-barreirinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cachoeira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-caiua-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-campina-do-siqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-campo-comprido-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-campo-de-santana-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-capao-da-imbuia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-capao-raso-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-civico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cidade-industrial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-fanny-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-fazendinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-ganchinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-guabirotuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-guaira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-hauer-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-hugo-lange-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-botanico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-das-americas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-social-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-lamenha-pequena-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-lindoia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-merces-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-mossungue-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-novo-mundo-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-orleans-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-parolin-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-pilarzinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-pinheirinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-prado-velho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-reboucas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-riviera-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-santa-candida-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-santa-quiteria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-santo-inacio-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-braz-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-francisco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-joao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-lourenco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-miguel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sitio-cercado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-taruma-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-tatuquara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-tingui-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-uberaba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-umbara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-vila-izabel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-vista-alegre-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-abranches-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-atuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-butiatuvinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-campo-largo-da-roseira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-caximba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-lamenha-grande-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-pompeia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-riacho-doce-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-afonso-pena-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-aviacao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-aguas-belas-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-aristocrata-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-bom-jesus-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-borda-do-campo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-boqueirao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-braga-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cidade-jardim-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-colonia-rio-grande-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-costeira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cristal-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-cruzeiro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-del-rey-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-dom-rodrigo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-guatupe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-independencia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-ipe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-italia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-miringuava-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-ouro-fino-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-pedro-moro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-quissisana-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-riacho-doce-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-rio-pequeno-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-san-pietro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-cristovao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-marcos-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sao-pedro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-sitio-cercado-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-zacarias-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-alto-taruma-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-atuba-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-emiliano-perneta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-estancia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-amelia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-claudia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-karla-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-maria-antonieta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-palmital-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-vargem-grande-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-weissopolis-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-planta-deodoro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-vila-macedo-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-guarituba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-planta-aracatuba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-bela-vista-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-santa-monica-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-recreio-da-serra-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-jardim-esmeralda-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-vila-fuck-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-roseira-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-marumbi-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-colombo-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-araucaria-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/informatica-centro-campo-largo-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cajuru-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-alto-da-xv-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-alto-boqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-augusta-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-bacacheri-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-bairro-alto-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-barreirinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cachoeira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-caiua-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-campina-do-siqueirao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-campo-comprido-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-campo-de-santana-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-capao-da-imbuia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-capao-raso-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-civico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cidade-industrial-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-fanny-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-fazendinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-ganchinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-guabirotuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-guaira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-hauer-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-hugo-lange-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-botanico-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-das-americas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-social-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-lamenha-pequena-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-lindoia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-merces-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-mossungue-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-novo-mundo-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-orleans-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-parolin-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-pilarzinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-pinheirinho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-prado-velho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-reboucas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-riviera-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-santa-candida-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-santa-quiteria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-santo-inacio-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-braz-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-francisco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-joao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-lourenco-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-miguel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sitio-cercado-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-taruma-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-tatuquara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-tingui-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-uberaba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-umbara-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-vila-izabel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-vista-alegre-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-xaxim-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-abranches-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-atuba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-butiatuvinha-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-campo-largo-da-roseira-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-caximba-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-lamenha-grande-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-pompeia-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-riacho-doce-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-afonso-pena-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-aviacao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-aguas-belas-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-aristocrata-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-bom-jesus-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-borda-do-campo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-boqueirao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-braga-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-campo-largo-da-roseira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cidade-jardim-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-colonia-rio-grande-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-costeira-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cristal-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-cruzeiro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-del-rey-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-dom-rodrigo-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-guatupe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-independencia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-ipe-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-italia-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-miringuava-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-ouro-fino-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-pedro-moro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-quissisana-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-riacho-doce-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-rio-pequeno-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-san-pietro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-cristovao-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-marcos-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sao-pedro-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-sitio-cercado-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-zacarias-sjp-sao-jose-dos-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-alto-taruma-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-atuba-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-emiliano-perneta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-estancia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-amelia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-claudia-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-karla-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-maria-antonieta-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-palmital-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-vargem-grande-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-weissopolis-pinhais-pinhais",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-planta-deodoro-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-vila-macedo-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-guarituba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-planta-aracatuba-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-bela-vista-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-santa-monica-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-recreio-da-serra-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-jardim-esmeralda-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-vila-fuck-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-roseira-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-marumbi-piraquara-piraquara",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-colombo-colombo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-araucaria-araucaria",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/local/cftv-centro-campo-largo-campo-largo",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/ecoville-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/marido-de-aluguel/cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/ecoville-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/eletrica/cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/ecoville-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/hidraulica/cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/ecoville-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/montagem-moveis/cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/centro-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/batel-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/agua-verde-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/bigorrilho-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/boa-vista-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/cabral-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/juveve-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/portao-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/santa-felicidade-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/ecoville-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/alto-da-gloria-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/tecnicos/pintura/cristo-rei-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/servicos/montagem-de-pc",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/suporte-tecnico",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/rede-wifi",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/backup-dados",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/servicos/manutencao-preventiva-empresas",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/assistencia-tecnica-empresas-curitiba",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/atendimento-remoto",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/servicos/montagem-de-pc/como-funciona",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/seguranca-dos-dados",
+      "status": "indexavel",
+      "issues": []
+    },
+    {
+      "path": "/servicos/conserto-monitor",
+      "status": "indexavel",
+      "issues": []
+    }
+  ]
+}

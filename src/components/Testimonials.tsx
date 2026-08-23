@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Star, Quote, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Testimonial {

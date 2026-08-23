@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { ALL_BRANDS, BRANDS_BY_NICHE, getBrandsForNiches, type NicheKey } from "@/data/brandsByNiche";
 import { NAP, NAP_OPENING_HOURS_SPEC } from "@/data/nap";
 

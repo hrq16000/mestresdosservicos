@@ -1,0 +1,1 @@
+var e=`/assets/informatica-D-KlgByR.jpg`;export{e as t};

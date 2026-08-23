@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "@/lib/router-compat";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Camera, MapPin, ShieldCheck, ArrowRight, ClipboardList, Filter } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

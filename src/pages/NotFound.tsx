@@ -1,6 +1,6 @@
 import { useLocation, Link } from "@/lib/router-compat";
 import { useEffect } from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Home, Wrench, MapPin, Phone, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";

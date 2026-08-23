@@ -1,0 +1,1 @@
+import e from"./Garantia15Anos-ScM-ov64.js";var t=e;export{t as component};

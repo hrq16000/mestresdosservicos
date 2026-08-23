@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { format } from "date-fns";
 import { CalendarIcon, MessageCircle, ShieldCheck, ParkingCircle, Loader2 } from "lucide-react";
 import Header from "@/components/Header";

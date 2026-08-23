@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { supabase } from "@/integrations/supabase/client";
 import { BAIRRO_SERVICOS } from "@/data/bairroServicos";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

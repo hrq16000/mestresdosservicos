@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import { Helmet } from "@/lib/helmet-compat";
 import { Monitor } from "lucide-react";
 import ServicePageTemplate from "@/components/ServicePageTemplate";
 import PrecisoTecnicoBanner from "@/components/PrecisoTecnicoBanner";

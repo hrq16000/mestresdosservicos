@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DE3RlOCf.js";import{r as t}from"./audioRepair-B1H6QSB7.js";import{t as n}from"./AudioRepairPageTemplate-3pECdAFb.js";var r=e(),i=()=>(0,r.jsx)(n,{topic:t(`conserto-amplificador`)});export{i as component};

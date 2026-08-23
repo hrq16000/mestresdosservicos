@@ -1,0 +1,1 @@
+import e from"./Interfones-BMADT3SO.js";var t=e;export{t as component};

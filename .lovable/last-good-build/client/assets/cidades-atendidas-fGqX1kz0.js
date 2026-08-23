@@ -1,0 +1,1 @@
+import e from"./CidadesAtendidas-D8pWVtoI.js";var t=e;export{t as component};

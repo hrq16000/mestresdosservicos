@@ -24,47 +24,38 @@ function warn(msg) {
 
 if (!existsSync(ROOT)) fail(`dist/ não existe — build não rodou`);
 
-const indexPath = join(ROOT, "index.html");
-if (!existsSync(indexPath)) fail("dist/index.html ausente");
+// Layout TanStack Start (SSR): dist/client (assets estáticos) + dist/server (worker).
+const CLIENT_ROOT = join(ROOT, "client");
+const SERVER_ROOT = join(ROOT, "server");
 
-let indexHtml = "";
-if (existsSync(indexPath)) {
-  indexHtml = readFileSync(indexPath, "utf8");
+if (!existsSync(CLIENT_ROOT)) fail("dist/client ausente — build cliente não rodou");
+if (!existsSync(SERVER_ROOT)) fail("dist/server ausente — build SSR não rodou");
 
-  // Deve ter pelo menos uma referência a /assets/*.js
-  const scriptMatch = indexHtml.match(/\/assets\/[A-Za-z0-9_\-./]+\.js/g) ?? [];
-  if (scriptMatch.length === 0) fail("index.html sem referência a /assets/*.js");
-
-  // Cada script referenciado precisa existir em dist/
-  for (const ref of scriptMatch) {
-    const p = join(ROOT, ref.replace(/^\//, ""));
-    if (!existsSync(p)) fail(`script referenciado em index.html não existe: ${ref}`);
-  }
-
-  // #root precisa existir
-  if (!/id=["']root["']/.test(indexHtml)) fail("index.html não contém div#root");
-}
-
-// Sanity: pastas críticas
-const assetsDir = join(ROOT, "assets");
+// Sanity: bundles do cliente
+const assetsDir = join(CLIENT_ROOT, "assets");
 if (!existsSync(assetsDir)) {
-  fail("dist/assets ausente");
+  fail("dist/client/assets ausente");
 } else {
   const jsFiles = readdirSync(assetsDir).filter((f) => f.endsWith(".js"));
-  if (jsFiles.length === 0) fail("nenhum JS em dist/assets");
+  if (jsFiles.length === 0) fail("nenhum JS em dist/client/assets");
 
-  // Sanidade básica do bundle principal: tamanho razoável e sem TODO_BUILD_FAIL marker
   for (const f of jsFiles) {
     const full = join(assetsDir, f);
     const sz = statSync(full).size;
-    if (sz === 0) fail(`bundle vazio: assets/${f}`);
-    if (sz < 200) warn(`bundle muito pequeno: assets/${f} (${sz} bytes)`);
+    if (sz === 0) fail(`bundle vazio: client/assets/${f}`);
+    if (sz < 200) warn(`bundle muito pequeno: client/assets/${f} (${sz} bytes)`);
   }
 }
 
-// Sitemap básico
+// Sanity: entry do servidor (nitro/cloudflare)
+const serverHasEntry =
+  existsSync(join(SERVER_ROOT, "wrangler.json")) ||
+  readdirSync(SERVER_ROOT).some((f) => f.endsWith(".mjs") || f.endsWith(".js"));
+if (!serverHasEntry) fail("dist/server sem entry de servidor (wrangler.json / *.mjs)");
+
+// Sitemap básico (assets públicos ficam em dist/client)
 for (const sm of ["sitemap-index.xml", "robots.txt"]) {
-  if (!existsSync(join(ROOT, sm))) warn(`${sm} ausente em dist/`);
+  if (!existsSync(join(CLIENT_ROOT, sm))) warn(`${sm} ausente em dist/client/`);
 }
 
 if (warns.length) {

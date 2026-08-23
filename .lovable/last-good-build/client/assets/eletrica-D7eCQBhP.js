@@ -1,0 +1,1 @@
+import e from"./Eletrica-DGi6Z-BT.js";var t=e;export{t as component};
