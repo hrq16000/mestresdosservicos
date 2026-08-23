@@ -77,7 +77,13 @@
     "check:react-dedupe": "bunx vitest run src/test/buildDedupe.test.ts",
     "check:local-graph": "bunx vitest run src/test/localGraphIntegrity.test.tsx",
     "check:error-boundary": "bunx vitest run src/test/errorBoundaryTooltip.test.tsx",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "dev:local": "LOCAL_OFFLINE=true VITE_LOCAL_OFFLINE=true vite dev",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:diff": "supabase db diff",
+    "functions:serve": "supabase functions serve --env-file .env.local"
   },
   "overrides": {
     "rolldown": "1.2.1"
