@@ -44,7 +44,34 @@ const curatedFor = (citySlug: string, bairroSlug: string) =>
     return c === citySlug && (b === bairroSlug || `${b}-${citySlug}` === bairroSlug || bairroSlug.startsWith(b));
   })?.[1];
 
+const normalize = (s: string) =>
+  s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+
+/** Valor inicial (numérico, para ordenação) e janela de atendimento por serviço. */
+const SERVICE_META: Record<string, { price: number; priceLabel: string; window: string; speed: number }> = {
+  eletricista: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "rápidos em 30 min · plantão 24h", speed: 1 },
+  encanador: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "vazamento ativo em até 2h", speed: 1 },
+  marido: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "agendamento em até 24h", speed: 3 },
+  informatica: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "diagnóstico em 30 min · laudo 24h", speed: 2 },
+  cftv: { price: 149.99, priceLabel: "a partir de R$ 149,99", window: "agendamento em até 24h", speed: 3 },
+  pintor: { price: 19.99, priceLabel: "a partir de R$ 19,99/m²", window: "retoque em 2h · ambiente em 24h", speed: 2 },
+};
+
+const metaFor = (key: string) =>
+  SERVICE_META[key] ?? {
+    price: 99.99,
+    priceLabel: startingCopyFor(key)?.from ?? "a partir de R$ 99,99",
+    window: startingCopyFor(key)?.window ?? "agendamento em até 24h",
+    speed: 3,
+  };
+
+type SortKey = "alfabetica" | "preco" | "disponibilidade";
+
 const DiretorioLocalidades = () => {
+  const [query, setQuery] = useState("");
+  const [servico, setServico] = useState<string>("todos");
+  const [sort, setSort] = useState<SortKey>("alfabetica");
+
   const cidades = CIDADES.map((c) => ({ ...c, bairros: bairrosPorCidade(c.slug) })).filter(
     (c) => c.bairros.length > 0,
   );
