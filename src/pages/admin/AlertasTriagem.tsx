@@ -124,6 +124,7 @@ const AlertasTriagem = () => {
         reason?: string;
         processed?: number;
         recovered?: number;
+        deduped?: number;
         whatsapp?: { status?: number; reason?: string };
       };
       if (res?.reason === "missing_secrets") {
@@ -133,7 +134,9 @@ const AlertasTriagem = () => {
           ? toast.success("Alerta de teste entregue.")
           : toast.error(`Gateway recusou: ${res?.whatsapp?.reason ?? "erro"}`);
       } else {
-        toast.success(`Reprocessados ${res?.processed ?? 0} · recuperados ${res?.recovered ?? 0}`);
+        toast.success(
+          `Reprocessados ${res?.processed ?? 0} · recuperados ${res?.recovered ?? 0} · duplicados ${res?.deduped ?? 0}`,
+        );
       }
       void load();
     },

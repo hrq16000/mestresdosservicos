@@ -91,6 +91,27 @@ function alertMeta(p: Payload): AlertMeta {
   };
 }
 
+/**
+ * Anti-spam: bloqueia alertas idênticos (mesmo tipo/serviço/sintoma/local)
+ * dentro de uma janela curta, evitando rajadas por duplo clique ou retry do cliente.
+ */
+async function isDuplicate(meta: AlertMeta, windowMs = 60_000): Promise<boolean> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin
+      .from("admin_alert_log")
+      .select("id")
+      .eq("alert_type", meta.alert_type)
+      .eq("service", meta.service ?? "")
+      .eq("symptom", meta.symptom ?? "")
+      .gte("created_at", new Date(Date.now() - windowMs).toISOString())
+      .limit(1);
+    return !!data?.length;
+  } catch {
+    return false;
+  }
+}
+
 async function logAlert(
   meta: AlertMeta,
   wa: { ok: boolean; attempts: number; reason?: string; status: number },
@@ -166,6 +187,14 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
     const message = buildMessage(payload);
+    const meta = alertMeta(payload);
+    if (await isDuplicate(meta)) {
+      console.log("notify-admin: alerta duplicado ignorado", payload.type);
+      return new Response(JSON.stringify({ success: true, deduplicated: true }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const shouldWhats = payload.type !== "frontend_error" || payload.alertWhatsApp;
     const wa = shouldWhats
       ? await sendWhats(message)
@@ -181,7 +210,7 @@ const handler = async (req: Request): Promise<Response> => {
       }</pre>`;
       email = await sendAlertEmail(subject, html);
     }
-    const alertId = shouldWhats ? await logAlert(alertMeta(payload), wa) : null;
+    const alertId = shouldWhats ? await logAlert(meta, wa) : null;
     console.log(
       "notify-admin",
       payload.type,
