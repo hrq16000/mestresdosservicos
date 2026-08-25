@@ -111,15 +111,12 @@ const Header = () => {
 
         <div className="hidden md:flex items-center gap-2 shrink-0">
           <LocationSelector />
-          <Button variant="outline" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
-            <Phone className="h-4 w-4" />
-            <span className="hidden xl:inline">Contato</span>
-          </Button>
           <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
             <MessageCircle className="h-4 w-4" />
-            WhatsApp
+            Agendar atendimento
           </Button>
         </div>
+
 
         <button
           className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
