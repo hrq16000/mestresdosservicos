@@ -8,7 +8,7 @@ const SERVICE_ROLE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const BodySchema = z.object({
   nome: z.string().trim().min(2).max(160),
   organizacao: z.string().trim().min(2).max(200),
-  cnpj: z.string().trim().regex(/^\d{14}$/),
+  cnpj: z.string().trim().optional().nullable(),
   email: z.string().trim().email().max(200),
   telefone: z.string().trim().min(10).max(20),
   mensagem: z.string().trim().max(800).optional().nullable(),
@@ -26,10 +26,10 @@ function generateProtocol(): string {
 
 const WA_NUMBER = Deno.env.get("VITE_WHATSAPP_B2B") || "5541997452053";
 
-function buildWaUrl(p: { protocol: string; segmento: string; nome: string; organizacao: string; cnpj: string; cidade?: string | null; mensagem?: string | null }) {
+function buildWaUrl(p: { protocol: string; segmento: string; nome: string; organizacao: string; cidade?: string | null; mensagem?: string | null }) {
   const lines = [
     `[B2B • ${p.segmento}] Protocolo ${p.protocol}`,
-    `${p.nome} — ${p.organizacao} (CNPJ ${p.cnpj})`,
+    `${p.nome} — ${p.organizacao}`,
     p.cidade ? `Cidade: ${p.cidade}` : null,
     p.mensagem ? `Escopo: ${p.mensagem}` : null,
     "Aceito os Termos e a LGPD e autorizo o contato.",
@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
           protocol,
           segmento: data.segmento,
           nome: data.nome,
-          organizacao: `${data.organizacao} (CNPJ ${data.cnpj})`,
+          organizacao: data.organizacao,
           email: data.email,
           telefone: data.telefone,
           mensagem: data.mensagem || null,
@@ -110,7 +110,7 @@ Deno.serve(async (req) => {
       segmento: data.segmento,
       nome: data.nome,
       organizacao: data.organizacao,
-      cnpj: data.cnpj,
+      
       cidade: data.cidade,
       mensagem: data.mensagem,
     });
@@ -125,7 +125,7 @@ Deno.serve(async (req) => {
             nome: data.nome,
             email: data.email,
             telefone: data.telefone,
-            organizacao: `${data.organizacao} (CNPJ ${data.cnpj})`,
+            organizacao: data.organizacao,
             cidade: data.cidade ?? null,
             mensagem: data.mensagem ?? null,
             origem: data.origem,
