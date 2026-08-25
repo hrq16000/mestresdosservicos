@@ -8,7 +8,15 @@ const corsHeaders = {
 };
 
 interface Payload {
-  type: "quiz" | "partner" | "partner_status" | "quiz_status" | "frontend_error";
+  type:
+    | "quiz"
+    | "partner"
+    | "partner_status"
+    | "quiz_status"
+    | "frontend_error"
+    | "service_order"
+    | "service_order_status";
+
   kind?: string;
   data?: Record<string, unknown>;
   record?: Record<string, unknown>;
