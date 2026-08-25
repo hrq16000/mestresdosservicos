@@ -196,7 +196,10 @@ export type OsMessageInput = {
   urgency?: string;
   route?: string;
   utm?: string;
+  /** Links públicos das fotos/vídeos anexados na abertura da OS. */
+  mediaUrls?: string[];
 };
+
 
 const clean = (v?: string) => (v ?? "").replace(/\s+/g, " ").trim();
 
