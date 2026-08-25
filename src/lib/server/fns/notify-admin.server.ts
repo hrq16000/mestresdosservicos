@@ -66,6 +66,64 @@ function buildMessage(p: Payload): string {
 // Envio de WhatsApp centralizado (retry/backoff + logs estruturados).
 const sendWhats = (message: string) => sendCallMeBot(message, "notify-admin");
 
+/**
+ * Trilha de alertas sem PII: guardamos apenas serviço, sintoma resumido e
+ * localidade — nunca telefone ou e-mail. Permite reprocessar envios com erro.
+ */
+type AlertMeta = { alert_type: string; service?: string; symptom?: string; locality?: string };
+
+function alertMeta(p: Payload): AlertMeta {
+  const d = (p.data ?? {}) as Record<string, string>;
+  const r = (p.record ?? {}) as Record<string, unknown>;
+  if (p.type === "frontend_error") {
+    return {
+      alert_type: p.type,
+      service: String(r.type ?? "erro"),
+      symptom: String(r.message ?? "").slice(0, 180),
+      locality: String(r.route ?? r.url ?? "").slice(0, 120),
+    };
+  }
+  return {
+    alert_type: p.type,
+    service: d.servico || d.especialidade || undefined,
+    symptom: (d.descricao || d.status || "").slice(0, 180) || undefined,
+    locality: [d.bairro, d.cidade, d.uf].filter(Boolean).join(" / ") || undefined,
+  };
+}
+
+async function logAlert(
+  meta: AlertMeta,
+  wa: { ok: boolean; attempts: number; reason?: string; status: number },
+): Promise<string | null> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const failed = !wa.ok;
+    const { data, error } = await supabaseAdmin
+      .from("admin_alert_log")
+      .insert({
+        ...meta,
+        channel: "whatsapp",
+        status: failed ? "error" : "sent",
+        attempts: wa.attempts,
+        error_reason: failed ? `${wa.reason ?? "unknown"} (http ${wa.status})` : null,
+        last_attempt_at: new Date().toISOString(),
+        // Fallback seguro: falhas ficam elegíveis a reprocessamento em 10 min.
+        retry_after: failed ? new Date(Date.now() + 10 * 60_000).toISOString() : null,
+      })
+      .select("id")
+      .single();
+    if (error) {
+      console.error("notify-admin: falha ao registrar alerta", error.message);
+      return null;
+    }
+    return data?.id ?? null;
+  } catch (e) {
+    console.error("notify-admin: alert log indisponível", e instanceof Error ? e.message : String(e));
+    return null;
+  }
+}
+
+
 
 
 async function sendAlertEmail(subject: string, html: string): Promise<{ ok: boolean; info: string }> {
