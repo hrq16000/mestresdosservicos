@@ -2,7 +2,7 @@ import { Link } from "@/lib/router-compat";
 import { Briefcase, CheckCircle2, Layers, Building2, ShieldCheck, Wrench } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
-import B2BCnpjQuickForm from "@/components/facilities/B2BCnpjQuickForm";
+import B2BQuickForm from "@/components/facilities/B2BQuickForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities/o-que-e-facilities";
@@ -134,7 +134,7 @@ const OQueEFacilities = () => (
             <B2BWhatsAppCTA segment="condominio" />
           </div>
         </div>
-        <B2BCnpjQuickForm segment="condominio" surface="o_que_e_facilities" />
+        <B2BQuickForm segment="condominio" surface="o_que_e_facilities" />
       </div>
     </section>
 

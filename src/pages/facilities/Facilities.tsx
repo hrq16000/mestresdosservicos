@@ -7,7 +7,7 @@ import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import GarantiaBadge from "@/components/GarantiaBadge";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
-import B2BCnpjQuickForm from "@/components/facilities/B2BCnpjQuickForm";
+import B2BQuickForm from "@/components/facilities/B2BQuickForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities";
@@ -291,12 +291,12 @@ const Facilities = () => (
       </div>
     </section>
 
-    {/* Form B2B com CNPJ + links de pilares */}
-    <section className="py-12 bg-muted/30" id="orcamento-cnpj">
+    {/* Form B2B + links de pilares */}
+    <section className="py-12 bg-muted/30" id="orcamento-b2b">
       <div className="container max-w-5xl grid lg:grid-cols-2 gap-8 items-start">
         <div>
           <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
-            Solicite um orçamento B2B com CNPJ
+            Solicite um orçamento B2B
           </h2>
           <p className="text-foreground/80 mb-4">
             Preencha os dados da sua empresa, condomínio ou administradora e nós abrimos o WhatsApp
@@ -309,7 +309,7 @@ const Facilities = () => (
             <li>• <Link to="/facilities/abrir-chamado" className="underline text-primary">Funil estruturado B2B</Link> — chamado com SLA e protocolo</li>
           </ul>
         </div>
-        <B2BCnpjQuickForm segment="condominio" surface="facilities_hub" />
+        <B2BQuickForm segment="condominio" surface="facilities_hub" />
       </div>
     </section>
 

@@ -10,7 +10,7 @@ import { buildB2BWhatsAppLink } from "@/lib/whatsappB2B";
 import MediaRequiredNotice from "@/components/MediaRequiredNotice";
 
 /**
- * Formulário enxuto de orçamento B2B com CNPJ.
+ * Formulário enxuto de orçamento B2B.
  * Cria um lead em b2b_leads (sem RLS extra, valida server-side via policies)
  * e abre o WhatsApp B2B com contexto já preenchido. Em caso de falha de rede,
  * faz fallback navegando para o funil completo /facilities/abrir-chamado.
@@ -20,11 +20,6 @@ const onlyDigits = (s: string) => s.replace(/\D+/g, "");
 const Schema = z.object({
   nome: z.string().trim().min(2, "Informe seu nome").max(120),
   organizacao: z.string().trim().min(2, "Informe a empresa/condomínio").max(160),
-  cnpj: z
-    .string()
-    .trim()
-    .transform(onlyDigits)
-    .refine((v) => v.length === 14, "CNPJ deve ter 14 dígitos"),
   email: z.string().trim().email("E-mail inválido").max(180),
   telefone: z
     .string()
@@ -43,7 +38,7 @@ type Props = {
   className?: string;
 };
 
-const B2BCnpjQuickForm = ({
+const B2BQuickForm = ({
   segment = "condominio",
   surface = "facilities_hub",
   className = "",
@@ -59,7 +54,6 @@ const B2BCnpjQuickForm = ({
     const raw = {
       nome: String(fd.get("nome") || ""),
       organizacao: String(fd.get("organizacao") || ""),
-      cnpj: String(fd.get("cnpj") || ""),
       email: String(fd.get("email") || ""),
       telefone: String(fd.get("telefone") || ""),
       mensagem: String(fd.get("mensagem") || ""),
@@ -82,7 +76,6 @@ const B2BCnpjQuickForm = ({
         body: {
           nome: data.nome,
           organizacao: data.organizacao,
-          cnpj: data.cnpj,
           email: data.email,
           telefone: data.telefone,
           mensagem: data.mensagem || null,
@@ -97,7 +90,7 @@ const B2BCnpjQuickForm = ({
       const protocol: string = resp.protocol;
       const waUrl: string = resp.waUrl ?? buildB2BWhatsAppLink({
         segment,
-        organization: `${data.organizacao} (CNPJ ${data.cnpj})`,
+        organization: data.organizacao,
         extra: `Protocolo: ${protocol}.`,
       });
 
@@ -105,7 +98,7 @@ const B2BCnpjQuickForm = ({
         event: "b2b_intake_submit",
         segment,
         protocol,
-        metadata: { surface, source: "quick_cnpj_form", origin: "b2b-intake" },
+        metadata: { surface, source: "quick_b2b_form", origin: "b2b-intake" },
       });
 
       toast({
@@ -154,7 +147,7 @@ const B2BCnpjQuickForm = ({
     <form
       onSubmit={handleSubmit}
       className={`rounded-2xl border border-border bg-card p-6 shadow-sm ${className}`}
-      aria-label="Formulário de orçamento B2B com CNPJ"
+      aria-label="Formulário de orçamento B2B"
     >
       <MediaRequiredNotice step="contato" className="mb-4" />
       <div className="flex items-center gap-2 mb-4">
@@ -162,7 +155,7 @@ const B2BCnpjQuickForm = ({
           <Building2 className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="font-display font-bold text-foreground">Orçamento B2B com CNPJ</h3>
+          <h3 className="font-display font-bold text-foreground">Orçamento B2B</h3>
           <p className="text-xs text-foreground/65">Resposta humana em minutos via WhatsApp</p>
         </div>
       </div>
@@ -170,7 +163,6 @@ const B2BCnpjQuickForm = ({
       <div className="grid sm:grid-cols-2 gap-3">
         {field("nome", "Nome do responsável", { type: "text", required: true, autoComplete: "name", maxLength: 120 })}
         {field("organizacao", "Empresa / Condomínio", { type: "text", required: true, maxLength: 160 })}
-        {field("cnpj", "CNPJ", { type: "text", inputMode: "numeric", required: true, maxLength: 18, placeholder: "00.000.000/0000-00" })}
         {field("email", "E-mail corporativo", { type: "email", required: true, autoComplete: "email", maxLength: 180 })}
         {field("telefone", "WhatsApp / telefone", { type: "tel", inputMode: "tel", required: true, autoComplete: "tel", maxLength: 20, placeholder: "(41) 9 9999-9999" })}
         <div>
@@ -212,4 +204,4 @@ const B2BCnpjQuickForm = ({
   );
 };
 
-export default B2BCnpjQuickForm;
+export default B2BQuickForm;
