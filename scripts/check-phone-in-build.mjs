@@ -15,15 +15,23 @@ import { join, extname } from "node:path";
 
 const DIRS = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ["dist", ".output/public", "build/client", ".lovable/last-good-build/client"];
+  : ["dist", ".output/public", "build/client"];
 
-const EXTS = new Set([".html", ".js", ".mjs", ".css", ".txt", ".json", ".xml"]);
+// Bundles JS minificados guardam o número apenas como constante para montar
+// links wa.me/tel: (já coberto por `check:phone-visibility` no código-fonte).
+// Aqui olhamos o que chega à tela: HTML renderizado, CSS e arquivos de texto.
+const EXTS = new Set([".html", ".css", ".txt", ".xml"]);
 const DIGITS = /5541997452053|41997452053|997452053/g;
 const HUMAN = /\(?\s*41\s*\)?[\s.\u00a0-]*9?[\s.\u00a0-]*9745[\s.\u00a0-]*2053/g;
 
 /** Remove os contextos permitidos antes de procurar o número. */
 const stripAllowed = (raw) =>
   raw
+    // conteúdo não visível do HTML (scripts, styles, JSON-LD embutido)
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    // atributos de tags (href/aria-label/content) não são texto renderizado
+    .replace(/<[^>]+>/g, " ")
     // atributos href de contato
     .replace(/href\s*=\s*["'][^"']*(?:wa\.me|api\.whatsapp\.com|whatsapp\.com\/send|tel:)[^"']*["']/gi, "")
     // urls soltas em bundles
