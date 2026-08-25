@@ -1,7 +1,7 @@
 import { Helmet } from "@/lib/helmet-compat";
 import { useState } from "react";
 import { Link } from "@/lib/router-compat";
-import { Phone, MessageCircle, MapPin, Clock, Send, Calendar, Monitor, Zap, Droplets, PaintBucket, Wrench, Camera } from "lucide-react";
+import { CalendarCheck, MessageCircle, MapPin, Clock, Send, Calendar, Monitor, Zap, Droplets, PaintBucket, Wrench, Camera } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -256,7 +256,7 @@ const Contato = () => {
                         className="flex items-center gap-4 p-4 bg-primary/10 rounded-xl hover:bg-primary/20 transition-colors"
                       >
                         <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
-                          <Phone className="h-6 w-6 text-primary-foreground" />
+                          <CalendarCheck className="h-6 w-6 text-primary-foreground" />
                         </div>
                         <div>
                           <p className="font-semibold text-foreground">Atendimento</p>

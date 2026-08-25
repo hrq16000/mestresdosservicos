@@ -1,7 +1,7 @@
 import { useLocation, Link } from "@/lib/router-compat";
 import { useEffect } from "react";
 import { Helmet } from "@/lib/helmet-compat";
-import { Home, Wrench, MapPin, Phone, Search } from "lucide-react";
+import { Home, Wrench, MapPin, CalendarCheck, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import Header from "@/components/Header";
@@ -115,7 +115,7 @@ const NotFound = () => {
             <div className="bg-card rounded-xl p-6 shadow-lg border border-border md:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Phone className="w-6 h-6 text-primary" />
+                  <CalendarCheck className="w-6 h-6 text-primary" />
                 </div>
                 <h2 className="text-xl font-semibold text-foreground">Fale Conosco</h2>
               </div>
