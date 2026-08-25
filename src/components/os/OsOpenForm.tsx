@@ -1,0 +1,293 @@
+import { useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toast } from "sonner";
+import { CheckCircle2, Copy, Loader2, MessageCircle } from "lucide-react";
+import { submitServiceOrder } from "@/lib/serviceOrder";
+import MediaRequiredNotice from "@/components/MediaRequiredNotice";
+import OsRulesAccordion from "@/components/os/OsRulesAccordion";
+import {
+  LAB_MIN_VALUE,
+  MODALITY_LABEL,
+  OS_CATEGORIES,
+  VISIT_FEE,
+  buildOsWhatsAppMessage,
+  getCategory,
+  resolveModality,
+  type OsCategoryId,
+} from "@/lib/osFlow";
+import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
+
+const PHONE = "5541997452053";
+
+const URGENCIES = ["Hoje / emergência", "Nas próximas 24h", "Esta semana", "Sem pressa — só orçamento"];
+
+/**
+ * Formulário único e enxuto de abertura de Ordem de Serviço.
+ * Cobre todos os tipos de serviço, resolve a modalidade (visita x coleta)
+ * e sintetiza a mensagem final do WhatsApp com o aceite dos termos.
+ */
+const OsOpenForm = () => {
+  const [categoryId, setCategoryId] = useState<OsCategoryId>("informatica");
+  const [item, setItem] = useState("");
+  const [urgency, setUrgency] = useState(URGENCIES[1] as string);
+  const [name, setName] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
+  const [city, setCity] = useState("");
+  const [address, setAddress] = useState("");
+  const [description, setDescription] = useState("");
+  const [acceptRules, setAcceptRules] = useState(false);
+  const [acceptValues, setAcceptValues] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [result, setResult] = useState<{ protocol: string; message: string } | null>(null);
+
+  const category = getCategory(categoryId);
+  const modality = useMemo(() => resolveModality(categoryId, item), [categoryId, item]);
+
+  const valid =
+    item.trim().length > 0 &&
+    name.trim().length >= 3 &&
+    whatsapp.replace(/\D/g, "").length >= 10 &&
+    description.trim().length >= 15 &&
+    acceptRules &&
+    acceptValues;
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!valid || submitting) return;
+    setSubmitting(true);
+    try {
+      const { protocol } = await submitServiceOrder({
+        name,
+        whatsapp,
+        address: [address, city].filter(Boolean).join(" — "),
+        description: `[${category.label} · ${item} · ${MODALITY_LABEL[modality]} · ${urgency}] ${description}`,
+        mediaRefs: [],
+        acceptedTerms: true,
+        acceptedNoRefund: true,
+      });
+      const message = buildOsWhatsAppMessage({
+        protocol,
+        name,
+        categoryId,
+        item,
+        modality,
+        description,
+        city,
+        address,
+        urgency,
+        route: typeof window !== "undefined" ? window.location.pathname : undefined,
+        utm: typeof window !== "undefined" ? window.location.search.replace(/^\?/, "") : undefined,
+      });
+      setResult({ protocol, message });
+      trackLeadSubmit({ label: `os_${categoryId}`, location: "ordem_de_servico", value: modality });
+    } catch (err) {
+      console.error(err);
+      toast.error("Não conseguimos registrar a OS agora. Tente novamente em instantes.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  if (result) {
+    const waHref = `https://wa.me/${PHONE}?text=${encodeURIComponent(result.message)}`;
+    return (
+      <div className="space-y-5 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
+          <CheckCircle2 className="h-7 w-7 text-primary" aria-hidden="true" />
+        </div>
+        <div>
+          <h2 className="font-display text-2xl font-bold text-foreground">Ordem de Serviço registrada</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Guarde seu protocolo — ele acompanha todo o atendimento.</p>
+        </div>
+        <p className="mx-auto inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-2 font-mono text-lg font-bold text-primary">
+          {result.protocol}
+          <button
+            type="button"
+            aria-label="Copiar protocolo"
+            className="text-muted-foreground hover:text-primary"
+            onClick={() => {
+              void navigator.clipboard?.writeText(result.protocol);
+              toast.success("Protocolo copiado.");
+            }}
+          >
+            <Copy className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </p>
+        <MediaRequiredNotice />
+        <div data-no-quiz="true">
+          <Button asChild size="lg" className="w-full">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsApp({ label: "os_confirmada", location: "ordem_de_servico" })}
+            >
+              <MessageCircle className="mr-2 h-5 w-5" aria-hidden="true" />
+              Enviar OS e fotos pelo WhatsApp
+            </a>
+          </Button>
+        </div>
+        <details className="text-left">
+          <summary className="cursor-pointer text-xs text-muted-foreground">Ver a mensagem que será enviada</summary>
+          <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3 text-[11px] text-muted-foreground">
+            {result.message}
+          </pre>
+        </details>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6" aria-label="Abertura de Ordem de Serviço">
+      <fieldset className="space-y-3">
+        <legend className="font-display text-lg font-bold text-foreground">1. Qual serviço você precisa?</legend>
+        <div className="flex flex-wrap gap-2">
+          {OS_CATEGORIES.map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={categoryId === c.id}
+              onClick={() => {
+                setCategoryId(c.id);
+                setItem("");
+              }}
+              className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                categoryId === c.id
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-background text-foreground hover:border-primary/50"
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-muted-foreground">{category.hint}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <Label htmlFor="os-item">Item / especialidade</Label>
+            <Select value={item} onValueChange={setItem}>
+              <SelectTrigger id="os-item">
+                <SelectValue placeholder="Selecione" />
+              </SelectTrigger>
+              <SelectContent>
+                {category.items.map((i) => (
+                  <SelectItem key={i} value={i}>
+                    {i}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="os-urgency">Urgência</Label>
+            <Select value={urgency} onValueChange={setUrgency}>
+              <SelectTrigger id="os-urgency">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {URGENCIES.map((u) => (
+                  <SelectItem key={u} value={u}>
+                    {u}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+        {item && (
+          <p className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm text-foreground">
+            Modalidade definida: <strong>{MODALITY_LABEL[modality]}</strong>{" "}
+            {modality === "coleta"
+              ? `— valor mínimo pré-aprovado de ${LAB_MIN_VALUE}, com valor inicial de ${VISIT_FEE} abatido do total.`
+              : `— ${VISIT_FEE} pela visita, abatida do serviço se você fechar.`}
+          </p>
+        )}
+      </fieldset>
+
+      <fieldset className="space-y-3">
+        <legend className="font-display text-lg font-bold text-foreground">2. Seus dados</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <Label htmlFor="os-name">Nome completo</Label>
+            <Input id="os-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} autoComplete="name" />
+          </div>
+          <div>
+            <Label htmlFor="os-wpp">WhatsApp com DDD</Label>
+            <Input
+              id="os-wpp"
+              value={whatsapp}
+              onChange={(e) => setWhatsapp(e.target.value)}
+              inputMode="tel"
+              maxLength={20}
+              placeholder="(41) 99999-9999"
+              autoComplete="tel"
+            />
+          </div>
+          <div>
+            <Label htmlFor="os-city">Cidade / bairro</Label>
+            <Input id="os-city" value={city} onChange={(e) => setCity(e.target.value)} maxLength={120} placeholder="Curitiba — Batel" />
+          </div>
+          <div>
+            <Label htmlFor="os-address">Endereço (coleta ou visita)</Label>
+            <Input id="os-address" value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200} placeholder="Rua, número, complemento" />
+          </div>
+        </div>
+        <div>
+          <Label htmlFor="os-desc">Descreva o problema</Label>
+          <Textarea
+            id="os-desc"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={4}
+            maxLength={2000}
+            placeholder="Marca, modelo, o que acontece e desde quando."
+          />
+          <p className="mt-1 text-[11px] text-muted-foreground">Mínimo 15 caracteres.</p>
+        </div>
+        <MediaRequiredNotice />
+      </fieldset>
+
+      <fieldset className="space-y-3">
+        <legend className="font-display text-lg font-bold text-foreground">3. Regras e aceite</legend>
+        <OsRulesAccordion defaultOpen={modality === "coleta" ? "coleta" : "visita"} />
+        <div className="flex items-start gap-2 rounded-lg border border-border p-3">
+          <Checkbox id="os-accept-rules" checked={acceptRules} onCheckedChange={(v) => setAcceptRules(v === true)} />
+          <Label htmlFor="os-accept-rules" className="text-sm leading-snug">
+            Li e aceito as regras de {modality === "coleta" ? "coleta e laboratório" : "visita técnica"} descritas acima.
+          </Label>
+        </div>
+        <div className="flex items-start gap-2 rounded-lg border border-border p-3">
+          <Checkbox id="os-accept-values" checked={acceptValues} onCheckedChange={(v) => setAcceptValues(v === true)} />
+          <Label htmlFor="os-accept-values" className="text-sm leading-snug">
+            {modality === "coleta" ? (
+              <>
+                Estou ciente do valor mínimo pré-aprovado de <strong>{LAB_MIN_VALUE}</strong>, da taxa de cancelamento
+                após 24h úteis da coleta e de que <strong>peças não estão inclusas</strong>.
+              </>
+            ) : (
+              <>
+                Estou ciente de que a visita técnica presencial custa <strong>{VISIT_FEE}</strong> (até 30 min),{" "}
+                <strong>abatida 100%</strong> se eu fechar o serviço.
+              </>
+            )}
+          </Label>
+        </div>
+      </fieldset>
+
+      <Button type="submit" size="lg" className="w-full" disabled={!valid || submitting}>
+        {submitting ? <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" /> : null}
+        Gerar Ordem de Serviço
+      </Button>
+      <p className="text-center text-xs text-muted-foreground">
+        Orçamento por WhatsApp é gratuito. O protocolo é gerado na hora e pode ser consultado a qualquer momento.
+      </p>
+    </form>
+  );
+};
+
+export default OsOpenForm;
