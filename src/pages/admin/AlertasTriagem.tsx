@@ -170,6 +170,39 @@ const AlertasTriagem = () => {
     return acc;
   }, {});
 
+  /** Métricas derivadas da amostra carregada (sem PII). */
+  const metrics = (() => {
+    const total = rows.length || 1;
+    const sent = rows.filter((r) => r.status === "sent").length;
+    const errors = rows.filter((r) => r.status === "error").length;
+    const deliveries = rows
+      .filter((r) => r.status === "sent" && r.last_attempt_at)
+      .map((r) => new Date(r.last_attempt_at!).getTime() - new Date(r.created_at).getTime())
+      .filter((ms) => ms >= 0 && ms < 30 * 60_000);
+    const avgMs = deliveries.length
+      ? deliveries.reduce((a, b) => a + b, 0) / deliveries.length
+      : 0;
+    const days: { day: string; total: number; errors: number }[] = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const of = rows.filter((r) => r.created_at.slice(0, 10) === key);
+      days.push({
+        day: key.slice(8) + "/" + key.slice(5, 7),
+        total: of.length,
+        errors: of.filter((r) => r.status === "error").length,
+      });
+    }
+    return {
+      successRate: Math.round((sent / total) * 100),
+      avgDelivery: avgMs ? `${(avgMs / 1000).toFixed(1)}s` : "—",
+      errors,
+      last7d: days.reduce((a, b) => a + b.total, 0),
+      history: days,
+    };
+  })();
+
   return (
     <>
       <Helmet>
