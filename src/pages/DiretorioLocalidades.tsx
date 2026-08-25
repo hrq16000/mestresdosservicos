@@ -257,20 +257,23 @@ const DiretorioLocalidades = () => {
             )}
 
             {cidadesFiltradas.map((c) => (
-              <section key={c.slug} id={c.slug} className="mb-12 scroll-mt-24">
+              <section key={c.slug} id={c.slug} className="mb-12 scroll-mt-24 animate-fade-in">
                 <h2 className="font-display text-2xl font-semibold mb-1">
                   <Link to={`/${c.slug}`} className="hover:text-primary">
                     {c.name}
                   </Link>
                 </h2>
                 <p className="text-sm text-muted-foreground mb-4">
-                  {c.bairros.length} bairros mapeados · {SERVICOS_BAIRRO.length} serviços por bairro
+                  {c.bairros.length} bairros mapeados · {servicosVisiveis.length} serviços por bairro
                 </p>
                 <ul className="grid gap-6 md:grid-cols-2">
                   {c.bairros.map((b) => {
                     const curated = curatedFor(c.slug, b.bairroSlug);
                     return (
-                      <li key={`${c.slug}-${b.bairroSlug}`} className="rounded-lg border border-border/60 p-4">
+                      <li
+                        key={`${c.slug}-${b.bairroSlug}`}
+                        className="rounded-lg border border-border/60 p-4 transition-colors duration-200 hover:border-primary/50"
+                      >
                         <h3 className="font-semibold mb-2">
                           {curated ? (
                             <Link to={curated} className="hover:text-primary">
@@ -281,16 +284,23 @@ const DiretorioLocalidades = () => {
                           )}
                         </h3>
                         <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                          {SERVICOS_BAIRRO.map((s) => (
-                            <li key={s.key}>
-                              <Link
-                                to={`/local/${s.key}-${b.bairroSlug}-${c.slug}`}
-                                className="text-muted-foreground underline-offset-2 hover:text-primary hover:underline"
-                              >
-                                {s.label}
-                              </Link>
-                            </li>
-                          ))}
+                          {servicosVisiveis.map((s) => {
+                            const meta = metaFor(s.key);
+                            return (
+                              <li key={s.key}>
+                                <Link
+                                  to={`/local/${s.key}-${b.bairroSlug}-${c.slug}`}
+                                  title={`${s.label} — ${meta.priceLabel} · ${meta.window}`}
+                                  className="text-muted-foreground underline-offset-2 transition-colors hover:text-primary hover:underline"
+                                >
+                                  {s.label}
+                                  {servico !== "todos" && (
+                                    <span className="ml-1 text-xs text-muted-foreground/80">({meta.priceLabel})</span>
+                                  )}
+                                </Link>
+                              </li>
+                            );
+                          })}
                         </ul>
                       </li>
                     );
