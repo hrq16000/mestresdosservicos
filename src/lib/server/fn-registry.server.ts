@@ -10,6 +10,7 @@ export type PortedHandler = (req: Request) => Promise<Response>;
 
 export const portedFunctions: Record<string, () => Promise<{ default: PortedHandler }>> = {
   "notify-admin": () => import("./fns/notify-admin.server"),
+  "alert-selftest": () => import("./fns/alert-selftest.server"),
   "notify-b2b-lead": () => import("./fns/notify-b2b-lead.server"),
   "pmoc-send-confirmation": () => import("./fns/pmoc-send-confirmation.server"),
   "b2b-intake": () => import("./fns/b2b-intake.server"),

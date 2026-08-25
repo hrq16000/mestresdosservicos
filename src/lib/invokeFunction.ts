@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
  */
 const PORTED = new Set([
   "notify-admin",
+  "alert-selftest",
   "notify-b2b-lead",
   "pmoc-send-confirmation",
   "b2b-intake",
