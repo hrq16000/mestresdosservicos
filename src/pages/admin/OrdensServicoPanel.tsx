@@ -24,6 +24,7 @@ import {
   buildReviewRequestVariant, buildReviewReminderText,
 } from "@/lib/reviewLink";
 import { trackReviewRequest } from "@/lib/track";
+import { invokeFunction } from "@/lib/invokeFunction";
 
 type Status =
   | "recebida"
@@ -96,6 +97,8 @@ const OrdensServicoPanel = () => {
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [localityFilter, setLocalityFilter] = useState("");
+  const [serviceFilter, setServiceFilter] = useState("");
   const [selected, setSelected] = useState<ServiceOrder | null>(null);
   const [editStatus, setEditStatus] = useState<Status>("recebida");
   const [editNotes, setEditNotes] = useState("");
@@ -183,8 +186,8 @@ const OrdensServicoPanel = () => {
       const { error: logError } = await supabase.from("service_order_status_log").insert({
         service_order_id: selected.id,
         protocol: selected.protocol,
-        from_status: previous,
-        to_status: editStatus,
+        old_status: previous,
+        new_status: editStatus,
         changed_by: session?.user.id ?? null,
         changed_by_email: session?.user.email ?? null,
         note: editNotes.trim() || null,
