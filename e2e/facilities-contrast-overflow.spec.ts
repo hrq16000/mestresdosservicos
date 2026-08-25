@@ -70,13 +70,14 @@ async function overflowingElements(page: Page) {
 
 for (const vp of VIEWPORTS) {
   test.describe(`Facilities · contraste + overflow (${vp.name})`, () => {
-    test.use({ viewport: { width: vp.width, height: vp.height } });
+    // `reducedMotion` evita falso-positivo de contraste durante o fade-in das seções.
+    test.use({ viewport: { width: vp.width, height: vp.height }, reducedMotion: "reduce" });
 
     for (const route of ROUTES) {
       test(`${route}`, async ({ page }, testInfo) => {
         await page.addInitScript(() => localStorage.setItem("mds_consent", "granted"));
         await page.goto(route, { waitUntil: "domcontentloaded" });
-        await page.waitForTimeout(1200);
+        await page.waitForTimeout(3000);
 
         // ---- Overflow horizontal -------------------------------------
         const overflow = await overflowingElements(page);
