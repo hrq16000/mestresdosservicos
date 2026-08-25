@@ -43,7 +43,6 @@ interface GbpData {
   site: string;
   endereco: string;
   cep: string;
-  cnpj: string;
   areaAtendimento: string;
   servicos: string;
   descricao: string;
@@ -59,7 +58,6 @@ const DEFAULTS: GbpData = {
   site: "https://www.mestredosservicos.com.br",
   endereco: "",
   cep: "",
-  cnpj: "",
   areaAtendimento: "Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo",
   servicos:
     "Elétrica residencial\nHidráulica e vazamentos\nMarido de aluguel\nMontagem de móveis\nAssistência técnica de computadores\nRedes e Wi-Fi\nCFTV e interfones",
@@ -116,7 +114,6 @@ const GoogleBusinessPanel = () => {
         `SITE: ${data.site}`,
         `ENDEREÇO: ${data.endereco || "(service area business — sem endereço público)"}`,
         `CEP: ${data.cep}`,
-        `CNPJ: ${data.cnpj}`,
         `ÁREA DE ATENDIMENTO: ${data.areaAtendimento}`,
         ``,
         `SERVIÇOS:`,
@@ -180,8 +177,6 @@ const GoogleBusinessPanel = () => {
                   <Input id="cep" value={data.cep} onChange={set("cep")} />
                 </div>
                 <div>
-                  <Label htmlFor="cnpj">CNPJ</Label>
-                  <Input id="cnpj" value={data.cnpj} onChange={set("cnpj")} />
                 </div>
               </div>
               <div>

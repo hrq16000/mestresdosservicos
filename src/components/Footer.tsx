@@ -342,9 +342,6 @@ const Footer = () => {
           <p className="text-primary-foreground/60 text-sm">
             © {new Date().getFullYear()} Mestre dos Serviços. Todos os direitos reservados.
           </p>
-          <p className="text-primary-foreground/70 text-sm mt-1 font-semibold">
-            CNPJ: 41.723.708/0001-58
-          </p>
           <p className="text-primary-foreground/40 text-xs mt-2">
             www.mestredosservicos.com.br
           </p>
