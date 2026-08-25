@@ -1,0 +1,38 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "url": [
+        "http://localhost/informatica.html",
+        "http://localhost/conserto-geladeira.html",
+        "http://localhost/conserto-tv-tcl-roku.html",
+        "http://localhost/reparo-macbook-curitiba.html",
+        "http://localhost/eletricista-curitiba.html"
+      ],
+      "numberOfRuns": 1,
+      "settings": {
+        "preset": "perf",
+        "throttlingMethod": "simulate",
+        "formFactor": "mobile",
+        "screenEmulation": {
+          "mobile": true,
+          "width": 390,
+          "height": 844,
+          "deviceScaleFactor": 3,
+          "disabled": false
+        }
+      }
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 4000 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+        "total-blocking-time": ["warn", { "maxNumericValue": 600 }],
+        "categories:seo": ["error", { "minScore": 0.9 }]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

@@ -24,3 +24,18 @@ jobs:
         run: bun run build
       - name: Lighthouse (${{ matrix.formfactor }})
         run: bunx @lhci/cli autorun --config=lighthouserc.${{ matrix.formfactor }}.json
+
+  lighthouse-pdp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build
+        run: bun run build
+      - name: Lighthouse — PDPs (bloqueia deploy se LCP/CLS estourarem)
+        run: bun run check:lh-pdp

@@ -63,6 +63,15 @@ jobs:
           test -f dist/sitemap-index.xml
           echo "Prerender OK"
 
+      - name: Gate — telefone nunca visível no HTML/assets do build
+        run: bun run check:phone-in-build
+
+      - name: Gate — mocks offline não fazem chamadas externas
+        run: bun run check:offline-mocks
+
+      - name: Gate — imagens otimizadas (bloqueia deploy)
+        run: bun run check:photos
+
       - name: Validar SSG das rotas críticas
         run: bun run check:ssg
 
