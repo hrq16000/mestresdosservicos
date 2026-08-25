@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import Header from "@/components/Header";
@@ -8,11 +8,19 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, Search, CheckCircle2, Truck, FlaskConical, Send, XCircle, MessageCircle, Copy, Star, Phone } from "lucide-react";
+import { Loader2, Search, CheckCircle2, Truck, FlaskConical, XCircle, MessageCircle, Copy, Star } from "lucide-react";
 import { toast } from "sonner";
 import CtaQrCode from "@/components/CtaQrCode";
 
-type Status = "recebida" | "em_diagnostico" | "enviada_parceiro" | "concluida" | "cancelada";
+type Status =
+  | "recebida"
+  | "em_triagem"
+  | "em_diagnostico"
+  | "coleta_agendada"
+  | "em_laboratorio"
+  | "enviada_parceiro"
+  | "concluida"
+  | "cancelada";
 type Result = {
   protocol: string;
   status: Status;
@@ -24,12 +32,23 @@ type Result = {
 
 const STEPS: { key: Status; label: string; icon: React.ElementType }[] = [
   { key: "recebida", label: "Recebida", icon: CheckCircle2 },
-  { key: "em_diagnostico", label: "Em diagnóstico", icon: FlaskConical },
-  { key: "enviada_parceiro", label: "Enviada ao parceiro", icon: Send },
-  { key: "concluida", label: "Concluída", icon: Truck },
+  { key: "em_triagem", label: "Em triagem", icon: Search },
+  { key: "coleta_agendada", label: "Coleta agendada", icon: Truck },
+  { key: "em_laboratorio", label: "Em laboratório", icon: FlaskConical },
+  { key: "concluida", label: "Concluída", icon: CheckCircle2 },
 ];
 
-const rankOf = (s: Status) => STEPS.findIndex((x) => x.key === s);
+/** Status legados mapeados para a etapa equivalente da nova linha do tempo. */
+const LEGACY_RANK: Partial<Record<Status, number>> = {
+  em_diagnostico: 1,
+  enviada_parceiro: 3,
+};
+
+const rankOf = (s: Status) => {
+  const i = STEPS.findIndex((x) => x.key === s);
+  return i >= 0 ? i : LEGACY_RANK[s] ?? -1;
+};
+
 
 const PROTOCOL_RE = /^OS-\d{8}-[A-Z0-9]{4,8}$/;
 
@@ -92,7 +111,40 @@ const AcompanharOS = () => {
     }
   };
 
+  // Tempo real: enquanto uma OS estiver aberta na tela, escutamos mudanças
+  // de status da própria linha e atualizamos a timeline sem novo lookup.
+  useEffect(() => {
+    if (!result?.protocol) return;
+    const channel = supabase
+      .channel(`os-${result.protocol}`)
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "service_orders", filter: `protocol=eq.${result.protocol}` },
+        (payload) => {
+          const row = payload.new as Partial<Result> & { status?: Status };
+          if (!row?.status) return;
+          setResult((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  status: row.status as Status,
+                  status_label: STEPS.find((s) => s.key === row.status)?.label ?? prev.status_label,
+                  status_updated_at: row.status_updated_at ?? new Date().toISOString(),
+                  admin_notes: row.admin_notes ?? prev.admin_notes,
+                }
+              : prev,
+          );
+          toast.info("Status da sua OS foi atualizado.");
+        },
+      )
+      .subscribe();
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [result?.protocol]);
+
   const rank = result ? rankOf(result.status) : -1;
+
   const cancelled = result?.status === "cancelada";
   const waLink = result
     ? `https://wa.me/5541997452053?text=${encodeURIComponent(`Olá! Quero saber sobre a OS ${result.protocol}.`)}`
@@ -216,7 +268,7 @@ const AcompanharOS = () => {
                   </Button>
                   <Button asChild size="sm" variant="outline">
                     <a href="tel:+5541997452053">
-                      <Phone className="h-4 w-4 mr-2" /> WhatsApp
+                      <MessageCircle className="h-4 w-4 mr-2" /> WhatsApp
                     </a>
                   </Button>
                 </div>

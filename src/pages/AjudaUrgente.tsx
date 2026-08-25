@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
-import { AlertTriangle, Clock, MessageCircle, Phone } from "lucide-react";
+import { AlertTriangle, Clock, FileSignature, MessageCircle } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -9,11 +9,10 @@ import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import ServiceAreaMapCuritiba from "@/components/ServiceAreaMapCuritiba";
 import { Button } from "@/components/ui/button";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
-import { trackWhatsApp, trackPhone, trackClick } from "@/lib/track";
+import { trackWhatsApp, trackClick } from "@/lib/track";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/ajuda-urgente`;
-const PHONE = "+5541997452053";
 
 const PROBLEMAS = [
   { id: "sem-energia", label: "Sem energia / disjuntor caindo", servico: "Elétrica emergencial" },
@@ -221,23 +220,12 @@ const AjudaUrgente = () => {
                   )}
                 </Button>
                 <Button asChild size="lg" variant="outline" className="gap-2">
-                  <a
-                    href={`tel:${PHONE}`}
-                    aria-label="Ligar para WhatsApp"
-                    onClick={() =>
-                      trackPhone({
-                        surface: "ajuda_urgente",
-                        placement: "final",
-                        label: "urgente_ligacao",
-                        service: selecionado?.servico,
-                        city: local,
-                      })
-                    }
-                  >
-                    <Phone className="h-5 w-5" aria-hidden="true" />
-                    Ligar WhatsApp
+                  <a href="/ordem-de-servico">
+                    <FileSignature className="h-5 w-5" aria-hidden="true" />
+                    Abrir Ordem de Serviço
                   </a>
                 </Button>
+
               </div>
 
               <div className="mt-6 rounded-xl border border-border bg-card p-4 flex gap-3">

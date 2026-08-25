@@ -937,6 +937,50 @@ export type Database = {
         }
         Relationships: []
       }
+      service_order_status_log: {
+        Row: {
+          changed_by: string | null
+          changed_by_email: string | null
+          created_at: string
+          id: string
+          new_status: string
+          note: string | null
+          old_status: string | null
+          protocol: string
+          service_order_id: string
+        }
+        Insert: {
+          changed_by?: string | null
+          changed_by_email?: string | null
+          created_at?: string
+          id?: string
+          new_status: string
+          note?: string | null
+          old_status?: string | null
+          protocol: string
+          service_order_id: string
+        }
+        Update: {
+          changed_by?: string | null
+          changed_by_email?: string | null
+          created_at?: string
+          id?: string
+          new_status?: string
+          note?: string | null
+          old_status?: string | null
+          protocol?: string
+          service_order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "service_order_status_log_service_order_id_fkey"
+            columns: ["service_order_id"]
+            isOneToOne: false
+            referencedRelation: "service_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       service_orders: {
         Row: {
           accepted_at: string
@@ -1445,6 +1489,9 @@ export type Database = {
         | "enviada_parceiro"
         | "concluida"
         | "cancelada"
+        | "em_triagem"
+        | "coleta_agendada"
+        | "em_laboratorio"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1580,6 +1627,9 @@ export const Constants = {
         "enviada_parceiro",
         "concluida",
         "cancelada",
+        "em_triagem",
+        "coleta_agendada",
+        "em_laboratorio",
       ],
     },
   },

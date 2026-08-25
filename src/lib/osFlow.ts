@@ -196,7 +196,10 @@ export type OsMessageInput = {
   urgency?: string;
   route?: string;
   utm?: string;
+  /** Links públicos das fotos/vídeos anexados na abertura da OS. */
+  mediaUrls?: string[];
 };
+
 
 const clean = (v?: string) => (v ?? "").replace(/\s+/g, " ").trim();
 
@@ -235,11 +238,18 @@ export function buildOsWhatsAppMessage(input: OsMessageInput): string {
     );
   }
 
-  lines.push(
-    "📸 Vou enviar agora as fotos/vídeos obrigatórios do item nesta conversa.",
-    `🔐 Aceite registrado em ${new Date().toLocaleString("pt-BR")}.`,
-  );
+  const media = (input.mediaUrls ?? []).filter((u) => clean(u));
+  if (media.length) {
+    lines.push(
+      `📎 Mídias anexadas (${media.length}):`,
+      ...media.slice(0, 8).map((u, i) => `${i + 1}. ${u}`),
+    );
+  } else {
+    lines.push("📸 Vou enviar agora as fotos/vídeos obrigatórios do item nesta conversa.");
+  }
+  lines.push(`🔐 Aceite registrado em ${new Date().toLocaleString("pt-BR")}.`);
   if (clean(input.route)) lines.push(`🔗 Origem: ${clean(input.route)}${clean(input.utm) ? ` · ${clean(input.utm)}` : ""}`);
+
 
   return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }

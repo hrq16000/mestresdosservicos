@@ -24,17 +24,39 @@ import {
   buildReviewRequestVariant, buildReviewReminderText,
 } from "@/lib/reviewLink";
 import { trackReviewRequest } from "@/lib/track";
+import { invokeFunction } from "@/lib/invokeFunction";
 
-type Status = "recebida" | "em_diagnostico" | "enviada_parceiro" | "concluida" | "cancelada";
+type Status =
+  | "recebida"
+  | "em_triagem"
+  | "em_diagnostico"
+  | "coleta_agendada"
+  | "em_laboratorio"
+  | "enviada_parceiro"
+  | "concluida"
+  | "cancelada";
 
-const STATUSES: Status[] = ["recebida", "em_diagnostico", "enviada_parceiro", "concluida", "cancelada"];
+const STATUSES: Status[] = [
+  "recebida",
+  "em_triagem",
+  "em_diagnostico",
+  "coleta_agendada",
+  "em_laboratorio",
+  "enviada_parceiro",
+  "concluida",
+  "cancelada",
+];
 const STATUS_LABEL: Record<Status, string> = {
   recebida: "Recebida",
+  em_triagem: "Em triagem",
   em_diagnostico: "Em diagnóstico",
+  coleta_agendada: "Coleta agendada",
+  em_laboratorio: "Em laboratório",
   enviada_parceiro: "Enviada ao parceiro",
   concluida: "Concluída",
   cancelada: "Cancelada",
 };
+
 
 type Media = { url: string; path: string; name: string; type?: string; size?: number };
 
@@ -75,6 +97,8 @@ const OrdensServicoPanel = () => {
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [localityFilter, setLocalityFilter] = useState("");
+  const [serviceFilter, setServiceFilter] = useState("");
   const [selected, setSelected] = useState<ServiceOrder | null>(null);
   const [editStatus, setEditStatus] = useState<Status>("recebida");
   const [editNotes, setEditNotes] = useState("");
@@ -120,8 +144,12 @@ const OrdensServicoPanel = () => {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const loc = localityFilter.trim().toLowerCase();
+    const svc = serviceFilter.trim().toLowerCase();
     return rows.filter((r) => {
       if (statusFilter !== "all" && r.status !== statusFilter) return false;
+      if (loc && !(r.address || "").toLowerCase().includes(loc)) return false;
+      if (svc && !(r.description || "").toLowerCase().includes(svc)) return false;
       if (!q) return true;
       return (
         r.protocol.toLowerCase().includes(q) ||
@@ -131,7 +159,7 @@ const OrdensServicoPanel = () => {
         (r.route || "").toLowerCase().includes(q)
       );
     });
-  }, [rows, search, statusFilter]);
+  }, [rows, search, statusFilter, localityFilter, serviceFilter]);
 
   const openDetails = (r: ServiceOrder) => {
     setSelected(r);
@@ -142,19 +170,51 @@ const OrdensServicoPanel = () => {
   const save = async () => {
     if (!selected) return;
     setSaving(true);
+    const previous = selected.status;
     const { error } = await supabase
       .from("service_orders")
       .update({ status: editStatus, admin_notes: editNotes.trim() || null })
       .eq("id", selected.id);
-    setSaving(false);
     if (error) {
+      setSaving(false);
       toast.error(error.message);
       return;
     }
+
+    if (previous !== editStatus) {
+      // Auditoria: quem alterou, quando e a transição de status.
+      const { error: logError } = await supabase.from("service_order_status_log").insert({
+        service_order_id: selected.id,
+        protocol: selected.protocol,
+        old_status: previous,
+        new_status: editStatus,
+        changed_by: session?.user.id ?? null,
+        changed_by_email: session?.user.email ?? null,
+        note: editNotes.trim() || null,
+      });
+      if (logError) console.error("Falha ao registrar log de status:", logError.message);
+
+      // Notificação automática (anti-spam e rate limit ficam no servidor).
+      void invokeFunction("n", {
+        body: {
+          type: "service_order_status",
+          data: {
+            protocol: selected.protocol,
+            status: editStatus,
+            status_label: STATUS_LABEL[editStatus],
+            anterior: STATUS_LABEL[previous],
+            servico: (selected.description || "").slice(0, 120),
+          },
+        },
+      }).catch(() => undefined);
+    }
+
+    setSaving(false);
     toast.success("Ordem de serviço atualizada.");
     setSelected(null);
     load();
   };
+
 
   const exportCsv = () => {
     const header = [
@@ -229,7 +289,22 @@ const OrdensServicoPanel = () => {
                 {STATUSES.map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
               </SelectContent>
             </Select>
+            <Input
+              value={localityFilter}
+              onChange={(e) => setLocalityFilter(e.target.value)}
+              placeholder="Localidade (cidade/bairro)"
+              className="w-56"
+              aria-label="Filtrar por localidade"
+            />
+            <Input
+              value={serviceFilter}
+              onChange={(e) => setServiceFilter(e.target.value)}
+              placeholder="Tipo de serviço"
+              className="w-52"
+              aria-label="Filtrar por tipo de serviço"
+            />
           </div>
+
 
           <div className="rounded-md border bg-background overflow-x-auto">
             <Table>

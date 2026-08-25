@@ -21,10 +21,19 @@ import {
   type OsCategoryId,
 } from "@/lib/osFlow";
 import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
+import { uploadQuizMedia } from "@/lib/quizUpload";
+import { invokeFunction } from "@/lib/invokeFunction";
 
 const PHONE = "5541997452053";
 
 const URGENCIES = ["Hoje / emergência", "Nas próximas 24h", "Esta semana", "Sem pressa — só orçamento"];
+
+const MAX_FILES = 6;
+const MAX_IMAGE_MB = 10;
+const MAX_VIDEO_MB = 25;
+
+type OsMedia = { url: string; path?: string; name: string; type: string };
+
 
 /**
  * Formulário único e enxuto de abertura de Ordem de Serviço.
@@ -44,6 +53,9 @@ const OsOpenForm = () => {
   const [acceptValues, setAcceptValues] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{ protocol: string; message: string } | null>(null);
+  const [media, setMedia] = useState<OsMedia[]>([]);
+  const [uploading, setUploading] = useState(false);
+
 
   const category = getCategory(categoryId);
   const modality = useMemo(() => resolveModality(categoryId, item), [categoryId, item]);
@@ -56,6 +68,33 @@ const OsOpenForm = () => {
     acceptRules &&
     acceptValues;
 
+  const handleFiles = async (files: FileList | null) => {
+    if (!files?.length) return;
+    const picked = Array.from(files).slice(0, MAX_FILES - media.length);
+    setUploading(true);
+    for (const file of picked) {
+      const isVideo = file.type.startsWith("video/");
+      const isImage = file.type.startsWith("image/");
+      if (!isVideo && !isImage) {
+        toast.error(`${file.name}: envie apenas fotos ou vídeos curtos.`);
+        continue;
+      }
+      const limit = isVideo ? MAX_VIDEO_MB : MAX_IMAGE_MB;
+      if (file.size > limit * 1024 * 1024) {
+        toast.error(`${file.name}: limite de ${limit}MB por arquivo.`);
+        continue;
+      }
+      try {
+        const up = await uploadQuizMedia(file);
+        setMedia((prev) => [...prev, { url: up.url, path: up.path, name: file.name, type: file.type }]);
+      } catch (err) {
+        console.error(err);
+        toast.error(`Falha ao enviar ${file.name}.`);
+      }
+    }
+    setUploading(false);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!valid || submitting) return;
@@ -66,7 +105,7 @@ const OsOpenForm = () => {
         whatsapp,
         address: [address, city].filter(Boolean).join(" — "),
         description: `[${category.label} · ${item} · ${MODALITY_LABEL[modality]} · ${urgency}] ${description}`,
-        mediaRefs: [],
+        mediaRefs: media.map((m) => ({ url: m.url, path: m.path, name: m.name, type: m.type })),
         acceptedTerms: true,
         acceptedNoRefund: true,
       });
@@ -80,11 +119,27 @@ const OsOpenForm = () => {
         city,
         address,
         urgency,
+        mediaUrls: media.map((m) => m.url),
         route: typeof window !== "undefined" ? window.location.pathname : undefined,
         utm: typeof window !== "undefined" ? window.location.search.replace(/^\?/, "") : undefined,
       });
       setResult({ protocol, message });
       trackLeadSubmit({ label: `os_${categoryId}`, location: "ordem_de_servico", value: modality });
+      void invokeFunction("n", {
+        body: {
+          type: "service_order",
+          data: {
+            protocol,
+            servico: `${category.label} · ${item}`,
+            modalidade: MODALITY_LABEL[modality],
+            urgencia: urgency,
+            cidade: city,
+            bairro: "",
+            descricao: description.slice(0, 300),
+            midias: media.length,
+          },
+        },
+      }).catch(() => undefined);
     } catch (err) {
       console.error(err);
       toast.error("Não conseguimos registrar a OS agora. Tente novamente em instantes.");
@@ -92,6 +147,7 @@ const OsOpenForm = () => {
       setSubmitting(false);
     }
   };
+
 
   if (result) {
     const waHref = `https://wa.me/${PHONE}?text=${encodeURIComponent(result.message)}`;
@@ -250,6 +306,49 @@ const OsOpenForm = () => {
           <p className="mt-1 text-[11px] text-muted-foreground">Mínimo 15 caracteres.</p>
         </div>
         <MediaRequiredNotice />
+        <div className="rounded-lg border border-dashed border-border p-3">
+          <Label htmlFor="os-media" className="text-sm font-semibold">
+            Anexar fotos e vídeos curtos do equipamento
+          </Label>
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            Até {MAX_FILES} arquivos · fotos até {MAX_IMAGE_MB}MB · vídeos até {MAX_VIDEO_MB}MB. Os links entram
+            automaticamente na mensagem do WhatsApp.
+          </p>
+          <input
+            id="os-media"
+            type="file"
+            multiple
+            accept="image/*,video/*"
+            disabled={uploading || media.length >= MAX_FILES}
+            onChange={(e) => {
+              void handleFiles(e.target.files);
+              e.target.value = "";
+            }}
+            className="mt-2 block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-sm file:text-primary-foreground"
+          />
+          {uploading && (
+            <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Enviando arquivos…
+            </p>
+          )}
+          {media.length > 0 && (
+            <ul className="mt-2 space-y-1">
+              {media.map((m, i) => (
+                <li key={m.url} className="flex items-center justify-between gap-2 text-xs text-foreground">
+                  <span className="truncate">{m.name}</span>
+                  <button
+                    type="button"
+                    className="text-muted-foreground hover:text-destructive"
+                    onClick={() => setMedia((prev) => prev.filter((_, idx) => idx !== i))}
+                  >
+                    remover
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
       </fieldset>
 
       <fieldset className="space-y-3">

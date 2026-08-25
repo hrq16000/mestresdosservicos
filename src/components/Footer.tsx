@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@/lib/router-compat";
 import MidiaKitDownloadButton from "@/components/MidiaKitDownloadButton";
-import { Phone, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
+import { CalendarCheck, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
 import logo from "@/assets/logo.webp";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackCommunity } from "@/lib/track";
@@ -302,7 +302,7 @@ const Footer = () => {
             <h4 className="font-display font-bold text-lg mb-4">Contato</h4>
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-sm">
-                <Phone className="h-4 w-4 text-secondary" />
+                <CalendarCheck className="h-4 w-4 text-secondary" />
                 <button
                   type="button"
                   onClick={() => openWa()}

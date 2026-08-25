@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "@/lib/router-compat";
-import { Menu, X, Phone, MessageCircle, ChevronDown } from "lucide-react";
+import { Menu, X, MessageCircle, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo.webp";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
@@ -111,15 +111,12 @@ const Header = () => {
 
         <div className="hidden md:flex items-center gap-2 shrink-0">
           <LocationSelector />
-          <Button variant="outline" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
-            <Phone className="h-4 w-4" />
-            <span className="hidden xl:inline">Contato</span>
-          </Button>
           <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
             <MessageCircle className="h-4 w-4" />
-            WhatsApp
+            Agendar atendimento
           </Button>
         </div>
+
 
         <button
           className="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
@@ -306,21 +303,14 @@ const Header = () => {
             </div>
             <div className="flex gap-2 mt-3">
               <Button
-                variant="outline"
-                className="flex-1 gap-2"
-                onClick={() => { setIsMenuOpen(false); setWaOpen(true); }}
-              >
-                <Phone className="h-4 w-4" />
-                Contato
-              </Button>
-              <Button
                 variant="whatsapp"
                 className="flex-1 gap-2"
                 onClick={() => { setIsMenuOpen(false); setWaOpen(true); }}
               >
                 <MessageCircle className="h-4 w-4" />
-                WhatsApp
+                Agendar atendimento
               </Button>
+
             </div>
             <p className="mt-2 text-[10px] leading-tight text-muted-foreground text-center">
               Ao prosseguir você aceita os{" "}
