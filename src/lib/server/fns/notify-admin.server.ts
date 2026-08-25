@@ -62,6 +62,24 @@ function buildMessage(p: Payload): string {
       `🛠️ ${d.servico || "-"} — ${d.bairro || ""} ${d.cidade || ""}`.trim(),
     ].join("\n");
   }
+  if (p.type === "service_order") {
+    return [
+      "🧾 *Nova Ordem de Serviço*",
+      `🔖 Protocolo ${d.protocol || "-"}`,
+      `🛠️ ${d.servico || "-"} — ${d.modalidade || "-"}`,
+      `📍 ${d.cidade || ""} ${d.bairro || ""}`.trim(),
+      `⏱️ ${d.urgencia || "-"}`,
+      `📎 Mídias: ${d.midias ?? 0}`,
+      d.descricao ? `📝 ${String(d.descricao).slice(0, 180)}` : "",
+    ].filter(Boolean).join("\n");
+  }
+  if (p.type === "service_order_status") {
+    return [
+      `🔄 *OS ${d.protocol || "-"} → ${d.status_label || d.status || "-"}*`,
+      `🛠️ ${d.servico || "-"}`,
+      d.anterior ? `⬅️ Antes: ${d.anterior}` : "",
+    ].filter(Boolean).join("\n");
+  }
   return [
     "🤝 *Novo cadastro de parceiro*",
     `👤 ${d.nome || "-"}`,
@@ -69,6 +87,7 @@ function buildMessage(p: Payload): string {
     `🧰 ${d.especialidade || "-"} (${d.experiencia || "-"})`,
     `📍 ${d.cidade || ""}/${d.uf || ""}`,
   ].join("\n");
+
 }
 
 // Envio de WhatsApp centralizado (retry/backoff + logs estruturados).
