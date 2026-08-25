@@ -111,7 +111,40 @@ const AcompanharOS = () => {
     }
   };
 
+  // Tempo real: enquanto uma OS estiver aberta na tela, escutamos mudanças
+  // de status da própria linha e atualizamos a timeline sem novo lookup.
+  useEffect(() => {
+    if (!result?.protocol) return;
+    const channel = supabase
+      .channel(`os-${result.protocol}`)
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "service_orders", filter: `protocol=eq.${result.protocol}` },
+        (payload) => {
+          const row = payload.new as Partial<Result> & { status?: Status };
+          if (!row?.status) return;
+          setResult((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  status: row.status as Status,
+                  status_label: STEPS.find((s) => s.key === row.status)?.label ?? prev.status_label,
+                  status_updated_at: row.status_updated_at ?? new Date().toISOString(),
+                  admin_notes: row.admin_notes ?? prev.admin_notes,
+                }
+              : prev,
+          );
+          toast.info("Status da sua OS foi atualizado.");
+        },
+      )
+      .subscribe();
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, [result?.protocol]);
+
   const rank = result ? rankOf(result.status) : -1;
+
   const cancelled = result?.status === "cancelada";
   const waLink = result
     ? `https://wa.me/5541997452053?text=${encodeURIComponent(`Olá! Quero saber sobre a OS ${result.protocol}.`)}`
