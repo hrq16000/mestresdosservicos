@@ -25,7 +25,7 @@ const ALLOWLIST = new Set(["placeholder.svg", "public/placeholder.svg", "public/
 const AI_NAME =
   /(^|[-_/])(ai|ia|genai|generated|midjourney|dall-?e|stable-?diffusion|sdxl|firefly|imagen|leonardo|render|mockup|ilustracao|ilustração|illustration)([-_.]|$)/i;
 const PLACEHOLDER_NAME =
-  /(^|[-_/])(placeholder|lorem|ipsum|dummy|sample|example|temp|tmp|teste|test|foo|bar|untitled|sem-?nome|imagem\d*|image-?\d*|img-?\d*)([-_.]|$)/i;
+  /(^|[-_/])(placeholder|lorem|ipsum|dummy|sample|example|temp|tmp|teste|test|foo|bar|untitled|sem-?nome|imagem\d+|image-?\d+|img-?\d+)([-_.]|$)/i;
 const AI_BINARY =
   /(midjourney|dall-?e|openai|stable ?diffusion|stablediffusion|automatic1111|comfyui|adobe firefly|trainedAlgorithmicMedia|compositeWithTrainedAlgorithmicMedia)/i;
 
