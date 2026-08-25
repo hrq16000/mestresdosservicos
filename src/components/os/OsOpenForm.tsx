@@ -56,6 +56,33 @@ const OsOpenForm = () => {
     acceptRules &&
     acceptValues;
 
+  const handleFiles = async (files: FileList | null) => {
+    if (!files?.length) return;
+    const picked = Array.from(files).slice(0, MAX_FILES - media.length);
+    setUploading(true);
+    for (const file of picked) {
+      const isVideo = file.type.startsWith("video/");
+      const isImage = file.type.startsWith("image/");
+      if (!isVideo && !isImage) {
+        toast.error(`${file.name}: envie apenas fotos ou vídeos curtos.`);
+        continue;
+      }
+      const limit = isVideo ? MAX_VIDEO_MB : MAX_IMAGE_MB;
+      if (file.size > limit * 1024 * 1024) {
+        toast.error(`${file.name}: limite de ${limit}MB por arquivo.`);
+        continue;
+      }
+      try {
+        const up = await uploadQuizMedia(file);
+        setMedia((prev) => [...prev, { url: up.url, path: up.path, name: file.name, type: file.type }]);
+      } catch (err) {
+        console.error(err);
+        toast.error(`Falha ao enviar ${file.name}.`);
+      }
+    }
+    setUploading(false);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!valid || submitting) return;
@@ -66,7 +93,7 @@ const OsOpenForm = () => {
         whatsapp,
         address: [address, city].filter(Boolean).join(" — "),
         description: `[${category.label} · ${item} · ${MODALITY_LABEL[modality]} · ${urgency}] ${description}`,
-        mediaRefs: [],
+        mediaRefs: media.map((m) => ({ url: m.url, path: m.path, name: m.name, type: m.type })),
         acceptedTerms: true,
         acceptedNoRefund: true,
       });
@@ -80,11 +107,27 @@ const OsOpenForm = () => {
         city,
         address,
         urgency,
+        mediaUrls: media.map((m) => m.url),
         route: typeof window !== "undefined" ? window.location.pathname : undefined,
         utm: typeof window !== "undefined" ? window.location.search.replace(/^\?/, "") : undefined,
       });
       setResult({ protocol, message });
       trackLeadSubmit({ label: `os_${categoryId}`, location: "ordem_de_servico", value: modality });
+      void invokeFunction("n", {
+        body: {
+          type: "service_order",
+          data: {
+            protocol,
+            servico: `${category.label} · ${item}`,
+            modalidade: MODALITY_LABEL[modality],
+            urgencia: urgency,
+            cidade: city,
+            bairro: "",
+            descricao: description.slice(0, 300),
+            midias: media.length,
+          },
+        },
+      }).catch(() => undefined);
     } catch (err) {
       console.error(err);
       toast.error("Não conseguimos registrar a OS agora. Tente novamente em instantes.");
@@ -92,6 +135,7 @@ const OsOpenForm = () => {
       setSubmitting(false);
     }
   };
+
 
   if (result) {
     const waHref = `https://wa.me/${PHONE}?text=${encodeURIComponent(result.message)}`;
