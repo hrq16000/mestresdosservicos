@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
-import { Loader2, Search, CheckCircle2, Truck, FlaskConical, Send, XCircle, MessageCircle, Copy, Star } from "lucide-react";
+import { Loader2, Search, CheckCircle2, Truck, FlaskConical, XCircle, MessageCircle, Copy, Star } from "lucide-react";
 import { toast } from "sonner";
 import CtaQrCode from "@/components/CtaQrCode";
 
@@ -268,7 +268,7 @@ const AcompanharOS = () => {
                   </Button>
                   <Button asChild size="sm" variant="outline">
                     <a href="tel:+5541997452053">
-                      <Phone className="h-4 w-4 mr-2" /> WhatsApp
+                      <MessageCircle className="h-4 w-4 mr-2" /> WhatsApp
                     </a>
                   </Button>
                 </div>
