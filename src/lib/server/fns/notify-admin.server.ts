@@ -194,10 +194,10 @@ const handler = async (req: Request): Promise<Response> => {
       alertId ?? "-",
     );
     return new Response(
-
-      JSON.stringify({ success: true, whatsapp: wa, email }),
+      JSON.stringify({ success: true, whatsapp: wa, email, alertId }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
+
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("notify-admin error", msg);
