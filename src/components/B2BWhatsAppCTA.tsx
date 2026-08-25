@@ -16,6 +16,8 @@ interface Props {
   size?: React.ComponentProps<typeof Button>["size"];
   variant?: React.ComponentProps<typeof Button>["variant"];
   noticeClassName?: string;
+  /** Classes extras aplicadas ao botão (ex.: contraste sobre fundos escuros). */
+  buttonClassName?: string;
   /** Identificador de superfície para tracking. */
   surface?: string;
   /**
@@ -43,6 +45,7 @@ const B2BWhatsAppCTA = ({
   size = "lg",
   variant = "whatsapp",
   noticeClassName,
+  buttonClassName,
   surface = "b2b_cta",
   directWhatsApp = false,
 }: Props) => {
@@ -65,7 +68,7 @@ const B2BWhatsAppCTA = ({
         asChild
         variant={variant}
         size={size}
-        className="gap-2 cta-shine cta-glow"
+        className={cn("gap-2 cta-shine cta-glow", buttonClassName)}
         data-testid="b2b-whatsapp-cta"
       >
         {directWhatsApp ? (

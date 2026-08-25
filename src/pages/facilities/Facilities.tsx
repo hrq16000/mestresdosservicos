@@ -153,13 +153,15 @@ const Facilities = () => (
             noticeClassName="text-primary-foreground/70"
           />
         </div>
-        <div className="mt-4 flex justify-center">
+        <div className="mt-4 flex justify-center px-4">
           <B2BWhatsAppCTA
             segment="condominio"
             label="WhatsApp B2B (síndicos e imobiliárias)"
             variant="outline"
             size="default"
-            noticeClassName="text-primary-foreground/70"
+            className="w-full sm:w-auto"
+            buttonClassName="w-full sm:w-auto whitespace-normal text-center border-primary-foreground/70 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground"
+            noticeClassName="text-primary-foreground/80"
           />
         </div>
       </div>

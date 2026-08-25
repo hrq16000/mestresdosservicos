@@ -1465,8 +1465,9 @@ const WhatsAppQuizDialog = ({
               </>
             )}
 
-            {/* Descrição: sempre na home; em modo contextual só aparece com "Outro" */}
-            {(!isContextual || subService === "Outro") && (
+            {/* Descrição: sempre na home; em modo contextual aparece com "Outro"
+                ou quando o serviço não tem lista de subserviços (evita beco sem saída). */}
+            {(!isContextual || subService === "Outro" || !SUBSERVICES_BY_SERVICE[service]) && (
               <div>
                 <Label htmlFor="problem" className="text-xs">
                   {subService === "Outro"
