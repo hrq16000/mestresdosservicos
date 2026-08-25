@@ -77,6 +77,34 @@ const DiretorioLocalidades = () => {
   );
   const totalRotas = cidades.reduce((acc, c) => acc + c.bairros.length * SERVICOS_BAIRRO.length, 0);
 
+  /** Serviços exibidos por bairro, filtrados e ordenados conforme os controles. */
+  const servicosVisiveis = useMemo(() => {
+    const base = servico === "todos" ? SERVICOS_BAIRRO : SERVICOS_BAIRRO.filter((s) => s.key === servico);
+    const list = [...base];
+    if (sort === "preco") list.sort((a, b) => metaFor(a.key).price - metaFor(b.key).price);
+    else if (sort === "disponibilidade") list.sort((a, b) => metaFor(a.key).speed - metaFor(b.key).speed);
+    else list.sort((a, b) => a.label.localeCompare(b.label, "pt-BR"));
+    return list;
+  }, [servico, sort]);
+
+  /** Cidades/bairros filtrados pela busca textual (bairro ou cidade). */
+  const cidadesFiltradas = useMemo(() => {
+    const q = normalize(query);
+    if (!q) return cidades;
+    return cidades
+      .map((c) => ({
+        ...c,
+        bairros: normalize(c.name).includes(q)
+          ? c.bairros
+          : c.bairros.filter((b) => normalize(b.bairro).includes(q)),
+      }))
+      .filter((c) => c.bairros.length > 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query]);
+
+  const totalBairrosFiltrados = cidadesFiltradas.reduce((a, c) => a + c.bairros.length, 0);
+
+
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
