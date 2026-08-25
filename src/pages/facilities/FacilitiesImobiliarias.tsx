@@ -71,7 +71,7 @@ const FacilitiesImobiliarias = () => (
           <WhatsAppCTAButton defaultService="Facilities Imobiliária" placement="hero" variant="hero" size="lg" noticeClassName="text-primary-foreground/70" />
         </div>
         <div className="mt-4 flex justify-center">
-          <B2BWhatsAppCTA segment="imobiliaria" label="WhatsApp B2B (imobiliárias)" variant="outline" size="default" noticeClassName="text-primary-foreground/70" />
+          <B2BWhatsAppCTA segment="imobiliaria" label="WhatsApp B2B (imobiliárias)" variant="outline" size="default" buttonClassName="w-full sm:w-auto whitespace-normal text-center border-primary-foreground/70 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground" noticeClassName="text-primary-foreground/80" />
         </div>
       </div>
     </section>
