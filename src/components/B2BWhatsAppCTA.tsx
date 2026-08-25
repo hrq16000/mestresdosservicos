@@ -68,7 +68,7 @@ const B2BWhatsAppCTA = ({
         asChild
         variant={variant}
         size={size}
-        className="gap-2 cta-shine cta-glow"
+        className={cn("gap-2 cta-shine cta-glow", buttonClassName)}
         data-testid="b2b-whatsapp-cta"
       >
         {directWhatsApp ? (
