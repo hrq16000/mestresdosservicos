@@ -221,23 +221,12 @@ const AjudaUrgente = () => {
                   )}
                 </Button>
                 <Button asChild size="lg" variant="outline" className="gap-2">
-                  <a
-                    href={`tel:${PHONE}`}
-                    aria-label="Ligar para WhatsApp"
-                    onClick={() =>
-                      trackPhone({
-                        surface: "ajuda_urgente",
-                        placement: "final",
-                        label: "urgente_ligacao",
-                        service: selecionado?.servico,
-                        city: local,
-                      })
-                    }
-                  >
-                    <Phone className="h-5 w-5" aria-hidden="true" />
-                    Ligar WhatsApp
+                  <a href="/ordem-de-servico">
+                    <FileSignature className="h-5 w-5" aria-hidden="true" />
+                    Abrir Ordem de Serviço
                   </a>
                 </Button>
+
               </div>
 
               <div className="mt-6 rounded-xl border border-border bg-card p-4 flex gap-3">
