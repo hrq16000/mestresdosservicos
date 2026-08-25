@@ -141,8 +141,12 @@ const OrdensServicoPanel = () => {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
+    const loc = localityFilter.trim().toLowerCase();
+    const svc = serviceFilter.trim().toLowerCase();
     return rows.filter((r) => {
       if (statusFilter !== "all" && r.status !== statusFilter) return false;
+      if (loc && !(r.address || "").toLowerCase().includes(loc)) return false;
+      if (svc && !(r.description || "").toLowerCase().includes(svc)) return false;
       if (!q) return true;
       return (
         r.protocol.toLowerCase().includes(q) ||
@@ -152,7 +156,7 @@ const OrdensServicoPanel = () => {
         (r.route || "").toLowerCase().includes(q)
       );
     });
-  }, [rows, search, statusFilter]);
+  }, [rows, search, statusFilter, localityFilter, serviceFilter]);
 
   const openDetails = (r: ServiceOrder) => {
     setSelected(r);
@@ -163,19 +167,51 @@ const OrdensServicoPanel = () => {
   const save = async () => {
     if (!selected) return;
     setSaving(true);
+    const previous = selected.status;
     const { error } = await supabase
       .from("service_orders")
       .update({ status: editStatus, admin_notes: editNotes.trim() || null })
       .eq("id", selected.id);
-    setSaving(false);
     if (error) {
+      setSaving(false);
       toast.error(error.message);
       return;
     }
+
+    if (previous !== editStatus) {
+      // Auditoria: quem alterou, quando e a transição de status.
+      const { error: logError } = await supabase.from("service_order_status_log").insert({
+        service_order_id: selected.id,
+        protocol: selected.protocol,
+        from_status: previous,
+        to_status: editStatus,
+        changed_by: session?.user.id ?? null,
+        changed_by_email: session?.user.email ?? null,
+        note: editNotes.trim() || null,
+      });
+      if (logError) console.error("Falha ao registrar log de status:", logError.message);
+
+      // Notificação automática (anti-spam e rate limit ficam no servidor).
+      void invokeFunction("n", {
+        body: {
+          type: "service_order_status",
+          data: {
+            protocol: selected.protocol,
+            status: editStatus,
+            status_label: STATUS_LABEL[editStatus],
+            anterior: STATUS_LABEL[previous],
+            servico: (selected.description || "").slice(0, 120),
+          },
+        },
+      }).catch(() => undefined);
+    }
+
+    setSaving(false);
     toast.success("Ordem de serviço atualizada.");
     setSelected(null);
     load();
   };
+
 
   const exportCsv = () => {
     const header = [
