@@ -71,15 +71,17 @@ function buildEmailHtml(p: Payload): string {
 }
 
 async function sendCallMeBot(message: string) {
-  const phone = Deno.env.get("CALLMEBOT_PHONE");
-  const apikey = Deno.env.get("CALLMEBOT_API_KEY");
+  const phone = (Deno.env.get("CALLMEBOT_PHONE") ?? "").trim();
+  const apikey = (Deno.env.get("CALLMEBOT_API_KEY") ?? "").trim().replace(/\s+/g, "");
   if (!phone || !apikey) return { ok: false, status: 0, body: "callmebot secrets missing" };
   const cleanPhone = phone.replace(/\D/g, "");
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${cleanPhone}&text=${encodeURIComponent(message)}&apikey=${apikey}`;
+  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(cleanPhone)}&text=${encodeURIComponent(message)}&apikey=${encodeURIComponent(apikey)}`;
   const res = await fetch(url, { method: "GET" });
   const body = await res.text();
-  return { ok: res.ok, status: res.status, body: body.slice(0, 300) };
+  const ok = res.ok && !/ERROR|invalid format|APIKey/i.test(body);
+  return { ok, status: res.status, body: body.slice(0, 300) };
 }
+
 
 async function sendAdminEmail(p: Payload) {
   const to = Deno.env.get("ADMIN_NOTIFICATION_EMAIL");
