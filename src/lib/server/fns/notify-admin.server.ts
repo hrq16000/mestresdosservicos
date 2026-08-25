@@ -110,8 +110,8 @@ const handler = async (req: Request): Promise<Response> => {
     const message = buildMessage(payload);
     const shouldWhats = payload.type !== "frontend_error" || payload.alertWhatsApp;
     const wa = shouldWhats
-      ? await sendCallMeBot(message)
-      : { ok: true, status: 0, body: "skipped" };
+      ? await sendWhats(message)
+      : { ok: true, status: 0, body: "skipped", attempts: 0 };
     let email: { ok: boolean; info: string } | null = null;
     if (payload.type === "frontend_error" && payload.alertEmail) {
       const r = (payload.record ?? {}) as Record<string, unknown>;
