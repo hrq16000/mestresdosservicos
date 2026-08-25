@@ -20,6 +20,8 @@ jobs:
         run: bun run check:image-alt
       - name: Budget de imagens (peso por arquivo e total)
         run: bun run check:image-budget
+      - name: Zero imagens de IA / placeholders genéricos
+        run: bun run check:ai-media
       - name: Pipeline de fotos (largura máxima, EXIF e WebP atualizado)
         run: bun run check:photos
       - name: Contato exclusivo por triagem (sem e-mails/telefone expostos)
