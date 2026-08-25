@@ -2,7 +2,7 @@ import { Link } from "@/lib/router-compat";
 import { Sparkles, Wrench, ClipboardList, Building2, CheckCircle2 } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
-import B2BCnpjQuickForm from "@/components/facilities/B2BCnpjQuickForm";
+import B2BQuickForm from "@/components/facilities/B2BQuickForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities/zeladoria-predial-curitiba";
@@ -135,7 +135,7 @@ const ZeladoriaPredialCuritiba = () => (
             ))}
           </div>
         </div>
-        <B2BCnpjQuickForm segment="condominio" surface="zeladoria_predial_curitiba" />
+        <B2BQuickForm segment="condominio" surface="zeladoria_predial_curitiba" />
       </div>
     </section>
   </FacilitiesPageShell>

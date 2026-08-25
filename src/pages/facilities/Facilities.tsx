@@ -7,7 +7,7 @@ import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import GarantiaBadge from "@/components/GarantiaBadge";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
-import B2BCnpjQuickForm from "@/components/facilities/B2BCnpjQuickForm";
+import B2BQuickForm from "@/components/facilities/B2BQuickForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities";
@@ -57,8 +57,8 @@ const FAQS = [
     a: "1 ano para reparos pontuais, 3 anos para serviços técnicos, 5 anos para instalações elétricas e hidráulicas novas (NBR 5410 e 5626), 15 anos para impermeabilização (NBR 15575) e até 30 anos para sistemas estruturais executados via engenheiros parceiros com ART (CREA-PR).",
   },
   {
-    q: "Vocês emitem nota fiscal e atendem com CNPJ?",
-    a: "Sim. Emitimos NFS-e (CNPJ 41.723.708/0001-58) e atendemos administradoras de condomínio, imobiliárias e empresas em geral com faturamento mensal consolidado.",
+    q: "Vocês emitem nota fiscal para empresas?",
+    a: "Sim. Emitimos NFS-e e atendemos administradoras de condomínio, imobiliárias e empresas em geral com faturamento mensal consolidado.",
   },
 ];
 
@@ -123,7 +123,7 @@ const Facilities = () => (
   <FacilitiesPageShell
     path={PATH}
     title="Facilities, Manutenção Predial e Gestão de Serviços em Curitiba | Mestre dos Serviços"
-    description="Empresa de facilities em Curitiba e RMC: manutenção predial, PMOC, zeladoria, plantão 24h, laudos e gestão de serviços para condomínios, imobiliárias e empresas. Hard + Soft Services com SLA, CNPJ e garantia escrita."
+    description="Empresa de facilities em Curitiba e RMC: manutenção predial, PMOC, zeladoria, plantão 24h, laudos e gestão de serviços para condomínios, imobiliárias e empresas. Hard + Soft Services com SLA, nota fiscal e garantia escrita."
     keywords="facilities curitiba, manutenção predial curitiba, empresa de facilities, gestão predial, zeladoria curitiba, PMOC, condomínio, imobiliária"
     schemas={[SERVICE_SCHEMA, BREADCRUMB, FAQ_SCHEMA]}
   >
@@ -139,7 +139,7 @@ const Facilities = () => (
         <p className="text-primary-foreground/85 text-lg mb-6">
           One-stop shop de serviços técnicos para <strong>condomínios, imobiliárias e empresas</strong>:
           elétrica, hidráulica, ar-condicionado, CFTV, pintura, drywall, montagens, laudos e plantão.
-          Tudo em um único fornecedor — com SLA, CNPJ, NFS-e e garantia escrita por categoria.
+          Tudo em um único fornecedor — com SLA, NFS-e e garantia escrita por categoria.
         </p>
         <p className="text-secondary font-semibold mb-6">
           A partir de R$ 99,99 (até 30 min) · Visita técnica + serviço sob orçamento pré-aprovado
@@ -291,12 +291,12 @@ const Facilities = () => (
       </div>
     </section>
 
-    {/* Form B2B com CNPJ + links de pilares */}
-    <section className="py-12 bg-muted/30" id="orcamento-cnpj">
+    {/* Form B2B + links de pilares */}
+    <section className="py-12 bg-muted/30" id="orcamento-b2b">
       <div className="container max-w-5xl grid lg:grid-cols-2 gap-8 items-start">
         <div>
           <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
-            Solicite um orçamento B2B com CNPJ
+            Solicite um orçamento B2B
           </h2>
           <p className="text-foreground/80 mb-4">
             Preencha os dados da sua empresa, condomínio ou administradora e nós abrimos o WhatsApp
@@ -309,7 +309,7 @@ const Facilities = () => (
             <li>• <Link to="/facilities/abrir-chamado" className="underline text-primary">Funil estruturado B2B</Link> — chamado com SLA e protocolo</li>
           </ul>
         </div>
-        <B2BCnpjQuickForm segment="condominio" surface="facilities_hub" />
+        <B2BQuickForm segment="condominio" surface="facilities_hub" />
       </div>
     </section>
 

@@ -551,7 +551,7 @@ PRERENDER_ROUTES.push(
     path: "/facilities",
     title: "Facilities, Manutenção Predial e Gestão de Serviços em Curitiba | Mestre dos Serviços",
     description:
-      "Empresa de facilities em Curitiba e RMC: manutenção predial, PMOC, zeladoria, plantão 24h e laudos para condomínios, imobiliárias e empresas. Hard + Soft Services com SLA, CNPJ e garantia escrita.",
+      "Empresa de facilities em Curitiba e RMC: manutenção predial, PMOC, zeladoria, plantão 24h e laudos para condomínios, imobiliárias e empresas. Hard + Soft Services com SLA, nota fiscal e garantia escrita.",
     keywords:
       "facilities curitiba, manutenção predial curitiba, empresa de facilities, gestão predial, zeladoria, PMOC",
     ogType: "website",
@@ -560,7 +560,7 @@ PRERENDER_ROUTES.push(
         ...serviceSchema(
           "Facilities, Manutenção Predial e Gestão de Serviços",
           "/facilities",
-          "Facilities, manutenção predial e gestão de serviços em Curitiba e RMC para condomínios, imobiliárias e empresas. Hard + Soft Services, SLA, CNPJ, NFS-e e garantia escrita."
+          "Facilities, manutenção predial e gestão de serviços em Curitiba e RMC para condomínios, imobiliárias e empresas. Hard + Soft Services, SLA, NFS-e e garantia escrita."
         ),
         serviceType: "Facility Management",
         audience: {
@@ -1050,9 +1050,9 @@ PRERENDER_ROUTES.push({
   path: "/hub-prestadores",
   title: "Hub Nacional de Prestadores — serviços em todo o Brasil | Mestre dos Serviços",
   description:
-    "Hub de prestadores credenciados para todo tipo de serviço, em todas as cidades do Brasil. CPF/CNPJ, com ou sem NF, à vista ou faturado. Orçamento pré-aprovado por WhatsApp.",
+    "Hub de prestadores credenciados para todo tipo de serviço, em todas as cidades do Brasil. Pessoa física ou empresa, com ou sem NF, à vista ou faturado. Orçamento pré-aprovado por WhatsApp.",
   keywords:
-    "hub de prestadores, prestadores de serviços brasil, eletricista, encanador, mestre de obras, empreiteiro, manutenção predial, cnpj, nota fiscal",
+    "hub de prestadores, prestadores de serviços brasil, eletricista, encanador, mestre de obras, empreiteiro, manutenção predial, nota fiscal",
   schemas: [
     {
       "@context": "https://schema.org",
@@ -1083,7 +1083,7 @@ PRERENDER_ROUTES.push({
         lowPrice: "99.99",
         description: "A partir de R$ 99,99 por até 30 minutos. Atendimento via prestadores parceiros credenciados; valor varia conforme serviço, deslocamento, cidade, prestador e atividade.",
       },
-      disambiguatingDescription: "Atendimento via prestadores parceiros credenciados em todo o Brasil. CPF/CNPJ, com ou sem NF, à vista ou faturado.",
+      disambiguatingDescription: "Atendimento via prestadores parceiros credenciados em todo o Brasil. Pessoa física ou empresa, com ou sem NF, à vista ou faturado.",
     },
     {
       "@context": "https://schema.org",

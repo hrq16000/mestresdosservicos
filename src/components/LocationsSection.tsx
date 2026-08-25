@@ -422,7 +422,7 @@ const LocationsSection = () => {
             </div>
             <div className="rounded-xl bg-card border border-border/50 p-4">
               <FileText className="h-5 w-5 text-primary mb-2" />
-              <p className="text-sm font-semibold text-foreground">CPF, CNPJ, com ou sem NF</p>
+              <p className="text-sm font-semibold text-foreground">Pessoa física ou empresa, com ou sem NF</p>
               <p className="text-xs text-muted-foreground mt-1">
                 Atendimento residencial, comercial e corporativo. Nota fiscal sob demanda.
               </p>

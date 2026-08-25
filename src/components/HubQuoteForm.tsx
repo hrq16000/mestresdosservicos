@@ -54,7 +54,7 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
   const [neighborhood, setNeighborhood] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [docType, setDocType] = useState<"cpf" | "cnpj" | "na">("cpf");
+  const [docType, setDocType] = useState<"cpf" | "na">("cpf");
   const [doc, setDoc] = useState("");
   const [needNF, setNeedNF] = useState<"sim" | "nao" | "tanto-faz">("tanto-faz");
   const [payment, setPayment] = useState<string>("Combinar com o prestador");
@@ -74,7 +74,7 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
     if (docType !== "na" && doc) {
       lines.push(`*${docType.toUpperCase()}:* ${doc}`);
     } else if (docType === "na") {
-      lines.push(`*Cadastro:* sem CPF/CNPJ informado`);
+      lines.push(`*Cadastro:* sem CPF informado`);
     }
     lines.push(`*Nota fiscal:* ${needNF === "sim" ? "Sim, preciso de NF" : needNF === "nao" ? "Não preciso" : "Tanto faz"}`);
     lines.push(`*Pagamento preferido:* ${payment}`);
@@ -181,14 +181,11 @@ const HubQuoteForm = ({ defaultService = "", className = "" }: Props) => {
           <Label className="text-xs uppercase tracking-wide text-muted-foreground">Cadastro</Label>
           <RadioGroup
             value={docType}
-            onValueChange={(v) => setDocType(v as "cpf" | "cnpj" | "na")}
+            onValueChange={(v) => setDocType(v as "cpf" | "na")}
             className="flex flex-wrap gap-3 mt-2"
           >
             <label className="flex items-center gap-2 text-sm">
               <RadioGroupItem value="cpf" id="hub-cpf" /> CPF
-            </label>
-            <label className="flex items-center gap-2 text-sm">
-              <RadioGroupItem value="cnpj" id="hub-cnpj" /> CNPJ
             </label>
             <label className="flex items-center gap-2 text-sm">
               <RadioGroupItem value="na" id="hub-na" /> Não informar agora

@@ -18,7 +18,7 @@ const ITENS = [
 ];
 
 const FAQS = [
-  { q: "Vocês emitem nota para administradora?", a: "Sim. NFS-e em nome do condomínio (CNPJ próprio) com retenções aplicáveis e relatório mensal de chamados." },
+  { q: "Vocês emitem nota para administradora?", a: "Sim. NFS-e em nome do condomínio com retenções aplicáveis e relatório mensal de chamados." },
   { q: "Qual o SLA para emergência em condomínio?", a: "Em contratos com plantão 24h, atendimento de classe crítica (sem energia, alagamento, elevador parado vinculado a fornecimento elétrico) em até 2 horas em Curitiba e até 4 horas na RMC." },
   { q: "Vocês fazem PMOC?", a: "Sim. Elaboração e execução do PMOC conforme Lei 13.589/2018, com responsável técnico, planilhas mensais e laudo anual." },
   { q: "Atendem condomínios pequenos (até 20 unidades)?", a: "Sim. Trabalhamos com pacotes mensais escaláveis a partir de planos enxutos para condomínios menores." },

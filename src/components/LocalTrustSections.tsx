@@ -20,7 +20,7 @@ const STEPS = [
 const CERTIFICATIONS = [
   { icon: Award, title: "NR-10 / NR-35", subtitle: "Equipe habilitada para serviços em eletricidade e altura.", validity: "Validade 2 anos — reciclagem anual" },
   { icon: FileCheck2, title: "ART CREA-PR", subtitle: "Anotação de Responsabilidade Técnica em projetos elétricos e hidráulicos.", validity: "Por projeto" },
-  { icon: BadgeCheck, title: "MEI/CNPJ ativo", subtitle: "Nota fiscal eletrônica e contrato em todos os serviços acima de R$ 360.", validity: "Atualizado mensalmente" },
+  { icon: BadgeCheck, title: "Empresa formalizada", subtitle: "Nota fiscal eletrônica e contrato em todos os serviços acima de R$ 360.", validity: "Atualizado mensalmente" },
   { icon: Users, title: "Equipe própria", subtitle: "Técnicos identificados, com 5+ anos de experiência média na função.", validity: "Avaliação contínua" },
 ];
 

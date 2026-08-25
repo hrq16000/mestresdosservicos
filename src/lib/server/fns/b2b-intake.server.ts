@@ -11,7 +11,6 @@ const corsHeaders = {
 const BodySchema = z.object({
   nome: z.string().trim().min(2).max(160),
   organizacao: z.string().trim().min(2).max(200),
-  cnpj: z.string().trim().regex(/^\d{14}$/),
   email: z.string().trim().email().max(200),
   telefone: z.string().trim().min(10).max(20),
   mensagem: z.string().trim().max(800).optional().nullable(),
@@ -27,10 +26,10 @@ function generateProtocol(): string {
   return `MDS-${ymd}-${rnd}`;
 }
 
-function buildWaUrl(waNumber: string, p: { protocol: string; segmento: string; nome: string; organizacao: string; cnpj: string; cidade?: string | null; mensagem?: string | null }) {
+function buildWaUrl(waNumber: string, p: { protocol: string; segmento: string; nome: string; organizacao: string; cidade?: string | null; mensagem?: string | null }) {
   const lines = [
     `[B2B • ${p.segmento}] Protocolo ${p.protocol}`,
-    `${p.nome} — ${p.organizacao} (CNPJ ${p.cnpj})`,
+    `${p.nome} — ${p.organizacao}`,
     p.cidade ? `Cidade: ${p.cidade}` : null,
     p.mensagem ? `Escopo: ${p.mensagem}` : null,
     "Aceito os Termos e a LGPD e autorizo o contato.",
@@ -76,7 +75,7 @@ const handler = async (req: Request): Promise<Response> => {
           protocol,
           segmento: data.segmento,
           nome: data.nome,
-          organizacao: `${data.organizacao} (CNPJ ${data.cnpj})`,
+          organizacao: data.organizacao,
           email: data.email,
           telefone: data.telefone,
           mensagem: data.mensagem || null,
@@ -115,7 +114,6 @@ const handler = async (req: Request): Promise<Response> => {
       segmento: data.segmento,
       nome: data.nome,
       organizacao: data.organizacao,
-      cnpj: data.cnpj,
       cidade: data.cidade,
       mensagem: data.mensagem,
     });
@@ -130,7 +128,7 @@ const handler = async (req: Request): Promise<Response> => {
             nome: data.nome,
             email: data.email,
             telefone: data.telefone,
-            organizacao: `${data.organizacao} (CNPJ ${data.cnpj})`,
+            organizacao: data.organizacao,
             cidade: data.cidade ?? null,
             mensagem: data.mensagem ?? null,
             origem: data.origem,

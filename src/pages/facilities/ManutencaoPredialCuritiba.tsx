@@ -2,7 +2,7 @@ import { Link } from "@/lib/router-compat";
 import { Wrench, Zap, Droplets, Wind, Camera, PaintBucket, Layers, ShieldCheck, CheckCircle2 } from "lucide-react";
 import FacilitiesPageShell from "@/components/facilities/FacilitiesPageShell";
 import B2BWhatsAppCTA from "@/components/B2BWhatsAppCTA";
-import B2BCnpjQuickForm from "@/components/facilities/B2BCnpjQuickForm";
+import B2BQuickForm from "@/components/facilities/B2BQuickForm";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const PATH = "/facilities/manutencao-predial-curitiba";
@@ -21,7 +21,7 @@ const FAQS = [
   { q: "Diferença entre manutenção corretiva, preventiva e preditiva?", a: "Corretiva é reparo após falha; preventiva é cronograma de checagens para evitar falha; preditiva usa medições (termografia, vibração, análise de óleo) para prever falha antes que aconteça. Trabalhamos os três modelos." },
   { q: "Manutenção preventiva é obrigatória para garantia estendida?", a: "Sim. Garantias de 5, 10, 15 e 30 anos só são válidas com contrato de manutenção preventiva ativo, conforme termo entregue ao cliente." },
   { q: "Quanto custa manutenção predial mensal?", a: "Depende do tamanho do ativo e do escopo. Visitas pontuais a partir de R$ 99,99 (até 30 min); contratos mensais sob proposta, com pacote de horas + plantão + relatório mensal." },
-  { q: "Vocês emitem NFS-e?", a: "Sim. CNPJ 41.723.708/0001-58, NFS-e mensal consolidada para administradoras, imobiliárias e empresas." },
+  { q: "Vocês emitem NFS-e?", a: "Sim. NFS-e mensal consolidada para administradoras, imobiliárias e empresas." },
 ];
 
 const BREADCRUMB = {
@@ -138,7 +138,7 @@ const ManutencaoPredialCuritiba = () => (
             <span>Garantias de 1 a 30 anos — veja a <Link to="/garantias" className="underline text-primary">tabela completa</Link>.</span>
           </div>
         </div>
-        <B2BCnpjQuickForm segment="condominio" surface="manutencao_predial_curitiba" />
+        <B2BQuickForm segment="condominio" surface="manutencao_predial_curitiba" />
       </div>
     </section>
   </FacilitiesPageShell>

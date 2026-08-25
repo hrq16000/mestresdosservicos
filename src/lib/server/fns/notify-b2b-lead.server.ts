@@ -1,4 +1,5 @@
 import { externalFetch } from "../externalFetch.server";
+import { sendCallMeBot as sharedSendCallMeBot } from "../callmebot.server";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -76,20 +77,8 @@ function buildEmailHtml(p: Payload): string {
   </div>`;
 }
 
-async function sendCallMeBot(message: string) {
-  // Secrets colados no painel podem vir com espaços/quebras de linha — o
-  // CallMeBot rejeita com "apikey can not be empty or it has an invalid format".
-  const phone = (process.env['CALLMEBOT_PHONE'] ?? "").trim();
-  const apikey = (process.env['CALLMEBOT_API_KEY'] ?? "").trim().replace(/\s+/g, "");
-  if (!phone || !apikey) return { ok: false, status: 0, body: "callmebot secrets missing" };
-  const cleanPhone = phone.replace(/\D/g, "");
-  const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(cleanPhone)}&text=${encodeURIComponent(message)}&apikey=${encodeURIComponent(apikey)}`;
-  const res = await externalFetch("callmebot", url, { method: "GET" });
-  const body = await res.text();
-  // O CallMeBot devolve 2xx mesmo em erro; detectamos pelo corpo.
-  const ok = res.ok && !/ERROR|invalid format|APIKey/i.test(body);
-  return { ok, status: res.status, body: body.slice(0, 300) };
-}
+// Envio de WhatsApp centralizado (retry/backoff + logs estruturados).
+const sendCallMeBot = (message: string) => sharedSendCallMeBot(message, "notify-b2b-lead");
 
 
 async function sendAdminEmail(p: Payload) {
