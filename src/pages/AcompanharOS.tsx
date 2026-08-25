@@ -12,7 +12,15 @@ import { Loader2, Search, CheckCircle2, Truck, FlaskConical, Send, XCircle, Mess
 import { toast } from "sonner";
 import CtaQrCode from "@/components/CtaQrCode";
 
-type Status = "recebida" | "em_diagnostico" | "enviada_parceiro" | "concluida" | "cancelada";
+type Status =
+  | "recebida"
+  | "em_triagem"
+  | "em_diagnostico"
+  | "coleta_agendada"
+  | "em_laboratorio"
+  | "enviada_parceiro"
+  | "concluida"
+  | "cancelada";
 type Result = {
   protocol: string;
   status: Status;
@@ -24,12 +32,23 @@ type Result = {
 
 const STEPS: { key: Status; label: string; icon: React.ElementType }[] = [
   { key: "recebida", label: "Recebida", icon: CheckCircle2 },
-  { key: "em_diagnostico", label: "Em diagnóstico", icon: FlaskConical },
-  { key: "enviada_parceiro", label: "Enviada ao parceiro", icon: Send },
-  { key: "concluida", label: "Concluída", icon: Truck },
+  { key: "em_triagem", label: "Em triagem", icon: Search },
+  { key: "coleta_agendada", label: "Coleta agendada", icon: Truck },
+  { key: "em_laboratorio", label: "Em laboratório", icon: FlaskConical },
+  { key: "concluida", label: "Concluída", icon: CheckCircle2 },
 ];
 
-const rankOf = (s: Status) => STEPS.findIndex((x) => x.key === s);
+/** Status legados mapeados para a etapa equivalente da nova linha do tempo. */
+const LEGACY_RANK: Partial<Record<Status, number>> = {
+  em_diagnostico: 1,
+  enviada_parceiro: 3,
+};
+
+const rankOf = (s: Status) => {
+  const i = STEPS.findIndex((x) => x.key === s);
+  return i >= 0 ? i : LEGACY_RANK[s] ?? -1;
+};
+
 
 const PROTOCOL_RE = /^OS-\d{8}-[A-Z0-9]{4,8}$/;
 
