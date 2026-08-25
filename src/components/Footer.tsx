@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@/lib/router-compat";
 import MidiaKitDownloadButton from "@/components/MidiaKitDownloadButton";
-import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
+import { Phone, MapPin, MessageCircle, Clock, Shield, Award, Instagram, Facebook } from "lucide-react";
 import logo from "@/assets/logo.webp";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackCommunity } from "@/lib/track";
@@ -322,8 +322,8 @@ const Footer = () => {
                 </button>
               </li>
               <li className="flex items-center gap-3 text-sm">
-                <Mail className="h-4 w-4 text-secondary" />
-                <span>contato@mestredosservicos.com.br</span>
+                <MessageCircle className="h-4 w-4 text-secondary" />
+                <span>Atendimento 100% pela triagem guiada</span>
               </li>
               <li className="flex items-start gap-3 text-sm">
                 <MapPin className="h-4 w-4 text-secondary mt-0.5" />

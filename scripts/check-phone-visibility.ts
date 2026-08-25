@@ -18,7 +18,11 @@ const ALLOW_LINE =
 const ALLOW_CONST = /(?:const|let|var|export const)\s+[A-Za-z_$][\w$]*\s*(?::[^=]+)?=\s*["'`/]/;
 
 const FILES = [
-  ...globSync("src/**/*.{ts,tsx}", { exclude: (p) => /\.test\./.test(p) }),
+  // Código server-only (server fns) não renderiza texto na UI — o número ali
+  // é apenas destino de wa.me, então fica fora do gate de visibilidade.
+  ...globSync("src/**/*.{ts,tsx}", {
+    exclude: (p) => /\.test\./.test(p) || /src[\\/]lib[\\/]server[\\/]/.test(p),
+  }),
   "index.html",
   ...globSync("public/*.txt"),
 ];

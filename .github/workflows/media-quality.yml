@@ -22,3 +22,5 @@ jobs:
         run: bun run check:image-budget
       - name: Pipeline de fotos (largura máxima, EXIF e WebP atualizado)
         run: bun run check:photos
+      - name: Contato exclusivo por triagem (sem e-mails/telefone expostos)
+        run: bun run check:no-email && bun run check:phone-visibility
