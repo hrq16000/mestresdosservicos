@@ -306,6 +306,49 @@ const OsOpenForm = () => {
           <p className="mt-1 text-[11px] text-muted-foreground">Mínimo 15 caracteres.</p>
         </div>
         <MediaRequiredNotice />
+        <div className="rounded-lg border border-dashed border-border p-3">
+          <Label htmlFor="os-media" className="text-sm font-semibold">
+            Anexar fotos e vídeos curtos do equipamento
+          </Label>
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            Até {MAX_FILES} arquivos · fotos até {MAX_IMAGE_MB}MB · vídeos até {MAX_VIDEO_MB}MB. Os links entram
+            automaticamente na mensagem do WhatsApp.
+          </p>
+          <input
+            id="os-media"
+            type="file"
+            multiple
+            accept="image/*,video/*"
+            disabled={uploading || media.length >= MAX_FILES}
+            onChange={(e) => {
+              void handleFiles(e.target.files);
+              e.target.value = "";
+            }}
+            className="mt-2 block w-full text-sm text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-sm file:text-primary-foreground"
+          />
+          {uploading && (
+            <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Enviando arquivos…
+            </p>
+          )}
+          {media.length > 0 && (
+            <ul className="mt-2 space-y-1">
+              {media.map((m, i) => (
+                <li key={m.url} className="flex items-center justify-between gap-2 text-xs text-foreground">
+                  <span className="truncate">{m.name}</span>
+                  <button
+                    type="button"
+                    className="text-muted-foreground hover:text-destructive"
+                    onClick={() => setMedia((prev) => prev.filter((_, idx) => idx !== i))}
+                  >
+                    remover
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
       </fieldset>
 
       <fieldset className="space-y-3">
