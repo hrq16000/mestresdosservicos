@@ -117,7 +117,7 @@ const B2BWhatsAppCTA = ({
       </Button>
       <p
         className={cn(
-          "text-[11px] leading-tight opacity-80 text-center max-w-xs",
+          "text-[11px] leading-tight text-center max-w-xs",
           noticeClassName,
         )}
       >
