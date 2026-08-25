@@ -21,10 +21,19 @@ import {
   type OsCategoryId,
 } from "@/lib/osFlow";
 import { trackLeadSubmit, trackWhatsApp } from "@/lib/track";
+import { uploadQuizMedia } from "@/lib/quizUpload";
+import { invokeFunction } from "@/lib/invokeFunction";
 
 const PHONE = "5541997452053";
 
 const URGENCIES = ["Hoje / emergência", "Nas próximas 24h", "Esta semana", "Sem pressa — só orçamento"];
+
+const MAX_FILES = 6;
+const MAX_IMAGE_MB = 10;
+const MAX_VIDEO_MB = 25;
+
+type OsMedia = { url: string; path?: string; name: string; type: string };
+
 
 /**
  * Formulário único e enxuto de abertura de Ordem de Serviço.
