@@ -249,6 +249,43 @@ const AlertasTriagem = () => {
               </div>
             </div>
 
+            <section
+              aria-label="Métricas de entrega dos alertas"
+              className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+            >
+              {[
+                { label: "Taxa de sucesso", value: `${metrics.successRate}%` },
+                { label: "Tempo médio de entrega", value: metrics.avgDelivery },
+                { label: "Falhas (amostra)", value: String(metrics.errors) },
+                { label: "Últimos 7 dias", value: String(metrics.last7d) },
+              ].map((m) => (
+                <div
+                  key={m.label}
+                  className="animate-fade-in rounded-lg border bg-card p-3 transition-shadow hover:shadow-md"
+                >
+                  <p className="text-xs text-muted-foreground">{m.label}</p>
+                  <p className="mt-0.5 text-lg font-bold tabular-nums">{m.value}</p>
+                </div>
+              ))}
+              <div className="col-span-2 rounded-lg border bg-card p-3 sm:col-span-4">
+                <p className="mb-2 text-xs text-muted-foreground">Histórico por dia (7 dias)</p>
+                <ul className="flex items-end gap-1.5" aria-label="Alertas por dia">
+                  {metrics.history.map((d) => (
+                    <li key={d.day} className="flex-1 text-center">
+                      <div
+                        className="mx-auto w-full rounded-t bg-primary/70 transition-[height] duration-500"
+                        style={{ height: `${8 + d.total * 10}px` }}
+                        title={`${d.day}: ${d.total} alerta(s), ${d.errors} erro(s)`}
+                      />
+                      <span className="mt-1 block text-[10px] text-muted-foreground">{d.day}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+
+
             <div aria-live="polite" className="space-y-2">
               {loading &&
                 Array.from({ length: 4 }).map((_, i) => (
