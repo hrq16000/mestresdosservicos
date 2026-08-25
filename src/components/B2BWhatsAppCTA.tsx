@@ -16,6 +16,8 @@ interface Props {
   size?: React.ComponentProps<typeof Button>["size"];
   variant?: React.ComponentProps<typeof Button>["variant"];
   noticeClassName?: string;
+  /** Classes extras aplicadas ao botão (ex.: contraste sobre fundos escuros). */
+  buttonClassName?: string;
   /** Identificador de superfície para tracking. */
   surface?: string;
   /**
