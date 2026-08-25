@@ -176,8 +176,6 @@ const GoogleBusinessPanel = () => {
                   <Label htmlFor="cep">CEP</Label>
                   <Input id="cep" value={data.cep} onChange={set("cep")} />
                 </div>
-                <div>
-                </div>
               </div>
               <div>
                 <Label htmlFor="area">Área de atendimento</Label>
