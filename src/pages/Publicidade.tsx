@@ -170,20 +170,20 @@ const Publicidade = () => (
             </Button>
             <Button asChild variant="outline" size="lg">
               <a
-                href="mailto:contato@mestredosservicos.com.br?subject=Proposta%20de%20m%C3%ADdia"
+                href="#agendamento"
                 data-cta-surface="publicidade_hero"
                 data-cta-placement="hero"
                 onClick={() =>
                   trackClick({
-                    event: "email_click",
+                    event: "quiz_open",
                     category: "conversion",
                     surface: "publicidade_hero",
-                    label: "email_comercial",
+                    label: "triagem_comercial",
                     placement: "hero",
                   })
                 }
               >
-                Enviar e-mail comercial
+                Abrir triagem comercial
               </a>
             </Button>
             <Button asChild variant="outline" size="lg">
