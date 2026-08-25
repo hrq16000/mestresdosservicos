@@ -97,7 +97,7 @@ const FacilitiesAltoPadrao = () => (
           <GarantiaBadge anos={15} cobertura="Impermeabilização (NBR 15575)" />
           <GarantiaBadge anos={30} cobertura="Estrutural via engenheiro parceiro" />
         </div>
-        <p className="text-center text-sm text-foreground/65 mt-4">
+        <p className="text-center text-sm text-foreground/80 mt-4">
           <Link to="/garantias" className="underline text-primary">Veja tabela completa de garantias</Link>.
         </p>
       </div>

@@ -63,12 +63,12 @@ const B2BWhatsAppCTA = ({
   const waHref = buildB2BWhatsAppLink({ segment, city, organization, extra });
 
   return (
-    <div className={cn("flex flex-col items-center gap-1.5", className)}>
+    <div className={cn("flex w-full max-w-full flex-col items-center gap-1.5", className)}>
       <Button
         asChild
         variant={variant}
         size={size}
-        className={cn("gap-2 cta-shine cta-glow", buttonClassName)}
+        className={cn("gap-2 cta-shine cta-glow max-w-full h-auto min-h-11 whitespace-normal text-center leading-snug py-3", buttonClassName)}
         data-testid="b2b-whatsapp-cta"
       >
         {directWhatsApp ? (
@@ -117,7 +117,7 @@ const B2BWhatsAppCTA = ({
       </Button>
       <p
         className={cn(
-          "text-[11px] leading-tight opacity-80 text-center max-w-xs",
+          "text-[11px] leading-tight text-center max-w-xs",
           noticeClassName,
         )}
       >

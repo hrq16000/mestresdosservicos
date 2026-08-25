@@ -325,7 +325,7 @@ const LeadsB2BPanel = () => {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <div>
               <h1 className="font-display text-2xl md:text-3xl font-bold">Leads B2B</h1>
-              <p className="text-sm text-foreground/65">
+              <p className="text-sm text-foreground/80">
                 {total} chamado(s) · funil ServiceNow · /admin/leads-b2b
               </p>
             </div>
@@ -368,7 +368,7 @@ const LeadsB2BPanel = () => {
             <div className="lg:col-span-2 rounded-xl border border-border bg-card p-4">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="font-display text-sm font-bold">Eventos B2B por dia ({period}d)</h2>
-                <span className="text-[11px] text-foreground/55">fonte: b2b_events (interno)</span>
+                <span className="text-[11px] text-foreground/75">fonte: b2b_events (interno)</span>
               </div>
               <div className="h-64">
                 <ResponsiveContainer width="100%" height="100%">
@@ -390,11 +390,11 @@ const LeadsB2BPanel = () => {
             <div className="rounded-xl border border-border bg-card p-4">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="font-display text-sm font-bold">Origem (surface) — top 8</h2>
-                <span className="text-[11px] text-foreground/55">{period}d</span>
+                <span className="text-[11px] text-foreground/75">{period}d</span>
               </div>
               <div className="h-64">
                 {surfaceBreakdown.length === 0 ? (
-                  <p className="text-xs text-foreground/55 text-center mt-20">Sem dados no período.</p>
+                  <p className="text-xs text-foreground/75 text-center mt-20">Sem dados no período.</p>
                 ) : (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={surfaceBreakdown} layout="vertical" margin={{ top: 5, right: 8, left: 20, bottom: 0 }}>
@@ -407,7 +407,7 @@ const LeadsB2BPanel = () => {
                   </ResponsiveContainer>
                 )}
               </div>
-              <p className="text-[10px] text-foreground/55 mt-2">
+              <p className="text-[10px] text-foreground/75 mt-2">
                 Para cross-check GA4, configure o Measurement ID e Service Account no painel de Integrações
                 (próxima fase).
               </p>
@@ -443,7 +443,7 @@ const LeadsB2BPanel = () => {
           {/* Tabela */}
           <div className="rounded-xl border border-border bg-card overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-muted/40 text-xs text-foreground/65">
+              <thead className="bg-muted/40 text-xs text-foreground/80">
                 <tr>
                   <th className="text-left px-3 py-2">Protocolo</th>
                   <th className="text-left px-3 py-2">Segmento</th>
@@ -505,7 +505,7 @@ const LeadsB2BPanel = () => {
               </div>
               <div className="space-y-2 text-sm mb-4">
                 <div><b>{selected.nome}</b> · {selected.cargo ?? "—"}</div>
-                <div className="text-xs text-foreground/65">{selected.organizacao ?? "—"}</div>
+                <div className="text-xs text-foreground/80">{selected.organizacao ?? "—"}</div>
                 <div>📞 {selected.telefone} · ✉️ {selected.email}</div>
                 <div>📍 {selected.cidade ?? "—"} · Unidades: {selected.unidades ?? "—"}</div>
                 <div className="text-xs">Urgência: <b>{selected.urgencia ?? "—"}</b> ({selected.sla_label ?? "—"})</div>
@@ -519,7 +519,7 @@ const LeadsB2BPanel = () => {
 
               {/* Mudar status */}
               <div className="mb-4">
-                <label className="text-xs text-foreground/65">Status</label>
+                <label className="text-xs text-foreground/80">Status</label>
                 <Select value={selected.status} onValueChange={(v) => updateStatus(selected.id, v)}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
@@ -530,7 +530,7 @@ const LeadsB2BPanel = () => {
 
               {/* Notas */}
               <div className="mb-4">
-                <label className="text-xs text-foreground/65">Notas internas</label>
+                <label className="text-xs text-foreground/80">Notas internas</label>
                 <Textarea
                   defaultValue={selected.internal_notes ?? ""}
                   rows={3}

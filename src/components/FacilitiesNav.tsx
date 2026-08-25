@@ -133,7 +133,7 @@ const FacilitiesNav = ({
                       {label}
                     </span>
                   </span>
-                  <span className="text-xs text-foreground/65 leading-snug">{desc}</span>
+                  <span className="text-xs text-foreground/80 leading-snug">{desc}</span>
                 </Link>
               </li>
             ))}

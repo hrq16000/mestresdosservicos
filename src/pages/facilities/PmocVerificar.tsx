@@ -110,7 +110,7 @@ const PmocVerificar = () => {
           {state === "loading" && (
             <div className="text-center py-10">
               <Loader2 className="h-8 w-8 animate-spin mx-auto text-primary" />
-              <p className="text-sm text-foreground/65 mt-3">Validando seu token…</p>
+              <p className="text-sm text-foreground/80 mt-3">Validando seu token…</p>
             </div>
           )}
 

@@ -105,11 +105,11 @@ const Header = () => {
           <span className="sr-only">Mestre dos Serviços</span>
         </Link>
 
-        <div className="flex-1 max-w-xl hidden md:block">
+        <div className="flex-1 min-w-0 max-w-xl hidden lg:block">
           <GlobalSearch />
         </div>
 
-        <div className="hidden md:flex items-center gap-2">
+        <div className="hidden md:flex items-center gap-2 shrink-0">
           <LocationSelector />
           <Button variant="outline" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
             <Phone className="h-4 w-4" />
@@ -147,7 +147,7 @@ const Header = () => {
                 {MacroIcon && (
                   <MacroIcon
                     className={`h-4 w-4 transition-colors ${
-                      isCur ? "text-secondary" : "text-foreground/55 group-hover:text-secondary"
+                      isCur ? "text-secondary" : "text-foreground/75 group-hover:text-secondary"
                     }`}
                     aria-hidden="true"
                   />
@@ -287,7 +287,7 @@ const Header = () => {
                           <span className="flex-1">
                             {it.label}
                             {it.description && (
-                              <span className="block text-xs text-foreground/55 font-normal mt-0.5">
+                              <span className="block text-xs text-foreground/75 font-normal mt-0.5">
                                 {it.description}
                               </span>
                             )}

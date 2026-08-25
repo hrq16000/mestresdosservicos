@@ -240,9 +240,9 @@ const Contato = () => {
                       <a
                         href="https://wa.me/5541997452053?text=Olá! Gostaria de agendar um serviço."
                         rel="noopener noreferrer"
-                        className="flex items-center gap-4 p-4 bg-[#25D366]/10 rounded-xl hover:bg-[#25D366]/20 transition-colors"
+                        className="flex items-center gap-4 p-4 bg-[#0d7a56]/10 rounded-xl hover:bg-[#0d7a56]/20 transition-colors"
                       >
-                        <div className="w-12 h-12 bg-[#25D366] rounded-full flex items-center justify-center">
+                        <div className="w-12 h-12 bg-[#0d7a56] rounded-full flex items-center justify-center">
                           <MessageCircle className="h-6 w-6 text-primary-foreground" />
                         </div>
                         <div>

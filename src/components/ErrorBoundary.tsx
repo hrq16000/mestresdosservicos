@@ -115,7 +115,7 @@ export class ErrorBoundary extends Component<Props, State> {
               data-testid="error-support-whatsapp"
               style={{
                 padding: "10px 18px",
-                background: "#25D366",
+                background: "#0d7a56",
                 color: "#0b2e13",
                 border: 0,
                 borderRadius: 8,

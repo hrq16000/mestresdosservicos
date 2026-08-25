@@ -174,7 +174,7 @@ const CasosB2B = () => {
           <section className="py-12 bg-background">
             <div className="container max-w-6xl">
               {items.length === 0 ? (
-                <p className="text-center text-foreground/65">
+                <p className="text-center text-foreground/80">
                   Nenhum case com esses filtros — ajuste o segmento, bairro ou serviço acima.
                 </p>
               ) : (
@@ -198,7 +198,7 @@ const CasosB2B = () => {
                         key={c.slug}
                         className="rounded-xl border border-border/60 bg-card p-5 flex flex-col hover:shadow-md transition"
                       >
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-foreground/65 mb-2">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-foreground/80 mb-2">
                           <span className="inline-flex items-center gap-1">
                             <MapPin className="h-3.5 w-3.5" /> {c.bairro}, {c.cidade}
                           </span>
@@ -218,7 +218,7 @@ const CasosB2B = () => {
                           </Link>
                         </h2>
                         <p className="text-sm text-foreground/70 mb-3 line-clamp-3">{c.resumo}</p>
-                        <div className="text-xs text-foreground/65 mb-3">
+                        <div className="text-xs text-foreground/80 mb-3">
                           <strong className="text-foreground/80">Serviços:</strong>{" "}
                           {c.servicosRelacionados.map((s, i) => (
                             <span key={s.to}>

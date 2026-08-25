@@ -1481,8 +1481,11 @@ const WhatsAppQuizDialog = ({
                   onChange={(e) => setProblem(e.target.value)}
                   placeholder={getProblemPlaceholder(service, subService)}
                   rows={2}
+                  aria-invalid={attempted[1] && !valid.problem ? true : undefined}
+                  data-highlight={highlightField === "problem" ? "true" : undefined}
                   className={fieldClass("problem")}
                 />
+
                 {attempted[1] && !valid.problem && (
                   <p className="text-[11px] text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
                 )}
@@ -2384,7 +2387,7 @@ const WhatsAppQuizDialog = ({
           {step === 4 && (
             <Button
               onClick={handleSubmit}
-              className="gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white"
+              className="gap-2 bg-[#0d7a56] hover:bg-[#075E54] text-white"
             >
               <MessageCircle className="h-4 w-4" /> Enviar pelo WhatsApp
             </Button>

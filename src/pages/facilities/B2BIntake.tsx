@@ -413,7 +413,7 @@ const B2BIntake = () => {
                   <MessageCircle className="h-5 w-5" /> Continuar no WhatsApp B2B
                 </a>
               </Button>
-              <div className="mt-6 text-sm text-foreground/65">
+              <div className="mt-6 text-sm text-foreground/80">
                 Ou explore outras opções:&nbsp;
                 <Link to="/facilities" className="underline text-primary">Facilities</Link> ·{" "}
                 <Link to="/facilities/cases" className="underline text-primary">Cases</Link> ·{" "}
@@ -452,7 +452,7 @@ const B2BIntake = () => {
               {/* Escopo */}
               <div>
                 <Label className="text-base font-semibold">2. Categorias do escopo *</Label>
-                <p className="text-xs text-foreground/65 mb-2">Selecione tudo que se aplica.</p>
+                <p className="text-xs text-foreground/80 mb-2">Selecione tudo que se aplica.</p>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                   {ESCOPOS.map((e) => {
                     const active = escopos.includes(e);
@@ -503,7 +503,7 @@ const B2BIntake = () => {
                 <Label className="text-base font-semibold">
                   4. Já tem contrato de manutenção preventiva ativo?
                 </Label>
-                <p className="text-xs text-foreground/65 mb-2">
+                <p className="text-xs text-foreground/80 mb-2">
                   Garantias estendidas de 15 e 30 anos exigem contrato preventivo. Sem ele,
                   recomendamos garantias de 1, 3 ou 5 anos.
                 </p>

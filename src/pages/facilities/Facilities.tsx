@@ -198,7 +198,7 @@ const Facilities = () => (
     <section className="py-12 bg-muted/30">
       <div className="container max-w-5xl">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-2">Segmentos que atendemos</h2>
-        <p className="text-center text-foreground/65 mb-8">Soluções desenhadas para cada perfil de cliente B2B.</p>
+        <p className="text-center text-foreground/80 mb-8">Soluções desenhadas para cada perfil de cliente B2B.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {SEGMENTOS.map(({ Icon, label, to, desc }) => (
             <Link
@@ -224,7 +224,7 @@ const Facilities = () => (
         <div className="grid lg:grid-cols-2 gap-6">
           <div className="rounded-xl border border-border/60 bg-card p-6">
             <h3 className="font-display text-xl font-bold mb-1">Hard Services</h3>
-            <p className="text-sm text-foreground/65 mb-4">Manutenção técnica que envolve sistemas físicos do imóvel.</p>
+            <p className="text-sm text-foreground/80 mb-4">Manutenção técnica que envolve sistemas físicos do imóvel.</p>
             <ul className="space-y-2">
               {HARD.map(({ Icon, label, to }) => (
                 <li key={to}>
@@ -238,7 +238,7 @@ const Facilities = () => (
           </div>
           <div className="rounded-xl border border-border/60 bg-card p-6">
             <h3 className="font-display text-xl font-bold mb-1">Soft Services</h3>
-            <p className="text-sm text-foreground/65 mb-4">Serviços de apoio e operação do ativo.</p>
+            <p className="text-sm text-foreground/80 mb-4">Serviços de apoio e operação do ativo.</p>
             <ul className="space-y-2">
               {SOFT.map(({ Icon, label, to }) => (
                 <li key={to}>
@@ -260,7 +260,7 @@ const Facilities = () => (
         <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-3">
           Garantias publicadas por categoria
         </h2>
-        <p className="text-center text-foreground/65 mb-8">
+        <p className="text-center text-foreground/80 mb-8">
           Transparência total. Veja a <Link to="/garantias" className="underline text-primary">tabela completa</Link>.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -270,7 +270,7 @@ const Facilities = () => (
           <GarantiaBadge anos={15} cobertura="Impermeabilização" />
           <GarantiaBadge anos={30} cobertura="Estrutural via engenheiro" />
         </div>
-        <p className="text-center text-xs text-foreground/65 mt-4 max-w-3xl mx-auto">
+        <p className="text-center text-xs text-foreground/80 mt-4 max-w-3xl mx-auto">
           <strong>Importante:</strong> garantias estendidas (5, 15 e 30 anos) são válidas
           somente com <Link to="/facilities/checklist-pmoc" className="underline text-primary">contrato de manutenção preventiva</Link> ativo,
           conforme termo entregue ao cliente. <Link to="/facilities/garantia-15-anos" className="underline text-primary">15 anos</Link> · <Link to="/facilities/garantia-30-anos" className="underline text-primary">30 anos</Link>.

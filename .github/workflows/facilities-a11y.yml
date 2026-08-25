@@ -71,6 +71,8 @@ jobs:
           START_TS=$(date +%s)
           set +e
           bunx playwright test e2e/facilities-prefetch.spec.ts e2e/facilities-a11y.spec.ts \
+            e2e/facilities-contrast-overflow.spec.ts e2e/triagem-wizard-highlight.spec.ts \
+            e2e/triagem-web-vitals.spec.ts \
             --reporter=html,list,json --shard=${{ matrix.shard }}
           PW_EXIT=$?
           set -e
@@ -126,6 +128,8 @@ jobs:
           name: facilities-a11y-reports__node${{ matrix.node }}-${{ matrix.browser }}-shard${{ strategy.job-index }}__${{ env.ARTIFACT_TAG }}
           path: |
             reports/a11y-facilities.json
+            reports/facilities-contrast-overflow.json
+            reports/triagem-web-vitals.json
             reports/a11y-coverage.md
             reports/vitest.json
             reports/README.md

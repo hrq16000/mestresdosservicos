@@ -110,10 +110,10 @@ const FacilitiesCondominios = () => (
           <GarantiaBadge anos={5} cobertura="Instalações novas (NBR 5410/5626)" />
           <GarantiaBadge anos={15} cobertura="Impermeabilização de laje (NBR 15575)" />
         </div>
-        <p className="text-center text-sm text-foreground/65 mt-4">
+        <p className="text-center text-sm text-foreground/80 mt-4">
           <Link to="/garantias" className="underline text-primary">Veja todas as garantias por categoria.</Link>
         </p>
-        <p className="text-center text-xs text-foreground/65 mt-2 max-w-2xl mx-auto">
+        <p className="text-center text-xs text-foreground/80 mt-2 max-w-2xl mx-auto">
           <strong>Atenção:</strong> as garantias estendidas (5/15 anos) dependem de
           <Link to="/facilities/checklist-pmoc" className="underline text-primary"> contrato de manutenção preventiva</Link> ativo.
         </p>

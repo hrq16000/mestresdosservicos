@@ -75,6 +75,107 @@ O flag também é inferido automaticamente quando `SUPABASE_URL` aponta para
 | `bun run functions:serve` | Serve as edge functions localmente                   |
 | `bun run test`          | Testes unitários (vitest)                              |
 
+
+## Passo a passo detalhado (Docker Compose, 100% offline)
+
+O Supabase CLI já orquestra um `docker compose` internamente (Postgres, GoTrue,
+PostgREST, Realtime, Storage, Studio, Inbucket, Kong). Você não precisa escrever
+um `docker-compose.yml`: `supabase start` sobe e nomeia tudo com o prefixo
+`supabase_*_<project-id>` definido em `supabase/config.toml`.
+
+### 1. Pré-carregar as imagens (única etapa que exige internet)
+
+Faça isso **uma vez**, enquanto ainda houver rede. Depois o ambiente roda offline:
+
+```bash
+supabase start          # baixa todas as imagens necessárias
+supabase stop           # libera as portas, imagens ficam no cache local
+docker image ls | grep supabase
+```
+
+Congele também as dependências do app:
+
+```bash
+bun install             # popula node_modules e o cache do Bun
+bunx playwright install chromium   # opcional, para rodar E2E offline
+```
+
+### 2. Subir o stack sem rede
+
+```bash
+bun run db:start                 # supabase start (usa só imagens em cache)
+bun run db:reset                 # migrations + supabase/seed.sql
+supabase status                  # confere URLs/portas e o estado de cada container
+```
+
+Se quiser garantir que nada saia da máquina, suba o Docker com a rede externa
+desligada — o CLI só usa a bridge local:
+
+```bash
+docker network inspect supabase_network_$(grep -m1 '^project_id' supabase/config.toml | cut -d'"' -f2)
+```
+
+### 3. Edge Functions offline
+
+```bash
+bun run functions:serve          # supabase functions serve (Deno local)
+```
+
+Notas importantes:
+
+- Na primeira execução o Deno baixa as dependências das functions. Rode uma vez
+  com rede e depois use o cache: `supabase functions serve --no-verify-jwt`.
+- Segredos ficam em `supabase/.env` (não versionado). Exemplo mínimo:
+
+  ```bash
+  CALLMEBOT_API_KEY=local-fake
+  CALLMEBOT_PHONE=+550000000000
+  ADMIN_NOTIFICATION_EMAIL=admin@local.test
+  LOCAL_OFFLINE=true
+  ```
+
+  Passe com `supabase functions serve --env-file supabase/.env`.
+- Como `LOCAL_OFFLINE=true`, toda chamada externa é interceptada por
+  `src/lib/server/externalFetch.server.ts` e devolve sucesso simulado; nenhuma
+  requisição sai da máquina.
+
+### 4. Subir o app apontando para o stack local
+
+```bash
+bun run dev:local        # http://localhost:8080
+```
+
+O `.env.local` tem prioridade sobre o `.env`; confira que ele aponta para
+`http://127.0.0.1:54321` e que `VITE_LOCAL_OFFLINE=true`.
+
+### 5. Verificação rápida (checklist offline)
+
+```bash
+supabase status                                   # todos os serviços "RUNNING"
+curl -s http://127.0.0.1:54321/rest/v1/ -I | head -1   # 200/401 = PostgREST no ar
+curl -s http://localhost:8080/ -o /dev/null -w '%{http_code}\n'
+bun run test                                      # unitários
+bunx playwright test e2e/triagem-wizard-highlight.spec.ts   # E2E do wizard
+```
+
+### 6. Problemas comuns
+
+| Sintoma | Causa provável | Correção |
+| --- | --- | --- |
+| `failed to pull image` | imagem não estava em cache antes de ficar offline | rode `supabase start` uma vez com rede |
+| Porta `54321/54322` ocupada | stack anterior não encerrado | `supabase stop --no-backup` e suba de novo |
+| Telas vazias no app | seed não aplicado | `bun run db:reset` |
+| `Invalid API key` no app | `.env.local` apontando para a nuvem | reveja `VITE_SUPABASE_URL`/chave anon local (`supabase status`) |
+| Function não enxerga segredo | faltou `--env-file` | `supabase functions serve --env-file supabase/.env` |
+| E-mail de auth não chega | é esperado: tudo cai no Inbucket | abra http://127.0.0.1:54324 |
+
+### 7. Derrubar tudo
+
+```bash
+bun run db:stop          # supabase stop
+docker ps -a | grep supabase   # deve ficar vazio
+```
+
 ## Dicas
 
 - Alterou o schema pelo Studio? Rode `bun run db:diff -- -f minha_mudanca`

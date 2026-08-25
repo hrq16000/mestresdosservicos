@@ -342,7 +342,7 @@ const Buscar = () => {
                       >
                         <Icon className="h-4 w-4 text-secondary shrink-0" />
                         <span className="flex-1 truncate">{e.label}</span>
-                        <span className="text-xs text-foreground/55 shrink-0">{e.hint}</span>
+                        <span className="text-xs text-foreground/75 shrink-0">{e.hint}</span>
                       </Link>
                     </li>
                   );
@@ -350,7 +350,7 @@ const Buscar = () => {
               </ul>
             )}
             {filtered.length > 200 && (
-              <p className="text-center text-xs text-foreground/55 mt-3">
+              <p className="text-center text-xs text-foreground/75 mt-3">
                 Mostrando os 200 primeiros resultados — refine sua busca.
               </p>
             )}

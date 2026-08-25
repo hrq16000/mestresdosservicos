@@ -156,7 +156,7 @@ const B2BQuickForm = ({
         </div>
         <div>
           <h3 className="font-display font-bold text-foreground">Orçamento B2B</h3>
-          <p className="text-xs text-foreground/65">Resposta humana em minutos via WhatsApp</p>
+          <p className="text-xs text-foreground/80">Resposta humana em minutos via WhatsApp</p>
         </div>
       </div>
 
@@ -197,7 +197,7 @@ const B2BQuickForm = ({
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <MessageCircle className="h-4 w-4" />}
         {loading ? "Enviando…" : "Solicitar orçamento via WhatsApp"}
       </button>
-      <p className="mt-2 text-[11px] text-foreground/55 text-center">
+      <p className="mt-2 text-[11px] text-foreground/75 text-center">
         Geramos um protocolo único e abrimos o WhatsApp B2B com o contexto preenchido.
       </p>
     </form>
