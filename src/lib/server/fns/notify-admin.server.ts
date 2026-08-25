@@ -181,8 +181,20 @@ const handler = async (req: Request): Promise<Response> => {
       }</pre>`;
       email = await sendAlertEmail(subject, html);
     }
-    console.log("notify-admin", payload.type, "wa.status=", wa.status, wa.body, "email=", email?.info ?? "-");
+    const alertId = shouldWhats ? await logAlert(alertMeta(payload), wa) : null;
+    console.log(
+      "notify-admin",
+      payload.type,
+      "wa.status=",
+      wa.status,
+      wa.ok ? "ok" : `falha:${wa.reason ?? "?"} (${wa.attempts} tentativa(s)) ${wa.body}`,
+      "email=",
+      email?.info ?? "-",
+      "alert=",
+      alertId ?? "-",
+    );
     return new Response(
+
       JSON.stringify({ success: true, whatsapp: wa, email }),
       { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
