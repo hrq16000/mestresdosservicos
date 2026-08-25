@@ -45,6 +45,7 @@ const B2BWhatsAppCTA = ({
   size = "lg",
   variant = "whatsapp",
   noticeClassName,
+  buttonClassName,
   surface = "b2b_cta",
   directWhatsApp = false,
 }: Props) => {
