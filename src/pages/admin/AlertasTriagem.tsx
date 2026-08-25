@@ -13,8 +13,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Loader2, RefreshCw, ShieldAlert, ArrowLeft, AlertTriangle, CheckCircle2, Clock } from "lucide-react";
+import { Loader2, RefreshCw, ShieldAlert, ArrowLeft, AlertTriangle, CheckCircle2, Clock, Send, RotateCcw } from "lucide-react";
 import { toast } from "sonner";
+import { invokeFunction } from "@/lib/invokeFunction";
 import type { Session } from "@supabase/supabase-js";
 
 type AlertStatus = "pending" | "sent" | "error";
@@ -65,6 +66,7 @@ const AlertasTriagem = () => {
   const [loading, setLoading] = useState(true);
   const [rows, setRows] = useState<AlertRow[]>([]);
   const [statusFilter, setStatusFilter] = useState<string>("all");
+  const [testing, setTesting] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -106,6 +108,37 @@ const AlertasTriagem = () => {
     }
     setRows((data ?? []) as AlertRow[]);
   }, [isAdmin, statusFilter]);
+
+  /** Diagnóstico do canal de WhatsApp e reprocessamento de alertas com erro. */
+  const runSelfTest = useCallback(
+    async (action: "test" | "retry") => {
+      setTesting(true);
+      const { data, error } = await invokeFunction("alert-selftest", { body: { action } });
+      setTesting(false);
+      if (error) {
+        toast.error(`Falha ao executar: ${error.message}`);
+        return;
+      }
+      const res = data as {
+        ok?: boolean;
+        reason?: string;
+        processed?: number;
+        recovered?: number;
+        whatsapp?: { status?: number; reason?: string };
+      };
+      if (res?.reason === "missing_secrets") {
+        toast.error("Credenciais do canal ausentes — configure antes de testar.");
+      } else if (action === "test") {
+        res?.ok
+          ? toast.success("Alerta de teste entregue.")
+          : toast.error(`Gateway recusou: ${res?.whatsapp?.reason ?? "erro"}`);
+      } else {
+        toast.success(`Reprocessados ${res?.processed ?? 0} · recuperados ${res?.recovered ?? 0}`);
+      }
+      void load();
+    },
+    [load],
+  );
 
   useEffect(() => {
     void load();
@@ -160,15 +193,36 @@ const AlertasTriagem = () => {
                   Serviço, sintoma e localidade. Sem telefone e sem e-mail (LGPD).
                 </p>
               </div>
-              <Button
-                variant="outline"
-                onClick={() => void load()}
-                disabled={loading}
-                className="gap-2 shrink-0 min-h-11"
-              >
-                <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
-                <span className="hidden sm:inline">Atualizar</span>
-              </Button>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={() => void runSelfTest("test")}
+                  disabled={testing}
+                  className="gap-2 min-h-11"
+                >
+                  <Send className={`h-4 w-4 ${testing ? "animate-pulse" : ""}`} aria-hidden="true" />
+                  <span className="hidden sm:inline">Testar canal</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => void runSelfTest("retry")}
+                  disabled={testing}
+                  className="gap-2 min-h-11"
+                >
+                  <RotateCcw className={`h-4 w-4 ${testing ? "animate-spin" : ""}`} aria-hidden="true" />
+                  <span className="hidden sm:inline">Reprocessar erros</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => void load()}
+                  disabled={loading}
+                  className="gap-2 min-h-11"
+                >
+                  <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+                  <span className="hidden sm:inline">Atualizar</span>
+                </Button>
+              </div>
+
             </header>
 
             <div className="flex flex-wrap items-center gap-2 mb-4">
