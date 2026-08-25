@@ -160,15 +160,36 @@ const AlertasTriagem = () => {
                   Serviço, sintoma e localidade. Sem telefone e sem e-mail (LGPD).
                 </p>
               </div>
-              <Button
-                variant="outline"
-                onClick={() => void load()}
-                disabled={loading}
-                className="gap-2 shrink-0 min-h-11"
-              >
-                <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
-                <span className="hidden sm:inline">Atualizar</span>
-              </Button>
+              <div className="flex shrink-0 flex-wrap gap-2">
+                <Button
+                  variant="secondary"
+                  onClick={() => void runSelfTest("test")}
+                  disabled={testing}
+                  className="gap-2 min-h-11"
+                >
+                  <Send className={`h-4 w-4 ${testing ? "animate-pulse" : ""}`} aria-hidden="true" />
+                  <span className="hidden sm:inline">Testar canal</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => void runSelfTest("retry")}
+                  disabled={testing}
+                  className="gap-2 min-h-11"
+                >
+                  <RotateCcw className={`h-4 w-4 ${testing ? "animate-spin" : ""}`} aria-hidden="true" />
+                  <span className="hidden sm:inline">Reprocessar erros</span>
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => void load()}
+                  disabled={loading}
+                  className="gap-2 min-h-11"
+                >
+                  <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+                  <span className="hidden sm:inline">Atualizar</span>
+                </Button>
+              </div>
+
             </header>
 
             <div className="flex flex-wrap items-center gap-2 mb-4">
