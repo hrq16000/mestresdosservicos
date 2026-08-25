@@ -39,6 +39,8 @@ const offenders = [];
 for (const file of files) {
   const content = readFileSync(file, "utf8");
   content.split("\n").forEach((line, i) => {
+    // Guardas de protocolo (ex.: url.startsWith("mailto:")) não expõem endereços.
+    if (/startsWith\(/.test(line)) return;
     const hits = [...(line.match(EMAIL_RX) ?? []), ...(line.match(MAILTO_RX) ?? [])].filter(
       (hit) => !ALLOWED.some((rx) => rx.test(hit)),
     );
