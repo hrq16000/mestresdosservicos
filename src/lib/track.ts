@@ -140,6 +140,18 @@ export function trackClick(params: TrackParams) {
       })(),
       ...persisted,
       page_path: window.location.pathname,
+      // Rota de origem do clique (para agrupar leads por serviço/localidade).
+      route: window.location.pathname,
+      route_group: (() => {
+        const seg = window.location.pathname.split("/").filter(Boolean);
+        if (seg.length === 0) return "home";
+        return seg[0] ?? "home";
+      })(),
+      route_leaf: (() => {
+        const seg = window.location.pathname.split("/").filter(Boolean);
+        return seg.length > 1 ? seg[seg.length - 1] : "";
+      })(),
+      page_title: typeof document !== "undefined" ? document.title.slice(0, 120) : undefined,
       timestamp: Date.now(),
     };
     window.dataLayer = window.dataLayer || [];
@@ -173,6 +185,8 @@ export function trackClick(params: TrackParams) {
           step: params.value,
           channel: params.event === "phone_click" ? "call" : "whatsapp",
           event: params.event,
+          route: payload.route,
+          route_group: payload.route_group,
         },
       });
     }
