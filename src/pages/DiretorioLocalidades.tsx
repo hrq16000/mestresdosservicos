@@ -1,5 +1,8 @@
+import { useMemo, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
+import { Input } from "@/components/ui/input";
+import { startingCopyFor } from "@/config/serviceStartingCopy";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
