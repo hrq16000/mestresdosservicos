@@ -102,7 +102,8 @@
     "test:e2e:meta-robots": "playwright test e2e/meta-robots-matrix.spec.ts",
     "test:e2e:whatsapp-utm": "playwright test e2e/whatsapp-utm-geo.spec.ts",
     "check:offline-mocks": "bunx vitest run src/test/offlineMocks.test.ts",
-    "check:ai-media": "bunx tsx scripts/check-ai-media.ts"
+    "check:ai-media": "bunx tsx scripts/check-ai-media.ts",
+    "test:e2e:alert-retry": "playwright test e2e/admin-alert-retry.spec.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"

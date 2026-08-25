@@ -124,6 +124,7 @@ const AlertasTriagem = () => {
         reason?: string;
         processed?: number;
         recovered?: number;
+        deduped?: number;
         whatsapp?: { status?: number; reason?: string };
       };
       if (res?.reason === "missing_secrets") {
@@ -133,7 +134,9 @@ const AlertasTriagem = () => {
           ? toast.success("Alerta de teste entregue.")
           : toast.error(`Gateway recusou: ${res?.whatsapp?.reason ?? "erro"}`);
       } else {
-        toast.success(`Reprocessados ${res?.processed ?? 0} · recuperados ${res?.recovered ?? 0}`);
+        toast.success(
+          `Reprocessados ${res?.processed ?? 0} · recuperados ${res?.recovered ?? 0} · duplicados ${res?.deduped ?? 0}`,
+        );
       }
       void load();
     },
@@ -169,6 +172,39 @@ const AlertasTriagem = () => {
     acc[r.status] = (acc[r.status] ?? 0) + 1;
     return acc;
   }, {});
+
+  /** Métricas derivadas da amostra carregada (sem PII). */
+  const metrics = (() => {
+    const total = rows.length || 1;
+    const sent = rows.filter((r) => r.status === "sent").length;
+    const errors = rows.filter((r) => r.status === "error").length;
+    const deliveries = rows
+      .filter((r) => r.status === "sent" && r.last_attempt_at)
+      .map((r) => new Date(r.last_attempt_at!).getTime() - new Date(r.created_at).getTime())
+      .filter((ms) => ms >= 0 && ms < 30 * 60_000);
+    const avgMs = deliveries.length
+      ? deliveries.reduce((a, b) => a + b, 0) / deliveries.length
+      : 0;
+    const days: { day: string; total: number; errors: number }[] = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const of = rows.filter((r) => r.created_at.slice(0, 10) === key);
+      days.push({
+        day: key.slice(8) + "/" + key.slice(5, 7),
+        total: of.length,
+        errors: of.filter((r) => r.status === "error").length,
+      });
+    }
+    return {
+      successRate: Math.round((sent / total) * 100),
+      avgDelivery: avgMs ? `${(avgMs / 1000).toFixed(1)}s` : "—",
+      errors,
+      last7d: days.reduce((a, b) => a + b.total, 0),
+      history: days,
+    };
+  })();
 
   return (
     <>
@@ -248,6 +284,43 @@ const AlertasTriagem = () => {
                 </Select>
               </div>
             </div>
+
+            <section
+              aria-label="Métricas de entrega dos alertas"
+              className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+            >
+              {[
+                { label: "Taxa de sucesso", value: `${metrics.successRate}%` },
+                { label: "Tempo médio de entrega", value: metrics.avgDelivery },
+                { label: "Falhas (amostra)", value: String(metrics.errors) },
+                { label: "Últimos 7 dias", value: String(metrics.last7d) },
+              ].map((m) => (
+                <div
+                  key={m.label}
+                  className="animate-fade-in rounded-lg border bg-card p-3 transition-shadow hover:shadow-md"
+                >
+                  <p className="text-xs text-muted-foreground">{m.label}</p>
+                  <p className="mt-0.5 text-lg font-bold tabular-nums">{m.value}</p>
+                </div>
+              ))}
+              <div className="col-span-2 rounded-lg border bg-card p-3 sm:col-span-4">
+                <p className="mb-2 text-xs text-muted-foreground">Histórico por dia (7 dias)</p>
+                <ul className="flex items-end gap-1.5" aria-label="Alertas por dia">
+                  {metrics.history.map((d) => (
+                    <li key={d.day} className="flex-1 text-center">
+                      <div
+                        className="mx-auto w-full rounded-t bg-primary/70 transition-[height] duration-500"
+                        style={{ height: `${8 + d.total * 10}px` }}
+                        title={`${d.day}: ${d.total} alerta(s), ${d.errors} erro(s)`}
+                      />
+                      <span className="mt-1 block text-[10px] text-muted-foreground">{d.day}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+
+
 
             <div aria-live="polite" className="space-y-2">
               {loading &&

@@ -87,7 +87,36 @@ const handler = async (req: Request): Promise<Response> => {
       .limit(10);
 
     let recovered = 0;
+    let deduped = 0;
+    const seen = new Set<string>();
+    const fingerprint = (r: { alert_type: string; service: string | null; symptom: string | null; locality: string | null }) =>
+      [r.alert_type, r.service ?? "", r.symptom ?? "", r.locality ?? ""].join("|").toLowerCase();
+
+    // Idempotência: um mesmo lead já entregue (ou repetido na fila) não gera novo alerta.
+    const since = new Date(Date.now() - 15 * 60_000).toISOString();
+    const { data: recentSent } = await admin
+      .from("admin_alert_log")
+      .select("alert_type, service, symptom, locality")
+      .eq("status", "sent")
+      .gte("last_attempt_at", since);
+    for (const r of recentSent ?? []) seen.add(fingerprint(r));
+
     for (const row of pending ?? []) {
+      const fp = fingerprint(row);
+      if (seen.has(fp)) {
+        deduped += 1;
+        await admin
+          .from("admin_alert_log")
+          .update({
+            status: "sent",
+            error_reason: "deduplicado: alerta equivalente já entregue",
+            last_attempt_at: new Date().toISOString(),
+            retry_after: null,
+          })
+          .eq("id", row.id);
+        continue;
+      }
+      seen.add(fp);
       const msg = [
         "🔁 *Reenvio de alerta*",
         `🔖 ${row.alert_type}`,
@@ -111,7 +140,7 @@ const handler = async (req: Request): Promise<Response> => {
         .eq("id", row.id);
     }
 
-    return respond({ ok: true, action, secrets, processed: pending?.length ?? 0, recovered });
+    return respond({ ok: true, action, secrets, processed: pending?.length ?? 0, recovered, deduped });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     console.error("alert-selftest error", msg);
