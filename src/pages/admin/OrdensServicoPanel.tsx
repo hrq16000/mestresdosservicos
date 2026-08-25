@@ -289,7 +289,22 @@ const OrdensServicoPanel = () => {
                 {STATUSES.map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
               </SelectContent>
             </Select>
+            <Input
+              value={localityFilter}
+              onChange={(e) => setLocalityFilter(e.target.value)}
+              placeholder="Localidade (cidade/bairro)"
+              className="w-56"
+              aria-label="Filtrar por localidade"
+            />
+            <Input
+              value={serviceFilter}
+              onChange={(e) => setServiceFilter(e.target.value)}
+              placeholder="Tipo de serviço"
+              className="w-52"
+              aria-label="Filtrar por tipo de serviço"
+            />
           </div>
+
 
           <div className="rounded-md border bg-background overflow-x-auto">
             <Table>
