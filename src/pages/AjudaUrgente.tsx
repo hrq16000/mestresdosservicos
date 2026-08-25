@@ -9,11 +9,10 @@ import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import ServiceAreaMapCuritiba from "@/components/ServiceAreaMapCuritiba";
 import { Button } from "@/components/ui/button";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
-import { trackWhatsApp, trackPhone, trackClick } from "@/lib/track";
+import { trackWhatsApp, trackClick } from "@/lib/track";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const URL = `${SITE}/ajuda-urgente`;
-const PHONE = "+5541997452053";
 
 const PROBLEMAS = [
   { id: "sem-energia", label: "Sem energia / disjuntor caindo", servico: "Elétrica emergencial" },
