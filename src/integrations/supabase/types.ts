@@ -14,6 +14,54 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_alert_log: {
+        Row: {
+          alert_type: string
+          attempts: number
+          channel: string
+          created_at: string
+          error_reason: string | null
+          id: string
+          last_attempt_at: string | null
+          locality: string | null
+          retry_after: string | null
+          service: string | null
+          status: Database["public"]["Enums"]["alert_status"]
+          symptom: string | null
+          updated_at: string
+        }
+        Insert: {
+          alert_type: string
+          attempts?: number
+          channel?: string
+          created_at?: string
+          error_reason?: string | null
+          id?: string
+          last_attempt_at?: string | null
+          locality?: string | null
+          retry_after?: string | null
+          service?: string | null
+          status?: Database["public"]["Enums"]["alert_status"]
+          symptom?: string | null
+          updated_at?: string
+        }
+        Update: {
+          alert_type?: string
+          attempts?: number
+          channel?: string
+          created_at?: string
+          error_reason?: string | null
+          id?: string
+          last_attempt_at?: string | null
+          locality?: string | null
+          retry_after?: string | null
+          service?: string | null
+          status?: Database["public"]["Enums"]["alert_status"]
+          symptom?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       article_assets: {
         Row: {
           created_at: string
@@ -1389,6 +1437,7 @@ export type Database = {
       }
     }
     Enums: {
+      alert_status: "pending" | "sent" | "error"
       app_role: "admin" | "moderator" | "user"
       service_order_status:
         | "recebida"
@@ -1523,6 +1572,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      alert_status: ["pending", "sent", "error"],
       app_role: ["admin", "moderator", "user"],
       service_order_status: [
         "recebida",

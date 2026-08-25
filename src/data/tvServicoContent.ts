@@ -3,10 +3,10 @@
  * Tela / Wi-Fi por cidade e bairro. Curitiba mantém páginas dedicadas com
  * conteúdo próprio; RMC usa este dataset centralizado.
  */
-import tvBancada from "@/assets/tv-smart-bancada.jpg";
-import tvTrocaTela from "@/assets/tv-troca-tela.jpg";
-import wifiMesh from "@/assets/wifi-mesh-instalacao.jpg";
-import tvFerramentas from "@/assets/tv-smart-ferramentas.jpg";
+import tvBancada from "@/assets/services/assistencia-tecnica.jpg";
+import tvTrocaTela from "@/assets/services/assistencia-premium.jpg";
+import wifiMesh from "@/assets/services/cftv.jpg";
+import tvFerramentas from "@/assets/services/informatica.jpg";
 import type { TVFaqEntry, TVGalleryImage, TVPriceRow } from "@/components/TVServicePageTemplate";
 
 export const TV_SMART_GALLERY: TVGalleryImage[] = [

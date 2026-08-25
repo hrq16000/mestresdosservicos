@@ -811,7 +811,11 @@ const WhatsAppQuizDialog = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, urgency]);
 
+  // Campo destacado após uma tentativa inválida (scroll + foco + realce).
+  const [highlightField, setHighlightField] = useState<string | null>(null);
+
   // refs para focar no primeiro campo pendente
+
   const refs = {
     service: useRef<HTMLDivElement>(null),
     problem: useRef<HTMLTextAreaElement>(null),
@@ -846,24 +850,51 @@ const WhatsAppQuizDialog = ({
   // classe de borda baseada no estado (só mostra após tentar avançar)
   const fieldClass = (k: keyof typeof valid, base = "") => {
     const showState = attempted[step];
-    if (!showState) return base;
-    return `${base} ${valid[k] ? "border-green-500 ring-1 ring-green-500/30" : "border-red-500 ring-1 ring-red-500/30"}`.trim();
+    const highlighted = highlightField === k;
+    if (!showState && !highlighted) return base;
+    const state = valid[k]
+      ? "border-green-500 ring-1 ring-green-500/30"
+      : `border-destructive ring-2 ring-destructive/40 ${highlighted ? "animate-pulse" : ""}`;
+    return `${base} ${state}`.trim();
   };
 
+  /**
+   * Rola até o primeiro campo inválido e aplica foco real.
+   * Divs (grupos de opções) não são focáveis: buscamos o primeiro
+   * controle interno; se não houver, usamos tabIndex temporário.
+   */
   const focusFirstInvalid = (fields: (keyof typeof refs)[]) => {
     for (const f of fields) {
       if (!valid[f as keyof typeof valid]) {
-        const el = refs[f].current;
+        setHighlightField(f);
+        const el = refs[f].current as HTMLElement | null;
         if (el) {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-          (el as HTMLElement).focus?.();
+          requestAnimationFrame(() => {
+            el.scrollIntoView({ behavior: "smooth", block: "center" });
+            const focusable =
+              typeof (el as HTMLInputElement).focus === "function" &&
+              /^(input|textarea|select|button)$/i.test(el.tagName)
+                ? el
+                : el.querySelector<HTMLElement>(
+                    "input,textarea,select,button,[tabindex]:not([tabindex='-1'])",
+                  );
+            if (focusable) {
+              focusable.focus({ preventScroll: true });
+            } else {
+              el.setAttribute("tabindex", "-1");
+              el.focus({ preventScroll: true });
+            }
+          });
         }
         toast.error(`Preencha: ${labelMap[f]}`);
+        window.setTimeout(() => setHighlightField((c) => (c === f ? null : c)), 2600);
         return true;
       }
     }
+    setHighlightField(null);
     return false;
   };
+
 
   const labelMap: Record<keyof typeof refs, string> = {
     service: "Qual serviço você precisa",

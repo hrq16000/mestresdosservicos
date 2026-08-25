@@ -310,6 +310,7 @@ import { Route as TrocaTelaTvSaoJoseDosPinhaisRouteImport } from './routes/troca
 import { Route as TvSmartCuritibaRouteImport } from './routes/tv-smart-curitiba'
 import { Route as UpgradeHardwareRouteImport } from './routes/upgrade-hardware'
 import { Route as UpgradeSsdVideogameRouteImport } from './routes/upgrade-ssd-videogame'
+import { Route as AdminAlertasTriagemRouteImport } from './routes/admin/alertas-triagem'
 import { Route as AdminAnalyticsConversaoRouteImport } from './routes/admin/analytics-conversao'
 import { Route as AdminArticleAssetsRouteImport } from './routes/admin/article-assets'
 import { Route as AdminConversoesRouteImport } from './routes/admin/conversoes'
@@ -2013,6 +2014,11 @@ const UpgradeSsdVideogameRoute = UpgradeSsdVideogameRouteImport.update({
   path: '/upgrade-ssd-videogame',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminAlertasTriagemRoute = AdminAlertasTriagemRouteImport.update({
+  id: '/alertas-triagem',
+  path: '/alertas-triagem',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminAnalyticsConversaoRoute = AdminAnalyticsConversaoRouteImport.update({
   id: '/analytics-conversao',
   path: '/analytics-conversao',
@@ -2799,6 +2805,7 @@ export interface FileRoutesByFullPath {
   '/tv-smart-curitiba': typeof TvSmartCuritibaRoute
   '/upgrade-hardware': typeof UpgradeHardwareRoute
   '/upgrade-ssd-videogame': typeof UpgradeSsdVideogameRoute
+  '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
   '/admin/conversoes': typeof AdminConversoesRoute
@@ -3194,6 +3201,7 @@ export interface FileRoutesByTo {
   '/tv-smart-curitiba': typeof TvSmartCuritibaRoute
   '/upgrade-hardware': typeof UpgradeHardwareRoute
   '/upgrade-ssd-videogame': typeof UpgradeSsdVideogameRoute
+  '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
   '/admin/conversoes': typeof AdminConversoesRoute
@@ -3590,6 +3598,7 @@ export interface FileRoutesById {
   '/tv-smart-curitiba': typeof TvSmartCuritibaRoute
   '/upgrade-hardware': typeof UpgradeHardwareRoute
   '/upgrade-ssd-videogame': typeof UpgradeSsdVideogameRoute
+  '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
   '/admin/conversoes': typeof AdminConversoesRoute
@@ -3987,6 +3996,7 @@ export interface FileRouteTypes {
     | '/tv-smart-curitiba'
     | '/upgrade-hardware'
     | '/upgrade-ssd-videogame'
+    | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
     | '/admin/conversoes'
@@ -4382,6 +4392,7 @@ export interface FileRouteTypes {
     | '/tv-smart-curitiba'
     | '/upgrade-hardware'
     | '/upgrade-ssd-videogame'
+    | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
     | '/admin/conversoes'
@@ -4777,6 +4788,7 @@ export interface FileRouteTypes {
     | '/tv-smart-curitiba'
     | '/upgrade-hardware'
     | '/upgrade-ssd-videogame'
+    | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
     | '/admin/conversoes'
@@ -7311,6 +7323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UpgradeSsdVideogameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/alertas-triagem': {
+      id: '/admin/alertas-triagem'
+      path: '/alertas-triagem'
+      fullPath: '/admin/alertas-triagem'
+      preLoaderRoute: typeof AdminAlertasTriagemRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/analytics-conversao': {
       id: '/admin/analytics-conversao'
       path: '/analytics-conversao'
@@ -7959,6 +7978,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminAlertasTriagemRoute: typeof AdminAlertasTriagemRoute
   AdminAnalyticsConversaoRoute: typeof AdminAnalyticsConversaoRoute
   AdminArticleAssetsRoute: typeof AdminArticleAssetsRoute
   AdminConversoesRoute: typeof AdminConversoesRoute
@@ -7989,6 +8009,7 @@ interface AdminRouteChildren {
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAlertasTriagemRoute: AdminAlertasTriagemRoute,
   AdminAnalyticsConversaoRoute: AdminAnalyticsConversaoRoute,
   AdminArticleAssetsRoute: AdminArticleAssetsRoute,
   AdminConversoesRoute: AdminConversoesRoute,
