@@ -53,6 +53,9 @@ const OsOpenForm = () => {
   const [acceptValues, setAcceptValues] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{ protocol: string; message: string } | null>(null);
+  const [media, setMedia] = useState<OsMedia[]>([]);
+  const [uploading, setUploading] = useState(false);
+
 
   const category = getCategory(categoryId);
   const modality = useMemo(() => resolveModality(categoryId, item), [categoryId, item]);
