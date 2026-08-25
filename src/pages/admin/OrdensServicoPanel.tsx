@@ -25,16 +25,37 @@ import {
 } from "@/lib/reviewLink";
 import { trackReviewRequest } from "@/lib/track";
 
-type Status = "recebida" | "em_diagnostico" | "enviada_parceiro" | "concluida" | "cancelada";
+type Status =
+  | "recebida"
+  | "em_triagem"
+  | "em_diagnostico"
+  | "coleta_agendada"
+  | "em_laboratorio"
+  | "enviada_parceiro"
+  | "concluida"
+  | "cancelada";
 
-const STATUSES: Status[] = ["recebida", "em_diagnostico", "enviada_parceiro", "concluida", "cancelada"];
+const STATUSES: Status[] = [
+  "recebida",
+  "em_triagem",
+  "em_diagnostico",
+  "coleta_agendada",
+  "em_laboratorio",
+  "enviada_parceiro",
+  "concluida",
+  "cancelada",
+];
 const STATUS_LABEL: Record<Status, string> = {
   recebida: "Recebida",
+  em_triagem: "Em triagem",
   em_diagnostico: "Em diagnóstico",
+  coleta_agendada: "Coleta agendada",
+  em_laboratorio: "Em laboratório",
   enviada_parceiro: "Enviada ao parceiro",
   concluida: "Concluída",
   cancelada: "Cancelada",
 };
+
 
 type Media = { url: string; path: string; name: string; type?: string; size?: number };
 
