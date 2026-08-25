@@ -1052,7 +1052,7 @@ export const ARTICLES: BlogArticle[] = [
     slug: "provedores-internet-bairro-viram-operadora-celular-curitiba",
     title: "Revolução dos provedores: a internet do seu bairro vai virar sua operadora de celular",
     excerpt:
-      "Anatel liberou MVNOs regionais e provedores de fibra de Curitiba já testam planos de celular com fibra + 4G/5G no mesmo CNPJ. O que muda para você.",
+      "Anatel liberou MVNOs regionais e provedores de fibra de Curitiba já testam planos de celular com fibra + 4G/5G no mesmo contrato. O que muda para você.",
     keywords: "provedor internet curitiba, mvno, fibra ótica, operadora celular bairro, anatel mvno regional",
     category: "Internet e Redes",
     readTime: "6 min",
@@ -1433,7 +1433,7 @@ export const ARTICLES: BlogArticle[] = [
 
       <h2>Segurança: como saber se o suporte é confiável</h2>
       <p>Cuidado com golpes de "técnico da Microsoft" que ligam dizendo que seu PC tem vírus. <strong>Microsoft, Google e fabricantes nunca ligam pra você.</strong> Se você não procurou um técnico, desligue.</p>
-      <p>No <strong>Mestre dos Serviços</strong>, todo suporte remoto sai com nota fiscal, gravação da sessão e CNPJ verificável (41.723.708/0001-58). Saiba mais sobre nossa <a href="/blog/assistencia-tecnica-informatica-curitiba">assistência técnica de informática em Curitiba</a>.</p>
+      <p>No <strong>Mestre dos Serviços</strong>, todo suporte remoto sai com nota fiscal, gravação da sessão e empresa formalizada. Saiba mais sobre nossa <a href="/blog/assistencia-tecnica-informatica-curitiba">assistência técnica de informática em Curitiba</a>.</p>
 
       <h2>Quanto custa</h2>
       <ul>
@@ -1445,7 +1445,7 @@ export const ARTICLES: BlogArticle[] = [
     `,
     faq: [
       { q: "Suporte remoto é seguro?", a: "Sim, desde que você inicie o pedido. Você precisa aceitar manualmente o acesso, e quando fecha o programa o acesso é encerrado. Nunca dê código a quem ligou pra você sem ser pedido." },
-      { q: "Vocês emitem nota fiscal?", a: "Sim, NF-e de serviço com CNPJ 41.723.708/0001-58 enviada por e-mail logo após o atendimento." },
+      { q: "Vocês emitem nota fiscal?", a: "Sim, NF-e de serviço enviada por e-mail logo após o atendimento." },
       { q: "Atendem fora de Curitiba?", a: "Por suporte remoto atendemos qualquer lugar do Brasil. Para serviço presencial, atendemos Curitiba e região metropolitana." },
     ],
   },
@@ -1484,7 +1484,7 @@ export const ARTICLES: BlogArticle[] = [
 
       <h2>Por que escolher o Mestre dos Serviços</h2>
       <ul>
-        <li>CNPJ ativo (41.723.708/0001-58) e nota fiscal sempre.</li>
+        <li>Empresa formalizada e nota fiscal sempre.</li>
         <li>Garantia escrita de 90 dias em todo serviço (CDC).</li>
         <li>Orçamento pré-aprovado por WhatsApp antes de qualquer reparo.</li>
         <li>Relatório fotográfico antes/depois.</li>
@@ -1530,7 +1530,7 @@ export const ARTICLES: BlogArticle[] = [
       </ul>
       <h2>Como avaliar uma empresa de facilities</h2>
       <ol>
-        <li>CNPJ ativo, emissão de NFS-e e equipe própria com CTPS.</li>
+        <li>Empresa formalizada, emissão de NFS-e e equipe própria com CTPS.</li>
         <li>NR-10 para elétrica, NR-35 para altura e NBR 5410/5626/15575 documentadas.</li>
         <li>Garantia escrita por categoria (1 a 30 anos) — veja a nossa <a href="/garantias">tabela de garantias</a>.</li>
         <li>SLA por gravidade (crítica/alta/média/baixa) com indicadores mensais.</li>
@@ -1557,7 +1557,7 @@ export const ARTICLES: BlogArticle[] = [
       <p>Escolher uma <strong>empresa de facilities em Curitiba</strong> sem critério gera contratos caros, com retrabalho e disputas no fim do mês. Este checklist resume o que validar antes de assinar.</p>
       <h2>1. Documentação e formalidade</h2>
       <ul>
-        <li>CNPJ ativo, NFS-e e situação regular no município.</li>
+        <li>Empresa formalizada, NFS-e e situação regular no município.</li>
         <li>Equipe própria com CTPS e ASOs em dia.</li>
         <li>Seguro de responsabilidade civil (RC profissional).</li>
       </ul>
@@ -1585,7 +1585,7 @@ export const ARTICLES: BlogArticle[] = [
       <p>Atendemos <a href="/facilities/condominios">condomínios</a>, <a href="/facilities/imobiliarias">imobiliárias</a>, <a href="/facilities/alto-padrao">alto padrão</a> e empresas em Curitiba e RMC, com contrato mensal flexível, NFS-e, plantão sob contrato e garantia escrita. Saiba mais em <a href="/facilities/manutencao-predial-curitiba">manutenção predial em Curitiba</a>, <a href="/facilities/zeladoria-predial-curitiba">zeladoria predial</a> ou abra um <a href="/facilities/abrir-chamado">chamado estruturado</a>.</p>
     `,
     faq: [
-      { q: "Qual o prazo para receber uma proposta?", a: "Após o briefing via WhatsApp B2B ou formulário com CNPJ, enviamos a proposta detalhada em até 2 dias úteis." },
+      { q: "Qual o prazo para receber uma proposta?", a: "Após o briefing via WhatsApp B2B ou formulário, enviamos a proposta detalhada em até 2 dias úteis." },
       { q: "Vocês fazem visita técnica antes de propor contrato?", a: "Sim. Para contratos mensais fazemos visita técnica de diagnóstico para dimensionar pacote de horas e plantão." },
       { q: "Tem fidelidade?", a: "Não. Contratos mensais renovam automaticamente e podem ser cancelados com aviso de 30 dias, sem multa." },
       { q: "Atendem fora de Curitiba?", a: "Atendemos toda a RMC (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara). Outras capitais via parceiros." },
@@ -1656,7 +1656,7 @@ export const ARTICLES: BlogArticle[] = [
       <h2>Como montamos o plano anual</h2>
       <p>Em <a href="/facilities/manutencao-predial-curitiba">manutenção predial em Curitiba</a> mapeamos os ativos, classificamos por criticidade e geramos um calendário 12 meses com janelas, responsáveis e SLA por chamado. O síndico recebe um relatório mensal único com indicadores. Veja casos reais em <a href="/cases-b2b">cases B2B</a>.</p>
       <h2>Como começar</h2>
-      <p>Faça um diagnóstico técnico inicial — em geral de 2 a 4 horas — e receba uma proposta segmentada por pacote (PMOC, hidráulica, elétrica, civil). <a href="/facilities/abrir-chamado">Abra um chamado</a> com seu CNPJ ou fale por WhatsApp.</p>
+      <p>Faça um diagnóstico técnico inicial — em geral de 2 a 4 horas — e receba uma proposta segmentada por pacote (PMOC, hidráulica, elétrica, civil). <a href="/facilities/abrir-chamado">Abra um chamado</a> ou fale por WhatsApp.</p>
     `,
     faq: [
       { q: "Quanto custa um contrato de manutenção predial em Curitiba?", a: "Depende do tamanho do condomínio/prédio e dos pacotes contratados. Trabalhamos com pacotes mensais flexíveis e sem fidelidade." },
@@ -1669,13 +1669,13 @@ export const ARTICLES: BlogArticle[] = [
     slug: "como-contratar-empresa-facilities-curitiba-checklist",
     title: "Como contratar uma empresa de facilities em Curitiba: checklist de seleção em 10 critérios",
     excerpt:
-      "Antes de assinar contrato com qualquer empresa de facilities em Curitiba, valide CNPJ, ART, NR-10, NR-35, NFS-e, SLA escrito e cobertura de seguro.",
+      "Antes de assinar contrato com qualquer empresa de facilities em Curitiba, valide regularidade da empresa, ART, NR-10, NR-35, NFS-e, SLA escrito e cobertura de seguro.",
     keywords: "empresa de facilities curitiba, contratar facility management, gestão predial curitiba",
     category: "Facilities",
     readTime: "7 min",
     contentHtml: `
       <p>O mercado de facilities em Curitiba cresceu e a oferta ficou heterogênea: empresas sérias dividem espaço com prestadores informais que apenas terceirizam diaristas. Para síndicos, gerentes prediais e administradoras, este checklist filtra propostas em 10 minutos.</p>
-      <h2>1. CNPJ ativo e CNAE compatível</h2>
+      <h2>1. Empresa formalizada e CNAE compatível</h2>
       <p>Verifique no Receita: o CNAE principal deve mencionar manutenção predial, instalação ou serviços técnicos. Empresa sem CNAE compatível não emite NFS-e do serviço corretamente.</p>
       <h2>2. ART / TRT por responsável técnico</h2>
       <p>Para serviços de engenharia (elétrica de média, SPDA, PMOC) exija ART (engenheiro) ou TRT (técnico) emitida especificamente para o contrato.</p>
@@ -1696,10 +1696,10 @@ export const ARTICLES: BlogArticle[] = [
       <h2>10. Cases verificáveis</h2>
       <p>Peça contatos de 2 clientes ativos da mesma categoria. Veja nossos <a href="/cases-b2b">cases B2B</a> antes de bater o martelo.</p>
       <h2>Próximo passo</h2>
-      <p>Já tem os 10 critérios na mão? <a href="/facilities/abrir-chamado">Abra um chamado estruturado</a> com seu CNPJ e receba uma proposta em até 2 dias úteis. Para entender o escopo, leia também <a href="/facilities/o-que-e-facilities">o que é facility management</a>.</p>
+      <p>Já tem os 10 critérios na mão? <a href="/facilities/abrir-chamado">Abra um chamado estruturado</a> e receba uma proposta em até 2 dias úteis. Para entender o escopo, leia também <a href="/facilities/o-que-e-facilities">o que é facility management</a>.</p>
     `,
     faq: [
-      { q: "Quanto tempo demora para receber a proposta?", a: "Após o briefing via WhatsApp B2B ou formulário com CNPJ, enviamos proposta detalhada em até 2 dias úteis." },
+      { q: "Quanto tempo demora para receber a proposta?", a: "Após o briefing via WhatsApp B2B ou formulário, enviamos proposta detalhada em até 2 dias úteis." },
       { q: "Vocês atendem fora de Curitiba?", a: "Atendemos toda a RMC (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara). Outras capitais via parceiros homologados." },
       { q: "É possível contratar serviços avulsos sem contrato mensal?", a: "Sim, atendimentos avulsos a partir de R$ 99,99 (até 30 min) com mesma qualidade técnica e garantia." },
       { q: "Vocês emitem NFS-e?", a: "Sim, NFS-e de Curitiba para todos os serviços executados na capital, e NFS-e do município de origem para serviços executados na RMC." },
@@ -1736,7 +1736,7 @@ export const ARTICLES: BlogArticle[] = [
       </ul>
       <h2>Quando contratar zeladoria como serviço</h2>
       <p>Em vez de CLT, alguns condomínios contratam <a href="/facilities/zeladoria-predial-curitiba">zeladoria predial como serviço</a> — equipe rotativa, cobertura de férias e atestado já incluídos, sem passivo trabalhista. Vale a pena quando o condomínio tem menos de 60 unidades ou quando a folha está apertada.</p>
-      <p>Quer comparar modelos para o seu caso? <a href="/facilities/abrir-chamado">Abra um chamado</a> com seu CNPJ e nosso comercial monta um comparativo CLT × terceirizado × híbrido para o seu prédio.</p>
+      <p>Quer comparar modelos para o seu caso? <a href="/facilities/abrir-chamado">Abra um chamado</a> e nosso comercial monta um comparativo CLT × terceirizado × híbrido para o seu prédio.</p>
     `,
     faq: [
       { q: "Vocês fornecem zelador CLT ou só terceirizado?", a: "Trabalhamos com modelo terceirizado de zeladoria como serviço — sem passivo trabalhista para o condomínio e com cobertura de férias e atestados." },

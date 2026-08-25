@@ -74,7 +74,7 @@ export const HUB_FAQS: Record<string, HubFaq[]> = {
     },
     {
       q: "Vocês atendem empresas e condomínios?",
-      a: "Sim. Para CNPJ oferecemos contrato de manutenção com SLA, relatórios de atendimento e faturamento mensal. A abertura de chamados pode ser feita por WhatsApp corporativo ou pelo formulário de facilities.",
+      a: "Sim. Para empresas oferecemos contrato de manutenção com SLA, relatórios de atendimento e faturamento mensal. A abertura de chamados pode ser feita por WhatsApp corporativo ou pelo formulário de facilities.",
     },
     {
       q: "Qual o prazo médio para agendar?",
@@ -96,7 +96,7 @@ export const HUB_FAQS: Record<string, HubFaq[]> = {
     },
     {
       q: "Quais formas de pagamento vocês aceitam?",
-      a: "Pix, dinheiro, cartão de débito e crédito. Para CNPJ emitimos nota fiscal com faturamento a prazo mediante cadastro. O pagamento é feito após a conclusão e a conferência do serviço.",
+      a: "Pix, dinheiro, cartão de débito e crédito. Para empresas emitimos nota fiscal com faturamento a prazo mediante cadastro. O pagamento é feito após a conclusão e a conferência do serviço.",
     },
   ],
 };

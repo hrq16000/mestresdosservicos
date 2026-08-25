@@ -21,7 +21,7 @@ const FAQS = [
   { q: "Diferença entre manutenção corretiva, preventiva e preditiva?", a: "Corretiva é reparo após falha; preventiva é cronograma de checagens para evitar falha; preditiva usa medições (termografia, vibração, análise de óleo) para prever falha antes que aconteça. Trabalhamos os três modelos." },
   { q: "Manutenção preventiva é obrigatória para garantia estendida?", a: "Sim. Garantias de 5, 10, 15 e 30 anos só são válidas com contrato de manutenção preventiva ativo, conforme termo entregue ao cliente." },
   { q: "Quanto custa manutenção predial mensal?", a: "Depende do tamanho do ativo e do escopo. Visitas pontuais a partir de R$ 99,99 (até 30 min); contratos mensais sob proposta, com pacote de horas + plantão + relatório mensal." },
-  { q: "Vocês emitem NFS-e?", a: "Sim. CNPJ 41.723.708/0001-58, NFS-e mensal consolidada para administradoras, imobiliárias e empresas." },
+  { q: "Vocês emitem NFS-e?", a: "Sim. NFS-e mensal consolidada para administradoras, imobiliárias e empresas." },
 ];
 
 const BREADCRUMB = {

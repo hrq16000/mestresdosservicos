@@ -33,7 +33,7 @@ const PILARES = [
   },
   {
     icon: FileText,
-    title: "CPF, CNPJ — com ou sem NF",
+    title: "Pessoa física ou empresa — com ou sem NF",
     desc: "Atendemos pessoa física, comércios, condomínios e empresas. Nota fiscal sob demanda conforme o parceiro.",
   },
   {
@@ -84,8 +84,8 @@ const FAQ = [
     a: "Sim, sob demanda. A emissão de NF e o regime tributário variam conforme o prestador parceiro e o porte do serviço. Você indica no formulário se precisa de NF e isso entra na cotação.",
   },
   {
-    q: "Aceitam CNPJ e faturamento corporativo?",
-    a: "Sim. Aceitamos CPF e CNPJ. Pagamento à vista (Pix, cartão, boleto) ou faturado para empresas e condomínios mediante análise.",
+    q: "Aceitam faturamento corporativo?",
+    a: "Sim. Atendemos pessoa física e empresas. Pagamento à vista (Pix, cartão, boleto) ou faturado para empresas e condomínios mediante análise.",
   },
   {
     q: "Como funciona o orçamento?",
@@ -100,7 +100,7 @@ const FAQ = [
 const HubPrestadores = () => {
   const title = "Hub Nacional de Prestadores | Serviços em todo o Brasil — Mestre dos Serviços";
   const description =
-    "Hub de prestadores credenciados para todo tipo de serviço, em todas as cidades do Brasil. CPF/CNPJ, com ou sem NF, à vista ou faturado. Orçamento pré-aprovado por WhatsApp.";
+    "Hub de prestadores credenciados para todo tipo de serviço, em todas as cidades do Brasil. Pessoa física ou empresa, com ou sem NF, à vista ou faturado. Orçamento pré-aprovado por WhatsApp.";
 
   const schemas = [
     {
@@ -155,7 +155,7 @@ const HubPrestadores = () => {
           "A partir de R$ 99,99 por até 30 minutos. Atendimento via prestadores parceiros credenciados; valor final depende de serviço, deslocamento, cidade, prestador e atividade.",
       },
       disambiguatingDescription:
-        "Atendimento via prestadores parceiros credenciados em todo o Brasil. Atendemos CPF e CNPJ, com ou sem nota fiscal, à vista ou faturado.",
+        "Atendimento via prestadores parceiros credenciados em todo o Brasil. Atendemos pessoa física e empresas, com ou sem nota fiscal, à vista ou faturado.",
     },
     {
       "@context": "https://schema.org",
@@ -206,7 +206,7 @@ const HubPrestadores = () => {
               <p className="text-base md:text-lg opacity-90 max-w-3xl">
                 Do reparo rápido ao projeto completo: técnicos, eletricistas, encanadores, pintores,
                 montadores, empreiteiros, mestres de obras e equipes credenciadas em <strong>todas as cidades</strong>.
-                Atendimento para CPF e CNPJ — com ou sem NF, à vista ou faturado.
+                Atendimento para pessoa física e empresas — com ou sem NF, à vista ou faturado.
               </p>
               <div className="flex flex-wrap gap-3 mt-5">
                 <span className="inline-flex items-center gap-1.5 bg-background/15 backdrop-blur rounded-full px-3 py-1.5 text-sm">

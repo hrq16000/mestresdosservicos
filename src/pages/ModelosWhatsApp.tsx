@@ -85,7 +85,7 @@ const TEMPLATES: Template[] = [
     desc: "Atendimento para empresas, condomínios e facilities.",
     message:
       "Olá! Quero suporte técnico para empresa.\n" +
-      "• Empresa e CNPJ: \n" +
+      "• Empresa: \n" +
       "• Responsável e cargo: \n" +
       "• Endereço/unidade(s): \n" +
       "• Escopo (manutenção preventiva, rede, backup, CFTV, corretiva): \n" +
