@@ -303,21 +303,14 @@ const Header = () => {
             </div>
             <div className="flex gap-2 mt-3">
               <Button
-                variant="outline"
-                className="flex-1 gap-2"
-                onClick={() => { setIsMenuOpen(false); setWaOpen(true); }}
-              >
-                <Phone className="h-4 w-4" />
-                Contato
-              </Button>
-              <Button
                 variant="whatsapp"
                 className="flex-1 gap-2"
                 onClick={() => { setIsMenuOpen(false); setWaOpen(true); }}
               >
                 <MessageCircle className="h-4 w-4" />
-                WhatsApp
+                Agendar atendimento
               </Button>
+
             </div>
             <p className="mt-2 text-[10px] leading-tight text-muted-foreground text-center">
               Ao prosseguir você aceita os{" "}
