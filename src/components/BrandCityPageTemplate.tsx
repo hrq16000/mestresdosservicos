@@ -171,7 +171,7 @@ const BrandCityPageTemplate = ({
                 noticeClassName="text-secondary-foreground/80"
               />
             </div>
-            <p className="text-xs text-secondary-foreground/70 mt-4">
+            <p className="text-xs text-secondary-foreground mt-4">
               Veja também:{" "}
               <Link to={`/${citySlug}`} className="underline">Serviços em {city}</Link>{" · "}
               <Link to="/contato" className="underline">Contato</Link>

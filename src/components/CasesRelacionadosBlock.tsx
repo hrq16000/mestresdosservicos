@@ -43,7 +43,7 @@ const CasesRelacionadosBlock = ({ service, title, limit = 3 }: Props) => {
               key={c.slug}
               className="rounded-xl border border-border/60 bg-card p-5 hover:shadow-md transition"
             >
-              <div className="flex flex-wrap items-center gap-2 text-xs text-foreground/65 mb-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-foreground/80 mb-2">
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-3.5 w-3.5" /> {c.bairro}, {c.cidade}
                 </span>

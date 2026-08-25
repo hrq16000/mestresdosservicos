@@ -348,7 +348,7 @@ const SolicitacoesPanel = () => {
                           target="_blank" rel="noopener noreferrer"
                           aria-label="Abrir WhatsApp"
                         >
-                          <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                          <MessageCircle className="h-4 w-4 text-[#0d7a56]" />
                         </a>
                       </Button>
                     </div>

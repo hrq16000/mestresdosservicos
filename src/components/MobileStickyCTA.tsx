@@ -44,7 +44,7 @@ const MobileStickyCTA = () => {
               trackQuizOpen({ surface, label, placement: "sticky_mobile" });
               setOpen(true);
             }}
-            className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#128C7E] text-primary-foreground font-semibold py-3 rounded-full shadow-lg cta-shine"
+            className="w-full flex items-center justify-center gap-2 bg-[#0d7a56] hover:bg-[#075E54] text-primary-foreground font-semibold py-3 rounded-full shadow-lg cta-shine"
             aria-label="Falar agora no WhatsApp"
           >
             <MessageCircle className="h-5 w-5" />

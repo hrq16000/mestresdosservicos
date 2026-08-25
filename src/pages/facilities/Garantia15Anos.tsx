@@ -139,7 +139,7 @@ const Garantia15Anos = () => (
             </details>
           ))}
         </div>
-        <p className="text-xs text-center text-foreground/65 mt-6">
+        <p className="text-xs text-center text-foreground/80 mt-6">
           Conferir também: <Link to="/garantias" className="underline text-primary">tabela completa de garantias</Link> · <Link to="/facilities/garantia-30-anos" className="underline text-primary">garantia estrutural de 30 anos</Link>.
         </p>
       </div>

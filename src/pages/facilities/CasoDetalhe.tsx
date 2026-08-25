@@ -83,7 +83,7 @@ const CasoDetalhe = () => {
           <div className="flex justify-center mb-4">
             <GarantiaBadge anos={caso.garantiaAnos} cobertura={caso.observacoes} />
           </div>
-          <p className="text-center text-sm text-foreground/65 max-w-2xl mx-auto">
+          <p className="text-center text-sm text-foreground/80 max-w-2xl mx-auto">
             <strong>Importante:</strong> garantias estendidas (5, 15 ou 30 anos) são válidas <strong>somente com contrato de manutenção preventiva</strong> contratado no mesmo escopo, conforme termo entregue ao gestor. <Link to="/garantias" className="underline text-primary">Veja todas as regras.</Link>
           </p>
         </div>

@@ -194,7 +194,7 @@ const LeadMagnetPMOC = () => {
           {/* Formulário de pré-cadastro */}
           <div className="rounded-xl border border-border bg-card p-6 shadow-card">
             <h2 className="font-display text-xl md:text-2xl font-bold mb-1">Pré-cadastro</h2>
-            <p className="text-sm text-foreground/65 mb-5">Sem download agora — avisamos por e-mail no lançamento. Sem spam.</p>
+            <p className="text-sm text-foreground/80 mb-5">Sem download agora — avisamos por e-mail no lançamento. Sem spam.</p>
 
             {submitted ? (
               <div className="rounded-lg border border-secondary/40 bg-secondary/10 p-5">
@@ -318,7 +318,7 @@ const LeadMagnetPMOC = () => {
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-foreground/65 mt-4">
+            <p className="text-xs text-foreground/80 mt-4">
               Versão final será enviada por e-mail no lançamento (próxima fase).
             </p>
           </div>

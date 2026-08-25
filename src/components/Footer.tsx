@@ -99,7 +99,7 @@ const Footer = () => {
           </p>
           <button
             onClick={() => openWa()}
-            className="cta-shine inline-flex items-center gap-2 bg-[#25D366] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-sm md:text-base shadow-lg hover:bg-[#128C7E] transition-all hover:scale-105"
+            className="cta-shine inline-flex items-center gap-2 bg-[#0d7a56] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-sm md:text-base shadow-lg hover:bg-[#075E54] transition-all hover:scale-105"
           >
             <MessageCircle className="h-5 w-5" />
             <span>Solicitar contato pelo WhatsApp</span>
@@ -117,7 +117,7 @@ const Footer = () => {
               </button>
             ))}
           </div>
-          <p className="text-secondary-foreground/70 text-xs mt-2">
+          <p className="text-secondary-foreground text-xs mt-2">
             Ao prosseguir você aceita os{" "}
             <Link to="/termos-orcamento-pre-aprovado" className="underline font-semibold">
               Termos e Condições
@@ -151,7 +151,7 @@ const Footer = () => {
               Publicidade e patrocínio
             </Link>.
           </p>
-          <p className="mt-2 flex flex-wrap items-center justify-center gap-3 text-xs">
+          <p className="mt-2 flex flex-wrap items-center justify-center gap-3 text-xs text-secondary-foreground">
             <Link to="/areas-atendidas" className="underline font-semibold">
               Áreas atendidas
             </Link>
@@ -342,11 +342,11 @@ const Footer = () => {
           <p className="text-primary-foreground/60 text-sm">
             © {new Date().getFullYear()} Mestre dos Serviços. Todos os direitos reservados.
           </p>
-          <p className="text-primary-foreground/40 text-xs mt-2">
+          <p className="text-primary-foreground/75 text-xs mt-2">
             www.mestredosservicos.com.br
           </p>
           {/* Disclaimer CDC */}
-          <p className="text-primary-foreground/30 text-xs mt-4 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-primary-foreground/70 text-xs mt-4 max-w-2xl mx-auto leading-relaxed">
             Avisos de atividade exibidos com base em volume médio de solicitações e dados agregados. 
             Disponibilidade de profissionais sujeita a confirmação. Preços e prazos variam conforme 
             o serviço solicitado e podem ser consultados previamente sem compromisso.

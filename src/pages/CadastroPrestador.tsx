@@ -464,7 +464,7 @@ const CadastroPrestador = () => {
                 </Button>
               )}
               {step === TOTAL_STEPS && (
-                <Button onClick={submit} disabled={submitting} className="gap-2 sm:ml-auto bg-[#25D366] hover:bg-[#128C7E] text-white">
+                <Button onClick={submit} disabled={submitting} className="gap-2 sm:ml-auto bg-[#0d7a56] hover:bg-[#075E54] text-white">
                   {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
                   Enviar cadastro
                 </Button>
@@ -504,7 +504,7 @@ const CadastroPrestador = () => {
               asChild
               size="lg"
               disabled={!acceptedFinal}
-              className="gap-2 bg-[#25D366] hover:bg-[#128C7E] text-white cta-shine"
+              className="gap-2 bg-[#0d7a56] hover:bg-[#075E54] text-white cta-shine"
             >
               <a
                 href={COMMUNITY_URL}

@@ -18,8 +18,8 @@ const WhatsAppFloat = () => {
         {hojeOn && (
           <span className="hidden sm:inline-flex items-center gap-1 bg-background/95 backdrop-blur text-[10px] font-semibold text-foreground border border-border/60 rounded-full px-2 py-0.5 shadow-sm">
             <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#25D366]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#0d7a56] opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#0d7a56]" />
             </span>
             Atendendo agora
           </span>
@@ -29,7 +29,7 @@ const WhatsAppFloat = () => {
             trackWhatsApp({ surface: "float", label: "Fale agora — resposta em minutos", placement: "float" });
             setOpen(true);
           }}
-          className="cta-shine flex items-center gap-2 bg-[#25D366] text-primary-foreground px-5 py-4 rounded-full shadow-lg hover:bg-[#128C7E] transition-all hover:scale-110 animate-pulse-glow"
+          className="cta-shine flex items-center gap-2 bg-[#0d7a56] text-primary-foreground px-5 py-4 rounded-full shadow-lg hover:bg-[#075E54] transition-all hover:scale-110 animate-pulse-glow"
           aria-label="Falar agora no WhatsApp — orçamento rápido"
         >
           <MessageCircle className="h-6 w-6" />
