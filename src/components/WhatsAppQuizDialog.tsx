@@ -811,7 +811,11 @@ const WhatsAppQuizDialog = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, urgency]);
 
+  // Campo destacado após uma tentativa inválida (scroll + foco + realce).
+  const [highlightField, setHighlightField] = useState<string | null>(null);
+
   // refs para focar no primeiro campo pendente
+
   const refs = {
     service: useRef<HTMLDivElement>(null),
     problem: useRef<HTMLTextAreaElement>(null),
