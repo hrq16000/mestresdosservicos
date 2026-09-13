@@ -1133,17 +1133,24 @@ const WhatsAppQuizDialog = ({
       toast.error("Informe cidade e bairro antes de enviar.");
       return;
     }
+    // O endereço e a confirmação vivem na etapa 2.3. Se faltarem, voltamos até lá:
+    // avisar sem levar o usuário ao campo deixava a tela travada, sem saída visível.
+    const goToAddressStep = (focusId: string, message: string) => {
+      toast.error(message);
+      setStep(2);
+      setStep2Sub(2);
+      setTimeout(() => {
+        const el = document.getElementById(focusId);
+        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+        (el as HTMLElement | null)?.focus?.();
+      }, 250);
+    };
     if (address.trim().length < 5) {
-      toast.error("Informe o endereço (rua e número) antes de enviar.");
-      const el = document.getElementById("endereco");
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
-      el?.focus();
+      goToAddressStep("endereco", "Informe o endereço (rua e número) antes de enviar.");
       return;
     }
     if (!addressConfirmed) {
-      toast.error("Confirme que o endereço está correto antes de enviar.");
-      const el = document.getElementById("addr-confirm");
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      goToAddressStep("addr-confirm", "Confirme que o endereço está correto antes de enviar.");
       return;
     }
     if (focusFirstInvalid(["name", "phone", "accepted"])) return;
@@ -1163,6 +1170,34 @@ const WhatsAppQuizDialog = ({
       address,
       label: `quiz_${(service || "geral").toLowerCase().replace(/\s+/g, "_")}`,
     });
+    // IMPORTANTE: abrir o WhatsApp ainda dentro do gesto de clique.
+    // Qualquer `await` antes disso consome o gesto do usuário e o navegador
+    // bloqueia a nova aba silenciosamente (sintoma: "clico e não acontece nada").
+    const path = typeof window !== "undefined" ? window.location.pathname : "";
+    const utm = new URLSearchParams({
+      utm_source: "site",
+      utm_medium: "whatsapp_cta",
+      utm_campaign: (defaultService || service || "geral").toLowerCase().replace(/\s+/g, "-"),
+      utm_content: (defaultNeighborhood || neighborhood || defaultCity || finalCity || "").toLowerCase().replace(/\s+/g, "-"),
+      utm_term: path,
+    }).toString();
+    const waUrl = `https://wa.me/5541997452053?text=${encodeURIComponent(buildMessage())}&${utm}`;
+    let waWindow: Window | null = null;
+    try {
+      waWindow = window.open(waUrl, "_blank", "noopener,noreferrer");
+    } catch {
+      waWindow = null;
+    }
+    if (!waWindow) {
+      // Popup bloqueado: navega na própria aba para não perder o atendimento.
+      toast.info("Abrindo o WhatsApp…");
+      try {
+        window.location.href = waUrl;
+      } catch {
+        toast.error("Não foi possível abrir o WhatsApp. Tente novamente.");
+      }
+    }
+
     try {
       await supabase.from("terms_acceptance").insert({
         nome: name,
@@ -1213,15 +1248,6 @@ const WhatsAppQuizDialog = ({
         complement: complemento,
       });
     } catch { /* localStorage indisponível — ignora */ }
-    // UTM tracking — registra origem (serviço, cidade, bairro, página)
-    const path = typeof window !== "undefined" ? window.location.pathname : "";
-    const utm = new URLSearchParams({
-      utm_source: "site",
-      utm_medium: "whatsapp_cta",
-      utm_campaign: (defaultService || service || "geral").toLowerCase().replace(/\s+/g, "-"),
-      utm_content: (defaultNeighborhood || neighborhood || defaultCity || finalCity || "").toLowerCase().replace(/\s+/g, "-"),
-      utm_term: path,
-    }).toString();
     try {
       // dispara evento p/ GA4/GTM se existir
       // @ts-ignore
@@ -1230,8 +1256,6 @@ const WhatsAppQuizDialog = ({
         service, city, neighborhood, page: path,
       });
     } catch {}
-    const text = encodeURIComponent(buildMessage());
-    window.open(`https://wa.me/5541997452053?text=${text}&${utm}`, "_blank", "noopener,noreferrer");
     onOpenChange(false);
     setTimeout(reset, 400);
   };
