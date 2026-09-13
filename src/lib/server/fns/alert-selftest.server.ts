@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { sendCallMeBot } from "../callmebot.server";
+import { sendCallMeBot, diagnoseApiKey } from "../callmebot.server";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -46,15 +46,31 @@ const handler = async (req: Request): Promise<Response> => {
     });
     if (!hasRole) return respond({ error: "forbidden" }, 403);
 
-    const body = (await req.json().catch(() => ({}))) as { action?: Action };
+    const body = (await req.json().catch(() => ({}))) as { action?: Action; id?: string };
     const action: Action = body?.action === "retry" ? "retry" : "test";
+    const targetId = typeof body?.id === "string" && body.id ? body.id : null;
 
     const phone = (process.env["CALLMEBOT_PHONE"] ?? "").trim().replace(/\D/g, "");
     const apikey = (process.env["CALLMEBOT_API_KEY"] ?? "").trim().replace(/\s+/g, "");
-    const secrets = { hasPhone: !!phone, hasKey: !!apikey };
+    const keyDiag = diagnoseApiKey(apikey);
+    const secrets = {
+      hasPhone: !!phone,
+      hasKey: !!apikey,
+      keyFormat: keyDiag.valid ? "ok" : keyDiag.problem,
+      keyDetail: keyDiag.detail,
+      keyLength: keyDiag.length,
+    };
 
     if (!secrets.hasPhone || !secrets.hasKey) {
       return respond({ ok: false, action, secrets, reason: "missing_secrets" }, 200);
+    }
+
+    if (!keyDiag.valid) {
+      console.error(
+        `alert-selftest: CALLMEBOT_API_KEY inválida (${keyDiag.problem}) — ${keyDiag.detail} ` +
+          `(tamanho=${keyDiag.length}, valor=${keyDiag.masked})`,
+      );
+      return respond({ ok: false, action, secrets, reason: "invalid_apikey_format" }, 200);
     }
 
     if (action === "test") {
@@ -77,14 +93,32 @@ const handler = async (req: Request): Promise<Response> => {
       return respond({ ok: wa.ok, action, secrets, whatsapp: { status: wa.status, attempts: wa.attempts, reason: wa.reason } });
     }
 
-    // retry: reenvia alertas com erro já elegíveis
-    const { data: pending } = await admin
+    // retry: reenvia alertas com erro já elegíveis (lote, ou um alerta específico).
+    const nowIso = new Date().toISOString();
+    let query = admin
       .from("admin_alert_log")
-      .select("id, alert_type, service, symptom, locality, attempts")
+      .select("id, alert_type, service, symptom, locality, attempts, retry_after")
       .eq("status", "error")
-      .lte("retry_after", new Date().toISOString())
+      .lte("retry_after", nowIso)
       .order("created_at", { ascending: true })
       .limit(10);
+    if (targetId) query = query.eq("id", targetId).limit(1);
+    const { data: pending } = await query;
+
+    if (targetId && !pending?.length) {
+      // Pode não existir, já ter sido entregue, ou ainda estar no período de espera.
+      const { data: row } = await admin
+        .from("admin_alert_log")
+        .select("status, retry_after")
+        .eq("id", targetId)
+        .maybeSingle();
+      const reason = !row
+        ? "not_found"
+        : row.status !== "error"
+          ? "not_in_error"
+          : "retry_after_not_due";
+      return respond({ ok: false, action, secrets, reason, retryAfter: row?.retry_after ?? null, processed: 0 });
+    }
 
     let recovered = 0;
     let deduped = 0;
@@ -135,7 +169,11 @@ const handler = async (req: Request): Promise<Response> => {
           attempts: (row.attempts ?? 0) + wa.attempts,
           error_reason: wa.ok ? null : `${wa.reason ?? "unknown"} (http ${wa.status})`,
           last_attempt_at: new Date().toISOString(),
-          retry_after: wa.ok ? null : new Date(Date.now() + 30 * 60_000).toISOString(),
+          // Credenciais inválidas não se resolvem no tempo: só falha transitória reagenda.
+          retry_after:
+            wa.ok || ["invalid_apikey", "invalid_apikey_format", "missing_secrets"].includes(wa.reason ?? "")
+              ? null
+              : new Date(Date.now() + 30 * 60_000).toISOString(),
         })
         .eq("id", row.id);
     }
