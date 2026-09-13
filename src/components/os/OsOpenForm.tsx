@@ -125,7 +125,7 @@ const OsOpenForm = () => {
       });
       setResult({ protocol, message });
       trackLeadSubmit({ label: `os_${categoryId}`, location: "ordem_de_servico", value: modality });
-      void invokeFunction("n", {
+      void invokeFunction("notify-admin", {
         body: {
           type: "service_order",
           data: {
