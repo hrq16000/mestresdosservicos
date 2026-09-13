@@ -475,14 +475,16 @@ const AlertasTriagem = () => {
                   <Skeleton key={i} className="h-24 w-full rounded-lg" />
                 ))}
 
-              {!loading && rows.length === 0 && (
+              {!loading && filtered.length === 0 && (
                 <p className="rounded-lg border bg-card p-6 text-center text-sm text-muted-foreground">
-                  Nenhum alerta registrado ainda.
+                  {rows.length === 0
+                    ? "Nenhum alerta registrado ainda."
+                    : "Nenhum alerta corresponde aos filtros."}
                 </p>
               )}
 
               {!loading &&
-                rows.map((r) => (
+                pageRows.map((r) => (
                   <article
                     key={r.id}
                     className="animate-fade-in rounded-lg border bg-card p-3 sm:p-4 transition-shadow hover:shadow-md"
