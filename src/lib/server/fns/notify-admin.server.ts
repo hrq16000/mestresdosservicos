@@ -1,5 +1,5 @@
 import { externalFetch } from "../externalFetch.server";
-import { sendCallMeBot } from "../callmebot.server";
+import { sendCallMeBot, diagnoseApiKey } from "../callmebot.server";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -139,6 +139,19 @@ async function isDuplicate(meta: AlertMeta, windowMs = 60_000): Promise<boolean>
   }
 }
 
+/** Falhas de credencial não se resolvem sozinhas — não agendamos retry automático. */
+const CREDENTIAL_FAILURES = new Set(["missing_secrets", "invalid_apikey", "invalid_apikey_format"]);
+
+export function retryAfterFor(
+  wa: { ok: boolean; reason?: string },
+  now = Date.now(),
+): string | null {
+  if (wa.ok) return null;
+  if (CREDENTIAL_FAILURES.has(wa.reason ?? "")) return null;
+  // Fallback seguro: falhas transitórias ficam elegíveis a reprocessamento em 10 min.
+  return new Date(now + 10 * 60_000).toISOString();
+}
+
 async function logAlert(
   meta: AlertMeta,
   wa: { ok: boolean; attempts: number; reason?: string; status: number },
@@ -155,8 +168,7 @@ async function logAlert(
         attempts: wa.attempts,
         error_reason: failed ? `${wa.reason ?? "unknown"} (http ${wa.status})` : null,
         last_attempt_at: new Date().toISOString(),
-        // Fallback seguro: falhas ficam elegíveis a reprocessamento em 10 min.
-        retry_after: failed ? new Date(Date.now() + 10 * 60_000).toISOString() : null,
+        retry_after: retryAfterFor(wa),
       })
       .select("id")
       .single();
@@ -223,6 +235,17 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
     const shouldWhats = payload.type !== "frontend_error" || payload.alertWhatsApp;
+    if (shouldWhats) {
+      // Diagnóstico explícito de configuração antes do envio (sem expor a chave).
+      const diag = diagnoseApiKey(process.env["CALLMEBOT_API_KEY"]);
+      if (!diag.valid) {
+        console.error(
+          `notify-admin: CALLMEBOT_API_KEY em formato inválido → ${diag.problem} — ${diag.detail} ` +
+            `(tamanho=${diag.length}, valor=${diag.masked}). ` +
+            "Corrija o segredo CALLMEBOT_API_KEY; alertas de WhatsApp continuarão falhando até lá.",
+        );
+      }
+    }
     const wa = shouldWhats
       ? await sendWhats(message)
       : { ok: true, status: 0, body: "skipped", attempts: 0 };
