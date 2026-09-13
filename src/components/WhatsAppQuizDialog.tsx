@@ -1133,17 +1133,24 @@ const WhatsAppQuizDialog = ({
       toast.error("Informe cidade e bairro antes de enviar.");
       return;
     }
+    // O endereço e a confirmação vivem na etapa 2.3. Se faltarem, voltamos até lá:
+    // avisar sem levar o usuário ao campo deixava a tela travada, sem saída visível.
+    const goToAddressStep = (focusId: string, message: string) => {
+      toast.error(message);
+      setStep(2);
+      setStep2Sub(2);
+      setTimeout(() => {
+        const el = document.getElementById(focusId);
+        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+        (el as HTMLElement | null)?.focus?.();
+      }, 250);
+    };
     if (address.trim().length < 5) {
-      toast.error("Informe o endereço (rua e número) antes de enviar.");
-      const el = document.getElementById("endereco");
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
-      el?.focus();
+      goToAddressStep("endereco", "Informe o endereço (rua e número) antes de enviar.");
       return;
     }
     if (!addressConfirmed) {
-      toast.error("Confirme que o endereço está correto antes de enviar.");
-      const el = document.getElementById("addr-confirm");
-      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      goToAddressStep("addr-confirm", "Confirme que o endereço está correto antes de enviar.");
       return;
     }
     if (focusFirstInvalid(["name", "phone", "accepted"])) return;
