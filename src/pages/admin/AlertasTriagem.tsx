@@ -507,15 +507,73 @@ const AlertasTriagem = () => {
                         <StatusIcon status={r.status} /> {STATUS_LABEL[r.status]}
                       </span>
                     </div>
-                    <footer className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                    <footer className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                       <span>{new Date(r.created_at).toLocaleString("pt-BR")}</span>
                       <span>{r.attempts} tentativa(s)</span>
                       {r.error_reason && (
                         <span className="text-destructive break-all">motivo: {r.error_reason}</span>
                       )}
+                      {r.status === "error" && r.retry_after && (
+                        <span>
+                          nova tentativa a partir de {new Date(r.retry_after).toLocaleString("pt-BR")}
+                        </span>
+                      )}
+                      {r.status === "error" && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="ml-auto min-h-9 gap-1.5"
+                          disabled={
+                            retryingId === r.id ||
+                            !r.retry_after ||
+                            new Date(r.retry_after).getTime() > Date.now()
+                          }
+                          onClick={() => void retryOne(r)}
+                          title={
+                            !r.retry_after
+                              ? "Falha de credencial: corrija a configuração do canal antes de reenviar."
+                              : new Date(r.retry_after).getTime() > Date.now()
+                                ? "Aguardando o intervalo de espera."
+                                : "Reenviar este alerta"
+                          }
+                        >
+                          <RotateCcw
+                            className={`h-3.5 w-3.5 ${retryingId === r.id ? "animate-spin" : ""}`}
+                            aria-hidden="true"
+                          />
+                          Reprocessar
+                        </Button>
+                      )}
                     </footer>
                   </article>
                 ))}
+
+              {!loading && filtered.length > PAGE_SIZE && (
+                <nav
+                  aria-label="Paginação de alertas"
+                  className="flex items-center justify-between gap-2 pt-2"
+                >
+                  <Button
+                    variant="outline"
+                    className="min-h-11"
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  >
+                    Anterior
+                  </Button>
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    Página {currentPage} de {totalPages} · {filtered.length} alerta(s)
+                  </span>
+                  <Button
+                    variant="outline"
+                    className="min-h-11"
+                    disabled={currentPage >= totalPages}
+                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  >
+                    Próxima
+                  </Button>
+                </nav>
+              )}
             </div>
           </div>
         </main>
