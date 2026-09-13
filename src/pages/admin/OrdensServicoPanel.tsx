@@ -195,7 +195,7 @@ const OrdensServicoPanel = () => {
       if (logError) console.error("Falha ao registrar log de status:", logError.message);
 
       // Notificação automática (anti-spam e rate limit ficam no servidor).
-      void invokeFunction("n", {
+      void invokeFunction("notify-admin", {
         body: {
           type: "service_order_status",
           data: {
