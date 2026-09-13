@@ -1,48 +1,59 @@
-# Roadmap de Melhorias — Mestre dos Serviços
+# Áreas de acesso: cliente, atendente e admin
 
-Você listou 13 frentes de trabalho de porte alto. Executar tudo em uma única entrega inflaria o PR, aumentaria risco de regressão (o site já teve tela branca duas vezes esse mês) e gastaria créditos desproporcionalmente. Proponho quebrar em 4 ondas entregáveis, cada uma auto-contida e verificável. Confirme a ordem (ou reprioritize) que eu executo onda a onda.
+Você pediu 19 itens. Eles se organizam em 5 blocos. Antes deles, dois pontos que precisam de decisão sua.
 
-## Onda 1 — Segurança e Rastreabilidade (base)
-Foco: fechar o ciclo do finding de hoje e blindar novas regressões.
+## Dois bloqueios
 
-1. **Re-scan de segurança** e report de findings zerados (ou lista residual).
-2. **Audit log de quiz-photos**: tabela `storage_audit_log` (bucket, path, action, actor, ip, ua, ts) alimentada pela edge function `quiz-upload` em upload e por uma nova `quiz-delete` em deletes. Painel admin lista/filtra por período/action.
-3. **Signed upload URLs**: `quiz-upload` deixa de receber o binário e passa a emitir `createSignedUploadUrl` (TTL 5min). Frontend faz `PUT` direto no Storage. Reduz superfície do service role, mantém validação de MIME/tamanho no callback de finalização.
-4. **CI security gate**: workflow `security-scan.yml` que roda a cada PR, consulta `security--get_scan_results` via script Node autenticado e falha o job se houver findings `level=warn|error` novos vs. baseline commitado em `.security/baseline.json`.
+**1. Chave do CallMeBot.** Você enviou apenas o número (41997452053). Falta a chave (a senha numérica que o próprio CallMeBot devolve no WhatsApp quando você ativa o bot). Sem ela, nenhum alerta sai. Assim que você mandar, eu salvo e disparo um alerta de teste para confirmar a chegada.
 
-## Onda 2 — CI/CD Rígido (qualidade de deploy)
-Foco: nenhum deploy quebrado passa.
+**2. Entrar só com o número do WhatsApp não é seguro sozinho.** Se a área do cliente abrir apenas digitando o número, qualquer pessoa que saiba o número de outro cliente vê endereço, fotos e histórico dele. Para ser realmente "só o WhatsApp", é preciso enviar um código de 6 dígitos para aquele número — e o CallMeBot só envia para o seu próprio aparelho, não para clientes. Três saídas:
 
-5. **Smoke test no PR e pré-deploy**: workflow `smoke.yml` roda `vitest src/test/smoke.test.tsx` + `playwright e2e/smoke.spec.ts` em toda PR e como gate no `build.yml` antes do publish.
-6. **Sitemap CI check**: novo `scripts/validate-sitemap-live.ts` que (a) parseia `sitemap-index.xml`, (b) valida cada sub-sitemap, (c) amostra 50 URLs (todas as `/facilities/*` + amostra estatística de `/tecnicos/:cidade/:bairro`), (d) faz `HEAD` esperando 200 e (e) verifica canonical == URL requisitada. Falha o CI em qualquer 4xx/5xx ou canonical divergente.
-7. **JSON-LD test**: `scripts/validate-schemas.ts` já existe; estender para exigir `Service`+`FAQPage`+`AggregateRating`+`BreadcrumbList` em toda rota de `/tecnicos/:cidade/:bairro`, `/servicos/*/:cidade` e `/facilities/*`. Roda no `prebuild`.
-8. **Crawler 404 estendido**: refatorar o crawler existente para (a) baixar `/` e cada rota-chave, (b) extrair `@font-face src`, `background-image: url(...)` de CSS bundlado e inline, (c) reportar slug + asset quebrado, (d) falhar o job.
+- **A) Número + últimos 4 dígitos + protocolo** (o que existe hoje, porém dentro de uma área com todas as OS daquele número). Sem conta, sem senha, e razoavelmente protegido.
+- **B) Número + senha** criada na primeira visita. Continua "entrar pelo WhatsApp", com senha.
+- **C) Código por WhatsApp de verdade**, contratando um provedor de envio (custo mensal).
 
-## Onda 3 — Observabilidade e Analytics
-Foco: enxergar o que acontece em produção.
+Vou assumir **B** se você não responder, por ser o equilíbrio entre simples e seguro.
 
-9. **Sentry alerts**: configurar alert rule via API para `error.type:ChunkLoadError`, `error.type:HydrationError` e `transaction.op:pageload && duration:>5s`. Notificação por e-mail (`pingsolucoes@gmail.com`) e webhook para a edge function `notify-admin` (WhatsApp). Requer `SENTRY_AUTH_TOKEN` (você precisa colar).
-10. **Frontend tracking WhatsApp/CTA**: `src/lib/track.ts` já tem `trackWhatsAppClick`. Estender com dimensões custom `utm_source=<page>`, `utm_medium=whatsapp|call`, `utm_term=<bairro>`, `utm_content=<servico>`. Espelhar no Sentry via `Sentry.addBreadcrumb`.
-11. **Playwright mobile CTA test**: `e2e/cta-tracking.spec.ts` — viewport iPhone 14, clica WhatsApp e "Ligar" em 3 páginas representativas, intercepta requests a `google-analytics.com/g/collect` e valida `utm_term`/`utm_content` nos params.
-12. **PR comment bot**: workflow `pr-report.yml` roda Lighthouse CI + crawler 404, posta comment estruturado (tabela markdown) via `actions/github-script`. Marca regressão quando `LCP > baseline + 15%` ou novos assets 404.
+## Bloco 1 — Acessos e permissões (base de tudo)
 
-## Onda 4 — Performance e Manutenção Contínua
-Foco: manter os ganhos.
+- Perfis: `cliente`, `atendente`, `admin`.
+- Login de cliente por número de WhatsApp + senha; vê **apenas** as OS e triagens do próprio número.
+- Login de atendente; vê **apenas** as OS atribuídas a ele, sem acesso ao painel admin.
+- Você cria e atribui as contas de atendente pelo painel admin.
+- Regras de acesso no banco garantem o isolamento, não só a tela.
 
-13. **Preload crítico por rota**: identificar hero image e fonte principal de cada template, injetar `<link rel="preload" as="image" fetchpriority="high">` via `Helmet` condicional. Medir LCP pré/pós em `PERF-REPORT-*.md`.
-14. **Baseline Lighthouse automático**: workflow agendado `nightly-perf.yml` roda Lighthouse nos 10 posts/páginas mais acessadas (fonte: `web_vitals` table, top-10 por `route` últimos 7d), compara com `.lighthouse-baseline.json` e — se todas as métricas estiverem dentro dos thresholds (LCP +10%, CLS +0.02, INP +50ms) — abre PR automático atualizando o baseline via `peter-evans/create-pull-request`.
+## Bloco 2 — Área do cliente
 
-## Riscos e dependências
-- **Signed upload URLs (item 3)** muda o contrato do frontend do quiz. Precisa ser testado em produção antes do release final; sugiro feature flag `VITE_QUIZ_SIGNED_UPLOAD=true` para rollback rápido.
-- **Sentry alerts (item 9)** requer `SENTRY_AUTH_TOKEN` com permissão `project:write`. Vou te pedir via `add_secret` quando iniciar a Onda 3.
-- **PR comment bot (item 12)** requer que o repo tenha `GITHUB_TOKEN` disponível (nativo em `pull_request` events; sem ação sua).
-- **Baseline Lighthouse (item 14)** requer que a URL de produção seja pública e responda em ~1min por página; 10 páginas × 3 runs ≈ 15min de wall clock.
+- Página com a lista das OS do cliente, linha do tempo de status atualizando sozinha e os anexos enviados.
+- Mesma linha do tempo para as triagens (pedidos abertos pelo WhatsApp).
+- Página para o cliente pedir aviso automático a cada mudança de status.
 
-## Como quero prosseguir
-Confirme uma das opções:
+## Bloco 3 — Painel do atendente
 
-- **A)** Rodar as 4 ondas em sequência (4 mensagens minhas, uma por onda). Recomendado — cada onda é testada isoladamente.
-- **B)** Priorizar apenas Ondas 1+2 agora (segurança + CI) e deixar 3+4 para depois.
-- **C)** Reordenar / cortar itens específicos. Diga quais.
+- Tela pensada para celular: lista das OS em aberto dele, troca de status em um toque, observação interna.
+- Sem nenhum acesso às áreas de admin.
 
-Aguardando sua escolha para começar.
+## Bloco 4 — Painel admin
+
+- Seção de triagens com filtros por serviço, localidade e status e atualização em tempo real.
+- Seção de clientes: quem já abriu OS, quantas, e se o alerta no WhatsApp chegou.
+- Ordens de serviço: busca por Código Único e paginação.
+- Ordens abertas por bairro (somente aqui, como você escolheu).
+
+## Bloco 5 — Anexos, alertas e testes
+
+- No formulário de OS: prévia da foto, aviso de tipo e tamanho antes de enviar.
+- Alerta de triagem e de OS indo pelo CallMeBot com a chave real, com nova tentativa automática em caso de falha.
+- Teste automatizado do fluxo completo em tela de celular: preencher, anexar, abrir o WhatsApp e acompanhar a linha do tempo.
+
+## Notas técnicas
+
+- Perfis em tabela `user_roles` já existente (enum `app_role` ganha `cliente` e `atendente`); `service_orders` ganha `assigned_to` e `customer_user_id`; políticas de acesso por `auth.uid()` e `has_role`.
+- Vínculo das OS antigas ao cliente pelo número normalizado do WhatsApp.
+- Rotas novas sob `_authenticated` para cliente e atendente; admin permanece separado.
+- Tempo real via canais do Supabase em `service_orders` e `terms_acceptance` (triagens).
+- Alertas continuam passando por `notify-admin`, agora com a chave válida e diagnóstico já implementado.
+
+## Ordem de entrega
+
+Blocos 1 → 2 → 3 → 4 → 5, cada um verificável no navegador antes do seguinte.
