@@ -80,6 +80,7 @@ interface ServiceOrder {
   status: Status;
   admin_notes: string | null;
   status_updated_at: string;
+  assigned_to: string | null;
   accepted_at: string;
   created_at: string;
 }
@@ -103,6 +104,9 @@ const OrdensServicoPanel = () => {
   const [editStatus, setEditStatus] = useState<Status>("recebida");
   const [editNotes, setEditNotes] = useState("");
   const [saving, setSaving] = useState(false);
+  const [staff, setStaff] = useState<{ user_id: string; nome: string; ativo: boolean }[]>([]);
+  const [editAssignee, setEditAssignee] = useState<string>("none");
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
@@ -142,6 +146,14 @@ const OrdensServicoPanel = () => {
     if (isAdmin) load();
   }, [isAdmin]);
 
+  // Lista de atendentes para atribuição das ordens.
+  useEffect(() => {
+    if (!isAdmin) return;
+    void invokeFunction<{ staff: { user_id: string; nome: string; ativo: boolean }[] }>("staff-admin", {
+      body: { action: "list" },
+    }).then(({ data }) => setStaff(data?.staff ?? []));
+  }, [isAdmin]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const loc = localityFilter.trim().toLowerCase();
@@ -161,10 +173,23 @@ const OrdensServicoPanel = () => {
     });
   }, [rows, search, statusFilter, localityFilter, serviceFilter]);
 
+  const PAGE_SIZE = 25;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const paged = useMemo(
+    () => filtered.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE),
+    [filtered, currentPage],
+  );
+
+  useEffect(() => {
+    setPage(0);
+  }, [search, statusFilter, localityFilter, serviceFilter]);
+
   const openDetails = (r: ServiceOrder) => {
     setSelected(r);
     setEditStatus(r.status);
     setEditNotes(r.admin_notes ?? "");
+    setEditAssignee(r.assigned_to ?? "none");
   };
 
   const save = async () => {
@@ -173,7 +198,11 @@ const OrdensServicoPanel = () => {
     const previous = selected.status;
     const { error } = await supabase
       .from("service_orders")
-      .update({ status: editStatus, admin_notes: editNotes.trim() || null })
+      .update({
+        status: editStatus,
+        admin_notes: editNotes.trim() || null,
+        assigned_to: editAssignee === "none" ? null : editAssignee,
+      })
       .eq("id", selected.id);
     if (error) {
       setSaving(false);
@@ -316,18 +345,19 @@ const OrdensServicoPanel = () => {
                   <TableHead>Status</TableHead>
                   <TableHead>Mídia</TableHead>
                   <TableHead>Origem</TableHead>
+                  <TableHead>Atendente</TableHead>
                   <TableHead>Criado</TableHead>
                   <TableHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {loading && (
-                  <TableRow><TableCell colSpan={8} className="text-center py-8"><Loader2 className="h-5 w-5 animate-spin inline" /></TableCell></TableRow>
+                  <TableRow><TableCell colSpan={9} className="text-center py-8"><Loader2 className="h-5 w-5 animate-spin inline" /></TableCell></TableRow>
                 )}
                 {!loading && filtered.length === 0 && (
-                  <TableRow><TableCell colSpan={8} className="text-center py-8 text-muted-foreground">Nenhuma OS encontrada.</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={9} className="text-center py-8 text-muted-foreground">Nenhuma OS encontrada.</TableCell></TableRow>
                 )}
-                {filtered.map((r) => (
+                {paged.map((r) => (
                   <TableRow key={r.id}>
                     <TableCell className="font-mono text-xs">{r.protocol}</TableCell>
                     <TableCell>{r.name}</TableCell>
@@ -337,6 +367,9 @@ const OrdensServicoPanel = () => {
                     </TableCell>
                     <TableCell>{(r.media_refs ?? []).length}</TableCell>
                     <TableCell className="text-xs text-muted-foreground truncate max-w-[160px]">{r.route ?? "—"}</TableCell>
+                    <TableCell className="text-xs">
+                      {staff.find((s) => s.user_id === r.assigned_to)?.nome ?? "—"}
+                    </TableCell>
                     <TableCell className="text-xs">{new Date(r.created_at).toLocaleString("pt-BR")}</TableCell>
                     <TableCell>
                       <Button size="sm" variant="ghost" onClick={() => openDetails(r)}>
@@ -348,6 +381,27 @@ const OrdensServicoPanel = () => {
               </TableBody>
             </Table>
           </div>
+
+          {filtered.length > PAGE_SIZE && (
+            <nav className="flex items-center justify-between gap-3" aria-label="Paginação das ordens">
+              <span className="text-xs text-muted-foreground">
+                {currentPage * PAGE_SIZE + 1}–{Math.min((currentPage + 1) * PAGE_SIZE, filtered.length)} de {filtered.length}
+              </span>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={currentPage === 0}>
+                  Anterior
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+                  disabled={currentPage >= pageCount - 1}
+                >
+                  Próxima
+                </Button>
+              </div>
+            </nav>
+          )}
         </main>
 
         <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
@@ -411,6 +465,18 @@ const OrdensServicoPanel = () => {
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent className="bg-background z-50">
                           {STATUSES.map((s) => <SelectItem key={s} value={s}>{STATUS_LABEL[s]}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
+                      <label className="text-xs text-muted-foreground">Atendente responsável</label>
+                      <Select value={editAssignee} onValueChange={setEditAssignee}>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent className="bg-background z-50">
+                          <SelectItem value="none">Sem atendente</SelectItem>
+                          {staff.filter((s) => s.ativo).map((s) => (
+                            <SelectItem key={s.user_id} value={s.user_id}>{s.nome}</SelectItem>
+                          ))}
                         </SelectContent>
                       </Select>
                     </div>

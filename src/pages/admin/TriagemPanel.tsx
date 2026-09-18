@@ -141,6 +141,19 @@ const TriagemPanel = () => {
     load();
   }, []);
 
+  // Novas triagens aparecem sozinhas, sem precisar recarregar a página.
+  useEffect(() => {
+    const channel = supabase
+      .channel("admin-triagens")
+      .on("postgres_changes", { event: "*", schema: "public", table: "terms_acceptance" }, () => {
+        void load();
+      })
+      .subscribe();
+    return () => {
+      void supabase.removeChannel(channel);
+    };
+  }, []);
+
   const filtered = useMemo(() => {
     const term = q.trim().toLowerCase();
     const list = rows.filter((r) => {

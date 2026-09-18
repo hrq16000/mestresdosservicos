@@ -29,6 +29,7 @@ import { Route as AssistenciaTecnicaCuritibaRouteImport } from './routes/assiste
 import { Route as AssistenciaTecnicaEmpresasCuritibaRouteImport } from './routes/assistencia-tecnica-empresas-curitiba'
 import { Route as AssistenciaTecnicaPinhaisRouteImport } from './routes/assistencia-tecnica-pinhais'
 import { Route as AssistenciaTecnicaSaoJoseDosPinhaisRouteImport } from './routes/assistencia-tecnica-sao-jose-dos-pinhais'
+import { Route as AtendenteRouteImport } from './routes/atendente'
 import { Route as AtendimentoRemotoRouteImport } from './routes/atendimento-remoto'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvaliacoesRouteImport } from './routes/avaliacoes'
@@ -313,6 +314,8 @@ import { Route as UpgradeSsdVideogameRouteImport } from './routes/upgrade-ssd-vi
 import { Route as AdminAlertasTriagemRouteImport } from './routes/admin/alertas-triagem'
 import { Route as AdminAnalyticsConversaoRouteImport } from './routes/admin/analytics-conversao'
 import { Route as AdminArticleAssetsRouteImport } from './routes/admin/article-assets'
+import { Route as AdminAtendentesRouteImport } from './routes/admin.atendentes'
+import { Route as AdminClientesRouteImport } from './routes/admin.clientes'
 import { Route as AdminConversoesRouteImport } from './routes/admin/conversoes'
 import { Route as AdminDepoimentosRouteImport } from './routes/admin/depoimentos'
 import { Route as AdminDiagnosticosRouteImport } from './routes/admin/diagnosticos'
@@ -356,6 +359,8 @@ import { Route as BairroXaximCuritibaRouteImport } from './routes/bairro/xaxim-c
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CapitalSlugRouteImport } from './routes/capital/$slug'
 import { Route as ChamadoConsultaRouteImport } from './routes/chamado/consulta'
+import { Route as ClienteIndexRouteImport } from './routes/cliente.index'
+import { Route as ClienteEntrarRouteImport } from './routes/cliente.entrar'
 import { Route as ConsertoVideoGameBairroSlugRouteImport } from './routes/conserto-video-game/$bairroSlug'
 import { Route as ConstrucaoSlugRouteImport } from './routes/construcao/$slug'
 import { Route as EletronicosSlugRouteImport } from './routes/eletronicos/$slug'
@@ -512,6 +517,11 @@ const AssistenciaTecnicaSaoJoseDosPinhaisRoute =
     path: '/assistencia-tecnica-sao-jose-dos-pinhais',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AtendenteRoute = AtendenteRouteImport.update({
+  id: '/atendente',
+  path: '/atendente',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AtendimentoRemotoRoute = AtendimentoRemotoRouteImport.update({
   id: '/atendimento-remoto',
   path: '/atendimento-remoto',
@@ -2029,6 +2039,16 @@ const AdminArticleAssetsRoute = AdminArticleAssetsRouteImport.update({
   path: '/article-assets',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAtendentesRoute = AdminAtendentesRouteImport.update({
+  id: '/atendentes',
+  path: '/atendentes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminClientesRoute = AdminClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminConversoesRoute = AdminConversoesRouteImport.update({
   id: '/conversoes',
   path: '/conversoes',
@@ -2243,6 +2263,16 @@ const CapitalSlugRoute = CapitalSlugRouteImport.update({
 const ChamadoConsultaRoute = ChamadoConsultaRouteImport.update({
   id: '/chamado/consulta',
   path: '/chamado/consulta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClienteIndexRoute = ClienteIndexRouteImport.update({
+  id: '/cliente/',
+  path: '/cliente/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClienteEntrarRoute = ClienteEntrarRouteImport.update({
+  id: '/cliente/entrar',
+  path: '/cliente/entrar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsertoVideoGameBairroSlugRoute =
@@ -2524,6 +2554,7 @@ export interface FileRoutesByFullPath {
   '/assistencia-tecnica-empresas-curitiba': typeof AssistenciaTecnicaEmpresasCuritibaRoute
   '/assistencia-tecnica-pinhais': typeof AssistenciaTecnicaPinhaisRoute
   '/assistencia-tecnica-sao-jose-dos-pinhais': typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  '/atendente': typeof AtendenteRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
@@ -2808,6 +2839,8 @@ export interface FileRoutesByFullPath {
   '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
+  '/admin/atendentes': typeof AdminAtendentesRoute
+  '/admin/clientes': typeof AdminClientesRoute
   '/admin/conversoes': typeof AdminConversoesRoute
   '/admin/depoimentos': typeof AdminDepoimentosRoute
   '/admin/diagnosticos': typeof AdminDiagnosticosRoute
@@ -2851,6 +2884,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/capital/$slug': typeof CapitalSlugRoute
   '/chamado/consulta': typeof ChamadoConsultaRoute
+  '/cliente/entrar': typeof ClienteEntrarRoute
   '/conserto-video-game/$bairroSlug': typeof ConsertoVideoGameBairroSlugRoute
   '/construcao/$slug': typeof ConstrucaoSlugRouteWithChildren
   '/eletronicos/$slug': typeof EletronicosSlugRouteWithChildren
@@ -2886,6 +2920,7 @@ export interface FileRoutesByFullPath {
   '/servicos/redes-e-wifi': typeof ServicosRedesEWifiRoute
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
+  '/cliente/': typeof ClienteIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -2920,6 +2955,7 @@ export interface FileRoutesByTo {
   '/assistencia-tecnica-empresas-curitiba': typeof AssistenciaTecnicaEmpresasCuritibaRoute
   '/assistencia-tecnica-pinhais': typeof AssistenciaTecnicaPinhaisRoute
   '/assistencia-tecnica-sao-jose-dos-pinhais': typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  '/atendente': typeof AtendenteRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
@@ -3204,6 +3240,8 @@ export interface FileRoutesByTo {
   '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
+  '/admin/atendentes': typeof AdminAtendentesRoute
+  '/admin/clientes': typeof AdminClientesRoute
   '/admin/conversoes': typeof AdminConversoesRoute
   '/admin/depoimentos': typeof AdminDepoimentosRoute
   '/admin/diagnosticos': typeof AdminDiagnosticosRoute
@@ -3247,6 +3285,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/capital/$slug': typeof CapitalSlugRoute
   '/chamado/consulta': typeof ChamadoConsultaRoute
+  '/cliente/entrar': typeof ClienteEntrarRoute
   '/conserto-video-game/$bairroSlug': typeof ConsertoVideoGameBairroSlugRoute
   '/construcao/$slug': typeof ConstrucaoSlugRouteWithChildren
   '/eletronicos/$slug': typeof EletronicosSlugRouteWithChildren
@@ -3282,6 +3321,7 @@ export interface FileRoutesByTo {
   '/servicos/redes-e-wifi': typeof ServicosRedesEWifiRoute
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
+  '/cliente': typeof ClienteIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -3317,6 +3357,7 @@ export interface FileRoutesById {
   '/assistencia-tecnica-empresas-curitiba': typeof AssistenciaTecnicaEmpresasCuritibaRoute
   '/assistencia-tecnica-pinhais': typeof AssistenciaTecnicaPinhaisRoute
   '/assistencia-tecnica-sao-jose-dos-pinhais': typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  '/atendente': typeof AtendenteRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
@@ -3601,6 +3642,8 @@ export interface FileRoutesById {
   '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
+  '/admin/atendentes': typeof AdminAtendentesRoute
+  '/admin/clientes': typeof AdminClientesRoute
   '/admin/conversoes': typeof AdminConversoesRoute
   '/admin/depoimentos': typeof AdminDepoimentosRoute
   '/admin/diagnosticos': typeof AdminDiagnosticosRoute
@@ -3644,6 +3687,7 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/capital/$slug': typeof CapitalSlugRoute
   '/chamado/consulta': typeof ChamadoConsultaRoute
+  '/cliente/entrar': typeof ClienteEntrarRoute
   '/conserto-video-game/$bairroSlug': typeof ConsertoVideoGameBairroSlugRoute
   '/construcao/$slug': typeof ConstrucaoSlugRouteWithChildren
   '/eletronicos/$slug': typeof EletronicosSlugRouteWithChildren
@@ -3679,6 +3723,7 @@ export interface FileRoutesById {
   '/servicos/redes-e-wifi': typeof ServicosRedesEWifiRoute
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
+  '/cliente/': typeof ClienteIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -3715,6 +3760,7 @@ export interface FileRouteTypes {
     | '/assistencia-tecnica-empresas-curitiba'
     | '/assistencia-tecnica-pinhais'
     | '/assistencia-tecnica-sao-jose-dos-pinhais'
+    | '/atendente'
     | '/atendimento-remoto'
     | '/auth'
     | '/avaliacoes'
@@ -3999,6 +4045,8 @@ export interface FileRouteTypes {
     | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
+    | '/admin/atendentes'
+    | '/admin/clientes'
     | '/admin/conversoes'
     | '/admin/depoimentos'
     | '/admin/diagnosticos'
@@ -4042,6 +4090,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/capital/$slug'
     | '/chamado/consulta'
+    | '/cliente/entrar'
     | '/conserto-video-game/$bairroSlug'
     | '/construcao/$slug'
     | '/eletronicos/$slug'
@@ -4077,6 +4126,7 @@ export interface FileRouteTypes {
     | '/servicos/redes-e-wifi'
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
+    | '/cliente/'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -4111,6 +4161,7 @@ export interface FileRouteTypes {
     | '/assistencia-tecnica-empresas-curitiba'
     | '/assistencia-tecnica-pinhais'
     | '/assistencia-tecnica-sao-jose-dos-pinhais'
+    | '/atendente'
     | '/atendimento-remoto'
     | '/auth'
     | '/avaliacoes'
@@ -4395,6 +4446,8 @@ export interface FileRouteTypes {
     | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
+    | '/admin/atendentes'
+    | '/admin/clientes'
     | '/admin/conversoes'
     | '/admin/depoimentos'
     | '/admin/diagnosticos'
@@ -4438,6 +4491,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/capital/$slug'
     | '/chamado/consulta'
+    | '/cliente/entrar'
     | '/conserto-video-game/$bairroSlug'
     | '/construcao/$slug'
     | '/eletronicos/$slug'
@@ -4473,6 +4527,7 @@ export interface FileRouteTypes {
     | '/servicos/redes-e-wifi'
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
+    | '/cliente'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -4507,6 +4562,7 @@ export interface FileRouteTypes {
     | '/assistencia-tecnica-empresas-curitiba'
     | '/assistencia-tecnica-pinhais'
     | '/assistencia-tecnica-sao-jose-dos-pinhais'
+    | '/atendente'
     | '/atendimento-remoto'
     | '/auth'
     | '/avaliacoes'
@@ -4791,6 +4847,8 @@ export interface FileRouteTypes {
     | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
+    | '/admin/atendentes'
+    | '/admin/clientes'
     | '/admin/conversoes'
     | '/admin/depoimentos'
     | '/admin/diagnosticos'
@@ -4834,6 +4892,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/capital/$slug'
     | '/chamado/consulta'
+    | '/cliente/entrar'
     | '/conserto-video-game/$bairroSlug'
     | '/construcao/$slug'
     | '/eletronicos/$slug'
@@ -4869,6 +4928,7 @@ export interface FileRouteTypes {
     | '/servicos/redes-e-wifi'
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
+    | '/cliente/'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -4904,6 +4964,7 @@ export interface RootRouteChildren {
   AssistenciaTecnicaEmpresasCuritibaRoute: typeof AssistenciaTecnicaEmpresasCuritibaRoute
   AssistenciaTecnicaPinhaisRoute: typeof AssistenciaTecnicaPinhaisRoute
   AssistenciaTecnicaSaoJoseDosPinhaisRoute: typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  AtendenteRoute: typeof AtendenteRoute
   AtendimentoRemotoRoute: typeof AtendimentoRemotoRoute
   AuthRoute: typeof AuthRoute
   AvaliacoesRoute: typeof AvaliacoesRoute
@@ -5202,6 +5263,7 @@ export interface RootRouteChildren {
   BairroXaximCuritibaRoute: typeof BairroXaximCuritibaRoute
   CapitalSlugRoute: typeof CapitalSlugRoute
   ChamadoConsultaRoute: typeof ChamadoConsultaRoute
+  ClienteEntrarRoute: typeof ClienteEntrarRoute
   GuiasComoEscolherUmaWorkstationRoute: typeof GuiasComoEscolherUmaWorkstationRoute
   GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute: typeof GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute
   LocalSlugRoute: typeof LocalSlugRoute
@@ -5209,6 +5271,7 @@ export interface RootRouteChildren {
   PmocVerificarRoute: typeof PmocVerificarRoute
   ProblemasComputadorLentoRoute: typeof ProblemasComputadorLentoRoute
   ProblemasNotebookNaoLigaRoute: typeof ProblemasNotebookNaoLigaRoute
+  ClienteIndexRoute: typeof ClienteIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiFnNameRoute: typeof ApiFnNameRoute
   ConsertoTvSmartBairroCidadeBairroRoute: typeof ConsertoTvSmartBairroCidadeBairroRoute
@@ -5354,6 +5417,13 @@ declare module '@tanstack/react-router' {
       path: '/assistencia-tecnica-sao-jose-dos-pinhais'
       fullPath: '/assistencia-tecnica-sao-jose-dos-pinhais'
       preLoaderRoute: typeof AssistenciaTecnicaSaoJoseDosPinhaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atendente': {
+      id: '/atendente'
+      path: '/atendente'
+      fullPath: '/atendente'
+      preLoaderRoute: typeof AtendenteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/atendimento-remoto': {
@@ -7344,6 +7414,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminArticleAssetsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/atendentes': {
+      id: '/admin/atendentes'
+      path: '/atendentes'
+      fullPath: '/admin/atendentes'
+      preLoaderRoute: typeof AdminAtendentesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/clientes': {
+      id: '/admin/clientes'
+      path: '/clientes'
+      fullPath: '/admin/clientes'
+      preLoaderRoute: typeof AdminClientesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/conversoes': {
       id: '/admin/conversoes'
       path: '/conversoes'
@@ -7643,6 +7727,20 @@ declare module '@tanstack/react-router' {
       path: '/chamado/consulta'
       fullPath: '/chamado/consulta'
       preLoaderRoute: typeof ChamadoConsultaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cliente/': {
+      id: '/cliente/'
+      path: '/cliente'
+      fullPath: '/cliente/'
+      preLoaderRoute: typeof ClienteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cliente/entrar': {
+      id: '/cliente/entrar'
+      path: '/cliente/entrar'
+      fullPath: '/cliente/entrar'
+      preLoaderRoute: typeof ClienteEntrarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conserto-video-game/$bairroSlug': {
@@ -7981,6 +8079,8 @@ interface AdminRouteChildren {
   AdminAlertasTriagemRoute: typeof AdminAlertasTriagemRoute
   AdminAnalyticsConversaoRoute: typeof AdminAnalyticsConversaoRoute
   AdminArticleAssetsRoute: typeof AdminArticleAssetsRoute
+  AdminAtendentesRoute: typeof AdminAtendentesRoute
+  AdminClientesRoute: typeof AdminClientesRoute
   AdminConversoesRoute: typeof AdminConversoesRoute
   AdminDepoimentosRoute: typeof AdminDepoimentosRoute
   AdminDiagnosticosRoute: typeof AdminDiagnosticosRoute
@@ -8012,6 +8112,8 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAlertasTriagemRoute: AdminAlertasTriagemRoute,
   AdminAnalyticsConversaoRoute: AdminAnalyticsConversaoRoute,
   AdminArticleAssetsRoute: AdminArticleAssetsRoute,
+  AdminAtendentesRoute: AdminAtendentesRoute,
+  AdminClientesRoute: AdminClientesRoute,
   AdminConversoesRoute: AdminConversoesRoute,
   AdminDepoimentosRoute: AdminDepoimentosRoute,
   AdminDiagnosticosRoute: AdminDiagnosticosRoute,
@@ -8301,6 +8403,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssistenciaTecnicaPinhaisRoute: AssistenciaTecnicaPinhaisRoute,
   AssistenciaTecnicaSaoJoseDosPinhaisRoute:
     AssistenciaTecnicaSaoJoseDosPinhaisRoute,
+  AtendenteRoute: AtendenteRoute,
   AtendimentoRemotoRoute: AtendimentoRemotoRoute,
   AuthRoute: AuthRoute,
   AvaliacoesRoute: AvaliacoesRoute,
@@ -8618,6 +8721,7 @@ const rootRouteChildren: RootRouteChildren = {
   BairroXaximCuritibaRoute: BairroXaximCuritibaRoute,
   CapitalSlugRoute: CapitalSlugRoute,
   ChamadoConsultaRoute: ChamadoConsultaRoute,
+  ClienteEntrarRoute: ClienteEntrarRoute,
   GuiasComoEscolherUmaWorkstationRoute: GuiasComoEscolherUmaWorkstationRoute,
   GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute:
     GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute,
@@ -8626,6 +8730,7 @@ const rootRouteChildren: RootRouteChildren = {
   PmocVerificarRoute: PmocVerificarRoute,
   ProblemasComputadorLentoRoute: ProblemasComputadorLentoRoute,
   ProblemasNotebookNaoLigaRoute: ProblemasNotebookNaoLigaRoute,
+  ClienteIndexRoute: ClienteIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiFnNameRoute: ApiFnNameRoute,
   ConsertoTvSmartBairroCidadeBairroRoute:

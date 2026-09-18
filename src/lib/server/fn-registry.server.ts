@@ -22,6 +22,7 @@ export const portedFunctions: Record<string, () => Promise<{ default: PortedHand
   "match-article-assets": () => import("./fns/match-article-assets.server"),
   "lighthouse-run": () => import("./fns/lighthouse-run.server"),
   "sitemap-status": () => import("./fns/sitemap-status.server"),
+  "staff-admin": () => import("./fns/staff-admin.server"),
 };
 
 export const portedFunctionNames = Object.keys(portedFunctions);
