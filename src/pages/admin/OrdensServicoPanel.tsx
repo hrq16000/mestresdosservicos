@@ -146,6 +146,14 @@ const OrdensServicoPanel = () => {
     if (isAdmin) load();
   }, [isAdmin]);
 
+  // Lista de atendentes para atribuição das ordens.
+  useEffect(() => {
+    if (!isAdmin) return;
+    void invokeFunction<{ staff: { user_id: string; nome: string; ativo: boolean }[] }>("staff-admin", {
+      body: { action: "list" },
+    }).then(({ data }) => setStaff(data?.staff ?? []));
+  }, [isAdmin]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const loc = localityFilter.trim().toLowerCase();
