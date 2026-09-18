@@ -198,7 +198,11 @@ const OrdensServicoPanel = () => {
     const previous = selected.status;
     const { error } = await supabase
       .from("service_orders")
-      .update({ status: editStatus, admin_notes: editNotes.trim() || null })
+      .update({
+        status: editStatus,
+        admin_notes: editNotes.trim() || null,
+        assigned_to: editAssignee === "none" ? null : editAssignee,
+      })
       .eq("id", selected.id);
     if (error) {
       setSaving(false);
