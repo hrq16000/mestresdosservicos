@@ -345,6 +345,7 @@ const OrdensServicoPanel = () => {
                   <TableHead>Status</TableHead>
                   <TableHead>Mídia</TableHead>
                   <TableHead>Origem</TableHead>
+                  <TableHead>Atendente</TableHead>
                   <TableHead>Criado</TableHead>
                   <TableHead />
                 </TableRow>
