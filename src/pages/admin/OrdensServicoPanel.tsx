@@ -367,6 +367,9 @@ const OrdensServicoPanel = () => {
                     </TableCell>
                     <TableCell>{(r.media_refs ?? []).length}</TableCell>
                     <TableCell className="text-xs text-muted-foreground truncate max-w-[160px]">{r.route ?? "—"}</TableCell>
+                    <TableCell className="text-xs">
+                      {staff.find((s) => s.user_id === r.assigned_to)?.nome ?? "—"}
+                    </TableCell>
                     <TableCell className="text-xs">{new Date(r.created_at).toLocaleString("pt-BR")}</TableCell>
                     <TableCell>
                       <Button size="sm" variant="ghost" onClick={() => openDetails(r)}>
