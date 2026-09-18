@@ -1188,15 +1188,14 @@ const WhatsAppQuizDialog = ({
     } catch {
       waWindow = null;
     }
-    if (!waWindow) {
-      // Popup bloqueado: navega na própria aba para não perder o atendimento.
+    // Popup bloqueado: NÃO navegamos agora — a navegação na própria aba
+    // descarrega a página e cancela os inserts abaixo (lead perdido).
+    // Guardamos a intenção e só redirecionamos depois de salvar tudo.
+    const needsSameTabNav = !waWindow;
+    if (needsSameTabNav) {
       toast.info("Abrindo o WhatsApp…");
-      try {
-        window.location.href = waUrl;
-      } catch {
-        toast.error("Não foi possível abrir o WhatsApp. Tente novamente.");
-      }
     }
+
 
     try {
       await supabase.from("terms_acceptance").insert({
