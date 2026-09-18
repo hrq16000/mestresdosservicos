@@ -104,6 +104,9 @@ const OrdensServicoPanel = () => {
   const [editStatus, setEditStatus] = useState<Status>("recebida");
   const [editNotes, setEditNotes] = useState("");
   const [saving, setSaving] = useState(false);
+  const [staff, setStaff] = useState<{ user_id: string; nome: string; ativo: boolean }[]>([]);
+  const [editAssignee, setEditAssignee] = useState<string>("none");
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
     const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
