@@ -173,10 +173,23 @@ const OrdensServicoPanel = () => {
     });
   }, [rows, search, statusFilter, localityFilter, serviceFilter]);
 
+  const PAGE_SIZE = 25;
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount - 1);
+  const paged = useMemo(
+    () => filtered.slice(currentPage * PAGE_SIZE, currentPage * PAGE_SIZE + PAGE_SIZE),
+    [filtered, currentPage],
+  );
+
+  useEffect(() => {
+    setPage(0);
+  }, [search, statusFilter, localityFilter, serviceFilter]);
+
   const openDetails = (r: ServiceOrder) => {
     setSelected(r);
     setEditStatus(r.status);
     setEditNotes(r.admin_notes ?? "");
+    setEditAssignee(r.assigned_to ?? "none");
   };
 
   const save = async () => {
