@@ -29,6 +29,7 @@ import { Route as AssistenciaTecnicaCuritibaRouteImport } from './routes/assiste
 import { Route as AssistenciaTecnicaEmpresasCuritibaRouteImport } from './routes/assistencia-tecnica-empresas-curitiba'
 import { Route as AssistenciaTecnicaPinhaisRouteImport } from './routes/assistencia-tecnica-pinhais'
 import { Route as AssistenciaTecnicaSaoJoseDosPinhaisRouteImport } from './routes/assistencia-tecnica-sao-jose-dos-pinhais'
+import { Route as AtendenteRouteImport } from './routes/atendente'
 import { Route as AtendimentoRemotoRouteImport } from './routes/atendimento-remoto'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AvaliacoesRouteImport } from './routes/avaliacoes'
@@ -514,6 +515,11 @@ const AssistenciaTecnicaSaoJoseDosPinhaisRoute =
     path: '/assistencia-tecnica-sao-jose-dos-pinhais',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AtendenteRoute = AtendenteRouteImport.update({
+  id: '/atendente',
+  path: '/atendente',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AtendimentoRemotoRoute = AtendimentoRemotoRouteImport.update({
   id: '/atendimento-remoto',
   path: '/atendimento-remoto',
@@ -2536,6 +2542,7 @@ export interface FileRoutesByFullPath {
   '/assistencia-tecnica-empresas-curitiba': typeof AssistenciaTecnicaEmpresasCuritibaRoute
   '/assistencia-tecnica-pinhais': typeof AssistenciaTecnicaPinhaisRoute
   '/assistencia-tecnica-sao-jose-dos-pinhais': typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  '/atendente': typeof AtendenteRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
@@ -2934,6 +2941,7 @@ export interface FileRoutesByTo {
   '/assistencia-tecnica-empresas-curitiba': typeof AssistenciaTecnicaEmpresasCuritibaRoute
   '/assistencia-tecnica-pinhais': typeof AssistenciaTecnicaPinhaisRoute
   '/assistencia-tecnica-sao-jose-dos-pinhais': typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  '/atendente': typeof AtendenteRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
@@ -3333,6 +3341,7 @@ export interface FileRoutesById {
   '/assistencia-tecnica-empresas-curitiba': typeof AssistenciaTecnicaEmpresasCuritibaRoute
   '/assistencia-tecnica-pinhais': typeof AssistenciaTecnicaPinhaisRoute
   '/assistencia-tecnica-sao-jose-dos-pinhais': typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  '/atendente': typeof AtendenteRoute
   '/atendimento-remoto': typeof AtendimentoRemotoRoute
   '/auth': typeof AuthRoute
   '/avaliacoes': typeof AvaliacoesRoute
@@ -3733,6 +3742,7 @@ export interface FileRouteTypes {
     | '/assistencia-tecnica-empresas-curitiba'
     | '/assistencia-tecnica-pinhais'
     | '/assistencia-tecnica-sao-jose-dos-pinhais'
+    | '/atendente'
     | '/atendimento-remoto'
     | '/auth'
     | '/avaliacoes'
@@ -4131,6 +4141,7 @@ export interface FileRouteTypes {
     | '/assistencia-tecnica-empresas-curitiba'
     | '/assistencia-tecnica-pinhais'
     | '/assistencia-tecnica-sao-jose-dos-pinhais'
+    | '/atendente'
     | '/atendimento-remoto'
     | '/auth'
     | '/avaliacoes'
@@ -4529,6 +4540,7 @@ export interface FileRouteTypes {
     | '/assistencia-tecnica-empresas-curitiba'
     | '/assistencia-tecnica-pinhais'
     | '/assistencia-tecnica-sao-jose-dos-pinhais'
+    | '/atendente'
     | '/atendimento-remoto'
     | '/auth'
     | '/avaliacoes'
@@ -4928,6 +4940,7 @@ export interface RootRouteChildren {
   AssistenciaTecnicaEmpresasCuritibaRoute: typeof AssistenciaTecnicaEmpresasCuritibaRoute
   AssistenciaTecnicaPinhaisRoute: typeof AssistenciaTecnicaPinhaisRoute
   AssistenciaTecnicaSaoJoseDosPinhaisRoute: typeof AssistenciaTecnicaSaoJoseDosPinhaisRoute
+  AtendenteRoute: typeof AtendenteRoute
   AtendimentoRemotoRoute: typeof AtendimentoRemotoRoute
   AuthRoute: typeof AuthRoute
   AvaliacoesRoute: typeof AvaliacoesRoute
@@ -5380,6 +5393,13 @@ declare module '@tanstack/react-router' {
       path: '/assistencia-tecnica-sao-jose-dos-pinhais'
       fullPath: '/assistencia-tecnica-sao-jose-dos-pinhais'
       preLoaderRoute: typeof AssistenciaTecnicaSaoJoseDosPinhaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atendente': {
+      id: '/atendente'
+      path: '/atendente'
+      fullPath: '/atendente'
+      preLoaderRoute: typeof AtendenteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/atendimento-remoto': {
@@ -8341,6 +8361,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssistenciaTecnicaPinhaisRoute: AssistenciaTecnicaPinhaisRoute,
   AssistenciaTecnicaSaoJoseDosPinhaisRoute:
     AssistenciaTecnicaSaoJoseDosPinhaisRoute,
+  AtendenteRoute: AtendenteRoute,
   AtendimentoRemotoRoute: AtendimentoRemotoRoute,
   AuthRoute: AuthRoute,
   AvaliacoesRoute: AvaliacoesRoute,
