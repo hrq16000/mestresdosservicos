@@ -386,6 +386,33 @@ export type Database = {
         }
         Relationships: []
       }
+      customer_profiles: {
+        Row: {
+          created_at: string
+          nome: string | null
+          notify_status: boolean
+          updated_at: string
+          user_id: string
+          whatsapp: string
+        }
+        Insert: {
+          created_at?: string
+          nome?: string | null
+          notify_status?: boolean
+          updated_at?: string
+          user_id: string
+          whatsapp: string
+        }
+        Update: {
+          created_at?: string
+          nome?: string | null
+          notify_status?: boolean
+          updated_at?: string
+          user_id?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       diagnostic_appointments: {
         Row: {
           admin_notes: string | null
@@ -988,7 +1015,9 @@ export type Database = {
           accepted_terms: boolean
           address: string | null
           admin_notes: string | null
+          assigned_to: string | null
           created_at: string
+          customer_user_id: string | null
           description: string | null
           device: string | null
           geo: Json | null
@@ -1012,7 +1041,9 @@ export type Database = {
           accepted_terms?: boolean
           address?: string | null
           admin_notes?: string | null
+          assigned_to?: string | null
           created_at?: string
+          customer_user_id?: string | null
           description?: string | null
           device?: string | null
           geo?: Json | null
@@ -1036,7 +1067,9 @@ export type Database = {
           accepted_terms?: boolean
           address?: string | null
           admin_notes?: string | null
+          assigned_to?: string | null
           created_at?: string
+          customer_user_id?: string | null
           description?: string | null
           device?: string | null
           geo?: Json | null
@@ -1143,6 +1176,33 @@ export type Database = {
           ping_status?: string | null
           sitemap_name?: string
           url?: string
+        }
+        Relationships: []
+      }
+      staff_profiles: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          nome: string
+          updated_at: string
+          user_id: string
+          whatsapp: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          nome: string
+          updated_at?: string
+          user_id: string
+          whatsapp?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          nome?: string
+          updated_at?: string
+          user_id?: string
+          whatsapp?: string | null
         }
         Relationships: []
       }
@@ -1416,6 +1476,7 @@ export type Database = {
           unidades: number
         }[]
       }
+      current_customer_phone: { Args: never; Returns: string }
       finalize_triage_whatsapp: {
         Args: { _id: string; _payload_hash?: string; _payload_length?: number }
         Returns: boolean
@@ -1470,6 +1531,7 @@ export type Database = {
           status_updated_at: string
         }[]
       }
+      normalize_phone: { Args: { _phone: string }; Returns: string }
       partner_coverage_stats: {
         Args: never
         Returns: {
