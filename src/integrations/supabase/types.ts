@@ -1482,7 +1482,7 @@ export type Database = {
     }
     Enums: {
       alert_status: "pending" | "sent" | "error"
-      app_role: "admin" | "moderator" | "user"
+      app_role: "admin" | "moderator" | "user" | "cliente" | "atendente"
       service_order_status:
         | "recebida"
         | "em_diagnostico"
@@ -1620,7 +1620,7 @@ export const Constants = {
   public: {
     Enums: {
       alert_status: ["pending", "sent", "error"],
-      app_role: ["admin", "moderator", "user"],
+      app_role: ["admin", "moderator", "user", "cliente", "atendente"],
       service_order_status: [
         "recebida",
         "em_diagnostico",
