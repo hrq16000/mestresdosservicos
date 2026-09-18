@@ -314,6 +314,7 @@ import { Route as UpgradeSsdVideogameRouteImport } from './routes/upgrade-ssd-vi
 import { Route as AdminAlertasTriagemRouteImport } from './routes/admin/alertas-triagem'
 import { Route as AdminAnalyticsConversaoRouteImport } from './routes/admin/analytics-conversao'
 import { Route as AdminArticleAssetsRouteImport } from './routes/admin/article-assets'
+import { Route as AdminAtendentesRouteImport } from './routes/admin.atendentes'
 import { Route as AdminConversoesRouteImport } from './routes/admin/conversoes'
 import { Route as AdminDepoimentosRouteImport } from './routes/admin/depoimentos'
 import { Route as AdminDiagnosticosRouteImport } from './routes/admin/diagnosticos'
@@ -2037,6 +2038,11 @@ const AdminArticleAssetsRoute = AdminArticleAssetsRouteImport.update({
   path: '/article-assets',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAtendentesRoute = AdminAtendentesRouteImport.update({
+  id: '/atendentes',
+  path: '/atendentes',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminConversoesRoute = AdminConversoesRouteImport.update({
   id: '/conversoes',
   path: '/conversoes',
@@ -2827,6 +2833,7 @@ export interface FileRoutesByFullPath {
   '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
+  '/admin/atendentes': typeof AdminAtendentesRoute
   '/admin/conversoes': typeof AdminConversoesRoute
   '/admin/depoimentos': typeof AdminDepoimentosRoute
   '/admin/diagnosticos': typeof AdminDiagnosticosRoute
@@ -3226,6 +3233,7 @@ export interface FileRoutesByTo {
   '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
+  '/admin/atendentes': typeof AdminAtendentesRoute
   '/admin/conversoes': typeof AdminConversoesRoute
   '/admin/depoimentos': typeof AdminDepoimentosRoute
   '/admin/diagnosticos': typeof AdminDiagnosticosRoute
@@ -3626,6 +3634,7 @@ export interface FileRoutesById {
   '/admin/alertas-triagem': typeof AdminAlertasTriagemRoute
   '/admin/analytics-conversao': typeof AdminAnalyticsConversaoRoute
   '/admin/article-assets': typeof AdminArticleAssetsRoute
+  '/admin/atendentes': typeof AdminAtendentesRoute
   '/admin/conversoes': typeof AdminConversoesRoute
   '/admin/depoimentos': typeof AdminDepoimentosRoute
   '/admin/diagnosticos': typeof AdminDiagnosticosRoute
@@ -4027,6 +4036,7 @@ export interface FileRouteTypes {
     | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
+    | '/admin/atendentes'
     | '/admin/conversoes'
     | '/admin/depoimentos'
     | '/admin/diagnosticos'
@@ -4426,6 +4436,7 @@ export interface FileRouteTypes {
     | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
+    | '/admin/atendentes'
     | '/admin/conversoes'
     | '/admin/depoimentos'
     | '/admin/diagnosticos'
@@ -4825,6 +4836,7 @@ export interface FileRouteTypes {
     | '/admin/alertas-triagem'
     | '/admin/analytics-conversao'
     | '/admin/article-assets'
+    | '/admin/atendentes'
     | '/admin/conversoes'
     | '/admin/depoimentos'
     | '/admin/diagnosticos'
@@ -7390,6 +7402,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminArticleAssetsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/atendentes': {
+      id: '/admin/atendentes'
+      path: '/atendentes'
+      fullPath: '/admin/atendentes'
+      preLoaderRoute: typeof AdminAtendentesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/conversoes': {
       id: '/admin/conversoes'
       path: '/conversoes'
@@ -8041,6 +8060,7 @@ interface AdminRouteChildren {
   AdminAlertasTriagemRoute: typeof AdminAlertasTriagemRoute
   AdminAnalyticsConversaoRoute: typeof AdminAnalyticsConversaoRoute
   AdminArticleAssetsRoute: typeof AdminArticleAssetsRoute
+  AdminAtendentesRoute: typeof AdminAtendentesRoute
   AdminConversoesRoute: typeof AdminConversoesRoute
   AdminDepoimentosRoute: typeof AdminDepoimentosRoute
   AdminDiagnosticosRoute: typeof AdminDiagnosticosRoute
@@ -8072,6 +8092,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAlertasTriagemRoute: AdminAlertasTriagemRoute,
   AdminAnalyticsConversaoRoute: AdminAnalyticsConversaoRoute,
   AdminArticleAssetsRoute: AdminArticleAssetsRoute,
+  AdminAtendentesRoute: AdminAtendentesRoute,
   AdminConversoesRoute: AdminConversoesRoute,
   AdminDepoimentosRoute: AdminDepoimentosRoute,
   AdminDiagnosticosRoute: AdminDiagnosticosRoute,
