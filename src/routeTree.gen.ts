@@ -356,6 +356,7 @@ import { Route as BairroXaximCuritibaRouteImport } from './routes/bairro/xaxim-c
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CapitalSlugRouteImport } from './routes/capital/$slug'
 import { Route as ChamadoConsultaRouteImport } from './routes/chamado/consulta'
+import { Route as ClienteEntrarRouteImport } from './routes/cliente.entrar'
 import { Route as ConsertoVideoGameBairroSlugRouteImport } from './routes/conserto-video-game/$bairroSlug'
 import { Route as ConstrucaoSlugRouteImport } from './routes/construcao/$slug'
 import { Route as EletronicosSlugRouteImport } from './routes/eletronicos/$slug'
@@ -2245,6 +2246,11 @@ const ChamadoConsultaRoute = ChamadoConsultaRouteImport.update({
   path: '/chamado/consulta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClienteEntrarRoute = ClienteEntrarRouteImport.update({
+  id: '/cliente/entrar',
+  path: '/cliente/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConsertoVideoGameBairroSlugRoute =
   ConsertoVideoGameBairroSlugRouteImport.update({
     id: '/$bairroSlug',
@@ -2851,6 +2857,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/capital/$slug': typeof CapitalSlugRoute
   '/chamado/consulta': typeof ChamadoConsultaRoute
+  '/cliente/entrar': typeof ClienteEntrarRoute
   '/conserto-video-game/$bairroSlug': typeof ConsertoVideoGameBairroSlugRoute
   '/construcao/$slug': typeof ConstrucaoSlugRouteWithChildren
   '/eletronicos/$slug': typeof EletronicosSlugRouteWithChildren
@@ -3247,6 +3254,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/capital/$slug': typeof CapitalSlugRoute
   '/chamado/consulta': typeof ChamadoConsultaRoute
+  '/cliente/entrar': typeof ClienteEntrarRoute
   '/conserto-video-game/$bairroSlug': typeof ConsertoVideoGameBairroSlugRoute
   '/construcao/$slug': typeof ConstrucaoSlugRouteWithChildren
   '/eletronicos/$slug': typeof EletronicosSlugRouteWithChildren
@@ -3644,6 +3652,7 @@ export interface FileRoutesById {
   '/blog/$slug': typeof BlogSlugRoute
   '/capital/$slug': typeof CapitalSlugRoute
   '/chamado/consulta': typeof ChamadoConsultaRoute
+  '/cliente/entrar': typeof ClienteEntrarRoute
   '/conserto-video-game/$bairroSlug': typeof ConsertoVideoGameBairroSlugRoute
   '/construcao/$slug': typeof ConstrucaoSlugRouteWithChildren
   '/eletronicos/$slug': typeof EletronicosSlugRouteWithChildren
@@ -4042,6 +4051,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/capital/$slug'
     | '/chamado/consulta'
+    | '/cliente/entrar'
     | '/conserto-video-game/$bairroSlug'
     | '/construcao/$slug'
     | '/eletronicos/$slug'
@@ -4438,6 +4448,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/capital/$slug'
     | '/chamado/consulta'
+    | '/cliente/entrar'
     | '/conserto-video-game/$bairroSlug'
     | '/construcao/$slug'
     | '/eletronicos/$slug'
@@ -4834,6 +4845,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/capital/$slug'
     | '/chamado/consulta'
+    | '/cliente/entrar'
     | '/conserto-video-game/$bairroSlug'
     | '/construcao/$slug'
     | '/eletronicos/$slug'
@@ -5202,6 +5214,7 @@ export interface RootRouteChildren {
   BairroXaximCuritibaRoute: typeof BairroXaximCuritibaRoute
   CapitalSlugRoute: typeof CapitalSlugRoute
   ChamadoConsultaRoute: typeof ChamadoConsultaRoute
+  ClienteEntrarRoute: typeof ClienteEntrarRoute
   GuiasComoEscolherUmaWorkstationRoute: typeof GuiasComoEscolherUmaWorkstationRoute
   GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute: typeof GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute
   LocalSlugRoute: typeof LocalSlugRoute
@@ -7645,6 +7658,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChamadoConsultaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cliente/entrar': {
+      id: '/cliente/entrar'
+      path: '/cliente/entrar'
+      fullPath: '/cliente/entrar'
+      preLoaderRoute: typeof ClienteEntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/conserto-video-game/$bairroSlug': {
       id: '/conserto-video-game/$bairroSlug'
       path: '/$bairroSlug'
@@ -8618,6 +8638,7 @@ const rootRouteChildren: RootRouteChildren = {
   BairroXaximCuritibaRoute: BairroXaximCuritibaRoute,
   CapitalSlugRoute: CapitalSlugRoute,
   ChamadoConsultaRoute: ChamadoConsultaRoute,
+  ClienteEntrarRoute: ClienteEntrarRoute,
   GuiasComoEscolherUmaWorkstationRoute: GuiasComoEscolherUmaWorkstationRoute,
   GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute:
     GuiasOrganizacaoDeTiParaPequenosEscritoriosRoute,
