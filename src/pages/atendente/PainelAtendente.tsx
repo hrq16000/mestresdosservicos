@@ -78,7 +78,8 @@ const PainelAtendente = () => {
     setLoading(true);
     let q = supabase
       .from("service_orders")
-      .select("id, protocol, name, status, address, description, created_at, status_updated_at")
+      .select("id, protocol, name, whatsapp, status, address, description, created_at, status_updated_at")
+
       .eq("assigned_to", session.user.id)
       .order("status_updated_at", { ascending: false });
     if (onlyOpen) q = q.not("status", "in", "(concluida,cancelada)");
