@@ -332,19 +332,29 @@ const OsOpenForm = () => {
             </p>
           )}
           {media.length > 0 && (
-            <ul className="mt-2 space-y-1">
-              {media.map((m, i) => (
-                <li key={m.url} className="flex items-center justify-between gap-2 text-xs text-foreground">
-                  <span className="truncate">{m.name}</span>
-                  <button
-                    type="button"
-                    className="text-muted-foreground hover:text-destructive"
-                    onClick={() => setMedia((prev) => prev.filter((_, idx) => idx !== i))}
-                  >
-                    remover
-                  </button>
-                </li>
-              ))}
+            <ul className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
+              {media.map((m, i) => {
+                const isImage = m.type?.startsWith("image/") || /\.(jpe?g|png|webp|heic|gif)$/i.test(m.name);
+                return (
+                  <li key={m.url} className="relative overflow-hidden rounded-md border border-border bg-muted">
+                    <div className="flex aspect-square items-center justify-center">
+                      {isImage ? (
+                        <img src={m.url} alt={`Pré-visualização de ${m.name}`} className="h-full w-full object-cover" loading="lazy" />
+                      ) : (
+                        <span className="p-2 text-center text-[10px] leading-tight text-muted-foreground">{m.name}</span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`Remover ${m.name}`}
+                      className="absolute right-1 top-1 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-medium text-destructive shadow"
+                      onClick={() => setMedia((prev) => prev.filter((_, idx) => idx !== i))}
+                    >
+                      remover
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>
