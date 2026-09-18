@@ -22,6 +22,7 @@ const PORTED = new Set([
   "match-article-assets",
   "lighthouse-run",
   "sitemap-status",
+  "staff-admin",
 ]);
 
 /**
