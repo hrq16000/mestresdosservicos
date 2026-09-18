@@ -1,24 +1,42 @@
 import { useCallback, useEffect, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { useNavigate } from "@/lib/router-compat";
-import Header from "@/components/Header";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Loader2, LogOut, RefreshCw, ShieldAlert, Inbox, Search } from "lucide-react";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerFooter,
+  DrawerClose,
+} from "@/components/ui/drawer";
+import {
+  Loader2,
+  LogOut,
+  RefreshCw,
+  ShieldAlert,
+  Inbox,
+  Search,
+  ChevronRight,
+  MessageCircle,
+  MapPin,
+  SlidersHorizontal,
+} from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAccount } from "@/hooks/useAccount";
 import { signOutAccount } from "@/lib/accountAuth";
 import { invokeFunction } from "@/lib/invokeFunction";
-import OsStatusTimeline, { OS_STATUS_LABEL, OS_STEPS, type OsStatus } from "@/components/os/OsStatusTimeline";
+import OsStatusTimeline, { OS_STATUS_LABEL, OS_STEPS, osRank, type OsStatus } from "@/components/os/OsStatusTimeline";
 
 interface Row {
   id: string;
   protocol: string;
   name: string;
+  whatsapp: string;
   status: OsStatus;
   address: string | null;
   description: string | null;
@@ -31,6 +49,14 @@ const SELECTABLE: OsStatus[] = [...OS_STEPS.map((s) => s.key), "cancelada"];
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
+/** Próxima etapa natural da linha do tempo (para o botão de 1 toque). */
+const nextStep = (status: OsStatus): OsStatus | null => {
+  if (status === "cancelada" || status === "concluida") return null;
+  const rank = osRank(status);
+  const next = OS_STEPS[rank + 1];
+  return next ? next.key : null;
+};
+
 /** Painel mobile-first do atendente: apenas as ordens atribuídas a ele. */
 const PainelAtendente = () => {
   const { session, ready, isStaff, isAdmin } = useAccount();
@@ -40,6 +66,8 @@ const PainelAtendente = () => {
   const [saving, setSaving] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [onlyOpen, setOnlyOpen] = useState(true);
+  const [statusSheet, setStatusSheet] = useState<Row | null>(null);
+
 
   useEffect(() => {
     if (ready && !session) navigate("/auth?next=/atendente", { replace: true });
