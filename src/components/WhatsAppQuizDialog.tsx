@@ -1255,8 +1255,18 @@ const WhatsAppQuizDialog = ({
         service, city, neighborhood, page: path,
       });
     } catch {}
+    if (needsSameTabNav) {
+      // Agora que tudo foi salvo, podemos sair da página com segurança.
+      try {
+        window.location.href = waUrl;
+      } catch {
+        toast.error("Não foi possível abrir o WhatsApp. Tente novamente.");
+      }
+      return;
+    }
     onOpenChange(false);
     setTimeout(reset, 400);
+
   };
 
   // botões ficam sempre clicáveis para acionar mensagens de validação
