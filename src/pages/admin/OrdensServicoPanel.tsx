@@ -381,6 +381,27 @@ const OrdensServicoPanel = () => {
               </TableBody>
             </Table>
           </div>
+
+          {filtered.length > PAGE_SIZE && (
+            <nav className="flex items-center justify-between gap-3" aria-label="Paginação das ordens">
+              <span className="text-xs text-muted-foreground">
+                {currentPage * PAGE_SIZE + 1}–{Math.min((currentPage + 1) * PAGE_SIZE, filtered.length)} de {filtered.length}
+              </span>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={() => setPage((p) => Math.max(0, p - 1))} disabled={currentPage === 0}>
+                  Anterior
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+                  disabled={currentPage >= pageCount - 1}
+                >
+                  Próxima
+                </Button>
+              </div>
+            </nav>
+          )}
         </main>
 
         <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
