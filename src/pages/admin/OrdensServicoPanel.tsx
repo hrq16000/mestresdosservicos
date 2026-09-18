@@ -469,6 +469,18 @@ const OrdensServicoPanel = () => {
                       </Select>
                     </div>
                     <div>
+                      <label className="text-xs text-muted-foreground">Atendente responsável</label>
+                      <Select value={editAssignee} onValueChange={setEditAssignee}>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent className="bg-background z-50">
+                          <SelectItem value="none">Sem atendente</SelectItem>
+                          {staff.filter((s) => s.ativo).map((s) => (
+                            <SelectItem key={s.user_id} value={s.user_id}>{s.nome}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    <div>
                       <label className="text-xs text-muted-foreground">Nota visível ao cliente (opcional)</label>
                       <Textarea value={editNotes} onChange={(e) => setEditNotes(e.target.value)} rows={3} maxLength={1000} />
                     </div>
