@@ -80,6 +80,7 @@ interface ServiceOrder {
   status: Status;
   admin_notes: string | null;
   status_updated_at: string;
+  assigned_to: string | null;
   accepted_at: string;
   created_at: string;
 }
