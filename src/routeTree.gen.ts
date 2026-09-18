@@ -356,6 +356,7 @@ import { Route as BairroXaximCuritibaRouteImport } from './routes/bairro/xaxim-c
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as CapitalSlugRouteImport } from './routes/capital/$slug'
 import { Route as ChamadoConsultaRouteImport } from './routes/chamado/consulta'
+import { Route as ClienteIndexRouteImport } from './routes/cliente.index'
 import { Route as ClienteEntrarRouteImport } from './routes/cliente.entrar'
 import { Route as ConsertoVideoGameBairroSlugRouteImport } from './routes/conserto-video-game/$bairroSlug'
 import { Route as ConstrucaoSlugRouteImport } from './routes/construcao/$slug'
@@ -2246,6 +2247,11 @@ const ChamadoConsultaRoute = ChamadoConsultaRouteImport.update({
   path: '/chamado/consulta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ClienteIndexRoute = ClienteIndexRouteImport.update({
+  id: '/cliente/',
+  path: '/cliente/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClienteEntrarRoute = ClienteEntrarRouteImport.update({
   id: '/cliente/entrar',
   path: '/cliente/entrar',
@@ -2893,6 +2899,7 @@ export interface FileRoutesByFullPath {
   '/servicos/redes-e-wifi': typeof ServicosRedesEWifiRoute
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
+  '/cliente/': typeof ClienteIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -3290,6 +3297,7 @@ export interface FileRoutesByTo {
   '/servicos/redes-e-wifi': typeof ServicosRedesEWifiRoute
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
+  '/cliente': typeof ClienteIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -3688,6 +3696,7 @@ export interface FileRoutesById {
   '/servicos/redes-e-wifi': typeof ServicosRedesEWifiRoute
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
+  '/cliente/': typeof ClienteIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -4087,6 +4096,7 @@ export interface FileRouteTypes {
     | '/servicos/redes-e-wifi'
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
+    | '/cliente/'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -4484,6 +4494,7 @@ export interface FileRouteTypes {
     | '/servicos/redes-e-wifi'
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
+    | '/cliente'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -4881,6 +4892,7 @@ export interface FileRouteTypes {
     | '/servicos/redes-e-wifi'
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
+    | '/cliente/'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -5222,6 +5234,7 @@ export interface RootRouteChildren {
   PmocVerificarRoute: typeof PmocVerificarRoute
   ProblemasComputadorLentoRoute: typeof ProblemasComputadorLentoRoute
   ProblemasNotebookNaoLigaRoute: typeof ProblemasNotebookNaoLigaRoute
+  ClienteIndexRoute: typeof ClienteIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   ApiFnNameRoute: typeof ApiFnNameRoute
   ConsertoTvSmartBairroCidadeBairroRoute: typeof ConsertoTvSmartBairroCidadeBairroRoute
@@ -7658,6 +7671,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChamadoConsultaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cliente/': {
+      id: '/cliente/'
+      path: '/cliente'
+      fullPath: '/cliente/'
+      preLoaderRoute: typeof ClienteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cliente/entrar': {
       id: '/cliente/entrar'
       path: '/cliente/entrar'
@@ -8647,6 +8667,7 @@ const rootRouteChildren: RootRouteChildren = {
   PmocVerificarRoute: PmocVerificarRoute,
   ProblemasComputadorLentoRoute: ProblemasComputadorLentoRoute,
   ProblemasNotebookNaoLigaRoute: ProblemasNotebookNaoLigaRoute,
+  ClienteIndexRoute: ClienteIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   ApiFnNameRoute: ApiFnNameRoute,
   ConsertoTvSmartBairroCidadeBairroRoute:
