@@ -34,16 +34,18 @@ function loadRoutes() {
   }
   const all = readFileSync(MANIFEST, "utf8")
     .split("\n")
-    .map((l) => l.trim())
-    // formato do manifest: path="/rota"
-    .map((l) => (l.match(/path="([^"]+)"/) || [])[1] ?? l)
-    .filter((l) => l.startsWith("/"))
-    .filter((l) => !SKIP.some((re) => re.test(l)));
-  const unique = [...new Set(all)];
+    .map((line) => line.trim())
+    .map((line) => {
+      const route = (line.match(/path="([^"]+)"/) || [])[1] ?? "";
+      return { route, clientOnly: /ssr="false"/.test(line) };
+    })
+    .filter(({ route }) => route.startsWith("/"))
+    .filter(({ route }) => !SKIP.some((re) => re.test(route)));
+  const unique = [...new Map(all.map((item) => [item.route, item])).values()];
   return LIMIT ? unique.slice(0, LIMIT) : unique;
 }
 
-async function probe(route) {
+async function probe({ route, clientOnly }) {
   const url = `${BASE}${route}`;
   const started = Date.now();
   try {
@@ -53,7 +55,8 @@ async function probe(route) {
     let title = null;
     if (res.status === 200) {
       const html = (await res.text()).replace(/\u0000/g, "");
-      blank = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "").trim().length < 200;
+      const serverBlank = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "").trim().length < 200;
+      blank = clientOnly ? false : serverBlank;
       title = (html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || null;
     }
     return {
@@ -63,6 +66,7 @@ async function probe(route) {
       ms,
       blank,
       title,
+      clientOnly,
       ok: res.status === 200 ? !blank : [301, 308].includes(res.status),
     };
   } catch (err) {
