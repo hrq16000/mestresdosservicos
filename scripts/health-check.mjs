@@ -1,91 +1,96 @@
 #!/usr/bin/env node
 /**
  * Health check pós-build.
- * Bloqueia o deploy se a build estiver quebrada (artefatos ausentes,
- * referências de script faltando, ou padrões clássicos de bundle quebrado).
- *
- * Exit code != 0 falha o pipeline.
+ * Suporta TanStack Start/Nitro (.output/public + .output/server)
+ * e o layout legado (dist/client + dist/server).
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-const ROOT = resolve(process.cwd(), "dist");
+const MODERN_ROOT = resolve(process.cwd(), ".output");
+const LEGACY_ROOT = resolve(process.cwd(), "dist");
+const ROOT = existsSync(MODERN_ROOT) ? MODERN_ROOT : LEGACY_ROOT;
+const BUILD_DIR = ROOT === MODERN_ROOT ? ".output" : "dist";
 const BACKUP_ROOT = resolve(process.cwd(), ".lovable/last-good-build");
 const MANIFEST_PATH = resolve(process.cwd(), ".lovable/last-good-build.json");
 const errors = [];
 const warns = [];
 
-function fail(msg) {
-  errors.push(msg);
-}
-function warn(msg) {
-  warns.push(msg);
-}
+const fail = (msg) => errors.push(msg);
+const warn = (msg) => warns.push(msg);
 
-if (!existsSync(ROOT)) fail(`dist/ não existe — build não rodou`);
+if (!existsSync(ROOT)) fail(`${BUILD_DIR}/ não existe — build não rodou`);
 
-// Layout TanStack Start (SSR): dist/client (assets estáticos) + dist/server (worker).
-const CLIENT_ROOT = join(ROOT, "client");
+const CLIENT_ROOT = BUILD_DIR === ".output" ? join(ROOT, "public") : join(ROOT, "client");
 const SERVER_ROOT = join(ROOT, "server");
 
-if (!existsSync(CLIENT_ROOT)) fail("dist/client ausente — build cliente não rodou");
-if (!existsSync(SERVER_ROOT)) fail("dist/server ausente — build SSR não rodou");
+if (!existsSync(CLIENT_ROOT)) fail(`${BUILD_DIR === ".output" ? ".output/public" : "dist/client"} ausente — build cliente não rodou`);
+if (!existsSync(SERVER_ROOT)) fail(`${BUILD_DIR === ".output" ? ".output/server" : "dist/server"} ausente — build SSR não rodou`);
 
-// Sanity: bundles do cliente
-const assetsDir = join(CLIENT_ROOT, "assets");
-if (!existsSync(assetsDir)) {
-  fail("dist/client/assets ausente");
+const collectFiles = (dir, predicate, out = []) => {
+  if (!existsSync(dir)) return out;
+  for (const entry of readdirSync(dir)) {
+    const p = join(dir, entry);
+    const st = statSync(p);
+    if (st.isDirectory()) collectFiles(p, predicate, out);
+    else if (predicate(p)) out.push(p);
+  }
+  return out;
+};
+
+const jsFiles = collectFiles(CLIENT_ROOT, (p) => p.endsWith(".js"));
+if (jsFiles.length === 0) {
+  fail(`nenhum bundle JS encontrado em ${BUILD_DIR === ".output" ? ".output/public" : "dist/client"}`);
 } else {
-  const jsFiles = readdirSync(assetsDir).filter((f) => f.endsWith(".js"));
-  if (jsFiles.length === 0) fail("nenhum JS em dist/client/assets");
-
-  for (const f of jsFiles) {
-    const full = join(assetsDir, f);
+  for (const full of jsFiles) {
     const sz = statSync(full).size;
-    if (sz === 0) fail(`bundle vazio: client/assets/${f}`);
-    if (sz < 200) warn(`bundle muito pequeno: client/assets/${f} (${sz} bytes)`);
+    const rel = full.replace(process.cwd() + "/", "");
+    if (sz === 0) fail(`bundle vazio: ${rel}`);
+    if (sz < 200) warn(`bundle muito pequeno: ${rel} (${sz} bytes)`);
   }
 }
 
-// Sanity: entry do servidor (nitro/cloudflare)
 const serverHasEntry =
-  existsSync(join(SERVER_ROOT, "wrangler.json")) ||
-  readdirSync(SERVER_ROOT).some((f) => f.endsWith(".mjs") || f.endsWith(".js"));
-if (!serverHasEntry) fail("dist/server sem entry de servidor (wrangler.json / *.mjs)");
+  existsSync(SERVER_ROOT) &&
+  (existsSync(join(SERVER_ROOT, "index.mjs")) ||
+    existsSync(join(SERVER_ROOT, "wrangler.json")) ||
+    readdirSync(SERVER_ROOT).some((f) => f.endsWith(".mjs") || f.endsWith(".js")));
+if (!serverHasEntry) fail(`${BUILD_DIR}/server sem entry de servidor (index.mjs / wrangler.json / *.mjs)`);
 
-// Sitemap básico (assets públicos ficam em dist/client)
 for (const sm of ["sitemap-index.xml", "robots.txt"]) {
-  if (!existsSync(join(CLIENT_ROOT, sm))) warn(`${sm} ausente em dist/client/`);
+  if (!existsSync(join(CLIENT_ROOT, sm))) warn(`${sm} ausente em ${CLIENT_ROOT.replace(process.cwd() + "/", "")}/`);
 }
 
 if (warns.length) {
   console.warn("⚠️  Avisos health-check:");
   warns.forEach((w) => console.warn("  - " + w));
 }
+
 if (errors.length) {
   console.error("❌ Health-check FALHOU:");
   errors.forEach((e) => console.error("  - " + e));
-  // Tenta rollback automático para a última build verde, se houver
+
   if (existsSync(BACKUP_ROOT) && existsSync(MANIFEST_PATH)) {
     try {
-      console.error("↩️  Restaurando última build estável a partir de .lovable/last-good-build…");
-      rmSync(ROOT, { recursive: true, force: true });
-      cpSync(BACKUP_ROOT, ROOT, { recursive: true });
       const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
-      console.error(`✅ Rollback aplicado para release ${manifest.release} (${manifest.timestamp}). Publicação bloqueada — investigue o erro acima antes de tentar de novo.`);
+      const rollbackDir = manifest.buildDir === ".output" ? ".output" : "dist";
+      const rollbackTarget = resolve(process.cwd(), rollbackDir);
+      console.error(`↩️  Restaurando última build estável em ${rollbackDir}/…`);
+      rmSync(rollbackTarget, { recursive: true, force: true });
+      cpSync(BACKUP_ROOT, rollbackTarget, { recursive: true });
+      console.error(`✅ Rollback aplicado para release ${manifest.release} (${manifest.timestamp}). Publicação bloqueada.`);
     } catch (e) {
       console.error("⚠️  Rollback automático falhou: " + (e?.message || e));
       console.error("    Restaure manualmente com: node scripts/rollback.mjs");
     }
   } else {
     console.error("ℹ️  Nenhuma build estável anterior gravada — rollback automático indisponível.");
-    console.error("    Publicação bloqueada pelo health-check.");
   }
   process.exit(1);
 }
-console.log("✅ Health-check OK — build apta para deploy");
 
-// Salva snapshot desta build como "última boa" para rollback futuro
+console.log(`✅ Health-check OK — ${BUILD_DIR}/ apta para deploy`);
+
 try {
   mkdirSync(resolve(process.cwd(), ".lovable"), { recursive: true });
   rmSync(BACKUP_ROOT, { recursive: true, force: true });
@@ -97,9 +102,9 @@ try {
     new Date().toISOString();
   writeFileSync(
     MANIFEST_PATH,
-    JSON.stringify({ release, timestamp: new Date().toISOString() }, null, 2),
+    JSON.stringify({ release, timestamp: new Date().toISOString(), buildDir: BUILD_DIR }, null, 2),
   );
-  console.log("💾 Snapshot da build salvo em .lovable/last-good-build (rollback disponível)");
+  console.log(`💾 Snapshot da build salvo (${BUILD_DIR}) para rollback`);
 } catch (e) {
   console.warn("⚠️  Não foi possível salvar snapshot da última build: " + (e?.message || e));
 }
