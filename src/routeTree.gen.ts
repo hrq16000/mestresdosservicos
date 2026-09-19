@@ -126,6 +126,7 @@ import { Route as EncanadorColomboRouteImport } from './routes/encanador-colombo
 import { Route as EncanadorCuritibaRouteImport } from './routes/encanador-curitiba'
 import { Route as EncanadorPinhaisRouteImport } from './routes/encanador-pinhais'
 import { Route as EncanadorSaoJoseDosPinhaisRouteImport } from './routes/encanador-sao-jose-dos-pinhais'
+import { Route as EntrarAtendenteRouteImport } from './routes/entrar-atendente'
 import { Route as ExcluirMeusDadosRouteImport } from './routes/excluir-meus-dados'
 import { Route as ExclusaoDeDadosRouteImport } from './routes/exclusao-de-dados'
 import { Route as FacilitiesRouteImport } from './routes/facilities'
@@ -1021,6 +1022,11 @@ const EncanadorSaoJoseDosPinhaisRoute =
     path: '/encanador-sao-jose-dos-pinhais',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EntrarAtendenteRoute = EntrarAtendenteRouteImport.update({
+  id: '/entrar-atendente',
+  path: '/entrar-atendente',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExcluirMeusDadosRoute = ExcluirMeusDadosRouteImport.update({
   id: '/excluir-meus-dados',
   path: '/excluir-meus-dados',
@@ -2651,6 +2657,7 @@ export interface FileRoutesByFullPath {
   '/encanador-curitiba': typeof EncanadorCuritibaRoute
   '/encanador-pinhais': typeof EncanadorPinhaisRoute
   '/encanador-sao-jose-dos-pinhais': typeof EncanadorSaoJoseDosPinhaisRoute
+  '/entrar-atendente': typeof EntrarAtendenteRoute
   '/excluir-meus-dados': typeof ExcluirMeusDadosRoute
   '/exclusao-de-dados': typeof ExclusaoDeDadosRoute
   '/facilities': typeof FacilitiesRouteWithChildren
@@ -3052,6 +3059,7 @@ export interface FileRoutesByTo {
   '/encanador-curitiba': typeof EncanadorCuritibaRoute
   '/encanador-pinhais': typeof EncanadorPinhaisRoute
   '/encanador-sao-jose-dos-pinhais': typeof EncanadorSaoJoseDosPinhaisRoute
+  '/entrar-atendente': typeof EntrarAtendenteRoute
   '/excluir-meus-dados': typeof ExcluirMeusDadosRoute
   '/exclusao-de-dados': typeof ExclusaoDeDadosRoute
   '/facilities': typeof FacilitiesRouteWithChildren
@@ -3454,6 +3462,7 @@ export interface FileRoutesById {
   '/encanador-curitiba': typeof EncanadorCuritibaRoute
   '/encanador-pinhais': typeof EncanadorPinhaisRoute
   '/encanador-sao-jose-dos-pinhais': typeof EncanadorSaoJoseDosPinhaisRoute
+  '/entrar-atendente': typeof EntrarAtendenteRoute
   '/excluir-meus-dados': typeof ExcluirMeusDadosRoute
   '/exclusao-de-dados': typeof ExclusaoDeDadosRoute
   '/facilities': typeof FacilitiesRouteWithChildren
@@ -3857,6 +3866,7 @@ export interface FileRouteTypes {
     | '/encanador-curitiba'
     | '/encanador-pinhais'
     | '/encanador-sao-jose-dos-pinhais'
+    | '/entrar-atendente'
     | '/excluir-meus-dados'
     | '/exclusao-de-dados'
     | '/facilities'
@@ -4258,6 +4268,7 @@ export interface FileRouteTypes {
     | '/encanador-curitiba'
     | '/encanador-pinhais'
     | '/encanador-sao-jose-dos-pinhais'
+    | '/entrar-atendente'
     | '/excluir-meus-dados'
     | '/exclusao-de-dados'
     | '/facilities'
@@ -4659,6 +4670,7 @@ export interface FileRouteTypes {
     | '/encanador-curitiba'
     | '/encanador-pinhais'
     | '/encanador-sao-jose-dos-pinhais'
+    | '/entrar-atendente'
     | '/excluir-meus-dados'
     | '/exclusao-de-dados'
     | '/facilities'
@@ -5061,6 +5073,7 @@ export interface RootRouteChildren {
   EncanadorCuritibaRoute: typeof EncanadorCuritibaRoute
   EncanadorPinhaisRoute: typeof EncanadorPinhaisRoute
   EncanadorSaoJoseDosPinhaisRoute: typeof EncanadorSaoJoseDosPinhaisRoute
+  EntrarAtendenteRoute: typeof EntrarAtendenteRoute
   ExcluirMeusDadosRoute: typeof ExcluirMeusDadosRoute
   ExclusaoDeDadosRoute: typeof ExclusaoDeDadosRoute
   FacilitiesRoute: typeof FacilitiesRouteWithChildren
@@ -6096,6 +6109,13 @@ declare module '@tanstack/react-router' {
       path: '/encanador-sao-jose-dos-pinhais'
       fullPath: '/encanador-sao-jose-dos-pinhais'
       preLoaderRoute: typeof EncanadorSaoJoseDosPinhaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrar-atendente': {
+      id: '/entrar-atendente'
+      path: '/entrar-atendente'
+      fullPath: '/entrar-atendente'
+      preLoaderRoute: typeof EntrarAtendenteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/excluir-meus-dados': {
@@ -8504,6 +8524,7 @@ const rootRouteChildren: RootRouteChildren = {
   EncanadorCuritibaRoute: EncanadorCuritibaRoute,
   EncanadorPinhaisRoute: EncanadorPinhaisRoute,
   EncanadorSaoJoseDosPinhaisRoute: EncanadorSaoJoseDosPinhaisRoute,
+  EntrarAtendenteRoute: EntrarAtendenteRoute,
   ExcluirMeusDadosRoute: ExcluirMeusDadosRoute,
   ExclusaoDeDadosRoute: ExclusaoDeDadosRoute,
   FacilitiesRoute: FacilitiesRouteWithChildren,

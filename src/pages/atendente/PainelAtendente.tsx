@@ -59,7 +59,7 @@ const nextStep = (status: OsStatus): OsStatus | null => {
 
 /** Painel mobile-first do atendente: apenas as ordens atribuídas a ele. */
 const PainelAtendente = () => {
-  const { session, ready, isStaff, isAdmin } = useAccount();
+  const { session, ready, isStaff, staffActive } = useAccount();
   const navigate = useNavigate();
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -70,7 +70,7 @@ const PainelAtendente = () => {
 
 
   useEffect(() => {
-    if (ready && !session) navigate("/auth?next=/atendente", { replace: true });
+    if (ready && !session) navigate("/entrar-atendente", { replace: true });
   }, [ready, session, navigate]);
 
   const load = useCallback(async () => {
@@ -138,7 +138,7 @@ const PainelAtendente = () => {
   }
   if (!session) return null;
 
-  if (!isStaff && !isAdmin) {
+  if (!isStaff || !staffActive) {
     return (
       <div className="min-h-screen bg-background">
         <main id="main-content" className="mx-auto max-w-md px-4 py-16 text-center">
@@ -151,7 +151,7 @@ const PainelAtendente = () => {
             variant="outline"
             onClick={async () => {
               await signOutAccount();
-              navigate("/auth?next=/atendente", { replace: true });
+              navigate("/entrar-atendente", { replace: true });
             }}
           >
             Entrar com outra conta
@@ -199,7 +199,7 @@ const PainelAtendente = () => {
                 aria-label="Sair da conta"
                 onClick={async () => {
                   await signOutAccount();
-                  navigate("/auth?next=/atendente", { replace: true });
+                  navigate("/entrar-atendente", { replace: true });
                 }}
               >
                 <LogOut className="h-5 w-5" aria-hidden="true" />
