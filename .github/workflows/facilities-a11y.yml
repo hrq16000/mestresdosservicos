@@ -26,13 +26,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["20", "22"]
+        node: ["22", "24"]
         browser: ["chromium"]
         include:
-          - node: "20"
+          - node: "22"
             browser: "chromium"
             shard: "1/2"
-          - node: "22"
+          - node: "24"
             browser: "chromium"
             shard: "2/2"
     steps:
