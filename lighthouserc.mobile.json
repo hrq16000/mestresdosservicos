@@ -20,7 +20,7 @@
           "disabled": false
         }
       },
-      "startServerCommand": "bunx vite preview --host 127.0.0.1 --port 4173",
+      "startServerCommand": "bunx vite dev --host 127.0.0.1 --port 4173",
       "startServerReadyPattern": "Local"
     },
     "assert": {
