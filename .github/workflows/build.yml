@@ -31,13 +31,13 @@ jobs:
       - name: TypeScript check
         run: bunx tsc --noEmit
 
-      - name: Unit tests (vitest — Brand/makesOffer/FAQs/silos)
+      - name: Unit tests (Vitest)
         run: bun run test
 
       - name: Auditoria de Brand schema + sitemap-marcas-silos
         run: bun run check:brand-schemas | tee reports/brand-schemas.txt
 
-      - name: Vite build (inclui plugin de prerender SEO)
+      - name: Build TanStack Start / Nitro
         run: bun run build
 
       - name: Upload de source maps para o Sentry (release)
@@ -52,16 +52,25 @@ jobs:
             exit 0
           fi
           RELEASE="${GITHUB_SHA::7}"
+          MAP_DIR=".output/public"
+          if [ ! -d "$MAP_DIR" ]; then MAP_DIR="dist"; fi
           bunx @sentry/cli releases new "$RELEASE"
-          bunx @sentry/cli sourcemaps inject dist
-          bunx @sentry/cli sourcemaps upload --release "$RELEASE" dist
+          bunx @sentry/cli sourcemaps inject "$MAP_DIR"
+          bunx @sentry/cli sourcemaps upload --release "$RELEASE" "$MAP_DIR"
           bunx @sentry/cli releases finalize "$RELEASE"
 
-      - name: Validar artefatos de prerender
+      - name: Validar artefatos de build
         run: |
-          test -f dist/index.html
-          test -f dist/sitemap-index.xml
-          echo "Prerender OK"
+          if [ -f .output/server/index.mjs ]; then
+            test -d .output/public
+            test -f .output/public/sitemap-index.xml
+            test -f .output/public/robots.txt
+            echo "Nitro SSR artifacts OK"
+          else
+            test -f dist/index.html
+            test -f dist/sitemap-index.xml
+            echo "Legacy prerender artifacts OK"
+          fi
 
       - name: Gate — telefone nunca visível no HTML/assets do build
         run: bun run check:phone-in-build
@@ -72,7 +81,7 @@ jobs:
       - name: Gate — imagens otimizadas (bloqueia deploy)
         run: bun run check:photos
 
-      - name: Validar SSG das rotas críticas
+      - name: Validar output SSR/SSG das rotas críticas
         run: bun run check:ssg
 
       - name: Validar previews sociais e favicon
