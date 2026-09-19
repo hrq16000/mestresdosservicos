@@ -11,6 +11,7 @@ export interface AccountState {
   roles: AccountRole[];
   isAdmin: boolean;
   isStaff: boolean;
+  staffActive: boolean;
   customerPhone: string | null;
 }
 
@@ -22,6 +23,7 @@ export function useAccount(): AccountState {
   const [session, setSession] = useState<Session | null>(null);
   const [ready, setReady] = useState(false);
   const [roles, setRoles] = useState<AccountRole[]>([]);
+  const [staffActive, setStaffActive] = useState(false);
   const [customerPhone, setCustomerPhone] = useState<string | null>(null);
 
   useEffect(() => {
@@ -39,17 +41,20 @@ export function useAccount(): AccountState {
   useEffect(() => {
     if (!session) {
       setRoles([]);
+      setStaffActive(false);
       setCustomerPhone(null);
       return;
     }
     let active = true;
     (async () => {
-      const [{ data: roleRows }, { data: profile }] = await Promise.all([
+      const [{ data: roleRows }, { data: profile }, { data: staffProfile }] = await Promise.all([
         supabase.from("user_roles").select("role").eq("user_id", session.user.id),
         supabase.from("customer_profiles").select("whatsapp").eq("user_id", session.user.id).maybeSingle(),
+        supabase.from("staff_profiles").select("ativo").eq("user_id", session.user.id).maybeSingle(),
       ]);
       if (!active) return;
       setRoles(((roleRows ?? []) as { role: AccountRole }[]).map((r) => r.role));
+      setStaffActive(staffProfile?.ativo === true);
       setCustomerPhone(profile?.whatsapp ?? null);
     })();
     return () => {
@@ -63,6 +68,7 @@ export function useAccount(): AccountState {
     roles,
     isAdmin: roles.includes("admin"),
     isStaff: roles.includes("atendente"),
+    staffActive,
     customerPhone,
   };
 }
