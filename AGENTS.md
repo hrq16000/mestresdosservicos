@@ -1,0 +1,12 @@
+# AGENTS.md — mestresdosservicos
+
+Regra de adoção de referências externas. Preservar contratos locais e conteúdo factual.
+
+## Referências visuais — adoção seletiva (17/11/2026)
+
+- TasteSkill (https://www.tasteskill.dev/): direção de arte, hierarquia e revisão crítica, respeitando a identidade própria.
+- Transitions.dev (https://transitions.dev/): movimentos CSS discretos em navegação, filtros, CTA e feedback, com teclado, foco, contraste e `prefers-reduced-motion`.
+- React Bits (https://reactbits.dev/): apenas componentes gratuitos React específicos com revisão MIT + Commons Clause, dependências e desempenho; sem cópia Pro ou instalação indiscriminada.
+- RiseClub (https://riseclub.tech/): referência de curadoria/editoria e comunidade; nenhum conteúdo, interface ou dados podem ser copiados.
+- Contexto do projeto: Site de serviços residenciais/empresariais: hierarquia dos serviços, cobertura local real, preços verificáveis e orçamento; sem avaliações inventadas nem mudanças no funil comercial.
+- Toda alteração visual funcional precisa de PR própria, compatibilidade 390/1440, gates existentes e preservação de SEO, segurança, marca e dados reais. Estas instruções não autorizam deploy, pagamento, banco ou DNS.
