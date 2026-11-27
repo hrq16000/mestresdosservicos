@@ -10,3 +10,6 @@ Regra de adoção de referências externas. Preservar contratos locais e conteú
 - RiseClub (https://riseclub.tech/): referência de curadoria/editoria e comunidade; nenhum conteúdo, interface ou dados podem ser copiados.
 - Contexto do projeto: Site de serviços residenciais/empresariais: hierarquia dos serviços, cobertura local real, preços verificáveis e orçamento; sem avaliações inventadas nem mudanças no funil comercial.
 - Toda alteração visual funcional precisa de PR própria, compatibilidade 390/1440, gates existentes e preservação de SEO, segurança, marca e dados reais. Estas instruções não autorizam deploy, pagamento, banco ou DNS.
+
+## Padrão anti-site genérico — R8/10
+- Para trabalho visual autorizado, ler `docs/skills/ANTI_GENERIC_EXPERIENCE.md` antes do código. A diretriz integra TasteSkill, Transitions.dev, React Bits e Emil Kowalski; não substitui as regras específicas deste repositório.
