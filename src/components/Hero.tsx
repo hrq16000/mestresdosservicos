@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { Zap, Wrench, Shield, BadgeDollarSign, Clock, Star } from "lucide-react";
+import { ArrowDown, ArrowRight, Zap, Wrench, Shield, Clock, Star, MapPin } from "lucide-react";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import HeroLocationConfirm from "./HeroLocationConfirm";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
+
+const cities = ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"];
 const Hero = () => {
   const [hojeOn, setHojeOn] = useState(false);
   useEffect(() => {
@@ -10,182 +12,76 @@ const Hero = () => {
     const t = setInterval(() => setHojeOn(isHojeAvailableBrasilia()), 60_000);
     return () => clearInterval(t);
   }, []);
-  return <section className="relative bg-hero overflow-hidden hero-reveal">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-secondary rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary rounded-full blur-3xl" />
-      </div>
 
-      <div className="container relative py-5 md:py-20 lg:py-28">
-        <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-secondary/20 border border-secondary/30 rounded-full px-3 py-1 md:px-4 md:py-2 mb-2 md:mb-6 animate-fade-in">
-            {hojeOn ? (
-              <>
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
-                </span>
-                <span className="text-xs md:text-sm font-medium text-primary-foreground">
-                  Atendendo agora • Resposta em ~3 min
-                </span>
-              </>
-            ) : (
-              <>
-                <Zap className="h-3.5 w-3.5 md:h-4 md:w-4 text-secondary" />
-                <span className="text-xs md:text-sm font-medium text-primary-foreground">
-                  Atendimento rápido • Profissionais verificados
-                </span>
-              </>
-            )}
-          </div>
-
-          {/* Title */}
-          <h1 className="font-display text-[26px] md:text-5xl lg:text-6xl font-bold text-primary-foreground mb-2 md:mb-6 animate-fade-in leading-tight" style={{
-          animationDelay: "0.1s"
-        }}>
-            Mestre dos Serviços
-            <span className="block text-secondary mt-0.5 md:mt-2 text-xl md:text-5xl lg:text-6xl">Solução Completa para Você</span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-[13px] md:text-xl text-primary-foreground/80 mb-3 md:mb-8 max-w-2xl mx-auto animate-fade-in leading-snug" style={{
-          animationDelay: "0.2s"
-        }}>
-            Do <strong className="text-secondary">reparo rápido</strong> ao <strong className="text-secondary">projeto completo</strong>.{" "}
-            <span className="hidden md:inline">
-              Elétrica, hidráulica, pintura, TI, CFTV e assistência técnica.{" "}
-            </span>
-            <strong className="text-secondary">Residências, empresas e condomínios</strong>.
-          </p>
-
-          {/* Features — no mobile ficam abaixo do CTA para manter o botão na 1ª dobra */}
-          <div className="hidden md:flex flex-wrap justify-center gap-2 md:gap-4 mb-5 md:mb-10 animate-fade-in" style={{
-          animationDelay: "0.3s"
-        }}>
-            <div className="flex items-center gap-1.5 md:gap-2 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5 md:px-4 md:py-2">
-              <Wrench className="h-3.5 w-3.5 md:h-5 md:w-5 text-secondary" />
-              <span className="text-[11px] md:text-sm text-primary-foreground">Profissionais Qualificados</span>
-            </div>
-            <div className="flex items-center gap-1.5 md:gap-2 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5 md:px-4 md:py-2">
-              <Shield className="h-3.5 w-3.5 md:h-5 md:w-5 text-secondary" />
-              <span className="text-[11px] md:text-sm text-primary-foreground">Garantia no Serviço</span>
-            </div>
-            <div className="flex items-center gap-1.5 md:gap-2 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5 md:px-4 md:py-2">
-              <Zap className="h-3.5 w-3.5 md:h-5 md:w-5 text-secondary" />
-              <span className="text-[11px] md:text-sm text-primary-foreground">Atendimento Rápido</span>
-            </div>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center animate-fade-in" style={{
-          animationDelay: "0.4s"
-        }}>
-            <WhatsAppCTAButton
-              label="Agendar via WhatsApp"
-              variant="hero"
-              size="xl"
-              className="w-full sm:w-auto"
-              noticeClassName="text-primary-foreground/70"
-            />
-          </div>
-
-          {/* Features (mobile) — abaixo do CTA principal */}
-          <div className="flex md:hidden flex-wrap justify-center gap-2 mt-4">
-            <div className="flex items-center gap-1.5 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5">
-              <Wrench className="h-3.5 w-3.5 text-secondary" />
-              <span className="text-[11px] text-primary-foreground">Profissionais Qualificados</span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5">
-              <Shield className="h-3.5 w-3.5 text-secondary" />
-              <span className="text-[11px] text-primary-foreground">Garantia no Serviço</span>
-            </div>
-            <div className="flex items-center gap-1.5 bg-primary-foreground/10 rounded-lg px-2.5 py-1.5">
-              <Zap className="h-3.5 w-3.5 text-secondary" />
-              <span className="text-[11px] text-primary-foreground">Atendimento Rápido</span>
-            </div>
-          </div>
-
-          {/* Confirmação inline da localização (GPS aceito ou aproximada por IP) */}
-          <div className="mt-1 flex justify-center animate-fade-in" style={{ animationDelay: "0.41s" }}>
-            <HeroLocationConfirm />
-          </div>
-
-          {/* Prova social — micro-linha logo abaixo do botão */}
-          <div
-            className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs md:text-sm text-primary-foreground/80 animate-fade-in"
-            style={{ animationDelay: "0.42s" }}
-            aria-label="Prova social"
-          >
-            <span className="inline-flex items-center gap-1 font-semibold">
-              <span className="text-secondary">+500</span> atendimentos
-            </span>
-            <span className="opacity-50">•</span>
-            <span className="inline-flex items-center gap-1 font-semibold">
-              <Star className="h-3.5 w-3.5 fill-secondary text-secondary" />
-              <span className="text-secondary">4.9</span>
-              <span className="text-primary-foreground/70">/5 avaliações</span>
-            </span>
-            <span className="opacity-50 hidden sm:inline">•</span>
-            <span className="hidden sm:inline">Profissionais verificados</span>
-          </div>
-
-          {/* Destaque de preço — substitui o segundo botão */}
-          <div
-            className="mt-4 md:mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 animate-fade-in"
-            style={{ animationDelay: "0.45s" }}
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-secondary/40 bg-secondary/10 px-4 py-2 text-sm md:text-base font-semibold text-secondary">
-              <BadgeDollarSign className="h-4 w-4 md:h-5 md:w-5" />
-              Serviços a partir de R$ 99,99
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-xs md:text-sm text-primary-foreground/70">
-              <Clock className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              até 30 minutos de serviço
-            </span>
-          </div>
-
-          {/* Trust Indicators */}
-          <div
-            className="mt-6 md:mt-12 pt-5 md:pt-8 border-t border-primary-foreground/10 animate-fade-in"
-            style={{ animationDelay: "0.5s" }}
-          >
-            <p className="text-primary-foreground/70 text-sm md:text-base font-medium mb-1">
-              Atendimento presencial em <strong className="text-secondary">todo o Brasil</strong> 🇧🇷
+  return (
+    <section className="relative overflow-hidden bg-hero text-primary-foreground" data-premium-home-hero>
+      <div className="container relative py-7 md:py-12 lg:py-14">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:gap-14">
+          <div className="min-w-0">
+            <p className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3 py-1.5 text-xs font-semibold md:text-sm">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-secondary" aria-hidden="true" />
+              {hojeOn ? "Atendendo agora • Resposta em ~3 min" : "Atendimento rápido • Profissionais verificados"}
             </p>
-            <p className="text-primary-foreground/50 text-xs md:text-sm mb-4">
-              <span className="md:hidden">
-                Sede em Curitiba • técnicos parceiros de norte a sul, com suporte remoto de TI.
-              </span>
-              <span className="hidden md:inline">
-                Sede em Curitiba e Região Metropolitana, com rede de técnicos parceiros
-                em todos os estados e suporte remoto de TI, informática e consultoria
-                técnica para qualquer cidade do país.
-              </span>
+            <h1 className="mt-4 font-display text-[clamp(2rem,4.6vw,4.25rem)] font-bold leading-[1.08] tracking-tight">
+              Mestre dos Serviços
+              <span className="mt-1 block text-secondary text-[clamp(1.5rem,3.1vw,3rem)] leading-tight">Solução Completa para Você</span>
+            </h1>
+            <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-primary-foreground/90 md:text-lg">
+              Do <strong>reparo rápido</strong> ao <strong>projeto completo</strong>. Elétrica, hidráulica, pintura, TI, CFTV e assistência técnica. <strong>Residências, empresas e condomínios.</strong>
             </p>
-
-            {/* Cidades — grade compacta e alinhada */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 max-w-2xl mx-auto">
-              {[
-                "Curitiba",
-                "São José dos Pinhais",
-                "Pinhais",
-                "Colombo",
-                "Araucária",
-                "Campo Largo",
-              ].map((city) => (
-                <span
-                  key={city}
-                  className="inline-flex items-center justify-center gap-1 bg-primary-foreground/10 hover:bg-primary-foreground/15 transition-colors rounded-lg px-2 py-1.5 text-[11px] md:text-xs text-primary-foreground/85 text-center leading-tight"
-                >
-                  📍 {city}
-                </span>
+            <div className="mt-5 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <WhatsAppCTAButton
+                label="Agendar via WhatsApp"
+                variant="hero"
+                size="xl"
+                className="w-full sm:w-auto"
+                containerClassName="w-full sm:w-auto"
+                noticeClassName="text-primary-foreground/80"
+              />
+              <a href="#home-servicos-rapidos" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">
+                Escolher um serviço <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+            <ul className="mt-6 grid gap-2 text-sm text-primary-foreground/90 sm:grid-cols-2">
+              {[{ icon: Wrench, label: "Profissionais Qualificados" }, { icon: Shield, label: "Garantia no Serviço" }, { icon: Zap, label: "Atendimento Rápido" }].map(({icon: Icon,label}) => (
+                <li key={label} className="flex items-center gap-2"><Icon className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />{label}</li>
               ))}
+            </ul>
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-primary-foreground/80" aria-label="Prova social">
+              <span><strong className="text-secondary">+500</strong> atendimentos</span>
+              <span className="inline-flex items-center gap-1"><Star className="h-3.5 w-3.5 fill-secondary text-secondary" aria-hidden="true" /> <strong className="text-secondary">4.9</strong>/5 avaliações</span>
+              <span>Profissionais verificados</span>
             </div>
           </div>
+
+          <aside className="min-w-0 rounded-2xl border border-primary-foreground/20 bg-primary-foreground/[.06] p-5 md:p-7" aria-label="Preço e área de atendimento">
+            <p className="text-xs font-semibold uppercase tracking-[.14em] text-primary-foreground/80">Atendimento e região</p>
+            <div className="mt-4 border-y border-primary-foreground/15 py-4">
+              <p className="text-sm font-medium text-primary-foreground/90">Serviços a partir de</p>
+              <p className="mt-1 font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-none text-secondary">R$ 99,99</p>
+              <p className="mt-3 inline-flex items-center gap-2 text-sm text-primary-foreground/90"><Clock className="h-4 w-4 text-secondary" aria-hidden="true" /> até 30 minutos de serviço</p>
+            </div>
+            <div className="mt-3 min-h-12">
+              <HeroLocationConfirm />
+            </div>
+            <a href="#cidades" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-secondary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">
+              Ver cidades e bairros <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </aside>
+        </div>
+
+        <div className="mt-7 border-t border-primary-foreground/15 pt-5 md:mt-9 md:flex md:items-start md:justify-between md:gap-8">
+          <div className="max-w-[58ch]">
+            <p className="font-semibold text-primary-foreground">Atendimento presencial em <strong className="text-secondary">todo o Brasil</strong></p>
+            <p className="mt-1 text-sm leading-relaxed text-primary-foreground/80">Sede em Curitiba e Região Metropolitana, com rede de técnicos parceiros em todos os estados e suporte remoto de TI, informática e consultoria técnica para qualquer cidade do país.</p>
+          </div>
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-primary-foreground/85 md:mt-0 md:grid-cols-3">
+            {cities.map(city => <li key={city} className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />{city}</li>)}
+          </ul>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default Hero;

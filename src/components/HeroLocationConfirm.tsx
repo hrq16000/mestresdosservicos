@@ -76,21 +76,21 @@ const HeroLocationConfirm = () => {
   if (loading) {
     return (
       <div
-        className="mt-3 inline-flex items-center gap-1.5 text-[11px] md:text-xs text-primary-foreground/70 animate-fade-in transition-opacity duration-300"
+        className="mt-3 inline-flex items-center gap-1.5 text-[11px] md:text-xs text-primary-foreground/70 transition-opacity duration-300"
         aria-label="Detectando localização"
         aria-live="polite"
         aria-busy="true"
       >
-        <Loader2 className="h-3 w-3 animate-spin" />
+        <Loader2 className="h-3 w-3 motion-safe:animate-spin" />
         <span>Detectando sua região…</span>
-        <span className="h-3 w-24 rounded bg-primary-foreground/15 animate-pulse" aria-hidden="true" />
+        <span className="h-3 w-24 rounded bg-primary-foreground/15 motion-safe:animate-pulse" aria-hidden="true" />
       </div>
     );
   }
 
   if (!loc) {
     return (
-      <div className="mt-3 animate-fade-in" aria-label="Informar localização">
+      <div className="mt-3" aria-label="Informar localização">
         <LocationSelector />
       </div>
     );
@@ -101,7 +101,7 @@ const HeroLocationConfirm = () => {
   if (confirmed || loc.source === "gps") {
     return (
       <div
-        className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] md:text-xs text-primary-foreground/85 animate-fade-in transition-opacity duration-300"
+        className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] md:text-xs text-primary-foreground/85 transition-opacity duration-300"
         aria-label="Localização confirmada"
         aria-live="polite"
       >
@@ -120,7 +120,7 @@ const HeroLocationConfirm = () => {
   // IP / approximate -> ask confirm
   return (
     <div
-      className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] md:text-xs text-primary-foreground/85 animate-fade-in transition-opacity duration-300"
+      className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] md:text-xs text-primary-foreground/85 transition-opacity duration-300"
       aria-label="Confirmar localização"
       aria-live="polite"
     >
@@ -134,7 +134,7 @@ const HeroLocationConfirm = () => {
       <button
         type="button"
         onClick={handleConfirm}
-        className="inline-flex items-center gap-1 rounded-full bg-secondary/20 hover:bg-secondary/30 text-secondary border border-secondary/40 px-2 py-0.5 font-medium transition-colors"
+        className="inline-flex items-center gap-1 rounded-full bg-secondary/20 hover:bg-secondary/30 text-secondary border border-secondary/40 px-3 min-h-10 font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
       >
         <CheckCircle2 className="h-3 w-3" /> Sim, é isso
       </button>
