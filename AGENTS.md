@@ -11,6 +11,14 @@ Regra de adoção de referências externas. Preservar contratos locais e conteú
 - Contexto do projeto: Site de serviços residenciais/empresariais: hierarquia dos serviços, cobertura local real, preços verificáveis e orçamento; sem avaliações inventadas nem mudanças no funil comercial.
 - Toda alteração visual funcional precisa de PR própria, compatibilidade 390/1440, gates existentes e preservação de SEO, segurança, marca e dados reais. Estas instruções não autorizam deploy, pagamento, banco ou DNS.
 
+## Segundo cérebro do Mestre dos Serviços
+
+Consulte o [vault central do ecossistema](https://chatgpt.com/library?file_id=libfile_8885f6230a2c8191a5551b8badc2aa39&account_id=personal), na ficha `Projetos/Mestre-dos-Servicos.md`. O acesso depende da conta autorizada. Esta seção fornece o ponto de partida quando o vault estiver indisponível.
+
+- Escopo local: serviços de reparo, instalação e manutenção residencial, comercial e predial. Consulte as fontes do projeto antes de afirmar preços, cobertura, horários ou garantias.
+- Identificação: confirme o domínio e o ambiente antes de atribuir uma publicação. O README pode conter informações de briefing.
+- Registre mudanças relevantes na ficha com data e evidência. Para entregas, inclua PR, commit, ambiente e URL verificada quando houver. Propostas de alteração ficam em `Rascunhos/` no vault.
+
 ## Padrão universal de contato e seleção contextual (27/11/2026)
 
 - **Privacidade e identidade:** não publicar faixas decorativas de “Informações de contato” com e-mail operacional, cidade/endereço da operação, nome institucional antigo (Ping Soluções) ou cartões redundantes. Usar a marca própria do projeto e o canal/funil oficial existente. Não substituir a razão social por um nome inventado: aguardar a nova identidade confirmada. Distinguir informação promocional de identificação legal obrigatória, requisitos do comércio, privacidade/LGPD, endereço de cliente/loja autorizado e área geográfica de atendimento/SEO; preservar contratos e dados privados, sem alterar CNPJ, termos, integrações ou dados de terceiros por inferência.
