@@ -35,7 +35,7 @@
     "check:health": "node scripts/health-check.mjs",
     "test:e2e:facilities": "playwright test e2e/facilities-prefetch.spec.ts e2e/facilities-a11y.spec.ts",
     "report:a11y": "node scripts/a11y-coverage-report.mjs",
-    "postbuild": "node scripts/check-phone-in-build.mjs && node scripts/health-check.mjs && bunx tsx scripts/gen-sitemap-images.ts && node scripts/check-ads-seo-compliance.mjs && node scripts/release-tag.mjs",
+    "postbuild": "node --test scripts/build-output.node-test.mjs && node scripts/check-phone-in-build.mjs && node scripts/health-check.mjs && bunx tsx scripts/gen-sitemap-images.ts && node scripts/check-ads-seo-compliance.mjs && node scripts/release-tag.mjs",
     "check:city-routes": "bunx tsx scripts/validate-city-routes.ts",
     "test:e2e:ga4": "playwright test e2e/ga4-mobile-tracking.spec.ts --project=\"Mobile Chrome\"",
     "check:pc-assembly-service": "node scripts/check-pc-assembly-service.mjs",

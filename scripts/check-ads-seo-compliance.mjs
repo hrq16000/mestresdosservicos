@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { buildOutput } from "./build-output.mjs";
 
 const ROOT = resolve(process.cwd());
 const PUB = "pub-3762170279587706";
@@ -38,11 +39,10 @@ const report = {
   checks,
 };
 
-const distBase = existsSync(resolve(ROOT, "dist/client"))
-  ? "dist/client"
-  : existsSync(resolve(ROOT, "dist"))
-    ? "dist"
-    : null;
+const layout = buildOutput(ROOT);
+const distBase = existsSync(layout.client)
+  ? layout.client
+  : layout.outputPath === "dist" && existsSync(layout.root) ? layout.root : null;
 for (const base of ["public", ...(distBase ? [distBase] : [])]) {
   const out = resolve(ROOT, base, "relatorios", "ads-seo-status.json");
   mkdirSync(dirname(out), { recursive: true });

@@ -5,14 +5,16 @@
  */
 import { existsSync, readdirSync, writeFileSync, rmSync, mkdirSync } from "fs";
 import { resolve } from "path";
+import { buildOutput } from "./build-output.mjs";
 import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 import { IMAGE_CREDITS } from "../src/data/imageCredits";
 
 const SITE = "https://www.mestredosservicos.com.br";
-// Layout TanStack Start: assets estáticos vivem em dist/client
-const DIST = existsSync(resolve("dist/client")) ? resolve("dist/client") : resolve("dist");
+// Use the actual publishable static directory from Nitro or the legacy build.
+const layout = buildOutput();
+const DIST = layout.outputPath === "dist" && !existsSync(layout.client) ? layout.root : layout.client;
 if (!existsSync(DIST)) {
-  console.error("❌ dist/ não encontrado — rode depois do build.");
+  console.error("❌ Diretório de saída não encontrado — rode depois do build.");
   process.exit(1);
 }
 
@@ -24,7 +26,7 @@ const resolved = IMAGE_CREDITS.map((c) => {
 }).filter(Boolean) as (typeof IMAGE_CREDITS[number] & { url: string })[];
 
 if (resolved.length === 0) {
-  console.error("❌ Nenhuma imagem local encontrada em dist/assets.");
+  console.error("❌ Nenhuma imagem local encontrada nos assets do build.");
   process.exit(1);
 }
 

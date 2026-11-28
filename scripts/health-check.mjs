@@ -8,8 +8,10 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync, mkdirSync, cpSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { buildOutput } from "./build-output.mjs";
 
-const ROOT = resolve(process.cwd(), "dist");
+const layout = buildOutput();
+const ROOT = layout.root;
 const BACKUP_ROOT = resolve(process.cwd(), ".lovable/last-good-build");
 const MANIFEST_PATH = resolve(process.cwd(), ".lovable/last-good-build.json");
 const errors = [];
@@ -22,22 +24,22 @@ function warn(msg) {
   warns.push(msg);
 }
 
-if (!existsSync(ROOT)) fail(`dist/ não existe — build não rodou`);
+if (!existsSync(ROOT)) fail(`${layout.outputPath}/ não existe — build não rodou`);
 
-// Layout TanStack Start (SSR): dist/client (assets estáticos) + dist/server (worker).
-const CLIENT_ROOT = join(ROOT, "client");
-const SERVER_ROOT = join(ROOT, "server");
+// Nitro: .output/public + .output/server. Legacy: dist/client + dist/server.
+const CLIENT_ROOT = layout.client;
+const SERVER_ROOT = layout.server;
 
-if (!existsSync(CLIENT_ROOT)) fail("dist/client ausente — build cliente não rodou");
-if (!existsSync(SERVER_ROOT)) fail("dist/server ausente — build SSR não rodou");
+if (!existsSync(CLIENT_ROOT)) fail(`${CLIENT_ROOT} ausente — build cliente não rodou`);
+if (!existsSync(SERVER_ROOT)) fail(`${SERVER_ROOT} ausente — build SSR não rodou`);
 
 // Sanity: bundles do cliente
 const assetsDir = join(CLIENT_ROOT, "assets");
 if (!existsSync(assetsDir)) {
-  fail("dist/client/assets ausente");
+  fail(`${assetsDir} ausente`);
 } else {
   const jsFiles = readdirSync(assetsDir).filter((f) => f.endsWith(".js"));
-  if (jsFiles.length === 0) fail("nenhum JS em dist/client/assets");
+  if (jsFiles.length === 0) fail(`nenhum JS em ${assetsDir}`);
 
   for (const f of jsFiles) {
     const full = join(assetsDir, f);
@@ -48,14 +50,15 @@ if (!existsSync(assetsDir)) {
 }
 
 // Sanity: entry do servidor (nitro/cloudflare)
-const serverHasEntry =
+const serverHasEntry = existsSync(SERVER_ROOT) && (
   existsSync(join(SERVER_ROOT, "wrangler.json")) ||
-  readdirSync(SERVER_ROOT).some((f) => f.endsWith(".mjs") || f.endsWith(".js"));
-if (!serverHasEntry) fail("dist/server sem entry de servidor (wrangler.json / *.mjs)");
+  readdirSync(SERVER_ROOT).some((f) => f.endsWith(".mjs") || f.endsWith(".js"))
+);
+if (!serverHasEntry) fail(`${SERVER_ROOT} sem entry de servidor (wrangler.json / *.mjs)`);
 
 // Sitemap básico (assets públicos ficam em dist/client)
 for (const sm of ["sitemap-index.xml", "robots.txt"]) {
-  if (!existsSync(join(CLIENT_ROOT, sm))) warn(`${sm} ausente em dist/client/`);
+  if (!existsSync(join(CLIENT_ROOT, sm))) warn(`${sm} ausente em ${CLIENT_ROOT}/`);
 }
 
 if (warns.length) {
@@ -68,10 +71,13 @@ if (errors.length) {
   // Tenta rollback automático para a última build verde, se houver
   if (existsSync(BACKUP_ROOT) && existsSync(MANIFEST_PATH)) {
     try {
+      const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+      if ((manifest.outputPath ?? "dist") !== layout.outputPath) {
+        throw new Error("snapshot de outro layout — não sobrescrever a build atual");
+      }
       console.error("↩️  Restaurando última build estável a partir de .lovable/last-good-build…");
       rmSync(ROOT, { recursive: true, force: true });
       cpSync(BACKUP_ROOT, ROOT, { recursive: true });
-      const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
       console.error(`✅ Rollback aplicado para release ${manifest.release} (${manifest.timestamp}). Publicação bloqueada — investigue o erro acima antes de tentar de novo.`);
     } catch (e) {
       console.error("⚠️  Rollback automático falhou: " + (e?.message || e));
@@ -97,7 +103,7 @@ try {
     new Date().toISOString();
   writeFileSync(
     MANIFEST_PATH,
-    JSON.stringify({ release, timestamp: new Date().toISOString() }, null, 2),
+    JSON.stringify({ release, timestamp: new Date().toISOString(), outputPath: layout.outputPath }, null, 2),
   );
   console.log("💾 Snapshot da build salvo em .lovable/last-good-build (rollback disponível)");
 } catch (e) {
