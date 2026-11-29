@@ -144,7 +144,7 @@ const PremiumRepairPageTemplate = ({ city, citySlug, type }: PremiumRepairPageTe
         <Header />
         <main id="main-content" className="flex-1">
           {/* Hero */}
-          <section className="bg-hero py-16 md:py-24">
+          <section className="premium-repair-hero bg-hero py-16 md:py-24">
             <div className="container">
               <nav className="flex items-center gap-2 text-sm text-primary-foreground/60 mb-8">
                 <Link to="/" className="hover:text-secondary">Início</Link>

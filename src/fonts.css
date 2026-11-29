@@ -38,8 +38,8 @@
   src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
 }
 
-/* Hero das rotas de bairro no mobile: os arquivos já são preloaded no root.
- * A família opcional evita que a troca tardia de fonte mova o CTA inicial.
+/* Famílias críticas: os mesmos arquivos já são preloaded no root.
+ * A família opcional evita a troca tardia de fonte nos blocos delimitados.
  * O restante do site mantém font-display: swap e as famílias de marca. */
 @font-face {
   font-family: 'MDS Local Hero Montserrat';
@@ -77,12 +77,27 @@
   src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
 }
 
+/* Rotas locais: o hero e seus blocos imediatamente seguintes devem manter
+ * geometria estável também em desktop. A classe está presente no HTML SSR. */
+.local-service-hero,
+.local-service-hero + nav,
+.local-service-hero + nav + [data-cta="price-whatsapp"] {
+  font-family: 'MDS Local Hero Inter', system-ui, sans-serif;
+}
+.local-service-hero h1,
+.local-service-hero .local-service-hero-cta,
+.local-service-hero + nav + [data-cta="price-whatsapp"] .font-display {
+  font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
+}
+
+/* Hero premium mobile (MacBook e páginas com o mesmo template): preservar
+ * a altura dos textos e botões se a fonte não estiver pronta no primeiro paint. */
 @media (max-width: 767px) {
-  .local-service-hero {
+  .premium-repair-hero {
     font-family: 'MDS Local Hero Inter', system-ui, sans-serif;
   }
-  .local-service-hero h1,
-  .local-service-hero .local-service-hero-cta {
+  .premium-repair-hero h1,
+  .premium-repair-hero .font-display {
     font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
   }
 }

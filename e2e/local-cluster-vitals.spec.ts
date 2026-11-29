@@ -115,12 +115,81 @@ for (const width of [375, 390]) {
   });
 }
 
+// Mesma fonte de marca (mesmo WOFF2), mas sem troca tardia no hero/CTA.
+async function withDelayedFonts(
+  page: Page,
+  route: string,
+  width: number,
+  check: (releaseFonts: () => void) => Promise<void>,
+) {
+  await page.setViewportSize({ width, height: 900 });
+  // Isola a geometria das fontes, não a animação de entrada.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  let releaseFonts!: () => void;
+  const blockedFonts = new Promise<void>((resolve) => { releaseFonts = resolve; });
+  await page.route("**/fonts/*.woff2", async (request) => {
+    await blockedFonts;
+    await request.continue();
+  });
+  try {
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    await check(releaseFonts);
+  } finally {
+    releaseFonts();
+  }
+}
+
+async function assertStableFontGeometry(
+  page: Page,
+  targets: { name: string; locator: ReturnType<Page["locator"]> }[],
+  releaseFonts: () => void,
+) {
+  await page.waitForTimeout(250); // além do período de bloqueio de font-display: optional
+  const before = await Promise.all(targets.map(({ locator }) => locator.boundingBox()));
+  releaseFonts();
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  const after = await Promise.all(targets.map(({ locator }) => locator.boundingBox()));
+  for (let i = 0; i < targets.length; i++) {
+    expect(before[i], targets[i].name).not.toBeNull();
+    expect(after[i], targets[i].name).not.toBeNull();
+    for (const key of ["x", "y", "width", "height"] as const) {
+      expect(Math.abs(after[i]![key] - before[i]![key]), `${targets[i].name} ${key}`).toBeLessThanOrEqual(1);
+    }
+  }
+}
+
 for (const width of [768, 1440]) {
-  test(`hero local preserva fonte de marca em ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/local/eletricista-batel-curitiba", { waitUntil: "domcontentloaded" });
-    const cta = page.locator("section.local-service-hero").getByTestId("whatsapp-cta-button");
-    await expect(cta).toBeVisible();
-    await expect(cta).toHaveCSS("font-family", /^["']?Montserrat["']?(?:,|$)/);
+  test(`hero local e bloco de preço preservam fonte de marca e geometria em ${width}px`, async ({ page }) => {
+    await withDelayedFonts(page, "/local/eletricista-batel-curitiba", width, async (releaseFonts) => {
+      const hero = page.locator("section.local-service-hero");
+      const cta = hero.getByTestId("whatsapp-cta-button");
+      const price = page.locator('section[data-cta="price-whatsapp"]');
+      await expect(cta).toBeVisible();
+      await expect(price).toBeVisible();
+      await expect(cta).toHaveCSS("font-family", /MDS Local Hero Montserrat/);
+      await expect(price.locator(".font-display").first()).toHaveCSS("font-family", /MDS Local Hero Montserrat/);
+      await expect(price).toHaveCSS("font-family", /MDS Local Hero Inter/);
+      await assertStableFontGeometry(page, [{ name: "hero CTA", locator: cta }, { name: "price section", locator: price }], releaseFonts);
+    });
+  });
+}
+
+for (const width of [375, 390]) {
+  test(`hero MacBook mantém CTA estável com fontes atrasadas em ${width}px`, async ({ page }) => {
+    await withDelayedFonts(page, "/reparo-macbook-curitiba", width, async (releaseFonts) => {
+      const hero = page.locator("section.premium-repair-hero");
+      const cta = hero.getByTestId("whatsapp-cta-button");
+      await expect(cta).toBeVisible();
+      await expect(hero).toHaveCSS("font-family", /MDS Local Hero Inter/);
+      await expect(hero.locator("h1")).toHaveCSS("font-family", /MDS Local Hero Montserrat/);
+      await expect(cta).toHaveCSS("font-family", /MDS Local Hero Montserrat/);
+      await assertStableFontGeometry(page, [{ name: "MacBook CTA", locator: cta }], releaseFonts);
+      const box = await cta.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    });
   });
 }
