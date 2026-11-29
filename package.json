@@ -14,7 +14,7 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "check:quiz-links": "bun scripts/check-quiz-interceptor.ts",
-    "check:ssg": "bunx tsx scripts/validate-ssg.ts",
+    "check:ssg": "node --test scripts/validate-rendered-routes.node-test.mjs && bun scripts/validate-ssg.ts",
     "check:schemas": "bunx tsx scripts/validate-schemas.ts",
     "check:social-previews": "bunx tsx scripts/validate-social-previews.ts",
     "report:social": "bunx tsx scripts/social-report.ts",
