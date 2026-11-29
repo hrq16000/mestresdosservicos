@@ -4,6 +4,11 @@
 @source "../src";
 @import "tw-animate-css";
 
+/* Banner SSR: oculta preferências já decididas antes da hidratação React. */
+html[data-mds-consent="set"] .mds-cookie-consent {
+  display: none !important;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*

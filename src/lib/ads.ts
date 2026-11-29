@@ -70,7 +70,13 @@ export const resetAdsConsent = () => {
   } catch {
     /* noop */
   }
+  if (typeof document !== "undefined") {
+    document.documentElement.removeAttribute("data-mds-consent");
+  }
   updateConsentMode(false);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("mds-consent-reopen"));
+  }
 };
 
 export const loadAdSense = () => {

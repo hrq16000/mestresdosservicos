@@ -41,8 +41,12 @@ const DEFAULT_DESCRIPTION =
 const GTAG_INLINE = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 (function () {
-  var granted = false;
-  try { granted = localStorage.getItem('mds_consent') === 'granted'; } catch (e) {}
+  var stored = null;
+  try {
+    stored = localStorage.getItem('mds_consent');
+    if (stored) document.documentElement.setAttribute('data-mds-consent', 'set');
+  } catch (e) {}
+  var granted = stored === 'granted';
   var v = granted ? 'granted' : 'denied';
   gtag('consent', 'default', {
     ad_storage: v,
