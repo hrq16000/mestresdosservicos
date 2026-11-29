@@ -2,7 +2,6 @@
 // Called once from __root.tsx's RootComponent useEffect (client only).
 import { initWebVitals } from "./webVitals";
 import { initErrorMonitor } from "./errorMonitor";
-import { initSentry } from "./sentry";
 
 let initialized = false;
 
@@ -17,7 +16,14 @@ export function initRootClient() {
   const ric =
     (window as unknown as { requestIdleCallback?: (cb: () => void) => number })
       .requestIdleCallback || ((cb: () => void) => setTimeout(cb, 250));
-  ric(() => initSentry());
+  const sentryDsn = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_SENTRY_DSN;
+  if (sentryDsn) {
+    ric(() => {
+      void import("./sentry")
+        .then(({ initSentry }) => initSentry())
+        .catch(() => {});
+    });
+  }
 
   /**
    * Recuperação de chunks inválidos após deploy novo.

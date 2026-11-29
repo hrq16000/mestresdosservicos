@@ -1,4 +1,3 @@
-import { supabase } from "@/integrations/supabase/client";
 import { getUtms } from "@/lib/utm";
 
 /**
@@ -70,8 +69,8 @@ export const persistFunnelEvent = (input: FunnelEventInput): void => {
 
     const utms = getUtms() as Record<string, string | undefined>;
 
-    void supabase
-      .from("click_events")
+    void import("@/integrations/supabase/client").then(({ supabase }) =>
+      supabase.from("click_events")
       .insert([
         {
           path,
@@ -91,7 +90,7 @@ export const persistFunnelEvent = (input: FunnelEventInput): void => {
           metadata: JSON.parse(JSON.stringify(input.metadata ?? {})),
         },
       ])
-      .then(undefined, () => {});
+    ).then(undefined, () => {});
   } catch {
     /* tracking nunca pode quebrar a UI */
   }

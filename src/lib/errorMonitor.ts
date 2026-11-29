@@ -7,8 +7,6 @@
  * - Detecta "tela branca" pós-mount após 4s sem nodes renderizados no #root.
  */
 
-import { invokeFunction } from "@/lib/invokeFunction";
-import { supabase } from "@/integrations/supabase/client";
 
 export type FrontendErrorType =
   | "render"
@@ -107,6 +105,7 @@ function collectPrefs(): FrontendErrorRecord["prefs"] {
 
 async function refreshCachedUser() {
   try {
+    const { supabase } = await import("@/integrations/supabase/client");
     const { data } = await supabase.auth.getUser();
     if (data?.user) {
       cachedUser = { id: data.user.id, email: data.user.email ?? null };
@@ -220,6 +219,7 @@ async function sendToBackend(record: FrontendErrorRecord) {
   try {
     const critical = CRITICAL_TYPES.includes(record.type);
     const escalate = critical && shouldEscalate(record.type);
+    const { invokeFunction } = await import("@/lib/invokeFunction");
     await invokeFunction("notify-admin", {
       body: {
         type: "frontend_error",
@@ -249,11 +249,25 @@ export function initErrorMonitor() {
   if ((window as unknown as { __mdsErrorMonitor?: boolean }).__mdsErrorMonitor) return;
   (window as unknown as { __mdsErrorMonitor?: boolean }).__mdsErrorMonitor = true;
 
-  // Captura usuário corrente (best-effort) e reativa em mudanças de auth
-  void refreshCachedUser();
-  supabase.auth.onAuthStateChange(() => {
-    void refreshCachedUser();
-  });
+  // Auth/Supabase não participa da primeira dobra: inicializa em idle.
+  const bootstrapAuth = () => {
+    void import("@/integrations/supabase/client")
+      .then(({ supabase }) => {
+        void refreshCachedUser();
+        supabase.auth.onAuthStateChange(() => {
+          void refreshCachedUser();
+        });
+      })
+      .catch(() => {});
+  };
+  const idleWindow = window as unknown as {
+    requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+  };
+  if (idleWindow.requestIdleCallback) {
+    idleWindow.requestIdleCallback(bootstrapAuth, { timeout: 8000 });
+  } else {
+    window.setTimeout(bootstrapAuth, 5000);
+  }
 
   window.addEventListener("error", (event) => {
     const message = event.message || "window error";

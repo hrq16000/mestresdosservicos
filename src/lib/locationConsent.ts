@@ -1,4 +1,3 @@
-import { supabase } from "@/integrations/supabase/client";
 import { getSessionId } from "./userLocation";
 
 export type ConsentSource = "ip" | "gps" | "manual" | "denied" | "error";
@@ -13,6 +12,7 @@ export const logLocationConsent = async (params: {
   consent?: boolean;
 }) => {
   try {
+    const { supabase } = await import("@/integrations/supabase/client");
     await supabase.from("location_consent_log" as any).insert({
       session_id: getSessionId(),
       source: params.source,
