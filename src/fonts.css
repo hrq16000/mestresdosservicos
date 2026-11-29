@@ -37,3 +37,52 @@
   font-display: swap;
   src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
 }
+
+/* Hero das rotas de bairro no mobile: os arquivos já são preloaded no root.
+ * A família opcional evita que a troca tardia de fonte mova o CTA inicial.
+ * O restante do site mantém font-display: swap e as famílias de marca. */
+@font-face {
+  font-family: 'MDS Local Hero Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/montserrat-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url('/fonts/montserrat-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('/fonts/montserrat-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+
+@media (max-width: 767px) {
+  .local-service-hero {
+    font-family: 'MDS Local Hero Inter', system-ui, sans-serif;
+  }
+  .local-service-hero h1,
+  .local-service-hero .local-service-hero-cta {
+    font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
+  }
+}
