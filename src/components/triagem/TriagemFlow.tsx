@@ -28,6 +28,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { trackClick, trackWhatsApp } from "@/lib/track";
 import {
   clearTriagemDraft,
+  emptyTriagemDraft,
   loadTriagemDraft,
   saveTriagemDraft,
   type TriagemMedia,
@@ -121,7 +122,10 @@ const StepShell = ({
 
 export const TriagemFlow = () => {
   const { toast } = useToast();
-  const initial = useMemo(() => loadTriagemDraft(), []);
+  // O SSR e a primeira renderização do cliente precisam do mesmo estado.
+  // localStorage só é lido após a hidratação, antes de habilitar a persistência.
+  const initial = useMemo(() => emptyTriagemDraft(), []);
+  const [draftReady, setDraftReady] = useState(false);
   const [step, setStep] = useState<Step>(initial.step);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState(initial.form);
@@ -131,7 +135,7 @@ export const TriagemFlow = () => {
   const [accept4, setAccept4] = useState(initial.accept4);
   const [media, setMedia] = useState<TriagemMedia[]>(initial.media);
   const [uploading, setUploading] = useState(false);
-  const [resumed, setResumed] = useState(initial.updatedAt > 0 && initial.step !== "gate");
+  const [resumed, setResumed] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -150,8 +154,22 @@ export const TriagemFlow = () => {
     [form, media],
   );
 
+  useEffect(() => {
+    const draft = loadTriagemDraft();
+    setStep(draft.step);
+    setForm(draft.form);
+    setAccept1(draft.accept1);
+    setAccept2(draft.accept2);
+    setAccept3(draft.accept3);
+    setAccept4(draft.accept4);
+    setMedia(draft.media);
+    setResumed(draft.updatedAt > 0 && draft.step !== "gate");
+    setDraftReady(true);
+  }, []);
+
   // Scroll suave ao topo entre etapas (UX mobile)
   useEffect(() => {
+    if (!draftReady) return;
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     trackClick({
       event: "triagem_step",
@@ -159,15 +177,16 @@ export const TriagemFlow = () => {
       label: step,
       surface: "triagem_preview",
     });
-  }, [step]);
+  }, [draftReady, step]);
 
-  // Persistência do rascunho (debounce simples).
+  // Não sobrescrever um rascunho existente com o estado inicial do SSR.
   useEffect(() => {
+    if (!draftReady || step === "ok") return;
     const t = window.setTimeout(() => {
       saveTriagemDraft({ step, form, accept1, accept2, accept3, accept4, media });
     }, 250);
     return () => window.clearTimeout(t);
-  }, [step, form, accept1, accept2, accept3, accept4, media]);
+  }, [draftReady, step, form, accept1, accept2, accept3, accept4, media]);
 
   const restart = () => {
     clearTriagemDraft();
