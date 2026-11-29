@@ -1,5 +1,5 @@
 /**
- * Relatório de imagens — roda DEPOIS do build, lendo dist/ para resolver hashes.
+ * Relatório de imagens — roda DEPOIS do build, lendo o output público para resolver hashes.
  * As URLs de páginas permanecem apenas nos sitemaps canônicos; isto evita
  * duplicidade entre sitemap-images.xml e os sitemaps de localidades.
  */
@@ -9,14 +9,23 @@ import { PRERENDER_ROUTES } from "../src/seo/routesManifest";
 import { IMAGE_CREDITS } from "../src/data/imageCredits";
 
 const SITE = "https://www.mestredosservicos.com.br";
-// Layout TanStack Start: assets estáticos vivem em dist/client
-const DIST = existsSync(resolve("dist/client")) ? resolve("dist/client") : resolve("dist");
+// TanStack Start/Nitro atual: assets públicos vivem em .output/public.
+const DIST = existsSync(resolve(".output/public"))
+  ? resolve(".output/public")
+  : existsSync(resolve("dist/client"))
+    ? resolve("dist/client")
+    : resolve("dist");
 if (!existsSync(DIST)) {
-  console.error("❌ dist/ não encontrado — rode depois do build.");
+  console.error("❌ output público não encontrado (.output/public, dist/client ou dist).");
   process.exit(1);
 }
 
-const assetFiles = readdirSync(resolve(DIST, "assets"));
+const assetsDir = resolve(DIST, "assets");
+if (!existsSync(assetsDir)) {
+  console.error(`❌ assets não encontrados em ${assetsDir}.`);
+  process.exit(1);
+}
+const assetFiles = readdirSync(assetsDir);
 const resolved = IMAGE_CREDITS.map((c) => {
   const base = c.file.replace(/\.[a-z]+$/i, "");
   const hashed = assetFiles.find((f) => f.startsWith(`${base}-`) && /\.(jpe?g|png|webp|avif)$/i.test(f));
@@ -24,7 +33,7 @@ const resolved = IMAGE_CREDITS.map((c) => {
 }).filter(Boolean) as (typeof IMAGE_CREDITS[number] & { url: string })[];
 
 if (resolved.length === 0) {
-  console.error("❌ Nenhuma imagem local encontrada em dist/assets.");
+  console.error(`❌ Nenhuma imagem local encontrada em ${assetsDir}.`);
   process.exit(1);
 }
 

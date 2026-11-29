@@ -4,7 +4,7 @@ import { MemoryRouter } from "@/lib/router-compat";
 import { readFileSync } from "node:fs";
 import InformaticaClusterLinks, { INFORMATICA_CLUSTER } from "@/components/InformaticaClusterLinks";
 
-const appSource = readFileSync("src/App.tsx", "utf-8");
+const routeTreeSource = readFileSync("src/routeTree.gen.ts", "utf-8");
 
 describe("hub do cluster de informática", () => {
   it("todos os itens têm destino interno declarado", () => {
@@ -17,7 +17,7 @@ describe("hub do cluster de informática", () => {
 
   it("nenhum destino aponta para rota inexistente", () => {
     for (const item of INFORMATICA_CLUSTER) {
-      expect(appSource.includes(`path="${item.to}"`)).toBe(true);
+      expect(routeTreeSource.includes(`fullPath: '${item.to}'`), `rota ausente: ${item.to}`).toBe(true);
     }
   });
 

@@ -7,6 +7,11 @@ on:
     # Diário às 03:00 UTC — pega drift entre PRs.
     - cron: "0 3 * * *"
 
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
 jobs:
   security-baseline:
     runs-on: ubuntu-latest
@@ -22,6 +27,23 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
+      - name: Preflight — credenciais do Supabase Management API
+        env:
+          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          mkdir -p reports
+          if [ -z "$SUPABASE_PROJECT_REF" ] || [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            cat > reports/security.md <<'EOF'
+          **Security scan remoto NÃO executado.**
+
+          Faltam os secrets `SUPABASE_PROJECT_REF` e/ou `SUPABASE_ACCESS_TOKEN` no repositório.
+          O job falha propositalmente para não sinalizar segurança como validada sem consultar o linter oficial do Supabase.
+          EOF
+            echo "::error::Configure SUPABASE_PROJECT_REF e SUPABASE_ACCESS_TOKEN em GitHub Actions Secrets."
+            exit 1
+          fi
+
       - name: Rodar linter Supabase
         env:
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
@@ -36,7 +58,7 @@ jobs:
             const fs = require('fs');
             const report = fs.existsSync('reports/security.md')
               ? fs.readFileSync('reports/security.md', 'utf8')
-              : '_(sem findings)_';
+              : '_(relatório não gerado)_';
             const marker = '<!-- security-scan-comment -->';
             const body = `${marker}\n### Security scan\n${report}`;
             const { data: comments } = await github.rest.issues.listComments({

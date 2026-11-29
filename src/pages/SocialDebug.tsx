@@ -1,6 +1,6 @@
 import { Helmet } from "@/lib/helmet-compat";
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "@/lib/router-compat";
+import { Link, useLocation } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -107,6 +107,8 @@ const Field = ({
 );
 
 const SocialDebug = () => {
+  const routeLocation = useLocation();
+  const currentPath = routeLocation.pathname;
   const [snap, setSnap] = useState<MetaSnapshot | null>(null);
   const [tick, setTick] = useState(0);
 
@@ -123,7 +125,7 @@ const SocialDebug = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `social-debug-${location.pathname.replace(/\//g, "_") || "root"}.json`;
+    a.download = `social-debug-${currentPath.replace(/\//g, "_") || "root"}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -166,7 +168,7 @@ const SocialDebug = () => {
           <Card>
             <CardContent className="p-4">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="font-semibold">Rota atual: {location.pathname}</h2>
+                <h2 className="font-semibold">Rota atual: {currentPath}</h2>
                 <Badge variant={snap?.hasJsonLd ? "default" : "secondary"}>
                   {snap?.hasJsonLd ? "JSON-LD presente" : "Sem JSON-LD"}
                 </Badge>
