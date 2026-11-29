@@ -96,3 +96,22 @@ test("metadata in comments or body does not count as a valid head", () => {
     "missing/short <title>", "missing/short meta description", "missing canonical",
   ]);
 });
+
+test("SSR canonical must be unique, absolute and self-referential on the production origin", () => {
+  const origin = "https://example.test";
+  assert.deepEqual(inspectHtml("/servicos", html, origin), []);
+  const duplicate = html.replace("</head>", '<link rel="canonical" href="https://example.test/servicos"></head>');
+  assert.deepEqual(errorMessages({issues:inspectHtml("/servicos", duplicate, origin)}), ["duplicate canonical"]);
+  assert.deepEqual(errorMessages({issues:inspectHtml("/servicos", html.replace("https://example.test/servicos", "https://example.test/"), origin)}), ["canonical diverge da rota/host"]);
+  assert.deepEqual(errorMessages({issues:inspectHtml("/servicos", html.replace("https://example.test/servicos", "/servicos"), origin)}), ["canonical inválido"]);
+  assert.deepEqual(errorMessages({issues:inspectHtml("/servicos", html.replace("https://example.test/servicos", "https://other.test/servicos"), origin)}), ["canonical diverge da rota/host"]);
+});
+
+test("the compiled-worker gate checks the exact canonical, while legacy retains the previous contract", async (t) => {
+  const cwd = fixture(t);
+  const opts = { expectedCanonicalOrigin: "https://www.mestredosservicos.com.br" };
+  staticRoute(cwd, "/servicos", html);
+  assert.deepEqual(errorMessages(await validateRenderedRoutes(["/servicos"], cwd, opts)), []);
+  worker(cwd, `export default { fetch() { return new Response(${JSON.stringify(html)}, {headers:{"content-type":"text/html"}}); } }`);
+  assert.deepEqual(errorMessages(await validateRenderedRoutes(["/servicos"], cwd, opts)), ["canonical diverge da rota/host"]);
+});

@@ -60,7 +60,7 @@ function attribute(tag, name) {
 }
 
 /** The pre-existing title/description minimums and SEO checks apply to both layouts. */
-export function inspectHtml(route, html) {
+export function inspectHtml(route, html, expectedCanonicalOrigin) {
   const issues = [];
   const error = (msg) => issues.push({ route, level: "error", msg });
   const structuralHtml = html.replace(/<!--[^]*?-->/g, "");
@@ -71,8 +71,17 @@ export function inspectHtml(route, html) {
   if (!metas.some((tag) => attribute(tag, "name")?.toLowerCase() === "description" &&
     (attribute(tag, "content")?.trim().length ?? 0) >= 30)) error("missing/short meta description");
   const links = [...head.matchAll(/<link\b[^>]*>/gi)].map(([tag]) => tag);
-  if (!links.some((tag) => attribute(tag, "rel")?.toLowerCase() === "canonical" &&
-    Boolean(attribute(tag, "href")?.trim()))) error("missing canonical");
+  const canonicals = links.filter((tag) => attribute(tag, "rel")?.toLowerCase() === "canonical");
+  if (!canonicals.some((tag) => Boolean(attribute(tag, "href")?.trim()))) error("missing canonical");
+  if (expectedCanonicalOrigin && canonicals.length > 0) {
+    if (canonicals.length !== 1) error("duplicate canonical");
+    const href = attribute(canonicals[0], "href")?.trim();
+    try {
+      if (!href || new URL(href).href !== new URL(route, expectedCanonicalOrigin).href) error("canonical diverge da rota/host");
+    } catch {
+      error("canonical inválido");
+    }
+  }
   const scripts = [...structuralHtml.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script\s*>/gi)];
   const validJsonLd = scripts.some(([, tag, body]) => {
     if (attribute(tag, "type")?.toLowerCase() !== "application/ld+json") return false;
@@ -88,13 +97,13 @@ export function inspectHtml(route, html) {
   return issues;
 }
 
-export async function validateRenderedRoutes(routes, cwd = process.cwd()) {
+export async function validateRenderedRoutes(routes, cwd = process.cwd(), { expectedCanonicalOrigin } = {}) {
   const reader = await createHtmlReader(cwd);
   const issues = [];
   // Sequential to avoid concurrent requests exhausting the compiled worker.
   for (const route of routes) {
     try {
-      issues.push(...inspectHtml(route, await reader.read(route)));
+      issues.push(...inspectHtml(route, await reader.read(route), reader.mode === "SSR Nitro" ? expectedCanonicalOrigin : undefined));
     } catch (error) {
       issues.push({ route, level: "error", msg: error instanceof Error ? error.message : String(error) });
     }

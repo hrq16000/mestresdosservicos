@@ -37,7 +37,9 @@ const CRITICAL: string[] = [
 
 (async () => {
   try {
-    const { mode, issues } = await validateRenderedRoutes(CRITICAL);
+    const { mode, issues } = await validateRenderedRoutes(CRITICAL, process.cwd(), {
+      expectedCanonicalOrigin: "https://www.mestredosservicos.com.br",
+    });
     const errors = issues.filter((i) => i.level === "error");
     const warns = issues.filter((i) => i.level === "warn");
 
