@@ -1,13 +1,15 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": "./dist",
+      "startServerCommand": "npx --yes wrangler@4.169.0 dev --config .output/server/wrangler.json --local --ip 127.0.0.1 --port 4173",
+      "startServerReadyPattern": "Ready on http://127.0.0.1:4173",
+      "startServerReadyTimeout": 120000,
       "url": [
-        "http://localhost/informatica.html",
-        "http://localhost/conserto-geladeira.html",
-        "http://localhost/conserto-tv-tcl-roku.html",
-        "http://localhost/reparo-macbook-curitiba.html",
-        "http://localhost/eletricista-curitiba.html"
+        "http://127.0.0.1:4173/informatica",
+        "http://127.0.0.1:4173/conserto-geladeira",
+        "http://127.0.0.1:4173/conserto-tv-tcl-roku",
+        "http://127.0.0.1:4173/reparo-macbook-curitiba",
+        "http://127.0.0.1:4173/eletricista-curitiba"
       ],
       "numberOfRuns": 1,
       "settings": {

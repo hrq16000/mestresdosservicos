@@ -1,8 +1,9 @@
 {
   "ci": {
     "collect": {
-      "startServerCommand": "bunx vite preview --host 127.0.0.1 --port 4173",
-      "startServerReadyPattern": "Local",
+      "startServerCommand": "npx --yes wrangler@4.169.0 dev --config .output/server/wrangler.json --local --ip 127.0.0.1 --port 4173",
+      "startServerReadyPattern": "Ready on http://127.0.0.1:4173",
+      "startServerReadyTimeout": 120000,
       "url": [
         "http://127.0.0.1:4173/suporte-tecnico",
         "http://127.0.0.1:4173/backup-dados",
