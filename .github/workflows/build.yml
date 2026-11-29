@@ -57,11 +57,10 @@ jobs:
           bunx @sentry/cli sourcemaps upload --release "$RELEASE" dist
           bunx @sentry/cli releases finalize "$RELEASE"
 
-      - name: Validar artefatos de prerender
+      - name: Validar artefatos SSR e sitemap (Nitro / TanStack)
         run: |
-          test -f dist/index.html
-          test -f dist/sitemap-index.xml
-          echo "Prerender OK"
+          node --test scripts/check-build-artifacts.node-test.mjs
+          node scripts/check-build-artifacts.mjs
 
       - name: Gate — telefone nunca visível no HTML/assets do build
         run: bun run check:phone-in-build
