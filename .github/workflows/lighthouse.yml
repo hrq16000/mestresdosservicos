@@ -27,6 +27,15 @@ jobs:
         run: bun run build
       - name: Lighthouse (${{ matrix.formfactor }})
         run: bunx @lhci/cli autorun --config=lighthouserc.${{ matrix.formfactor }}.json
+      - name: Preserve Lighthouse reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.formfactor }}-diagnostic
+          path: .lighthouseci/*.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
 
   lighthouse-pdp:
     runs-on: ubuntu-latest
@@ -45,3 +54,12 @@ jobs:
         run: bun run build
       - name: Lighthouse — PDPs (bloqueia deploy se LCP/CLS estourarem)
         run: bun run check:lh-pdp
+      - name: Preserve Lighthouse reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-pdp-diagnostic
+          path: .lighthouseci/*.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7

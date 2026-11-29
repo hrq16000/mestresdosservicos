@@ -13,7 +13,7 @@
       ],
       "numberOfRuns": 1,
       "settings": {
-        "preset": "perf",
+        "onlyCategories": ["performance", "seo"],
         "throttlingMethod": "simulate",
         "formFactor": "mobile",
         "screenEmulation": {
