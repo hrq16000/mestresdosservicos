@@ -101,3 +101,18 @@
     font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
   }
 }
+
+/* TCL/Roku: Lighthouse atribuiu CLS da primeira dobra aos WOFF2 tardios.
+ * Reutiliza os aliases sem alterar fontes/preloads das demais páginas. */
+@media (max-width: 767px) {
+  .tcl-roku-breadcrumb,
+  .tcl-roku-hero,
+  .tcl-roku-assurance {
+    font-family: 'MDS Local Hero Inter', system-ui, sans-serif;
+  }
+  .tcl-roku-hero h1,
+  .tcl-roku-hero .font-display,
+  .tcl-roku-assurance h3 {
+    font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
+  }
+}

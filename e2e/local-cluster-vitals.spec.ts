@@ -193,3 +193,72 @@ for (const width of [375, 390]) {
     });
   });
 }
+
+// Lighthouse PDP: o bloco de garantias de TCL/Roku deslocava após a troca
+// tardia das fontes. Valida a geometria do hero e da seção afetada.
+for (const width of [375, 390]) {
+  test(`TCL/Roku preserva primeira dobra com fontes atrasadas em ${width}px`, async ({ page }) => {
+    await withDelayedFonts(page, "/conserto-tv-tcl-roku", width, async (releaseFonts) => {
+      const breadcrumb = page.locator("nav.tcl-roku-breadcrumb");
+      const hero = page.locator("section.tcl-roku-hero");
+      const cta = hero.getByRole("button", { name: "Orçamento no WhatsApp" });
+      const assurance = page.locator("section.tcl-roku-assurance");
+      const title = assurance.getByRole("heading", { name: "Bancada profissional" });
+      await expect(cta).toBeVisible();
+      await expect(title).toBeVisible();
+      for (const target of [breadcrumb, hero, assurance]) {
+        await expect(target).toHaveCSS("font-family", /MDS Local Hero Inter/);
+      }
+      for (const target of [hero.locator("h1"), cta, title]) {
+        await expect(target).toHaveCSS("font-family", /MDS Local Hero Montserrat/);
+      }
+      await assertStableFontGeometry(page, [
+        { name: "breadcrumb", locator: breadcrumb },
+        { name: "hero", locator: hero },
+        { name: "TCL/Roku CTA", locator: cta },
+        { name: "bancada", locator: assurance },
+      ], releaseFonts);
+      const box = await cta.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    });
+  });
+}
+
+// O WebP real tem 900x300. O rodapé reserva a mesma caixa antes/depois
+// da decodificação, incluindo o padding, sem mudar a proporção da marca.
+for (const width of [390, 1440]) {
+  test(`logo do rodapé mantém caixa estável sem imagem carregada em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    let releaseLogo!: () => void;
+    const blockedLogo = new Promise<void>((resolve) => { releaseLogo = resolve; });
+    await page.route(/\/(?:assets\/logo-[^/?]+|src\/assets\/logo)\.webp(?:\?.*)?$/, async (request) => {
+      await blockedLogo;
+      await request.continue();
+    });
+    try {
+      await page.goto("/conserto-tv-tcl-roku", { waitUntil: "domcontentloaded" });
+      const logo = page.locator('footer img[alt="Mestre dos Serviços"]');
+      // Dimensions are asserted without scrolling; naturalWidth must still be 0.
+      await expect(logo).toHaveAttribute("width", "900");
+      await expect(logo).toHaveAttribute("height", "300");
+      await expect.poll(() => logo.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(0);
+      const before = await logo.boundingBox();
+      expect(before).not.toBeNull();
+      expect(before!.width).toBe(width < 768 ? 160 : 208);
+      expect(before!.height).toBe(width < 768 ? 64 : 80);
+      releaseLogo();
+      await logo.scrollIntoViewIfNeeded();
+      await expect.poll(() => logo.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBe(900);
+      const after = await logo.boundingBox();
+      expect(after).not.toBeNull();
+      expect(Math.abs(after!.width - before!.width)).toBeLessThanOrEqual(1);
+      expect(Math.abs(after!.height - before!.height)).toBeLessThanOrEqual(1);
+    } finally {
+      releaseLogo();
+    }
+  });
+}
