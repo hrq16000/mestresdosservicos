@@ -10,7 +10,7 @@ const CASES: Array<[string, RegExp]> = [
   ["Elétrica", /R\$ 99,99/],
   ["Hidráulica", /2h/],
   ["Montagem de móveis", /24h/],
-  ["Ar-condicionado", /R\\$ 600,00.*R\\$ 350,00/],
+  ["Ar-condicionado", /R\$ 600,00.*R\$ 350,00/],
   ["Interfone e CFTV", /149,99/],
   ["Redes e Wi-Fi", /129,99/],
   ["Informática", /99,99/],

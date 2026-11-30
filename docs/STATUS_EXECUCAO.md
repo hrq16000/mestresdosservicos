@@ -26,6 +26,8 @@
 - Vitest limita a coleta a testes de unidade sob `src/`, excluindo Playwright `e2e/`.
 - Testes de canonical e do cluster de informática foram atualizados para a arquitetura TanStack Start (`src/routes/__root.tsx` e módulos `src/routes/*.tsx`), sem excluir cobertura.
 
+- A primeira leitura do arquivo após o commit identificou escape duplo na regex de preço do teste; corrigido para regex literal `R\\$ 600,00.*R\\$ 350,00`, preservando o símbolo monetário sem alterar a regra comercial.
+
 ### Pendente
 1. Novo CI no SHA final: build, prebuild, E2E/A11y e Lighthouse ainda precisam executar.
 2. Security baseline continua bloqueado até o administrador configurar os dois secrets de GitHub Actions e permitir o scan vinculado ao Supabase. **Não contornar nem transformar a ausência de credenciais em PASS.**
