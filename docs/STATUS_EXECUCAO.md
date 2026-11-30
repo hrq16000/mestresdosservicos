@@ -28,6 +28,8 @@
 
 - A primeira leitura do arquivo após o commit identificou escape duplo na regex de preço do teste; corrigido para regex literal `R\\$ 600,00.*R\\$ 350,00`, preservando o símbolo monetário sem alterar a regra comercial.
 
+- O gate de telefone agora normaliza caminhos e mantém a exclusão explícita de `src/lib/server/`, onde o número é apenas configuração server-side e não conteúdo público.
+
 ### Pendente
 1. Novo CI no SHA final: build, prebuild, E2E/A11y e Lighthouse ainda precisam executar.
 2. Security baseline continua bloqueado até o administrador configurar os dois secrets de GitHub Actions e permitir o scan vinculado ao Supabase. **Não contornar nem transformar a ausência de credenciais em PASS.**
