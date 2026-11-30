@@ -37,6 +37,7 @@ const COPY: Record<string, ServiceStartingCopy> = {
   "montagem de moveis": entry("R$ 99,99 por até 30 min", "agendamento em até 24h"),
   "assistencia tecnica": entry("R$ 99,99 (diagnóstico até 30 min)", "retorno do laudo em até 24h"),
   "ar condicionado": entry("R$ 600,00 para instalação; R$ 350,00 para manutenção/limpeza", "agenda e valor final confirmados após avaliar BTUs e acesso"),
+  pmoc: entry("R$ 179,99 por equipamento (contrato B2B)", "escopo contratual sob avaliação"),
   informatica: entry("R$ 99,99 (diagnóstico até 30 min)", "laudo de bancada em até 24h"),
   "interfone e cftv": entry("R$ 149,99 por ponto", "agendamento em até 24h"),
   "redes e wi-fi": entry("R$ 129,99", "agendamento em até 24h"),
@@ -56,7 +57,8 @@ const MATCHERS: Array<[RegExp, string]> = [
   [/eletric|eletrica|tomada|disjuntor|chuveiro eletrico|quadro/, "eletrica"],
   [/hidraul|encanador|vazamento|desentup|caixa d/, "hidraulica"],
   [/montagem|montador|movei/, "montagem de moveis"],
-  [/ar.?condicionado|split|pmoc|climatiz/, "ar condicionado"],
+  [/pmoc/, "pmoc"],
+  [/ar.?condicionado|split|climatiz/, "ar condicionado"],
   [/informatic|notebook|computador|formata|placa de video|ssd/, "informatica"],
   [/interfone|cftv|camera|porteiro|fechadura/, "interfone e cftv"],
   [/rede|wi.?fi|cabeamento|roteador|mesh|cabo/, "redes e wi-fi"],
@@ -80,7 +82,7 @@ export function whatsappPriceLine(service?: string | null, neighborhood?: string
   const copy = startingCopyFor(service);
   if (!copy) return null;
   const local = neighborhood ? ` (bairro ${neighborhood})` : "";
-  const airConditioning = /ar.?condicionado|split|pmoc|climatiz/i.test(normalize(service || ""));
+  const airConditioning = /ar.?condicionado|split|climatiz/i.test(normalize(service || ""));
   const airDetails = airConditioning
     ? " Informarei os BTUs, a posição da unidade externa e se o acesso exige escada ou andaime; nesses casos o valor inicial do serviço dobra. Não buscamos cobrir o menor orçamento."
     : "";
