@@ -143,9 +143,9 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("redes-cabeamento", "fibra"), category: "redes-cabeamento", item: "Lançamento de fibra interna / fusão", price: "R$ 499,99", duration: "sob projeto" },
 
   // ---------------- AR-CONDICIONADO ----------------
-  { key: k("ar-condicionado", "limpeza-split"), category: "ar-condicionado", item: "Limpeza de split (até 12.000 BTUs)", price: "R$ 199,99", duration: "1h a 1h30" },
-  { key: k("ar-condicionado", "higienizacao"), category: "ar-condicionado", item: "Higienização completa com bactericida", price: "R$ 249,99", duration: "1h30 a 2h" },
-  { key: k("ar-condicionado", "instalacao-split"), category: "ar-condicionado", item: "Instalação de split (até 12.000 BTUs)", price: "R$ 599,99", duration: "3h a 5h", note: "Até 3m de tubulação" },
+  { key: k("ar-condicionado", "limpeza-split"), category: "ar-condicionado", item: "Manutenção / limpeza de split (até 12.000 BTUs)", price: "R$ 350,00", duration: "1h a 1h30", note: "BTUs e acesso avaliados antes do orçamento; escada ou andaime: valor inicial em dobro" },
+  { key: k("ar-condicionado", "higienizacao"), category: "ar-condicionado", item: "Higienização completa com bactericida", price: "R$ 350,00", duration: "1h30 a 2h", note: "Valor inicial; escada ou andaime: valor inicial em dobro" },
+  { key: k("ar-condicionado", "instalacao-split"), category: "ar-condicionado", item: "Instalação de split (até 12.000 BTUs)", price: "R$ 600,00", duration: "3h a 5h", note: "BTUs, posição da condensadora e acesso avaliados; escada ou andaime: valor inicial em dobro; materiais à parte" },
   { key: k("ar-condicionado", "recarga-gas"), category: "ar-condicionado", item: "Recarga de gás", price: "R$ 349,99", duration: "1h30 a 3h", note: "Após teste de estanqueidade" },
   { key: k("ar-condicionado", "desinstalacao"), category: "ar-condicionado", item: "Desinstalação com recolhimento de gás", price: "R$ 299,99", duration: "1h30 a 3h" },
   { key: k("ar-condicionado", "pmoc"), category: "ar-condicionado", item: "Manutenção preventiva PMOC (por equipamento)", price: "R$ 179,99", duration: "1h a 2h", note: "Contrato B2B" },
