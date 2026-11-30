@@ -1,16 +1,18 @@
 {
   "ci": {
     "collect": {
-      "staticDistDir": "./dist",
+      "startServerCommand": "npx --yes wrangler@4.169.0 dev --config .output/server/wrangler.json --local --ip 127.0.0.1 --port 4173",
+      "startServerReadyPattern": "Ready on http://127.0.0.1:4173",
+      "startServerReadyTimeout": 120000,
       "url": [
-        "http://localhost/index.html",
-        "http://localhost/assistencia-tecnica.html",
-        "http://localhost/informatica.html",
-        "http://localhost/local/eletricista-batel-curitiba.html"
+        "http://127.0.0.1:4173/",
+        "http://127.0.0.1:4173/assistencia-tecnica",
+        "http://127.0.0.1:4173/informatica",
+        "http://127.0.0.1:4173/local/eletricista-batel-curitiba"
       ],
       "numberOfRuns": 1,
       "settings": {
-        "preset": "perf",
+        "onlyCategories": ["performance", "accessibility", "seo"],
         "throttlingMethod": "simulate",
         "formFactor": "mobile",
         "screenEmulation": {

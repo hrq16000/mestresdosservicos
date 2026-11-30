@@ -44,6 +44,13 @@ const EMPTY: TriagemDraft = {
   updatedAt: 0,
 };
 
+/** Estado inicial idêntico em SSR e no primeiro render do cliente. */
+export const emptyTriagemDraft = (): TriagemDraft => ({
+  ...EMPTY,
+  form: { ...EMPTY.form },
+  media: [],
+});
+
 /** Lê o rascunho. Descarta se mais antigo que 24h. */
 export const loadTriagemDraft = (): TriagemDraft => {
   if (typeof window === "undefined") return EMPTY;

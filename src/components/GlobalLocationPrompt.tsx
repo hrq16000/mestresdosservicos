@@ -19,12 +19,18 @@ const GlobalLocationPrompt = () => {
       if (localStorage.getItem(ASK_KEY)) return;
       // Já temos uma localização salva (manual/IP/GPS)? Não pergunta de novo.
       const existing = getUserLocation();
-      if (existing && existing.source === "gps") return;
+      if (existing?.source === "gps" || existing?.source === "manual") return;
     } catch {}
 
     let triggered = false;
     const onScroll = () => {
       if (triggered) return;
+      const current = getUserLocation();
+      if (current?.source === "manual" || current?.source === "gps") {
+        triggered = true;
+        cleanup();
+        return;
+      }
       triggered = true;
       cleanup();
       try {
@@ -33,7 +39,7 @@ const GlobalLocationPrompt = () => {
 
       const ipFallback = async () => {
         try {
-          const r = await detectByIP();
+          const r = await detectByIP({ reuseRecent: true });
           if (r?.city) {
             logLocationConsent({
               source: "ip",
@@ -41,7 +47,8 @@ const GlobalLocationPrompt = () => {
               city: r.city,
               region: r.region,
               country: r.country,
-              consent: true,
+              // IP fallback is approximate; a denied/unavailable GPS is not consent.
+              consent: false,
             });
             trackLocation("ip_used", { city: r.city, surface: "global_prompt" });
           }
@@ -66,6 +73,7 @@ const GlobalLocationPrompt = () => {
             const city = a.city || a.town || a.village || a.municipality || a.county || "";
             const neighborhood = a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
             if (city || neighborhood) {
+              if (getUserLocation()?.source === "manual") return;
               setUserLocation({
                 city: city || "",
                 neighborhood: neighborhood || undefined,

@@ -112,20 +112,48 @@ function normalize(p: string): string {
 
 /** Pr\u00e9-aquece as rotas de maior tr\u00e1fego ap\u00f3s o mount inicial. */
 export function prewarmTopRoutes(): void {
-  const TOP = [
+  if (typeof window === "undefined" || prewarmStarted) return;
+  prewarmStarted = true;
+  const top = [
     "/eletrica",
     "/hidraulica",
     "/informatica",
     "/marido-de-aluguel",
     "/assistencia-tecnica",
     "/servicos",
-  ];
-  const idle =
-    (typeof window !== "undefined" &&
-      (window as unknown as { requestIdleCallback?: (cb: () => void) => number })
-        .requestIdleCallback) ||
-    ((cb: () => void) => setTimeout(cb, 200));
-  idle(() => {
-    for (const r of TOP) warmRoute(r);
-  });
+  ].filter((path) => path !== normalize(window.location.pathname) && !isWarmed(path));
+
+  const schedule = (callback: () => void) => {
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(callback);
+    } else {
+      window.setTimeout(callback, 250);
+    }
+  };
+  queueIdleRouteWarmers(top, schedule, warmRoute);
+}
+
+let prewarmStarted = false;
+
+/**
+ * One background route per idle period, awaiting its import before scheduling
+ * the next. Intent-driven prefetch and click navigation still use warmRoute
+ * immediately and can reuse its in-flight promise.
+ */
+export function queueIdleRouteWarmers(
+  routes: readonly string[],
+  schedule: (callback: () => void) => void,
+  warm: (path: string) => Promise<unknown>,
+): void {
+  let index = 0;
+  const next = () => {
+    if (index >= routes.length) return;
+    schedule(() => {
+      const path = routes[index++];
+      // A failed background import must not create an unhandled rejection or
+      // prevent the remaining routes from warming (warmRoute evicts failures).
+      void Promise.resolve().then(() => warm(path)).catch(() => undefined).then(next);
+    });
+  };
+  next();
 }

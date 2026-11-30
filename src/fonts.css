@@ -37,3 +37,82 @@
   font-display: swap;
   src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
 }
+
+/* Famílias críticas: os mesmos arquivos já são preloaded no root.
+ * A família opcional evita a troca tardia de fonte nos blocos delimitados.
+ * O restante do site mantém font-display: swap e as famílias de marca. */
+@font-face {
+  font-family: 'MDS Local Hero Montserrat';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/montserrat-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: optional;
+  src: url('/fonts/montserrat-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Montserrat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('/fonts/montserrat-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'MDS Local Hero Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
+}
+
+/* Rotas locais: o hero e seus blocos imediatamente seguintes devem manter
+ * geometria estável também em desktop. A classe está presente no HTML SSR. */
+.local-service-hero,
+.local-service-hero + nav,
+.local-service-hero + nav + [data-cta="price-whatsapp"] {
+  font-family: 'MDS Local Hero Inter', system-ui, sans-serif;
+}
+.local-service-hero h1,
+.local-service-hero .local-service-hero-cta,
+.local-service-hero + nav + [data-cta="price-whatsapp"] .font-display {
+  font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
+}
+
+/* Hero premium mobile (MacBook e páginas com o mesmo template): preservar
+ * a altura dos textos e botões se a fonte não estiver pronta no primeiro paint. */
+@media (max-width: 767px) {
+  .premium-repair-hero {
+    font-family: 'MDS Local Hero Inter', system-ui, sans-serif;
+  }
+  .premium-repair-hero h1,
+  .premium-repair-hero .font-display {
+    font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
+  }
+}
+
+/* TCL/Roku: Lighthouse atribuiu CLS da primeira dobra aos WOFF2 tardios.
+ * Reutiliza os aliases sem alterar fontes/preloads das demais páginas. */
+@media (max-width: 767px) {
+  .tcl-roku-breadcrumb,
+  .tcl-roku-hero,
+  .tcl-roku-assurance {
+    font-family: 'MDS Local Hero Inter', system-ui, sans-serif;
+  }
+  .tcl-roku-hero h1,
+  .tcl-roku-hero .font-display,
+  .tcl-roku-assurance h3 {
+    font-family: 'MDS Local Hero Montserrat', system-ui, sans-serif;
+  }
+}

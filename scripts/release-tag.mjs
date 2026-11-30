@@ -13,9 +13,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, cpSync, rmSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { execSync } from "node:child_process";
+import { buildOutput } from "./build-output.mjs";
 
 const ROOT = process.cwd();
-const DIST = resolve(ROOT, "dist");
+const layout = buildOutput(ROOT);
+const DIST = layout.root;
 const RELEASES_DIR = resolve(ROOT, ".lovable/releases");
 const INDEX = resolve(ROOT, ".lovable/releases.json");
 const MAX_RELEASES = 5;
@@ -30,7 +32,7 @@ if (process.argv.includes("--list")) {
 }
 
 if (!existsSync(DIST)) {
-  console.error("❌ dist/ não encontrado. Rode `bun run build` antes de versionar.");
+  console.error("❌ Diretório de build não encontrado. Rode `bun run build` antes de versionar.");
   process.exit(1);
 }
 
@@ -47,7 +49,7 @@ mkdirSync(RELEASES_DIR, { recursive: true });
 cpSync(DIST, target, { recursive: true });
 
 const idx = readIndex();
-idx.releases.unshift({ tag, timestamp, commit });
+idx.releases.unshift({ tag, timestamp, commit, outputPath: layout.outputPath });
 // poda releases antigas
 for (const old of idx.releases.slice(MAX_RELEASES)) {
   rmSync(resolve(RELEASES_DIR, old.tag), { recursive: true, force: true });
@@ -58,8 +60,8 @@ writeFileSync(INDEX, JSON.stringify(idx, null, 2));
 // mantém compatibilidade com o fluxo antigo de "last good build"
 writeFileSync(
   resolve(ROOT, ".lovable/last-good-build.json"),
-  JSON.stringify({ release: tag, timestamp, commit }, null, 2),
+  JSON.stringify({ release: tag, timestamp, commit, outputPath: layout.outputPath }, null, 2),
 );
 
-console.log(`🏷️  Release ${tag} registrada (${readdirSync(target).length} entradas em dist/).`);
+console.log(`🏷️  Release ${tag} registrada (${readdirSync(target).length} entradas em ${layout.outputPath}/).`);
 console.log(`↩️  Reverter: bun run rollback  |  bun run rollback -- --tag <tag>`);

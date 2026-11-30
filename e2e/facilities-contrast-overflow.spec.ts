@@ -106,3 +106,37 @@ for (const vp of VIEWPORTS) {
     }
   });
 }
+
+// Regressão focal: não depender do tempo do IntersectionObserver ou do axe.
+// Exercita os estados CSS reais pré-reveal e durante o stagger, com motion ligado.
+test.describe("Facilities · contraste durante o reveal", () => {
+  test.use({ viewport: { width: 390, height: 844 }, reducedMotion: "no-preference" });
+
+  test("texto mantém opacidade integral durante a animação", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("mds_consent", "granted"));
+    await page.goto("/facilities", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("main[data-readable-motion]")).toHaveCount(1);
+    const heading = page.getByRole("heading", { name: "Por que somos a melhor escolha vs. grandes terceirizadoras" });
+    await expect(heading).toBeVisible();
+    const states = await heading.evaluate(async (el) => {
+      const section = el.closest("section");
+      if (!section) throw new Error("Seção de diferenciais ausente");
+      const sample = () => [section, el, ...section.querySelectorAll(".grid > *")]
+        .map((node) => Number(getComputedStyle(node).opacity));
+      const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      section.setAttribute("data-reveal", "");
+      section.classList.remove("is-revealed");
+      const before = sample();
+      await frame();
+      section.classList.add("is-revealed");
+      const start = sample();
+      await frame();
+      const during = sample();
+      return { before, start, during };
+    });
+    expect(states.before.length).toBeGreaterThan(2);
+    for (const [phase, values] of Object.entries(states)) {
+      expect(values, phase).toEqual(values.map(() => 1));
+    }
+  });
+});

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Cookie } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import {
   CONSENT_POLICY_VERSION,
   getConsentSessionId,
@@ -21,19 +20,22 @@ const STORAGE_KEY = "mds_consent";
  * Emite o evento window `mds-consent-change` para componentes interessados.
  */
 const CookieConsent = () => {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     try {
       const v = localStorage.getItem(STORAGE_KEY);
-      if (!v) setVisible(true);
+      if (v) setVisible(false);
       const preferences = readConsentPreferences();
       updateConsentMode(preferences);
       if (preferences.ads) loadAdSense();
     } catch {
       /* noop */
     }
-    const reopen = () => setVisible(true);
+    const reopen = () => {
+      document.documentElement.removeAttribute("data-mds-consent");
+      setVisible(true);
+    };
     window.addEventListener("mds-consent-reopen", reopen);
     return () => window.removeEventListener("mds-consent-reopen", reopen);
   }, []);
@@ -46,12 +48,15 @@ const CookieConsent = () => {
     };
     try {
       localStorage.setItem(STORAGE_KEY, value);
+      document.documentElement.setAttribute("data-mds-consent", "set");
       window.dispatchEvent(
         new CustomEvent("mds-consent-change", { detail: value })
       );
       updateConsentMode(preferences);
       if (preferences.ads) loadAdSense();
-      void supabase.from("consent_preferences").insert({
+      void import("@/integrations/supabase/client")
+        .then(({ supabase }) =>
+          supabase.from("consent_preferences").insert({
         session_id: getConsentSessionId(),
         analytics_storage: preferences.analytics,
         ad_storage: preferences.ads,
@@ -60,7 +65,9 @@ const CookieConsent = () => {
         policy_version: CONSENT_POLICY_VERSION,
         page_path: window.location.pathname.slice(0, 300),
         user_agent: navigator.userAgent.slice(0, 500),
-      }).then(undefined, () => {});
+          })
+        )
+        .then(undefined, () => {});
     } catch {
       /* noop */
     }
@@ -75,7 +82,7 @@ const CookieConsent = () => {
       aria-live="polite"
       aria-label="Aviso de cookies"
       style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 0.5rem)" }}
-      className="fixed inset-x-2 z-[60] md:inset-x-auto md:right-4 md:max-w-sm rounded-xl border border-border bg-background/95 backdrop-blur px-3 py-2.5 shadow-xl mb-[6rem] md:mb-0"
+      className="mds-cookie-consent fixed inset-x-2 z-[60] md:inset-x-auto md:right-4 md:max-w-sm rounded-xl border border-border bg-background/95 backdrop-blur px-3 py-2.5 shadow-xl mb-[6rem] md:mb-0"
     >
       <div className="flex items-center gap-2.5">
         <Cookie className="h-4 w-4 text-secondary shrink-0" aria-hidden />

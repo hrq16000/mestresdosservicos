@@ -271,7 +271,7 @@ const ConsertoTVTCLRoku = () => {
         {/* Breadcrumb visível */}
         <nav
           aria-label="Breadcrumb"
-          className="container py-3 text-xs text-muted-foreground flex items-center gap-1 flex-wrap"
+          className="tcl-roku-breadcrumb container py-3 text-xs text-muted-foreground flex items-center gap-1 flex-wrap"
         >
           <Link to="/" className="hover:text-primary">Início</Link>
           <ChevronRight className="h-3 w-3" />
@@ -280,7 +280,7 @@ const ConsertoTVTCLRoku = () => {
           <span className="text-foreground/80">Conserto de TV TCL e Roku</span>
         </nav>
         {/* Hero */}
-        <section className="relative bg-hero overflow-hidden">
+        <section className="tcl-roku-hero relative bg-hero overflow-hidden">
           <img
             src={HERO_IMG}
             alt={HERO_ALT}
@@ -316,7 +316,7 @@ const ConsertoTVTCLRoku = () => {
         </section>
 
         {/* Cards */}
-        <section className="py-10 bg-muted/30">
+        <section className="tcl-roku-assurance py-10 bg-muted/30">
           <div className="container max-w-5xl">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="bg-card p-5 rounded-xl border text-center card-lift">

@@ -1,4 +1,10 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+const DRAFT_KEY = "mds_triagem_draft_v1";
+const readDraft = (page: Page) => page.evaluate((key) => {
+  const raw = localStorage.getItem(key);
+  return raw ? JSON.parse(raw) : null;
+}, DRAFT_KEY);
 
 /**
  * Smoke E2E do fluxo /triagem-preview:
@@ -10,9 +16,8 @@ import { expect, test } from "@playwright/test";
  * - Persistência localStorage + retomada após reload
  */
 test.describe("Triagem Preview", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => window.localStorage.clear());
-  });
+  // Playwright cria um BrowserContext isolado por teste. Não limpar storage
+  // em addInitScript: ele roda novamente em reload e invalida o teste de retomada.
 
   const preencherDados = async (page: import("@playwright/test").Page) => {
     await page.getByLabel("Nome completo").fill("Cliente Teste");
@@ -24,6 +29,14 @@ test.describe("Triagem Preview", () => {
   };
 
   test("gate → dados → upload → aceite com persistência", async ({ page }) => {
+    const hydrationErrors: string[] = [];
+    const hydrationPattern = /hydration|didn't match|did not match|Minified React error #(418|423|425)/i;
+    page.on("pageerror", (error) => {
+      if (hydrationPattern.test(error.message)) hydrationErrors.push(error.message);
+    });
+    page.on("console", (message) => {
+      if (message.type() === "error" && hydrationPattern.test(message.text())) hydrationErrors.push(message.text());
+    });
     await page.goto("/triagem-preview");
 
     await expect(
@@ -53,13 +66,20 @@ test.describe("Triagem Preview", () => {
     const submit = page.getByRole("button", { name: /Confirmar e abrir WhatsApp/i });
     await expect(submit).toBeDisabled();
 
-    // Recarrega e confirma retomada na etapa aceite
+    // Aguarda a gravação real (debounce), sem limpar ou reseedar o storage.
+    await expect.poll(() => readDraft(page)).toMatchObject({
+      step: "aceite",
+      form: { nome: "Cliente Teste", equipamento: "TV Samsung 55" },
+      accept1: false, accept2: false, accept3: false, accept4: false,
+    });
     await page.reload();
     await expect(
       page.getByRole("heading", { name: /Revise e confirme os termos/i }),
     ).toBeVisible();
     await expect(page.getByText("Cliente Teste").first()).toBeVisible();
     await expect(page.getByText(/Retomamos seu progresso/i)).toBeVisible();
+    await expect(submit).toBeDisabled();
+    expect(hydrationErrors).toEqual([]);
   });
 
   test("abandono mostra tela de agradecimento", async ({ page }) => {
@@ -161,12 +181,21 @@ test.describe("Triagem Preview", () => {
 
   test("upload: HEIC é aceito como tipo válido pelo cliente", async ({ page }) => {
     await irParaUpload(page);
-    // HEIC entra no allowlist do cliente — só validamos que não há toast de formato inválido.
+    // Teste do allowlist do navegador, sem gravar mídia real em Supabase.
+    let uploadRequests = 0;
+    await page.route("**/api/fn/quiz-upload", async (route) => {
+      expect(route.request().method()).toBe("POST");
+      expect(route.request().headers()["content-type"]).toContain("multipart/form-data");
+      uploadRequests += 1;
+      await route.fulfill({ json: { url: "https://example.invalid/qa/foto.heic", path: "qa/foto.heic" } });
+    });
     await page.setInputFiles("#triagem-media", {
       name: "foto.heic",
       mimeType: "image/heic",
       buffer: Buffer.from([0, 1, 2, 3]),
     });
+    await expect(page.getByRole("list", { name: "Mídias anexadas" }).getByText("foto.heic", { exact: true })).toBeVisible();
+    expect(uploadRequests).toBe(1);
     await expect(page.getByText(/Formato não suportado/i)).toHaveCount(0);
     await expect(
       page.getByRole("heading", { name: /Como gravar o vídeo/i }),
@@ -175,6 +204,8 @@ test.describe("Triagem Preview", () => {
 
   test("upload: limite de 4 arquivos bloqueia o 5º", async ({ page }) => {
     await irParaUpload(page);
+    // Aguarda o draft debounced para evitar sobrescrever o seed logo após criá-lo.
+    await expect.poll(() => readDraft(page)).toMatchObject({ step: "upload" });
     // Pré-popula 3 mídias e tenta enviar mais 2 de uma vez (3 + 2 > 4).
     await page.evaluate(() => {
       const raw = window.localStorage.getItem("mds_triagem_draft_v1");
@@ -193,6 +224,7 @@ test.describe("Triagem Preview", () => {
     await expect(
       page.getByRole("heading", { name: /Como gravar o vídeo/i }),
     ).toBeVisible();
+    await expect(page.getByRole("list", { name: "Mídias anexadas" }).getByRole("listitem")).toHaveCount(3);
     await page.setInputFiles("#triagem-media", [
       {
         name: "extra-1.jpg",

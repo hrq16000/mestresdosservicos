@@ -259,7 +259,7 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
       </Helmet>
       <Header />
       <main id="main-content">
-        <section className="bg-hero py-12 md:py-20">
+        <section className="local-service-hero bg-hero py-12 md:py-20">
           <div className="container max-w-4xl text-center">
             <div className="inline-flex items-center gap-2 bg-secondary/20 px-4 py-2 rounded-full text-secondary mb-4">
               <MapPin className="h-4 w-4" />
@@ -278,6 +278,7 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
                 placement="hero"
                 variant="hero"
                 size="lg"
+                className="local-service-hero-cta"
                 noticeClassName="text-primary-foreground/70"
               />
             </div>
