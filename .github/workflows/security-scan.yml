@@ -9,6 +9,9 @@ on:
 
 jobs:
   security-baseline:
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
