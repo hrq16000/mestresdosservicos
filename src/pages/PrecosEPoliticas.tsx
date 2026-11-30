@@ -40,6 +40,8 @@ const COBRANCA = [
   "Orçamento pelo WhatsApp: 100% gratuito, sem compromisso.",
   "Visita técnica presencial: R$ 99,99 por até 30 minutos — abatida integralmente do valor final se o serviço for aprovado.",
   "Reparos de bancada: taxa de diagnóstico de R$ 99,99, também abatida na aprovação; conserto autorizado a partir de R$ 299,99.",
+  "Ar-condicionado: instalação a partir de R$ 600,00; manutenção/limpeza a partir de R$ 350,00. BTUs e acesso definem o orçamento; se precisar de escada ou andaime, o valor inicial do serviço dobra, com confirmação antes da execução.",
+  "NÃO TRABALHAMOS COM LEILÃO DO MENOR PREÇO. Se você já tem orçamento ou está comparando propostas, não garantimos o menor valor; avaliamos escopo, acesso e execução profissional.",
   "Nenhum valor adicional é cobrado sem nova autorização por escrito.",
 ];
 
@@ -47,6 +49,14 @@ const FAQS = [
   {
     q: "Quando o serviço pode ser recusado?",
     a: "Quando não há mídia do problema na triagem, quando o local não oferece condições de segurança, quando a peça fornecida pelo cliente não tem procedência ou quando o serviço está fora da nossa especialidade. Nesses casos explicamos o motivo e, quando possível, indicamos o caminho correto sem custo.",
+  },
+  {
+    q: "Vocês cobrem o menor orçamento?",
+    a: "Não trabalhamos com leilão do menor preço. Mesmo que você já tenha uma proposta ou queira apenas comparar orçamentos, não garantimos o menor valor. Envie os detalhes para uma avaliação do serviço e do acesso.",
+  },
+  {
+    q: "Quanto custa instalar ou limpar um ar-condicionado?",
+    a: "Instalação de split a partir de R$ 600,00 e manutenção/limpeza a partir de R$ 350,00. O valor depende dos BTUs e das condições de acesso às unidades. Se o serviço precisar de escada ou andaime, o valor inicial dobra; o total é confirmado por escrito antes da execução.",
   },
   {
     q: "O orçamento é cobrado?",
