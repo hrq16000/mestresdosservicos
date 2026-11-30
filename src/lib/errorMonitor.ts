@@ -4,7 +4,7 @@
  * - Encaminha para console.error.
  * - Envia best-effort para a edge function notify-admin quando disponível
  *   (silenciosamente ignora falhas para não criar loops).
- * - Detecta "tela branca" pós-mount após 4s sem nodes renderizados no #root.
+ * - Detecta "tela branca" pós-mount após 4s sem conteúdo renderizado no shell.
  */
 
 
@@ -241,6 +241,29 @@ async function sendToBackend(record: FrontendErrorRecord) {
   }
 }
 
+/** Detecta conteúdo real no shell SSR, sem contar scripts de hidratação ou SEO. */
+export function isAppShellEmpty(doc: Document): boolean {
+  const legacyRoot = doc.getElementById("root");
+  if (legacyRoot) return legacyRoot.childElementCount === 0;
+
+  // TanStack Start hidrata o documento inteiro (RootShell), não um #root Vite.
+  if (!doc.body) return true;
+  const hasContent = (node: Node): boolean => {
+    if (node.nodeType === 3) return !!node.textContent?.trim();
+    if (node.nodeType !== 1) return false;
+    const element = node as Element;
+    if (element.matches("script, style, link, meta, template, noscript, [hidden], [aria-hidden='true']")) {
+      return false;
+    }
+    if (element.matches("img, svg, canvas, video, input, textarea, select")) {
+      return true;
+    }
+    return Array.from(element.childNodes).some(hasContent);
+  };
+
+  return !Array.from(doc.body.childNodes).some(hasContent);
+}
+
 /**
  * Inicializa listeners globais. Idempotente.
  */
@@ -306,17 +329,15 @@ export function initErrorMonitor() {
     });
   });
 
-  // Detector de tela branca: 4s após load, se #root ainda estiver vazio,
+  // Detector de tela branca: 4s após inicialização, se o shell estiver vazio,
   // registra incidente. Roda só uma vez.
   const checkBlank = () => {
     if (notified) return;
-    const root = document.getElementById("root");
-    const empty = !root || root.childElementCount === 0;
-    if (empty) {
+    if (isAppShellEmpty(document)) {
       notified = true;
       logFrontendError({
         type: "blank-screen",
-        message: "Root vazio após 4s — possível tela branca",
+        message: "Shell vazio após 4s — possível tela branca",
         url: window.location.href,
       });
     }
