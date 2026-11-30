@@ -409,6 +409,25 @@ html[data-mds-consent="set"] .mds-cookie-consent {
     100% { opacity: 1; transform: translateY(0); }
   }
 
+
+  /* Facilities: movimento sem esmaecer textos e fundos. O conteúdo continua
+     legível durante a entrada/stagger; a preferência reduced-motion continua
+     desativando toda a translação. As demais rotas mantêm o reveal existente. */
+  [data-readable-motion] [data-reveal] {
+    opacity: 1;
+    transition: transform 600ms ease-out;
+    will-change: transform;
+  }
+  [data-readable-motion] [data-reveal].is-revealed > * > *,
+  [data-readable-motion] [data-reveal].is-revealed .grid > *,
+  [data-readable-motion] [data-reveal].is-revealed .flex.flex-wrap > * {
+    animation-name: readable-rise;
+  }
+  @keyframes readable-rise {
+    from { transform: translateY(10px); }
+    to { transform: translateY(0); }
+  }
+
   /* Card lift global automático — qualquer card padrão ganha elevação leve */
   a.bg-card,
   .shadow-card,
