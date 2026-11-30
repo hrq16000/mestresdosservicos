@@ -3,11 +3,10 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Contrato de canonical:
- *  - index.html NÃO pode conter canonical estático (venceria o da rota e
- *    apontaria todas as páginas para a home).
- *  - Todo canonical declarado em páginas/templates usa o host com www,
- *    o mesmo anunciado nos sitemaps.
+ * Contrato TanStack Start:
+ * - canonical é resolvido por rota via CanonicalManager montado na root route;
+ * - a root não declara um canonical estático que sobrescreva as rotas;
+ * - canonicais literais devem usar o host canônico com www.
  */
 function walk(dir: string): string[] {
   let out: string[] = [];
@@ -19,23 +18,25 @@ function walk(dir: string): string[] {
 }
 
 describe("Canonical — fonte única por rota", () => {
-  it("index.html não declara canonical estático", () => {
-    expect(readFileSync("index.html", "utf8")).not.toMatch(/rel="canonical"/);
+  const root = readFileSync("src/routes/__root.tsx", "utf8");
+
+  it("CanonicalManager está montado na root route", () => {
+    expect(root).toMatch(/import CanonicalManager from "@\/components\/CanonicalManager"/);
+    expect(root).toMatch(/<CanonicalManager\s*\/>/);
   });
 
-  it("CanonicalManager está montado na árvore da aplicação", () => {
-    const app = readFileSync("src/App.tsx", "utf8");
-    expect(app).toMatch(/<CanonicalManager\s*\/>/);
+  it("root route não declara canonical estático global", () => {
+    expect(root).not.toMatch(/rel:\s*["']canonical["']/);
   });
 
-  it("canonicais das páginas usam o host com www", () => {
+  it("canonicais literais das páginas usam o host com www", () => {
     const offenders: string[] = [];
     for (const f of [...walk("src/pages"), ...walk("src/components")]) {
       const src = readFileSync(f, "utf8");
-      for (const m of src.matchAll(/rel="canonical"[^>]*href=\{?["'`]([^"'`{]+)/g)) {
-        if (/^https:\/\/mestredosservicos\.com\.br/.test(m[1])) offenders.push(`${f} → ${m[1]}`);
+      for (const m of src.matchAll(/rel="canonical"[^>]*href=\{?["']([^"'{]+)/g)) {
+        if (/^https:\/\/mestredosservicos\.com\.br/.test(m[1])) offenders.push(f + " → " + m[1]);
       }
     }
-    expect(offenders, `canonical sem www:\n${offenders.join("\n")}`).toEqual([]);
+    expect(offenders, "canonical sem www:\n" + offenders.join("\n")).toEqual([]);
   });
 });

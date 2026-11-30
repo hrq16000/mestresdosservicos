@@ -1,10 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "@/lib/router-compat";
-import { readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import InformaticaClusterLinks, { INFORMATICA_CLUSTER } from "@/components/InformaticaClusterLinks";
 
-const appSource = readFileSync("src/App.tsx", "utf-8");
+const routeModuleFor = (route: string) => join("src/routes", route.replace(/^\/+/, "") + ".tsx");
 
 describe("hub do cluster de informática", () => {
   it("todos os itens têm destino interno declarado", () => {
@@ -17,7 +18,8 @@ describe("hub do cluster de informática", () => {
 
   it("nenhum destino aponta para rota inexistente", () => {
     for (const item of INFORMATICA_CLUSTER) {
-      expect(appSource.includes(`path="${item.to}"`)).toBe(true);
+      const routeFile = routeModuleFor(item.to);
+      expect(existsSync(routeFile), `${item.to} → ${routeFile}`).toBe(true);
     }
   });
 

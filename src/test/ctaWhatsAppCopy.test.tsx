@@ -10,7 +10,7 @@ const CASES: Array<[string, RegExp]> = [
   ["Elétrica", /R\$ 99,99/],
   ["Hidráulica", /2h/],
   ["Montagem de móveis", /24h/],
-  ["Ar-condicionado", /179,99/],
+  ["Ar-condicionado", /R\\$ 600,00.*R\\$ 350,00/],
   ["Interfone e CFTV", /149,99/],
   ["Redes e Wi-Fi", /129,99/],
   ["Informática", /99,99/],
@@ -41,6 +41,16 @@ describe("CTA de WhatsApp — valor inicial e janela por serviço", () => {
     expect(line).toContain("bairro Batel");
     expect(line).toContain("30 min");
     expect(line).toContain("valor final varia");
+  });
+
+  it("mensagem de ar-condicionado explica BTUs, acesso e política de menor preço", () => {
+    const line = whatsappPriceLine("Ar-condicionado");
+    expect(line).toContain("R$ 600,00");
+    expect(line).toContain("R$ 350,00");
+    expect(line).toContain("BTUs");
+    expect(line).toContain("escada ou andaime");
+    expect(line).toContain("valor inicial do serviço dobra");
+    expect(line).toContain("Não buscamos cobrir o menor orçamento");
   });
 
   it("serviço sem catálogo não gera microcopy nem linha de preço", () => {
