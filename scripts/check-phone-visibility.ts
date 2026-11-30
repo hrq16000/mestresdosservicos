@@ -22,7 +22,7 @@ function walkSourceFiles(dir: string): string[] {
     const file = join(dir, entry.name);
     if (entry.isDirectory()) return walkSourceFiles(file);
     if (!entry.isFile() || !/\.(ts|tsx)$/.test(entry.name)) return [];
-    const normalizedFile = file.replace(/\\\\/g, "/");
+    const normalizedFile = file.replaceAll(String.fromCharCode(92), "/");
     if (/\.test\./.test(normalizedFile) || normalizedFile.startsWith("src/lib/server/")) return [];
     return [file];
   });

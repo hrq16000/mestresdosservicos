@@ -30,6 +30,8 @@
 
 - O gate de telefone agora normaliza caminhos e mantém a exclusão explícita de `src/lib/server/`, onde o número é apenas configuração server-side e não conteúdo público.
 
+- A normalização de caminho do scanner usa `String.fromCharCode(92)` para ser compatível com separadores Windows e POSIX.
+
 ### Pendente
 1. Novo CI no SHA final: build, prebuild, E2E/A11y e Lighthouse ainda precisam executar.
 2. Security baseline continua bloqueado até o administrador configurar os dois secrets de GitHub Actions e permitir o scan vinculado ao Supabase. **Não contornar nem transformar a ausência de credenciais em PASS.**
