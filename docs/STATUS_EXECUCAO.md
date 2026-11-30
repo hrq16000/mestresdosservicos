@@ -1,0 +1,11 @@
+# Status de execução — Mestre dos Serviços
+
+## 30/11/2026 — climatização e política de orçamento
+
+- **Fonte:** histórico de atendimento fornecido pelo titular, usado somente para extrair regras comerciais. Nenhum nome, telefone, endereço, foto ou mensagem individual foi incluído no repositório.
+- **Feito nesta rodada:** catálogo de instalação de split até 12.000 BTUs a partir de R$ 600,00; manutenção/limpeza a partir de R$ 350,00; higienização completa a partir de R$ 350,00. Texto canônico de WhatsApp alinhado e página /precos-e-politicas com regra de acesso e posicionamento contra leilão. PMOC B2B continua modalidade contratual separada, sem alteração de preço.
+- **Regra:** preço inicial varia com BTUs, posição da condensadora, acesso, materiais e deslocamento. Se o serviço exigir escada ou andaime, o valor inicial de instalação ou limpeza dobra, sujeito à confirmação por escrito antes de começar. Já ter orçamento ou buscar orçamento não implica cobertura do menor preço. Não usar a regra como preço universal de prestadores independentes.
+- **Em andamento:** PR desta branch `fix/ar-condicionado-politica-precos-20261130` contra `main`; conferir CI, merge e publicação no host canônico antes de marcar produção como concluída. A PR #7 tem alterações funcionais e gates próprios; não alterar sua branch.
+- **Pendente fora deste repositório:** na origem do lead (`precisodeumprofissional.com.br/categorias`), solicitação de instalação de split foi rotulada Eletricista. Identificar o repositório/controlador efetivo e corrigir classificação com prioridade de intenção explícita “split/ar-condicionado”, sem trocar a categoria eleita pelo visitante sem revisão. Exibir preço apenas em portais da operação que assumam esta política; em diretórios ou plataformas de terceiros, usar posicionamento contra leilão sem atribuir ao prestador preço imposto.
+- **Validação e publicação:** alterações textuais e catálogo; conferir checks de build, preço, SEO/FAQ e diff final. Sem envio de lead de teste. Publicação e domínio ainda não confirmados neste checkpoint. Reversão: revert da PR se necessário.
+- **Rodadas:** 1 rodada deste portal em curso; 1 rodada adicional na origem do lead após identificação do controlador. Outros portais apenas por aderência contratual e base própria, sem propagação automática.
