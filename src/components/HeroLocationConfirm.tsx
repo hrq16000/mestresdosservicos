@@ -42,7 +42,7 @@ const HeroLocationConfirm = () => {
       setConfirmed(saved.source === "gps" || saved.source === "manual");
       setLoading(false);
     } else {
-      detectByIP().then((r) => {
+      detectByIP({ reuseRecent: true }).then((r) => {
         if (r) {
           setLoc(r);
           if (!trackedRef.current) {

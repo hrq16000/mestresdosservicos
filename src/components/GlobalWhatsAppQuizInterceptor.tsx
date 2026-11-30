@@ -113,7 +113,9 @@ const GlobalWhatsAppQuizInterceptor = () => {
     const cached = getUserLocation();
     if (cached?.city) return; // já temos algo (manual/gps/ip anterior)
     const t = setTimeout(() => {
-      detectByIP()
+      const current = getUserLocation();
+      if (current?.source === "manual" || current?.source === "gps") return;
+      detectByIP({ reuseRecent: true })
         .then((r) => {
           if (r) {
             logLocationConsent({
@@ -124,7 +126,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
               country: r.country,
               consent: false,
             });
-          } else {
+          } else if (!["manual", "gps"].includes(getUserLocation()?.source ?? "")) {
             logLocationConsent({ source: "error", provider: "ip-cascade", consent: false });
           }
         })

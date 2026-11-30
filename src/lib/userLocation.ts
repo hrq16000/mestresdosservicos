@@ -111,7 +111,11 @@ export const getUserLocation = (): UserLocation | null => {
   }
 };
 
+// Revision also protects against manual edits/clear while an IP request is pending.
+let locationRevision = 0;
+
 export const setUserLocation = (loc: Omit<UserLocation, "updatedAt">) => {
+  locationRevision++;
   const full: UserLocation = { ...loc, updatedAt: Date.now() };
   try {
     localStorage.setItem(KEY, JSON.stringify(full));
@@ -121,6 +125,7 @@ export const setUserLocation = (loc: Omit<UserLocation, "updatedAt">) => {
 };
 
 export const clearUserLocation = () => {
+  locationRevision++;
   try {
     localStorage.removeItem(KEY);
     window.dispatchEvent(new CustomEvent("mds-location-change", { detail: null }));
@@ -153,17 +158,32 @@ const IP_PROVIDERS: IPProvider[] = [
   },
 ];
 
-export const detectByIP = async (): Promise<UserLocation | null> => {
+// Coalesce concurrent callers and let automatic surfaces reuse a freshly
+// detected IP location without refreshing storage or emitting another event.
+// Explicit requests retain the ability to refresh an existing location.
+let ipInFlight: Promise<UserLocation | null> | null = null;
+const RECENT_IP_MS = 30_000;
+
+const lookupByIP = async (
+  revision: number,
+  initialLocation: UserLocation | null,
+): Promise<UserLocation | null> => {
+  const stillCurrent = () =>
+    locationRevision === revision &&
+    JSON.stringify(getUserLocation()) === JSON.stringify(initialLocation);
+
   for (const p of IP_PROVIDERS) {
+    if (!stillCurrent()) return null;
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 4000);
     try {
-      const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 4000);
       const res = await fetch(p.url, { cache: "no-store", signal: ctrl.signal });
-      clearTimeout(t);
       if (!res.ok) continue;
       const data = await res.json();
       const parsed = p.parse(data);
       if (!parsed?.city) continue;
+      // Never replace a location confirmed/cleared while the request was pending.
+      if (!stillCurrent()) return null;
       return setUserLocation({
         city: String(parsed.city),
         neighborhood: undefined,
@@ -174,9 +194,31 @@ export const detectByIP = async (): Promise<UserLocation | null> => {
       });
     } catch {
       // try next provider
+    } finally {
+      clearTimeout(t);
     }
   }
   return null;
+};
+
+export const detectByIP = (
+  { reuseRecent = false }: { reuseRecent?: boolean } = {},
+): Promise<UserLocation | null> => {
+  const current = getUserLocation();
+  if (reuseRecent) {
+    if (current?.source === "manual" || current?.source === "gps") {
+      return Promise.resolve(null);
+    }
+    const age = current ? Date.now() - current.updatedAt : Infinity;
+    if (current?.source === "ip" && current.city && age >= 0 && age < RECENT_IP_MS) {
+      return Promise.resolve(current);
+    }
+  }
+  if (ipInFlight) return ipInFlight;
+  ipInFlight = lookupByIP(locationRevision, current).finally(() => {
+    ipInFlight = null;
+  });
+  return ipInFlight;
 };
 
 // GPS + reverse geocode via OpenStreetMap (Nominatim). Returns city + neighborhood when available.
