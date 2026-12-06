@@ -7,7 +7,6 @@ async function isolate(page: Page) {
   const whatsapp: string[] = [];
   await page.addInitScript(() => {
     localStorage.setItem("mds_geo_asked_v1", "1");
-    localStorage.setItem("mds_consent", "denied");
     const geo = navigator.geolocation;
     if (geo) {
       Object.defineProperty(geo, "getCurrentPosition", { value: () => {
@@ -51,8 +50,13 @@ async function isolate(page: Page) {
   return { inserts, whatsapp };
 }
 async function dismissCookies(page: Page) {
-  const btn = page.getByRole("button", { name: /recusar/i }).first();
-  if (await btn.isVisible()) await btn.click();
+  // SSR exibe os CTAs antes de seus handlers estarem ativos. O aviso de cookies
+  // só monta no useEffect do cliente: espere esse sinal real de hidratação
+  // e recuse a medição, sem sleeps fixos nem retries de clique.
+  const consent = page.getByRole("dialog", { name: "Aviso de cookies" });
+  await expect(consent).toBeVisible({ timeout: 30_000 });
+  await consent.getByRole("button", { name: "Recusar cookies de medição" }).click();
+  await expect(consent).toBeHidden();
 }
 async function simulate(group: Locator) {
   await expect(group).toBeVisible();
