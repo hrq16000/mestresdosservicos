@@ -38,9 +38,12 @@ console.log(`▸ ${expectedSiloUrls.size} URLs de silos (interfonia/alarmes × c
 // 3) Sitemap
 const sitemapPath = resolve("public/sitemap-marcas-silos.xml");
 const xml = readFileSync(sitemapPath, "utf8");
+const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+const entries = new Set(locs);
+if (locs.length !== entries.size) warn("URLs duplicadas em sitemap-marcas-silos.xml");
 const expectedBrandUrls = BRAND_CITY_CATALOG.map((e) => `${BASE}/marca/${e.slug}`);
 [...expectedBrandUrls, ...expectedSiloUrls].forEach((u) => {
-  if (!xml.includes(u)) warn(`URL ausente em sitemap-marcas-silos.xml: ${u}`);
+  if (!entries.has(u)) warn(`URL ausente em sitemap-marcas-silos.xml: ${u}`);
 });
 
 // 4) Sitemap index

@@ -12,6 +12,7 @@
  */
 import { existsSync, readFileSync, cpSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
+import { buildOutput } from "./build-output.mjs";
 
 const args = process.argv.slice(2);
 const arg = (n) => {
@@ -20,7 +21,6 @@ const arg = (n) => {
 };
 
 const ROOT = process.cwd();
-const DIST = resolve(ROOT, "dist");
 const RELEASES_DIR = resolve(ROOT, ".lovable/releases");
 const INDEX = resolve(ROOT, ".lovable/releases.json");
 const LEGACY_BACKUP = resolve(ROOT, ".lovable/last-good-build");
@@ -41,14 +41,17 @@ const chosen = wantedTag
 
 let source = null;
 let label = null;
+let outputPath = "dist";
 
 if (chosen && existsSync(resolve(RELEASES_DIR, chosen.tag))) {
   source = resolve(RELEASES_DIR, chosen.tag);
   label = `${chosen.tag} (${chosen.timestamp})`;
+  outputPath = chosen.outputPath ?? "dist";
 } else if (!wantedTag && existsSync(LEGACY_BACKUP) && existsSync(LEGACY_MANIFEST)) {
   const manifest = JSON.parse(readFileSync(LEGACY_MANIFEST, "utf8"));
   source = LEGACY_BACKUP;
   label = `${manifest.release} (${manifest.timestamp})`;
+  outputPath = manifest.outputPath ?? "dist";
 }
 
 if (!source) {
@@ -57,8 +60,13 @@ if (!source) {
   process.exit(1);
 }
 
-console.log(`↩️  Restaurando release ${label}…`);
-rmSync(DIST, { recursive: true, force: true });
-cpSync(source, DIST, { recursive: true });
+const layout = buildOutput(ROOT, outputPath);
+if (buildOutput(ROOT).outputPath !== outputPath && existsSync(buildOutput(ROOT).root)) {
+  console.error("❌ Snapshot de outro layout. Preserve a build atual; restaure em diretório isolado.");
+  process.exit(1);
+}
+console.log(`↩️  Restaurando release ${label} em ${outputPath}…`);
+rmSync(layout.root, { recursive: true, force: true });
+cpSync(source, layout.root, { recursive: true });
 console.log("✅ Rollback concluído. Publique novamente para promover a build estável.");
 console.log("   Valide com: bun run smoke:prod");

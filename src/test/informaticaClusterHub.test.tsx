@@ -1,10 +1,21 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "@/lib/router-compat";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import InformaticaClusterLinks, { INFORMATICA_CLUSTER } from "@/components/InformaticaClusterLinks";
 
-const appSource = readFileSync("src/App.tsx", "utf-8");
+function routeFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const file = join(dir, entry.name);
+    return entry.isDirectory() ? routeFiles(file) : entry.isFile() && /\.tsx?$/.test(file) ? [file] : [];
+  });
+}
+
+const declaredRoutes = new Set(routeFiles("src/routes").flatMap((file) =>
+  [...readFileSync(file, "utf8").matchAll(/createFileRoute\s*\(\s*["']([^"']+)["']/g)]
+    .map((match) => match[1]),
+));
 
 describe("hub do cluster de informática", () => {
   it("todos os itens têm destino interno declarado", () => {
@@ -17,7 +28,7 @@ describe("hub do cluster de informática", () => {
 
   it("nenhum destino aponta para rota inexistente", () => {
     for (const item of INFORMATICA_CLUSTER) {
-      expect(appSource.includes(`path="${item.to}"`)).toBe(true);
+      expect(declaredRoutes.has(item.to), `rota ausente: ${item.to}`).toBe(true);
     }
   });
 
