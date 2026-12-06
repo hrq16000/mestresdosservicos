@@ -1,3 +1,5 @@
+import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
+import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -54,9 +56,10 @@ const ServicePriceEstimator = ({
   defaultCity?: string;
   className?: string;
 }) => {
-  const [cat, setCat] = useState(defaultCategory || CATEGORIES[0].slug);
+  const [cat, setCat] = useState(defaultCategory === "marido-de-aluguel" ? "marido" : defaultCategory || CATEGORIES[0].slug);
   const [dur, setDur] = useState("30");
   const [city, setCity] = useState(defaultCity);
+  const installationActive = cat === "marido" || defaultCategory === "marido-de-aluguel" && cat === defaultCategory;
 
   const result = useMemo(() => {
     const c = CATEGORIES.find((x) => x.slug === cat) ?? CATEGORIES[0];
@@ -77,7 +80,7 @@ const ServicePriceEstimator = ({
         </span>
         <div>
           <h2 className="font-display text-lg md:text-xl font-bold text-primary">Estimador de preço</h2>
-          <p className="text-xs text-muted-foreground">A partir de R$ 99,99 (até 30 min) — orçamento final só após diagnóstico.</p>
+          <p className="text-xs text-muted-foreground">{installationActive ? INSTALLATION_PRICE_COPY : "A partir de R$ 99,99 (até 30 min) — orçamento final só após diagnóstico."}</p>
         </div>
       </header>
 
@@ -93,7 +96,7 @@ const ServicePriceEstimator = ({
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1">
+        {!installationActive && <div className="space-y-1">
           <Label className="text-xs">Tempo estimado</Label>
           <Select value={dur} onValueChange={setDur}>
             <SelectTrigger><SelectValue /></SelectTrigger>
@@ -103,7 +106,7 @@ const ServicePriceEstimator = ({
               ))}
             </SelectContent>
           </Select>
-        </div>
+        </div>}
         <div className="space-y-1">
           <Label className="text-xs">Cidade</Label>
           <Select value={city} onValueChange={setCity}>
@@ -117,7 +120,10 @@ const ServicePriceEstimator = ({
         </div>
       </div>
 
-      <div className="rounded-lg border border-border/60 bg-muted/40 p-4 mb-4">
+      {installationActive ? <div className="rounded-lg border border-border/60 bg-muted/40 p-4 mb-4">
+        <p className="font-semibold">{INSTALLATION_PRICE_COPY}</p>
+        <p className="text-sm text-muted-foreground mt-1">Calcule quantidades e material da parede no atendimento, sem repetir informações.</p>
+      </div> : <div className="rounded-lg border border-border/60 bg-muted/40 p-4 mb-4">
         <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
         <div className="font-display text-2xl md:text-3xl font-bold text-primary tabular-nums mt-1">
           {fmt(result.min)} <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max)}
@@ -126,14 +132,14 @@ const ServicePriceEstimator = ({
           <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
           Valor de referência. Materiais, peças e deslocamentos especiais (acima de 4º andar sem elevador, distância acima de 30 km, fim de semana e feriados) podem alterar o preço final, sempre apresentado em orçamento escrito antes da execução.
         </p>
-      </div>
+      </div>}
 
       <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 mb-4">
         <strong>Diagnóstico R$ 99,99:</strong> cobrado <em>apenas</em> se o serviço for cancelado pelo cliente ou se o orçamento não for aprovado. Se aprovado, o valor é abatido do total.
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button
+        {installationActive ? <WhatsAppCTAButton defaultService="Marido de Aluguel" defaultCity={city} label="Calcular orçamento de fixações" placement="mid" surface="service_estimator" showPriceHint={false} /> : <Button
           asChild
           variant="hero"
           size="lg"
@@ -145,7 +151,7 @@ const ServicePriceEstimator = ({
           <a href={wppUrl} target="_blank" rel="noopener">
             <MessageCircle className="h-4 w-4 mr-2" /> Pedir orçamento no WhatsApp
           </a>
-        </Button>
+        </Button>}
         <Button asChild variant="outline" size="lg">
           <a href="/agendar-diagnostico">Agendar diagnóstico</a>
         </Button>

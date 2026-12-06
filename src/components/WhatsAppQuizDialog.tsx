@@ -1,3 +1,5 @@
+import InstallationQuoteFields, { InstallationQuoteReview } from "./InstallationQuoteFields";
+import { newInstallationDraft, restoreInstallationDraft, validInstallationScope, installationRequestDescription, installationSummary } from "@/lib/installationQuoteDraft";
 import { invokeFunction } from "@/lib/invokeFunction";
 import { firstMissingQuizField, hasRequestDescription, joinRequestSections } from "@/lib/quizRequestQuality";
 import { useState, useRef, useEffect } from "react";
@@ -179,6 +181,7 @@ const getTermsCopy = (
   pkg?: InformaticaPackageId | "",
 ): { title: string; body: string } => {
   const s = (service || "").toLowerCase();
+  if (s === "marido de aluguel") return { title: "Condições a confirmar antes da execução", body: "A prévia de mão de obra não é orçamento fechado. A modalidade, o escopo e os materiais serão confirmados antes da contratação." };
   if (s.includes("reparo") || s.includes("macbook") || s.includes("iphone") || s.includes("placa de vídeo") || s.includes("placa de video") || s.includes("gpu")) {
     return {
       title: "Antes de prosseguir",
@@ -465,6 +468,10 @@ const WhatsAppQuizDialog = ({
   const [introSeen, setIntroSeen] = useState(false);
   const [service, setService] = useState(inferredService || "");
   const [problem, setProblem] = useState("");
+  const [installationDraft, setInstallationDraft] = useState(newInstallationDraft);
+  const installationActive = service === "Marido de Aluguel";
+  const requestProblem = installationActive ? installationRequestDescription(installationDraft, problem) : problem;
+  const quoteSummary = installationActive ? installationSummary(installationDraft) : "";
   const [subService, setSubService] = useState<string>("");
   const [urgency, setUrgency] = useState("");
   const [propertyType, setPropertyType] = useState("");
@@ -543,10 +550,7 @@ const WhatsAppQuizDialog = ({
   // quando o quiz entra em fast-path. Começa fechado para não poluir a etapa 1.
 
   const [draftRestored, setDraftRestored] = useState(false);
-  // Ref para o botão "Usar minha localização" — usado para disparo automático ao abrir o quiz.
-  const geoBtnRef = useRef<HTMLButtonElement>(null);
-  // Garante que tentamos auto-detectar apenas uma vez por abertura
-  const autoGeoTriedRef = useRef(false);
+
   /**
    * Precedência de localização na triagem:
    *   1) contexto ativo da página/rota ou props (defaultCity/defaultNeighborhood)
@@ -567,21 +571,25 @@ const WhatsAppQuizDialog = ({
     // 0) Reaplica contexto da rota a cada abertura (caso o usuário tenha navegado)
     const ctx = detectRouteContext();
     const normalizedCtx = resolveServiceKey(ctx.service);
-    if (!defaultService && normalizedCtx) setService((s) => s || normalizedCtx);
+    if (inferredService) setService(inferredService);
+    else if (normalizedCtx) setService(normalizedCtx);
     // Se já há serviço (de defaultService ou localStorage), garante que
     // esteja na forma canônica para casar com SUBSERVICES_BY_SERVICE.
     setService((s) => (s ? resolveServiceKey(s) : s));
-    if (!defaultCity && ctx.city) setCity((c) => c || ctx.city!);
-    if (!defaultNeighborhood && ctx.neighborhood) {
-      const cityForMatch = ctx.city || defaultCity || "";
-      const canonical =
-        findCanonicalBairro(ctx.neighborhood, BAIRROS_POR_CIDADE[cityForMatch]) ||
-        ctx.neighborhood;
-      setNeighborhood((n) => n || canonical);
+    if (inferredCity) {
+      setCity(CITIES.includes(inferredCity) ? inferredCity : "Outra");
+      setCustomCity(CITIES.includes(inferredCity) ? "" : inferredCity);
     }
-    // Pré-preenche descrição com equipamento detectado, se houver e ainda vazio.
-    if (ctx.subService) {
-      setProblem((cur) => cur || `Atendimento para ${ctx.subService}: `);
+    if (inferredNeighborhood) {
+      const cityForMatch = inferredCity || "";
+      const canonical =
+        findCanonicalBairro(inferredNeighborhood, BAIRROS_POR_CIDADE[cityForMatch]) ||
+        inferredNeighborhood;
+      setNeighborhood(canonical);
+    }
+    // O equipamento contextual já aparece no resumo; não conta como descrição do pedido.
+    if (ctx.subService && SUBSERVICES_BY_SERVICE[inferredService]?.includes(ctx.subService)) {
+      setSubService((cur) => cur || ctx.subService!);
     }
     // 1) Carrega localização global salva (selector / GPS / IP) como fallback
     const saved = getUserLocation();
@@ -590,8 +598,11 @@ const WhatsAppQuizDialog = ({
       // sobrescrito pela captura silenciosa desta triagem.
       if (!defaultCity && !ctx.city && saved.city) historicalCityRef.current = true;
       savedCityRef.current = saved.city || "";
-      if (!defaultCity && saved.city) setCity((c) => c || saved.city);
-      if (!defaultNeighborhood && saved.neighborhood) {
+      if (!inferredCity && saved.city) {
+        setCity((c) => c || (CITIES.includes(saved.city) ? saved.city : "Outra"));
+        if (!CITIES.includes(saved.city)) setCustomCity((c) => c || saved.city);
+      }
+      if (!inferredNeighborhood && (!inferredCity || saved.city === inferredCity) && saved.neighborhood) {
         const cityForMatch = saved.city || defaultCity || "";
         const canonical =
           findCanonicalBairro(saved.neighborhood, BAIRROS_POR_CIDADE[cityForMatch]) ||
@@ -606,19 +617,42 @@ const WhatsAppQuizDialog = ({
     // 2) Restaura progresso anterior do quiz (sobrepõe se houver)
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const s = JSON.parse(raw);
-      const hasDraft = !!(s.problem || s.name || s.phone);
-      if (s.service && !defaultService) setService(s.service);
-      if (s.problem) setProblem(s.problem);
-      if (s.urgency) setUrgency(s.urgency);
-      if (s.propertyType) setPropertyType(s.propertyType);
-      if (s.city && !defaultCity) setCity(s.city);
-      if (s.neighborhood && !defaultNeighborhood) setNeighborhood(s.neighborhood);
-      if (s.name) setName(s.name);
-      if (s.phone) setPhone(s.phone);
-      if (s.address) setAddress(s.address);
-      if (typeof s.step === "number") setStep(s.step);
+      const s = raw ? JSON.parse(raw) : {};
+      const hasDraft = !!(s.problem || s.name || s.phone || s.installationDraft?.mode === "holes" || s.installationDraft?.mode === "time");
+      if (s.service === "Marido de Aluguel" && (!inferredService || inferredService === "Marido de Aluguel")) {
+        setInstallationDraft(restoreInstallationDraft(s.installationDraft));
+      } else setInstallationDraft(newInstallationDraft());
+      const sameService = !inferredService || resolveServiceKey(s.service) === inferredService;
+      if (!sameService) {
+        setProblem("");
+        setSubService(ctx.subService && SUBSERVICES_BY_SERVICE[inferredService]?.includes(ctx.subService) ? ctx.subService : "");
+        setUrgency("");
+        setPropertyType("");
+      }
+      if (s.service && !inferredService && SERVICES.includes(resolveServiceKey(s.service))) setService(resolveServiceKey(s.service));
+      if (sameService && typeof s.problem === "string") setProblem(s.problem);
+      if (sameService && typeof s.subService === "string" && SUBSERVICES_BY_SERVICE[resolveServiceKey(s.service)]?.includes(s.subService)) setSubService(s.subService);
+      if (sameService && getUrgencies().includes(s.urgency)) setUrgency(s.urgency);
+      if (sameService && PROPERTY_TYPES.includes(s.propertyType)) setPropertyType(s.propertyType);
+      // Contexto de cidade/bairro desta página prevalece sobre o rascunho de outra origem.
+      const sameLocation = (!inferredCity || inferredCity === (s.city === "Outra" ? s.customCity : s.city)) && (!inferredNeighborhood || inferredNeighborhood === s.neighborhood);
+      if (sameLocation && typeof s.city === "string" && !inferredCity) {
+        setCity(s.city);
+        if (s.city === "Outra" && typeof s.customCity === "string") setCustomCity(s.customCity);
+      }
+      if (sameLocation && typeof s.neighborhood === "string" && !inferredNeighborhood) setNeighborhood(s.neighborhood);
+      if (typeof s.name === "string") setName(s.name);
+      if (typeof s.phone === "string") setPhone(s.phone);
+      if (sameLocation && typeof s.address === "string") setAddress(s.address);
+      if (sameLocation && typeof s.complemento === "string") setComplemento(s.complemento);
+      if (!sameLocation) { setAddress(""); setComplemento(""); if (!inferredNeighborhood) setNeighborhood(""); }
+      // Não restaurar aceite nem confirmação; revisão explícita é obrigatória.
+      setAccepted(false);
+      setAddressConfirmed(false);
+      if (sameService && sameLocation && Number.isInteger(s.step) && s.step >= 1 && s.step <= 4) {
+        setStep(s.step);
+        setStep2Sub(s.step2Sub === 1 || s.step2Sub === 2 ? s.step2Sub : 0);
+      } else { setStep(1); setStep2Sub(0); }
       if (hasDraft && !draftRestored) {
         setDraftRestored(true);
         toast.message("Rascunho restaurado", {
@@ -631,10 +665,14 @@ const WhatsAppQuizDialog = ({
     //    (não trava o quiz se falhar — usuário pode digitar manualmente)
     const hasActiveContext = !!(defaultCity || defaultNeighborhood || ctx.city);
     manualLocationRef.current = false;
+    try {
+      const prior = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      if (prior.address && prior.city && prior.neighborhood) manualLocationRef.current = true;
+    } catch {}
     setGeoFallback(false);
     if (hasActiveContext) {
-      setLocationSource((s) => s || "page");
-    } else {
+      setLocationSource("page");
+    } else if (!manualLocationRef.current) {
       // Captura silenciosa (Geo/IP + provedor) — invisível para o usuário.
       // O que for detectado agora prevalece sobre o perfil histórico salvo.
       void detectByIP()
@@ -669,10 +707,10 @@ const WhatsAppQuizDialog = ({
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step })
+        JSON.stringify({ service, subService, problem, urgency, propertyType, city, customCity, neighborhood, address, complemento, name, phone, step, step2Sub, ...(installationActive ? { installationDraft } : {}) })
       );
     } catch {}
-  }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step]);
+  }, [open, service, subService, problem, urgency, propertyType, city, customCity, neighborhood, address, complemento, name, phone, step, step2Sub, installationActive, installationDraft]);
 
   // Auto-save extra: persistir contato/descrição mesmo sem o dialog estar aberto,
   // para o usuário não perder dados ao trocar de aba/fechar a página acidentalmente.
@@ -766,26 +804,7 @@ const WhatsAppQuizDialog = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [address, open]);
 
-  // Auto-sugere bairro + endereço via GPS assim que o quiz abre.
-  // Dispara apenas se ainda não houver bairro OU endereço preenchidos
-  // e respeita "uma vez por abertura" via autoGeoTriedRef.
-  useEffect(() => {
-    if (!open) {
-      autoGeoTriedRef.current = false;
-      return;
-    }
-    if (autoGeoTriedRef.current) return;
-    if (neighborhood && address) return;
-    autoGeoTriedRef.current = true;
-    // Pequeno delay para o dialog montar o botão antes do clique programático.
-    const t = setTimeout(() => {
-      try {
-        geoBtnRef.current?.click();
-      } catch {}
-    }, 250);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  // GPS somente após clique explícito no botão de localização.
 
   // Se "Hoje (emergência)" estiver selecionado fora da janela 06h-16h (BR), reseta.
   useEffect(() => {
@@ -818,13 +837,13 @@ const WhatsAppQuizDialog = ({
   const valid = {
     service: !!service,
     // Mesmo com especialidade predefinida, precisamos saber o que deve ser feito.
-    problem: hasRequestDescription(problem),
+    problem: hasRequestDescription(requestProblem),
     urgency: !!urgency,
     propertyType: !!propertyType,
     city: !!city && (city !== "Outra" || customCity.trim().length >= 2),
     neighborhood: neighborhood.trim().length >= 2,
     name: name.trim().length >= 2,
-    phone: phone.trim().length >= 8,
+    phone: /^\d{10,11}$/.test(phone.replace(/\D/g, "")),
     accepted: accepted,
     addressConfirmed: address.trim().length >= 5 && addressConfirmed,
     photosOk: failedUploads.length === 0 && !uploading,
@@ -891,6 +910,17 @@ const WhatsAppQuizDialog = ({
     accepted: "Aceitar os Termos e Condições",
   };
 
+  const goToAddressStep = (focusId: string, message: string) => {
+      toast.error(message);
+      setStep(2);
+      setStep2Sub(2);
+      setTimeout(() => {
+        const el = document.getElementById(focusId);
+        el?.scrollIntoView({ behavior: "smooth", block: "center" });
+        (el as HTMLElement | null)?.focus?.();
+      }, 250);
+    };
+
   const handleNext = () => {
     setAttempted((a) => ({ ...a, [step]: true }));
     const emitStep = (to: number | string) =>
@@ -900,6 +930,7 @@ const WhatsAppQuizDialog = ({
         neighborhood,
       });
     if (step === 1) {
+      if (installationActive && !validInstallationScope(installationDraft)) { toast.error("Informe quantidades/tempo válidos ou escolha sob orçamento."); return; }
       if (focusFirstInvalid(["service", "problem"])) return;
 
     } else if (step === 2) {
@@ -916,7 +947,16 @@ const WhatsAppQuizDialog = ({
         emitStep("2.2");
         return;
       }
-      // step2Sub === 2: endereço/fotos são opcionais — segue para step 3
+      // A confirmação do endereço já é obrigatória no envio; recupere aqui,
+      // sem fazer o cliente chegar ao contato com dados faltantes.
+      if (address.trim().length < 5) {
+        goToAddressStep("endereco", "Informe o endereço (rua e número) antes de continuar.");
+        return;
+      }
+      if (!addressConfirmed) {
+        goToAddressStep("addr-confirm", "Confirme que o endereço está correto antes de continuar.");
+        return;
+      }
       setStep2Sub(0);
     }
     setStep(step + 1);
@@ -927,12 +967,14 @@ const WhatsAppQuizDialog = ({
     setStep(1);
     setStep2Sub(0);
     setIntroSeen(false);
-    setService(defaultService || "");
+    setService(inferredService || "");
+    setSubService("");
     setProblem("");
+    setInstallationDraft(newInstallationDraft());
     setUrgency("");
     setPropertyType("");
-    setCity(defaultCity || "");
-    setNeighborhood(defaultNeighborhood || "");
+    setCity(inferredCity || "");
+    setNeighborhood(inferredNeighborhood || "");
     setName("");
     setPhone("");
     setAccepted(false);
@@ -1049,7 +1091,8 @@ const WhatsAppQuizDialog = ({
         : "";
     return joinRequestSections([
       ["*Nova solicitação via site — Mestre dos Serviços*"],
-      ["*Pedido*", `Serviço: ${service}`, subInfo ? `Tipo / equipamento: ${subInfo}` : "", `Descrição: ${problem.trim()}`, mode ? `Opção selecionada: ${mode}` : "", `Urgência: ${urgency}`],
+      ["*Pedido*", `Serviço: ${service}`, subInfo ? `Tipo / equipamento: ${subInfo}` : "", problem.trim() ? `Descrição: ${problem.trim()}` : quoteSummary ? "" : `Descrição: ${requestProblem.trim()}`, mode ? `Opção selecionada: ${mode}` : "", `Urgência: ${urgency}`],
+      [quoteSummary ? "*Prévia de mão de obra*" : "", quoteSummary],
       ["*Local*", `Tipo de imóvel: ${propertyType}`, `${neighborhood}, ${finalCity}`, address ? `Endereço: ${address}` : "", complemento.trim() ? `Complemento/referência: ${complemento.trim()}` : ""],
       ["*Cliente*", `Nome: ${name}`, `Telefone: ${phone}`],
       [photos.length ? `*Fotos anexadas (${photos.length}):*` : "", ...photos.map((p, i) => `${i + 1}. ${p.url}`)],
@@ -1063,6 +1106,9 @@ const WhatsAppQuizDialog = ({
       toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
       return;
     }
+    if (installationActive && !validInstallationScope(installationDraft)) {
+      setStep(1); toast.error("Revise a estimativa ou escolha sob orçamento."); return;
+    }
     const missing = firstMissingQuizField(valid);
     if (missing) {
       setStep(missing.step);
@@ -1073,16 +1119,6 @@ const WhatsAppQuizDialog = ({
     }
     // O endereço e a confirmação vivem na etapa 2.3. Se faltarem, voltamos até lá:
     // avisar sem levar o usuário ao campo deixava a tela travada, sem saída visível.
-    const goToAddressStep = (focusId: string, message: string) => {
-      toast.error(message);
-      setStep(2);
-      setStep2Sub(2);
-      setTimeout(() => {
-        const el = document.getElementById(focusId);
-        el?.scrollIntoView({ behavior: "smooth", block: "center" });
-        (el as HTMLElement | null)?.focus?.();
-      }, 250);
-    };
     if (address.trim().length < 5) {
       goToAddressStep("endereco", "Informe o endereço (rua e número) antes de enviar.");
       return;
@@ -1151,7 +1187,7 @@ const WhatsAppQuizDialog = ({
         telefone: phone,
         servico: service,
         urgencia: urgency,
-        descricao: problem,
+        descricao: [requestProblem, quoteSummary].filter(Boolean).join("\n"),
         cidade: finalCity,
         bairro: neighborhood,
         endereco: address,
@@ -1167,7 +1203,7 @@ const WhatsAppQuizDialog = ({
           type: "quiz",
           data: {
             nome: name, telefone: phone, servico: service,
-            urgencia: urgency, descricao: problem,
+            urgencia: urgency, descricao: [requestProblem, quoteSummary].filter(Boolean).join("\n"),
             cidade: finalCity, bairro: neighborhood,
           },
         },
@@ -1252,7 +1288,7 @@ const WhatsAppQuizDialog = ({
           {introSeen && (
             <div className="mt-1 inline-flex items-center gap-1.5 self-start text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 rounded-full px-2.5 py-1">
               <CheckCircle2 className="h-3 w-3" />
-              Orçamento via WhatsApp = já é seu agendamento
+              Orçamento via WhatsApp — sem compromisso
             </div>
           )}
           {step === 1 && (inferredService || inferredCity || inferredNeighborhood) && (
@@ -1290,16 +1326,16 @@ const WhatsAppQuizDialog = ({
                 <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
                 <div>
                   <p className="font-semibold text-foreground text-sm">
-                    O orçamento pelo WhatsApp <span className="text-primary">já é o seu agendamento</span>.
+                    Solicite seu orçamento pelo WhatsApp, <span className="text-primary">sem compromisso</span>.
                   </p>
                   <p className="text-xs text-foreground/80 mt-1">
-                    Você manda fotos/vídeo, o técnico responde com a faixa de preço e <strong>combina dia e horário no mesmo chat</strong>. Sem retorno por e-mail, sem fila, sem ligação.
+                    Descreva o serviço e envie fotos se necessário. O técnico confirma modalidade, proposta e, se aplicável, combina dia e horário no mesmo chat.
                   </p>
                 </div>
               </div>
             </div>
             <ul className="text-sm text-foreground/85 space-y-1.5">
-              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Resposta humana em minutos — técnico responsável pela rota.</li>
+              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Atendimento humano — o técnico avalia o pedido e responde pelo WhatsApp.</li>
               <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Orçamento por WhatsApp: <strong>100% grátis</strong> e sem compromisso.</li>
               <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Modalidade e valor serão confirmados conforme o serviço solicitado.</li>
               <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Curitiba é uma cidade <strong>cara</strong>: entregamos qualidade com garantia, não preço de marketplace.</li>
@@ -1375,7 +1411,7 @@ const WhatsAppQuizDialog = ({
             {!isContextual && (
               <div ref={refs.service}>
                 <Label className="mb-1.5 block text-xs">Qual serviço você precisa?</Label>
-                <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
+                <RadioGroup value={service} onValueChange={(nextService) => { if (nextService !== service) setInstallationDraft(newInstallationDraft()); setService(nextService); }} className={fieldClass("service", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
                   {SERVICES.map((s) => (
                     <Label
                       key={s}
@@ -1436,12 +1472,13 @@ const WhatsAppQuizDialog = ({
               </>
             )}
 
-            {/* Detalhes do pedido são obrigatórios inclusive em fluxo contextual. */}
+            {installationActive && <InstallationQuoteFields value={installationDraft} onChange={setInstallationDraft} />}
+            {/* Detalhes estruturados podem preencher a descrição sem redigitação. */}
             <div>
                 <Label htmlFor="problem" className="text-xs">
                   {subService === "Outro"
                     ? "Descreva o que você precisa"
-                    : "Descreva o problema ou o que precisa"}
+                    : installationActive && quoteSummary && installationDraft.mode === "holes" ? "Detalhes adicionais (opcional)" : "Descreva o problema ou o que precisa"}
                 </Label>
                 <Textarea
                   id="problem"
@@ -1511,7 +1548,7 @@ const WhatsAppQuizDialog = ({
                 </div>
               )}
               <div>
-                <Label className="mb-1 block text-xs flex items-center justify-between gap-1">
+                <Label htmlFor="quiz-city" className="mb-1 block text-xs flex items-center justify-between gap-1">
                   <span>Cidade</span>
                   {locationSource && locationSource !== "manual" && (city || customCity) && (
                     <button
@@ -1532,6 +1569,8 @@ const WhatsAppQuizDialog = ({
                   )}
                 </Label>
                 <Input
+                  id="quiz-city"
+                  ref={refs.city}
                   list="mds-cidades-sugestoes"
                   value={city === "Outra" ? customCity : city}
                   onChange={(e) => {
@@ -1629,7 +1668,6 @@ const WhatsAppQuizDialog = ({
                   size="sm"
                   className="h-7 gap-1 text-[11px] px-2"
                   disabled={geoLoading}
-                  ref={geoBtnRef}
                   onClick={async () => {
                     setGeoLoading(true);
                     // Fallback IP/operadora — usado se GPS falhar ou indisponível.
@@ -2071,6 +2109,10 @@ const WhatsAppQuizDialog = ({
 
         {step === 4 && (
           <div className="space-y-2.5">
+            {installationActive && <>
+              <InstallationQuoteReview value={installationDraft} />
+              <Button type="button" size="sm" variant="outline" onClick={() => { setAccepted(false); setStep(1); }}>Editar pedido e estimativa</Button>
+            </>}
             {/* Garantia & Condições — somente para placa de vídeo, TV e som.
                 Define a modalidade ("orçamento sem compromisso" vs "conserto
                 a partir de R$ 300 com garantia de 90 dias") incluída no texto
@@ -2142,7 +2184,7 @@ const WhatsAppQuizDialog = ({
                 </RadioGroup>
               </div>
             )}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <Label htmlFor="nome" className="text-xs">Nome</Label>
                 <Input id="nome" ref={refs.name} value={name} onChange={(e) => setName(e.target.value)} className={fieldClass("name", "h-9")} />

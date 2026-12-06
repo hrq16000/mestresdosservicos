@@ -1,3 +1,4 @@
+import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -62,6 +63,10 @@ const buildResult = (servico: string, escopo: string, urgencia: string): Result 
         ? "Agendamento nos próximos dias úteis, com janela confirmada por escrito."
         : "Agendamento planejado, com melhor janela e preparação de materiais.";
 
+  if (servico === "marido-de-aluguel") return {
+    title: "Fixações e pequenos serviços", price: INSTALLATION_PRICE_COPY, window: "a confirmar",
+    detail: `Calcule as quantidades e o preço estimado no funil. ${urgencyNote}`, link: "/marido-de-aluguel",
+  };
   if (escopo === "rapido") {
     return {
       title: "Serviço Rápido",

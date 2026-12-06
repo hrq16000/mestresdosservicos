@@ -3,8 +3,7 @@
  * Permitido apenas em links (wa.me / api.whatsapp.com / tel:) e em campos
  * estruturados de JSON-LD (`telephone`) — fonte da verdade em src/data/nap.ts.
  */
-import { readFileSync } from "node:fs";
-import { globSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const PATTERNS = [
   /\(?41\)?[\s.-]*9?[\s.-]*9745[\s.-]*2053/i, // formatos humanos: (41) 9 9745-2053
@@ -17,14 +16,24 @@ const ALLOW_LINE =
 /** Constantes/regex técnicas (`const WPP = "55..."`), nunca renderizadas como texto. */
 const ALLOW_CONST = /(?:const|let|var|export const)\s+[A-Za-z_$][\w$]*\s*(?::[^=]+)?=\s*["'`/]/;
 
+// Node 20 (CI) does not provide fs.globSync. Traverse the same sources;
+// preserve the server-only and test exclusions.
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const file = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) {
+      return file === "src/lib/server" ? [] : sourceFiles(file);
+    }
+    return entry.isFile() && /\.tsx?$/.test(file) && !/\.test\./.test(file) ? [file] : [];
+  });
+}
+
 const FILES = [
-  // Código server-only (server fns) não renderiza texto na UI — o número ali
-  // é apenas destino de wa.me, então fica fora do gate de visibilidade.
-  ...globSync("src/**/*.{ts,tsx}", {
-    exclude: (p) => /\.test\./.test(p) || /src[\\/]lib[\\/]server[\\/]/.test(p),
-  }),
+  ...sourceFiles("src"),
   "index.html",
-  ...globSync("public/*.txt"),
+  ...readdirSync("public", { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".txt"))
+    .map((entry) => `public/${entry.name}`),
 ];
 
 const violations: string[] = [];

@@ -1,3 +1,6 @@
+import InstallationQuoteFields, { InstallationQuoteReview } from "@/components/InstallationQuoteFields";
+import { newInstallationDraft, validInstallationScope, draftEstimate, installationRequestDescription, installationSummary } from "@/lib/installationQuoteDraft";
+import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -79,14 +82,22 @@ const STEP_LABELS = ["Serviço", "Local", "Tamanho", "Urgência", "Contato"];
 
 const OrcamentoQuiz = () => {
   const [step, setStep] = useState(0);
-  const [serviceSlug, setServiceSlug] = useState(SERVICES[0].slug);
-  const [city, setCity] = useState("Curitiba");
+  const [serviceSlug, setServiceSlug] = useState("");
+  const [city, setCity] = useState("");
   const [bairro, setBairro] = useState("");
   const [duration, setDuration] = useState("30");
-  const [urgency, setUrgency] = useState("semana");
+  const [installationDraft, setInstallationDraft] = useState(newInstallationDraft);
+  const [installationNotes, setInstallationNotes] = useState("");
+  const installationActive = serviceSlug === "marido";
+  const installDescription = installationRequestDescription(installationDraft, installationNotes);
+  const installSummary = installationSummary(installationDraft);
+  const installQuote = draftEstimate(installationDraft);
+  const installationReady = validInstallationScope(installationDraft) && installDescription.trim().length >= 5;
+  const [urgency, setUrgency] = useState("");
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
+  const [installationAccepted, setInstallationAccepted] = useState(false);
   const [endereco, setEndereco] = useState("");
   const [complemento, setComplemento] = useState("");
   const [addressConfirmed, setAddressConfirmed] = useState(false);
@@ -138,11 +149,7 @@ const OrcamentoQuiz = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Auto-preenchimento silencioso ao entrar no Step 1:
-  //   - se permissão de GPS já é "granted", dispara GPS sem ruído
-  //   - se "denied", cai direto para IP com aviso discreto
-  //   - se "prompt"/desconhecido, dispara IP em background (não chama GPS sem clique)
-  // Nunca sobrescreve campos que o usuário já tocou.
+  // Sugestão aproximada por IP ao entrar na etapa de local. GPS exige clique explícito.
   useEffect(() => {
     if (step !== 1 || ipAutoFiredRef.current) return;
     ipAutoFiredRef.current = true;
@@ -169,14 +176,6 @@ const OrcamentoQuiz = () => {
         });
       };
 
-      if (perm === "granted") {
-        const { loc } = await detectByGPSDetailed();
-        if (cancelled) return;
-        if (loc) {
-          applyLoc(loc, "gps");
-          return;
-        }
-      }
       if (perm === "denied") {
         setGeoNotice("Permissão de localização bloqueada — usando localização aproximada por rede.");
         trackLocation("gps_denied", { surface: "orcamento_page" });
@@ -210,14 +209,14 @@ const OrcamentoQuiz = () => {
 
   // Persiste a escolha manual de cidade/bairro no localStorage para reaproveitamento global.
   useEffect(() => {
-    if (!city) return;
+    if (!city || (!cityTouched && !bairroTouched && !addressConfirmed)) return;
     const trimmed = bairro.trim();
     setUserLocation({
       city,
       neighborhood: trimmed || undefined,
       source: "manual",
     });
-  }, [city, bairro]);
+  }, [city, bairro, cityTouched, bairroTouched, addressConfirmed]);
 
   // Quando o usuário confirma o endereço, guarda como "último confirmado".
   useEffect(() => {
@@ -240,51 +239,63 @@ const OrcamentoQuiz = () => {
     return { svc, dur, urg, min, max };
   }, [serviceSlug, duration, urgency]);
 
-  const next = () => setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
+  const validLocation = !!city && bairro.trim().length >= 2 && endereco.trim().length >= 5 && addressConfirmed;
+  const validUrgency = URGENCIES.some((u) => u.value === urgency);
+  const next = () => {
+    if (step === 0 && !serviceSlug) { toast.error("Selecione o serviço."); return; }
+    if (step === 1 && installationActive && !validLocation) { toast.error("Informe e confirme cidade, bairro e endereço."); return; }
+    if (step === 2 && installationActive && !installationReady) { toast.error("Descreva o serviço e informe quantidades/tempo válidos, ou escolha sob orçamento."); return; }
+    if (step === 3 && !validUrgency) { toast.error("Selecione a urgência."); return; }
+    setInstallationAccepted(false);
+    setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
+  };
   const prev = () => setStep((s) => Math.max(s - 1, 0));
 
-  const buildMessage = () => {
-    return (
-      `Olá! Acabei de fazer um *orçamento rápido* no site.%0A%0A` +
-      `*Serviço:* ${result.svc.label}%0A` +
-      `*Cidade:* ${city}${bairro ? " — " + bairro : ""}%0A` +
-      (endereco.trim() ? `*Endereço:* ${endereco.trim()}%0A` : "") +
-      (complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}%0A` : "") +
-      `*Tamanho estimado:* ${result.dur.label}%0A` +
-      `*Urgência:* ${result.urg.label}%0A` +
-      `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}%0A%0A` +
-      (nome ? `*Nome:* ${nome}%0A` : "") +
-      (telefone ? `*WhatsApp:* ${telefone}%0A` : "") +
-      `%0A*Política comercial:* Orçamento por WhatsApp é *100%25 grátis*. Visita técnica presencial = *R$ 99,99* (até 30 min), *abatidos integralmente* do orçamento final se o serviço for aprovado.` +
-      `%0AConfirmo a *política de diagnóstico R$ 99,99*: cobrado apenas se eu cancelar ou não aprovar o orçamento. Se aprovado, é abatido do total.`
-    );
-  };
+  const buildMessage = () => [
+    "Olá! Acabei de fazer um *orçamento rápido* no site.",
+    `*Serviço:* ${result.svc.label}`,
+    `*Cidade:* ${city}${bairro ? " — " + bairro : ""}`,
+    endereco.trim() ? `*Endereço:* ${endereco.trim()}` : "",
+    complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}` : "",
+    installationActive ? `*Pedido:* ${installDescription}` : `*Tamanho estimado:* ${result.dur.label}`,
+    installationActive ? (installSummary || "Valor sob orçamento, a confirmar antes da execução.") : `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}`,
+    `*Urgência:* ${result.urg.label}`,
+    nome ? `*Nome:* ${nome}` : "",
+    telefone ? `*WhatsApp:* ${telefone}` : "",
+    installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
+  ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
-    if (nome.trim().length < 2 || telefone.replace(/\D/g, "").length < 10) {
+    if (installationActive && !validLocation) { setStep(1); toast.error("Informe e confirme cidade, bairro e endereço."); return; }
+    if (installationActive && !installationReady) { setStep(2); toast.error("Revise o pedido e a estimativa."); return; }
+    if (!validUrgency) { setStep(3); toast.error("Selecione a urgência."); return; }
+    if (installationActive && !installationAccepted) { toast.error("Revise e aceite as condições antes de enviar."); return; }
+    if (nome.trim().length < 2 || !/^\d{10,11}$/.test(telefone.replace(/\D/g, ""))) {
       toast.error("Preencha nome e WhatsApp para continuar.");
       return;
     }
     if (cta === "whatsapp") {
       if (!city) {
-        toast.error("Selecione a cidade antes de enviar.");
+        setStep(1); toast.error("Selecione a cidade antes de enviar.");
         return;
       }
       if (bairro.trim().length < 2) {
-        toast.error("Informe o bairro antes de enviar.");
+        setStep(1); toast.error("Informe o bairro antes de enviar.");
         return;
       }
       if (endereco.trim().length < 5) {
-        toast.error("Informe o endereço (rua e número) antes de enviar.");
+        setStep(1); toast.error("Informe o endereço (rua e número) antes de enviar.");
         return;
       }
       if (!addressConfirmed) {
-        toast.error("Confirme que o endereço está correto antes de enviar.");
+        setStep(1); toast.error("Confirme que o endereço está correto antes de enviar.");
         return;
       }
     }
     setLoading(true);
-    const desc = `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Urgência: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`;
+    const desc = installationActive
+      ? `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${installDescription} | ${installSummary || "Sob orçamento"} | Urgência: ${result.urg.label}`
+      : `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Urgência: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`;
     const { error } = await supabase.from("quiz_submissions").insert({
       nome,
       telefone,
@@ -301,7 +312,8 @@ const OrcamentoQuiz = () => {
       toast.error("Não foi possível enviar agora. Tente novamente.");
       return;
     }
-    trackEstimator({ category: result.svc.label, label: result.dur.label, value: Math.round(result.min) });
+    if (!installationActive) trackEstimator({ category: result.svc.label, label: result.dur.label, value: Math.round(result.min) });
+    else if (installQuote?.status === "estimate") trackEstimator({ category: result.svc.label, label: installQuote.mode, value: Math.round(installQuote.cents / 100) });
     trackLeadSubmit({ surface: "orcamento_quiz", service: result.svc.label, city });
     trackQuizSubmit({
       surface: "orcamento_page",
@@ -319,7 +331,9 @@ const OrcamentoQuiz = () => {
     });
     if (cta === "whatsapp") {
       trackWhatsApp({ surface: "orcamento_quiz", service: result.svc.label, city });
-      window.open(`https://wa.me/${PHONE}?text=${buildMessage()}`, "_blank", "noopener");
+      const waUrl = `https://wa.me/${PHONE}?text=${encodeURIComponent(buildMessage())}`;
+      if (installationActive) window.location.assign(waUrl);
+      else window.open(waUrl, "_blank", "noopener");
       toast.success("Estimativa enviada! Continuamos no WhatsApp.");
     } else {
       toast.success("Estimativa salva! Vamos agendar seu diagnóstico.");
@@ -379,11 +393,11 @@ const OrcamentoQuiz = () => {
                     <button
                       key={s.slug}
                       type="button"
-                      onClick={() => { setServiceSlug(s.slug); next(); }}
+                      onClick={() => { if (s.slug !== serviceSlug) { setInstallationDraft(newInstallationDraft()); setInstallationNotes(""); setUrgency(""); } setServiceSlug(s.slug); setStep(1); }}
                       className={`text-left rounded-lg border p-3 transition hover:border-primary hover:bg-primary/5 ${serviceSlug === s.slug ? "border-primary bg-primary/5" : "border-border"}`}
                     >
                       <div className="font-semibold text-sm">{s.label}</div>
-                      <div className="text-[11px] text-muted-foreground">a partir de {fmt(s.per30min[0])}</div>
+                      <div className="text-[11px] text-muted-foreground">{s.slug === "marido" ? INSTALLATION_PRICE_COPY : `a partir de ${fmt(s.per30min[0])}`}</div>
                     </button>
                   ))}
                 </div>
@@ -460,17 +474,18 @@ const OrcamentoQuiz = () => {
                   <p className="text-[11px] text-muted-foreground -mt-3">{geoNotice}</p>
                 )}
                 <div className="space-y-1">
-                  <Label>Cidade</Label>
+                  <Label htmlFor="orc-city">Cidade</Label>
                   <Select value={city} onValueChange={(v) => { setCity(v); setCityTouched(true); setAddressConfirmed(false); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="orc-city"><SelectValue placeholder="Selecione a cidade" /></SelectTrigger>
                     <SelectContent className="bg-background z-50">
                       {CITIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label>Bairro (opcional)</Label>
+                  <Label htmlFor="orc-bairro">{installationActive ? "Bairro *" : "Bairro (opcional)"}</Label>
                   <Input
+                    id="orc-bairro"
                     ref={bairroInputRef}
                     list="orc-bairros-history"
                     value={bairro}
@@ -524,8 +539,9 @@ const OrcamentoQuiz = () => {
                   )}
                 </div>
                 <div className="space-y-1">
-                  <Label>Endereço (opcional)</Label>
+                  <Label htmlFor="orc-endereco">{installationActive ? "Endereço *" : "Endereço (opcional)"}</Label>
                   <Input
+                    id="orc-endereco"
                     list="orc-enderecos-history"
                     value={endereco}
                     onChange={(e) => { setEndereco(e.target.value); setAddressConfirmed(false); }}
@@ -575,6 +591,11 @@ const OrcamentoQuiz = () => {
             {step === 2 && (
               <section className="space-y-3">
                 <h2 className="font-display text-xl font-bold">Qual o tamanho do serviço?</h2>
+                {installationActive ? <>
+                  <InstallationQuoteFields value={installationDraft} onChange={setInstallationDraft} />
+                  <Label htmlFor="installation-notes">{installationDraft.mode === "holes" && installDescription ? "Detalhes adicionais (opcional)" : "O que precisa realizar?"}</Label>
+                  <textarea id="installation-notes" value={installationNotes} onChange={(e) => setInstallationNotes(e.target.value)} rows={3} maxLength={1000} className="w-full rounded-md border border-input bg-background p-2 text-sm" />
+                </> : <>
                 <p className="text-xs text-muted-foreground">Estimativa baseada na duração média de atendimento.</p>
                 <RadioGroup value={duration} onValueChange={setDuration} className="space-y-2">
                   {result.svc.durations.map((d) => (
@@ -588,6 +609,7 @@ const OrcamentoQuiz = () => {
                     </Label>
                   ))}
                 </RadioGroup>
+                </>}
               </section>
             )}
 
@@ -600,7 +622,7 @@ const OrcamentoQuiz = () => {
                       <RadioGroupItem id={`urg-${u.value}`} value={u.value} />
                       <div>
                         <div className="text-sm font-medium">{u.label}</div>
-                        {u.multiplier > 1 && (
+                        {!installationActive && u.multiplier > 1 && (
                           <div className="text-[11px] text-amber-700 dark:text-amber-300">+{Math.round((u.multiplier - 1) * 100)}% por urgência</div>
                         )}
                       </div>
@@ -612,7 +634,18 @@ const OrcamentoQuiz = () => {
 
             {step === 4 && (
               <section className="space-y-4">
-                <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 text-center">
+                {installationActive ? <>
+                  <InstallationQuoteReview value={installationDraft} />
+                  <p className="text-sm break-words"><strong>Pedido:</strong> {installDescription}</p>
+                  {!installSummary && <p className="text-sm">Valor sob orçamento, a confirmar antes da contratação.</p>}
+                   <p className="text-sm break-words"><strong>Local:</strong> {bairro}, {city} · {endereco}</p>
+                   <p className="text-sm"><strong>Urgência:</strong> {result.urg.label}</p>
+                   <div className="flex flex-wrap gap-2">
+                     <Button variant="outline" onClick={() => setStep(1)}>Editar local</Button>
+                    <Button variant="outline" onClick={() => setStep(2)}>Editar pedido e estimativa</Button>
+                     <Button variant="outline" onClick={() => setStep(3)}>Editar urgência</Button>
+                   </div>
+                </> : <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 text-center">
                   <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
                   <div className="font-display text-3xl font-bold text-primary tabular-nums mt-1">
                     {fmt(result.min)} <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max)}
@@ -620,21 +653,21 @@ const OrcamentoQuiz = () => {
                   <div className="text-[11px] text-muted-foreground mt-1.5">
                     {result.svc.label} · {city}{bairro ? " — " + bairro : ""} · {result.dur.label} · {result.urg.label}
                   </div>
-                </div>
+                </div>}
 
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex gap-2">
                   <ShieldCheck className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                  <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
+                   {installationActive ? <span><strong>Estimativa de mão de obra:</strong> valor e escopo sujeitos a confirmação. Se for necessária visita de diagnóstico, a política vigente será informada antes da contratação.</span> : <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>}
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label>Nome *</Label>
-                    <Input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={120} required />
+                   <Label htmlFor="orc-nome">Nome *</Label>
+                   <Input id="orc-nome" value={nome} onChange={(e) => setNome(e.target.value)} maxLength={120} required />
                   </div>
                   <div className="space-y-1">
-                    <Label>WhatsApp *</Label>
-                    <Input value={telefone} onChange={(e) => setTelefone(e.target.value)} placeholder="(41) 99999-9999" inputMode="tel" maxLength={20} required />
+                   <Label htmlFor="orc-telefone">WhatsApp *</Label>
+                   <Input id="orc-telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} placeholder="(41) 99999-9999" inputMode="tel" maxLength={20} required />
                   </div>
                 </div>
 
@@ -643,14 +676,19 @@ const OrcamentoQuiz = () => {
                     {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <MessageCircle className="h-4 w-4 mr-2" />}
                     Falar no WhatsApp
                   </Button>
-                  <Button variant="outline" size="lg" disabled={loading} onClick={() => sendQuiz("agendar")} className="flex-1">
+                  {!installationActive && <Button variant="outline" size="lg" disabled={loading} onClick={() => sendQuiz("agendar")} className="flex-1">
                     <CalendarCheck className="h-4 w-4 mr-2" /> Agendar diagnóstico
-                  </Button>
+                  </Button>}
                 </div>
 
-                <p className="text-[11px] text-muted-foreground text-center">
+                {installationActive ? (
+                  <Label className="flex items-start gap-2 rounded-md border p-3 text-xs leading-relaxed">
+                    <Checkbox checked={installationAccepted} onCheckedChange={(v) => setInstallationAccepted(v === true)} />
+                    <span>Revisei os dados e li a <Link to="/termos-orcamento" className="underline" target="_blank" rel="noopener">política de orçamento</Link>. A estimativa não confirma contratação nem agendamento.</span>
+                  </Label>
+                ) : <p className="text-[11px] text-muted-foreground text-center">
                   Ao continuar você concorda com a <Link to="/termos-orcamento" className="underline">política de diagnóstico</Link>.
-                </p>
+                </p>}
               </section>
             )}
 

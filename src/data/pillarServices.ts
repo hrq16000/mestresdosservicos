@@ -1,3 +1,4 @@
+import { INSTALLATION_PRICE_COPY, INSTALLATION_PRICING, formatInstallationCents } from "@/lib/installationQuote";
 // Rich SEO content for pillar service pages.
 // Each entry feeds ServicePageTemplate's longIntro / howToSteps / included /
 // notIncluded / priceTable / faqs / aggregateRating slots.
@@ -58,24 +59,27 @@ export const pillarContent: Record<string, PillarContent> = {
   "marido-de-aluguel": {
     longIntro: [
       "O marido de aluguel é o profissional que resolve, em uma única visita, todas aquelas pendências que você adia há semanas: o quadro torto, a porta que arranha, a prateleira que precisa subir, o suporte de TV, o varal que caiu. Em Curitiba e Região Metropolitana, a Mestre dos Serviços atende esse tipo de demanda desde 1999, com profissionais próprios — não terceirizados de marketplace — uniformizados, com ferramenta industrial e peças de reposição básicas já no carro.",
-      "Diferente de aplicativos como GetNinjas, Triider e Habitissimo, onde você recebe propostas de prestadores avulsos sem garantia centralizada, aqui o atendimento é feito por uma equipe fixa, com nota fiscal, garantia de 90 dias e suporte direto pelo WhatsApp. O preço começa em R$ 99,99 para serviços de até 30 minutos, o que cobre boa parte das tarefas pequenas (fixar TV, montar uma cômoda simples, trocar fechadura comum).",
+      `Diferente de aplicativos como GetNinjas, Triider e Habitissimo, onde você recebe propostas de prestadores avulsos sem garantia centralizada, aqui o atendimento é feito por uma equipe fixa, com nota fiscal, garantia de 90 dias e suporte direto pelo WhatsApp. Para fixações, a referência é ${INSTALLATION_PRICE_COPY}; materiais, acesso e condições são confirmados antes da contratação.`,
       "Atendemos imóveis residenciais, salas comerciais, coberturas e condomínios em todos os bairros de Curitiba — Batel, Água Verde, Centro Cívico, Cabral, Bigorrilho, Champagnat, Ecoville, Santa Felicidade, Boqueirão, Sítio Cercado — além de São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara. Para mudanças, entregas Mercado Livre/Magalu/Amazon e cozinhas planejadas Todeschini, Dell Anno, Florense ou Italínea, temos pacotes fechados por móvel ou por dia.",
     ],
     howToSteps: STANDARD_HOWTO,
     included: [
       "Mão de obra qualificada (técnico fixo da casa, não terceirizado)",
       "Ferramenta profissional (parafusadeira, furadeira de impacto, prumo a laser)",
-      "Buchas, parafusos e pequenos itens de fixação para o serviço",
+      "Medição, alinhamento e fixação de acordo com o escopo confirmado",
       "Limpeza básica do local após o trabalho",
       "Garantia de 90 dias por escrito (CDC Art. 26)",
     ],
     notIncluded: [
       "Móveis a serem montados (você compra; nós montamos)",
       "Peças específicas (dobradiças, fechaduras especiais, suportes de TV)",
+      "Materiais e fixadores, conforme orçamento e disponibilidade",
       ...COMMON_NOT_INCLUDED.slice(1),
     ],
     priceTable: [
-      { item: "Visita técnica + 30 min de serviço", price: "R$ 99,99", note: "Valor mínimo, qualquer demanda pequena" },
+      { item: "Visita técnica / diagnóstico (até 30 min)", price: "R$ 99,99", note: "Quando aplicável, conforme política de diagnóstico" },
+      { item: "Fixação de quadro ou varão em alvenaria (por furo)", price: formatInstallationCents(INSTALLATION_PRICING.masonryHoleCents).replace(/\u00a0/g, " ") + "/furo", note: "Mão de obra; outras superfícies sob avaliação" },
+      { item: "Mão de obra por tempo (20 min)", price: formatInstallationCents(INSTALLATION_PRICING.timeBlockCents).replace(/\u00a0/g, " "), note: "Modalidade alternativa ao preço por furo" },
       { item: "Fixação de suporte de TV até 65\"", price: "R$ 149", note: "Inclui nivelamento e teste; suporte por sua conta" },
       { item: "Montagem de guarda-roupa 4 portas", price: "R$ 280", note: "Por móvel; manual em mãos" },
       { item: "Montagem de cama box / queen", price: "R$ 120", note: "Inclui ajuste de pés e nivelamento" },

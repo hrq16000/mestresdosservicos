@@ -10,7 +10,6 @@ import { BRAND_CITY_CATALOG } from "../src/data/brandCityCatalog";
 import { SILO_CITIES, SILOS } from "../src/data/silosLocais";
 
 const BASE = "https://www.mestredosservicos.com.br";
-const today = new Date().toISOString().slice(0, 10);
 
 const urls: { loc: string; priority: string }[] = [];
 BRAND_CITY_CATALOG.forEach((e) => urls.push({ loc: `${BASE}/marca/${e.slug}`, priority: "0.7" }));
@@ -25,7 +24,7 @@ const xml =
   urls
     .map(
       (u) =>
-        `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+        `  <url>\n    <loc>${u.loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
     )
     .join("\n") +
   `\n</urlset>\n`;

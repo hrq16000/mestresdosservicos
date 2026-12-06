@@ -8,6 +8,7 @@ import {
   SERVICE_PRICE_CATALOG,
   PRICE_CATEGORY_LABEL,
   PRICE_CATEGORIES,
+  isInstallationRate,
   type CatalogPriceItem,
   type PriceCategory,
 } from "@/config/servicePriceCatalog";
@@ -83,6 +84,7 @@ export default function PrecosPanel() {
   );
 
   const getValue = (item: CatalogPriceItem, field: "price" | "duration" | "note") => {
+    if (isInstallationRate(item.key)) return item[field] ?? "";
     const d = dirty[item.key]?.[field];
     if (d !== undefined) return d ?? "";
     return overrides[item.key]?.[field] ?? item[field] ?? "";
@@ -93,6 +95,7 @@ export default function PrecosPanel() {
   };
 
   const save = async (item: CatalogPriceItem) => {
+    if (isInstallationRate(item.key)) return;
     const patch = dirty[item.key];
     if (!patch) return;
     setSaving(item.key);
@@ -120,6 +123,7 @@ export default function PrecosPanel() {
   };
 
   const reset = async (item: CatalogPriceItem) => {
+    if (isInstallationRate(item.key)) return;
     setSaving(item.key);
     const { error } = await supabase.from("service_price_overrides").delete().eq("key", item.key);
     setSaving(null);
@@ -188,27 +192,29 @@ export default function PrecosPanel() {
           </TableHeader>
           <TableBody>
             {items.map((it) => {
-              const hasOverride = !!overrides[it.key];
+              const fixed = isInstallationRate(it.key);
+              const hasOverride = !fixed && !!overrides[it.key];
               const isDirty = !!dirty[it.key];
               return (
                 <TableRow key={it.key}>
                   <TableCell className="font-medium">
                     {it.item}
+                    {fixed && <span className="ml-2 block text-xs text-muted-foreground">Tarifa do motor de orçamento (GitHub)</span>}
                     {hasOverride && (
                       <span className="ml-2 text-xs text-secondary">• editado</span>
                     )}
                   </TableCell>
                   <TableCell>
-                    <Input value={getValue(it, "price")} onChange={(e) => setField(it.key, "price", e.target.value)} />
+                    <Input disabled={fixed} value={getValue(it, "price")} onChange={(e) => setField(it.key, "price", e.target.value)} />
                   </TableCell>
                   <TableCell>
-                    <Input value={getValue(it, "duration")} onChange={(e) => setField(it.key, "duration", e.target.value)} />
+                    <Input disabled={fixed} value={getValue(it, "duration")} onChange={(e) => setField(it.key, "duration", e.target.value)} />
                   </TableCell>
                   <TableCell>
-                    <Input value={getValue(it, "note")} onChange={(e) => setField(it.key, "note", e.target.value)} />
+                    <Input disabled={fixed} value={getValue(it, "note")} onChange={(e) => setField(it.key, "note", e.target.value)} />
                   </TableCell>
                   <TableCell className="text-right space-x-1">
-                    <Button size="sm" onClick={() => save(it)} disabled={!isDirty || saving === it.key}>
+                    <Button size="sm" onClick={() => save(it)} disabled={fixed || !isDirty || saving === it.key}>
                       {saving === it.key ? <Loader2 className="h-3 w-3 animate-spin" /> : <Save className="h-3 w-3" />}
                     </Button>
                     {hasOverride && (

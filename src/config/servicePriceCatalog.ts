@@ -1,8 +1,9 @@
+import { INSTALLATION_PRICING, formatInstallationCents } from "../lib/installationQuote.ts";
 // Catálogo canônico de preços e durações por serviço.
 // Fonte única de verdade — as enrichments (`servicoEnrichment.ts`) e o
 // painel admin `/admin/precos` consomem esses valores. Overrides gravados
 // em `service_price_overrides` (Supabase) sobrescrevem em runtime via
-// `usePriceOverrides`.
+// `usePriceOverrides`, exceto tarifas de fixação geridas pelo motor único.
 
 export interface CatalogPriceItem {
   /** Chave estável (category.slug). Ex.: "montagem-moveis.guarda-roupa-2-portas". */
@@ -160,9 +161,9 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("informatica", "recuperacao-dados"), category: "informatica", item: "Recuperação de dados (lógica)", price: "R$ 499,99", duration: "2 a 7 dias úteis", note: "Sem êxito, sem custo de recuperação" },
 
   // ---------------- MARIDO DE ALUGUEL ----------------
-  { key: k("marido-de-aluguel", "servico-rapido"), category: "marido-de-aluguel", item: "Serviço rápido (até 30 min)", price: "R$ 99,99", duration: "até 30 min", note: "Valor mínimo de acionamento" },
-  { key: k("marido-de-aluguel", "hora-tecnica"), category: "marido-de-aluguel", item: "Hora técnica adicional", price: "R$ 129,99", duration: "1h" },
-  { key: k("marido-de-aluguel", "prateleira"), category: "marido-de-aluguel", item: "Fixação de prateleira / quadro / varão", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("marido-de-aluguel", "servico-rapido"), category: "marido-de-aluguel", item: "Mão de obra por tempo (bloco de 20 min)", price: formatInstallationCents(INSTALLATION_PRICING.timeBlockCents).replace(/\u00a0/g, " "), duration: "20 min", note: "Modalidade alternativa ao preço por furo; orçamento confirmado antes da execução" },
+  { key: k("marido-de-aluguel", "hora-tecnica"), category: "marido-de-aluguel", item: "Mão de obra por tempo (1h, 3 blocos)", price: formatInstallationCents(INSTALLATION_PRICING.timeBlockCents * 3).replace(/\u00a0/g, " "), duration: "1h" },
+  { key: k("marido-de-aluguel", "prateleira"), category: "marido-de-aluguel", item: "Fixação de prateleira / quadro / varão em alvenaria (por furo)", price: formatInstallationCents(INSTALLATION_PRICING.masonryHoleCents).replace(/\u00a0/g, " ") + "/furo", duration: "sob escopo", note: "Outras superfícies, materiais e acesso sob avaliação; não somar preço por tempo" },
   { key: k("marido-de-aluguel", "porta-ajuste"), category: "marido-de-aluguel", item: "Ajuste de porta, dobradiça ou fechadura", price: "R$ 129,99", duration: "até 60 min" },
   { key: k("marido-de-aluguel", "silicone"), category: "marido-de-aluguel", item: "Aplicação de silicone / rejunte pontual", price: "R$ 149,99", duration: "1h a 2h" },
   { key: k("marido-de-aluguel", "pia-bancada"), category: "marido-de-aluguel", item: "Instalação de pia, cuba ou bancada", price: "R$ 249,99", duration: "1h30 a 3h" },
@@ -177,10 +178,14 @@ export function itemsByCategory(category: PriceCategory): CatalogPriceItem[] {
 }
 
 /** Aplica overrides (key → parcial) sobre a lista canônica. */
+export const isInstallationRate = (key: string): boolean => [
+  "marido-de-aluguel.servico-rapido", "marido-de-aluguel.hora-tecnica", "marido-de-aluguel.prateleira",
+].includes(key);
+
 export function applyPriceOverrides(
   items: CatalogPriceItem[],
   overrides: Record<string, Partial<CatalogPriceItem>> | null | undefined,
 ): CatalogPriceItem[] {
   if (!overrides) return items;
-  return items.map((it) => (overrides[it.key] ? { ...it, ...overrides[it.key] } : it));
+  return items.map((it) => (!isInstallationRate(it.key) && overrides[it.key] ? { ...it, ...overrides[it.key] } : it));
 }

@@ -1,3 +1,4 @@
+import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import { Check, Clock } from "lucide-react";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 
@@ -27,8 +28,9 @@ const MidPriceCTA = ({
   heading = "Serviços a partir de",
   eyebrow = "Atendimento Rápido",
 }: MidPriceCTAProps) => {
+  const installationActive = /marido[- ]de[- ]aluguel/i.test(service ?? "");
   const benefits = [
-    "Diagnóstico inicial incluso",
+    installationActive ? "Orçamento antes de contratar" : "Diagnóstico inicial incluso",
     "Profissional qualificado",
     "Ferramentas inclusas",
     "Garantia no serviço",
@@ -39,7 +41,7 @@ const MidPriceCTA = ({
   return (
     <section
       data-cta="mid-price"
-      aria-label="Agendar serviço a partir de R$ 99,99 pelo WhatsApp"
+      aria-label={installationActive ? "Calcular orçamento de fixações" : "Agendar serviço a partir de R$ 99,99 pelo WhatsApp"}
       className="py-10 md:py-16 bg-primary relative overflow-hidden"
     >
       <div className="absolute inset-0 opacity-10 pointer-events-none">
@@ -58,14 +60,14 @@ const MidPriceCTA = ({
             {heading}
           </h2>
 
-          <div className="mb-6">
+          {installationActive ? <div className="mb-6 text-2xl md:text-4xl font-semibold text-primary-foreground">{INSTALLATION_PRICE_COPY}</div> : <div className="mb-6">
             <span className="font-display text-6xl md:text-8xl font-bold text-secondary">
               R$ 99,99
             </span>
             <p className="text-primary-foreground/80 text-lg mt-2">
               até 30 minutos de serviço
             </p>
-          </div>
+          </div>}
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8 max-w-2xl mx-auto">
             {benefits.map((b) => (

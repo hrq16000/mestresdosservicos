@@ -107,11 +107,14 @@ for (const url of PAGES_WITH_NAV) {
 for (const url of PAGES_WITH_INLINE) {
   test(`a11y: FacilitiesInlineLinks em ${url}`, async ({ page }, testInfo) => {
     await page.goto(url);
-    const inline = page.getByRole("navigation", { name: /Atendimentos relacionados/i }).first();
+    const inline = page.getByRole("navigation", { name: /Atendimentos relacionados/i });
+    await expect(inline).toHaveCount(1);
     await expect(inline).toBeVisible();
+    await expect(inline).toHaveAttribute("data-facilities-inline-links", "true");
+    await expect(inline.getByRole("link").first()).toBeVisible();
 
     await injectAxe(page);
-    const result = await runAxe(page, "nav[aria-label='Atendimentos relacionados']");
+    const result = await runAxe(page, "nav[data-facilities-inline-links='true']");
     await appendReport({
       page: url,
       project: testInfo.project.name,
@@ -120,5 +123,25 @@ for (const url of PAGES_WITH_INLINE) {
     });
     const critical = result.violations.filter((v) => FAIL_ON_IMPACTS.has(v.impact ?? ""));
     expect(critical, JSON.stringify(critical, null, 2)).toEqual([]);
+  });
+}
+
+// Valida o componente compartilhado em vez de repetir a auditoria inteira por página.
+for (const width of [390, 768, 1440]) {
+  test(`links de atendimento: alvos de toque e largura em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/eletrica");
+    const nav = page.getByRole("navigation", { name: /Atendimentos relacionados/i });
+    await expect(nav).toHaveCount(1);
+    await nav.scrollIntoViewIfNeeded();
+    await expect(nav).toBeVisible();
+    const links = nav.getByRole("link");
+    expect(await links.count()).toBeGreaterThan(4);
+    const geometry = await nav.evaluate((element) => ({
+      fits: element.scrollWidth <= element.clientWidth + 1,
+      minHeight: Math.min(...Array.from(element.querySelectorAll("a"), (link) => link.getBoundingClientRect().height)),
+    }));
+    expect(geometry.fits).toBe(true);
+    expect(geometry.minHeight).toBeGreaterThanOrEqual(44);
   });
 }

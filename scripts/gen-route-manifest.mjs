@@ -30,6 +30,8 @@ const toRoutePath = (file) => {
     .split("/")
     .map((seg) => (seg === "$" ? "*" : seg.startsWith("$") ? `:${seg.slice(1)}` : seg))
     .join("/");
+  // TanStack interpolated params (e.g. alarmes-{$citySlug}) are dynamic too.
+  rel = rel.replace(/\{\$([A-Za-z0-9_]+)\}/g, ":$1");
   // dot-notation vira /
   rel = rel.replace(/\./g, "/");
   return `/${rel}`;
