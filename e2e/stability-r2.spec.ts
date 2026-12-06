@@ -54,3 +54,53 @@ test("busca abre sob demanda; interações comuns não solicitam GPS nem Google 
   await expect(consent).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem("mds_consent"))).toBe("analytics");
 });
+
+
+test("aviso no SSR, sem flash para consentimento salvo e sem regressão do scrubber", async ({ page, request }) => {
+  const html = await (await request.get("/")).text();
+  expect(html).toContain('data-mds-cookie-banner=""');
+  await page.route("**/*", route => {
+    const url = new URL(route.request().url());
+    return (url.hostname === "localhost" || url.hostname === "127.0.0.1") && route.request().method() === "GET"
+      ? route.continue() : route.abort();
+  });
+  await page.goto("/");
+  const cookies = page.getByRole("dialog", {name:"Aviso de cookies"});
+  await cookies.getByRole("button", {name:"Recusar cookies de medição"}).click();
+  await expect(cookies).toBeHidden();
+  // Instrumenta as varreduras completas após a montagem inicial, sem remover o guard.
+  await page.evaluate(() => {
+    const original = document.createTreeWalker.bind(document);
+    (window as any).__qaBodyWalks = 0;
+    document.createTreeWalker = (root, whatToShow, filter) => {
+      if (root === document.body) (window as any).__qaBodyWalks++;
+      return original(root, whatToShow, filter);
+    };
+    const root = document.createElement("div");
+    root.id = "qa-scrub";
+    const a = document.createElement("a");
+    const number = ["55", "41", "99745", "2053"].join("");
+    a.href = "tel:+" + number;
+    a.textContent = number;
+    root.appendChild(a);
+    const schema = document.createElement("script");
+    schema.type = "application/ld+json";
+    schema.textContent = JSON.stringify({ telephone: number });
+    root.appendChild(schema);
+    document.body.appendChild(root);
+  });
+  const sample = page.locator("#qa-scrub a");
+  await expect(sample).toHaveText("");
+  await expect(sample).toHaveAttribute("aria-label", "Solicitar atendimento via quiz");
+  // characterData é coberto mesmo quando não há nós inseridos.
+  await page.evaluate(() => {
+    const a = document.querySelector("#qa-scrub a")!;
+    a.firstChild!.nodeValue = ["55","41","99745","2053"].join("");
+  });
+  await expect(sample).toHaveText("");
+  expect(await page.locator("#qa-scrub script").textContent()).toContain(["55","41","99745","2053"].join(""));
+  expect(await page.evaluate(() => (window as any).__qaBodyWalks)).toBe(0);
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-mds-cookie-visible", "");
+  await expect(cookies).toBeHidden();
+});

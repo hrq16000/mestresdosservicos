@@ -799,3 +799,9 @@
     .interactive:active { transform: none; }
   }
 }
+
+/* Banner de consentimento no HTML inicial, sem flash para decisão persistida
+ * ou visitante sem JavaScript. Não retarda a primeira pintura esperando React. */
+html:not([data-mds-cookie-visible]) [data-mds-cookie-banner] {
+  display: none !important;
+}

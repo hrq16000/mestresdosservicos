@@ -23,20 +23,30 @@ test.describe("Mensagem de WhatsApp pré-preenchida (com fallback de geo/IP)", (
   for (const rota of ROTAS) {
     test(`abre a triagem com serviço e localidade em ${rota}`, async ({ page }) => {
       await page.addInitScript(() => window.localStorage.clear());
+      await page.route("**/*", route => {
+        const url = new URL(route.request().url());
+        return (url.hostname === "localhost" || url.hostname === "127.0.0.1") && route.request().method() === "GET"
+          ? route.continue() : route.abort();
+      });
       await blockGeo(page);
 
       const erros: string[] = [];
       page.on("pageerror", (e) => erros.push(e.message));
 
       await page.goto(rota, { waitUntil: "domcontentloaded" });
+      const cookies = page.getByRole("dialog", { name: "Aviso de cookies" });
+      await cookies.getByRole("button", { name: "Recusar cookies de medição" }).click();
+      await expect(cookies).toBeHidden();
 
-      const cta = page
-        .getByRole("button", { name: /whatsapp/i })
-        .first();
+      // A página de urgência também tem um formulário específico cujo botão
+      // permanece desabilitado até o preenchimento. O CTA flutuante abre a triagem.
+      const cta = rota === "/ajuda-urgente"
+        ? page.getByRole("button", { name: "Falar agora no WhatsApp — orçamento rápido" })
+        : page.getByTestId("whatsapp-cta-button").first();
       await expect(cta).toBeVisible({ timeout: 15_000 });
       await cta.click();
 
-      const dialog = page.getByRole("dialog").first();
+      const dialog = page.getByRole("dialog", { name: /como funciona o atendimento|atendimento via whatsapp/i });
       await expect(dialog).toBeVisible({ timeout: 15_000 });
 
       // Fallback de geo/IP não pode quebrar a triagem.

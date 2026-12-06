@@ -207,7 +207,7 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/stability
-        run: bunx playwright test e2e/stability-r2.spec.ts --project="Desktop Chrome" --output=test-results/stability
+        run: bunx playwright test e2e/stability-r2.spec.ts e2e/city-chips.spec.ts e2e/ga4-mobile-tracking.spec.ts --project="Desktop Chrome" --output=test-results/stability
       - if: always()
         uses: actions/upload-artifact@v4
         with:

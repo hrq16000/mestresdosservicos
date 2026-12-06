@@ -18,6 +18,8 @@ const GlobalCtaTracking = () => {
     captureUtms();
     const onClick = (ev: MouseEvent) => {
       try {
+        // O interceptor já registrou o clique contextual e abriu o funil.
+        if (ev.defaultPrevented) return;
         const target = ev.target as HTMLElement | null;
         const anchor = target?.closest?.("a[href]") as HTMLAnchorElement | null;
         if (!anchor) return;

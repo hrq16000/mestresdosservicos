@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "@/lib/router-compat";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
-import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
+import { trackWhatsApp, trackPhone, trackQuizOpen } from "@/lib/track";
 import { detectByIP, getUserLocation } from "@/lib/userLocation";
 import { logLocationConsent } from "@/lib/locationConsent";
 import {
@@ -43,64 +43,52 @@ const SCHEDULING_HASHES = new Set(["#agendamento", "#triagem", "#orcamento", "#w
 
 // Variações do número que devem ser ocultadas globalmente do DOM visível.
 const PHONE_PATTERNS: RegExp[] = [
+  // País primeiro: remover a forma nacional antes deixava um "55" órfão.
+  /\+?55\s*\(?41\)?\s*9?\s*9745[-\s.]?2053/g,
   /\(?41\)?\s*9?\s*9745[-\s.]?2053/g,
-  /\+?55\s*41\s*9?\s*9745[-\s.]?2053/g,
-  /5541997452053/g,
 ];
 
 // Rótulos órfãos que ficam pendurados após remover o número.
 const ORPHAN_LABEL = /(?:^|\s)(telefone|tel\.?|fone|ligar|ligue|whatsapp|wpp|zap|whats)\s*[:\-–]?\s*$/gi;
 
+const CONTACT_LINK = 'a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]';
+
+const ensureContactLabel = (anchor: Element | null) => {
+  if (anchor && !(anchor.textContent || "").trim() && !anchor.getAttribute("aria-label")) {
+    anchor.setAttribute("aria-label", "Solicitar atendimento via quiz");
+  }
+};
+
+const scrubText = (t: Text) => {
+  const parent = t.parentElement;
+  if (!parent || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(parent.tagName)) return;
+  const text = t.nodeValue || "";
+  if (!text.trim() || !PHONE_PATTERNS.some((rx) => { rx.lastIndex = 0; return rx.test(text); })) return;
+  let value = text;
+  PHONE_PATTERNS.forEach((rx) => { value = value.replace(rx, ""); });
+  value = value
+    .replace(/\s{2,}/g, " ")
+    .replace(ORPHAN_LABEL, "")
+    .replace(/[•·|–\-,/]\s*$/g, "")
+    .replace(/^\s*[•·|–\-,/]\s*/g, "")
+    .trim();
+  if (value !== text) t.nodeValue = value;
+  ensureContactLabel(parent.closest(CONTACT_LINK));
+};
+
 const scrubVisiblePhones = (root: Node) => {
   try {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => {
-        const parent = (n as Text).parentElement;
-        if (!parent) return NodeFilter.FILTER_REJECT;
-        const tag = parent.tagName;
-        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
-        const text = (n as Text).nodeValue || "";
-        if (!text.trim()) return NodeFilter.FILTER_REJECT;
-        return PHONE_PATTERNS.some((rx) => { rx.lastIndex = 0; return rx.test(text); })
-          ? NodeFilter.FILTER_ACCEPT
-          : NodeFilter.FILTER_REJECT;
-      },
-    });
-    const matches: Text[] = [];
-    let node: Node | null = walker.nextNode();
-    while (node) {
-      matches.push(node as Text);
-      node = walker.nextNode();
+    if (root.nodeType === Node.TEXT_NODE) {
+      scrubText(root as Text);
+      return;
     }
-    matches.forEach((t) => {
-      let v = t.nodeValue || "";
-      PHONE_PATTERNS.forEach((rx) => { v = v.replace(rx, ""); });
-      // Limpa separadores residuais (ex.: "Telefone: " sozinho).
-      v = v
-        .replace(/\s{2,}/g, " ")
-        .replace(ORPHAN_LABEL, "")
-        .replace(/[•·|–\-,/]\s*$/g, "")
-        .replace(/^\s*[•·|–\-,/]\s*/g, "")
-        .trim();
-      t.nodeValue = v;
-    });
-
-    // Esconde links/botões que ficaram completamente vazios após o scrub
-    // (ex.: <a href="tel:..."><Phone/>WhatsApp</a> com só o ícone restante).
-    try {
-      const candidates = (root as Element).querySelectorAll?.(
-        'a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]'
-      );
-      candidates?.forEach((el) => {
-        const txt = (el.textContent || "").replace(/\s+/g, "").trim();
-        if (!txt) {
-          // Se o link ficou só com ícone e sem rótulo legível, dá um aria-label coerente.
-          if (!el.getAttribute("aria-label")) {
-            el.setAttribute("aria-label", "Solicitar atendimento via quiz");
-          }
-        }
-      });
-    } catch {}
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node: Node | null;
+    while ((node = walker.nextNode())) scrubText(node as Text);
+    if (root instanceof Element) {
+      ensureContactLabel(root.closest(CONTACT_LINK));
+      root.querySelectorAll(CONTACT_LINK).forEach(ensureContactLabel);
+    }
   } catch {}
 };
 
@@ -143,8 +131,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
    * (bloqueio do navegador, erro de chunk), reabre em nova aba mantendo rota
    * e contexto salvo em sessionStorage.
    */
-  const openScheduling = (surface: string, label?: string) => {
-    const ctx = buildSchedulingContext();
+  const openScheduling = (surface: string, label?: string, ctx = buildSchedulingContext()) => {
     saveSchedulingContext(ctx);
     setSchedCtx(ctx);
     trackQuizOpen({ surface, label, ...schedulingTrackParams(ctx) });
@@ -156,7 +143,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
       fallbackTimer.current = null;
       // Se o usuário fechou o popup, não reabrir nada.
       if (dismissedRef.current) return;
-      const mounted = document.querySelector('[role="dialog"]');
+      const mounted = document.querySelector('[role="dialog"]:not([data-mds-cookie-banner])');
       if (mounted || document.hidden) return;
       const url = schedulingFallbackUrl(ctx);
       const win = window.open(url, "_blank", "noopener,noreferrer");
@@ -202,7 +189,26 @@ const GlobalWhatsAppQuizInterceptor = () => {
   useEffect(() => {
     const run = () => scrubVisiblePhones(document.body);
     run();
-    const obs = new MutationObserver(() => run());
+    // Examina somente texto/subárvores recém-alterados. A varredura inicial
+    // continua integral; não há nova leitura do body a cada mutação de React.
+    const obs = new MutationObserver((records) => {
+      const changed = new Set<Node>();
+      for (const record of records) {
+        if (record.type === "characterData") changed.add(record.target);
+        else {
+          record.addedNodes.forEach((node) => changed.add(node));
+          const el = record.target instanceof Element ? record.target : record.target.parentElement;
+          ensureContactLabel(el?.closest(CONTACT_LINK) ?? null);
+        }
+      }
+      for (const node of changed) {
+        if (!node.isConnected) continue;
+        // Se um ancestral já está na fila, sua varredura cobre este nó.
+        let parent = node.parentNode;
+        while (parent && !changed.has(parent)) parent = parent.parentNode;
+        if (!parent) scrubVisiblePhones(node);
+      }
+    });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
     return () => obs.disconnect();
   }, [location.pathname]);
@@ -237,11 +243,15 @@ const GlobalWhatsAppQuizInterceptor = () => {
       e.preventDefault();
       e.stopPropagation();
 
-      trackWhatsApp({
-        surface: isTel ? "global_intercept_tel" : "global_intercept",
-        label: anchor.textContent?.trim().slice(0, 60),
+      // O chip selecionado é contexto explícito, não uma inferência de IP.
+      const ctx = buildSchedulingContext({
+        city: anchor.dataset.ctaCity,
+        neighborhood: anchor.dataset.ctaNeighborhood,
       });
-      openScheduling(isTel ? "global_intercept_tel" : "global_intercept");
+      const surface = anchor.dataset.ctaSurface || (isTel ? "global_intercept_tel" : "global_intercept");
+      const label = (anchor.getAttribute("aria-label") || anchor.textContent || "").trim().slice(0, 60);
+      (isTel ? trackPhone : trackWhatsApp)({ surface, label, ...schedulingTrackParams(ctx) });
+      openScheduling(surface, label, ctx);
     };
 
     document.addEventListener("click", onClick, true);

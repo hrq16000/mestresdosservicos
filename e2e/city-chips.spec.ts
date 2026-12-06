@@ -7,14 +7,18 @@ import { test, expect } from "@playwright/test";
  */
 test.describe("CityQuickChips — tracking de cliques", () => {
   test.beforeEach(async ({ page, context }) => {
-    // Bloqueia abertura de nova aba para WhatsApp e impede navegação real.
-    await context.route("https://wa.me/**", (route) => route.fulfill({ status: 200, body: "" }));
-    await page.addInitScript(() => {
-      (window as unknown as { dataLayer: unknown[] }).dataLayer = [];
+    // Sem WhatsApp, GA4 ou inserts reais. Aceite explícito também aguarda hidratação.
+    await context.route("**/*", route => {
+      const url = new URL(route.request().url());
+      return (url.hostname === "localhost" || url.hostname === "127.0.0.1") && route.request().method() === "GET"
+        ? route.continue() : route.abort();
     });
     await page.goto("/");
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 3));
-    await page.waitForSelector("#cidades", { state: "attached" });
+    const cookies = page.getByRole("dialog", { name: "Aviso de cookies" });
+    await cookies.getByRole("button", { name: "Aceitar apenas cookies de analytics" }).click();
+    await expect(cookies).toBeHidden();
+    // A lista fica recolhida por padrão; abrir pelo controle nativo é parte do fluxo real.
+    await page.locator("#cidades summary").click();
   });
 
   const targets = [
@@ -34,10 +38,14 @@ test.describe("CityQuickChips — tracking de cliques", () => {
       expect(decodeURIComponent(href!)).toContain("R$ 99,99");
 
       await link.click({ button: "left", modifiers: [] });
+      const quiz = page.getByRole("dialog", { name: /como funciona o atendimento|atendimento via whatsapp/i });
+      await expect(quiz.getByTestId("quiz-context-summary")).toContainText(t.city);
       const events = await page.evaluate(
         () => (window as unknown as { dataLayer: Array<Record<string, unknown>> }).dataLayer
       );
-      const wa = events.find((e) => e.event === "whatsapp_click");
+      const clicks = events.filter((e) => e.event === "whatsapp_click");
+      expect(clicks).toHaveLength(1);
+      const wa = clicks[0];
       expect(wa, "dataLayer deve conter whatsapp_click").toBeTruthy();
       expect(wa!.surface).toBe("home_city_chips");
       expect(wa!.city).toBe(t.city);
@@ -48,10 +56,15 @@ test.describe("CityQuickChips — tracking de cliques", () => {
     const link = page.locator("#bairros a", { hasText: "Centro (Pinhais)" }).first();
     await expect(link).toBeVisible();
     await link.click();
+    const quiz = page.getByRole("dialog", { name: /como funciona o atendimento|atendimento via whatsapp/i });
+    await expect(quiz.getByTestId("quiz-context-summary")).toContainText("Centro");
+    await expect(quiz.getByTestId("quiz-context-summary")).toContainText("Pinhais");
     const events = await page.evaluate(
       () => (window as unknown as { dataLayer: Array<Record<string, unknown>> }).dataLayer
     );
-    const wa = events.find((e) => e.event === "whatsapp_click");
+    const clicks = events.filter((e) => e.event === "whatsapp_click");
+    expect(clicks).toHaveLength(1);
+    const wa = clicks[0];
     expect(wa).toBeTruthy();
     expect(wa!.city).toBe("Pinhais");
     expect(wa!.neighborhood).toBe("Centro");

@@ -42,6 +42,8 @@ function gtag(){dataLayer.push(arguments);}
 (function () {
   var choice = '';
   try { choice = localStorage.getItem('mds_consent') || ''; } catch (e) {}
+  // O banner está no SSR; só o apresenta na primeira pintura quando necessário.
+  if (!choice) document.documentElement.setAttribute('data-mds-cookie-visible', '');
   var v = choice === 'granted' ? 'granted' : 'denied';
   var analytics = choice === 'granted' || choice === 'analytics' ? 'granted' : 'denied';
   gtag('consent', 'default', {
@@ -214,11 +216,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Performance: preconnect a domínios críticos para reduzir LCP/INP
       { rel: "preconnect", href: "https://wa.me", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://wa.me" },
-      { rel: "preconnect", href: "https://www.googletagmanager.com", crossOrigin: "anonymous" },
-      { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "preconnect", href: "https://vylpjfshosvsyntqwbmc.supabase.co", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://vylpjfshosvsyntqwbmc.supabase.co" },
-      { rel: "preconnect", href: "https://pagead2.googlesyndication.com", crossOrigin: "anonymous" },
       // Preloads de fontes críticas (latin)
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/montserrat-latin-400-normal.woff2", crossOrigin: "anonymous" },
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/montserrat-latin-600-normal.woff2", crossOrigin: "anonymous" },

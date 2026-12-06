@@ -35,15 +35,21 @@ const abrirTriagem = async (page: import("@playwright/test").Page, url: string) 
   const erros: string[] = [];
   page.on("pageerror", (e) => erros.push(e.message));
   await page.goto(url, { waitUntil: "domcontentloaded" });
-  const dialog = page.getByRole("dialog").first();
-  if (!(await dialog.isVisible().catch(() => false))) {
-    const cta = page.getByRole("button", { name: /whatsapp/i }).first();
-    await expect(cta).toBeVisible({ timeout: 15_000 });
-    await cta.click();
-  }
+  // Todas as URLs deste teste contêm um hash de abertura. O próprio deep-link
+  // deve abrir o quiz, sem confundir o diálogo de cookies com o funil, nem
+  // contornar o fluxo de urgência clicando num botão ainda desabilitado.
+  const dialog = page.getByRole("dialog", { name: /como funciona o atendimento|atendimento via whatsapp/i });
   await expect(dialog).toBeVisible({ timeout: 15_000 });
   return { dialog, erros };
 };
+
+test.beforeEach(async ({ page }) => {
+  await page.route("**/*", route => {
+    const url = new URL(route.request().url());
+    return (url.hostname === "localhost" || url.hostname === "127.0.0.1") && route.request().method() === "GET"
+      ? route.continue() : route.abort();
+  });
+});
 
 test("UTM na URL é preservada na triagem", async ({ page }) => {
   await mockGeo(page);

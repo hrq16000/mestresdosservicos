@@ -1,5 +1,4 @@
 import { MapPin } from "lucide-react";
-import { trackWhatsApp } from "@/lib/track";
 
 type Chip = { label: string; city: string; bairro?: string };
 
@@ -75,7 +74,9 @@ const Chip = ({ c, surface }: { c: Chip; surface: string }) => (
     href={buildHref(c)}
     target="_blank"
     rel="noopener noreferrer"
-    onClick={() => trackWhatsApp({ surface, label: c.label, city: c.city, neighborhood: c.bairro })}
+    data-cta-surface={surface}
+    data-cta-city={c.city}
+    data-cta-neighborhood={c.bairro}
     className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-card px-2.5 py-1.5 text-[11px] md:text-xs font-medium text-foreground hover:border-secondary/60 hover:bg-secondary/10 transition-colors whitespace-nowrap"
   >
     <MapPin className="h-3 w-3 text-primary" />
