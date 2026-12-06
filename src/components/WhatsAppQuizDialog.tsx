@@ -1,8 +1,10 @@
+import InstallationQuoteFields, { InstallationQuoteReview } from "./InstallationQuoteFields";
+import { newInstallationDraft, restoreInstallationDraft, validInstallationScope, installationRequestDescription, installationSummary } from "@/lib/installationQuoteDraft";
 import { invokeFunction } from "@/lib/invokeFunction";
-import { whatsappPriceLine, startingCopyFor } from "@/config/serviceStartingCopy";
+import { firstMissingQuizField, hasRequestDescription, joinRequestSections } from "@/lib/quizRequestQuality";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "@/lib/router-compat";
-import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2, ChevronDown } from "lucide-react";
+import { MessageCircle, ArrowRight, ArrowLeft, Camera, X, Loader2, MapPin, AlertTriangle, RotateCw, CheckCircle2 } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -21,8 +23,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { uploadQuizMedia } from "@/lib/quizUpload";
 import { toast } from "sonner";
 import { getUserLocation, setUserLocation, detectByIP } from "@/lib/userLocation";
-import { introForService, locationLine } from "@/lib/whatsappTemplates";
-import { trackWhatsApp, trackQuizSubmit, trackQuizFastPath, trackQuizStepSkipped, trackQuizInvalidParams, trackQuizStep } from "@/lib/track";
+import { trackWhatsApp, trackQuizSubmit, trackQuizInvalidParams, trackQuizStep } from "@/lib/track";
 import { detectRouteContext } from "@/lib/routeContext";
 import { logLocationConsent } from "@/lib/locationConsent";
 import QuizPhotoThumb from "./QuizPhotoThumb";
@@ -180,6 +181,7 @@ const getTermsCopy = (
   pkg?: InformaticaPackageId | "",
 ): { title: string; body: string } => {
   const s = (service || "").toLowerCase();
+  if (s === "marido de aluguel") return { title: "Condições a confirmar antes da execução", body: "A prévia de mão de obra não é orçamento fechado. A modalidade, o escopo e os materiais serão confirmados antes da contratação." };
   if (s.includes("reparo") || s.includes("macbook") || s.includes("iphone") || s.includes("placa de vídeo") || s.includes("placa de video") || s.includes("gpu")) {
     return {
       title: "Antes de prosseguir",
@@ -455,14 +457,7 @@ const WhatsAppQuizDialog = ({
   // Modo contextual: ativo sempre que tivermos um serviço detectado/forçado.
   // Apenas a Home (/) fica em modo universal com seleção livre.
   const isContextual = !!inferredService;
-  // Fast-path para deep links completos (/local/svc-bairro-cidade ou
-  // /conserto-equipamento-cidade): vamos direto para Descrição +
-  // Nome/Telefone/Aceite, com urgência e tipo de imóvel auto-preenchidos
-  // (revisáveis em um expander).
-  const isFastPath =
-    !!inferredService &&
-    !!inferredCity &&
-    (!!inferredNeighborhood || !!inferredSubService);
+  // Contexto pré-preenche apenas dados conhecidos; não pula perguntas obrigatórias.
 
   const [step, setStep] = useState(1);
   // Microetapas dentro de cada macroetapa para o padrão "1 pergunta por tela".
@@ -473,9 +468,13 @@ const WhatsAppQuizDialog = ({
   const [introSeen, setIntroSeen] = useState(false);
   const [service, setService] = useState(inferredService || "");
   const [problem, setProblem] = useState("");
+  const [installationDraft, setInstallationDraft] = useState(newInstallationDraft);
+  const installationActive = service === "Marido de Aluguel";
+  const requestProblem = installationActive ? installationRequestDescription(installationDraft, problem) : problem;
+  const quoteSummary = installationActive ? installationSummary(installationDraft) : "";
   const [subService, setSubService] = useState<string>("");
-  const [urgency, setUrgency] = useState(isFastPath ? "Nas próximas 24h" : "");
-  const [propertyType, setPropertyType] = useState(isFastPath ? "Casa" : "");
+  const [urgency, setUrgency] = useState("");
+  const [propertyType, setPropertyType] = useState("");
   const [city, setCity] = useState(inferredCity || "");
   const [neighborhood, setNeighborhood] = useState(inferredNeighborhood || "");
   const [name, setName] = useState("");
@@ -549,7 +548,7 @@ const WhatsAppQuizDialog = ({
   const [addressSuggestions, setAddressSuggestions] = useState<string[]>([]);
   // Expander para revisar campos pré-preenchidos (urgência, imóvel, cidade, bairro)
   // quando o quiz entra em fast-path. Começa fechado para não poluir a etapa 1.
-  const [showFastPathReview, setShowFastPathReview] = useState(false);
+
   const [draftRestored, setDraftRestored] = useState(false);
   // Ref para o botão "Usar minha localização" — usado para disparo automático ao abrir o quiz.
   const geoBtnRef = useRef<HTMLButtonElement>(null);
@@ -616,7 +615,10 @@ const WhatsAppQuizDialog = ({
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const s = JSON.parse(raw);
-      const hasDraft = !!(s.problem || s.name || s.phone);
+      const hasDraft = !!(s.problem || s.name || s.phone || s.installationDraft?.mode === "holes" || s.installationDraft?.mode === "time");
+      if (s.service === "Marido de Aluguel" && (!inferredService || inferredService === "Marido de Aluguel")) {
+        setInstallationDraft(restoreInstallationDraft(s.installationDraft));
+      } else setInstallationDraft(newInstallationDraft());
       if (s.service && !defaultService) setService(s.service);
       if (s.problem) setProblem(s.problem);
       if (s.urgency) setUrgency(s.urgency);
@@ -677,10 +679,10 @@ const WhatsAppQuizDialog = ({
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step })
+        JSON.stringify({ service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step, ...(installationActive ? { installationDraft } : {}) })
       );
     } catch {}
-  }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step]);
+  }, [open, service, problem, urgency, propertyType, city, neighborhood, address, name, phone, step, installationActive, installationDraft]);
 
   // Auto-save extra: persistir contato/descrição mesmo sem o dialog estar aberto,
   // para o usuário não perder dados ao trocar de aba/fechar a página acidentalmente.
@@ -733,14 +735,7 @@ const WhatsAppQuizDialog = ({
         });
       }
     } catch {}
-    if (isFastPath) {
-      trackQuizFastPath({
-        service: inferredService,
-        city: inferredCity,
-        neighborhood: inferredNeighborhood,
-        label: `fast_${(inferredService || "geral").toLowerCase().replace(/\s+/g, "_")}`,
-      });
-    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -806,7 +801,8 @@ const WhatsAppQuizDialog = ({
   useEffect(() => {
     if (!open) return;
     if (urgency === "Hoje (emergência)" && !isHojeAvailableBrasilia()) {
-      setUrgency("Nas próximas 24h");
+      setUrgency("");
+      toast.info("O horário de emergência mudou. Selecione a urgência novamente.");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, urgency]);
@@ -831,11 +827,8 @@ const WhatsAppQuizDialog = ({
   // helpers de validação por campo
   const valid = {
     service: !!service,
-    // Em modo contextual basta escolher um subserviço (ou "Outro" + descrever).
-    // Na home (universal) mantém regra antiga.
-    problem: isContextual
-      ? (subService && subService !== "Outro") || problem.trim().length >= 5
-      : problem.trim().length >= 5,
+    // Mesmo com especialidade predefinida, precisamos saber o que deve ser feito.
+    problem: hasRequestDescription(requestProblem),
     urgency: !!urgency,
     propertyType: !!propertyType,
     city: !!city && (city !== "Outra" || customCity.trim().length >= 2),
@@ -917,20 +910,9 @@ const WhatsAppQuizDialog = ({
         neighborhood,
       });
     if (step === 1) {
+      if (installationActive && !validInstallationScope(installationDraft)) { toast.error("Informe quantidades/tempo válidos ou escolha sob orçamento."); return; }
       if (focusFirstInvalid(["service", "problem"])) return;
-      if (isFastPath) {
-        // pula etapa 2 (urgência/cidade/bairro) — já temos pelo contexto;
-        // vai direto para a etapa de conscientização (3) e depois contato (4).
-        trackQuizStepSkipped(1, 3, {
-          service,
-          city: city === "Outra" ? customCity : city,
-          neighborhood,
-          label: "fast_path_skip_step2",
-        });
-        setStep(3);
-        emitStep(3);
-        return;
-      }
+
     } else if (step === 2) {
       // Microetapas: 0 urgência → 1 imóvel+cidade+bairro → 2 endereço+fotos → step 3
       if (step2Sub === 0) {
@@ -958,6 +940,7 @@ const WhatsAppQuizDialog = ({
     setIntroSeen(false);
     setService(defaultService || "");
     setProblem("");
+    setInstallationDraft(newInstallationDraft());
     setUrgency("");
     setPropertyType("");
     setCity(defaultCity || "");
@@ -1065,62 +1048,26 @@ const WhatsAppQuizDialog = ({
   const buildMessage = () => {
     const finalCity = city === "Outra" ? customCity.trim() : city;
     const subInfo = subService && subService !== "Outro" ? subService : "";
-    // Modalidade Informática só conta se o subserviço estiver realmente mapeado
-    // para a tabela de pacotes (evita envio "silencioso" do default).
-    const showInformaticaPkg =
-      isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService);
-    const pkgChosen = showInformaticaPkg
+    const pkgChosen = isInformaticaService(service) && INFORMATICA_PACK_COMPATIBLE_SUBS.has(subService)
       ? INFORMATICA_PACKAGES.find((p) => p.id === informaticaPkg)
       : undefined;
-    const isWppOnly = pkgChosen?.id === "orcamento-wpp";
     const showWarranty = isWarrantyEligible(service, subService);
-    const warrantyLine = showWarranty
-      ? warrantyMode === "conserto"
-        ? "*Modalidade:* Conserto autorizado a partir de R$ 299,99 — com garantia de 90 dias no serviço executado e garantia do fabricante nas peças trocadas."
-        : "*Modalidade:* Orçamento sem compromisso — avaliação técnica primeiro; conserto só com seu aceite (a partir de R$ 299,99, garantia de 90 dias)."
-      : "";
-    const fallbackModality =
-      !pkgChosen && !showWarranty
-        ? "*Modalidade:* Orçamento sem compromisso — alinhamos tudo pelo WhatsApp antes de qualquer execução.\n*Política:* Orçamento por WhatsApp é *100% grátis*. Visita técnica presencial = *R$ 99,99* (até 30 min), *abatidos integralmente* do orçamento final se o serviço for aprovado."
+    // Não reproduz condições de orçamento, preço genérico ou textos do aceite.
+    // Mantém a escolha explícita; a modalidade final depende da avaliação local.
+    const mode = pkgChosen
+      ? ({ "orcamento-wpp": "Orçamento pelo WhatsApp", avulso: "Avulso", pack2h: "Pacote até 2h", coleta: "Diagnóstico com coleta e entrega" } as const)[pkgChosen.id]
+      : showWarranty
+        ? warrantyMode === "conserto" ? "Conserto solicitado (confirmar orçamento)" : "Diagnóstico / orçamento"
         : "";
-    // Condições de atendimento detalhadas para placa/TV/som.
-    const warrantyConditions = showWarranty
-      ? "*Condições:* Atendimento seg-sáb 8h-18h. Diagnóstico em ~24-48h após chegada à bancada. Garantia de 90 dias no serviço executado. Caso desistência ou orçamento não aprovado, é cobrada apenas a taxa de diagnóstico de R$ 99,99 (já inclui eventual coleta/devolução); aprovado, é abatida do total a partir de R$ 299,99."
-      : "";
-    const lines = [
-      "*Nova solicitação via site — Mestre dos Serviços*",
-      "",
-      introForService(service),
-      "",
-      `*Serviço:* ${service}`,
-      subInfo ? `*Tipo / Equipamento:* ${subInfo}` : "",
-      pkgChosen
-        ? `*Modalidade:* ${pkgChosen.label}${isWppOnly ? " (sem valor pré-fixado — alinhar pelo WhatsApp)" : ""}`
-        : "",
-      warrantyLine,
-      fallbackModality,
-      warrantyConditions,
-      `*Descrição do problema/necessidade:* ${problem}`,
-      `*Urgência:* ${urgency}`,
-      whatsappPriceLine(service, neighborhood) ? `*Valor inicial:* ${whatsappPriceLine(service, neighborhood)}` : "",
-      `*Tipo de imóvel:* ${propertyType}`,
-      locationLine(finalCity, neighborhood),
-      address ? `*Endereço:* ${address}` : "",
-      complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}` : "",
-      "",
-      `*Nome:* ${name}`,
-      `*Telefone:* ${phone}`,
-    ].filter(Boolean) as string[];
-    if (photos.length > 0) {
-      lines.push("", `*Fotos anexadas (${photos.length}):*`);
-      photos.forEach((p, i) => lines.push(`${i + 1}. ${p.url}`));
-    }
-    lines.push(
-      "",
-      `_Cliente leu e aceitou os Termos de Orçamento Pré-Aprovado — condições do serviço (${service}${pkgChosen ? " · " + pkgChosen.label : ""}${showWarranty ? " · " + (warrantyMode === "conserto" ? "Conserto a partir de R$ 300 (garantia 90 dias)" : "Orçamento sem compromisso") : ""}): ${getTermsCopy(service, pkgChosen?.id || "").body}_`,
-      `_Aceite registrado em: ${new Date().toLocaleString("pt-BR")}_`
-    );
-    return lines.join("\n");
+    return joinRequestSections([
+      ["*Nova solicitação via site — Mestre dos Serviços*"],
+      ["*Pedido*", `Serviço: ${service}`, subInfo ? `Tipo / equipamento: ${subInfo}` : "", problem.trim() ? `Descrição: ${problem.trim()}` : quoteSummary ? "" : `Descrição: ${requestProblem.trim()}`, mode ? `Opção selecionada: ${mode}` : "", `Urgência: ${urgency}`],
+      [quoteSummary ? "*Prévia de mão de obra*" : "", quoteSummary],
+      ["*Local*", `Tipo de imóvel: ${propertyType}`, `${neighborhood}, ${finalCity}`, address ? `Endereço: ${address}` : "", complemento.trim() ? `Complemento/referência: ${complemento.trim()}` : ""],
+      ["*Cliente*", `Nome: ${name}`, `Telefone: ${phone}`],
+      [photos.length ? `*Fotos anexadas (${photos.length}):*` : "", ...photos.map((p, i) => `${i + 1}. ${p.url}`)],
+      [`_Aceite registrado no site em: ${new Date().toLocaleString("pt-BR")}_`],
+    ]);
   };
 
   const handleSubmit = async () => {
@@ -1129,8 +1076,15 @@ const WhatsAppQuizDialog = ({
       toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
       return;
     }
-    if (!valid.city || !valid.neighborhood) {
-      toast.error("Informe cidade e bairro antes de enviar.");
+    if (installationActive && !validInstallationScope(installationDraft)) {
+      setStep(1); toast.error("Revise a estimativa ou escolha sob orçamento."); return;
+    }
+    const missing = firstMissingQuizField(valid);
+    if (missing) {
+      setStep(missing.step);
+      if (missing.step === 2) setStep2Sub(missing.substep);
+      setAttempted((a) => ({ ...a, [missing.step]: true }));
+      window.setTimeout(() => focusFirstInvalid([missing.field]), 200);
       return;
     }
     // O endereço e a confirmação vivem na etapa 2.3. Se faltarem, voltamos até lá:
@@ -1213,7 +1167,7 @@ const WhatsAppQuizDialog = ({
         telefone: phone,
         servico: service,
         urgencia: urgency,
-        descricao: problem,
+        descricao: [requestProblem, quoteSummary].filter(Boolean).join("\n"),
         cidade: finalCity,
         bairro: neighborhood,
         endereco: address,
@@ -1229,7 +1183,7 @@ const WhatsAppQuizDialog = ({
           type: "quiz",
           data: {
             nome: name, telefone: phone, servico: service,
-            urgencia: urgency, descricao: problem,
+            urgencia: urgency, descricao: [requestProblem, quoteSummary].filter(Boolean).join("\n"),
             cidade: finalCity, bairro: neighborhood,
           },
         },
@@ -1275,9 +1229,9 @@ const WhatsAppQuizDialog = ({
   const allValid3 = valid.name && valid.phone && valid.accepted && valid.addressConfirmed && valid.photosOk;
 
   // 4 etapas: 1) Serviço/problema, 2) Urgência/local, 3) Conscientização de custos, 4) Contato.
-  // Fast path pula etapa 2 — fica com 3 etapas visíveis.
-  const TOTAL_STEPS = isFastPath ? 3 : 4;
-  const stepIndex = isFastPath && step > 1 ? step - 1 : step;
+  // Contexto reduz a digitação, não elimina etapas obrigatórias.
+  const TOTAL_STEPS = 4;
+  const stepIndex = step;
   const stepCompletion =
     step === 1
       ? allValid1
@@ -1363,11 +1317,11 @@ const WhatsAppQuizDialog = ({
             <ul className="text-sm text-foreground/85 space-y-1.5">
               <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Resposta humana em minutos — técnico responsável pela rota.</li>
               <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Orçamento por WhatsApp: <strong>100% grátis</strong> e sem compromisso.</li>
-              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Visita técnica presencial: <strong>R$ 99,99</strong> (até 30 min) — <strong>abatida 100%</strong> se fechar o serviço.</li>
+              <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Modalidade e valor serão confirmados conforme o serviço solicitado.</li>
               <li className="flex gap-2"><span className="text-primary font-bold">✓</span> Curitiba é uma cidade <strong>cara</strong>: entregamos qualidade com garantia, não preço de marketplace.</li>
             </ul>
             <p className="text-[11px] text-muted-foreground">
-              Próximas etapas: serviço → fotos → contato. Você pode voltar nesta tela a qualquer momento.
+              Próximas etapas: serviço → local e disponibilidade → condições → contato. Você pode voltar nesta tela a qualquer momento.
             </p>
           </div>
         )}
@@ -1437,7 +1391,7 @@ const WhatsAppQuizDialog = ({
             {!isContextual && (
               <div ref={refs.service}>
                 <Label className="mb-1.5 block text-xs">Qual serviço você precisa?</Label>
-                <RadioGroup value={service} onValueChange={setService} className={fieldClass("service", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
+                <RadioGroup value={service} onValueChange={(nextService) => { if (nextService !== service) setInstallationDraft(newInstallationDraft()); setService(nextService); }} className={fieldClass("service", "grid grid-cols-2 gap-1.5 rounded-lg p-0.5")}>
                   {SERVICES.map((s) => (
                     <Label
                       key={s}
@@ -1498,14 +1452,13 @@ const WhatsAppQuizDialog = ({
               </>
             )}
 
-            {/* Descrição: sempre na home; em modo contextual aparece com "Outro"
-                ou quando o serviço não tem lista de subserviços (evita beco sem saída). */}
-            {(!isContextual || subService === "Outro" || !SUBSERVICES_BY_SERVICE[service]) && (
-              <div>
+            {installationActive && <InstallationQuoteFields value={installationDraft} onChange={setInstallationDraft} />}
+            {/* Detalhes estruturados podem preencher a descrição sem redigitação. */}
+            <div>
                 <Label htmlFor="problem" className="text-xs">
                   {subService === "Outro"
                     ? "Descreva o que você precisa"
-                    : "Descreva o problema ou o que precisa"}
+                    : installationActive && quoteSummary && installationDraft.mode === "holes" ? "Detalhes adicionais (opcional)" : "Descreva o problema ou o que precisa"}
                 </Label>
                 <Textarea
                   id="problem"
@@ -1523,104 +1476,8 @@ const WhatsAppQuizDialog = ({
                   <p className="text-[11px] text-red-600 mt-1">Descreva com pelo menos 5 caracteres.</p>
                 )}
               </div>
-            )}
 
-            {/* Expander para revisar/ajustar dados pré-preenchidos no fast-path */}
-            {isFastPath && (
-              <div className="rounded-lg border border-border bg-muted/30">
-                <button
-                  type="button"
-                  onClick={() => setShowFastPathReview((v) => !v)}
-                  className="w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-medium text-foreground"
-                  aria-expanded={showFastPathReview}
-                >
-                  <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-secondary" />
-                    Pré-preenchido: <strong>{urgency || "—"}</strong> · <strong>{propertyType || "—"}</strong> · <strong>{city === "Outra" ? customCity : city || "—"}</strong>
-                    {neighborhood ? <> / <strong>{neighborhood}</strong></> : null}
-                  </span>
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform ${showFastPathReview ? "rotate-180" : ""}`}
-                  />
-                </button>
-                {showFastPathReview && (
-                  <div className="px-2.5 pb-2.5 pt-1 space-y-2 border-t border-border/60">
-                    <div>
-                      <Label className="mb-1 block text-[11px]">Urgência</Label>
-                       <RadioGroup value={urgency} onValueChange={setUrgency} className="grid grid-cols-2 gap-1.5">
-                        {getUrgencies().map((u) => (
-                          <Label key={u} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
-                            <RadioGroupItem value={u} />
-                            {u}
-                          </Label>
-                        ))}
-                      </RadioGroup>
-                    </div>
-                    <div>
-                      <Label className="mb-1 block text-[11px]">Tipo de imóvel</Label>
-                      <RadioGroup value={propertyType} onValueChange={setPropertyType} className="flex flex-wrap gap-1.5">
-                        {PROPERTY_TYPES.map((p) => (
-                          <Label key={p} className="flex items-center gap-1.5 border border-border rounded-md px-2 py-1 cursor-pointer hover:bg-muted text-[11px]">
-                            <RadioGroupItem value={p} />
-                            {p}
-                          </Label>
-                        ))}
-                      </RadioGroup>
-                    </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <Label className="mb-1 block text-[11px]">Cidade</Label>
-                        <Input
-                          list="mds-cidades-sugestoes-fp"
-                          value={city === "Outra" ? customCity : city}
-                          onChange={(e) => {
-                            setLocationSource("manual");
-                            setAddressConfirmed(false);
-                            const v = e.target.value;
-                            if (CITIES.includes(v) && v !== "Outra") {
-                              setCity(v);
-                              setCustomCity("");
-                            } else {
-                              setCity("Outra");
-                              setCustomCity(v);
-                            }
-                          }}
-                          className="h-8 text-xs"
-                        />
-                        <datalist id="mds-cidades-sugestoes-fp">
-                          {CITIES.filter((c) => c !== "Outra").map((c) => (
-                            <option key={c} value={c} />
-                          ))}
-                        </datalist>
-                      </div>
-                      <div>
-                        <Label className="mb-1 block text-[11px]">Bairro</Label>
-                        <Input
-                          list="mds-bairros-sugestoes-fp"
-                          value={neighborhood}
-                          onChange={(e) => {
-                            setNeighborhood(e.target.value);
-                            setAddressConfirmed(false);
-                          }}
-                          className="h-8 text-xs"
-                        />
-                        <datalist id="mds-bairros-sugestoes-fp">
-                          {(BAIRROS_POR_CIDADE[city === "Outra" ? customCity : city] || []).map((b) => (
-                            <option key={b} value={b} />
-                          ))}
-                          {historyBairros.map((b) => (
-                            <option key={`h-${b}`} value={b} />
-                          ))}
-                        </datalist>
-                      </div>
-                    </div>
-                    <p className="text-[10px] text-muted-foreground">
-                      Ajuste o que estiver diferente. Mudanças aqui pulam direto para o contato.
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
+
 
           </div>
         )}
@@ -2213,16 +2070,10 @@ const WhatsAppQuizDialog = ({
                 <AlertTriangle className="h-4 w-4 text-amber-600 mt-0.5 flex-shrink-0" aria-hidden="true" />
                 <div className="space-y-1">
                   <p className="text-xs font-semibold text-foreground">
-                    Visita técnica presencial: R$ 99,99 (até 30 min)
+                    Modalidade e valor dependem do serviço
                   </p>
                   <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    Cobre deslocamento, tempo do técnico e o laudo de
-                    diagnóstico no local. Esse valor é{" "}
-                    <strong className="text-foreground">
-                      100% abatido do orçamento final
-                    </strong>{" "}
-                    se você aprovar a execução do serviço — ou seja, fechando
-                    com a gente a visita sai de graça.
+                    Dependendo do pedido, o técnico confirma execução no local, atendimento remoto, visita de diagnóstico ou retirada para bancada. O valor e as condições aplicáveis serão confirmados antes da contratação.
                   </p>
                 </div>
               </div>
@@ -2230,14 +2081,14 @@ const WhatsAppQuizDialog = ({
 
             <p className="text-[11px] text-muted-foreground leading-relaxed">
               Na próxima etapa você confirma seu contato e nós retornamos pelo
-              WhatsApp para combinar o melhor caminho — orçamento por mensagem
-              ou agendamento da visita.
+              WhatsApp para combinar a modalidade e o orçamento adequados ao serviço.
             </p>
           </div>
         )}
 
         {step === 4 && (
           <div className="space-y-2.5">
+            {installationActive && <InstallationQuoteReview value={installationDraft} />}
             {/* Garantia & Condições — somente para placa de vídeo, TV e som.
                 Define a modalidade ("orçamento sem compromisso" vs "conserto
                 a partir de R$ 300 com garantia de 90 dias") incluída no texto
@@ -2377,10 +2228,7 @@ const WhatsAppQuizDialog = ({
                   setStep2Sub(step2Sub - 1);
                   return;
                 }
-                if (isFastPath && step === 3) {
-                  setStep(1);
-                  return;
-                }
+
                 if (step === 3) {
                   // voltar de step3 cai na última microetapa da step2
                   setStep(2);
@@ -2409,11 +2257,7 @@ const WhatsAppQuizDialog = ({
               onClick={handleNext}
               className="gap-2"
             >
-              {isFastPath && step === 1
-                ? "Ver custos e continuar"
-                : step === 3
-                  ? "Ir para contato"
-                  : "Continuar"}{" "}
+              {step === 3 ? "Ir para contato" : "Continuar"}{" "}
               <ArrowRight className="h-4 w-4" />
             </Button>
           )}

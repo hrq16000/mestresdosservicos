@@ -43,3 +43,44 @@ test("quantidades inválidas rejeitadas, sem arredondar silenciosamente", () => 
 test("valores em centavos: formatação BRL", () => {
   assert.match(formatInstallationCents(48000), /480,00/);
 });
+
+import { newInstallationDraft, restoreInstallationDraft, draftEstimate, validInstallationScope, installationDescription, installationSummary, installationRequestDescription } from "../src/lib/installationQuoteDraft.ts";
+import { SERVICE_PRICE_CATALOG, applyPriceOverrides } from "../src/config/servicePriceCatalog.ts";
+const example = () => ({ ...newInstallationDraft(), mode: "holes", surface: "masonry", quantities: { rod: 3, smallPicture: 10, largePicture: 1 } });
+test("a revisão do funil conserva escopo e valor sem desconto", () => {
+  const draft = example();
+  assert.equal(draftEstimate(draft).cents, 48000);
+  assert.match(installationSummary(draft), /24 furos/);
+  assert.match(installationSummary(draft), /480,00/);
+  assert.match(installationRequestDescription(draft, "Apartamento"), /Apartamento \| 3 varões de cortina/);
+  assert.ok(validInstallationScope(draft));
+});
+test("parede desconhecida/concreto: escopo válido sem preço inventado", () => {
+  for (const surface of ["unknown", "concrete", "drywall", "other"]) {
+    const draft = { ...example(), surface };
+    assert.ok(validInstallationScope(draft));
+    assert.equal(draftEstimate(draft).status, "manual");
+    assert.doesNotMatch(installationSummary(draft), /R\$/);
+  }
+});
+test("troca de modalidade exclui os furos do subtotal; sob orçamento é opcional", () => {
+  const draft = { ...example(), mode: "time", minutes: 21 };
+  assert.equal(draftEstimate(draft).cents, 20000);
+  assert.match(installationSummary(draft), /2 bloco/);
+  assert.equal(installationDescription(draft), "");
+  assert.equal(installationSummary({ ...draft, mode: "none" }), "");
+  assert.equal(draftEstimate({ ...draft, mode: "none" }), null);
+});
+test("escopo inválido e rascunho corrompido não produzem valores", () => {
+  const draft = restoreInstallationDraft({ mode: "hacked", surface: "metal", quantities: { rod: -1, smallPicture: 1.2, largePicture: 1001 }, minutes: "20", holesPerItem: { rod: -1 } });
+  assert.deepEqual(draft, newInstallationDraft());
+  assert.equal(validInstallationScope({ ...draft, mode: "holes" }), false);
+  assert.equal(installationSummary({ ...draft, mode: "holes" }), "");
+});
+test("tarifas do motor não são substituídas por overrides antigos, demais preços preservados", () => {
+  const fixed = SERVICE_PRICE_CATALOG.find(x => x.key === "marido-de-aluguel.prateleira");
+  const other = SERVICE_PRICE_CATALOG.find(x => x.key === "marido-de-aluguel.porta-ajuste");
+  const result = applyPriceOverrides([fixed, other], { [fixed.key]: { price: "R$ 1,00" }, [other.key]: { price: "R$ 199,99" } });
+  assert.equal(result[0].price, "R$ 20,00/furo");
+  assert.equal(result[1].price, "R$ 199,99");
+});

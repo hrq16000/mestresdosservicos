@@ -1,3 +1,4 @@
+import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import { Check, MessageCircle, Clock, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackClick } from "@/lib/track";
@@ -13,6 +14,7 @@ interface CategoryPricingBlockProps {
 }
 
 const CategoryPricingBlock = ({ category }: CategoryPricingBlockProps) => {
+  const installationActive = /marido[- ]de[- ]aluguel/i.test(category);
   const openQuiz = () => {
     if (typeof window === "undefined") return;
     trackClick({
@@ -38,7 +40,7 @@ const CategoryPricingBlock = ({ category }: CategoryPricingBlockProps) => {
               id="pricing-block-title"
               className="font-display text-2xl md:text-3xl font-bold mb-2"
             >
-              {category}: a partir de R$ 99,99 · até 30 min
+              {category}: {installationActive ? INSTALLATION_PRICE_COPY : "a partir de R$ 99,99 · até 30 min"}
             </h2>
             <p className="text-foreground/70 text-base md:text-lg">
               Atendimento rápido em Curitiba e Região Metropolitana — orçamento sem compromisso pelo WhatsApp.

@@ -59,3 +59,6 @@ export function estimateInstallation(request: InstallationRequest): Installation
 export function formatInstallationCents(cents: number): string {
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(cents / 100);
 }
+
+/** Referência pública de mão de obra, sem prometer o total da visita. */
+export const INSTALLATION_PRICE_COPY = `${formatInstallationCents(INSTALLATION_PRICING.masonryHoleCents).replace(/\u00a0/g, " ")}/furo em alvenaria ou ${formatInstallationCents(INSTALLATION_PRICING.timeBlockCents).replace(/\u00a0/g, " ")}/${INSTALLATION_PRICING.timeBlockMinutes} min`;

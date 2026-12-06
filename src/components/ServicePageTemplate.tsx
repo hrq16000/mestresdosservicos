@@ -1,3 +1,4 @@
+import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import PriceDisclaimer from "@/components/PriceDisclaimer";
 import { startingAt } from "@/config/servicePriceCatalog";
 import { LucideIcon, Check, X, Star, ChevronRight } from "lucide-react";
@@ -144,7 +145,8 @@ const ServicePageTemplate = ({
     .filter((n) => Number.isFinite(n) && n > 0) as number[];
   const schemaMinPrice =
     offerMinPrice ?? (parsedTablePrices.length > 0 ? Math.min(...parsedTablePrices) : 99.99);
-  const schemaMinPriceLabel = `Valor inicial a partir de R$ ${schemaMinPrice
+  const isInstallationService = /marido de aluguel/i.test(title);
+  const schemaMinPriceLabel = isInstallationService ? `${INSTALLATION_PRICE_COPY}. Valor final sob orçamento; visita de diagnóstico quando aplicável.` : `Valor inicial a partir de R$ ${schemaMinPrice
     .toFixed(2)
     .replace(".", ",")}${
     schemaMinPrice === 99.99 ? " por até 30 minutos" : ""
@@ -458,8 +460,7 @@ const ServicePageTemplate = ({
                     Valores iniciais de referência
                   </h2>
                   <p className="text-center text-foreground/60 mb-8 text-sm">
-                    Valor inicial a partir de R$ 99,99 (até 30 min). O valor final varia conforme
-                    complexidade, deslocamento e materiais — confirmado por escrito antes de iniciar.
+                    {isInstallationService ? `${INSTALLATION_PRICE_COPY}.` : "Valor inicial a partir de R$ 99,99 (até 30 min)."} O valor final varia conforme complexidade, deslocamento e materiais — confirmado por escrito antes de iniciar.
                   </p>
                   <div className="overflow-hidden rounded-xl border border-border/50 bg-card">
                     <table className="w-full text-left">
@@ -621,7 +622,7 @@ const ServicePageTemplate = ({
                 Precisa deste serviço?
               </h2>
               <p className="text-secondary-foreground/80 mb-6">
-                Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+                {isInstallationService ? INSTALLATION_PRICE_COPY : <>Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)</>}
               </p>
               <div className="flex justify-center">
                 <WhatsAppCTAButton

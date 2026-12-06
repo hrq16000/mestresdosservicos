@@ -1,3 +1,4 @@
+import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 /**
  * Microcopy padronizado de "valor inicial" + janela de atendimento por serviço.
  * Fonte única usada pelos CTAs de WhatsApp (por página e por bairro) e pelas
@@ -40,7 +41,7 @@ const COPY: Record<string, ServiceStartingCopy> = {
   informatica: entry("R$ 99,99 (diagnóstico até 30 min)", "laudo de bancada em até 24h"),
   "interfone e cftv": entry("R$ 149,99 por ponto", "agendamento em até 24h"),
   "redes e wi-fi": entry("R$ 129,99", "agendamento em até 24h"),
-  "marido de aluguel": entry("R$ 99,99 por até 30 min", "agendamento em até 24h"),
+  "marido de aluguel": entry(INSTALLATION_PRICE_COPY, "agendamento a confirmar"),
 };
 
 const normalize = (s: string) =>
@@ -52,6 +53,7 @@ const normalize = (s: string) =>
 
 /** Palavras-chave → chave do mapa, para casar nomes livres de serviço. */
 const MATCHERS: Array<[RegExp, string]> = [
+  [/marido[- ]de[- ]aluguel|varao|cortina|fixacao de quadro|fixacao na parede/, "marido de aluguel"],
   [/pintur|pintor|grafiato|textura|massa corrida/, "pintura"],
   [/eletric|eletrica|tomada|disjuntor|chuveiro eletrico|quadro/, "eletrica"],
   [/hidraul|encanador|vazamento|desentup|caixa d/, "hidraulica"],
