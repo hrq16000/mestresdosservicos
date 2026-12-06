@@ -11,6 +11,7 @@ const CRITICAL: string[] = [
   "/servicos",
   "/locais",
   "/precos",
+  "/orcamento-quiz",
   "/hub-prestadores",
   "/blog",
   "/contato",

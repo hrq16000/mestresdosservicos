@@ -4,6 +4,7 @@ import {
   Scripts,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
 } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -29,6 +30,7 @@ import CookieConsent from "@/components/CookieConsent";
 import NotFound from "@/pages/NotFound";
 import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { initRootClient } from "@/lib/rootClientInit";
+import { canonicalHeadLinks, staticCanonicalPath } from "@/lib/ssr-canonical";
 
 const SITE = "https://www.mestredosservicos.com.br";
 const DEFAULT_TITLE = "Mestre dos Serviços Curitiba | Reparos a partir de R$ 99,99";
@@ -269,10 +271,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { pathname, searchStr } = useLocation();
+  const canonical = canonicalHeadLinks(staticCanonicalPath(pathname, searchStr))[0];
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <HeadContent />
+        {canonical && <link {...canonical} />}
       </head>
       <body>
         {children}

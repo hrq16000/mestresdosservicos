@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "@/lib/router-compat";
+import { preferSsrCanonical } from "@/lib/ssr-canonical";
 
 const SITE = "https://www.mestredosservicos.com.br";
 
@@ -25,15 +26,18 @@ const normalize = (href: string) => {
 };
 
 const CanonicalManager = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     if (typeof document === "undefined") return;
 
     const sync = () => {
       const links = Array.from(
-        document.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')
+        document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')
       );
+      // HeadContent/RootShell é o proprietário do link SSR. Não removê-lo
+      // imperativamente durante a hidratação ou navegação.
+      if (preferSsrCanonical(links)) return;
       const fromHelmet = links.find((l) => l.getAttribute("data-rh") === "true");
 
       if (fromHelmet) {
@@ -65,7 +69,7 @@ const CanonicalManager = () => {
       observer.disconnect();
       window.clearTimeout(stop);
     };
-  }, [pathname]);
+  }, [pathname, search]);
 
   return null;
 };

@@ -35,7 +35,9 @@ jobs:
         run: bun run test
 
       - name: Auditoria de Brand schema + sitemap-marcas-silos
-        run: bun run check:brand-schemas | tee reports/brand-schemas.txt
+        run: |
+          set -o pipefail
+          bun run check:brand-schemas | tee reports/brand-schemas.txt
 
       - name: Vite build (inclui plugin de prerender SEO)
         run: bun run build
