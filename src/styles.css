@@ -805,3 +805,17 @@
 html:not([data-mds-cookie-visible]) [data-mds-cookie-banner] {
   display: none !important;
 }
+
+/* Home mobile: mantém conteúdo/links no HTML e a interação acessível.
+ * O navegador desenha as seções abaixo da dobra quando se aproximam da
+ * viewport; a altura medida é reutilizada na rolagem seguinte. */
+@media (max-width: 767px) {
+  body.route-home main > section:nth-of-type(n + 4) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+  body.route-home .hero-reveal,
+  body.route-home .hero-reveal .animate-fade-in {
+    animation: none !important;
+  }
+}

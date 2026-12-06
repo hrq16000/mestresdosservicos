@@ -104,6 +104,10 @@ export function initRootClient() {
         // Não aplica scroll-reveal em páginas de bairro×serviço (/local)
         // — prioriza LCP/CLS estáveis para SEO local.
         if (window.location.pathname.startsWith("/local")) return;
+        // A Home mobile já tem o conteúdo SSR visível. Evita observar e
+        // animar centenas de nós fora da dobra em aparelhos mais lentos.
+        if ((window.location.pathname === "/" || window.location.pathname === "/index")
+          && window.matchMedia("(max-width: 767px)").matches) return;
         root.querySelectorAll<HTMLElement>("section:not([data-reveal])").forEach((el) => {
           // Skip se estiver dentro de áreas críticas/admin marcadas com data-no-reveal
           if (el.closest("[data-no-reveal]")) return;

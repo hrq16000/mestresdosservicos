@@ -1,4 +1,5 @@
 import { MapPin } from "lucide-react";
+import { trackWhatsApp } from "@/lib/track";
 
 type Chip = { label: string; city: string; bairro?: string };
 
@@ -69,11 +70,15 @@ const buildHref = (c: Chip) => {
   return `https://wa.me/5541997452053?text=${encodeURIComponent(msg)}`;
 };
 
+// Fallback para uso isolado: a captura global impede propagação no portal.
+// O listener genérico ignora este CTA e o interceptor registra o contexto.
 const Chip = ({ c, surface }: { c: Chip; surface: string }) => (
   <a
     href={buildHref(c)}
     target="_blank"
     rel="noopener noreferrer"
+    data-cta-tracked="true"
+    onClick={() => trackWhatsApp({ surface, label: c.label, city: c.city, neighborhood: c.bairro })}
     data-cta-surface={surface}
     data-cta-city={c.city}
     data-cta-neighborhood={c.bairro}
