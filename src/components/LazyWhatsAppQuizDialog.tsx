@@ -12,7 +12,7 @@ type Props = ComponentProps<typeof WhatsAppQuizDialogType>;
  *
  * - Só monta o componente quando `open` vira true pela primeira vez.
  * - Após a primeira abertura mantém montado (evita re-baixar o chunk).
- * - Pré-carrega o chunk em idle para eliminar atraso na primeira interação.
+ * - Não importa o chunk em cada CTA ocioso: carrega na abertura deliberada.
  */
 const LazyWhatsAppQuizDialog = (props: Props) => {
   const [hasOpened, setHasOpened] = useState<boolean>(!!props.open);
@@ -21,20 +21,7 @@ const LazyWhatsAppQuizDialog = (props: Props) => {
     if (props.open) setHasOpened(true);
   }, [props.open]);
 
-  // Warmup: pré-baixa o chunk após o app idle (não bloqueia LCP).
-  useEffect(() => {
-    if (hasOpened) return;
-    const idle = (window as any).requestIdleCallback || ((cb: () => void) => setTimeout(cb, 1500));
-    const handle = idle(() => {
-      import("./WhatsAppQuizDialog").catch(() => {});
-    });
-    return () => {
-      const cancel = (window as any).cancelIdleCallback;
-      if (cancel) cancel(handle);
-    };
-  }, [hasOpened]);
-
-  if (!hasOpened) return null;
+  if (!hasOpened && !props.open) return null;
 
   return (
     <Suspense fallback={null}>

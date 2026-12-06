@@ -175,6 +175,7 @@ const GlobalWhatsAppQuizInterceptor = () => {
     const cached = getUserLocation();
     if (cached?.city) return; // já temos algo (manual/gps/ip anterior)
     const t = setTimeout(() => {
+      if (getUserLocation()?.city) return;
       detectByIP()
         .then((r) => {
           if (r) {

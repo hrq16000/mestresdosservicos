@@ -1,39 +1,40 @@
 /* Font-face declarations carregadas via WOFF2 latin direto de /public/fonts.
  * Substitui os 5 @import em cascata de @fontsource/* que bloqueavam o CSS
- * cr\u00edtico. font-display: swap evita FOIT. Os arquivos s\u00e3o preloaded em
- * index.html para chegarem antes do primeiro paint. */
+ * cr\u00edtico. font-display: optional mantém a primeira composição estável em rede lenta.
+ * Os cinco arquivos continuam com preload no head SSR; se chegarem a tempo,
+ * a tipografia da marca é usada, senão o fallback legível permanece nessa visita. */
 @font-face {
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/montserrat-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/montserrat-latin-600-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Montserrat';
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/montserrat-latin-700-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Inter';
   font-style: normal;
   font-weight: 500;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/inter-latin-500-normal.woff2') format('woff2');
 }

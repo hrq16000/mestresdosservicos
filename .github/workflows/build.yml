@@ -27,6 +27,8 @@ jobs:
 
       - name: Prepare reports dir
         run: mkdir -p reports
+      - name: Regressões locais de localização concorrente
+        run: node --test scripts/user-location-r2.node-test.mjs
 
       - name: TypeScript check
         run: bunx tsc --noEmit
@@ -198,7 +200,14 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
       - name: Validar funil real sem chamadas externas
-        run: bunx playwright test e2e/quiz-awareness.spec.ts --project="Desktop Chrome" --grep "Funil de fixações"
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/installation
+        run: bunx playwright test e2e/quiz-awareness.spec.ts --project="Desktop Chrome" --grep "Funil de fixações" --output=test-results/installation
+      - name: Regressão de estabilidade e busca sob demanda
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/stability
+        run: bunx playwright test e2e/stability-r2.spec.ts --project="Desktop Chrome" --output=test-results/stability
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -210,30 +219,75 @@ jobs:
           retention-days: 7
 
   e2e-playwright:
-    name: Playwright E2E (cross-links + visual)
+    name: Playwright E2E (cross-links + visual) — shard ${{ matrix.shard }}/4
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with: { bun-version: latest }
       - run: bun install --frozen-lockfile
       - run: bunx playwright install --with-deps chromium
-      - run: bun run build
-      - name: Gate de hidratação SSR (mismatch/loops/blank pages)
-        run: bunx playwright test e2e/hydration.spec.ts
-      - run: bunx playwright test
-      - name: GA4 tracking mobile (WhatsApp + Ligação)
-        run: bun run test:e2e:ga4
-      - name: Contraste WCAG do price hint + botão WhatsApp
-        run: bunx playwright test e2e/price-hint-contrast.spec.ts
-      - name: Core Web Vitals — cluster /local/* e diretório
-        run: bunx playwright test e2e/local-cluster-vitals.spec.ts
-      - name: Rich Results / schema.org — /local/* e diretório
-        run: bunx playwright test e2e/rich-results-local.spec.ts
+      # A suíte usa vite dev no playwright.config.ts; a build já é um gate
+      # obrigatório no job anterior. Todos os projetos e testes são mantidos.
+      - name: Executar shard integral (limite interno para preservar relatório)
+        run: bunx playwright test --shard=${{ matrix.shard }}/4 --global-timeout=1800000
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-report-shard-${{ matrix.shard }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 7
+
+  e2e-specialty:
+    name: Playwright — hidratação, tracking, contraste, vitals e Rich Results
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with: { bun-version: latest }
+      - run: bun install --frozen-lockfile
+      - run: bunx playwright install --with-deps chromium
+      - name: Gate de hidratação SSR (mismatch/loops/blank pages)
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/hydration
+        run: bunx playwright test e2e/hydration.spec.ts --output=test-results/hydration
+      - name: GA4 tracking mobile (WhatsApp + Ligação)
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/ga4
+        run: bun run test:e2e:ga4 --output=test-results/ga4
+      - name: Contraste WCAG do price hint + botão WhatsApp
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/contrast
+        run: bunx playwright test e2e/price-hint-contrast.spec.ts --output=test-results/contrast
+      - name: Core Web Vitals — cluster /local/* e diretório
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/vitals
+        run: bunx playwright test e2e/local-cluster-vitals.spec.ts --output=test-results/vitals
+      - name: Rich Results / schema.org — /local/* e diretório
+        if: ${{ !cancelled() }}
+        env:
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/rich-results
+        run: bunx playwright test e2e/rich-results-local.spec.ts --output=test-results/rich-results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-specialty
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 7
