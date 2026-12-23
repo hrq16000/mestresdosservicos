@@ -18,7 +18,7 @@ type Node = Record<string, unknown>;
 const PAGE_TYPES = ["Service", "BreadcrumbList", "FAQPage"];
 
 const collectGraph = (): { pageBlocks: number; nodes: Node[] } => {
-  const scripts = [...document.head.querySelectorAll('script[type="application/ld+json"]')];
+  const scripts = [...document.querySelectorAll('script[type="application/ld+json"]')];
   const nodes: Node[] = [];
   let pageBlocks = 0;
   for (const s of scripts) {
@@ -37,14 +37,14 @@ const collectGraph = (): { pageBlocks: number; nodes: Node[] } => {
 const typesOf = (nodes: Node[]) =>
   nodes.flatMap((n) => (Array.isArray(n["@type"]) ? (n["@type"] as string[]) : [n["@type"] as string]));
 
-describe("JSON-LD das páginas /local/* — grafo único e coerente", () => {
+describe("JSON-LD das páginas /local/* — grafos SSR e hidratado coerentes", () => {
   afterEach(() => {
     cleanup();
     document.head.querySelectorAll('script[type="application/ld+json"]').forEach((s) => s.remove());
   });
 
   for (const path of ROTAS) {
-    it(`${path} emite um grafo com LocalBusiness, Service e BreadcrumbList sem duplicidade`, async () => {
+    it(`${path} emite LocalBusiness, Service e BreadcrumbList sem duplicidade`, async () => {
       const data = getBairroEntry(path);
       expect(data, `entrada ausente para ${path}`).toBeTruthy();
 
@@ -57,14 +57,14 @@ describe("JSON-LD das páginas /local/* — grafo único e coerente", () => {
       );
 
       await waitFor(() => {
-        expect(document.head.querySelectorAll('script[type="application/ld+json"]').length).toBeGreaterThan(0);
+        const { pageBlocks, nodes } = collectGraph();
+        // Breadcrumb é SSR no body. Service/FAQ permanecem no head hidratado.
+        expect(pageBlocks, "um bloco de breadcrumb SSR e um bloco comercial/FAQ").toBe(2);
+        expect(typesOf(nodes)).toContain("Service");
       });
-
-      const { pageBlocks, nodes } = collectGraph();
-      // Só um bloco pode carregar as entidades da página (Service/Breadcrumb/FAQ).
-      // Galeria (ImageObject) e nó sitewide de reviews vivem em blocos próprios.
-      expect(pageBlocks, "entidades da página devem viver em um único grafo").toBe(1);
-
+      const { nodes } = collectGraph();
+      const ssrScripts = [...document.body.querySelectorAll('script[type="application/ld+json"]')];
+      expect(ssrScripts.filter((script) => JSON.parse(script.textContent || "{}")["@type"] === "BreadcrumbList")).toHaveLength(1);
       const types = typesOf(nodes);
       expect(types).toContain("LocalBusiness");
       expect(types.filter((t) => t === "Service")).toHaveLength(1);

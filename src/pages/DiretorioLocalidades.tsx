@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
+import SsrJsonLd from "@/components/SsrJsonLd";
 import { Link } from "@/lib/router-compat";
 import { Input } from "@/components/ui/input";
 import { startingCopyFor } from "@/config/serviceStartingCopy";
@@ -150,8 +151,8 @@ const DiretorioLocalidades = () => {
           content="Índice completo de cidades, bairros e serviços técnicos atendidos em Curitiba e Região Metropolitana."
         />
         <meta property="og:url" content={CANONICAL} />
-        <script type="application/ld+json">{JSON.stringify({ "@graph": [breadcrumb, collection].map(({ "@context": _c, ...n }) => n), "@context": "https://schema.org" })}</script>
       </Helmet>
+      <SsrJsonLd data={{ "@graph": [breadcrumb, collection].map(({ "@context": _c, ...n }) => n), "@context": "https://schema.org" }} />
       <Header />
       <main id="main-content" className="flex-1">
         <section className="border-b border-border/40 py-10 md:py-14">

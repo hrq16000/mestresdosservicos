@@ -82,8 +82,8 @@ const STEP_LABELS = ["Serviço", "Local", "Tamanho", "Urgência", "Contato"];
 
 const OrcamentoQuiz = () => {
   const [step, setStep] = useState(0);
-  const [serviceSlug, setServiceSlug] = useState(SERVICES[0].slug);
-  const [city, setCity] = useState("Curitiba");
+  const [serviceSlug, setServiceSlug] = useState("");
+  const [city, setCity] = useState("");
   const [bairro, setBairro] = useState("");
   const [duration, setDuration] = useState("30");
   const [installationDraft, setInstallationDraft] = useState(newInstallationDraft);
@@ -93,10 +93,11 @@ const OrcamentoQuiz = () => {
   const installSummary = installationSummary(installationDraft);
   const installQuote = draftEstimate(installationDraft);
   const installationReady = validInstallationScope(installationDraft) && installDescription.trim().length >= 5;
-  const [urgency, setUrgency] = useState("semana");
+  const [urgency, setUrgency] = useState("");
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
+  const [installationAccepted, setInstallationAccepted] = useState(false);
   const [endereco, setEndereco] = useState("");
   const [complemento, setComplemento] = useState("");
   const [addressConfirmed, setAddressConfirmed] = useState(false);
@@ -148,11 +149,7 @@ const OrcamentoQuiz = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Auto-preenchimento silencioso ao entrar no Step 1:
-  //   - se permissão de GPS já é "granted", dispara GPS sem ruído
-  //   - se "denied", cai direto para IP com aviso discreto
-  //   - se "prompt"/desconhecido, dispara IP em background (não chama GPS sem clique)
-  // Nunca sobrescreve campos que o usuário já tocou.
+  // Sugestão aproximada por IP ao entrar na etapa de local. GPS exige clique explícito.
   useEffect(() => {
     if (step !== 1 || ipAutoFiredRef.current) return;
     ipAutoFiredRef.current = true;
@@ -179,14 +176,6 @@ const OrcamentoQuiz = () => {
         });
       };
 
-      if (perm === "granted") {
-        const { loc } = await detectByGPSDetailed();
-        if (cancelled) return;
-        if (loc) {
-          applyLoc(loc, "gps");
-          return;
-        }
-      }
       if (perm === "denied") {
         setGeoNotice("Permissão de localização bloqueada — usando localização aproximada por rede.");
         trackLocation("gps_denied", { surface: "orcamento_page" });
@@ -220,14 +209,14 @@ const OrcamentoQuiz = () => {
 
   // Persiste a escolha manual de cidade/bairro no localStorage para reaproveitamento global.
   useEffect(() => {
-    if (!city) return;
+    if (!city || (!cityTouched && !bairroTouched && !addressConfirmed)) return;
     const trimmed = bairro.trim();
     setUserLocation({
       city,
       neighborhood: trimmed || undefined,
       source: "manual",
     });
-  }, [city, bairro]);
+  }, [city, bairro, cityTouched, bairroTouched, addressConfirmed]);
 
   // Quando o usuário confirma o endereço, guarda como "último confirmado".
   useEffect(() => {
@@ -250,8 +239,14 @@ const OrcamentoQuiz = () => {
     return { svc, dur, urg, min, max };
   }, [serviceSlug, duration, urgency]);
 
+  const validLocation = !!city && bairro.trim().length >= 2 && endereco.trim().length >= 5 && addressConfirmed;
+  const validUrgency = URGENCIES.some((u) => u.value === urgency);
   const next = () => {
-    if (step === 2 && installationActive && !installationReady) { toast.error("Informe o escopo e quantidades/tempo válidos, ou escolha sob orçamento."); return; }
+    if (step === 0 && !serviceSlug) { toast.error("Selecione o serviço."); return; }
+    if (step === 1 && installationActive && !validLocation) { toast.error("Informe e confirme cidade, bairro e endereço."); return; }
+    if (step === 2 && installationActive && !installationReady) { toast.error("Descreva o serviço e informe quantidades/tempo válidos, ou escolha sob orçamento."); return; }
+    if (step === 3 && !validUrgency) { toast.error("Selecione a urgência."); return; }
+    setInstallationAccepted(false);
     setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
   };
   const prev = () => setStep((s) => Math.max(s - 1, 0));
@@ -271,26 +266,29 @@ const OrcamentoQuiz = () => {
   ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
+    if (installationActive && !validLocation) { setStep(1); toast.error("Informe e confirme cidade, bairro e endereço."); return; }
     if (installationActive && !installationReady) { setStep(2); toast.error("Revise o pedido e a estimativa."); return; }
-    if (nome.trim().length < 2 || telefone.replace(/\D/g, "").length < 10) {
+    if (!validUrgency) { setStep(3); toast.error("Selecione a urgência."); return; }
+    if (installationActive && !installationAccepted) { toast.error("Revise e aceite as condições antes de enviar."); return; }
+    if (nome.trim().length < 2 || !/^\d{10,11}$/.test(telefone.replace(/\D/g, ""))) {
       toast.error("Preencha nome e WhatsApp para continuar.");
       return;
     }
     if (cta === "whatsapp") {
       if (!city) {
-        toast.error("Selecione a cidade antes de enviar.");
+        setStep(1); toast.error("Selecione a cidade antes de enviar.");
         return;
       }
       if (bairro.trim().length < 2) {
-        toast.error("Informe o bairro antes de enviar.");
+        setStep(1); toast.error("Informe o bairro antes de enviar.");
         return;
       }
       if (endereco.trim().length < 5) {
-        toast.error("Informe o endereço (rua e número) antes de enviar.");
+        setStep(1); toast.error("Informe o endereço (rua e número) antes de enviar.");
         return;
       }
       if (!addressConfirmed) {
-        toast.error("Confirme que o endereço está correto antes de enviar.");
+        setStep(1); toast.error("Confirme que o endereço está correto antes de enviar.");
         return;
       }
     }
@@ -395,7 +393,7 @@ const OrcamentoQuiz = () => {
                     <button
                       key={s.slug}
                       type="button"
-                      onClick={() => { if (s.slug !== serviceSlug) { setInstallationDraft(newInstallationDraft()); setInstallationNotes(""); } setServiceSlug(s.slug); next(); }}
+                      onClick={() => { if (s.slug !== serviceSlug) { setInstallationDraft(newInstallationDraft()); setInstallationNotes(""); setUrgency(""); } setServiceSlug(s.slug); setStep(1); }}
                       className={`text-left rounded-lg border p-3 transition hover:border-primary hover:bg-primary/5 ${serviceSlug === s.slug ? "border-primary bg-primary/5" : "border-border"}`}
                     >
                       <div className="font-semibold text-sm">{s.label}</div>
@@ -476,17 +474,18 @@ const OrcamentoQuiz = () => {
                   <p className="text-[11px] text-muted-foreground -mt-3">{geoNotice}</p>
                 )}
                 <div className="space-y-1">
-                  <Label>Cidade</Label>
+                  <Label htmlFor="orc-city">Cidade</Label>
                   <Select value={city} onValueChange={(v) => { setCity(v); setCityTouched(true); setAddressConfirmed(false); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="orc-city"><SelectValue placeholder="Selecione a cidade" /></SelectTrigger>
                     <SelectContent className="bg-background z-50">
                       {CITIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label>Bairro (opcional)</Label>
+                  <Label htmlFor="orc-bairro">{installationActive ? "Bairro *" : "Bairro (opcional)"}</Label>
                   <Input
+                    id="orc-bairro"
                     ref={bairroInputRef}
                     list="orc-bairros-history"
                     value={bairro}
@@ -540,8 +539,9 @@ const OrcamentoQuiz = () => {
                   )}
                 </div>
                 <div className="space-y-1">
-                  <Label>Endereço (opcional)</Label>
+                  <Label htmlFor="orc-endereco">{installationActive ? "Endereço *" : "Endereço (opcional)"}</Label>
                   <Input
+                    id="orc-endereco"
                     list="orc-enderecos-history"
                     value={endereco}
                     onChange={(e) => { setEndereco(e.target.value); setAddressConfirmed(false); }}
@@ -638,7 +638,13 @@ const OrcamentoQuiz = () => {
                   <InstallationQuoteReview value={installationDraft} />
                   <p className="text-sm break-words"><strong>Pedido:</strong> {installDescription}</p>
                   {!installSummary && <p className="text-sm">Valor sob orçamento, a confirmar antes da contratação.</p>}
-                  <Button variant="outline" onClick={() => setStep(2)}>Editar pedido e estimativa</Button>
+                   <p className="text-sm break-words"><strong>Local:</strong> {bairro}, {city} · {endereco}</p>
+                   <p className="text-sm"><strong>Urgência:</strong> {result.urg.label}</p>
+                   <div className="flex flex-wrap gap-2">
+                     <Button variant="outline" onClick={() => setStep(1)}>Editar local</Button>
+                    <Button variant="outline" onClick={() => setStep(2)}>Editar pedido e estimativa</Button>
+                     <Button variant="outline" onClick={() => setStep(3)}>Editar urgência</Button>
+                   </div>
                 </> : <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 text-center">
                   <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
                   <div className="font-display text-3xl font-bold text-primary tabular-nums mt-1">
@@ -651,17 +657,17 @@ const OrcamentoQuiz = () => {
 
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex gap-2">
                   <ShieldCheck className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                  <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
+                   {installationActive ? <span><strong>Estimativa de mão de obra:</strong> valor e escopo sujeitos a confirmação. Se for necessária visita de diagnóstico, a política vigente será informada antes da contratação.</span> : <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>}
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label>Nome *</Label>
-                    <Input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={120} required />
+                   <Label htmlFor="orc-nome">Nome *</Label>
+                   <Input id="orc-nome" value={nome} onChange={(e) => setNome(e.target.value)} maxLength={120} required />
                   </div>
                   <div className="space-y-1">
-                    <Label>WhatsApp *</Label>
-                    <Input value={telefone} onChange={(e) => setTelefone(e.target.value)} placeholder="(41) 99999-9999" inputMode="tel" maxLength={20} required />
+                   <Label htmlFor="orc-telefone">WhatsApp *</Label>
+                   <Input id="orc-telefone" value={telefone} onChange={(e) => setTelefone(e.target.value)} placeholder="(41) 99999-9999" inputMode="tel" maxLength={20} required />
                   </div>
                 </div>
 
@@ -675,9 +681,14 @@ const OrcamentoQuiz = () => {
                   </Button>}
                 </div>
 
-                <p className="text-[11px] text-muted-foreground text-center">
+                {installationActive ? (
+                  <Label className="flex items-start gap-2 rounded-md border p-3 text-xs leading-relaxed">
+                    <Checkbox checked={installationAccepted} onCheckedChange={(v) => setInstallationAccepted(v === true)} />
+                    <span>Revisei os dados e li a <Link to="/termos-orcamento" className="underline" target="_blank" rel="noopener">política de orçamento</Link>. A estimativa não confirma contratação nem agendamento.</span>
+                  </Label>
+                ) : <p className="text-[11px] text-muted-foreground text-center">
                   Ao continuar você concorda com a <Link to="/termos-orcamento" className="underline">política de diagnóstico</Link>.
-                </p>
+                </p>}
               </section>
             )}
 

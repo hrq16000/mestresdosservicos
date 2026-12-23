@@ -1,4 +1,5 @@
 import { Helmet } from "@/lib/helmet-compat";
+import SsrJsonLd from "./SsrJsonLd";
 import { Link, useParams } from "@/lib/router-compat";
 import NotFound from "@/pages/NotFound";
 import { MapPin, Check, Star, Clock, Shield } from "lucide-react";
@@ -247,16 +248,17 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description.slice(0, 160)} />
         <meta property="og:url" content={url} />
-        {/* Um único bloco JSON-LD por rota (grafo), sem repetir entidades. */}
+        {/* Entidades comerciais e FAQ legadas preservadas; breadcrumb tem emissão SSR própria abaixo. */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
-            "@graph": [localBusinessSchema(data), serviceSchema(data), faqSchema, breadcrumb].map(
+            "@graph": [localBusinessSchema(data), serviceSchema(data), faqSchema].map(
               ({ "@context": _ctx, ...node }) => node,
             ),
           })}
         </script>
       </Helmet>
+      <SsrJsonLd data={breadcrumb} />
       <Header />
       <main id="main-content">
         <section className="bg-hero py-12 md:py-20">

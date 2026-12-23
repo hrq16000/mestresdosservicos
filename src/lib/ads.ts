@@ -34,6 +34,15 @@ export const hasAdsConsent = (): boolean => {
  * Consent Mode v2: sincroniza o estado de consentimento com o gtag.
  * A personalização de anúncios só é liberada após o aceite explícito.
  */
+const loadGoogleTag = () => {
+  if (typeof document === "undefined" || document.querySelector('script[data-mds-google-tag="1"]')) return;
+  const script = document.createElement("script");
+  script.async = true;
+  script.dataset.mdsGoogleTag = "1";
+  script.src = "https://www.googletagmanager.com/gtag/js?id=AW-17779990894";
+  document.head.appendChild(script);
+};
+
 export const updateConsentMode = (preferences: ConsentPreferences | boolean) => {
   if (typeof window === "undefined") return;
   const g = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
@@ -49,6 +58,8 @@ export const updateConsentMode = (preferences: ConsentPreferences | boolean) => 
     ad_personalization: ads,
     analytics_storage: analytics,
   });
+  // A decisão positiva já está na fila, antes do primeiro carregamento.
+  if (selected.analytics || selected.ads) loadGoogleTag();
 };
 
 export const getConsentSessionId = (): string => {

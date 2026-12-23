@@ -70,12 +70,18 @@ const buildHref = (c: Chip) => {
   return `https://wa.me/5541997452053?text=${encodeURIComponent(msg)}`;
 };
 
+// Fallback para uso isolado: a captura global impede propagação no portal.
+// O listener genérico ignora este CTA e o interceptor registra o contexto.
 const Chip = ({ c, surface }: { c: Chip; surface: string }) => (
   <a
     href={buildHref(c)}
     target="_blank"
     rel="noopener noreferrer"
+    data-cta-tracked="true"
     onClick={() => trackWhatsApp({ surface, label: c.label, city: c.city, neighborhood: c.bairro })}
+    data-cta-surface={surface}
+    data-cta-city={c.city}
+    data-cta-neighborhood={c.bairro}
     className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-card px-2.5 py-1.5 text-[11px] md:text-xs font-medium text-foreground hover:border-secondary/60 hover:bg-secondary/10 transition-colors whitespace-nowrap"
   >
     <MapPin className="h-3 w-3 text-primary" />

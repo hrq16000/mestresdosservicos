@@ -95,12 +95,29 @@ function assertCommon(route: string, nodes: Node[]) {
   }
 }
 
+// Validar também a resposta HTML sem depender do Helmet pós-hidratação.
+async function assertInitialBreadcrumb(route: string, response: { text(): Promise<string> } | null) {
+  const html = await response?.text() ?? "";
+  const nodes: Node[] = [];
+  function walk(n: any) {
+    if (Array.isArray(n)) return n.forEach(walk);
+    if (!n || typeof n !== "object") return;
+    if (Array.isArray(n["@graph"])) n["@graph"].forEach(walk);
+    if (n["@type"]) nodes.push(n);
+  }
+  for (const m of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    walk(JSON.parse(m[1]));
+  }
+  expect(nodes.filter((n) => types(n).includes("BreadcrumbList")), `${route}: BreadcrumbList não entregue no HTML inicial`).toHaveLength(1);
+}
+
 const SAMPLE = localRoutesFromSitemaps(8);
 
 for (const route of SAMPLE) {
   test(`Rich Results válidos em ${route}`, async ({ page }) => {
     const res = await page.goto(route, { waitUntil: "networkidle" });
     expect(res?.status(), `${route}: HTTP`).toBe(200);
+    await assertInitialBreadcrumb(route, res);
     const nodes = await graphOf(page);
     assertCommon(route, nodes);
 
@@ -118,6 +135,7 @@ for (const route of SAMPLE) {
 test("hub /diretorio-de-localidades com CollectionPage/ItemList válido", async ({ page }) => {
   const res = await page.goto("/diretorio-de-localidades", { waitUntil: "networkidle" });
   expect(res?.status()).toBe(200);
+  await assertInitialBreadcrumb("/diretorio-de-localidades", res);
   const nodes = await graphOf(page);
   assertCommon("/diretorio-de-localidades", nodes);
   const hub = nodes.find((n) => types(n).some((t) => ["CollectionPage", "ItemList"].includes(t)));

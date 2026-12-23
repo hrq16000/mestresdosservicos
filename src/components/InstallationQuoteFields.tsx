@@ -9,6 +9,7 @@ export function InstallationQuoteReview({ value }: { value: InstallationDraft })
     <section className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm" aria-label="Revisão da estimativa">
       <p className="font-semibold">Sua prévia de orçamento</p>
       <p className="mt-1 break-words text-xs leading-relaxed">{installationSummary(value)}</p>
+      <a className="mt-2 inline-flex min-h-11 items-center text-xs font-medium underline" href="https://www.instagram.com/mestresDosServicos" target="_blank" rel="noopener noreferrer">Conheça nosso trabalho no Instagram</a>
     </section>
   );
 }
@@ -22,7 +23,7 @@ export default function InstallationQuoteFields({ value, onChange }: Props) {
     return Number.isSafeInteger(n) && n >= 0 && n <= max ? n : 0;
   };
   return (
-    <fieldset className="space-y-3 rounded-lg border border-border bg-card p-3">
+    <fieldset className="min-w-0 max-w-full space-y-3 rounded-lg border border-border bg-card p-3">
       <legend className="px-1 text-sm font-semibold">Simular mão de obra (opcional)</legend>
       <p className="text-xs text-muted-foreground">Escolha uma modalidade. O preço é uma estimativa, não uma contratação.</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -90,3 +91,4 @@ export default function InstallationQuoteFields({ value, onChange }: Props) {
     </fieldset>
   );
 }
+

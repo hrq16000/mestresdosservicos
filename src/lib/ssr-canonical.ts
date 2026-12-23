@@ -4,7 +4,7 @@ export const CANONICAL_ORIGIN = "https://www.mestredosservicos.com.br";
 export const SSR_CANONICAL_ID = "mds-ssr-canonical";
 
 const STATIC_PATHS = new Set([
-  "/", "/servicos", "/locais", "/precos", "/orcamento-quiz", "/hub-prestadores", "/blog", "/contato",
+  "/", "/servicos", "/locais", "/diretorio-de-localidades", "/areas-atendidas", "/precos", "/orcamento-quiz", "/hub-prestadores", "/blog", "/contato",
   "/curitiba", "/sao-jose-dos-pinhais", "/pinhais", "/colombo", "/araucaria", "/campo-largo",
   "/tecnicos", "/eletronicos", "/construcao", "/eletrica", "/hidraulica", "/pintura",
   "/marido-de-aluguel", "/informatica", "/cftv", "/montagem-moveis",

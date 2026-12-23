@@ -9,7 +9,7 @@ import {
 import type { QueryClient } from "@tanstack/react-query";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "@/lib/helmet-compat";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -19,7 +19,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import SafeTooltipProvider from "@/components/SafeTooltipProvider";
 import ScrollToTop from "@/components/ScrollToTop";
 import GlobalWhatsAppQuizInterceptor from "@/components/GlobalWhatsAppQuizInterceptor";
-import GlobalLocationPrompt from "@/components/GlobalLocationPrompt";
 import GlobalCtaTracking from "@/components/GlobalCtaTracking";
 import SchedulingSchema from "@/components/SchedulingSchema";
 import CanonicalManager from "@/components/CanonicalManager";
@@ -41,14 +40,17 @@ const DEFAULT_DESCRIPTION =
 const GTAG_INLINE = `window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 (function () {
-  var granted = false;
-  try { granted = localStorage.getItem('mds_consent') === 'granted'; } catch (e) {}
-  var v = granted ? 'granted' : 'denied';
+  var choice = '';
+  try { choice = localStorage.getItem('mds_consent') || ''; } catch (e) {}
+  // O banner está no SSR; só o apresenta na primeira pintura quando necessário.
+  if (!choice) document.documentElement.setAttribute('data-mds-cookie-visible', '');
+  var v = choice === 'granted' ? 'granted' : 'denied';
+  var analytics = choice === 'granted' || choice === 'analytics' ? 'granted' : 'denied';
   gtag('consent', 'default', {
     ad_storage: v,
     ad_user_data: v,
     ad_personalization: v,
-    analytics_storage: v,
+    analytics_storage: analytics,
     functionality_storage: 'granted',
     security_storage: 'granted',
     wait_for_update: 500
@@ -214,11 +216,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Performance: preconnect a domínios críticos para reduzir LCP/INP
       { rel: "preconnect", href: "https://wa.me", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://wa.me" },
-      { rel: "preconnect", href: "https://www.googletagmanager.com", crossOrigin: "anonymous" },
-      { rel: "dns-prefetch", href: "https://www.googletagmanager.com" },
       { rel: "preconnect", href: "https://vylpjfshosvsyntqwbmc.supabase.co", crossOrigin: "anonymous" },
       { rel: "dns-prefetch", href: "https://vylpjfshosvsyntqwbmc.supabase.co" },
-      { rel: "preconnect", href: "https://pagead2.googlesyndication.com", crossOrigin: "anonymous" },
       // Preloads de fontes críticas (latin)
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/montserrat-latin-400-normal.woff2", crossOrigin: "anonymous" },
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/montserrat-latin-600-normal.woff2", crossOrigin: "anonymous" },
@@ -255,8 +254,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "alternate", hrefLang: "x-default", href: `${SITE}/` },
     ],
     scripts: [
-      // Google tag (gtag.js) + Consent Mode v2
-      { src: "https://www.googletagmanager.com/gtag/js?id=AW-17779990894", async: true },
+      // Fila local Consent Mode v2; ads.ts carrega o script após o aceite.
       { children: GTAG_INLINE },
       // LocalBusiness Schema (Rich Results)
       { type: "application/ld+json", children: LOCAL_BUSINESS_JSONLD },
@@ -273,13 +271,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootShell({ children }: { children: ReactNode }) {
   const { pathname, searchStr } = useLocation();
   const canonical = canonicalHeadLinks(staticCanonicalPath(pathname, searchStr))[0];
+  // Mesma geometria desde o HTML SSR; o initRootClient preserva classes
+  // adicionais do body e atualiza somente estas classes nas transições SPA.
+  const [initialRouteClass] = useState(() => pathname.startsWith("/admin") ? "route-admin" : pathname.startsWith("/local") ? "route-local" : pathname === "/" || pathname === "/index" ? "route-home" : undefined);
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <HeadContent />
         {canonical && <link {...canonical} />}
       </head>
-      <body>
+      <body className={initialRouteClass}>
         {children}
         <Scripts />
       </body>
@@ -305,7 +306,6 @@ function RootComponent() {
             <ScrollToTop />
             <InstantNavBridge />
             <GlobalWhatsAppQuizInterceptor />
-            <GlobalLocationPrompt />
             <GlobalCtaTracking />
             <SchedulingSchema />
             <CanonicalManager />

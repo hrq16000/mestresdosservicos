@@ -24,14 +24,17 @@ export interface SchedulingContext {
   savedAt: number;
 }
 
-export const buildSchedulingContext = (): SchedulingContext => {
+export const buildSchedulingContext = (selection: { city?: string; neighborhood?: string } = {}): SchedulingContext => {
   const path = typeof window !== "undefined" ? window.location.pathname : "/";
   const route = detectRouteContext(path);
   const stored = typeof window !== "undefined" ? getUserLocation() : null;
 
-  const city = route.city || stored?.city || undefined;
-  const neighborhood = route.neighborhood || stored?.neighborhood || undefined;
-  const locationSource: SchedulingContext["locationSource"] = route.city
+  const city = selection.city || route.city || stored?.city || undefined;
+  // Não mistura bairro de outra cidade (ou IP antigo) com escolha explícita.
+  const neighborhood = selection.city ? selection.neighborhood
+    : route.city ? route.neighborhood
+    : stored?.neighborhood || undefined;
+  const locationSource: SchedulingContext["locationSource"] = selection.city || route.city
     ? "page"
     : stored?.city
       ? "stored"

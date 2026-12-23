@@ -61,7 +61,7 @@ export function trackClick(params: TrackParams) {
       typeof localStorage !== "undefined"
         ? localStorage.getItem("mds_consent")
         : null;
-    const consent = consentRaw === "granted";
+    const consent = consentRaw === "granted" || consentRaw === "analytics";
     const isEssential = params.event === "whatsapp_quiz_submit";
     if (!consent && !isEssential) {
       return;

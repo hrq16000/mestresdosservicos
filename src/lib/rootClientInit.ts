@@ -2,7 +2,6 @@
 // Called once from __root.tsx's RootComponent useEffect (client only).
 import { initWebVitals } from "./webVitals";
 import { initErrorMonitor } from "./errorMonitor";
-import { initSentry } from "./sentry";
 
 let initialized = false;
 
@@ -17,7 +16,12 @@ export function initRootClient() {
   const ric =
     (window as unknown as { requestIdleCallback?: (cb: () => void) => number })
       .requestIdleCallback || ((cb: () => void) => setTimeout(cb, 250));
-  ric(() => initSentry());
+  // Não transfere/avalia o SDK (incluindo replay) quando não há DSN.
+  // Com DSN, carrega o módulo fora do caminho inicial; errorMonitor segue ativo.
+  const env = (import.meta as unknown as { env?: Record<string, string> }).env ?? {};
+  if (env.VITE_SENTRY_DSN) {
+    ric(() => { void import("./sentry").then(({ initSentry }) => initSentry()).catch(() => {}); });
+  }
 
   /**
    * Recuperação de chunks inválidos após deploy novo.
@@ -100,6 +104,10 @@ export function initRootClient() {
         // Não aplica scroll-reveal em páginas de bairro×serviço (/local)
         // — prioriza LCP/CLS estáveis para SEO local.
         if (window.location.pathname.startsWith("/local")) return;
+        // A Home mobile já tem o conteúdo SSR visível. Evita observar e
+        // animar centenas de nós fora da dobra em aparelhos mais lentos.
+        if ((window.location.pathname === "/" || window.location.pathname === "/index")
+          && window.matchMedia("(max-width: 767px)").matches) return;
         root.querySelectorAll<HTMLElement>("section:not([data-reveal])").forEach((el) => {
           // Skip se estiver dentro de áreas críticas/admin marcadas com data-no-reveal
           if (el.closest("[data-no-reveal]")) return;

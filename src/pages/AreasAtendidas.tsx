@@ -1,4 +1,5 @@
 import { Helmet } from "@/lib/helmet-compat";
+import SsrJsonLd from "@/components/SsrJsonLd";
 import { Link } from "@/lib/router-compat";
 import { MapPin } from "lucide-react";
 import Header from "@/components/Header";
@@ -159,8 +160,9 @@ const AreasAtendidas = () => (
       <meta property="og:title" content="Áreas atendidas | Mestre dos Serviços" />
       <meta property="og:url" content={CANONICAL} />
       <meta property="og:type" content="website" />
-      <script type="application/ld+json">{JSON.stringify(schema)}</script>
+      <script type="application/ld+json">{JSON.stringify({ ...schema, "@graph": schema["@graph"].filter((node) => node["@type"] === "FAQPage") })}</script>
     </Helmet>
+    <SsrJsonLd data={{ ...schema, "@graph": schema["@graph"].filter((node) => node["@type"] !== "FAQPage") }} />
 
     <Header />
 

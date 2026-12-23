@@ -35,8 +35,9 @@ const BAIRRO_ROUTES = [
 
 /** O banner de cookies também é role=dialog e atrapalha os seletores. */
 async function fecharCookies(page: Page) {
-  const btn = page.getByRole("button", { name: /só analytics|aceitar todos|recusar/i }).first();
-  if (await btn.isVisible().catch(() => false)) await btn.click().catch(() => {});
+  const banner = page.getByRole("dialog", { name: "Aviso de cookies" });
+  await banner.getByRole("button", { name: "Recusar cookies de medição" }).click();
+  await expect(banner).toBeHidden();
 }
 
 async function abrirTriagem(page: Page) {
@@ -44,7 +45,7 @@ async function abrirTriagem(page: Page) {
   const cta = page.getByTestId("whatsapp-cta-button").first();
   await expect(cta).toBeVisible({ timeout: 20_000 });
   await cta.click();
-  const dialog = page.getByRole("dialog").last();
+  const dialog = page.getByRole("dialog", { name: /como funciona o atendimento|atendimento via whatsapp/i });
   await expect(dialog).toBeVisible({ timeout: 20_000 });
   return dialog;
 }
@@ -55,8 +56,9 @@ async function abrirTriagem(page: Page) {
  */
 async function avancarParaEtapa1(page: Page) {
   const dialog = await abrirTriagem(page);
-  const comecar = page.getByRole("button", { name: /entendi, começar/i }).first();
-  if (await comecar.isVisible().catch(() => false)) await comecar.click();
+  const comecar = dialog.getByRole("button", { name: /entendi, começar/i });
+  await expect(comecar).toBeVisible();
+  await comecar.click();
   await expect(page.getByTestId("quiz-context-summary").first()).toBeVisible({ timeout: 15_000 });
   return dialog;
 }
@@ -64,6 +66,11 @@ async function avancarParaEtapa1(page: Page) {
 test.describe("Matriz de CTAs de WhatsApp — mensagem pré-preenchida", () => {
   test.beforeEach(async ({ page }) => {
     await page.addInitScript(() => window.localStorage.clear());
+    await page.route("**/*", route => {
+      const url = new URL(route.request().url());
+      return (url.hostname === "localhost" || url.hostname === "127.0.0.1") && route.request().method() === "GET"
+        ? route.continue() : route.abort();
+    });
     await blockGeo(page);
   });
 

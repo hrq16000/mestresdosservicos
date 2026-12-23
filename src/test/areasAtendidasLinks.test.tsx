@@ -45,16 +45,23 @@ describe("/areas-atendidas — links internos e JSON-LD", () => {
     expect(new Set(all).size).toBe(all.length);
   });
 
-  it("emite um único bloco JSON-LD, sem FAQPage/BreadcrumbList duplicados", async () => {
+  it("emite SEO SSR e FAQ hidratado sem FAQPage/BreadcrumbList duplicados", async () => {
     renderPage();
     let blocks: LdBlock[] = [];
     await waitFor(() => {
-      blocks = Array.from(document.head.querySelectorAll('script[type="application/ld+json"]')).map((s) =>
+      blocks = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map((s) =>
         JSON.parse(s.textContent || "{}") as LdBlock,
       );
-      expect(blocks.length).toBe(1);
+      expect(blocks.length).toBe(2);
+      expect(blocks.flatMap((b) => (b["@graph"] ?? [b]).map((n) => n["@type"]))).toContain("FAQPage");
     });
     const types = blocks.flatMap((b) => (b["@graph"] ?? [b]).map((n) => n["@type"]));
+    const ssr = [...document.body.querySelectorAll('script[type="application/ld+json"]')].flatMap((s) => {
+      const b = JSON.parse(s.textContent || "{}") as LdBlock;
+      return (b["@graph"] ?? [b]).map((n) => n["@type"]);
+    });
+    expect(ssr.filter((t) => t === "BreadcrumbList")).toHaveLength(1);
+    expect(ssr.filter((t) => t === "ItemList")).toHaveLength(2);
     expect(types.filter((t) => t === "FAQPage")).toHaveLength(1);
     expect(types.filter((t) => t === "BreadcrumbList")).toHaveLength(1);
     expect(types.filter((t) => t === "LocalBusiness")).toHaveLength(0);

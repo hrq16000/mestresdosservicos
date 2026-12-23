@@ -153,17 +153,21 @@ const IP_PROVIDERS: IPProvider[] = [
   },
 ];
 
-export const detectByIP = async (): Promise<UserLocation | null> => {
+async function requestIpLocation(): Promise<UserLocation | null> {
+  const initial = getUserLocation();
   for (const p of IP_PROVIDERS) {
     try {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), 4000);
-      const res = await fetch(p.url, { cache: "no-store", signal: ctrl.signal });
-      clearTimeout(t);
+      const res = await fetch(p.url, { cache: "no-store", signal: ctrl.signal }).finally(() => clearTimeout(t));
       if (!res.ok) continue;
       const data = await res.json();
       const parsed = p.parse(data);
       if (!parsed?.city) continue;
+      // Não sobrescreve a escolha explícita feita enquanto a rede respondia.
+      const current = getUserLocation();
+      if (current && (current.source === "manual" || current.source === "gps") &&
+          (current.updatedAt !== initial?.updatedAt || current.city !== initial?.city || current.neighborhood !== initial?.neighborhood || current.source !== initial?.source)) return current;
       return setUserLocation({
         city: String(parsed.city),
         neighborhood: undefined,
@@ -177,6 +181,14 @@ export const detectByIP = async (): Promise<UserLocation | null> => {
     }
   }
   return null;
+}
+
+// Hero, banner e funil compartilham uma única cascata concorrente.
+let ipInFlight: Promise<UserLocation | null> | null = null;
+export const detectByIP = (): Promise<UserLocation | null> => {
+  if (typeof window === "undefined") return Promise.resolve(null);
+  if (!ipInFlight) ipInFlight = requestIpLocation().finally(() => { ipInFlight = null; });
+  return ipInFlight;
 };
 
 // GPS + reverse geocode via OpenStreetMap (Nominatim). Returns city + neighborhood when available.

@@ -253,15 +253,14 @@
 
 @layer utilities {
   /* Scroll-reveal global — fade-in suave + leve translate */
-  [data-reveal] {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 600ms ease-out, transform 600ms ease-out;
-    will-change: opacity, transform;
-  }
+  /* O HTML SSR permanece visível antes, durante e após a hidratação.
+     Animação só na entrada da viewport, sem esconder texto/LCP já pintado. */
   [data-reveal].is-revealed {
-    opacity: 1;
-    transform: translateY(0);
+    animation: reveal-visible 420ms ease-out both;
+  }
+  @keyframes reveal-visible {
+    from { transform: translateY(7px); }
+    to { transform: translateY(0); }
   }
 
   /* Card lift sutil */
@@ -360,8 +359,11 @@
   @media (prefers-reduced-motion: reduce) {
     [data-reveal],
     [data-reveal].is-revealed,
+    .hero-reveal,
+    .hero-reveal .animate-fade-in,
     .card-lift,
     .cta-shine::after {
+      animation: none !important;
       transition: none !important;
       transform: none !important;
       opacity: 1 !important;
@@ -372,12 +374,14 @@
 @layer utilities {
   /* Hero do Home: fade-in + leve scale (uma vez no mount) */
   .hero-reveal {
-    animation: hero-reveal 900ms ease-out both;
-    will-change: opacity, transform;
+    animation: hero-reveal 420ms ease-out both;
+  }
+  .hero-reveal .animate-fade-in {
+    animation-name: reveal-visible;
   }
   @keyframes hero-reveal {
-    0% { opacity: 0; transform: scale(0.985); }
-    100% { opacity: 1; transform: scale(1); }
+    0% { transform: scale(0.995); }
+    100% { transform: scale(1); }
   }
 
   /* ============================================================
@@ -400,8 +404,8 @@
   [data-reveal].is-revealed .grid > *:nth-child(n+7) { animation-delay: 310ms; }
 
   @keyframes subtle-rise {
-    0%   { opacity: 0; transform: translateY(10px); }
-    100% { opacity: 1; transform: translateY(0); }
+    0%   { transform: translateY(7px); }
+    100% { transform: translateY(0); }
   }
 
   /* Card lift global automático — qualquer card padrão ganha elevação leve */
@@ -409,7 +413,6 @@
   .shadow-card,
   [class*="rounded-2xl"].bg-card {
     transition: transform 240ms ease-out, box-shadow 240ms ease-out, border-color 240ms ease-out;
-    will-change: transform;
   }
   a.bg-card:hover,
   .shadow-card:hover,
@@ -794,5 +797,25 @@
     }
     .interactive:hover,
     .interactive:active { transform: none; }
+  }
+}
+
+/* Banner de consentimento no HTML inicial, sem flash para decisão persistida
+ * ou visitante sem JavaScript. Não retarda a primeira pintura esperando React. */
+html:not([data-mds-cookie-visible]) [data-mds-cookie-banner] {
+  display: none !important;
+}
+
+/* Home mobile: mantém conteúdo/links no HTML e a interação acessível.
+ * O navegador desenha as seções abaixo da dobra quando se aproximam da
+ * viewport; a altura medida é reutilizada na rolagem seguinte. */
+@media (max-width: 767px) {
+  body.route-home main > section:nth-of-type(n + 4) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+  }
+  body.route-home .hero-reveal,
+  body.route-home .hero-reveal .animate-fade-in {
+    animation: none !important;
   }
 }
