@@ -86,11 +86,15 @@
 /* v3 container config: center + 2rem padding + single 1400px cap */
 @utility container {
   width: 100%;
+  max-width: 1400px;
   margin-inline: auto;
-  padding-inline: 2rem;
-  @media (min-width: 1400px) {
-    max-width: 1400px;
-  }
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+  /* Keep the page shell fluid between breakpoints instead of snapping to narrower widths. */
+  @media (width >= 40rem) { max-width: 1400px; }
+  @media (width >= 48rem) { max-width: 1400px; }
+  @media (width >= 64rem) { max-width: 1400px; }
+  @media (width >= 80rem) { max-width: 1400px; }
+  @media (width >= 96rem) { max-width: 1400px; }
 }
 
 :root {
