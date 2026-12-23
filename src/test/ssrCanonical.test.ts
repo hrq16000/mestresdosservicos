@@ -6,7 +6,7 @@ import { CAPITAIS_POR_REGIAO } from "@/data/capitaisBrasil";
 
 describe("canonical SSR das rotas revisadas", () => {
   it("mantém host e caminhos das páginas principais, sem UTMs ou barras extras", () => {
-    for (const path of ["/", "/servicos", "/orcamento-quiz", "/curitiba", "/sao-jose-dos-pinhais", "/cftv", "/montagem-moveis"]) {
+    for (const path of ["/", "/servicos", "/diretorio-de-localidades", "/areas-atendidas", "/orcamento-quiz", "/curitiba", "/sao-jose-dos-pinhais", "/cftv", "/montagem-moveis"]) {
       expect(canonicalHeadLinks(staticCanonicalPath(path, "?utm_source=teste"))).toEqual([
         { rel: "canonical", href: CANONICAL_ORIGIN + path, id: SSR_CANONICAL_ID },
       ]);
