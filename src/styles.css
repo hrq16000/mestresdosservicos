@@ -796,3 +796,13 @@
     .interactive:active { transform: none; }
   }
 }
+
+/* Home premium: evitar ocultação inicial e pulsação/shine decorativo no CTA. */
+[data-premium-home-hero] .cta-glow::before,
+[data-premium-home-hero] .cta-shine::after {
+  animation: none !important;
+  content: none;
+}
+[data-premium-home-hero] .interactive {
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}

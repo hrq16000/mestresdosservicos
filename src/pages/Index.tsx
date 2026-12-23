@@ -23,7 +23,6 @@ const HomeFAQ = lazy(() => import("@/components/HomeFAQ"));
 const PriceSection = lazy(() => import("@/components/PriceSection"));
 const LocationsSection = lazy(() => import("@/components/LocationsSection"));
 const TopServicesByCitySection = lazy(() => import("@/components/TopServicesByCitySection"));
-const SocialProofNotifications = lazy(() => import("@/components/SocialProofNotifications"));
 const ExitIntentPopup = lazy(() => import("@/components/ExitIntentPopup"));
 
 const Index = () => {
@@ -227,16 +226,16 @@ const Index = () => {
       
       <div className="min-h-screen flex flex-col">
         <Header />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1" data-no-reveal>
           <Hero />
           <section className="py-6 bg-background" aria-label="Provas de confiança">
             <div className="container max-w-4xl">
               <TrustStrip />
             </div>
           </section>
-          <NearYouBanner />
-          <HomeSymptomsBlock />
+          <NearYouBanner autoOpenOnFailure={false} />
           <HomeServicesQuickCTA />
+          <HomeSymptomsBlock />
           <CityQuickChips />
           <ScarcityBanner />
           <TrustBadges />
@@ -256,7 +255,6 @@ const Index = () => {
         <WhatsAppFloat />
         <MobileStickyCTA />
         <Suspense fallback={null}>
-          <SocialProofNotifications />
           <ExitIntentPopup />
         </Suspense>
       </div>

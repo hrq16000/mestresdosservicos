@@ -21,7 +21,7 @@ const COVERED = [
 const isCovered = (city?: string) =>
   !!city && COVERED.includes(city.trim().toLowerCase());
 
-const NearYouBanner = () => {
+const NearYouBanner = ({ autoOpenOnFailure = true }: { autoOpenOnFailure?: boolean }) => {
   const [loc, setLoc] = useState<UserLocation | null>(null);
   const [status, setStatus] = useState<"loading" | "ok" | "fail" | "manual">(
     "loading"
@@ -64,7 +64,7 @@ const NearYouBanner = () => {
       <div className="container py-2.5 md:py-3 flex flex-wrap items-center justify-center gap-2 md:gap-3 text-center">
         {status === "loading" && (
           <p className="inline-flex items-center gap-2 text-xs md:text-sm text-muted-foreground">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" />
             Verificando sua região…
           </p>
         )}
@@ -109,7 +109,7 @@ const NearYouBanner = () => {
                 acionarmos o prestador mais próximo de você.
               </span>
             </p>
-            <LocationSelector autoOpen={status === "fail"} />
+            <LocationSelector autoOpen={status === "fail" && autoOpenOnFailure} />
           </>
         )}
       </div>

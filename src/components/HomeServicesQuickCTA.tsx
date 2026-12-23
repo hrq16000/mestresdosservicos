@@ -1,4 +1,4 @@
-import { Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair, Cpu } from "lucide-react";
+import { ArrowUpRight, Zap, Droplets, PaintBucket, Wrench, Monitor, Camera, Armchair, Cpu } from "lucide-react";
 import { trackWhatsApp } from "@/lib/track";
 
 interface QuickService {
@@ -22,21 +22,22 @@ const SERVICES: QuickService[] = [
 const HomeServicesQuickCTA = () => {
   return (
     <section
+      id="home-servicos-rapidos"
       data-cta="home-quick-services"
       aria-label="Serviços com preço fixo a partir de R$ 99,99"
-      className="py-6 md:py-12 bg-background"
+      className="scroll-mt-32 py-6 md:py-12 bg-background"
     >
       <div className="container">
-        <div className="text-center mb-5 md:mb-8">
+        <div className="mb-5 md:mb-7">
           <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-1 md:mb-2">
             Qual serviço você precisa <span className="text-primary">agora</span>?
           </h2>
-          <p className="text-muted-foreground text-xs md:text-base">
+          <p className="text-muted-foreground text-sm md:text-base">
             Toque e fale direto no WhatsApp — atendimento em até 30 min
           </p>
         </div>
 
-        <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-4 gap-1.5 md:gap-2 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-px overflow-hidden rounded-xl border border-border bg-border">
           {SERVICES.map(({ label, icon: Icon, message }) => {
             const href = `https://wa.me/5541997452053?text=${encodeURIComponent(message)}`;
             return (
@@ -46,14 +47,15 @@ const HomeServicesQuickCTA = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsApp({ surface: "home_quick_services", label, service: label })}
-                className="group h-full min-h-[88px] md:min-h-[112px] flex flex-col items-center justify-center gap-1 md:gap-1.5 rounded-md md:rounded-lg border border-border/50 bg-card px-1.5 py-2 md:px-2 md:py-3 text-center hover:border-secondary/60 hover:bg-secondary/5 transition-colors"
+                className="group flex min-h-[76px] min-w-0 items-center gap-2 bg-card px-3 py-3 md:px-4 text-left hover:bg-secondary/10 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
               >
-                <div className="w-7 h-7 md:w-9 md:h-9 rounded-md md:rounded-lg bg-secondary/15 flex items-center justify-center group-hover:bg-secondary/25 transition-colors">
+                <div className="h-9 w-9 shrink-0 rounded-lg bg-secondary/15 flex items-center justify-center">
                   <Icon className="h-3.5 w-3.5 md:h-[18px] md:w-[18px] text-primary" />
                 </div>
-                <span className="text-[11px] md:text-sm font-semibold text-foreground leading-tight line-clamp-2">
+                <span className="min-w-0 flex-1 text-xs md:text-sm font-semibold text-foreground leading-snug">
                   {label}
                 </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-primary motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5 transition-transform duration-150" aria-hidden="true" />
               </a>
             );
           })}
