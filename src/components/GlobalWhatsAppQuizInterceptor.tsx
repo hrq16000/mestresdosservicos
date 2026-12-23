@@ -4,6 +4,7 @@ import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackWhatsApp, trackQuizOpen } from "@/lib/track";
 import { detectByIP, getUserLocation } from "@/lib/userLocation";
 import { logLocationConsent } from "@/lib/locationConsent";
+import { scrubPhoneMutations, scrubVisiblePhones } from "@/lib/visiblePhoneScrubber";
 import {
   buildSchedulingContext,
   loadSchedulingContext,
@@ -40,69 +41,6 @@ const isExcludedRoute = (pathname: string) => {
  * em Google Business Profile, anúncios e assinaturas de e-mail.
  */
 const SCHEDULING_HASHES = new Set(["#agendamento", "#triagem", "#orcamento", "#whatsapp"]);
-
-// Variações do número que devem ser ocultadas globalmente do DOM visível.
-const PHONE_PATTERNS: RegExp[] = [
-  /\(?41\)?\s*9?\s*9745[-\s.]?2053/g,
-  /\+?55\s*41\s*9?\s*9745[-\s.]?2053/g,
-  /5541997452053/g,
-];
-
-// Rótulos órfãos que ficam pendurados após remover o número.
-const ORPHAN_LABEL = /(?:^|\s)(telefone|tel\.?|fone|ligar|ligue|whatsapp|wpp|zap|whats)\s*[:\-–]?\s*$/gi;
-
-const scrubVisiblePhones = (root: Node) => {
-  try {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => {
-        const parent = (n as Text).parentElement;
-        if (!parent) return NodeFilter.FILTER_REJECT;
-        const tag = parent.tagName;
-        if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return NodeFilter.FILTER_REJECT;
-        const text = (n as Text).nodeValue || "";
-        if (!text.trim()) return NodeFilter.FILTER_REJECT;
-        return PHONE_PATTERNS.some((rx) => { rx.lastIndex = 0; return rx.test(text); })
-          ? NodeFilter.FILTER_ACCEPT
-          : NodeFilter.FILTER_REJECT;
-      },
-    });
-    const matches: Text[] = [];
-    let node: Node | null = walker.nextNode();
-    while (node) {
-      matches.push(node as Text);
-      node = walker.nextNode();
-    }
-    matches.forEach((t) => {
-      let v = t.nodeValue || "";
-      PHONE_PATTERNS.forEach((rx) => { v = v.replace(rx, ""); });
-      // Limpa separadores residuais (ex.: "Telefone: " sozinho).
-      v = v
-        .replace(/\s{2,}/g, " ")
-        .replace(ORPHAN_LABEL, "")
-        .replace(/[•·|–\-,/]\s*$/g, "")
-        .replace(/^\s*[•·|–\-,/]\s*/g, "")
-        .trim();
-      t.nodeValue = v;
-    });
-
-    // Esconde links/botões que ficaram completamente vazios após o scrub
-    // (ex.: <a href="tel:..."><Phone/>WhatsApp</a> com só o ícone restante).
-    try {
-      const candidates = (root as Element).querySelectorAll?.(
-        'a[href^="tel:"], a[href*="wa.me"], a[href*="api.whatsapp.com"]'
-      );
-      candidates?.forEach((el) => {
-        const txt = (el.textContent || "").replace(/\s+/g, "").trim();
-        if (!txt) {
-          // Se o link ficou só com ícone e sem rótulo legível, dá um aria-label coerente.
-          if (!el.getAttribute("aria-label")) {
-            el.setAttribute("aria-label", "Solicitar atendimento via quiz");
-          }
-        }
-      });
-    } catch {}
-  } catch {}
-};
 
 const GlobalWhatsAppQuizInterceptor = () => {
   const location = useLocation();
@@ -199,10 +137,10 @@ const GlobalWhatsAppQuizInterceptor = () => {
 
   // Scrubber: oculta o telefone visível em todo o DOM (cobre páginas legadas).
   useEffect(() => {
-    const run = () => scrubVisiblePhones(document.body);
-    run();
-    const obs = new MutationObserver(() => run());
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    const body = document.body;
+    scrubVisiblePhones(body);
+    const obs = new MutationObserver((records) => scrubPhoneMutations(records, body));
+    obs.observe(body, { childList: true, subtree: true, characterData: true });
     return () => obs.disconnect();
   }, [location.pathname]);
 
