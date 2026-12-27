@@ -83,7 +83,9 @@ const backoffBase = () => Number(process.env["CALLMEBOT_BACKOFF_BASE_MS"] ?? BAS
 const timeoutMs = () => Number(process.env["CALLMEBOT_TIMEOUT_MS"] ?? REQUEST_TIMEOUT_MS);
 
 export async function sendCallMeBot(message: string, context = "generic"): Promise<CallMeBotResult> {
-  const phone = (process.env["CALLMEBOT_PHONE"] ?? "").trim().replace(/\D/g, "");
+  const rawPhone = (process.env["CALLMEBOT_PHONE"] ?? "").trim().replace(/\D/g, "");
+  // O gateway exige DDI: número brasileiro salvo só com DDD (10–11 dígitos) ganha o 55.
+  const phone = rawPhone.length === 10 || rawPhone.length === 11 ? `55${rawPhone}` : rawPhone;
   const apikey = (process.env["CALLMEBOT_API_KEY"] ?? "").trim().replace(/\s+/g, "");
 
   if (!phone || !apikey) {
