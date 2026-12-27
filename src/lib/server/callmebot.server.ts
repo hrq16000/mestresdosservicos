@@ -15,6 +15,7 @@ export interface CallMeBotResult {
   attempts: number;
   /** Motivo da falha final, quando houver. */
   reason?:
+    | "disabled"
     | "missing_secrets"
     | "invalid_apikey_format"
     | "invalid_apikey"
@@ -82,7 +83,27 @@ const log = (event: string, fields: Record<string, unknown>) => {
 const backoffBase = () => Number(process.env["CALLMEBOT_BACKOFF_BASE_MS"] ?? BASE_DELAY_MS);
 const timeoutMs = () => Number(process.env["CALLMEBOT_TIMEOUT_MS"] ?? REQUEST_TIMEOUT_MS);
 
+/**
+ * Interruptor geral do canal de WhatsApp. Desligado por padrão: nenhuma
+ * mensagem sai do servidor enquanto CALLMEBOT_ENABLED não for "true".
+ */
+export function callMeBotEnabled(): boolean {
+  const flag = String(process.env["CALLMEBOT_ENABLED"] ?? "").trim().toLowerCase();
+  return flag === "true" || flag === "1" || flag === "yes";
+}
+
 export async function sendCallMeBot(message: string, context = "generic"): Promise<CallMeBotResult> {
+  if (!callMeBotEnabled()) {
+    log("skip", { context, reason: "disabled" });
+    return {
+      ok: false,
+      status: 0,
+      body: "CallMeBot desativado (CALLMEBOT_ENABLED)",
+      attempts: 0,
+      reason: "disabled",
+    };
+  }
+
   const rawPhone = (process.env["CALLMEBOT_PHONE"] ?? "").trim().replace(/\D/g, "");
   // O gateway exige DDI: número brasileiro salvo só com DDD (10–11 dígitos) ganha o 55.
   const phone = rawPhone.length === 10 || rawPhone.length === 11 ? `55${rawPhone}` : rawPhone;

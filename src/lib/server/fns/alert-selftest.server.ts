@@ -1,5 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
-import { sendCallMeBot, diagnoseApiKey } from "../callmebot.server";
+import { sendCallMeBot, diagnoseApiKey, callMeBotEnabled } from "../callmebot.server";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -49,6 +49,13 @@ const handler = async (req: Request): Promise<Response> => {
     const body = (await req.json().catch(() => ({}))) as { action?: Action; id?: string };
     const action: Action = body?.action === "retry" ? "retry" : "test";
     const targetId = typeof body?.id === "string" && body.id ? body.id : null;
+
+    if (!callMeBotEnabled()) {
+      return respond(
+        { ok: false, action, reason: "disabled", detail: "CallMeBot desativado (CALLMEBOT_ENABLED)" },
+        200,
+      );
+    }
 
     const phone = (process.env["CALLMEBOT_PHONE"] ?? "").trim().replace(/\D/g, "");
     const apikey = (process.env["CALLMEBOT_API_KEY"] ?? "").trim().replace(/\s+/g, "");

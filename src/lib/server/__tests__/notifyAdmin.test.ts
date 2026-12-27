@@ -54,6 +54,7 @@ beforeEach(() => {
   vi.resetModules();
   inserted.length = 0;
   fetchMock.mockReset();
+  process.env["CALLMEBOT_ENABLED"] = "true";
   process.env["CALLMEBOT_PHONE"] = "5541999999999";
   process.env["CALLMEBOT_API_KEY"] = "123456";
   process.env["CALLMEBOT_BACKOFF_BASE_MS"] = "5";
@@ -76,6 +77,26 @@ describe("diagnoseApiKey", () => {
     expect(diagnoseApiKey("1234567890123").problem).toBe("too_long");
     // nunca expõe a chave inteira
     expect(diagnoseApiKey("987654").masked).toBe("98***54");
+  });
+});
+
+describe("interruptor do CallMeBot", () => {
+  it("sendCallMeBot devolve disabled sem tocar na rede", async () => {
+    process.env["CALLMEBOT_ENABLED"] = "false";
+    const { sendCallMeBot } = await import("@/lib/server/callmebot.server");
+    const r = await sendCallMeBot("oi", "test");
+    expect(r.ok).toBe(false);
+    expect(r.reason).toBe("disabled");
+    expect(r.attempts).toBe(0);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("notify-admin não envia nem registra alerta com o canal desligado", async () => {
+    process.env["CALLMEBOT_ENABLED"] = "false";
+    const out = await call();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(inserted.length).toBe(0);
+    expect(out.whatsapp.ok).toBe(true);
   });
 });
 

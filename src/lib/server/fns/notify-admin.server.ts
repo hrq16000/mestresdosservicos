@@ -1,5 +1,5 @@
 import { externalFetch } from "../externalFetch.server";
-import { sendCallMeBot, diagnoseApiKey } from "../callmebot.server";
+import { sendCallMeBot, diagnoseApiKey, callMeBotEnabled } from "../callmebot.server";
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
@@ -234,7 +234,8 @@ const handler = async (req: Request): Promise<Response> => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const shouldWhats = payload.type !== "frontend_error" || payload.alertWhatsApp;
+    const shouldWhats =
+      (payload.type !== "frontend_error" || payload.alertWhatsApp) && callMeBotEnabled();
     if (shouldWhats) {
       // Diagnóstico explícito de configuração antes do envio (sem expor a chave).
       const diag = diagnoseApiKey(process.env["CALLMEBOT_API_KEY"]);
