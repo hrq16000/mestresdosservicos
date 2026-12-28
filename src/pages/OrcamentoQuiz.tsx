@@ -24,7 +24,8 @@ import { trackMetaLead } from "@/lib/metaPixel";
 
 /**
  * Origens de campanha aceitas via `?source=` (allowlist fechada).
- * Campanha marido de aluguel Curitiba (28/12/2026): cadastro no funil,
+ * Campanha marido de aluguel (28/12/2026), foco somente São José dos
+ * Pinhais + Boqueirão/Hauer (Curitiba): cadastro no funil,
  * sem CTA de WhatsApp, `detected_source` próprio e evento Meta `Lead`
  * somente após o insert confirmado em `quiz_submissions`.
  * Condições: docs/operacao/marido-de-aluguel-precos-condicoes.md
@@ -107,7 +108,7 @@ const OrcamentoQuiz = () => {
   const [submitted, setSubmitted] = useState(false);
   const [step, setStep] = useState(0);
   const [serviceSlug, setServiceSlug] = useState(campaignMode ? "marido" : SERVICES[0].slug);
-  const [city, setCity] = useState("Curitiba");
+  const [city, setCity] = useState(campaignMode ? "São José dos Pinhais" : "Curitiba");
   const [bairro, setBairro] = useState("");
   const [duration, setDuration] = useState("30");
   const [installationDraft, setInstallationDraft] = useState(newInstallationDraft);
@@ -291,7 +292,7 @@ const OrcamentoQuiz = () => {
     `*Urgência:* ${result.urg.label}`,
     nome ? `*Nome:* ${nome}` : "",
     telefone ? `*WhatsApp:* ${telefone}` : "",
-    campaignMode ? "Cadastro pelo funil da campanha marido de aluguel Curitiba. Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
+    campaignMode ? "Cadastro pelo funil da campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
   ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
@@ -409,7 +410,7 @@ const OrcamentoQuiz = () => {
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
-        <Header hideWhatsAppCtas={campaignMode} funnelHref="/orcamento-quiz?servico=marido-de-aluguel&cidade=Curitiba&source=campanha_marido_curitiba" />
+        <Header hideWhatsAppCtas={campaignMode} funnelHref="/orcamento-quiz?servico=marido-de-aluguel&cidade=S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais&source=campanha_marido_curitiba" />
         <main id="main-content" className="flex-1 container py-10">
           <header className="max-w-2xl mx-auto text-center mb-6">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
@@ -420,7 +421,7 @@ const OrcamentoQuiz = () => {
             </h1>
             <p className="text-muted-foreground mt-2 text-sm md:text-base">
               {campaignMode
-                ? "Cadastre o serviço com fotos e detalhes: o orçamento é grátis somente por escrito, após a triagem. Mínimo/visita R$ 99,99 até 20 minutos, material à parte."
+                ? "Campanha com foco em São José dos Pinhais e nos bairros Boqueirão e Hauer (Curitiba). Cadastre o serviço com fotos e detalhes: o orçamento é grátis somente por escrito, após a triagem. Mínimo/visita R$ 99,99 até 20 minutos, material à parte."
                 : "4 perguntas rápidas e você recebe uma faixa de preço com base em centenas de serviços já realizados em Curitiba e Região Metropolitana."}
             </p>
           </header>
@@ -761,7 +762,7 @@ const OrcamentoQuiz = () => {
             )}
           </Card>
         </main>
-        <Footer hideWhatsAppCtas={campaignMode} funnelHref="/orcamento-quiz?servico=marido-de-aluguel&cidade=Curitiba&source=campanha_marido_curitiba" />
+        <Footer hideWhatsAppCtas={campaignMode} funnelHref="/orcamento-quiz?servico=marido-de-aluguel&cidade=S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais&source=campanha_marido_curitiba" />
         {!campaignMode && <WhatsAppFloat />}
       </div>
     </>

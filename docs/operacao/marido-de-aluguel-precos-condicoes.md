@@ -128,6 +128,10 @@ Atendimento regular na Região Metropolitana de Curitiba:
 **Colombo é longe** para a operação atual: somente serviços maiores, com
 **mínimo de R$ 500**, **evitar após as 17h** e preferir agendar para outro dia.
 
+> **Área de atendimento ≠ foco de mídia.** A área RMC acima e a regra de
+> Colombo são **condições do serviço** e continuam valendo; **não são o foco
+> de mídia agora**. O foco geográfico da única campanha está no §15.
+
 ## 8. Horários e emergências
 
 - Atendimento **praticamente 24h, todos os dias, somente com agendamento**
@@ -140,6 +144,8 @@ Atendimento regular na Região Metropolitana de Curitiba:
     já tendo a **fechadura nova** em mãos.
 - Emergência não é o mínimo/visita comum (§1) nem dispensa triagem e
   combinação prévia por escrito (§2).
+- Emergência (a partir de R$ 500) é **condição do serviço** e continua
+  valendo; **não é foco de mídia agora** (§15).
 
 ## 9. Garantia
 
@@ -219,6 +225,14 @@ de trabalho precisa estar livre de distrações:
 
 ## 15. Campanha (mídia paga)
 
+- **1 única campanha** de marido de aluguel (ajuste de Rike, 28/12/2026).
+- **Foco geográfico do anúncio: somente São José dos Pinhais e, no máximo,
+  Boqueirão e Hauer** (bairros de Curitiba). **Não espalhar** o anúncio para
+  Curitiba inteira nem para a RMC.
+- A **área de atendimento RMC (§7)**, a regra de **Colombo** (mínimo
+  R$ 500, evitar após as 17h) e a **emergência** (a partir de R$ 500, §8)
+  continuam como **condições do serviço**, mas **explicitamente não são foco
+  de mídia agora** — não segmentar anúncio para elas nesta campanha.
 - **Orçamento: R$ 5,79/dia.**
 - **Variação de 10–15 criativos** medindo retorno por criativo.
   - **Contraproposta registrada:** lançar primeiro os criativos mais fortes e
@@ -226,7 +240,9 @@ de trabalho precisa estar livre de distrações:
     entre muitos criativos sem leitura estatística mínima.
 - **Criativo novo** usando as Páginas **Lar Resolve**, apontando para a
   **landing específica da Mestre dos Serviços**
-  (`/marido-de-aluguel-curitiba`), com CTA para o funil de cadastro.
+  (`/marido-de-aluguel-curitiba` — rota mantida, sem renomear), com CTA para o
+  funil de cadastro e copy da experiência de campanha no foco
+  **São José dos Pinhais + Boqueirão/Hauer**.
 - **Nunca** anúncio para mensagem/WhatsApp público.
 - **Nunca** usar o Preciso de um Profissional para marido de aluguel — são
   portais e esquemas diferentes; marido de aluguel é Mestre dos Serviços
@@ -235,7 +251,12 @@ de trabalho precisa estar livre de distrações:
 ## 16. Implementação na landing de campanha (28/12/2026)
 
 Experiência `/marido-de-aluguel-curitiba` (PR desta rodada, sem merge/deploy
-automático):
+automático; rota mantida por SEO, sem renomear):
+
+- **Foco de campanha na copy:** São José dos Pinhais e, em Curitiba, somente
+  Boqueirão e Hauer (§15). Conteúdo/SEO existente da página não é apagado;
+  área RMC/Colombo/emergência seguem como condições do serviço (§7–§8), fora
+  do foco de mídia.
 
 - CTA principal para o **funil de cadastro** reaproveitando o quiz de
   orçamento/estimativa existente (`/orcamento-quiz`), que **salva em
@@ -251,7 +272,8 @@ automático):
   ID inventado). Com ID e consentimento, o evento **`Lead`** dispara **somente
   após o insert confirmado** em `quiz_submissions`.
 - Origem da campanha identificada em `detected_source`
-  (`campanha_marido_curitiba`).
+  (`campanha_marido_curitiba` — identificador interno mantido para não quebrar
+  links/medição; o foco geográfico vigente é o do §15).
 - **UTMs:** a tabela `quiz_submissions` (migrations em `supabase/migrations/`)
   **não possui colunas de UTM**. Interim sem quebrar o insert: as UTMs
   capturadas são anexadas ao campo `descricao` do cadastro. **Pendência:**

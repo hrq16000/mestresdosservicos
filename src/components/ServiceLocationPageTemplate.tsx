@@ -56,6 +56,12 @@ interface ServiceLocationPageTemplateProps {
    * Opt-in: páginas sem a prop mantêm o comportamento atual.
    */
   campaignFunnel?: boolean;
+  /**
+   * Áreas do foco geográfico da campanha (ex.: São José dos Pinhais,
+   * Boqueirão e Hauer). Só afeta a copy da experiência de campanha;
+   * sem a prop, a copy de área segue a cidade da página.
+   */
+  campaignFocusAreas?: string[];
   /** Destino do funil de cadastro quando `campaignFunnel` está ativo. */
   funnelHref?: string;
 }
@@ -80,6 +86,7 @@ const ServiceLocationPageTemplate = ({
   extraSchemas,
   extraContent,
   campaignFunnel = false,
+  campaignFocusAreas,
   funnelHref = "/orcamento-quiz",
 }: ServiceLocationPageTemplateProps) => {
   const overrides = usePriceOverrides(priceCatalogCategory);
@@ -103,10 +110,14 @@ const ServiceLocationPageTemplate = ({
       a: `Em ${city} e região, na maioria dos bairros conseguimos enviar um profissional em até 30 minutos para emergências, sujeito à disponibilidade da agenda.`,
     },
     {
-      q: `Vocês atendem qual região de ${city}?`,
-      a: campaignFunnel
-        ? `Atendemos ${service.toLowerCase()} em todos os bairros de ${city} e na Região Metropolitana (São José dos Pinhais, Pinhais, Araucária, Campo Largo e Piraquara). Colombo somente para serviços maiores, com mínimo de R$ 500 e agendamento prévio.`
-        : `Atendemos ${service.toLowerCase()} em todos os bairros de ${city}, além de toda a Região Metropolitana de Curitiba (São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo).`,
+      q: campaignFunnel && campaignFocusAreas?.length
+        ? `Qual é o foco de atendimento desta campanha?`
+        : `Vocês atendem qual região de ${city}?`,
+      a: campaignFunnel && campaignFocusAreas?.length
+        ? `O foco desta campanha é ${campaignFocusAreas.join(", ")}. A área de atendimento regular do serviço e as condições de emergência seguem as regras gerais, confirmadas por escrito na triagem.`
+        : campaignFunnel
+          ? `Atendemos ${service.toLowerCase()} em todos os bairros de ${city} e na Região Metropolitana (São José dos Pinhais, Pinhais, Araucária, Campo Largo e Piraquara). Colombo somente para serviços maiores, com mínimo de R$ 500 e agendamento prévio.`
+          : `Atendemos ${service.toLowerCase()} em todos os bairros de ${city}, além de toda a Região Metropolitana de Curitiba (São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo).`,
     },
     {
       q: `O serviço tem garantia?`,
@@ -317,7 +328,7 @@ const ServiceLocationPageTemplate = ({
               <Clock className="h-6 w-6 text-primary" />
               <div>
                 <p className="font-semibold text-foreground">Atendimento em até 30 min</p>
-                <p className="text-xs text-muted-foreground">{city} e região, conforme agenda</p>
+                <p className="text-xs text-muted-foreground">{campaignFunnel && campaignFocusAreas?.length ? `${campaignFocusAreas.join(" · ")}, conforme agenda` : `${city} e região, conforme agenda`}</p>
               </div>
             </div>
             <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-4">
@@ -546,13 +557,17 @@ const ServiceLocationPageTemplate = ({
         <section className="py-16 bg-muted/50">
           <div className="container">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-4">
-              Bairros Atendidos em {city}
+              {campaignFunnel && campaignFocusAreas?.length
+                ? "Foco de atendimento desta campanha"
+                : `Bairros Atendidos em ${city}`}
             </h2>
             <p className="text-center text-muted-foreground mb-8">
-              Atendemos {service.toLowerCase()} em todos os bairros de {city}
+              {campaignFunnel && campaignFocusAreas?.length
+                ? `Nesta campanha, o foco é ${campaignFocusAreas.join(", ")}`
+                : `Atendemos ${service.toLowerCase()} em todos os bairros de ${city}`}
             </p>
             <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-              {neighborhoods.map((neighborhood, index) => (
+              {(campaignFunnel && campaignFocusAreas?.length ? campaignFocusAreas : neighborhoods).map((neighborhood, index) => (
                 <div
                   key={index}
                   className="flex items-center gap-2 bg-card rounded-lg px-4 py-2 border border-border/50"
