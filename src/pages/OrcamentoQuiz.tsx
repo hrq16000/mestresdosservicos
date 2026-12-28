@@ -19,6 +19,29 @@ import { Calculator, ChevronLeft, ChevronRight, MessageCircle, CalendarCheck, Sh
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQuizSubmit, trackLocation } from "@/lib/track";
+import { getUtms } from "@/lib/utm";
+import { trackMetaLead } from "@/lib/metaPixel";
+
+/**
+ * Origens de campanha aceitas via `?source=` (allowlist fechada).
+ * Campanha marido de aluguel (28/12/2026), foco somente São José dos
+ * Pinhais + Boqueirão/Hauer (Curitiba): cadastro no funil,
+ * sem CTA de WhatsApp, `detected_source` próprio e evento Meta `Lead`
+ * somente após o insert confirmado em `quiz_submissions`.
+ * Condições: docs/operacao/marido-de-aluguel-precos-condicoes.md
+ */
+const CAMPAIGN_SOURCES = new Set(["campanha_marido_curitiba"]);
+
+function readCampaignParams() {
+  if (typeof window === "undefined") return { campaign: false, source: "" };
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get("source") ?? "";
+    return { campaign: CAMPAIGN_SOURCES.has(source), source };
+  } catch {
+    return { campaign: false, source: "" };
+  }
+}
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 import { detectByGPSDetailed, detectByIP, setUserLocation, getUserLocation, getGeoPermissionState } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
@@ -81,9 +104,11 @@ const fmt = (n: number) =>
 const STEP_LABELS = ["Serviço", "Local", "Tamanho", "Urgência", "Contato"];
 
 const OrcamentoQuiz = () => {
+  const [{ campaign: campaignMode, source: campaignSource }] = useState(readCampaignParams);
+  const [submitted, setSubmitted] = useState(false);
   const [step, setStep] = useState(0);
-  const [serviceSlug, setServiceSlug] = useState(SERVICES[0].slug);
-  const [city, setCity] = useState("Curitiba");
+  const [serviceSlug, setServiceSlug] = useState(campaignMode ? "marido" : SERVICES[0].slug);
+  const [city, setCity] = useState(campaignMode ? "São José dos Pinhais" : "Curitiba");
   const [bairro, setBairro] = useState("");
   const [duration, setDuration] = useState("30");
   const [installationDraft, setInstallationDraft] = useState(newInstallationDraft);
@@ -267,7 +292,7 @@ const OrcamentoQuiz = () => {
     `*Urgência:* ${result.urg.label}`,
     nome ? `*Nome:* ${nome}` : "",
     telefone ? `*WhatsApp:* ${telefone}` : "",
-    installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
+    campaignMode ? "Cadastro pelo funil da campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
   ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
@@ -276,7 +301,7 @@ const OrcamentoQuiz = () => {
       toast.error("Preencha nome e WhatsApp para continuar.");
       return;
     }
-    if (cta === "whatsapp") {
+    if (cta === "whatsapp" || campaignMode) {
       if (!city) {
         toast.error("Selecione a cidade antes de enviar.");
         return;
@@ -295,9 +320,26 @@ const OrcamentoQuiz = () => {
       }
     }
     setLoading(true);
-    const desc = installationActive
+    const baseDesc = installationActive
       ? `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${installDescription} | ${installSummary || "Sob orçamento"} | Urgência: ${result.urg.label}`
       : `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Urgência: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`;
+    // UTMs: `quiz_submissions` não tem colunas próprias de UTM (migrations
+    // conferidas em 28/12/2026). Interim sem quebrar o insert: anexar as
+    // UTMs capturadas (URL atual + persistidas) à descrição, respeitando o
+    // limite de 2000 caracteres da policy. Pendência: colunas próprias.
+    const utmSuffix = (() => {
+      try {
+        const fromUrl = Object.fromEntries(new URLSearchParams(window.location.search));
+        const merged: Record<string, unknown> = { ...getUtms(), ...fromUrl };
+        const parts = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"]
+          .filter((k) => typeof merged[k] === "string" && merged[k])
+          .map((k) => `${k}=${String(merged[k]).slice(0, 120)}`);
+        return parts.length ? ` | ${parts.join(" ")}` : "";
+      } catch {
+        return "";
+      }
+    })();
+    const desc = `${baseDesc}${utmSuffix}`.slice(0, 2000);
     const { error } = await supabase.from("quiz_submissions").insert({
       nome,
       telefone,
@@ -307,7 +349,7 @@ const OrcamentoQuiz = () => {
       bairro: bairro || null,
       endereco: [endereco.trim(), complemento.trim()].filter(Boolean).join(" — ") || null,
       descricao: desc,
-      detected_source: "orcamento_quiz",
+      detected_source: campaignMode ? campaignSource : "orcamento_quiz",
     });
     setLoading(false);
     if (error) {
@@ -316,7 +358,9 @@ const OrcamentoQuiz = () => {
     }
     if (!installationActive) trackEstimator({ category: result.svc.label, label: result.dur.label, value: Math.round(result.min) });
     else if (installQuote?.status === "estimate") trackEstimator({ category: result.svc.label, label: installQuote.mode, value: Math.round(installQuote.cents / 100) });
-    trackLeadSubmit({ surface: "orcamento_quiz", service: result.svc.label, city });
+    trackLeadSubmit({ surface: campaignMode ? campaignSource : "orcamento_quiz", service: result.svc.label, city });
+    // Conversão Meta somente após insert confirmado (sem ID = no-op).
+    trackMetaLead({ content_name: result.svc.label, content_category: campaignMode ? campaignSource : "orcamento_quiz" });
     trackQuizSubmit({
       surface: "orcamento_page",
       service: result.svc.label,
@@ -331,7 +375,10 @@ const OrcamentoQuiz = () => {
       address: endereco,
       complement: complemento,
     });
-    if (cta === "whatsapp") {
+    if (campaignMode) {
+      setSubmitted(true);
+      toast.success("Cadastro recebido! Retornamos por escrito após a triagem.");
+    } else if (cta === "whatsapp") {
       trackWhatsApp({ surface: "orcamento_quiz", service: result.svc.label, city });
       const waUrl = `https://wa.me/${PHONE}?text=${encodeURIComponent(buildMessage())}`;
       if (installationActive) window.location.assign(waUrl);
@@ -353,7 +400,7 @@ const OrcamentoQuiz = () => {
         <title>Orçamento rápido em 1 minuto | Mestre dos Serviços — Curitiba e SJP</title>
         <meta
           name="description"
-          content="Responda 4 perguntas e receba uma estimativa imediata de elétrica, hidráulica, informática e mais em Curitiba e Região Metropolitana. Diagnóstico R$ 90 só se cancelar ou não aprovar."
+          content="Responda as perguntas e receba uma estimativa de elétrica, hidráulica, marido de aluguel, informática e mais em Curitiba e Região Metropolitana. Orçamento por escrito após triagem; condições confirmadas antes da contratação."
         />
         <link rel="canonical" href={canonical} />
         <meta property="og:title" content="Orçamento rápido em 1 minuto — Mestre dos Serviços" />
@@ -363,7 +410,7 @@ const OrcamentoQuiz = () => {
       </Helmet>
 
       <div className="min-h-screen flex flex-col">
-        <Header />
+        <Header hideWhatsAppCtas={campaignMode} funnelHref="/orcamento-quiz?servico=marido-de-aluguel&cidade=S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais&source=campanha_marido_curitiba" />
         <main id="main-content" className="flex-1 container py-10">
           <header className="max-w-2xl mx-auto text-center mb-6">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
@@ -373,7 +420,9 @@ const OrcamentoQuiz = () => {
               Quanto deve custar o seu serviço?
             </h1>
             <p className="text-muted-foreground mt-2 text-sm md:text-base">
-              4 perguntas rápidas e você recebe uma faixa de preço com base em centenas de serviços já realizados em Curitiba e Região Metropolitana.
+              {campaignMode
+                ? "Campanha com foco em São José dos Pinhais e nos bairros Boqueirão e Hauer (Curitiba). Cadastre o serviço com fotos e detalhes: o orçamento é grátis somente por escrito, após a triagem. Mínimo/visita R$ 99,99 até 20 minutos, material à parte."
+                : "4 perguntas rápidas e você recebe uma faixa de preço com base em centenas de serviços já realizados em Curitiba e Região Metropolitana."}
             </p>
           </header>
 
@@ -651,7 +700,11 @@ const OrcamentoQuiz = () => {
 
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex gap-2">
                   <ShieldCheck className="h-4 w-4 mt-0.5 flex-shrink-0" />
-                  <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
+                  {campaignMode ? (
+                    <span><strong>Mínimo/visita R$ 99,99 até 20 min:</strong> visita abatida/incluída no serviço — total é o maior entre R$ 99,99 e o cálculo (1 furo só = R$ 99,99 total). Orçamento grátis somente por escrito após este cadastro e triagem; valor final fechado por escrito antes da execução.</span>
+                  ) : (
+                    <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
+                  )}
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-3">
@@ -660,20 +713,36 @@ const OrcamentoQuiz = () => {
                     <Input value={nome} onChange={(e) => setNome(e.target.value)} maxLength={120} required />
                   </div>
                   <div className="space-y-1">
-                    <Label>WhatsApp *</Label>
+                    <Label>{campaignMode ? "Telefone para contato por escrito *" : "WhatsApp *"}</Label>
                     <Input value={telefone} onChange={(e) => setTelefone(e.target.value)} placeholder="(41) 99999-9999" inputMode="tel" maxLength={20} required />
                   </div>
                 </div>
 
+                {campaignMode && submitted ? (
+                  <div className="rounded-lg border border-green-600/40 bg-green-50 dark:bg-green-950/30 p-4 text-center text-sm" role="status">
+                    <strong>Cadastro recebido.</strong> Retornamos por escrito após a triagem,
+                    com estimativa e condições confirmadas antes de qualquer execução.
+                  </div>
+                ) : (
                 <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                  <Button variant="hero" size="lg" disabled={loading} onClick={() => sendQuiz("whatsapp")} className="flex-1">
-                    {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <MessageCircle className="h-4 w-4 mr-2" />}
-                    Falar no WhatsApp
-                  </Button>
-                  {!installationActive && <Button variant="outline" size="lg" disabled={loading} onClick={() => sendQuiz("agendar")} className="flex-1">
-                    <CalendarCheck className="h-4 w-4 mr-2" /> Agendar diagnóstico
-                  </Button>}
+                  {campaignMode ? (
+                    <Button variant="hero" size="lg" disabled={loading} onClick={() => sendQuiz("agendar")} className="flex-1">
+                      {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <CalendarCheck className="h-4 w-4 mr-2" />}
+                      Enviar cadastro e pedir orçamento
+                    </Button>
+                  ) : (
+                    <>
+                      <Button variant="hero" size="lg" disabled={loading} onClick={() => sendQuiz("whatsapp")} className="flex-1">
+                        {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <MessageCircle className="h-4 w-4 mr-2" />}
+                        Falar no WhatsApp
+                      </Button>
+                      {!installationActive && <Button variant="outline" size="lg" disabled={loading} onClick={() => sendQuiz("agendar")} className="flex-1">
+                        <CalendarCheck className="h-4 w-4 mr-2" /> Agendar diagnóstico
+                      </Button>}
+                    </>
+                  )}
                 </div>
+                )}
 
                 <p className="text-[11px] text-muted-foreground text-center">
                   Ao continuar você concorda com a <Link to="/termos-orcamento" className="underline">política de diagnóstico</Link>.
@@ -693,8 +762,8 @@ const OrcamentoQuiz = () => {
             )}
           </Card>
         </main>
-        <Footer />
-        <WhatsAppFloat />
+        <Footer hideWhatsAppCtas={campaignMode} funnelHref="/orcamento-quiz?servico=marido-de-aluguel&cidade=S%C3%A3o%20Jos%C3%A9%20dos%20Pinhais&source=campanha_marido_curitiba" />
+        {!campaignMode && <WhatsAppFloat />}
       </div>
     </>
   );

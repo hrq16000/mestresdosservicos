@@ -6,7 +6,13 @@ import logo from "@/assets/logo.webp";
 import WhatsAppQuizDialog from "./LazyWhatsAppQuizDialog";
 import { trackCommunity } from "@/lib/track";
 
-const Footer = () => {
+interface FooterProps {
+  /** Experiência de campanha: sem CTA de WhatsApp; CTA leva ao funil. */
+  hideWhatsAppCtas?: boolean;
+  funnelHref?: string;
+}
+
+const Footer = ({ hideWhatsAppCtas = false, funnelHref = "/orcamento-quiz" }: FooterProps) => {
   const [waOpen, setWaOpen] = useState(false);
   const [waService, setWaService] = useState<string | undefined>(undefined);
 
@@ -95,16 +101,36 @@ const Footer = () => {
             Precisa de um serviço? Chame agora!
           </h3>
           <p className="text-secondary-foreground/80 mb-3 text-xs md:text-sm">
-            Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+            {hideWhatsAppCtas ? (
+              <>
+                Mínimo/visita <strong>R$ 99,99</strong> (até 20 minutos) · orçamento grátis
+                por escrito após o cadastro
+              </>
+            ) : (
+              <>
+                Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+              </>
+            )}
           </p>
-          <button
-            onClick={() => openWa()}
-            className="cta-shine inline-flex items-center gap-2 bg-[#0d7a56] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-sm md:text-base shadow-lg hover:bg-[#075E54] transition-all hover:scale-105"
-          >
-            <MessageCircle className="h-5 w-5" />
-            <span>Solicitar contato pelo WhatsApp</span>
-          </button>
+          {hideWhatsAppCtas ? (
+            <Link
+              to={funnelHref}
+              className="cta-shine inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-sm md:text-base shadow-lg transition-all hover:scale-105"
+            >
+              <CalendarCheck className="h-5 w-5" />
+              <span>Pedir orçamento pelo cadastro</span>
+            </Link>
+          ) : (
+            <button
+              onClick={() => openWa()}
+              className="cta-shine inline-flex items-center gap-2 bg-[#0d7a56] text-primary-foreground px-6 py-3 rounded-xl font-display font-bold text-sm md:text-base shadow-lg hover:bg-[#075E54] transition-all hover:scale-105"
+            >
+              <MessageCircle className="h-5 w-5" />
+              <span>Solicitar contato pelo WhatsApp</span>
+            </button>
+          )}
           {/* Chips de serviço — pré-seleciona o serviço no quiz */}
+          {!hideWhatsAppCtas && (
           <div className="mt-3 flex flex-wrap justify-center gap-2">
             {quickServices.map((s) => (
               <button
@@ -117,6 +143,7 @@ const Footer = () => {
               </button>
             ))}
           </div>
+          )}
           <p className="text-secondary-foreground text-xs mt-2">
             Ao prosseguir você aceita os{" "}
             <Link to="/termos-orcamento-pre-aprovado" className="underline font-semibold">
@@ -303,24 +330,32 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-sm">
                 <CalendarCheck className="h-4 w-4 text-secondary" />
-                <button
-                  type="button"
-                  onClick={() => openWa()}
-                  className="hover:text-secondary transition-colors text-left"
-                >
-                  Solicitar contato
-                </button>
+                {hideWhatsAppCtas ? (
+                  <Link to={funnelHref} className="hover:text-secondary transition-colors text-left">
+                    Pedir orçamento pelo cadastro
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => openWa()}
+                    className="hover:text-secondary transition-colors text-left"
+                  >
+                    Solicitar contato
+                  </button>
+                )}
               </li>
-              <li className="flex items-center gap-3 text-sm">
-                <MessageCircle className="h-4 w-4 text-secondary" />
-                <button
-                  type="button"
-                  onClick={() => openWa()}
-                  className="hover:text-secondary transition-colors text-left"
-                >
-                  WhatsApp (via quiz)
-                </button>
-              </li>
+              {!hideWhatsAppCtas && (
+                <li className="flex items-center gap-3 text-sm">
+                  <MessageCircle className="h-4 w-4 text-secondary" />
+                  <button
+                    type="button"
+                    onClick={() => openWa()}
+                    className="hover:text-secondary transition-colors text-left"
+                  >
+                    WhatsApp (via quiz)
+                  </button>
+                </li>
+              )}
               <li className="flex items-center gap-3 text-sm">
                 <MessageCircle className="h-4 w-4 text-secondary" />
                 <span>Atendimento 100% pela triagem guiada</span>
@@ -331,7 +366,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3 text-sm">
                 <Clock className="h-4 w-4 text-secondary" />
-                <span>Seg-Sáb: 8h às 18h</span>
+                <span>{hideWhatsAppCtas ? "Praticamente 24h, com agendamento" : "Seg-Sáb: 8h às 18h"}</span>
               </li>
             </ul>
           </div>
@@ -353,12 +388,14 @@ const Footer = () => {
           </p>
         </div>
       </div>
+      {!hideWhatsAppCtas && (
       <WhatsAppQuizDialog
         key={waService || "geral"}
         open={waOpen}
         onOpenChange={setWaOpen}
         defaultService={waService}
       />
+      )}
     </footer>
   );
 };

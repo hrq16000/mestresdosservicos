@@ -13,8 +13,10 @@ test("suporte central e furos extras confirmados", () => {
   assert.equal(result.holes, 20);
   assert.equal(result.cents, 40000);
 });
-test("furo unitário: subtotal de R$ 20, sem desconto automático", () => {
-  assert.equal(estimateInstallation({ ...original, items: [{ item: "smallPicture", quantity: 1 }] }).cents, 2000);
+test("furo unitário: mínimo/visita incluída, total R$ 99,99 (correção 28/12/2026)", () => {
+  assert.equal(estimateInstallation({ ...original, items: [{ item: "smallPicture", quantity: 1 }] }).cents, 9999);
+  // varão 4 furos também fica no mínimo
+  assert.equal(estimateInstallation({ ...original, items: [{ item: "rod", quantity: 1 }] }).cents, 9999);
 });
 test("concreto, drywall, outros ou parede desconhecida exigem avaliação", () => {
   for (const surface of ["concrete", "drywall", "other", "unknown"])
@@ -24,7 +26,7 @@ test("tempo: blocos completos/iniciados; sem cobrança de furos cumulativa", () 
   for (const [minutes, blocks] of [[1,1],[20,1],[21,2],[40,2],[60,3],[90,5]]) {
     const r = estimateInstallation({ mode: "time", minutes, items: original.items });
     assert.equal(r.blocks, blocks);
-    assert.equal(r.cents, blocks * 10000);
+    assert.equal(r.cents, blocks === 1 ? 9999 : blocks * 10000);
   }
 });
 test("escopo vazio nunca gera orçamento zero", () => {

@@ -16,6 +16,8 @@ interface Props {
   niche?: NicheKey;
   /** Combina marcas de vários nichos (ex: página de cidade que cobre múltiplos serviços). */
   niches?: NicheKey[];
+  /** Experiência de campanha: omitir nota/contagem sem fonte real única. */
+  hideAggregateRating?: boolean;
 }
 
 /** Lista padrão (todas as marcas atendidas em todos os nichos) — fallback. */
@@ -37,7 +39,7 @@ const CITY_GEO: Record<string, { lat: number; lng: number }> = {
 /**
  * Injects LocalBusiness + Service JSON-LD for local SEO ranking.
  */
-const LocalBusinessSchema = ({ name, description, city, neighborhood, url, service, brands, niche, niches, coverage }: Props) => {
+const LocalBusinessSchema = ({ name, description, city, neighborhood, url, service, brands, niche, niches, coverage, hideAggregateRating = false }: Props) => {
   const areaServed = neighborhood
     ? `${neighborhood}, ${city}, PR`
     : `${city}, PR`;
@@ -103,13 +105,17 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
         },
         currenciesAccepted: "BRL",
         paymentAccepted: "Dinheiro, Pix, Cartão de crédito, Cartão de débito",
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.9",
-          reviewCount: "187",
-          bestRating: "5",
-          worstRating: "1",
-        },
+        ...(hideAggregateRating
+          ? {}
+          : {
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: "4.9",
+                reviewCount: "187",
+                bestRating: "5",
+                worstRating: "1",
+              },
+            }),
         openingHoursSpecification: NAP_OPENING_HOURS_SPEC,
       },
       ...(service
