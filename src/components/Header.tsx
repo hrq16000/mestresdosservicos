@@ -9,7 +9,13 @@ import GlobalSearch from "./GlobalSearch";
 import { MACRO_NAV } from "@/data/macroNav";
 import { trackNav } from "@/lib/track";
 
-const Header = () => {
+interface HeaderProps {
+  /** Experiência de campanha: sem CTA de WhatsApp; CTA leva ao funil. */
+  hideWhatsAppCtas?: boolean;
+  funnelHref?: string;
+}
+
+const Header = ({ hideWhatsAppCtas = false, funnelHref = "/orcamento-quiz" }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [waOpen, setWaOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -111,10 +117,16 @@ const Header = () => {
 
         <div className="hidden md:flex items-center gap-2 shrink-0">
           <LocationSelector />
-          <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
-            <MessageCircle className="h-4 w-4" />
-            Agendar atendimento
-          </Button>
+          {hideWhatsAppCtas ? (
+            <Button asChild size="sm" className="gap-2">
+              <Link to={funnelHref}>Pedir orçamento pelo cadastro</Link>
+            </Button>
+          ) : (
+            <Button variant="whatsapp" size="sm" className="gap-2" onClick={() => setWaOpen(true)}>
+              <MessageCircle className="h-4 w-4" />
+              Agendar atendimento
+            </Button>
+          )}
         </div>
 
 
@@ -302,14 +314,22 @@ const Header = () => {
               <LocationSelector className="w-full justify-center" />
             </div>
             <div className="flex gap-2 mt-3">
-              <Button
-                variant="whatsapp"
-                className="flex-1 gap-2"
-                onClick={() => { setIsMenuOpen(false); setWaOpen(true); }}
-              >
-                <MessageCircle className="h-4 w-4" />
-                Agendar atendimento
-              </Button>
+              {hideWhatsAppCtas ? (
+                <Button asChild className="flex-1 gap-2">
+                  <Link to={funnelHref} onClick={() => setIsMenuOpen(false)}>
+                    Pedir orçamento pelo cadastro
+                  </Link>
+                </Button>
+              ) : (
+                <Button
+                  variant="whatsapp"
+                  className="flex-1 gap-2"
+                  onClick={() => { setIsMenuOpen(false); setWaOpen(true); }}
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Agendar atendimento
+                </Button>
+              )}
 
             </div>
             <p className="mt-2 text-[10px] leading-tight text-muted-foreground text-center">
@@ -327,7 +347,7 @@ const Header = () => {
         </div>
       )}
 
-      <WhatsAppQuizDialog open={waOpen} onOpenChange={setWaOpen} />
+      {!hideWhatsAppCtas && <WhatsAppQuizDialog open={waOpen} onOpenChange={setWaOpen} />}
     </header>
     </>
   );
