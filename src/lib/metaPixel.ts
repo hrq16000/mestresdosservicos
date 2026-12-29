@@ -1,12 +1,12 @@
 /**
- * Pixel Meta (Facebook/Instagram Ads) parametrizado por ambiente.
+ * Pixel Meta (Facebook/Instagram Ads) da Mestre dos Serviços.
  *
- * - ID vem de `VITE_META_PIXEL_ID`. Sem ID configurado, tudo é no-op:
- *   nenhum script é carregado e nenhum evento é disparado (nunca inventar ID).
- * - Só carrega/dispara com consentimento de analytics (`mds_consent ===
- *   "granted"`), mesmo critério de `src/lib/track.ts`.
- * - O evento de conversão `Lead` deve ser chamado SOMENTE após o cadastro
- *   confirmado no backend (insert em `quiz_submissions`), nunca no clique.
+ * - Dataset próprio criado em 29/12/2026 (ID público abaixo);
+ *   `VITE_META_PIXEL_ID` sobrescreve quando configurado.
+ * - Padrão 0WEB: dispara na visita, salvo rejeição explícita no banner
+ *   (`mds_consent === "denied"`). Sem gate de aceite prévio.
+ * - `Lead` somente após cadastro confirmado no backend
+ *   (insert em `quiz_submissions`), nunca no clique.
  */
 
 declare global {
@@ -16,21 +16,25 @@ declare global {
   }
 }
 
-const PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim();
+const FALLBACK_PIXEL_ID = "1454380309808636";
+const PIXEL_ID =
+  (import.meta.env.VITE_META_PIXEL_ID as string | undefined)?.trim() ||
+  FALLBACK_PIXEL_ID;
 
 let initialized = false;
+let lastPageViewPath = "";
 
-function hasConsent(): boolean {
+function hasRejected(): boolean {
   try {
-    return localStorage.getItem("mds_consent") === "granted";
+    return localStorage.getItem("mds_consent") === "denied";
   } catch {
     return false;
   }
 }
 
-/** Inicializa o pixel se houver ID e consentimento. Idempotente. */
+/** Inicializa o pixel salvo rejeição explícita. Idempotente. */
 export function initMetaPixel(): boolean {
-  if (typeof window === "undefined" || !PIXEL_ID || !hasConsent()) return false;
+  if (typeof window === "undefined" || !PIXEL_ID || hasRejected()) return false;
   if (initialized && typeof window.fbq === "function") return true;
   try {
     if (typeof window.fbq !== "function") {
@@ -56,16 +60,28 @@ export function initMetaPixel(): boolean {
   }
 }
 
+/** PageView na visita (landing/quiz), uma vez por caminho. */
+export function trackMetaPageView(): void {
+  try {
+    if (!initMetaPixel()) return;
+    const path = window.location.pathname + window.location.search;
+    if (path === lastPageViewPath) return;
+    lastPageViewPath = path;
+    window.fbq?.("track", "PageView");
+  } catch {
+    /* noop — tracking nunca quebra a página */
+  }
+}
+
 /**
- * Dispara o evento padrão `Lead` do Meta.
- * Chamar apenas depois do insert confirmado do cadastro (quiz_submissions).
- * Sem ID/consentimento é no-op silencioso.
+ * Evento padrão `Lead`. Chamar apenas depois do insert confirmado
+ * do cadastro (quiz_submissions). Rejeição explícita é no-op.
  */
 export function trackMetaLead(params: Record<string, unknown> = {}): void {
   try {
     if (!initMetaPixel()) return;
     window.fbq?.("track", "Lead", params);
   } catch {
-    /* noop — tracking nunca quebra o funil */
+    /* noop */
   }
 }

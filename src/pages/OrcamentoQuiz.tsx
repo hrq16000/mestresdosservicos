@@ -20,7 +20,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { trackEstimator, trackLeadSubmit, trackWhatsApp, trackQuizOpen, trackQuizSubmit, trackLocation } from "@/lib/track";
 import { getUtms } from "@/lib/utm";
-import { trackMetaLead } from "@/lib/metaPixel";
+import { trackMetaLead, trackMetaPageView } from "@/lib/metaPixel";
 
 /**
  * Origens de campanha aceitas via `?source=` (allowlist fechada).
@@ -153,6 +153,7 @@ const OrcamentoQuiz = () => {
   // Marca abertura da página /orcamento como "quiz aberto" para comparar com o modal.
   useEffect(() => {
     trackQuizOpen({ surface: "orcamento_page" });
+    trackMetaPageView();
   }, []);
 
   // Hidrata cidade/bairro a partir do localStorage (mantém escolha entre visitas).
@@ -292,7 +293,7 @@ const OrcamentoQuiz = () => {
     `*Urgência:* ${result.urg.label}`,
     nome ? `*Nome:* ${nome}` : "",
     telefone ? `*WhatsApp:* ${telefone}` : "",
-    campaignMode ? "Cadastro pelo funil da campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
+    campaignMode ? "Cadastro pela campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
   ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
