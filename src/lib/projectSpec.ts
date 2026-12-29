@@ -96,7 +96,7 @@ export function buildProjectSpecMarkdown(): string {
   lines.push(`3. **IP geolocation** (fallback automático sem permissão) — provedor externo.`);
   lines.push(`4. **Manual** — usuário digita cidade no quiz.`);
   lines.push(``);
-  lines.push(`Toda detecção é registrada em \`location_consent_log\` com origem (\`ip\`/\`gps\`/\`manual\`) para LGPD.`);
+  lines.push(`Detecções de visitantes são registradas em \`location_consent_log\` com origem (\`ip\`/\`gps\`/\`manual\`) para LGPD; rastreadores conhecidos não geram registro.`);
   lines.push(`O usuário sempre vê um banner discreto: "Detectamos: <cidade>. Confirmar?" com botão de corrigir.`);
   lines.push("");
 

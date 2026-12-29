@@ -1,5 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 import { getUtms } from "@/lib/utm";
+import { isBotUserAgent } from "@/lib/botDetection";
 
 /**
  * Persistência server-side dos eventos do funil de WhatsApp.
@@ -62,6 +63,7 @@ export type FunnelEventInput = {
 export const persistFunnelEvent = (input: FunnelEventInput): void => {
   try {
     if (typeof window === "undefined") return;
+    if (isBotUserAgent(typeof navigator !== "undefined" ? navigator.userAgent : null)) return;
     const path = window.location.pathname;
     const key = `${input.eventType}|${path}|${input.ctaLocation ?? ""}|${
       input.metadata?.step ?? ""

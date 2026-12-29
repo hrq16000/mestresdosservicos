@@ -1,0 +1,2 @@
+ALTER TABLE public.location_consent_log
+  VALIDATE CONSTRAINT location_consent_log_no_bots;

@@ -15,6 +15,34 @@
       "when": 1798515657754,
       "tag": "0001_tighten_click_events_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798515989127,
+      "tag": "0002_block_bot_location_logs",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798516021814,
+      "tag": "0003_validate_location_log_bot_filter",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798516087775,
+      "tag": "0004_block_bot_visitor_telemetry",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798516098267,
+      "tag": "0005_validate_visitor_telemetry_bot_filters",
+      "breakpoints": true
     }
   ]
 }

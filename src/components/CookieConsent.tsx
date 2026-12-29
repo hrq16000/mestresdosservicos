@@ -3,6 +3,7 @@ import { Link } from "@/lib/router-compat";
 import { Button } from "@/components/ui/button";
 import { Cookie } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { isBotUserAgent } from "@/lib/botDetection";
 import {
   CONSENT_POLICY_VERSION,
   getConsentSessionId,
@@ -51,16 +52,19 @@ const CookieConsent = () => {
       );
       updateConsentMode(preferences);
       if (preferences.ads) loadAdSense();
-      void supabase.from("consent_preferences").insert({
-        session_id: getConsentSessionId(),
-        analytics_storage: preferences.analytics,
-        ad_storage: preferences.ads,
-        ad_user_data: preferences.ads,
-        ad_personalization: preferences.ads,
-        policy_version: CONSENT_POLICY_VERSION,
-        page_path: window.location.pathname.slice(0, 300),
-        user_agent: navigator.userAgent.slice(0, 500),
-      }).then(undefined, () => {});
+      const userAgent = navigator.userAgent;
+      if (!isBotUserAgent(userAgent)) {
+        void supabase.from("consent_preferences").insert({
+          session_id: getConsentSessionId(),
+          analytics_storage: preferences.analytics,
+          ad_storage: preferences.ads,
+          ad_user_data: preferences.ads,
+          ad_personalization: preferences.ads,
+          policy_version: CONSENT_POLICY_VERSION,
+          page_path: window.location.pathname.slice(0, 300),
+          user_agent: userAgent.slice(0, 500),
+        }).then(undefined, () => {});
+      }
     } catch {
       /* noop */
     }

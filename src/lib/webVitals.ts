@@ -1,3 +1,5 @@
+import { isBotUserAgent } from "@/lib/botDetection";
+
 /**
  * Web Vitals tracker — captura LCP e CLS por rota e armazena
  * em localStorage (chave `mds_vitals`) para o painel admin.
@@ -35,6 +37,8 @@ function getSessionId(): string {
 // Envia para Supabase de forma assíncrona (não bloqueia render).
 async function sendToSupabase(rec: VitalRecord) {
   try {
+    const userAgent = typeof navigator !== "undefined" ? navigator.userAgent : null;
+    if (isBotUserAgent(userAgent)) return;
     const { supabase } = await import("@/integrations/supabase/client");
     await supabase.from("web_vitals").insert({
       route: rec.route.slice(0, 300),
@@ -42,7 +46,7 @@ async function sendToSupabase(rec: VitalRecord) {
       value: rec.value,
       rating: rec.rating,
       session_id: getSessionId(),
-      user_agent: navigator.userAgent.slice(0, 300),
+      user_agent: userAgent?.slice(0, 300) ?? null,
     });
   } catch {
     /* noop — falha de rede não pode quebrar UX */

@@ -5,6 +5,7 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 import { trackClick } from "@/lib/track";
+import { isBotUserAgent } from "@/lib/botDetection";
 
 const SESSION_KEY = "mds_b2b_session";
 
@@ -48,6 +49,8 @@ export const trackB2B = async (e: B2BEventInput) => {
     });
     // 2) Persiste em b2b_events (best-effort, não bloqueia UI)
     if (typeof window === "undefined") return;
+    const userAgent = navigator.userAgent;
+    if (isBotUserAgent(userAgent)) return;
     await supabase.from("b2b_events").insert([
       {
         event_name: e.event as string,
@@ -55,7 +58,7 @@ export const trackB2B = async (e: B2BEventInput) => {
         protocol: e.protocol ?? null,
         page_path: window.location.pathname,
         session_id: getSessionId(),
-        user_agent: navigator.userAgent.slice(0, 300),
+        user_agent: userAgent.slice(0, 300),
         metadata: (e.metadata ?? {}) as unknown as never,
       },
     ]);
