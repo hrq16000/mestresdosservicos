@@ -18,6 +18,8 @@ interface Props {
   niches?: NicheKey[];
   /** Experiência de campanha: omitir nota/contagem sem fonte real única. */
   hideAggregateRating?: boolean;
+  /** Experiência de campanha: sem telefone/WhatsApp público nos metadados. */
+  hidePublicContact?: boolean;
 }
 
 /** Lista padrão (todas as marcas atendidas em todos os nichos) — fallback. */
@@ -39,7 +41,7 @@ const CITY_GEO: Record<string, { lat: number; lng: number }> = {
 /**
  * Injects LocalBusiness + Service JSON-LD for local SEO ranking.
  */
-const LocalBusinessSchema = ({ name, description, city, neighborhood, url, service, brands, niche, niches, coverage, hideAggregateRating = false }: Props) => {
+const LocalBusinessSchema = ({ name, description, city, neighborhood, url, service, brands, niche, niches, coverage, hideAggregateRating = false, hidePublicContact = false }: Props) => {
   const areaServed = neighborhood
     ? `${neighborhood}, ${city}, PR`
     : `${city}, PR`;
@@ -73,11 +75,11 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
         name,
         description,
         url,
-        telephone: NAP.telephone,
+        ...(hidePublicContact ? {} : { telephone: NAP.telephone }),
         priceRange: NAP.priceRange,
         foundingDate: "1999",
         slogan: "Especialistas locais desde 1999",
-        sameAs: [...NAP.sameAs],
+        ...(hidePublicContact ? {} : { sameAs: [...NAP.sameAs] }),
         image: NAP.image,
         brand: brandList,
         makesOffer: brandList.map((b) => ({
@@ -134,7 +136,9 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
                   "@type": "PriceSpecification",
                   minPrice: "99.99",
                   priceCurrency: "BRL",
-                  description: "A partir de R$ 99,99 por até 30 minutos",
+                  description: hidePublicContact
+                    ? "Mínimo/visita R$ 99,99 até 20 minutos, visita incluída no serviço"
+                    : "A partir de R$ 99,99 por até 30 minutos",
                 },
               },
             },

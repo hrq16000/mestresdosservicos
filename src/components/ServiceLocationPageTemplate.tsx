@@ -50,7 +50,7 @@ interface ServiceLocationPageTemplateProps {
   /** Bloco extra renderizado no fim do <main> (ex.: links de cluster). */
   extraContent?: ReactNode;
   /**
-   * Experiência de campanha (28/12/2026): CTA principal para o funil de
+   * Experiência de campanha (28/12/2026): CTA principal para o cadastro de
    * cadastro, sem CTA/float de WhatsApp, sem avaliações divergentes e com
    * condições do documento docs/operacao/marido-de-aluguel-precos-condicoes.md.
    * Opt-in: páginas sem a prop mantêm o comportamento atual.
@@ -62,7 +62,7 @@ interface ServiceLocationPageTemplateProps {
    * sem a prop, a copy de área segue a cidade da página.
    */
   campaignFocusAreas?: string[];
-  /** Destino do funil de cadastro quando `campaignFunnel` está ativo. */
+  /** Destino do cadastro quando `campaignFunnel` está ativo. */
   funnelHref?: string;
 }
 
@@ -102,12 +102,16 @@ const ServiceLocationPageTemplate = ({
     {
       q: `Quanto custa ${service.toLowerCase()} em ${city}?`,
       a: campaignFunnel
-        ? `O mínimo/visita de ${service.toLowerCase()} em ${city} é R$ 99,99 para até 20 minutos (tempo contado de estacionar a finalizar). A visita é abatida/incluída no serviço: o total é o maior valor entre R$ 99,99 e o cálculo do serviço (1 furo só = R$ 99,99 total). O orçamento é grátis somente por escrito, após o cadastro no funil com fotos e detalhes.`
+        ? `O mínimo/visita de ${service.toLowerCase()} em ${city} é R$ 99,99 para até 20 minutos (tempo contado de estacionar a finalizar). A visita é abatida/incluída no serviço: o total é o maior valor entre R$ 99,99 e o cálculo do serviço (1 furo só = R$ 99,99 total). O orçamento é grátis somente por escrito, após o cadastro com fotos e detalhes.`
         : `Os serviços de ${service.toLowerCase()} em ${city} começam a partir de R$ 99,99 para atendimentos de até 30 minutos. Para serviços mais complexos, fazemos um orçamento prévio sem compromisso pelo WhatsApp.`,
     },
     {
-      q: `Em quanto tempo o profissional chega em ${city}?`,
-      a: `Em ${city} e região, na maioria dos bairros conseguimos enviar um profissional em até 30 minutos para emergências, sujeito à disponibilidade da agenda.`,
+      q: campaignFunnel
+        ? `Como funciona o agendamento da visita?`
+        : `Em quanto tempo o profissional chega em ${city}?`,
+      a: campaignFunnel
+        ? `A visita é agendada após a triagem do cadastro, conforme a disponibilidade da agenda e o foco da campanha. Emergência segue condições próprias, confirmadas por escrito.`
+        : `Em ${city} e região, na maioria dos bairros conseguimos enviar um profissional em até 30 minutos para emergências, sujeito à disponibilidade da agenda.`,
     },
     {
       q: campaignFunnel && campaignFocusAreas?.length
@@ -202,6 +206,7 @@ const ServiceLocationPageTemplate = ({
         service={service}
         niche={niche}
         hideAggregateRating={campaignFunnel}
+        hidePublicContact={campaignFunnel}
       />
       <Header hideWhatsAppCtas={campaignFunnel} funnelHref={funnelHref} />
       <main id="main-content" className="flex-1">
@@ -327,7 +332,7 @@ const ServiceLocationPageTemplate = ({
             <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-4">
               <Clock className="h-6 w-6 text-primary" />
               <div>
-                <p className="font-semibold text-foreground">Atendimento em até 30 min</p>
+                <p className="font-semibold text-foreground">{campaignFunnel ? "Visita agendada após triagem" : "Atendimento em até 30 min"}</p>
                 <p className="text-xs text-muted-foreground">{campaignFunnel && campaignFocusAreas?.length ? `${campaignFocusAreas.join(" · ")}, conforme agenda` : `${city} e região, conforme agenda`}</p>
               </div>
             </div>
@@ -401,7 +406,7 @@ const ServiceLocationPageTemplate = ({
                 Valores iniciais por item, apenas para orientação. O valor final varia conforme
                 complexidade, deslocamento e materiais, e é confirmado{" "}
                 {campaignFunnel
-                  ? "por escrito após o cadastro no funil, com fotos e detalhes."
+                  ? "por escrito após o cadastro, com fotos e detalhes."
                   : "por WhatsApp após o envio de fotos."}
               </p>
               <div className="overflow-hidden rounded-2xl border border-border/60 bg-card">
@@ -455,7 +460,7 @@ const ServiceLocationPageTemplate = ({
             "Teste funcional e checagem de segurança antes da entrega",
             "Mão de obra do escopo aprovado, com garantia de 90 dias",
             campaignFunnel
-              ? "Orçamento por escrito após o cadastro no funil, antes de qualquer execução"
+              ? "Orçamento por escrito após o cadastro, antes de qualquer execução"
               : "Orçamento por escrito no WhatsApp antes de qualquer execução",
           ]}
           naoIncluso={[

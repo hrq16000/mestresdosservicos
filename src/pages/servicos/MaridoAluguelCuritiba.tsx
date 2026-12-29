@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Helmet } from "@/lib/helmet-compat";
+import { trackMetaPageView } from "@/lib/metaPixel";
 import { Wrench } from "lucide-react";
 import ServiceLocationPageTemplate from "@/components/ServiceLocationPageTemplate";
 import { locations, services } from "@/data/locations";
@@ -9,7 +11,7 @@ import { locations, services } from "@/data/locations";
  * máximo, Boqueirão e Hauer (Curitiba) — não Curitiba inteira nem RMC.
  * Rota /marido-de-aluguel-curitiba mantida (SEO), sem renomear.
  * Condições canônicas: docs/operacao/marido-de-aluguel-precos-condicoes.md
- * CTA principal para o funil de cadastro (quiz salva antes do contato),
+ * CTA principal para o cadastro (quiz salva antes do contato),
  * sem CTA/float de WhatsApp e sem avaliações divergentes nesta experiência.
  */
 const FUNNEL_HREF =
@@ -22,13 +24,16 @@ const CAMPAIGN_FOCUS_AREAS = [
 ];
 
 const MaridoAluguelCuritiba = () => {
+  useEffect(() => {
+    trackMetaPageView();
+  }, []);
   return (
     <>
       <Helmet>
         <title>Marido de Aluguel em Curitiba | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Marido de aluguel em São José dos Pinhais e nos bairros Boqueirão e Hauer, em Curitiba. Montagem de móveis, instalações e pequenos reparos. Mínimo/visita R$ 99,99 até 20 min. Orçamento grátis por escrito após cadastro no funil."
+          content="Marido de aluguel em São José dos Pinhais e nos bairros Boqueirão e Hauer, em Curitiba. Montagem de móveis, instalações e pequenos reparos. Mínimo/visita R$ 99,99 até 20 min. Orçamento grátis por escrito após o cadastro."
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/marido-de-aluguel-curitiba" />
       </Helmet>
@@ -46,7 +51,7 @@ const MaridoAluguelCuritiba = () => {
         funnelHref={FUNNEL_HREF}
         processSteps={[
           {
-            title: "Cadastre no funil",
+            title: "Faça seu cadastro",
             description:
               "Descreva o serviço com fotos, medidas e endereço. O cadastro é salvo antes de qualquer contato.",
           },
@@ -83,7 +88,7 @@ const MaridoAluguelCuritiba = () => {
           },
           {
             q: "A visita é somada ao valor do serviço?",
-            a: "Não. A visita é abatida/incluída no serviço: o total é o maior valor entre R$ 99,99 e o cálculo do serviço/tempo/adicionais. Ex.: 1 furo só = R$ 99,99 total; guarda-roupa 4 portas = R$ 400 e só. O orçamento é grátis somente por escrito, após o cadastro no funil com fotos e detalhes.",
+            a: "Não. A visita é abatida/incluída no serviço: o total é o maior valor entre R$ 99,99 e o cálculo do serviço/tempo/adicionais. Ex.: 1 furo só = R$ 99,99 total; guarda-roupa 4 portas = R$ 400 e só. O orçamento é grátis somente por escrito, após o cadastro com fotos e detalhes.",
           },
           {
             q: "Preciso já ter o material ou a peça?",

@@ -66,7 +66,6 @@ const LOCAL_BUSINESS_JSONLD = JSON.stringify({
   url: SITE,
   image: `${SITE}/og-image.jpg`,
   logo: `${SITE}/logo.jpg`,
-  telephone: "+5541997452053",
   priceRange: "R$ 99,99+",
   description:
     "Serviços técnicos completos: elétrica, hidráulica, pintura, marido de aluguel, montagem de móveis, TI, CFTV, conserto de eletrodomésticos e reparo Apple/MacBook/iPhone em Curitiba e região metropolitana.",
@@ -93,8 +92,6 @@ const LOCAL_BUSINESS_JSONLD = JSON.stringify({
       closes: "22:00",
     },
   ],
-  sameAs: ["https://wa.me/5541997452053"],
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "523" },
   vatID: "41.723.708/0001-58",
 });
 
@@ -109,7 +106,6 @@ const ORGANIZATION_JSONLD = JSON.stringify({
   image: `${SITE}/og-image.jpg`,
   vatID: "41.723.708/0001-58",
   taxID: "41.723.708/0001-58",
-  telephone: "+5541997452053",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Curitiba",
@@ -124,16 +120,6 @@ const ORGANIZATION_JSONLD = JSON.stringify({
     { "@type": "City", name: "Araucária" },
     { "@type": "City", name: "Campo Largo" },
   ],
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: "+5541997452053",
-      contactType: "customer service",
-      areaServed: "BR",
-      availableLanguage: ["Portuguese"],
-    },
-  ],
-  sameAs: ["https://wa.me/5541997452053"],
   subOrganization: { "@id": `${SITE}/#localbusiness` },
 });
 
