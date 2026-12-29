@@ -8,6 +8,13 @@
       "when": 1795796668138,
       "tag": "0000_tighten_consent_insert",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798515657754,
+      "tag": "0001_tighten_click_events_insert",
+      "breakpoints": true
     }
   ]
 }
