@@ -38,13 +38,28 @@ export function initMetaPixel(): boolean {
   if (initialized && typeof window.fbq === "function") return true;
   try {
     if (typeof window.fbq !== "function") {
+      // Snippet oficial da Meta: antes do fbevents.js carregar, enfileira;
+      // depois que ele carrega, despacha via callMethod. Sem o callMethod,
+      // eventos disparados após o load (ex.: Lead pós-cadastro) ficam presos
+      // na fila e nunca chegam à Meta — foi o bug de 29/12/2026.
       const fbq = function (...args: unknown[]) {
-        const queue = (fbq as unknown as { queue?: unknown[][] }).queue;
-        if (queue) queue.push(args);
-      } as unknown as Window["fbq"] & { queue: unknown[][]; loaded?: boolean; version?: string };
+        const self = fbq as unknown as {
+          callMethod?: (...a: unknown[]) => void;
+          queue?: unknown[][];
+        };
+        if (self.callMethod) self.callMethod(...args);
+        else self.queue?.push(args);
+      } as unknown as Window["fbq"] & {
+        queue: unknown[][];
+        loaded?: boolean;
+        version?: string;
+        push?: unknown;
+        callMethod?: (...a: unknown[]) => void;
+      };
       fbq.queue = [];
       fbq.loaded = true;
       fbq.version = "2.0";
+      fbq.push = fbq;
       window.fbq = fbq;
       window._fbq = fbq;
       const script = document.createElement("script");
