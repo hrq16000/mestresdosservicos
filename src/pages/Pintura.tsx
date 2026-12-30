@@ -66,7 +66,6 @@ const Pintura = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Pintura Residencial e Comercial",
           serviceDescription: "Serviços de pintura residencial e comercial em Curitiba e região. Acabamento de alto padrão.",

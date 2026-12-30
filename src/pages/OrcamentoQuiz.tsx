@@ -1,6 +1,7 @@
 import InstallationQuoteFields, { InstallationQuoteReview } from "@/components/InstallationQuoteFields";
 import { newInstallationDraft, validInstallationScope, draftEstimate, installationRequestDescription, installationSummary } from "@/lib/installationQuoteDraft";
 import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
+import { applyCityMinimum, cityMinimumCents, cityMinimumNotice } from "@/config/cityMinimums";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -96,7 +97,7 @@ const URGENCIES = isHojeAvailableBrasilia()
   ? URGENCIES_ALL
   : URGENCIES_ALL.filter((u) => u.value !== "agora");
 
-const CITIES = ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"];
+const CITIES = ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Piraquara", "Araucária", "Campo Largo"];
 
 const fmt = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
@@ -271,10 +272,10 @@ const OrcamentoQuiz = () => {
     const svc = SERVICES.find((s) => s.slug === serviceSlug) ?? SERVICES[0];
     const dur = svc.durations.find((d) => d.value === duration) ?? svc.durations[0];
     const urg = URGENCIES.find((u) => u.value === urgency) ?? URGENCIES[0];
-    const min = svc.per30min[0] * dur.units * urg.multiplier;
-    const max = svc.per30min[1] * dur.units * urg.multiplier;
-    return { svc, dur, urg, min, max };
-  }, [serviceSlug, duration, urgency]);
+    const min = applyCityMinimum(svc.per30min[0] * dur.units * urg.multiplier, city);
+    const max = applyCityMinimum(svc.per30min[1] * dur.units * urg.multiplier, city);
+    return { svc, dur, urg, min, max, cityMinimum: cityMinimumCents(city), minimumNotice: cityMinimumNotice(min, city, fmt) };
+  }, [serviceSlug, duration, urgency, city]);
 
   const next = () => {
     if (step === 2 && installationActive && !installationReady) { toast.error("Informe o escopo e quantidades/tempo válidos, ou escolha sob orçamento."); return; }
@@ -290,6 +291,7 @@ const OrcamentoQuiz = () => {
     complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}` : "",
     installationActive ? `*Pedido:* ${installDescription}` : `*Tamanho estimado:* ${result.dur.label}`,
     installationActive ? (installSummary || "Valor sob orçamento, a confirmar antes da execução.") : `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}`,
+    result.minimumNotice ? `*Mínimo da cidade:* ${result.minimumNotice}` : "",
     `*Urgência:* ${result.urg.label}`,
     nome ? `*Nome:* ${nome}` : "",
     telefone ? `*WhatsApp:* ${telefone}` : "",
@@ -697,6 +699,9 @@ const OrcamentoQuiz = () => {
                   <div className="text-[11px] text-muted-foreground mt-1.5">
                     {result.svc.label} · {city}{bairro ? " — " + bairro : ""} · {result.dur.label} · {result.urg.label}
                   </div>
+                  {result.minimumNotice && (
+                    <p className="text-[11px] font-medium text-amber-800 dark:text-amber-200 mt-2">{result.minimumNotice}</p>
+                  )}
                 </div>}
 
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex gap-2">

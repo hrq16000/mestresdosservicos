@@ -12,7 +12,7 @@ const SERVICES: QuickService[] = [
   { label: "Eletricista", icon: Zap, page: "/eletrica", message: "Olá! Preciso de um eletricista. Atende a partir de R$ 99,99 (até 30 min)?" },
   { label: "Encanador", icon: Droplets, page: "/hidraulica", message: "Olá! Preciso de um encanador. Atende a partir de R$ 99,99 (até 30 min)?" },
   { label: "Pintor", icon: PaintBucket, page: "/pintura", message: "Olá! Preciso de pintura. Quanto fica a partir de R$ 99,99?" },
-  { label: "Marido de Aluguel", icon: Wrench, page: "/marido-de-aluguel", message: "Olá! Preciso de marido de aluguel a partir de R$ 99,99 (até 30 min)." },
+  { label: "Marido de Aluguel", icon: Wrench, page: "/marido-de-aluguel", message: "Olá! Preciso de marido de aluguel a partir de R$ 99,99 (até 20 min)." },
   { label: "Informática / TI", icon: Monitor, page: "/informatica", message: "Olá! Preciso de suporte de informática. Atende a partir de R$ 99,99?" },
   { label: "Câmeras / CFTV", icon: Camera, page: "/cftv", message: "Olá! Quero orçamento de câmeras CFTV a partir de R$ 99,99." },
   { label: "Montagem de Móveis", icon: Armchair, page: "/montagem-moveis", message: "Olá! Preciso de montagem de móveis a partir de R$ 99,99." },

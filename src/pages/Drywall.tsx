@@ -61,7 +61,6 @@ const Drywall = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         extraSections={<CasesRelacionadosBlock service="/drywall" />}
         schemaData={{
           serviceName: "Drywall",

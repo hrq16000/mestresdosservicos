@@ -6,7 +6,7 @@ type: feature
 Regra oficial (aplicar em toda copy de captação):
 
 - Orçamento via WhatsApp (fotos/vídeos/descrição) = 100% GRATUITO e sem compromisso.
-- Visita técnica presencial = taxa fixa de R$ 99,99 (até 30 min), cobrada por agendamento.
+- Visita técnica presencial = taxa fixa de R$ 99,99 (até 20 min), cobrada por agendamento.
 - A taxa de R$ 99,99 é integralmente abatida do valor final se o cliente fechar o serviço.
 - Ou seja: visita só tem custo efetivo se o cliente não contratar.
 

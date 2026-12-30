@@ -245,13 +245,6 @@ const ConstructionPageTemplate = ({
     areaServed: bairro && cidade
       ? [{ "@type": "Place", name: `${bairro}, ${cidade}` }]
       : ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue,
-      reviewCount: ratingCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
     // Reviews vivem no LocalBusiness (tipo suportado para review snippets).
     review: reviews.map((r) => ({
       "@type": "Review",

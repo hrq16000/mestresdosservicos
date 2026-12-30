@@ -177,7 +177,6 @@ const localBusiness = {
     addressCountry: "BR",
   },
   areaServed: ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "187" },
   review: DEPOIMENTOS.map((d) => ({
     "@type": "Review",
     reviewRating: { "@type": "Rating", ratingValue: d.rating, bestRating: 5 },

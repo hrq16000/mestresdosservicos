@@ -71,12 +71,6 @@ function buildSchemas(props: TVServicePageProps) {
     },
     // Review snippets só valem em tipos suportados como LocalBusiness.
     ...(props.aggregate && {
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: props.aggregate.rating,
-        reviewCount: props.aggregate.count,
-        bestRating: "5",
-      },
     }),
   };
   const service = {

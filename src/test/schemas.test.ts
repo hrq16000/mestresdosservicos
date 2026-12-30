@@ -20,7 +20,6 @@ const buildService = (cat: typeof constructionCategories[number]) => ({
   description: cat.metaDescription,
   url: `${ORIGIN}/construcao/${cat.slug}`,
   offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL" },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: 4 },
 });
 
 const buildFAQ = (cat: typeof constructionCategories[number]) => ({
@@ -83,12 +82,11 @@ describe("Construção: JSON-LD", () => {
       expect(a.headline.length).toBeGreaterThan(5);
       expect(a.image.length).toBeGreaterThanOrEqual(2);
     });
-    it("Service com Offer e AggregateRating", () => {
+    it("Service com Offer e nenhuma nota agregada", () => {
       const s = buildService(cat);
       isValidJsonLd(s);
       expect(s.offers.price).toBe("99.99");
-      expect(Number(s.aggregateRating.ratingValue)).toBeGreaterThanOrEqual(1);
-      expect(s.aggregateRating.reviewCount).toBeGreaterThanOrEqual(1);
+      expect((s as Record<string, unknown>).aggregateRating).toBeUndefined();
     });
     it("FAQPage com >=3 perguntas", () => {
       const f = buildFAQ(cat);
@@ -170,17 +168,15 @@ describe("Electronics — JSON-LD schemas", () => {
         expect(a.description.length).toBeLessThan(180);
       });
 
-      it("Service schema includes AggregateRating + offers", () => {
+      it("Service schema tem offers e nenhuma nota agregada", () => {
         const s = {
           "@type": "Service",
           name: cat.serviceName,
           url: `${ORIGIN}/eletronicos/${cat.slug}`,
           offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL" },
-          aggregateRating: { "@type": "AggregateRating", ratingValue: "4.8", reviewCount: 4 },
         };
         expect(s.offers.priceCurrency).toBe("BRL");
-        expect(parseFloat(s.aggregateRating.ratingValue)).toBeGreaterThanOrEqual(1);
-        expect(s.aggregateRating.reviewCount).toBeGreaterThan(0);
+        expect((s as Record<string, unknown>).aggregateRating).toBeUndefined();
       });
 
       it("FAQPage schema has at least 3 questions", () => {

@@ -35,7 +35,7 @@ const COPY: Record<string, ServiceStartingCopy> = {
     "R$ 99,99 por até 30 min",
     "vazamento ativo com janela de 2h; demais serviços em até 24h",
   ),
-  "montagem de moveis": entry("R$ 99,99 por até 30 min", "agendamento em até 24h"),
+  "montagem de moveis": entry("R$ 99,99 por até 20 min", "agendamento em até 24h"),
   "assistencia tecnica": entry("R$ 99,99 (diagnóstico até 30 min)", "retorno do laudo em até 24h"),
   "ar condicionado": entry("R$ 179,99 por equipamento", "agendamento em até 24h"),
   informatica: entry("R$ 99,99 (diagnóstico até 30 min)", "laudo de bancada em até 24h"),

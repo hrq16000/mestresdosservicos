@@ -210,7 +210,7 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
   }, [items]);
   const ratingCount = items.length;
 
-  // Schema: aggregateRating + Review individuais (rich results de avaliação).
+  // Schema: Review individuais (rich results de avaliação), sem nota agregada.
   const reviewSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -219,13 +219,6 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
     "@id": "https://www.mestredosservicos.com.br/#localbusiness",
     name: "Mestre dos Serviços",
     url: "https://www.mestredosservicos.com.br/",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: ratingAvg.toFixed(1),
-      reviewCount: String(ratingCount),
-      bestRating: "5",
-      worstRating: "1",
-    },
     review: items.map((t) => ({
       "@type": "Review",
       author: { "@type": "Person", name: t.fullName ? t.fullName : `Cliente ${t.initials}` },

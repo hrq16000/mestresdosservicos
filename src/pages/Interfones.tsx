@@ -206,7 +206,6 @@ const Interfones = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Interfones",
           serviceDescription:

@@ -188,7 +188,6 @@ const Hidraulica = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Encanador / Hidráulica",
           serviceDescription: "Serviços de hidráulica em Curitiba e região. Vazamentos, instalação de louças, chuveiros, torneiras.",

@@ -30,9 +30,11 @@
     só** (mínimo incluído; **não** é R$ 100 + R$ 400).
 - **Frações e adicionais só elevam o total acima do mínimo** quando o cálculo
   do serviço passa de R$ 99,99: ferramenta/conector e tempo maior entram no
-  cálculo do total — ex.: **~30 minutos = R$ 150 total**,
-  **40 minutos = R$ 200 total** — nunca como "visita + serviço" somados além
-  da fórmula. Tudo sempre combinado previamente (ver §2).
+  cálculo do total — ex.: **~30 minutos = R$ 199,99 total**,
+  **40 minutos = R$ 199,99 total** — nunca como "visita + serviço" somados
+  além da fórmula. Tudo sempre combinado previamente (ver §2).
+  *(Valores atualizados pela regra de frações do briefing de 31/12/2026; a
+  referência anterior de "30 min = R$ 150" está substituída.)*
 
 ## 2. Visita incluída no mínimo, orçamento por escrito e triagem
 
@@ -282,3 +284,109 @@ automático; rota mantida por SEO, sem renomear):
 - **Pendências para religar a campanha:** ID real do pixel/dataset Meta na
   variável `VITE_META_PIXEL_ID`, conferência da página de termos (§13) e
   validação da tabela §5 na estimativa do funil.
+
+---
+
+## 9. Briefing do proprietário em 31/12/2026 (prevalece sobre as seções anteriores)
+
+> Fonte: Rike (Henrique da Cruz Rodrigues), briefing colado no Lovable em
+> 31/12/2026. Onde este seção conflitar com texto anterior deste documento,
+> **esta seção vale**. Conteúdo anterior foi preservado por histórico.
+
+### 9.1 Frações de tempo (substitui a premissa de 05/12 de arredondar bloco iniciado)
+
+- 1ª fração (até 20 min): **R$ 99,99** — mínimo/visita incluído.
+- Cada fração inteira adicional de 20 min: **R$ 100,00**.
+- **Excedente de 1 a 9 min** além de uma fração completa: **meia fração, R$ 50,00**.
+- **Excedente de 10 a 19 min**: fração inteira, **R$ 100,00**.
+- Faixas: 21–29 min = **R$ 149,99** · 30–40 min = **R$ 199,99** ·
+  41–49 min = **R$ 249,99** · 50–60 min = **R$ 299,99**.
+- Motor: `src/lib/installationQuote.ts`, versão `mds-fixacoes-2026-12-31-v1`.
+
+### 9.2 Guarda-roupas e armários (montagem)
+
+- **R$ 200 a cada 2 portas por vão**, ou **R$ 200 por porta de correr**.
+- **Gaveta de só colocar (sem corrediça): R$ 50.**
+- **Gaveta com corrediça: R$ 100 cada.**
+- **Portas de espelho não entram na conta** — caso à parte, sob avaliação.
+- Catálogo: `montagem-moveis.*` em `src/config/servicePriceCatalog.ts`.
+
+### 9.3 Módulos de cozinha
+
+- **Módulo individual: mínimo R$ 250** por módulo, térreo ou aéreo.
+- **Mais de 2 módulos: R$ 200 por módulo térreo.**
+- **Suspenso/aéreo: mínimo R$ 250 a cada 2 portas.**
+- **Gaveta ou nicho: R$ 100 por espaço/vão.**
+- Exatamente 2 módulos: **sem regra nova** — manter estimativa conservadora e
+  sinalizar como pendência de confirmação do proprietário.
+
+### 9.4 Tabela "a partir de" (escopo pequeno, ex. 2 a 4 furos)
+
+- Cortina / prateleira / suporte de TV: **R$ 120**
+- Torneira / chuveiro / fechadura: **R$ 150**
+- Montagem: **R$ 180**
+- Sempre rotulados "a partir de"; já são totais com o mínimo incluído
+  (não somar visita por cima). Variam conforme distância, local,
+  estacionamento, tempo e situação; valor final fechado por escrito.
+
+### 9.5 Suporte de TV ≠ colocar a TV no suporte
+
+- **Serviço 1 — instalar o suporte na parede** (ou módulo de parede):
+  fixação, "a partir de" da tabela.
+- **Serviço 2 — colocar a TV no suporte: mínimo 10% do valor da TV.**
+  Ex.: TV de R$ 1.000 → R$ 100; TV de R$ 3.000 → R$ 300.
+- Justificativa: TV 32" (~R$ 800, <5 kg) dá para fazer sozinho; TV 50"
+  (~R$ 3.000) é grande, exige 2 pessoas e responsabilidade embutida.
+- **O cliente não é obrigado** a contratar nossa mão de obra para colocar a TV:
+  podemos deixar a fiação passada e o suporte instalado.
+
+### 9.6 Referências tempo × experiência
+
+- Padrão médio: **~R$ 150 para ~30 minutos** de serviço.
+- Montagens de **40 minutos a 1 hora: ~R$ 300** (dificilmente menos).
+- São referências de estimativa/copy, não tabela fechada.
+
+### 9.7 Mínimos por cidade e emergência
+
+- **Colombo: mínimo R$ 500 para QUALQUER serviço** — inclusive "só o
+  diagnóstico de uma TV" ou "arrumar um PC".
+- **Piraquara: mínimo R$ 300, independente do serviço.**
+- Detecção na entrada do funil: **GPS → IP → seleção manual**.
+- **Colombo e Piraquara: NÃO atendemos emergência** em nenhum horário —
+  somente conforme disponibilidade/agendamento.
+- Fonte única: `src/config/cityMinimums.ts`.
+
+### 9.8 Fora do horário comercial
+
+- Horário comercial = o publicado no NAP/rodapé: **seg–sáb, 08h–20h**.
+- **Fora do horário: mínimo R$ 500.**
+- **Condição:** só atende fora do horário se houver **insumos/peças** para
+  resolver o problema no momento. Não prometer atendimento noturno sem insumos.
+
+### 9.9 Chaveiro e fechaduras
+
+- **Não fazemos chave. Não somos chaveiros.** Temos **parceiros chaveiros**.
+- **Chave via parceiro: ~R$ 500** para quase qualquer tipo de serviço,
+  **sem 24 horas**.
+- **Instalação de fechadura eletrônica: a partir de R$ 300, somente mão de
+  obra** (equipamento à parte).
+- **Não há emergência em fechaduras** — sem plantão 24h, sem "segredo novo no
+  mesmo dia" como promessa de urgência.
+- Rotas `/chaveiro` e `/fechaduras` preservadas por SEO, com conteúdo
+  reescrito para o modelo de parceria.
+
+### 9.10 Avaliações
+
+- **Remover todas as contagens/notas agregadas sem fonte real única
+  verificável** do HTML e do JSON-LD (`aggregateRating`): "4.9/5",
+  "500+ avaliações", "4.9 com base em 421 avaliações", "5.0 (9 avaliações)",
+  "1.287", "523" e similares.
+- Manter depoimentos individuais já autorizados, sem número/nota agregada.
+- Afirmação real permitida: **"milhares de atendimentos desde 1998"**.
+
+### 9.11 Pagamento e garantias (mantidos)
+
+- **Pix, cartão por aproximação ou link de pagamento.** Sem sinal/antecipação
+  como regra; exceção CNPJ: metade antecipado.
+- Garantia: **fiação de cobre com terminais de qualidade > 20 anos**; demais
+  serviços **90 dias**. "5 anos" é referência de informática, não geral.

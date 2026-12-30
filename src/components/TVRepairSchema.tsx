@@ -35,11 +35,6 @@ export const buildTVServiceSchema = () => ({
       addressRegion: "PR",
       addressCountry: "BR",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.9",
-      reviewCount: "500",
-    },
     url: "https://www.mestredosservicos.com.br/equipamentos/conserto-tv",
   },
   offers: {

@@ -110,13 +110,6 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
         ...(hideAggregateRating
           ? {}
           : {
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: "4.9",
-                reviewCount: "187",
-                bestRating: "5",
-                worstRating: "1",
-              },
             }),
         openingHoursSpecification: NAP_OPENING_HOURS_SPEC,
       },

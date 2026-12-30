@@ -42,7 +42,6 @@ const serviceSchema = {
     priceCurrency: "BRL",
     priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: "399.99", description: "Mão de obra a partir de R$ 399,99" },
   },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "84", bestRating: "5" },
 };
 
 const faqs = [

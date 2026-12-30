@@ -12,6 +12,8 @@ import LocalServiceGallery from "./LocalServiceGallery";
 import { getLocalFaqs, buildLocalFaqSchema } from "@/data/localFaqs";
 import type { NicheKey } from "@/data/brandsByNiche";
 import { getCityProfile } from "@/data/cityProfiles";
+import { cityMinimumCents, cityHasNoEmergency } from "@/config/cityMinimums";
+import { formatInstallationCents } from "@/lib/installationQuote";
 
 interface NeighborhoodLink {
   name: string;
@@ -205,6 +207,19 @@ const LocationPageTemplate = ({
                       <div className="text-sm font-bold text-primary-foreground leading-tight">{h.value}</div>
                     </div>
                   ))}
+                </div>
+              )}
+              {cityMinimumCents(city) > 0 && (
+                <div className="rounded-lg border border-secondary/40 bg-secondary/10 p-3 mb-6 text-left">
+                  <p className="text-sm font-semibold text-primary-foreground">
+                    Mínimo em {city}: {formatInstallationCents(cityMinimumCents(city))} para qualquer serviço.
+                  </p>
+                  <p className="text-xs text-primary-foreground/80 mt-1">
+                    Vale para todo atendimento na cidade — inclusive diagnóstico de TV ou arrumar um PC.
+                    {cityHasNoEmergency(city)
+                      ? ` Não atendemos emergência em ${city}: somente agendamento conforme disponibilidade.`
+                      : ""}
+                  </p>
                 </div>
               )}
               <div className="flex flex-col sm:flex-row gap-4 justify-center">

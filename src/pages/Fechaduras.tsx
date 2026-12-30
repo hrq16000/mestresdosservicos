@@ -8,18 +8,15 @@ import LocalBusinessSchema from "@/components/LocalBusinessSchema";
 
 const Fechaduras = () => {
   const services = [
-    "Abertura de porta sem dano",
+    "Instalação de fechadura eletrônica (mão de obra)",
     "Troca de fechadura simples e tetra",
-    "Troca de segredo (mesma fechadura)",
     "Instalação de fechadura digital biométrica",
-    "Cópia de chave Pado, Stam, La Fonte",
-    "Cópia de chave tetra registrada",
-    "Reparo em fechadura emperrada",
-    "Plantão chaveiro 24h",
-    "Instalação de fechadura elétrica",
     "Configuração de app para fechadura digital (Yale, Tedge, Intelbras)",
-    "Atendimento a condomínios",
+    "Reparo em fechadura emperrada",
     "Troca de cilindro Yale, Pado, Stam",
+    "Instalação de fechadura elétrica",
+    "Atendimento a condomínios",
+    "Encaminhamento a parceiro chaveiro para chave e abertura de porta",
   ];
 
   const relatedLinks = [
@@ -102,24 +99,24 @@ const Fechaduras = () => {
   return (
     <>
       <Helmet>
-        <title>Chaveiro 24h e Troca de Fechadura em Curitiba | Mestre dos Serviços</title>
+        <title>Fechaduras e Fechadura Eletrônica em Curitiba | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Chaveiro 24h em Curitiba e RM. Abertura sem dano, troca de fechadura, troca de segredo, instalação de fechadura digital biométrica Yale, Intelbras, Tedge. Atendimento a condomínios. A partir de R$ 99,99. WhatsApp."
+          content="Instalação e troca de fechaduras em Curitiba e RM. Fechadura eletrônica a partir de R$ 300 (mão de obra), fechaduras tetra e digitais Yale, Intelbras e Tedge. Chave e abertura de porta com parceiros chaveiros. WhatsApp."
         />
         <meta
           name="keywords"
-          content="chaveiro curitiba, chaveiro 24h, troca fechadura curitiba, fechadura digital, biometria, yale, intelbras, tedge, abertura porta travada, condominio"
+          content="fechadura curitiba, troca de fechadura, fechadura eletrônica, fechadura digital, biometria, yale, intelbras, tedge, parceiro chaveiro, condominio"
         />
-        <meta property="og:title" content="Chaveiro 24h e Fechaduras em Curitiba | Mestre dos Serviços" />
-        <meta property="og:description" content="Abertura sem dano, troca de segredo, fechadura digital. Atendimento 24h em Curitiba e RM." />
+        <meta property="og:title" content="Fechaduras e Fechadura Eletrônica em Curitiba | Mestre dos Serviços" />
+        <meta property="og:description" content="Instalação e troca de fechaduras. Fechadura eletrônica a partir de R$ 300 (mão de obra). Chave e abertura com parceiros chaveiros." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/fechaduras" />
       </Helmet>
       <ServicePageTemplate
-        title="Fechaduras & Chaveiro 24h"
-        subtitle="Abertura sem dano, troca e fechaduras digitais"
-        description="Chaveiro técnico em Curitiba e RM com plantão 24h, abertura não-destrutiva, troca de segredo, fechaduras tetra e digitais Yale, Intelbras e Tedge."
+        title="Fechaduras e Fechadura Eletrônica"
+        subtitle="Instalação, troca e fechaduras digitais — chave com parceiro"
+        description="Instalação e troca de fechaduras em Curitiba e RM: fechadura eletrônica a partir de R$ 300 somente mão de obra, fechaduras tetra e digitais Yale, Intelbras e Tedge. Para chave e abertura de porta, encaminhamos a parceiros chaveiros."
         icon={Lock}
         services={services}
         relatedLinks={relatedLinks}
@@ -129,12 +126,11 @@ const Fechaduras = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         extraSections={
           <>
             <LocalBusinessSchema
-              name="Mestre dos Serviços — Chaveiro 24h"
-              description="Chaveiro 24h em Curitiba e RM. Abertura sem dano, troca de fechadura e fechaduras digitais Yale, Intelbras e Tedge."
+              name="Mestre dos Serviços — Fechaduras"
+              description="Instalação e troca de fechaduras em Curitiba e RM, com fechadura eletrônica a partir de R$ 300 (mão de obra). Chave e abertura de porta com parceiros chaveiros."
               city="Curitiba"
               url="https://www.mestredosservicos.com.br/fechaduras"
               service="Chaveiro e Fechaduras"
@@ -143,7 +139,7 @@ const Fechaduras = () => {
               service="Chaveiro e Fechaduras"
               city="Curitiba"
               neighborhoods={bairros}
-              subtitle="Plantão 24h com tempo médio de até 30 minutos para abertura sem dano. Toque no seu bairro e fale com o chaveiro responsável."
+              subtitle="Fechadura eletrônica a partir de R$ 300 (mão de obra), sem atendimento emergencial. Toque no seu bairro e fale com a gente."
             />
             <ServiceTestimonials
               service="Chaveiro e Fechaduras"
@@ -153,11 +149,11 @@ const Fechaduras = () => {
           </>
         }
         schemaData={{
-          serviceName: "Chaveiro e Fechaduras",
+          serviceName: "Fechaduras e Fechadura Eletrônica",
           serviceDescription:
-            "Serviço de chaveiro 24h, troca de fechadura, troca de segredo e instalação de fechaduras digitais em Curitiba e RM.",
+            "Instalação e troca de fechaduras em Curitiba e RM, com fechadura eletrônica a partir de R$ 300 (mão de obra). Chave e abertura de porta via parceiros chaveiros.",
           serviceUrl: "https://www.mestredosservicos.com.br/fechaduras",
-          serviceType: "Locksmith",
+          serviceType: "HomeAndConstructionBusiness",
         }}
       />
     </>

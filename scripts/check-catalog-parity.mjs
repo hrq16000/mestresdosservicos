@@ -14,7 +14,9 @@ for (const { key, item, price, duration } of SERVICE_PRICE_CATALOG) {
   seen.add(key);
   if (!item?.trim()) errors.push(key + ": item vazio");
   if (!duration?.trim()) errors.push(key + ": duração ausente");
-  const match = /^R\$ (\d{1,3}(?:\.\d{3})*,\d{2})(?:\/(m²|m|h|furo))?$/.exec(price);
+  // "unidade" cobre adicionais por peça (ex.: gaveta R$ 50,00/unidade), que nunca são
+  // vendidos sozinhos e por isso ficam abaixo do mínimo/visita. Briefing 31/12/2026.
+  const match = /^R\$ (\d{1,3}(?:\.\d{3})*,\d{2})(?:\/(m²|m|h|furo|unidade))?$/.exec(price);
   if (!match) { errors.push(key + ": preço fora do formato oficial: " + price); continue; }
   const num = Number(match[1].replace(/\./g,"").replace(",","."));
   if (!match[2] && num < 99.99) errors.push(key + ": abaixo da taxa mínima de R$ 99,99");

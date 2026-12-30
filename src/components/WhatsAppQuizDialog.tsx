@@ -397,6 +397,7 @@ const CIDADES_PROPRIAS = [
   "São José dos Pinhais",
   "Pinhais",
   "Colombo",
+  "Piraquara",
   "Araucária",
   "Campo Largo",
 ];

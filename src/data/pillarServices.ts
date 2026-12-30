@@ -1,13 +1,12 @@
 import { INSTALLATION_PRICE_COPY, INSTALLATION_PRICING, formatInstallationCents } from "@/lib/installationQuote";
 // Rich SEO content for pillar service pages.
 // Each entry feeds ServicePageTemplate's longIntro / howToSteps / included /
-// notIncluded / priceTable / faqs / aggregateRating slots.
+// notIncluded / priceTable / faqs slots.
 
 import type {
   HowToStep,
   PriceRow,
   FaqItem,
-  AggregateRatingData,
 } from "@/components/ServicePageTemplate";
 
 export interface PillarContent {
@@ -17,7 +16,6 @@ export interface PillarContent {
   notIncluded: string[];
   priceTable: PriceRow[];
   faqs: FaqItem[];
-  aggregateRating: AggregateRatingData;
 }
 
 const STANDARD_HOWTO: HowToStep[] = [
@@ -49,10 +47,7 @@ const COMMON_NOT_INCLUDED: string[] = [
   "Deslocamento fora da Região Metropolitana de Curitiba (sob consulta)",
 ];
 
-const COMMON_RATING: AggregateRatingData = {
-  ratingValue: 4.9,
-  reviewCount: 1287,
-};
+;
 
 export const pillarContent: Record<string, PillarContent> = {
   // ====================================================================
@@ -77,11 +72,12 @@ export const pillarContent: Record<string, PillarContent> = {
       ...COMMON_NOT_INCLUDED.slice(1),
     ],
     priceTable: [
-      { item: "Visita técnica / diagnóstico (até 30 min)", price: "R$ 99,99", note: "Quando aplicável, conforme política de diagnóstico" },
+      { item: "Mínimo/visita (até 20 min)", price: "R$ 99,99", note: "Visita incluída no serviço; nunca somada por cima" },
       { item: "Fixação de quadro ou varão em alvenaria (por furo)", price: formatInstallationCents(INSTALLATION_PRICING.masonryHoleCents).replace(/\u00a0/g, " ") + "/furo", note: "Mão de obra; outras superfícies sob avaliação" },
       { item: "Mão de obra por tempo (20 min)", price: formatInstallationCents(INSTALLATION_PRICING.timeBlockCents).replace(/\u00a0/g, " "), note: "Modalidade alternativa ao preço por furo" },
-      { item: "Fixação de suporte de TV até 65\"", price: "R$ 149", note: "Inclui nivelamento e teste; suporte por sua conta" },
-      { item: "Montagem de guarda-roupa 4 portas", price: "R$ 280", note: "Por móvel; manual em mãos" },
+      { item: "Instalação do suporte de TV na parede", price: "R$ 149", note: "Serviço de fixação. Não inclui colocar a TV no suporte" },
+      { item: "Colocar a TV no suporte", price: "A partir de 10% do valor da TV", note: "Ex.: TV de R$ 1.000 → R$ 100; TV de R$ 3.000 → R$ 300. Você pode colocar a TV por conta própria: deixamos o suporte instalado e a fiação passada" },
+      { item: "Montagem de guarda-roupa / armário — a cada 2 portas por vão", price: "R$ 200", note: "Porta de correr: R$ 200 por porta. Gaveta sem corrediça R$ 50; com corrediça R$ 100. Portas de espelho à parte" },
       { item: "Montagem de cama box / queen", price: "R$ 120", note: "Inclui ajuste de pés e nivelamento" },
       { item: "Troca de fechadura simples", price: "R$ 130", note: "Mão de obra; fechadura à parte" },
       { item: "Pacote 4 horas de marido de aluguel", price: "R$ 380", note: "Lista aberta de pequenos serviços" },
@@ -96,7 +92,7 @@ export const pillarContent: Record<string, PillarContent> = {
       {
         question: "Vocês cobram a visita?",
         answer:
-          "Não. A visita técnica de até 30 minutos já está inclusa no valor mínimo de R$ 99,99 e, se você fechar o serviço, esse valor é abatido. Se desistir, paga só a visita.",
+          "Não. A visita já está inclusa no mínimo de R$ 99,99 (até 20 minutos, contados de quando o prestador estaciona até finalizar o atendimento) e, se você fechar o serviço, esse valor é abatido. Se desistir, paga só a visita.",
       },
       {
         question: "Atendem aos sábados, domingos e feriados?",
@@ -129,7 +125,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Para São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara o preço é o mesmo. Para municípios mais distantes (Quatro Barras, Mandirituba, Lapa, etc.) cobramos quilometragem ou agendamos junto a outro serviço da rota.",
       },
     ],
-    aggregateRating: COMMON_RATING,
   },
 
   // ====================================================================
@@ -209,7 +204,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Sim. 90 dias para mão de obra (CDC Art. 26) e o que o fabricante oferece para o material (Schneider 5 anos no quadro, por exemplo).",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 632 },
   },
 
   // ====================================================================
@@ -282,7 +276,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Sim. Visita 24h R$ 280 + valor do serviço. Atendemos vazamento em coluna, registro estourado, vaso entupido transbordando e cano arrebentado.",
       },
     ],
-    aggregateRating: { ratingValue: 4.8, reviewCount: 514 },
   },
 
   // ====================================================================
@@ -354,7 +347,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Sim. 90 dias por escrito. Se aparecer bolha, descascamento ou falha de cobertura por falha de aplicação, voltamos sem cobrar.",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 412 },
   },
 
   // ====================================================================
@@ -423,50 +415,50 @@ export const pillarContent: Record<string, PillarContent> = {
           "Quando há agenda, sim — geralmente para 1–2 móveis pequenos. Para guarda-roupa grande ou cozinha agendamos com 1–3 dias de antecedência para garantir tempo adequado.",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 893 },
   },
 
   // ====================================================================
   fechaduras: {
     longIntro: [
-      "Fechadura travou, chave quebrou, perdeu cópia, mudou de imóvel e quer trocar segredo, ou quer migrar para fechadura digital biométrica — atendemos todos os casos em Curitiba e RM, com chaveiro 24h e técnico para fechaduras de alta segurança Pado, Stam, La Fonte, Aliança, Papaiz, Yale e digitais Intelbras, Tedge, Yale Linus, Multilaser e Imab.",
+      "Fechadura travou, você mudou de imóvel e quer trocar a fechadura, ou quer migrar para uma fechadura digital biométrica — instalamos e trocamos fechaduras simples, tetra de alta segurança e digitais das marcas Pado, Stam, La Fonte, Aliança, Papaiz, Yale, Intelbras, Tedge, Yale Linus, Multilaser e Imab em Curitiba e RM. Para fazer chave, copiar chave ou abrir porta travada, encaminhamos a parceiros chaveiros de confiança: não fazemos chave e não somos chaveiros.",
       "Para imóveis novos no Ecoville, Champagnat e Cabral, é cada vez mais comum a troca por fechadura digital com biometria, senha e tag — instalamos com configuração no app, cadastro de até 100 usuários, integração Alexa quando aplicável e backup com chave física para emergência. Para imóveis comerciais (lojas, escritórios) instalamos fechaduras tetra Pado e Aliança com chave registrada (cópia só com cartão proprietário).",
-      "Atendemos urgências 24h: porta travada, chave quebrada dentro do segredo, fechadura emperrada, troca após perda da chave, mudança de proprietário (segredo novo no mesmo dia). Para condomínios, levamos crachá e cumprimos protocolo da portaria.",
+      "Não atendemos emergência em fechaduras: não há plantão 24h nem promessa de \"segredo novo no mesmo dia\" como atendimento de urgência. O serviço acontece conforme disponibilidade e agendamento, com valor fechado por escrito antes da execução. Para condomínios, levamos crachá e cumprimos o protocolo da portaria.",
     ],
     howToSteps: STANDARD_HOWTO,
     included: [
-      "Chaveiro técnico com ferramenta de abertura não-destrutiva",
-      "Extrator de chave quebrada",
-      "Chave de segredo Pado/Stam/La Fonte para teste",
+      "Instalação e troca de fechadura por técnico próprio",
+      "Configuração de fechadura digital no app e cadastro de usuários",
       "Aparafusadeira e bits torx para fechadura digital",
       "Garantia de 90 dias na instalação",
     ],
     notIncluded: [
       "Fechadura nova (Pado, Stam, Yale, Intelbras — à parte)",
-      "Cilindro reserva e cópias de chave (cobradas por unidade)",
+      "Fazer ou copiar chave — encaminhamos a parceiros chaveiros",
+      "Abertura de porta travada — encaminhamos a parceiros chaveiros",
       ...COMMON_NOT_INCLUDED.slice(1),
     ],
     priceTable: [
-      { item: "Abertura sem dano (porta travada)", price: "R$ 150" },
-      { item: "Abertura emergencial 24h", price: "R$ 280", note: "Madrugada / domingo / feriado" },
-      { item: "Troca de segredo (mesma fechadura)", price: "R$ 130" },
-      { item: "Troca de fechadura simples", price: "R$ 130", note: "Mão de obra" },
-      { item: "Troca de fechadura tetra alta segurança", price: "R$ 220" },
-      { item: "Instalação fechadura digital biométrica", price: "R$ 280", note: "Inclui configuração no app" },
-      { item: "Cópia de chave Pado/Stam comum", price: "R$ 25", note: "Por unidade" },
-      { item: "Cópia de chave tetra registrada", price: "R$ 90", note: "Por unidade, com autorização" },
-      { item: "Reparo em fechadura emperrada", price: "R$ 90" },
+      { item: "Instalação de fechadura eletrônica (mão de obra)", price: "R$ 300", note: "Equipamento à parte; sem atendimento emergencial" },
+      { item: "Troca de fechadura simples (mão de obra)", price: "R$ 130", note: "Peça à parte" },
+      { item: "Troca de fechadura tetra alta segurança (mão de obra)", price: "R$ 220", note: "Peça à parte" },
+      { item: "Reparo em fechadura emperrada", price: "R$ 99,99", note: "Horário comercial" },
+      { item: "Chave, cópia ou abertura de porta — via parceiro chaveiro", price: "R$ 500", note: "Valor de referência; não fazemos chave e não temos plantão 24h" },
     ],
     faqs: [
       {
-        question: "Posso confiar em chaveiro 24h?",
+        question: "Vocês são chaveiros? Fazem chave?",
         answer:
-          "Trabalhamos com técnicos cadastrados, identificados, com nota fiscal e garantia. Pedimos comprovante de propriedade (conta de luz / RG) para abertura — é o protocolo correto e protege você e nós.",
+          "Não. Não fazemos chave, não copiamos chave e não abrimos porta travada. Para esses casos encaminhamos a parceiros chaveiros de confiança, com valor de referência de ~R$ 500 para quase qualquer tipo de serviço e sem atendimento 24h.",
       },
       {
-        question: "Quanto custa abrir uma porta travada?",
+        question: "Vocês atendem emergência em fechadura?",
         answer:
-          "Em horário comercial R$ 150. Madrugada/domingo/feriado R$ 280. Sempre tentamos abertura não-destrutiva primeiro; só destruímos a fechadura com sua autorização.",
+          "Não. Não há plantão 24h nem atendimento emergencial para fechaduras. O serviço é agendado conforme disponibilidade, e o valor é confirmado por escrito antes da execução.",
+      },
+      {
+        question: "Quanto custa instalar uma fechadura eletrônica?",
+        answer:
+          "A partir de R$ 300, somente mão de obra — o equipamento é à parte. Inclui instalação, configuração no app e cadastro de usuários.",
       },
       {
         question: "Vale a pena fechadura digital?",
@@ -476,7 +468,7 @@ export const pillarContent: Record<string, PillarContent> = {
       {
         question: "Mudei de casa, devo trocar a fechadura?",
         answer:
-          "Sim, sempre. A imobiliária, a antiga inquilina, a faxineira, o porteiro — qualquer um pode ter cópia da chave anterior. Trocar segredo (R$ 130) ou fechadura (R$ 130 + peça) é seguro e barato.",
+          "Sim, sempre. A imobiliária, a antiga inquilina, a faxineira, o porteiro — qualquer um pode ter cópia da chave anterior. Trocar a fechadura é seguro e barato; a mão de obra parte de R$ 130 e o valor final é confirmado por escrito antes.",
       },
       {
         question: "Atendem condomínios?",
@@ -489,7 +481,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Mão de obra: 90 dias da Mestre dos Serviços. Equipamento: do fabricante (Yale e Intelbras dão 1 ano padrão).",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 287 },
   },
 
   // ====================================================================
@@ -567,7 +558,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Split 9k–12k em parede simples: 2–3 horas. Multi-split ou tubulação longa (10m+): 4–6 horas. Cassete e piso-teto: 5–8 horas. Sempre fazemos o vácuo de 30 min antes de liberar gás — quem pula essa etapa estraga o aparelho em 1–2 anos.",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 478 },
   },
 
   // ====================================================================
@@ -638,7 +628,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Sim. Drywall é solução comum para esconder parede com gesso comprometido, infiltração velha ou textura indesejada — montamos uma parede falsa de 5cm na frente. Isso cria também espaço para passar fiação/encanamento.",
       },
     ],
-    aggregateRating: { ratingValue: 4.8, reviewCount: 198 },
   },
 
   // ====================================================================
@@ -715,7 +704,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Sim, com frequência. Projetamos com câmeras na portaria, garagem, hall, lixeira, salão de festas e área externa. Integramos com controle de acesso e fazemos painel para o porteiro. Levantamento sem custo.",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 356 },
   },
 
   // ====================================================================
@@ -792,7 +780,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Mão de obra: 12 meses. Equipamento: Intelbras 2 anos, JFL 1 ano. Bateria: 1 ano (consumível).",
       },
     ],
-    aggregateRating: { ratingValue: 4.8, reviewCount: 241 },
   },
   // ====================================================================
   interfones: {
@@ -883,7 +870,6 @@ export const pillarContent: Record<string, PillarContent> = {
           "Mão de obra: 90 dias (Art. 26 do CDC, Lei 8.078/90). Peças instaladas: garantia do fabricante (Intelbras 2 anos, HDL 1 ano, Amelco 1 ano). Emitimos nota fiscal e termo de garantia por escrito.",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 312 },
   },
 
   // ====================================================================
@@ -943,6 +929,5 @@ export const pillarContent: Record<string, PillarContent> = {
           "90 dias na mão de obra (CDC Art. 26). Se o problema voltar dentro desse prazo, voltamos sem cobrar. Peças seguem garantia do fabricante (Kingston/Crucial/Samsung normalmente 3–5 anos).",
       },
     ],
-    aggregateRating: { ratingValue: 4.9, reviewCount: 421 },
   },
 };

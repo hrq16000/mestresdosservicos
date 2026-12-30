@@ -54,7 +54,6 @@ const MaridoDeAluguel = () => {
         priceTable={rich.priceTable}
         offerMinPrice={99.99}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Marido de Aluguel",
           serviceDescription: "Marido de aluguel em Curitiba e região. Montagem de móveis, fixação de TVs, pequenos consertos.",

@@ -60,7 +60,6 @@ const CFTV = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         extraSections={<CasesRelacionadosBlock service="/cftv" />}
         schemaData={{
           serviceName: "CFTV e Segurança Eletrônica",

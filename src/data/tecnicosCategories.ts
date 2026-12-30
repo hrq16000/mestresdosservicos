@@ -298,14 +298,14 @@ export const tecnicosCategories: TecnicoCategory[] = [
   },
   {
     slug: "tecnico-em-fechaduras-e-chaveiro",
-    serviceName: "Chaveiro e Técnico em Fechaduras",
-    title: "Chaveiro e Técnico em Fechaduras em Curitiba | Digital, Tetra e Abertura",
-    h1: "Chaveiro e Técnico em Fechaduras em Curitiba e Região",
-    subtitle: "Abertura sem dano, troca de segredo, fechadura digital e biométrica",
+    serviceName: "Técnico em Fechaduras",
+    title: "Técnico em Fechaduras em Curitiba | Instalação de Fechadura Eletrônica",
+    h1: "Técnico em Fechaduras em Curitiba e Região",
+    subtitle: "Instalação e troca de fechadura simples, tetra, digital e biométrica",
     description:
-      "Serviço técnico de chaveiro 24h em Curitiba: abertura de portas residenciais e veiculares sem dano, troca e instalação de fechaduras tetra, multiponto, digital, biométrica e Wi-Fi, cópia de chaves codificadas e troca de segredo.",
+      "Serviço técnico de fechaduras em Curitiba: instalação e troca de fechaduras simples, tetra, multiponto, digital, biométrica e Wi-Fi. Não fazemos chave nem abertura de porta — para isso encaminhamos a parceiros chaveiros.",
     metaDescription:
-      "Chaveiro em Curitiba: abertura sem dano, fechadura digital, biométrica, tetra e multiponto. Atendimento 24h em residências, comércios e veículos.",
+      "Técnico em fechaduras em Curitiba: instalação de fechadura eletrônica a partir de R$ 300 (mão de obra), digital, biométrica, tetra e multiponto. Chave e abertura com parceiros chaveiros.",
     heroImage: u("photo-1558002038-1055907df827"),
     galleryImages: [
       { src: u("photo-1558002038-1055907df827", 800), alt: "Técnico instalando fechadura digital" },

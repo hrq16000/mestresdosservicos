@@ -61,7 +61,6 @@ const Eletrica = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         extraSections={
           <>
             <LocalBusinessSchema

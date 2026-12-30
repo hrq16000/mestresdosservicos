@@ -64,13 +64,6 @@ const FurnitureAssemblyPageTemplate = ({
       name: "Mestre dos Serviços",
       url: "https://www.mestredosservicos.com.br",
       // Review snippets exigem tipo suportado (LocalBusiness), não Service.
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: avgRating,
-        reviewCount: testimonials.length,
-        bestRating: "5",
-        worstRating: "1",
-      },
       review: testimonials.map((t) => ({
         "@type": "Review",
         author: { "@type": "Person", name: t.name },

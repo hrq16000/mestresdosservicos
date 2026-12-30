@@ -44,7 +44,6 @@ const serviceSchema = {
     priceCurrency: "BRL",
     priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: "99.99", description: "A partir de R$ 99,99" },
   },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "96", bestRating: "5" },
 };
 
 const faqs = [

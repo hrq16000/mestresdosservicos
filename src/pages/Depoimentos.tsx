@@ -82,13 +82,6 @@ const Depoimentos = () => {
           addressRegion: "PR",
           addressCountry: "BR",
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: avg.toFixed(1),
-          reviewCount: rows.length,
-          bestRating: 5,
-          worstRating: 1,
-        },
         review: rows.slice(0, 30).map((r) => ({
           "@type": "Review",
           author: { "@type": "Person", name: r.author_name },

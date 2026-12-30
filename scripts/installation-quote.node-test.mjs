@@ -22,12 +22,33 @@ test("concreto, drywall, outros ou parede desconhecida exigem avaliação", () =
   for (const surface of ["concrete", "drywall", "other", "unknown"])
     assert.equal(estimateInstallation({ ...original, surface }).reason, "unpriced-surface");
 });
-test("tempo: blocos completos/iniciados; sem cobrança de furos cumulativa", () => {
-  for (const [minutes, blocks] of [[1,1],[20,1],[21,2],[40,2],[60,3],[90,5]]) {
-    const r = estimateInstallation({ mode: "time", minutes, items: original.items });
-    assert.equal(r.blocks, blocks);
-    assert.equal(r.cents, blocks === 1 ? 9999 : blocks * 10000);
+test("tempo: frações de 20 min com meia fração de 1–9 min (regra do proprietário 31/12/2026)", () => {
+  // [minutos, blocos de 20 min, meia fração?, centavos]
+  const cases = [
+    [1, 1, false, 9999],    // dentro do mínimo/visita
+    [19, 1, false, 9999],
+    [20, 1, false, 9999],
+    [21, 1, true, 14999],   // 99,99 + meia fração 50
+    [29, 1, true, 14999],
+    [30, 2, false, 19999],  // excedente de 10 min fecha a fração inteira
+    [40, 2, false, 19999],
+    [41, 2, true, 24999],
+    [49, 2, true, 24999],
+    [50, 3, false, 29999],
+    [60, 3, false, 29999],
+    [90, 5, false, 49999],
+  ];
+  for (const [minutes, blocks, half, cents] of cases) {
+    const r = estimateInstallation({ mode: "time", minutes });
+    assert.equal(r.blocks, blocks, `blocos em ${minutes} min`);
+    assert.equal(r.halfFraction, half, `meia fração em ${minutes} min`);
+    assert.equal(r.cents, cents, `total em ${minutes} min`);
   }
+});
+test("meia fração nunca ultrapassa a fração inteira seguinte", () => {
+  const half = estimateInstallation({ mode: "time", minutes: 29 });
+  const full = estimateInstallation({ mode: "time", minutes: 30 });
+  assert.ok(half.cents < full.cents);
 });
 test("escopo vazio nunca gera orçamento zero", () => {
   assert.equal(estimateInstallation({ ...original, items: [] }).reason, "empty-scope");
@@ -67,8 +88,9 @@ test("parede desconhecida/concreto: escopo válido sem preço inventado", () => 
 });
 test("troca de modalidade exclui os furos do subtotal; sob orçamento é opcional", () => {
   const draft = { ...example(), mode: "time", minutes: 21 };
-  assert.equal(draftEstimate(draft).cents, 20000);
-  assert.match(installationSummary(draft), /2 bloco/);
+  assert.equal(draftEstimate(draft).cents, 14999);
+  assert.match(installationSummary(draft), /1 bloco/);
+  assert.match(installationSummary(draft), /meia fração de R\$\s50,00/);
   assert.equal(installationDescription(draft), "");
   assert.equal(installationSummary({ ...draft, mode: "none" }), "");
   assert.equal(draftEstimate({ ...draft, mode: "none" }), null);

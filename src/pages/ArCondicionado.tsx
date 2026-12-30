@@ -53,7 +53,6 @@ const ArCondicionado = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Ar-Condicionado",
           serviceDescription: "Instalação, manutenção e conserto de ar-condicionado split, multi-split e piso-teto em Curitiba e RM.",

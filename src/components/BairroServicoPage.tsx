@@ -46,10 +46,10 @@ const SERVICO_CONTEUDO: Record<string, { intro: string; itens: string[]; faq: { 
     ],
   },
   marido: {
-    intro: "Pequenos reparos, fixações, montagem de móveis simples e manutenções rápidas a partir de R$ 99,99 (até 30 minutos).",
+    intro: "Pequenos reparos, fixações, montagem de móveis simples e manutenções rápidas a partir de R$ 99,99 (até 20 minutos).",
     itens: ["Fixação de prateleiras e quadros", "Instalação de varal e suporte de TV", "Troca de fechadura e maçaneta", "Montagem de móveis simples", "Pequenos reparos hidráulicos e elétricos"],
     faq: [
-      { q: "Quanto custa o marido de aluguel?", a: "R$ 99,99 nos primeiros 30 minutos. Depois R$ 60 por hora adicional." },
+      { q: "Quanto custa o marido de aluguel?", a: "R$ 99,99 nos primeiros 20 minutos, com a visita incluída. Cada fração inteira de 20 min depois custa R$ 100; excedente de 1 a 9 min é meia fração (R$ 50)." },
       { q: "Vocês trazem ferramentas?", a: "Sim, trazemos parafusadeira, furadeira, bucha, parafuso e nível." },
     ],
   },
@@ -97,7 +97,6 @@ const localBusinessSchema = (data: BairroServicoEntry) => ({
     dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
     opens: "07:00", closes: "22:00",
   }],
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "127" },
 });
 
 // Service schema explícito para o cruzamento serviço × bairro × cidade.

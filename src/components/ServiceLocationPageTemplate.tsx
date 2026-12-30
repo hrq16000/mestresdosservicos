@@ -168,13 +168,6 @@ const ServiceLocationPageTemplate = ({
           url: "https://www.mestredosservicos.com.br",
           // Rating/reviews ficam no LocalBusiness: Service não é tipo válido
           // para review snippets no Google.
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: avgRating,
-            reviewCount: ratingCount,
-            bestRating: "5",
-            worstRating: "1",
-          },
           review: testimonials!.map((t) => ({
             "@type": "Review",
             author: { "@type": "Person", name: t.name },

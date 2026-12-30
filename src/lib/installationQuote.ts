@@ -4,14 +4,28 @@
  * no serviço, nunca somada por cima. Total estimado = maior valor entre
  * o mínimo de R$ 99,99 (até 20 min, seja 5 ou 20 min) e o cálculo do
  * serviço/tempo/adicionais. Ex.: 1 furo só = R$ 99,99 total.
+ *
+ * Regra de frações confirmada pelo proprietário em 31/12/2026 (prevalece
+ * sobre a premissa de 05/12 de arredondar qualquer bloco iniciado):
+ * - 1ª fração (até 20 min): R$ 99,99, com o mínimo/visita incluído.
+ * - Cada fração inteira adicional de 20 min: R$ 100,00.
+ * - Excedente de 1 a 9 min além de uma fração completa: meia fração, R$ 50,00.
+ * - Excedente de 10 a 19 min: fração inteira, R$ 100,00.
+ * Ex.: 21–29 min = 99,99 + 50 = R$ 149,99; 30–40 min = R$ 199,99.
+ * O tempo conta do momento em que o prestador estaciona até finalizar o
+ * atendimento; conversa durante a visita conta como tempo de atendimento.
  * Não é orçamento final. Não combina cobrança por furo com cobrança por tempo.
  * Condições: docs/operacao/marido-de-aluguel-precos-condicoes.md
  */
 export const INSTALLATION_PRICING = {
-  version: "mds-fixacoes-2026-12-05-v1",
+  version: "mds-fixacoes-2026-12-31-v1",
   masonryHoleCents: 2000,
   timeBlockMinutes: 20,
   timeBlockCents: 10000,
+  /** Meia fração: excedente de 1 a 9 min além de uma fração completa. */
+  halfBlockCents: 5000,
+  /** Excedente a partir de 10 min já fecha a fração inteira. */
+  halfBlockThresholdMinutes: 10,
   /** Mínimo/visita incluída: piso do total estimado (R$ 99,99). */
   minimumVisitCents: 9999,
   suggestedHoles: { rod: 4, smallPicture: 1, largePicture: 2 },
@@ -30,7 +44,7 @@ export type InstallationRequest =
   | { mode: "time"; minutes: number };
 export type InstallationEstimate =
   | { status: "estimate"; mode: "holes"; cents: number; holes: number; version: string }
-  | { status: "estimate"; mode: "time"; cents: number; minutes: number; blocks: number; version: string }
+  | { status: "estimate"; mode: "time"; cents: number; minutes: number; blocks: number; halfFraction: boolean; version: string }
   | { status: "manual"; reason: "unpriced-surface" | "invalid-scope" | "empty-scope"; version: string };
 
 const validInt = (n: number, max: number) => Number.isSafeInteger(n) && n >= 0 && n <= max;
@@ -39,15 +53,29 @@ const manual = (reason: Extract<InstallationEstimate, { status: "manual" }>["rea
 
 /** Estimativa de mão de obra com o mínimo/visita incluído (piso de
  * R$ 99,99, correção 28/12/2026): materiais, acesso e urgência não são
- * inferidos. Valor final confirmado por escrito antes da execução.
+ * inferidos. Frações de 20 min com meia fração de 1–9 min (31/12/2026).
+ * Valor final confirmado por escrito antes da execução.
  */
 export function estimateInstallation(request: InstallationRequest): InstallationEstimate {
-  const { version, masonryHoleCents, timeBlockCents, timeBlockMinutes, minimumVisitCents, suggestedHoles } = INSTALLATION_PRICING;
+  const {
+    version, masonryHoleCents, timeBlockCents, timeBlockMinutes,
+    halfBlockCents, halfBlockThresholdMinutes, minimumVisitCents, suggestedHoles,
+  } = INSTALLATION_PRICING;
   if (request.mode === "time") {
     if (!validInt(request.minutes, 1440)) return manual("invalid-scope");
     if (!request.minutes) return manual("empty-scope");
-    const blocks = Math.ceil(request.minutes / timeBlockMinutes);
-    return { status: "estimate", mode: "time", minutes: request.minutes, blocks, cents: blocks === 1 ? minimumVisitCents : blocks * timeBlockCents, version };
+    // A 1ª fração (até 20 min) é o próprio mínimo/visita; só o excedente vira fração.
+    const excess = request.minutes - timeBlockMinutes;
+    let blocks = 1;
+    let halfFraction = false;
+    if (excess > 0) {
+      blocks += Math.floor(excess / timeBlockMinutes);
+      const remainder = excess % timeBlockMinutes;
+      if (remainder >= halfBlockThresholdMinutes) blocks += 1;
+      else if (remainder > 0) halfFraction = true;
+    }
+    const cents = minimumVisitCents + (blocks - 1) * timeBlockCents + (halfFraction ? halfBlockCents : 0);
+    return { status: "estimate", mode: "time", minutes: request.minutes, blocks, halfFraction, cents, version };
   }
   if (request.surface !== "masonry") return manual("unpriced-surface");
   const extra = request.extraHoles ?? 0;

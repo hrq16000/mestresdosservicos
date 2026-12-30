@@ -60,7 +60,6 @@ const AlarmesPilar = () => {
         notIncluded={rich.notIncluded}
         priceTable={rich.priceTable}
         faqs={rich.faqs}
-        aggregateRating={rich.aggregateRating}
         schemaData={{
           serviceName: "Alarmes e Segurança Eletrônica",
           serviceDescription: "Instalação de alarmes Intelbras e JFL, sensores, sirenes e monitoramento em Curitiba e RM.",

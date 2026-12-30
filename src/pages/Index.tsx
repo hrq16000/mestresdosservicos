@@ -73,11 +73,6 @@ const Index = () => {
     "sameAs": [
       "https://wa.me/5541997452053"
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "500"
-    }
   };
 
   const servicesSchema = {

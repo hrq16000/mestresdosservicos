@@ -78,7 +78,7 @@ export function installationSummary(draft: InstallationDraft): string {
     : `Mão de obra por tempo: ${draft.minutes} min estimados`;
   if (quote?.status !== "estimate") return `${basis} | Valor sob avaliação técnica; superfície sem tarifa automática.`;
   const unit = quote.mode === "holes" ? `${quote.holes} furos a ${formatInstallationCents(INSTALLATION_PRICING.masonryHoleCents)}/furo`
-    : `${quote.blocks} bloco(s) de ${INSTALLATION_PRICING.timeBlockMinutes} min a ${formatInstallationCents(INSTALLATION_PRICING.timeBlockCents)}/bloco`;
+    : `${quote.blocks} bloco(s) de ${INSTALLATION_PRICING.timeBlockMinutes} min a ${formatInstallationCents(INSTALLATION_PRICING.timeBlockCents)}/bloco${quote.halfFraction ? ` + meia fração de ${formatInstallationCents(INSTALLATION_PRICING.halfBlockCents)}` : ""}`;
   return `${basis} | ${unit} | Subtotal estimado de mão de obra: ${formatInstallationCents(quote.cents)} | A confirmar escopo, materiais, acesso e condições antes da contratação.`;
 }
 export function installationRequestDescription(draft: InstallationDraft, notes: string): string {

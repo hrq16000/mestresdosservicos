@@ -58,7 +58,7 @@ const Guincho = () => {
   ];
 
   const relatedLinks = [
-    { label: "Chaveiro 24h e Fechaduras", href: "/fechaduras" },
+    { label: "Fechaduras e Fechadura Eletrônica", href: "/fechaduras" },
     { label: "Elétrica Profissional", href: "/eletrica" },
     { label: "Atendimento em Curitiba", href: "/curitiba" },
     { label: "Atendimento em São José dos Pinhais", href: "/sao-jose-dos-pinhais" },

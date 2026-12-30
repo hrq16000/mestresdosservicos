@@ -43,7 +43,6 @@ const serviceSchema = {
     priceCurrency: "BRL",
     priceSpecification: { "@type": "PriceSpecification", priceCurrency: "BRL", minPrice: "99.99", description: "A partir de R$ 99,99 (diagnóstico em domicílio)" },
   },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "128", bestRating: "5" },
 };
 
 const faqs = tvSmartFaqs(CITY);

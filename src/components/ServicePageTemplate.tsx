@@ -1,7 +1,7 @@
 import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import PriceDisclaimer from "@/components/PriceDisclaimer";
 import { startingAt } from "@/config/servicePriceCatalog";
-import { LucideIcon, Check, X, Star, ChevronRight } from "lucide-react";
+import { LucideIcon, Check, X, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { useLocation } from "@/lib/router-compat";
@@ -45,10 +45,6 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface AggregateRatingData {
-  ratingValue: number;
-  reviewCount: number;
-}
 
 interface ServicePageTemplateProps {
   title: string;
@@ -75,8 +71,6 @@ interface ServicePageTemplateProps {
   offerMinPrice?: number;
   /** FAQ list — rendered visually + as FAQPage schema. */
   faqs?: FaqItem[];
-  /** Aggregate rating injected into Service schema. */
-  aggregateRating?: AggregateRatingData;
   /** Slot rendered between the Services list and the Benefits sections.
    *  Use it for banners that should sit visually in the middle of the page. */
   midSlot?: ReactNode;
@@ -102,7 +96,6 @@ const ServicePageTemplate = ({
   priceTable,
   offerMinPrice,
   faqs,
-  aggregateRating,
   midSlot,
   extraSections,
 }: ServicePageTemplateProps) => {
@@ -170,19 +163,6 @@ const ServicePageTemplate = ({
         "addressRegion": "PR",
         "addressCountry": "BR"
       },
-      // Review snippets só são válidos em tipos suportados (LocalBusiness),
-      // nunca no nó Service — daí o rating viver no provider.
-      ...(aggregateRating
-        ? {
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: aggregateRating.ratingValue.toFixed(1),
-              reviewCount: aggregateRating.reviewCount,
-              bestRating: "5",
-              worstRating: "1",
-            },
-          }
-        : {}),
     },
     "areaServed": [
       { "@type": "City", "name": "Curitiba" },
@@ -488,32 +468,6 @@ const ServicePageTemplate = ({
                     </table>
                   </div>
                   <PriceDisclaimer className="mt-4 justify-center text-center" />
-                </div>
-              </div>
-            </section>
-          )}
-
-          {/* Aggregate rating visual */}
-          {aggregateRating && (
-            <section className="py-8 bg-background">
-              <div className="container">
-                <div className="max-w-3xl mx-auto flex items-center justify-center gap-3 text-foreground/80">
-                  <div className="flex">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star
-                        key={i}
-                        className={
-                          i < Math.round(aggregateRating.ratingValue)
-                            ? "h-5 w-5 fill-secondary text-secondary"
-                            : "h-5 w-5 text-muted-foreground"
-                        }
-                      />
-                    ))}
-                  </div>
-                  <span className="text-sm">
-                    <strong>{aggregateRating.ratingValue.toFixed(1)}/5</strong> com base em{" "}
-                    {aggregateRating.reviewCount} avaliações
-                  </span>
                 </div>
               </div>
             </section>

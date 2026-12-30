@@ -88,7 +88,6 @@ const localBusiness: Record<string, unknown> = {
       closes: "22:00",
     },
   ],
-  aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "523" },
 };
 
 function serviceSchema(name: string, path: string, description: string, cityName?: string) {
@@ -272,7 +271,7 @@ export const PRERENDER_ROUTES: PrerenderRoute[] = [
   service(
     "Marido de aluguel",
     "/marido-de-aluguel",
-    "Marido de aluguel em Curitiba a partir de R$ 99,99 até 30 minutos: pequenos reparos, fixações, montagens e manutenção rápida."
+    "Marido de aluguel em Curitiba a partir de R$ 99,99 até 20 minutos: pequenos reparos, fixações, montagens e manutenção rápida."
   ),
   service(
     "Informática e suporte de TI",
@@ -1327,7 +1326,6 @@ for (const bs of BAIRRO_SERVICOS) {
           dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
           opens: "07:00", closes: "22:00",
         }],
-        aggregateRating: { "@type": "AggregateRating", ratingValue: "4.9", reviewCount: "127" },
       },
       {
         "@context": "https://schema.org",

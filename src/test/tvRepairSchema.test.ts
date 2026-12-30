@@ -23,8 +23,7 @@ describe("TVRepairSchema (Rich Results sanity)", () => {
     expect(Number(s.offers.price)).toBeGreaterThan(0);
   });
 
-  it("aggregateRating tem nota e número de avaliações", () => {
-    expect(Number(s.provider.aggregateRating.ratingValue)).toBeGreaterThanOrEqual(4);
-    expect(Number(s.provider.aggregateRating.reviewCount)).toBeGreaterThan(0);
+  it("não expõe nota agregada sem fonte verificável (regra do proprietário 31/12/2026)", () => {
+    expect((s.provider as Record<string, unknown>).aggregateRating).toBeUndefined();
   });
 });

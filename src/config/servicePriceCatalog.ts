@@ -67,8 +67,16 @@ const k = (category: PriceCategory, slug: string) => `${category}.${slug}`;
 
 export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   // ---------------- MONTAGEM DE MÓVEIS ----------------
-  { key: k("montagem-moveis", "guarda-roupa-2p"), category: "montagem-moveis", item: "Guarda-roupa 2 portas", price: "R$ 149,99", duration: "1h a 1h30", note: "Nivelamento e fixação" },
-  { key: k("montagem-moveis", "guarda-roupa-6p"), category: "montagem-moveis", item: "Guarda-roupa 6 portas / modulado", price: "R$ 299,99", duration: "2h a 3h", note: "Inclui espelho e gavetas internas" },
+  // Guarda-roupas e armários — regras do proprietário em 31/12/2026.
+  { key: k("montagem-moveis", "guarda-roupa-2-portas"), category: "montagem-moveis", item: "Guarda-roupa / armário — a cada 2 portas por vão", price: "R$ 200,00", duration: "sob escopo", note: "Porta de correr: R$ 200,00 por porta. Portas de espelho não entram na conta — caso à parte." },
+  { key: k("montagem-moveis", "porta-correr"), category: "montagem-moveis", item: "Armário — porta de correr (por porta)", price: "R$ 200,00", duration: "sob escopo", note: "Espelho não incluso — caso à parte." },
+  { key: k("montagem-moveis", "gaveta-sem-corredica"), category: "montagem-moveis", item: "Gaveta de só colocar (sem corrediça)", price: "R$ 50,00/unidade", duration: "pontual", note: "Adicional por gaveta; não é serviço isolado." },
+  { key: k("montagem-moveis", "gaveta-com-corredica"), category: "montagem-moveis", item: "Gaveta com corrediça (por gaveta)", price: "R$ 100,00/unidade", duration: "pontual", note: "Adicional por gaveta." },
+  // Módulos de cozinha — regras do proprietário em 31/12/2026.
+  { key: k("montagem-moveis", "cozinha-modulo-individual"), category: "montagem-moveis", item: "Módulo de cozinha individual (térreo ou aéreo)", price: "R$ 250,00", duration: "sob escopo", note: "Mínimo por módulo." },
+  { key: k("montagem-moveis", "cozinha-modulo-terreo"), category: "montagem-moveis", item: "Módulo de cozinha térreo (mais de 2 módulos)", price: "R$ 200,00", duration: "sob escopo", note: "Vale a partir do 3º módulo; 2 módulos permanecem sob avaliação." },
+  { key: k("montagem-moveis", "cozinha-aereo-2-portas"), category: "montagem-moveis", item: "Módulo suspenso / aéreo — a cada 2 portas", price: "R$ 250,00", duration: "sob escopo", note: "Mínimo por par de portas." },
+  { key: k("montagem-moveis", "cozinha-gaveta-nicho"), category: "montagem-moveis", item: "Gaveta ou nicho de cozinha (por espaço / vão)", price: "R$ 100,00/unidade", duration: "pontual", note: "Equivalente a gaveta." },
   { key: k("montagem-moveis", "cama-box"), category: "montagem-moveis", item: "Cama box / cama de casal", price: "R$ 129,99", duration: "até 60 min", note: "Montagem no local" },
   { key: k("montagem-moveis", "beliche"), category: "montagem-moveis", item: "Beliche / cama infantil", price: "R$ 179,99", duration: "1h a 2h", note: "Com verificação de segurança" },
   { key: k("montagem-moveis", "rack"), category: "montagem-moveis", item: "Rack ou estante para sala", price: "R$ 149,99", duration: "1h a 1h30" },
@@ -129,7 +137,7 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("interfone-cftv", "interfone-troca"), category: "interfone-cftv", item: "Troca de interfone (unidade interna)", price: "R$ 149,99", duration: "até 60 min" },
   { key: k("interfone-cftv", "interfone-reparo"), category: "interfone-cftv", item: "Reparo de interfone (sem áudio/imagem)", price: "R$ 149,99", duration: "45 min a 2h" },
   { key: k("interfone-cftv", "videoporteiro"), category: "interfone-cftv", item: "Instalação de vídeo porteiro", price: "R$ 299,99", duration: "1h30 a 3h", note: "Equipamento à parte" },
-  { key: k("interfone-cftv", "fechadura"), category: "interfone-cftv", item: "Instalação de fechadura eletrônica", price: "R$ 249,99", duration: "1h a 2h" },
+  { key: k("interfone-cftv", "fechadura"), category: "interfone-cftv", item: "Instalação de fechadura eletrônica", price: "R$ 300,00", duration: "1h a 2h", note: "Somente mão de obra; equipamento à parte. Sem atendimento emergencial." },
   { key: k("interfone-cftv", "camera"), category: "interfone-cftv", item: "Instalação de câmera CFTV (por ponto)", price: "R$ 199,99", duration: "1h a 2h", note: "Cabo e conectores à parte" },
   { key: k("interfone-cftv", "dvr"), category: "interfone-cftv", item: "Instalação/configuração de DVR ou NVR", price: "R$ 299,99", duration: "1h30 a 3h", note: "Inclui acesso remoto" },
   { key: k("interfone-cftv", "manutencao-cftv"), category: "interfone-cftv", item: "Manutenção de sistema CFTV existente", price: "R$ 199,99", duration: "1h a 3h" },

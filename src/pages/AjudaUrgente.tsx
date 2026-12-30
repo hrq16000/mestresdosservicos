@@ -17,7 +17,6 @@ const URL = `${SITE}/ajuda-urgente`;
 const PROBLEMAS = [
   { id: "sem-energia", label: "Sem energia / disjuntor caindo", servico: "Elétrica emergencial" },
   { id: "vazamento", label: "Vazamento de água", servico: "Hidráulica emergencial" },
-  { id: "porta-travada", label: "Porta ou fechadura travada", servico: "Chaveiro / fechaduras" },
   { id: "equipamento-parado", label: "Computador ou equipamento parado", servico: "Informática urgente" },
   { id: "cftv-off", label: "Câmeras ou alarme fora do ar", servico: "CFTV emergencial" },
   { id: "outro", label: "Outro problema urgente", servico: "Atendimento urgente" },
