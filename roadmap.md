@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] **Pausado — briefing comercial:** aguardar a Parte 2 do proprietário e conciliar as duas partes antes de novas alterações no site. Parte 1 já registrada em `736b1b92c`; confirmação de dois módulos em `e7d1a9f93`. Nenhuma nova publicação autorizada nesta pausa.
+
 - [x] Trocar o acesso administrativo para Google e direcionar corretamente após o login.
 - [x] Criar login separado para atendentes, restrito ao painel de ordens.
 - [x] Garantir que atendentes inativos não acessem nem alterem ordens.
