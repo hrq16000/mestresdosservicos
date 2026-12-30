@@ -47,7 +47,8 @@
 - **Ajuste de gate:** `scripts/check-catalog-parity.mjs` passou a aceitar o
   sufixo `/unidade` para adicionais por peça (gaveta R$ 50,00), que nunca são
   vendidos sozinhos. A regra de mínimo para serviços isolados permanece.
-- **Pendente:** cozinha com exatamente 2 módulos segue sem regra (estimativa
-  conservadora); valor da TV não informada segue sem piso definido.
+- **Feito — confirmação de cozinha (30/12/2026):** exatamente 2 módulos custam
+  R$ 250 por módulo (R$ 500 pelos dois); catálogo e documento operacional atualizados.
+- **Pendente:** valor da TV não informada segue sem piso definido.
 - **Bloqueado:** nenhum. Nenhuma alteração de backend, migrations,
   `supabase/functions`, segredos ou infraestrutura foi feita.

@@ -317,8 +317,8 @@ automático; rota mantida por SEO, sem renomear):
 - **Mais de 2 módulos: R$ 200 por módulo térreo.**
 - **Suspenso/aéreo: mínimo R$ 250 a cada 2 portas.**
 - **Gaveta ou nicho: R$ 100 por espaço/vão.**
-- Exatamente 2 módulos: **sem regra nova** — manter estimativa conservadora e
-  sinalizar como pendência de confirmação do proprietário.
+- **Exatamente 2 módulos: R$ 250 por módulo, total R$ 500 pelos dois.**
+  Confirmado pelo proprietário em 30/12/2026.
 
 ### 9.4 Tabela "a partir de" (escopo pequeno, ex. 2 a 4 furos)
 
