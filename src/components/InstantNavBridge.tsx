@@ -1,11 +1,10 @@
 import { useEffect } from "react";
 import { useNavigate } from "@/lib/router-compat";
-import { prewarmTopRoutes } from "@/lib/warmRoute";
 import { installInstantNav } from "@/lib/instantNav";
 
-// Mount-only bridge: exp\u00f5e navigate() do React Router em window.__instantNavigate
-// para o handler global em src/lib/instantNav.ts. Tamb\u00e9m dispara o pr\u00e9-aquecimento
-// das rotas top ap\u00f3s 40ms (n\u00e3o atrapalha LCP da primeira dobra).
+// Link-intent prefetch stays enabled. Do not import other routes during the
+// initial hydration: on mobile those six unrelated chunks compete with the Home route.
+// A real pointer/focus/touch/click warms only the chosen destination.
 
 const InstantNavBridge = () => {
   const navigate = useNavigate();
@@ -13,9 +12,7 @@ const InstantNavBridge = () => {
   useEffect(() => {
     window.__instantNavigate = (to: string) => navigate(to);
     installInstantNav();
-    const t = window.setTimeout(() => prewarmTopRoutes(), 40);
     return () => {
-      window.clearTimeout(t);
       if (window.__instantNavigate) delete window.__instantNavigate;
     };
   }, [navigate]);
