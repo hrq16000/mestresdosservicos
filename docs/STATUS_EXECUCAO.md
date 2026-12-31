@@ -177,3 +177,8 @@ Rotas principais: `/`, `/orcamento-quiz`, `/montagem-moveis`, `/termos-orcamento
 - **Validado / testes:** 729/729 testes em 47 arquivos após os ajustes finais; 3/3 testes de `weeklySummary`. Endpoint sem Bearer respondeu 401.
 - **Validado / navegador:** conta `hrq16000@gmail.com`, `/admin`, POST `/api/fn/weekly-summary` 200, total 13, resumo e três dimensões visíveis; capturas desktop 1280×1800 e mobile 390 px em `/tmp/browser/weekly-summary/`. Nenhum envio de WhatsApp ou alteração de solicitações.
 - **Pendente:** publicação não foi solicitada nem executada; commit local não comprova deploy. O navegador registrou um aviso de “Root vazio” durante o carregamento, sem impedir o fluxo testado; ele não foi investigado nesta rodada.
+
+## Correção do gate de e-mails — 31/12/2026
+- **Feito:** reproduzido o bloqueio de publicação em `scripts/check-no-email.mjs`: o endereço fictício de `src/test/b2bIntakeContext.test.tsx` era tratado como conteúdo público. O gate agora exclui apenas diretórios e arquivos de testes sob `src`; todos os arquivos de `public` continuam sujeitos à verificação. Nenhuma mudança na interface, nos dados ou no canal de atendimento.
+- **Validado:** quatro testes de regressão passam (testes de src permitidos; e-mail em componente, arquivo público com nome de teste e link mailto bloqueados). `bun run check:no-email` passou em 1113 arquivos; suíte completa passou com 729/729 testes em 47 arquivos. Build automático de 20:00:16 UTC: `build OK`.
+- **Limite:** a publicação completa não foi executada nesta rodada; validação cobre o bloqueio relatado e a compilação automática da prévia. Aviso preexistente de múltiplos clientes de autenticação apareceu na suíte, sem falha de teste.

@@ -7,7 +7,7 @@
  * expõem endereço algum ao visitante.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, extname } from "node:path";
+import { join, extname, sep } from "node:path";
 
 const ROOTS = ["src", "public"];
 const EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".md", ".txt", ".html", ".json", ".xml"]);
@@ -22,6 +22,13 @@ const walk = (dir) => {
   for (const entry of readdirSync(dir)) {
     if (SKIP_DIRS.has(entry)) continue;
     const p = join(dir, entry);
+    // Testes de src não são conteúdo publicado. Em public, verificar tudo,
+    // inclusive arquivos com nomes de teste: são servidos ao visitante.
+    const parts = p.split(sep);
+    if (parts[0] === "src" && (
+      parts.slice(1).some((part) => ["test", "tests", "__tests__"].includes(part)) ||
+      /\.(?:test|spec)\.[cm]?[jt]sx?$/.test(entry)
+    )) continue;
     const st = statSync(p);
     if (st.isDirectory()) walk(p);
     else if (EXTS.has(extname(p))) files.push(p);
