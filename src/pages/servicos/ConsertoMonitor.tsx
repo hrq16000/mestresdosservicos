@@ -54,11 +54,11 @@ const ACRESCIMOS = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Quanto custa o conserto de monitor em Curitiba?",
-    a: "O diagnóstico técnico parte de R$ 99,99 (até 30 minutos de bancada) e já é abatido quando o reparo é aprovado. Peças são orçadas à parte e só compramos após sua autorização por escrito no WhatsApp.",
+    a: "O diagnóstico de bancada custa R$ 99,99 para item simples (até R$ 300 novo, sem abrir e sem tentativa de reparo, em até 24h após a coleta) e R$ 299,99 quando o equipamento é aberto, já teve tentativa de reparo ou vale mais de R$ 300. O valor é abatido quando o reparo é aprovado. Peças são orçadas à parte e só compramos após sua autorização por escrito no WhatsApp.",
   },
   {
     q: "Em quanto tempo fica pronto?",
-    a: "O diagnóstico inicial leva até 30 minutos. Reparos simples (fonte, capacitores, conectores) costumam ficar prontos em 1 a 3 dias úteis, dependendo da disponibilidade da peça.",
+    a: "O diagnóstico de bancada sai em até 24h após a coleta. Reparos simples (fonte, capacitores, conectores) costumam ficar prontos em 1 a 3 dias úteis, dependendo da disponibilidade da peça.",
   },
   {
     q: "Meu monitor liga mas não mostra imagem. Tem conserto?",
@@ -114,7 +114,7 @@ const ConsertoMonitor = () => {
       mostraImagem ? `*Mostra imagem?* ${mostraImagem === "sim" ? "Sim" : "Não"}` : "",
       detalhes.trim() ? `*Detalhes:* ${detalhes.trim().slice(0, 200)}` : "",
       locationLine(loc?.city || "", loc?.neighborhood),
-      "*Valor inicial:* diagnóstico a partir de R$ 99,99 (até 30 min), abatido no reparo aprovado.",
+      "*Valor inicial:* diagnóstico de bancada R$ 99,99 (item simples) ou R$ 299,99 (aberto, com tentativa de reparo ou acima de R$ 300), abatido no reparo aprovado.",
       "Vou enviar fotos do modelo/etiqueta e um vídeo curto do defeito agora.",
     ].filter(Boolean);
     return appendUtms(`https://wa.me/${WPP}?text=${encodeURIComponent(linhas.join("\n"))}`);
@@ -150,7 +150,7 @@ const ConsertoMonitor = () => {
         price: "99.99",
         priceCurrency: "BRL",
         valueAddedTaxIncluded: true,
-        description: "Diagnóstico técnico de até 30 minutos, abatido no reparo aprovado.",
+        description: "Diagnóstico de bancada para item simples; R$ 299,99 quando aberto, com tentativa de reparo ou acima de R$ 300. Abatido no reparo aprovado.",
       },
     },
   };
@@ -218,10 +218,10 @@ const ConsertoMonitor = () => {
                 <div className="rounded-xl border border-border/60 bg-muted/40 p-4">
                   <p className="text-sm text-muted-foreground">Tempo estimado</p>
                   <p className="font-display text-2xl font-bold inline-flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-primary" /> até 30 min
+                    <Clock className="h-5 w-5 text-primary" /> até 24h
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    Diagnóstico em bancada. Reparo em 1 a 3 dias úteis conforme a peça.
+                    Diagnóstico em bancada após a coleta. Reparo em 1 a 3 dias úteis conforme a peça.
                   </p>
                 </div>
               </div>

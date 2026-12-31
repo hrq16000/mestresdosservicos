@@ -64,28 +64,28 @@ export const WIFI_GALLERY: TVGalleryImage[] = [
 ];
 
 export const TV_SMART_PRICES: TVPriceRow[] = [
-  { item: "Diagnóstico em domicílio (TV Smart)", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Diagnóstico em domicílio (TV Smart)", price: "R$ 99,99", duration: "até 20 min" },
   { item: "Conserto de TV Smart (mão de obra)", price: "A partir de R$ 299,99", duration: "1h a 3h" },
   { item: "TV Smart sem imagem (backlight/fonte/T-CON)", price: "A partir de R$ 249,99", duration: "1h a 2h" },
-  { item: "Reset de firmware / apps travando", price: "R$ 99,99", duration: "até 30 min" },
-  { item: "Placa principal / componentes específicos", price: "Sob orçamento", duration: "2h a 5h" },
+  { item: "Reset de firmware / apps travando", price: "R$ 99,99", duration: "até 20 min" },
+  { item: "Placa principal / componentes específicos", price: "Avaliação técnica", duration: "2h a 5h" },
 ];
 
 export const TROCA_TELA_PRICES: TVPriceRow[] = [
-  { item: "Diagnóstico (viabilidade e cotação do display)", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Diagnóstico (viabilidade e cotação do display)", price: "R$ 99,99", duration: "até 20 min" },
   { item: "Troca de tela — TVs 32\" a 42\" (mão de obra)", price: "A partir de R$ 399,99", duration: "1h30 a 2h30" },
   { item: "Troca de tela — TVs 43\" a 55\" (mão de obra)", price: "A partir de R$ 499,99", duration: "2h a 3h" },
   { item: "Troca de tela — TVs 65\" a 85\" (mão de obra)", price: "A partir de R$ 699,99", duration: "3h a 4h" },
-  { item: "Display (peça)", price: "Sob orçamento por modelo", duration: "cotação em até 24h" },
+  { item: "Display (peça)", price: "Valor a confirmar por modelo", duration: "cotação em até 24h" },
 ];
 
 export const WIFI_PRICES: TVPriceRow[] = [
-  { item: "Diagnóstico e otimização de rede Wi-Fi existente", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Diagnóstico e otimização de rede Wi-Fi existente", price: "R$ 99,99", duration: "até 20 min" },
   { item: "Instalação e configuração de roteador", price: "R$ 149,99", duration: "45 min a 1h" },
   { item: "Instalação de repetidor / extensor de sinal", price: "R$ 149,99", duration: "45 min a 1h" },
   { item: "Sistema mesh (2 a 3 nós)", price: "A partir de R$ 299,99", duration: "1h30 a 2h30" },
   { item: "Cabeamento estruturado por ponto", price: "A partir de R$ 199,99/ponto", duration: "sob projeto" },
-  { item: "Configuração de Smart TV / streaming em Wi-Fi", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Configuração de Smart TV / streaming em Wi-Fi", price: "R$ 99,99", duration: "até 20 min" },
 ];
 
 export const TV_BRANDS = [
@@ -144,7 +144,7 @@ export function wifiFaqsFor(place: string): TVFaqEntry[] {
   return [
     {
       q: `Quanto custa configurar Wi-Fi em ${place}?`,
-      a: `Diagnóstico e otimização de rede existente parte de R$ 99,99 (até 30 min). Instalação de roteador R$ 149,99. Sistema mesh a partir de R$ 299,99. Cabeamento estruturado a partir de R$ 199,99/ponto.`,
+      a: `Diagnóstico e otimização de rede existente parte de R$ 99,99 (até 20 min). Instalação de roteador R$ 149,99. Sistema mesh a partir de R$ 299,99. Cabeamento estruturado a partir de R$ 199,99/ponto.`,
     },
     {
       q: "Internet lenta — vocês resolvem sem trocar plano?",

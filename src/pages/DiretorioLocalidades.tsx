@@ -49,10 +49,10 @@ const normalize = (s: string) =>
 
 /** Valor inicial (numérico, para ordenação) e janela de atendimento por serviço. */
 const SERVICE_META: Record<string, { price: number; priceLabel: string; window: string; speed: number }> = {
-  eletricista: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "rápidos em 30 min · plantão 24h", speed: 1 },
+  eletricista: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "rápidos em 20 min · plantão 24h", speed: 1 },
   encanador: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "vazamento ativo em até 2h", speed: 1 },
   marido: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "agendamento em até 24h", speed: 3 },
-  informatica: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "diagnóstico em 30 min · laudo 24h", speed: 2 },
+  informatica: { price: 99.99, priceLabel: "a partir de R$ 99,99", window: "diagnóstico em 20 min · laudo 24h", speed: 2 },
   cftv: { price: 149.99, priceLabel: "a partir de R$ 149,99", window: "agendamento em até 24h", speed: 3 },
   pintor: { price: 19.99, priceLabel: "a partir de R$ 19,99/m²", window: "retoque em 2h · ambiente em 24h", speed: 2 },
 };

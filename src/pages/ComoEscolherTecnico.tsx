@@ -17,7 +17,7 @@ const CRITERIOS = [
     title: "Preço: compare escopo, não só o número",
     body: [
       "Orçamento baixo sem escopo escrito costuma virar aditivo no meio do serviço. Antes de comparar valores, exija a mesma lista de itens: diagnóstico, mão de obra, peças, deslocamento e garantia.",
-      "Na nossa tabela, serviços rápidos partem de R$ 99,99 por 30 minutos e reparos com bancada são orçados após triagem, sempre com autorização prévia.",
+      "Na nossa tabela, serviços rápidos partem de R$ 99,99 por 20 minutos e reparos com bancada são orçados após triagem, sempre com autorização prévia.",
     ],
     link: { to: "/precos", label: "Ver tabela de preços" },
   },

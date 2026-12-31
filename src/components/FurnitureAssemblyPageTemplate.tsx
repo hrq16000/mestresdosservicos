@@ -7,7 +7,6 @@ import WhatsAppFloat from "./WhatsAppFloat";
 import LocalBusinessSchema from "./LocalBusinessSchema";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import MidPriceCTA from "./MidPriceCTA";
-import { montagemMoveisEnrichment } from "@/data/servicoEnrichment";
 import LocalServiceGallery from "./LocalServiceGallery";
 
 interface FurnitureAssemblyPageTemplateProps {
@@ -48,13 +47,9 @@ const FurnitureAssemblyPageTemplate = ({
 
   const nearby = nearbyNeighborhoods[citySlug] || [];
 
-  // JSON-LD Review + AggregateRating usando depoimentos reais da enrichment de móveis.
-  const testimonials = montagemMoveisEnrichment(city).testimonials;
-  const avgRating = (
-    testimonials.reduce((s, t) => s + (t.rating ?? 5), 0) / testimonials.length
-  ).toFixed(1);
+  // JSON-LD do serviço, sem Review nem nota agregada (decisão do proprietário).
   const pageUrl = `https://www.mestredosservicos.com.br${cityUrl}`;
-  const reviewSchema = {
+  const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     serviceType: "Montagem de Móveis",
@@ -63,13 +58,6 @@ const FurnitureAssemblyPageTemplate = ({
       "@type": "LocalBusiness",
       name: "Mestre dos Serviços",
       url: "https://www.mestredosservicos.com.br",
-      // Review snippets exigem tipo suportado (LocalBusiness), não Service.
-      review: testimonials.map((t) => ({
-        "@type": "Review",
-        author: { "@type": "Person", name: t.name },
-        reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
-        reviewBody: t.text,
-      })),
     },
     url: pageUrl,
   };
@@ -87,7 +75,7 @@ const FurnitureAssemblyPageTemplate = ({
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
       </Helmet>
       <LocalBusinessSchema

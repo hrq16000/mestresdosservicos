@@ -113,7 +113,7 @@ const tiers = [
   },
   {
     name: "Serviço Estendido",
-    price: "Sob orçamento",
+    price: "Avaliação técnica",
     window: "acima de 20 minutos",
     desc: "Para serviços mais demorados, projetos ou reparos técnicos. Orçamento transparente antes de iniciar.",
     features: [

@@ -35,7 +35,7 @@ const AssistenciaTecnica = () => {
   const priceTable = [
     { item: "Diagnóstico em bancada (linha marrom/eletrônicos)", price: "R$ 99,99", note: "Abatido do conserto quando aprovado" },
     { item: "Visita técnica em domicílio (linha branca)", price: "R$ 299,00", note: "Até 2h de atendimento, taxa abatida no reparo" },
-    { item: "Troca de resistência / termostato (lava e seca, forno)", price: "R$ 349,00", note: "Peça sob orçamento" },
+    { item: "Troca de resistência / termostato (lava e seca, forno)", price: "R$ 349,00", note: "Peça com valor a confirmar" },
     { item: "Reparo de placa eletrônica (micro-ondas, lavadora)", price: "R$ 399,00", note: "Após diagnóstico em bancada" },
     { item: "Conserto de fonte / backlight de TV", price: "R$ 449,00", note: "Painel danificado é orçado à parte" },
     { item: "Recarga de gás e higienização de ar-condicionado", price: "R$ 499,00", note: "Split até 12.000 BTUs" },

@@ -34,7 +34,7 @@ export function tvSmartFaqs(city: string, prices: TvSmartFaqPrices = {}): FaqEnt
     },
     {
       q: `TV Smart não conecta no Wi-Fi ou apps travam — vocês resolvem em ${city}?`,
-      a: `Sim. Problemas de Wi-Fi, Netflix/YouTube fora do ar, apps travando e reset de firmware em ${city} são resolvidos a partir de ${p.wifi} (até 30 min). Fazemos remotamente ou em domicílio conforme o modelo (Samsung Tizen, LG webOS, Android TV, Roku).`,
+      a: `Sim. Problemas de Wi-Fi, Netflix/YouTube fora do ar, apps travando e reset de firmware em ${city} são resolvidos a partir de ${p.wifi} (até 20 min). Fazemos remotamente ou em domicílio conforme o modelo (Samsung Tizen, LG webOS, Android TV, Roku).`,
     },
     {
       q: `Quais marcas de TV Smart consertam em ${city}?`,

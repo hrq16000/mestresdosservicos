@@ -35,7 +35,7 @@ const tvServiceVariants = [
   {
     name: "Troca de tela de TV Smart em Curitiba",
     description:
-      "Substituição de display quebrado, com manchas ou linhas verticais/horizontais. Mão de obra a partir de R$ 399,99. Peça sob orçamento.",
+      "Substituição de display quebrado, com manchas ou linhas verticais/horizontais. Mão de obra a partir de R$ 399,99. Peça com valor a confirmar.",
     priceFrom: "399.99",
   },
   {

@@ -12,7 +12,7 @@ const OsRulesAccordion = ({ defaultOpen }: { defaultOpen?: "visita" | "coleta" }
       <AccordionTrigger className="text-left text-sm font-semibold">
         <span className="flex items-center gap-2">
           <Wrench className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-          Regras da visita técnica ({VISIT_FEE} · até 30 min)
+          Regras da visita técnica ({VISIT_FEE} · até 20 min)
         </span>
       </AccordionTrigger>
       <AccordionContent>

@@ -28,7 +28,7 @@ const CapitalPage = () => {
 
   const url = `https://www.mestredosservicos.com.br/capital/${capital.slug}`;
   const title = `Serviços em ${capital.nome} (${capital.uf}) — Prestadores Parceiros | Mestre dos Serviços`;
-  const description = `Eletricista, encanador, pintor, informática, montagem e CFTV em ${capital.nome}/${capital.uf} via prestadores parceiros credenciados. A partir de R$ 99,99 por até 30 minutos — valor varia por serviço, deslocamento, prestador e atividade.`;
+  const description = `Eletricista, encanador, pintor, informática, montagem e CFTV em ${capital.nome}/${capital.uf} via prestadores parceiros credenciados. A partir de R$ 99,99 por até 20 minutos — valor varia por serviço, deslocamento, prestador e atividade.`;
 
   const localBusiness = {
     "@context": "https://schema.org",
@@ -50,7 +50,7 @@ const CapitalPage = () => {
       "@type": "AggregateOffer",
       priceCurrency: "BRL",
       lowPrice: "99.99",
-      description: "A partir de R$ 99,99 por até 30 minutos. O valor final depende do serviço, deslocamento, prestador e atividade. Atendimento via prestadores parceiros credenciados.",
+      description: "A partir de R$ 99,99 por até 20 minutos. O valor final depende do serviço, deslocamento, prestador e atividade. Atendimento via prestadores parceiros credenciados.",
     },
     disambiguatingDescription: "Atendimento via prestadores parceiros credenciados. Valores podem variar conforme o parceiro local e a atividade.",
   };
@@ -100,7 +100,7 @@ const CapitalPage = () => {
               </p>
               <div className="flex flex-wrap gap-3 mt-5">
                 <span className="inline-flex items-center gap-1.5 bg-background/15 backdrop-blur rounded-full px-3 py-1.5 text-sm">
-                  <Clock className="h-4 w-4" /> A partir de R$ 99,99 — até 30 min
+                  <Clock className="h-4 w-4" /> A partir de R$ 99,99 — até 20 min
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-background/15 backdrop-blur rounded-full px-3 py-1.5 text-sm">
                   <ShieldCheck className="h-4 w-4" /> Garantia 90 dias (CDC)

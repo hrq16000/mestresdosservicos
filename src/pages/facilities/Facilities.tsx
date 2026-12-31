@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: "Qual é o valor mínimo de visita técnica B2B?",
-    a: "A partir de R$ 99,99 por até 30 minutos. Para visita técnica com execução: mínimo de R$ 99,99 (valor da visita) + valor do serviço executado, sempre orçado e pré-aprovado antes da execução, conforme nossos Termos de Orçamento.",
+    a: "A partir de R$ 99,99 por até 20 minutos. Para visita técnica com execução: mínimo de R$ 99,99 (valor da visita) + valor do serviço executado, sempre orçado e pré-aprovado antes da execução, conforme nossos Termos de Orçamento.",
   },
   {
     q: "Quais garantias vocês oferecem em obras prediais?",
@@ -95,7 +95,7 @@ const SERVICE_SCHEMA = {
       "@type": "PriceSpecification",
       minPrice: "99.99",
       priceCurrency: "BRL",
-      description: "Visita técnica mínima: R$ 99,99 (até 30 min) + valor do serviço executado",
+      description: "Visita técnica mínima: R$ 99,99 (até 20 min) + valor do serviço executado",
     },
   },
 };
@@ -142,7 +142,7 @@ const Facilities = () => (
           Tudo em um único fornecedor — com SLA, NFS-e e garantia escrita por categoria.
         </p>
         <p className="text-secondary font-semibold mb-6">
-          A partir de R$ 99,99 (até 30 min) · Visita técnica + serviço sob orçamento pré-aprovado
+          A partir de R$ 99,99 (até 20 min) · Visita técnica + serviço com valor pré-aprovado
         </p>
         <div className="flex justify-center">
           <WhatsAppCTAButton

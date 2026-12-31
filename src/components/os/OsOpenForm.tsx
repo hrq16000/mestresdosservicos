@@ -396,7 +396,7 @@ const OsOpenForm = () => {
               </>
             ) : (
               <>
-                Estou ciente de que a visita técnica presencial custa <strong>{VISIT_FEE}</strong> (até 30 min),{" "}
+                Estou ciente de que a visita técnica presencial custa <strong>{VISIT_FEE}</strong> (até 20 min),{" "}
                 <strong>abatida 100%</strong> se eu fechar o serviço.
               </>
             )}

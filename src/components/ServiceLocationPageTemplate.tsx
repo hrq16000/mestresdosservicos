@@ -152,41 +152,11 @@ const ServiceLocationPageTemplate = ({
     ],
   };
 
-  const ratingCount = campaignFunnel ? 0 : (testimonials?.length ?? 0);
-  const avgRating = ratingCount
-    ? (testimonials!.reduce((s, t) => s + (t.rating ?? 5), 0) / ratingCount).toFixed(1)
-    : null;
-  const reviewSchema = ratingCount
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        serviceType: service,
-        areaServed: { "@type": "City", name: city },
-        provider: {
-          "@type": "LocalBusiness",
-          name: "Mestre dos Serviços",
-          url: "https://www.mestredosservicos.com.br",
-          // Rating/reviews ficam no LocalBusiness: Service não é tipo válido
-          // para review snippets no Google.
-          review: testimonials!.map((t) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: t.name },
-            reviewRating: { "@type": "Rating", ratingValue: t.rating ?? 5, bestRating: "5" },
-            reviewBody: t.text,
-          })),
-        },
-        url: pageUrl,
-      }
-    : null;
-
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>
-        {reviewSchema && (
-          <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
-        )}
         {(extraSchemas ?? []).map((s, i) => (
           <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
         ))}
@@ -198,7 +168,6 @@ const ServiceLocationPageTemplate = ({
         url={`https://www.mestredosservicos.com.br/${serviceSlug}-${citySlug}`}
         service={service}
         niche={niche}
-        hideAggregateRating={campaignFunnel}
         hidePublicContact={campaignFunnel}
       />
       <Header hideWhatsAppCtas={campaignFunnel} funnelHref={funnelHref} />
@@ -426,7 +395,7 @@ const ServiceLocationPageTemplate = ({
               </div>
               <PriceDisclaimer className="mt-4 justify-center text-center" />
               <p className="text-xs text-muted-foreground text-center mt-4">
-                Valores conforme <Link to="/termos-orcamento" className="underline">Termos de Orçamento</Link>.{" "}
+                Valores conforme <Link to="/termos-orcamento-pre-aprovado" className="underline">Termos de Orçamento</Link>.{" "}
                 {campaignFunnel
                   ? "Mínimo/visita: R$ 99,99 (até 20 min), abatida/incluída no serviço — total é o maior entre R$ 99,99 e o cálculo."
                   : "Diagnóstico/visita técnica: R$ 99,99 (até 20 min)."}

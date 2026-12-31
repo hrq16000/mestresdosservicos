@@ -266,7 +266,7 @@ const ServiceOrderForm = ({ onCompleted }: { onCompleted?: (protocol: string) =>
         <div className="space-y-3">
           <h3 className="font-display text-lg font-bold text-foreground">Ciência de valores e logística</h3>
           <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-100 space-y-2">
-            <p className="flex gap-2"><AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span><strong>R$ 99,99</strong> cobre <em>apenas</em> coleta OU diagnóstico OU entrega, isoladamente — ou visita técnica presencial até 30 min. Válido para cancelamento em até <strong>24 horas após a coleta</strong>.</span></p>
+            <p className="flex gap-2"><AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span><strong>R$ 99,99</strong> cobre <em>apenas</em> coleta OU diagnóstico OU entrega, isoladamente — ou visita técnica presencial até 20 min. Válido para cancelamento em até <strong>24 horas após a coleta</strong>.</span></p>
             <p className="flex gap-2"><AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>Após 24h da coleta, o valor mínimo é <strong>R$ 299,99</strong> — diagnóstico + coleta + tentativa de reparo compatível + entrega inclusos. Peças <strong>não</strong> inclusas.</span></p>
             <p className="flex gap-2"><MessageCircle className="h-4 w-4 mt-0.5 flex-shrink-0" /><span>Conversar e pedir orçamento pelo <strong>WhatsApp é 100% gratuito</strong> — nenhum valor é cobrado só para tirar dúvidas.</span></p>
           </div>

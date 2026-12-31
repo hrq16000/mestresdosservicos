@@ -1,5 +1,4 @@
 import { Star, Quote } from "lucide-react";
-import { Helmet } from "@/lib/helmet-compat";
 
 export interface ServiceReview {
   author: string;
@@ -14,47 +13,19 @@ export interface ServiceReview {
 interface Props {
   service: string;
   reviews: ServiceReview[];
-  /** URL canônica da página onde o bloco aparece — usada no schema Review. */
+  /** URL canônica da página onde o bloco aparece — mantida por compatibilidade; não gera JSON-LD de Review. */
   pageUrl?: string;
 }
 
 /**
- * Bloco de depoimentos com schema Review por item.
+ * Bloco de depoimentos visíveis, sem JSON-LD de Review nem nota agregada.
  * Pensado para reforçar prova social específica do serviço.
  */
-const ServiceTestimonials = ({ service, reviews, pageUrl }: Props) => {
+const ServiceTestimonials = ({ service, reviews }: Props) => {
   if (!reviews.length) return null;
-
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": reviews.map((r, i) => ({
-      "@type": "Review",
-      "@id": pageUrl ? `${pageUrl}#review-${i + 1}` : undefined,
-      itemReviewed: {
-        "@type": "Service",
-        name: service,
-        provider: {
-          "@type": "LocalBusiness",
-          name: "Mestre dos Serviços",
-        },
-      },
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: r.rating,
-        bestRating: 5,
-        worstRating: 1,
-      },
-      author: { "@type": "Person", name: r.author },
-      datePublished: r.date,
-      reviewBody: r.text,
-    })),
-  };
 
   return (
     <section className="py-16 bg-background" aria-label={`Depoimentos de ${service}`}>
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      </Helmet>
       <div className="container max-w-5xl">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-8">
           O que dizem sobre nosso serviço de {service}

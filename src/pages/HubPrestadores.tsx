@@ -152,7 +152,7 @@ const HubPrestadores = () => {
         priceCurrency: "BRL",
         lowPrice: "99.99",
         description:
-          "A partir de R$ 99,99 por até 30 minutos. Atendimento via prestadores parceiros credenciados; valor final depende de serviço, deslocamento, cidade, prestador e atividade.",
+          "A partir de R$ 99,99 por até 20 minutos. Atendimento via prestadores parceiros credenciados; valor final depende de serviço, deslocamento, cidade, prestador e atividade.",
       },
       disambiguatingDescription:
         "Atendimento via prestadores parceiros credenciados em todo o Brasil. Atendemos pessoa física e empresas, com ou sem nota fiscal, à vista ou faturado.",
@@ -210,7 +210,7 @@ const HubPrestadores = () => {
               </p>
               <div className="flex flex-wrap gap-3 mt-5">
                 <span className="inline-flex items-center gap-1.5 bg-background/15 backdrop-blur rounded-full px-3 py-1.5 text-sm">
-                  <Clock className="h-4 w-4" /> A partir de R$ 99,99 — até 30 min
+                  <Clock className="h-4 w-4" /> A partir de R$ 99,99 — até 20 min
                 </span>
                 <span className="inline-flex items-center gap-1.5 bg-background/15 backdrop-blur rounded-full px-3 py-1.5 text-sm">
                   <ShieldCheck className="h-4 w-4" /> Garantia 90 dias (CDC)

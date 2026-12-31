@@ -91,7 +91,7 @@ const FAQ = [
   },
   {
     q: "Como funciona o valor?",
-    a: "O diagnóstico padrão é R$ 99,99 por até 30 minutos. Serviços com deslocamento e execução seguem o valor mínimo de R$ 300,00, sempre informado antes da execução autorizada.",
+    a: "O diagnóstico padrão é R$ 99,99 por até 20 minutos. Serviços com deslocamento e execução seguem o valor mínimo de R$ 300,00, sempre informado antes da execução autorizada.",
   },
   {
     q: "Preciso enviar fotos ou vídeos antes?",

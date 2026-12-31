@@ -368,7 +368,7 @@ const Garantias = () => (
               Solicite seu orçamento com garantia escrita
             </h2>
             <p className="text-secondary-foreground/85 mb-5">
-              A partir de <strong>R$ 99,99</strong> (até 30 min). Visita técnica: R$ 99,99 mínimo + valor do serviço.{" "}
+              A partir de <strong>R$ 99,99</strong> (até 20 min). Visita técnica: R$ 99,99 mínimo + valor do serviço.{" "}
               <Link to="/termos-orcamento-pre-aprovado" className="underline">Veja os termos</Link>.
             </p>
             <div className="flex flex-col items-center gap-3">

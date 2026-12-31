@@ -177,12 +177,6 @@ const localBusiness = {
     addressCountry: "BR",
   },
   areaServed: ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
-  review: DEPOIMENTOS.map((d) => ({
-    "@type": "Review",
-    reviewRating: { "@type": "Rating", ratingValue: d.rating, bestRating: 5 },
-    author: { "@type": "Person", name: d.nome },
-    reviewBody: d.texto,
-  })),
 };
 
 const service = {

@@ -52,7 +52,7 @@ const FAQ = [
   },
   {
     q: "Quanto custa o diagnóstico?",
-    a: "O diagnóstico padrão é de R$ 99,99 e cobre até 30 minutos de avaliação. O valor do serviço é informado antes da execução e o valor mínimo de serviço é de R$ 300,00.",
+    a: "O diagnóstico padrão é de R$ 99,99 e cobre até 20 minutos de avaliação. O valor do serviço é informado antes da execução e o valor mínimo de serviço é de R$ 300,00.",
   },
   {
     q: "O técnico precisa da minha senha?",
@@ -160,7 +160,7 @@ const SuporteTecnico = () => {
                   quando o problema é físico. Curitiba e Região Metropolitana.
                 </p>
                 <p>
-                  Diagnóstico padrão de <strong>R$ 99,99</strong> (até 30 min), valor informado antes da execução
+                  Diagnóstico padrão de <strong>R$ 99,99</strong> (até 20 min), valor informado antes da execução
                   e valor mínimo de serviço de <strong>R$ 300,00</strong>. O envio de fotos e vídeos pelo WhatsApp
                   é obrigatório para iniciar o atendimento.
                 </p>
@@ -261,7 +261,7 @@ const SuporteTecnico = () => {
                         items: [
                           "Escopo definido por chamado",
                           "Agenda conforme disponibilidade",
-                          "Diagnóstico padrão de R$ 99,99 (até 30 min)",
+                          "Diagnóstico padrão de R$ 99,99 (até 20 min)",
                           "Autorização antes da execução",
                           "Cobrança conforme o serviço realizado",
                         ],

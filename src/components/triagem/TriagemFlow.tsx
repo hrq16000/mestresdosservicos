@@ -792,7 +792,7 @@ export const TriagemFlow = () => {
                         <>
                           Li e concordo com os{" "}
                           <a
-                            href="/termos-orcamento"
+                            href="/termos-orcamento-pre-aprovado"
                             target="_blank"
                             rel="noopener"
                             className="text-primary underline-offset-4 hover:underline font-medium"

@@ -164,7 +164,7 @@ const modelos = [
     t: "Atendimento avulso",
     como: "Você abre o chamado pelo WhatsApp com fotos e vídeos, recebemos, diagnosticamos e informamos o orçamento antes de executar.",
     inclui: [
-      "Diagnóstico padrão de R$ 99,99 (até 30 min)",
+      "Diagnóstico padrão de R$ 99,99 (até 20 min)",
       "Valor mínimo de serviço de R$ 300,00",
       "Orçamento aprovado antes de qualquer execução",
       "Relatório simples do que foi feito",
@@ -287,7 +287,7 @@ const serviceSchema = {
     telephone: "+5541997452053",
     areaServed: "Curitiba e Região Metropolitana",
   },
-  offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL", description: "Diagnóstico padrão de até 30 minutos" },
+  offers: { "@type": "Offer", price: "99.99", priceCurrency: "BRL", description: "Diagnóstico padrão de até 20 minutos" },
 };
 
 const TOC = [
@@ -343,7 +343,7 @@ const AssistenciaTecnicaEmpresas = () => (
                 Escopo por escrito, limites explícitos e orçamento aprovado antes de qualquer execução.
               </p>
               <p>
-                Diagnóstico padrão de <strong>R$ 99,99</strong> (até 30 min) e valor mínimo de serviço de{" "}
+                Diagnóstico padrão de <strong>R$ 99,99</strong> (até 20 min) e valor mínimo de serviço de{" "}
                 <strong>R$ 300,00</strong>. O envio de fotos e vídeos pelo WhatsApp é obrigatório para iniciar o atendimento.
               </p>
             </>

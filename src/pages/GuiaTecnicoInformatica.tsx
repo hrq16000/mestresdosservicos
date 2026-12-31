@@ -103,7 +103,7 @@ const FAQ = [
   },
   {
     q: "Quanto custam os serviços rápidos de informática?",
-    a: "Serviços rápidos partem de R$ 99,99 por 30 minutos. Serviços com peça, bancada ou escopo maior são orçados após a triagem, sempre com aprovação prévia.",
+    a: "Serviços rápidos partem de R$ 99,99 por 20 minutos. Serviços com peça, bancada ou escopo maior são orçados após a triagem, sempre com aprovação prévia.",
   },
   {
     q: "Meu notebook liga mas a tela fica preta — o que isso indica?",

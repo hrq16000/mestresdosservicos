@@ -544,7 +544,7 @@ const AdminPanel = () => {
                 </div>
               </div>
 
-              {/* Avaliações reais (Reviews / AggregateRating) */}
+              {/* Avaliações reais (depoimentos visíveis, sem JSON-LD de nota) */}
               <div id="avaliacoes" className="bg-card border border-border rounded-xl p-6 scroll-mt-24">
                 <div className="flex items-center gap-2 mb-4">
                   <Star className="h-5 w-5 text-primary" />
@@ -558,8 +558,8 @@ const AdminPanel = () => {
                   </h2>
                 </div>
                 <p className="text-xs text-muted-foreground mb-4">
-                  Cadastre avaliações reais por categoria e (opcionalmente) por bairro. Elas alimentam
-                  automaticamente o AggregateRating/Review JSON-LD nas páginas de Eletrônicos e Construção.
+                  Cadastre avaliações reais por categoria e (opcionalmente) por bairro. Elas aparecem
+                  como depoimentos nas páginas de Eletrônicos e Construção, sem nota ou contagem agregada.
                 </p>
                 <ReviewsAdmin />
               </div>

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Star, Quote, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
-import { Helmet } from "@/lib/helmet-compat";
 import { supabase } from "@/integrations/supabase/client";
 
 interface Testimonial {
@@ -202,35 +201,10 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
   );
   const visible = expanded ? filtered : filtered.slice(0, 3);
 
-  // AggregateRating REAL — média e total a partir dos depoimentos atualmente carregados.
-
-  // Schema: Review individuais (rich results de avaliação), sem nota agregada.
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    // Mesmo @id do LocalBusiness sitewide declarado em index.html: o Google
-    // funde os nós em uma única entidade em vez de contar duas empresas.
-    "@id": "https://www.mestredosservicos.com.br/#localbusiness",
-    name: "Mestre dos Serviços",
-    url: "https://www.mestredosservicos.com.br/",
-    review: items.map((t) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: t.fullName ? t.fullName : `Cliente ${t.initials}` },
-      reviewRating: { "@type": "Rating", ratingValue: String(t.rating), bestRating: "5", worstRating: "1" },
-      reviewBody: t.text,
-      itemReviewed: {
-        "@type": "Service",
-        name: t.service,
-        areaServed: { "@type": "Place", name: t.location },
-      },
-    })),
-  };
+  // Sem JSON-LD de Review nem nota agregada: depoimentos são só conteúdo visível.
 
   return (
     <section id="avaliacoes" className="py-10 md:py-14 bg-muted/20 scroll-mt-20">
-      <Helmet>
-        <script type="application/ld+json">{JSON.stringify(reviewSchema)}</script>
-      </Helmet>
       <div className="container">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-2">

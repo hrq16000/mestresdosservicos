@@ -804,7 +804,7 @@ const OrcamentoQuiz = () => {
                 )}
 
                 <p className="text-[11px] text-muted-foreground text-center">
-                  Ao continuar você concorda com a <Link to="/termos-orcamento" className="underline">política de diagnóstico</Link>.
+                  Ao continuar você concorda com a <Link to="/termos-orcamento-pre-aprovado" className="underline">política de diagnóstico</Link>.
                 </p>
               </section>
             )}

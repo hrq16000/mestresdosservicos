@@ -300,7 +300,7 @@ const Contato = () => {
                           Visita técnica para computadores, notebooks, redes e suporte de TI.
                         </p>
                         <p className="text-lg font-bold text-primary">
-                          A partir de R$ 99,99 <span className="text-sm font-normal text-muted-foreground">(até 30 min)</span>
+                          A partir de R$ 99,99 <span className="text-sm font-normal text-muted-foreground">(até 20 min)</span>
                         </p>
                       </div>
                     </div>

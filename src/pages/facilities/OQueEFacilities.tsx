@@ -11,7 +11,7 @@ const FAQS = [
   { q: "O que significa facilities?", a: "Facilities (ou facility management) é a gestão integrada de manutenção predial e serviços de apoio — elétrica, hidráulica, ar-condicionado, CFTV, pintura, limpeza, montagens e laudos — concentrada em um único fornecedor com SLA e indicadores." },
   { q: "Qual a diferença entre hard e soft services?", a: "Hard services são intervenções técnicas em sistemas físicos do imóvel (elétrica, hidráulica, AC, CFTV). Soft services são serviços de apoio (limpeza técnica, jardinagem, recepção, montagens). Uma boa empresa de facilities entrega os dois sob o mesmo contrato." },
   { q: "Facility management vale a pena para condomínios pequenos?", a: "Sim. Mesmo condomínios com 20 a 40 unidades reduzem custo administrativo e tempo do síndico ao consolidar fornecedores em um único contrato mensal flexível." },
-  { q: "Posso contratar facilities sem fidelidade?", a: "Sim. Trabalhamos com contratos mensais com renovação automática (sem multa) e também com atendimentos avulsos a partir de R$ 99,99 (até 30 min)." },
+  { q: "Posso contratar facilities sem fidelidade?", a: "Sim. Trabalhamos com contratos mensais com renovação automática (sem multa) e também com atendimentos avulsos a partir de R$ 99,99 (até 20 min)." },
 ];
 
 const BREADCRUMB = {
@@ -82,7 +82,7 @@ const OQueEFacilities = () => (
         <p>
           O modelo mais comum é o <strong>contrato mensal flexível</strong>: pacote de horas + plantão
           + manutenção preventiva, com renovação automática mensal e sem fidelidade. Para demandas
-          pontuais, atendemos avulso a partir de R$ 99,99 (até 30 min) + execução sob orçamento
+          pontuais, atendemos avulso a partir de R$ 99,99 (até 20 min) + execução com valor
           pré-aprovado.
         </p>
 

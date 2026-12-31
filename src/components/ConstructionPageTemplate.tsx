@@ -70,7 +70,7 @@ const ConstructionPageTemplate = ({
     },
     {
       q: `Como é cobrado o serviço de ${serviceName.toLowerCase()} em ${bairro}?`,
-      a: `Trabalhamos com orçamento prévio sem compromisso. Diagnósticos custam a partir de R$ 99,99 (até 30 min). O valor final é apresentado e pré-aprovado por você antes de qualquer execução, conforme o CDC.`,
+      a: `Trabalhamos com orçamento prévio sem compromisso. Diagnósticos custam a partir de R$ 99,99 (até 20 min). O valor final é apresentado e pré-aprovado por você antes de qualquer execução, conforme o CDC.`,
     },
     {
       q: `Vocês emitem garantia para serviços feitos em ${bairro}?`,
@@ -243,13 +243,6 @@ const ConstructionPageTemplate = ({
     areaServed: bairro && cidade
       ? [{ "@type": "Place", name: `${bairro}, ${cidade}` }]
       : ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Araucária", "Campo Largo"],
-    // Reviews vivem no LocalBusiness (tipo suportado para review snippets).
-    review: reviews.map((r) => ({
-      "@type": "Review",
-      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
-      author: { "@type": "Person", name: r.author },
-      reviewBody: r.text,
-    })),
   };
 
   // Build optimized srcset variants for Unsplash URLs (strips query, regenerates widths)

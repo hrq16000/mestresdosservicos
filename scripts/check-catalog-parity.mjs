@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /** Valida o catálogo executado, inclusive tarifas derivadas do motor. */
 import { SERVICE_PRICE_CATALOG, isInstallationRate } from "../src/config/servicePriceCatalog.ts";
-import { INSTALLATION_PRICING, formatInstallationCents } from "../src/lib/installationQuote.ts";
+import { INSTALLATION_PRICING, estimateInstallation, formatInstallationCents } from "../src/lib/installationQuote.ts";
 const errors = [], seen = new Set();
 const money = cents => formatInstallationCents(cents).replace(/\u00a0/g," ");
 const expected = {
-  "marido-de-aluguel.servico-rapido": money(INSTALLATION_PRICING.timeBlockCents),
-  "marido-de-aluguel.hora-tecnica": money(INSTALLATION_PRICING.timeBlockCents * 3),
+  "marido-de-aluguel.servico-rapido": money(estimateInstallation({ mode: "time", minutes: 20 }).cents),
+  "marido-de-aluguel.hora-tecnica": money(estimateInstallation({ mode: "time", minutes: 60 }).cents),
   "marido-de-aluguel.prateleira": money(INSTALLATION_PRICING.masonryHoleCents) + "/furo",
 };
 for (const { key, item, price, duration } of SERVICE_PRICE_CATALOG) {

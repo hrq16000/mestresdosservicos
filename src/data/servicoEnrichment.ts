@@ -5,7 +5,7 @@
 import { itemsByCategory } from "@/config/servicePriceCatalog";
 
 export interface PriceRow { item: string; price: string; note?: string }
-// `duration` é opcional: exibido como coluna extra na tabela ("até 30 min", "1-2h").
+// `duration` é opcional: exibido como coluna extra na tabela ("até 20 min", "1-2h").
 export interface PriceRowWithDuration extends PriceRow { duration?: string }
 export interface ProcessStep { title: string; description: string }
 export interface Differential { title: string; description: string }
@@ -32,7 +32,7 @@ const processoPadrao = (service: string, city: string): ProcessStep[] => [
   },
   {
     title: "Orçamento em minutos",
-    description: `Confirmamos valor, prazo e janela de atendimento (30 min, 2h ou 24h) por escrito no WhatsApp — sem taxa de deslocamento em ${city} central.`,
+    description: `Confirmamos valor, prazo e janela de atendimento (20 min, 2h ou 24h) por escrito no WhatsApp — sem taxa de deslocamento em ${city} central.`,
   },
   {
     title: "Profissional vai até você",
@@ -81,15 +81,15 @@ export const montagemMoveisEnrichment = (city: string): ServicoEnrichment => ({
 
 export const assistenciaTecnicaEnrichment = (city: string): ServicoEnrichment => ({
   priceTable: [
-    { item: "Diagnóstico técnico (até 30 min)", price: "R$ 99,99", note: "Cancelamento em até 24h" },
+    { item: "Diagnóstico técnico (até 20 min)", price: "R$ 99,99", note: "Cancelamento em até 24h" },
     { item: "Conserto de TV Smart (LED/QLED/OLED)", price: "R$ 299,99", note: "Diagnóstico + troca de placa, sem peças" },
-    { item: "Troca de tela de TV (mão de obra)", price: "R$ 399,99", note: "Peça sob orçamento" },
+    { item: "Troca de tela de TV (mão de obra)", price: "R$ 399,99", note: "Peça com valor a confirmar" },
     { item: "Reparo de fonte / backlight", price: "R$ 249,99" },
     { item: "Configuração e sintonia de smart TV", price: "R$ 99,99", note: "Wi-Fi, apps, Chromecast" },
-    { item: "Conserto de geladeira / freezer", price: "R$ 299,99", note: "Gás refrigerante extra sob orçamento" },
+    { item: "Conserto de geladeira / freezer", price: "R$ 299,99", note: "Gás refrigerante extra com valor a confirmar" },
     { item: "Conserto de máquina de lavar / secadora", price: "R$ 299,99" },
     { item: "Conserto de micro-ondas", price: "R$ 199,99" },
-    { item: "Conserto de ar-condicionado split (até 12.000 BTU)", price: "R$ 299,99", note: "Instalação e higienização sob orçamento" },
+    { item: "Conserto de ar-condicionado split (até 12.000 BTU)", price: "R$ 299,99", note: "Instalação e higienização sob avaliação técnica" },
     { item: "Conserto de ferramentas elétricas (parafusadeira/serra)", price: "R$ 149,99" },
   ],
   processSteps: processoPadrao("Assistência técnica", city),

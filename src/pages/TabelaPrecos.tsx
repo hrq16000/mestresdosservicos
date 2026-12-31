@@ -38,7 +38,7 @@ const GROUP_META: Record<
     href: "/eletrica",
     ctaService: "Eletricista",
     intro:
-      "Eletricistas com NR-10. Valor inicial por serviço/ponto — material (cabo, disjuntor, tomada) cobrado à parte com nota fiscal. Serviços rápidos em até 30 minutos; emergências com janela de 2h e plantão 24h.",
+      "Eletricistas com NR-10. Valor inicial por serviço/ponto — material (cabo, disjuntor, tomada) cobrado à parte com nota fiscal. Serviços rápidos em até 20 minutos; emergências com janela de 2h e plantão 24h.",
   },
   hidraulica: {
     href: "/hidraulica",
@@ -263,7 +263,7 @@ const TabelaPrecos = () => {
             <p>
               Preços informados são de mão de obra. Peças e materiais são orçados à
               parte com nota fiscal. Consulte os{" "}
-              <Link to="/termos-orcamento" className="underline text-primary">
+              <Link to="/termos-orcamento-pre-aprovado" className="underline text-primary">
                 Termos de Orçamento
               </Link>{" "}
               e nossa{" "}

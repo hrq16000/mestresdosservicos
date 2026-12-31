@@ -23,7 +23,7 @@ export default function ConsertoTVSmartCidade() {
       serviceType="Conserto de TV Smart"
       serviceTitle={`Conserto de TV Smart em ${info.name}`}
       metaTitle={`Conserto de TV Smart em ${info.name} | Domicílio | A partir de R$ 99,99`}
-      metaDescription={`Assistência técnica de TV Smart em ${info.name}: Samsung, LG, Sony, TCL. Diagnóstico R$ 99,99 (até 30 min). Mão de obra a partir de R$ 299,99. Garantia 90 dias. WhatsApp.`}
+      metaDescription={`Assistência técnica de TV Smart em ${info.name}: Samsung, LG, Sony, TCL. Diagnóstico R$ 99,99 (até 20 min). Mão de obra a partir de R$ 299,99. Garantia 90 dias. WhatsApp.`}
       city={info.name}
       icon={Tv}
       heroHighlight="Diagnóstico em domicílio a partir de R$ 99,99"

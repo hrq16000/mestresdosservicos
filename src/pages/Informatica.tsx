@@ -77,7 +77,7 @@ const Informatica = () => {
           <>
             <LocalBusinessSchema
               name="Mestre dos Serviços — TI e Informática"
-              description="Assistência técnica de informática em Curitiba e RM. Avulso R$ 99,99/30min, pacote 2h R$ 299, diagnóstico com coleta a partir de R$ 360."
+              description="Assistência técnica de informática em Curitiba e RM. Avulso R$ 99,99/20min, pacote 2h R$ 299, diagnóstico com coleta a partir de R$ 360."
               city="Curitiba"
               url="https://www.mestredosservicos.com.br/informatica"
               service="TI e Informática"

@@ -1,6 +1,12 @@
 import { KITCHEN_PRICING } from "@/lib/kitchenQuote";
 import { INFORMATICA_PRICING, INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
-import { INSTALLATION_PRICING, formatInstallationCents } from "../lib/installationQuote.ts";
+import { INSTALLATION_PRICING, estimateInstallation, formatInstallationCents } from "../lib/installationQuote.ts";
+
+/** Total do motor para N minutos (1º bloco = mínimo R$ 99,99; adicionais R$ 100). */
+const timeTotal = (minutes: number): string => {
+  const e = estimateInstallation({ mode: "time", minutes });
+  return e.status === "estimate" ? formatInstallationCents(e.cents).replace(/\u00a0/g, " ") : "";
+};
 // Catálogo canônico de preços e durações por serviço.
 // Fonte única de verdade — as enrichments (`servicoEnrichment.ts`) e o
 // painel admin `/admin/precos` consomem esses valores. Overrides gravados
@@ -92,7 +98,7 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
 
   // ---------------- ELÉTRICA ----------------
   { key: k("eletrica", "diagnostico"), category: "eletrica", item: "Visita técnica / demais serviços elétricos (mínimo)", price: "R$ 300,00", duration: "sob escopo", note: "Piso fora de emergência quando não é chuveiro, tomada, interruptor ou lâmpada" },
-  { key: k("eletrica", "tomada"), category: "eletrica", item: "Troca de tomada / interruptor", price: "R$ 149,99", duration: "até 30 min", note: "Por ponto, material sob orçamento. Tomada de 20 A exige fiação de no mínimo 4 mm² (6 mm² ideal)" },
+  { key: k("eletrica", "tomada"), category: "eletrica", item: "Troca de tomada / interruptor", price: "R$ 149,99", duration: "até 20 min", note: "Por ponto, material com valor a confirmar. Tomada de 20 A exige fiação de no mínimo 4 mm² (6 mm² ideal)" },
   { key: k("eletrica", "disjuntor"), category: "eletrica", item: "Troca de disjuntor / DR", price: "R$ 300,00", duration: "até 45 min", note: "Mínimo; inclui identificação e testes" },
   { key: k("eletrica", "chuveiro"), category: "eletrica", item: "Troca de chuveiro elétrico", price: "R$ 149,99", duration: "45 min a 1h", note: "Por ponto. Inclui verificação de fiação" },
   { key: k("eletrica", "luminaria"), category: "eletrica", item: "Troca de lâmpada / luminária", price: "R$ 149,99", duration: "até 45 min", note: "Por ponto, altura padrão" },
@@ -100,15 +106,15 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("eletrica", "quadro"), category: "eletrica", item: "Quadro de distribuição residencial", price: "R$ 499,99", duration: "3h a 5h", note: "Até 12 disjuntores" },
   { key: k("eletrica", "fiacao-m"), category: "eletrica", item: "Fiação nova por metro (embutida)", price: "R$ 39,99/m", duration: "sob projeto", note: "Excluindo material" },
   { key: k("eletrica", "aterramento"), category: "eletrica", item: "Aterramento residencial", price: "R$ 399,99", duration: "2h a 4h" },
-  { key: k("eletrica", "laudo"), category: "eletrica", item: "Laudo elétrico NBR 5410 / NR-10", price: "R$ 599,99", duration: "1 a 3 dias úteis", note: "Emissão de ART sob orçamento" },
+  { key: k("eletrica", "laudo"), category: "eletrica", item: "Laudo elétrico NBR 5410 / NR-10", price: "R$ 599,99", duration: "1 a 3 dias úteis", note: "Emissão de ART com valor a confirmar" },
   { key: k("eletrica", "emergencia"), category: "eletrica", item: "Atendimento emergencial (queda, curto)", price: "R$ 500,00", duration: "conforme agenda", note: "Mínimo. Sem emergência em Colombo e Piraquara; fora do horário só com insumos" },
 
   // ---------------- HIDRÁULICA ----------------
   { key: k("hidraulica", "diagnostico"), category: "hidraulica", item: "Visita técnica / diagnóstico hidráulico", price: "R$ 99,99", duration: "até 20 min" },
   { key: k("hidraulica", "desentupimento-pia"), category: "hidraulica", item: "Desentupimento de pia ou tanque", price: "R$ 149,99", duration: "até 60 min", note: "Sem quebra-quebra" },
   { key: k("hidraulica", "desentupimento-vaso"), category: "hidraulica", item: "Desentupimento de vaso sanitário", price: "R$ 199,99", duration: "45 min a 1h30" },
-  { key: k("hidraulica", "torneira"), category: "hidraulica", item: "Troca de torneira / registro", price: "R$ 99,99", duration: "até 30 min", note: "Material à parte" },
-  { key: k("hidraulica", "sifao"), category: "hidraulica", item: "Troca de sifão / engate flexível", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("hidraulica", "torneira"), category: "hidraulica", item: "Troca de torneira / registro", price: "R$ 99,99", duration: "até 20 min", note: "Material à parte" },
+  { key: k("hidraulica", "sifao"), category: "hidraulica", item: "Troca de sifão / engate flexível", price: "R$ 99,99", duration: "até 20 min" },
   { key: k("hidraulica", "caixa-acoplada"), category: "hidraulica", item: "Reparo de caixa acoplada", price: "R$ 149,99", duration: "45 min a 1h" },
   { key: k("hidraulica", "vaso-instalacao"), category: "hidraulica", item: "Instalação de vaso sanitário", price: "R$ 249,99", duration: "1h30 a 2h30" },
   { key: k("hidraulica", "chuveiro-ducha"), category: "hidraulica", item: "Instalação de ducha / chuveiro (hidráulico)", price: "R$ 149,99", duration: "até 60 min" },
@@ -132,7 +138,7 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("pintura", "externa-m2"), category: "pintura", item: "Pintura externa / fachada (por m²)", price: "R$ 29,99/m²", duration: "sob medição", note: "Andaime conforme necessidade" },
   { key: k("pintura", "textura-m2"), category: "pintura", item: "Textura / grafiato (por m²)", price: "R$ 39,99/m²", duration: "sob medição" },
   { key: k("pintura", "massa-m2"), category: "pintura", item: "Massa corrida / emassamento (por m²)", price: "R$ 24,99/m²", duration: "sob medição" },
-  { key: k("pintura", "retoque"), category: "pintura", item: "Retoque rápido / pequeno reparo", price: "R$ 99,99", duration: "até 30 min", note: "Atendimento mínimo" },
+  { key: k("pintura", "retoque"), category: "pintura", item: "Retoque rápido / pequeno reparo", price: "R$ 99,99", duration: "até 20 min", note: "Atendimento mínimo" },
   { key: k("pintura", "porta"), category: "pintura", item: "Pintura de porta ou batente (unidade)", price: "R$ 149,99", duration: "1h a 2h" },
   { key: k("pintura", "grade"), category: "pintura", item: "Pintura de grade / portão metálico", price: "R$ 199,99", duration: "2h a 4h", note: "Inclui lixamento básico" },
 
@@ -150,7 +156,7 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("redes-cabeamento", "cabo-metro"), category: "redes-cabeamento", item: "Passagem de cabos em infra existente (por metro)", price: "R$ 14,99/m", duration: "sob projeto" },
   { key: k("redes-cabeamento", "roteador"), category: "redes-cabeamento", item: "Instalação e configuração de roteador", price: "R$ 129,99", duration: "até 60 min" },
   { key: k("redes-cabeamento", "mesh"), category: "redes-cabeamento", item: "Configuração de rede mesh (até 3 pontos)", price: "R$ 249,99", duration: "1h30 a 3h" },
-  { key: k("redes-cabeamento", "site-survey"), category: "redes-cabeamento", item: "Diagnóstico de Wi-Fi / site survey", price: "R$ 99,99", duration: "até 30 min", note: "Relatório de cobertura" },
+  { key: k("redes-cabeamento", "site-survey"), category: "redes-cabeamento", item: "Diagnóstico de Wi-Fi / site survey", price: "R$ 99,99", duration: "até 20 min", note: "Relatório de cobertura" },
   { key: k("redes-cabeamento", "rack"), category: "redes-cabeamento", item: "Organização de rack e patch panel", price: "R$ 399,99", duration: "3h a 6h" },
   { key: k("redes-cabeamento", "fibra"), category: "redes-cabeamento", item: "Lançamento de fibra interna / fusão", price: "R$ 499,99", duration: "sob projeto" },
 
@@ -174,8 +180,8 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("informatica", "recuperacao-dados"), category: "informatica", item: "Recuperação de dados (lógica)", price: "R$ 499,99", duration: "2 a 7 dias úteis", note: "Sem êxito, sem custo de recuperação" },
 
   // ---------------- MARIDO DE ALUGUEL ----------------
-  { key: k("marido-de-aluguel", "servico-rapido"), category: "marido-de-aluguel", item: "Mão de obra por tempo (bloco de 20 min)", price: formatInstallationCents(INSTALLATION_PRICING.timeBlockCents).replace(/\u00a0/g, " "), duration: "20 min", note: "Modalidade alternativa ao preço por furo; orçamento confirmado antes da execução" },
-  { key: k("marido-de-aluguel", "hora-tecnica"), category: "marido-de-aluguel", item: "Mão de obra por tempo (1h, 3 blocos)", price: formatInstallationCents(INSTALLATION_PRICING.timeBlockCents * 3).replace(/\u00a0/g, " "), duration: "1h" },
+  { key: k("marido-de-aluguel", "servico-rapido"), category: "marido-de-aluguel", item: "Mão de obra por tempo (1º bloco, até 20 min)", price: timeTotal(INSTALLATION_PRICING.timeBlockMinutes), duration: "até 20 min", note: `Visita incluída. Cada bloco adicional de 20 min: ${formatInstallationCents(INSTALLATION_PRICING.timeBlockCents).replace(/\u00a0/g, " ")}; excedente de 1 a 10 min: ${formatInstallationCents(INSTALLATION_PRICING.halfBlockCents).replace(/\u00a0/g, " ")}. Modalidade alternativa ao preço por furo; valor confirmado antes da execução` },
+  { key: k("marido-de-aluguel", "hora-tecnica"), category: "marido-de-aluguel", item: "Mão de obra por tempo (1h)", price: timeTotal(60), duration: "1h", note: "1º bloco + 2 blocos adicionais, visita incluída" },
   { key: k("marido-de-aluguel", "prateleira"), category: "marido-de-aluguel", item: "Fixação de prateleira / quadro / varão em alvenaria (por furo)", price: formatInstallationCents(INSTALLATION_PRICING.masonryHoleCents).replace(/\u00a0/g, " ") + "/furo", duration: "sob escopo", note: "Outras superfícies, materiais e acesso sob avaliação; não somar preço por tempo" },
   { key: k("marido-de-aluguel", "porta-ajuste"), category: "marido-de-aluguel", item: "Ajuste de porta, dobradiça ou fechadura", price: "R$ 129,99", duration: "até 60 min" },
   { key: k("marido-de-aluguel", "silicone"), category: "marido-de-aluguel", item: "Aplicação de silicone / rejunte pontual", price: "R$ 149,99", duration: "1h a 2h" },

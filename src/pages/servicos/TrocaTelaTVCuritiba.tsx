@@ -11,11 +11,11 @@ const URL = `${SITE}/troca-tela-tv-curitiba`;
 const CITY = "Curitiba";
 
 const priceTable = [
-  { item: "Diagnóstico (viabilidade e cotação de display)", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Diagnóstico (viabilidade e cotação de display)", price: "R$ 99,99", duration: "até 20 min" },
   { item: "Troca de tela — TVs 32\" a 42\" (mão de obra)", price: "A partir de R$ 399,99", duration: "1h30 a 2h30" },
   { item: "Troca de tela — TVs 43\" a 55\" (mão de obra)", price: "A partir de R$ 499,99", duration: "2h a 3h" },
   { item: "Troca de tela — TVs 65\" a 85\" (mão de obra)", price: "A partir de R$ 699,99", duration: "3h a 4h" },
-  { item: "Display (peça)", price: "Sob orçamento por modelo", duration: "cotação em até 24h" },
+  { item: "Display (peça)", price: "Valor a confirmar por modelo", duration: "cotação em até 24h" },
 ];
 
 const provider = {

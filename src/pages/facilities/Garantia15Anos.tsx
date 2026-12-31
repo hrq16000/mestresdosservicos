@@ -151,7 +151,7 @@ const Garantia15Anos = () => (
           Solicite seu termo de garantia escrito
         </h2>
         <p className="text-secondary-foreground/85 mb-5">
-          A partir de R$ 99,99 (até 30 min) na visita inicial de diagnóstico.
+          A partir de R$ 99,99 (até 20 min) na visita inicial de diagnóstico.
         </p>
         <div className="flex justify-center">
           <B2BWhatsAppCTA segment="garantia" noticeClassName="text-secondary-foreground/80" />

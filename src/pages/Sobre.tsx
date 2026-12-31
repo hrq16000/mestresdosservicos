@@ -25,7 +25,7 @@ const blocos = [
   {
     icon: ShieldCheck,
     t: "Como trabalhamos",
-    d: "Todo chamado exige fotos ou vídeos do equipamento/ambiente para triagem. O orçamento é apresentado antes da execução, com valor inicial, tempo estimado, o que está incluso e o que não está. Serviços rápidos partem de R$ 99,99 por 30 minutos; pintura a partir de R$ 19,99/m².",
+    d: "Todo chamado exige fotos ou vídeos do equipamento/ambiente para triagem. O orçamento é apresentado antes da execução, com valor inicial, tempo estimado, o que está incluso e o que não está. Serviços rápidos partem de R$ 99,99 por 20 minutos; pintura a partir de R$ 19,99/m².",
   },
   {
     icon: FileText,

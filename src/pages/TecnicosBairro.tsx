@@ -25,7 +25,7 @@ const TecnicosBairro = () => {
   const where = `${bairro.name}, ${bairro.cityName}`;
   const url = `${BASE}/tecnicos/${servico.slug}/${bairroCidadeSlug}`;
   const title = `${servico.name} em ${bairro.name} (${bairro.cityName}) | Mestre dos Serviços`;
-  const description = `${servico.name} em ${where}: ${servico.description} A partir de R$ 99,99 (até 30 min). Garantia CDC e nota fiscal. WhatsApp.`;
+  const description = `${servico.name} em ${where}: ${servico.description} A partir de R$ 99,99 (até 20 min). Garantia CDC e nota fiscal. WhatsApp.`;
 
   const baseFaqs = [
     {
@@ -34,7 +34,7 @@ const TecnicosBairro = () => {
     },
     {
       q: `Quanto custa ${servico.name.toLowerCase()} em ${where}?`,
-      a: `O atendimento começa em R$ 99,99 cobrindo a visita técnica + até 30 minutos de mão de obra. Serviços maiores recebem orçamento por escrito antes da execução, em conformidade com o Código de Defesa do Consumidor.`,
+      a: `O atendimento começa em R$ 99,99 cobrindo a visita técnica + até 20 minutos de mão de obra. Serviços maiores recebem orçamento por escrito antes da execução, em conformidade com o Código de Defesa do Consumidor.`,
     },
     {
       q: `O técnico leva ferramenta e material?`,

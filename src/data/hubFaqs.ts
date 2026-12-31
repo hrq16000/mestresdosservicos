@@ -70,7 +70,7 @@ export const HUB_FAQS: Record<string, HubFaq[]> = {
     },
     {
       q: "Posso contratar mais de um serviço na mesma visita?",
-      a: "Sim, e é o formato mais econômico. Combinando serviços (por exemplo elétrica + montagem de móveis) você paga um único deslocamento e o tempo é somado em blocos de 30 minutos.",
+      a: "Sim, e é o formato mais econômico. Combinando serviços (por exemplo elétrica + montagem de móveis) você paga um único deslocamento e o tempo é somado em blocos de 20 minutos.",
     },
     {
       q: "Vocês atendem empresas e condomínios?",
@@ -84,7 +84,7 @@ export const HUB_FAQS: Record<string, HubFaq[]> = {
   precos: [
     {
       q: "Por que o preço mínimo é R$ 99,99?",
-      a: "Esse valor cobre o deslocamento até o endereço e os primeiros 30 minutos de mão de obra. Ele existe para que serviços rápidos tenham preço fechado e previsível, sem a surpresa de orçamento aberto por hora.",
+      a: "Esse valor cobre o deslocamento até o endereço e os primeiros 20 minutos de mão de obra. Ele existe para que serviços rápidos tenham preço fechado e previsível, sem a surpresa de orçamento aberto por hora.",
     },
     {
       q: "O que faz o preço subir além da tabela?",

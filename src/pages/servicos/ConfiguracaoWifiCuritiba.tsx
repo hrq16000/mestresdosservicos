@@ -12,12 +12,12 @@ const URL = `${SITE}/configuracao-wifi-curitiba`;
 const CITY = "Curitiba";
 
 const priceTable = [
-  { item: "Diagnóstico e otimização de rede Wi-Fi existente", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Diagnóstico e otimização de rede Wi-Fi existente", price: "R$ 99,99", duration: "até 20 min" },
   { item: "Instalação e configuração de roteador", price: "R$ 149,99", duration: "45 min a 1h" },
   { item: "Instalação de repetidor / extensor de sinal", price: "R$ 149,99", duration: "45 min a 1h" },
   { item: "Sistema mesh (2 a 3 nós)", price: "A partir de R$ 299,99", duration: "1h30 a 2h30" },
   { item: "Cabeamento estruturado por ponto", price: "A partir de R$ 199,99/ponto", duration: "sob projeto" },
-  { item: "Configuração de Smart TV / streaming em Wi-Fi", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Configuração de Smart TV / streaming em Wi-Fi", price: "R$ 99,99", duration: "até 20 min" },
 ];
 
 const provider = {
@@ -47,11 +47,11 @@ const serviceSchema = {
 };
 
 const faqs = [
-  { q: `Quanto custa configurar Wi-Fi em ${CITY}?`, a: `Diagnóstico e otimização de rede existente em ${CITY} parte de R$ 99,99 (até 30 min). Instalação de roteador é R$ 149,99. Sistema mesh a partir de R$ 299,99. Cabeamento estruturado a partir de R$ 199,99/ponto.` },
+  { q: `Quanto custa configurar Wi-Fi em ${CITY}?`, a: `Diagnóstico e otimização de rede existente em ${CITY} parte de R$ 99,99 (até 20 min). Instalação de roteador é R$ 149,99. Sistema mesh a partir de R$ 299,99. Cabeamento estruturado a partir de R$ 199,99/ponto.` },
   { q: "Minha internet está lenta — vocês resolvem sem trocar plano?", a: "Sim. Em 70% dos casos o problema é posicionamento do roteador, canais congestionados, firmware desatualizado ou falta de mesh. Medimos velocidade em cada cômodo e propomos solução antes de sugerir equipamento novo." },
   { q: "Instalam mesh de qual marca?", a: "Configuramos todas as principais: TP-Link Deco, Mercusys Halo, Xiaomi, Intelbras Twibi, Asus ZenWiFi e outras. Se você já comprou o kit, configuramos. Se ainda vai comprar, indicamos o mais adequado ao tamanho da residência." },
   { q: "Vocês fazem cabeamento estruturado (rede cabeada)?", a: `Sim, em ${CITY} e RMC. Fazemos passagem de cabo, crimpagem, patch panel e organização de rack para residências e escritórios. Ideal para home office, streaming 4K e câmeras IP.` },
-  { q: "Configuração de Smart TV no Wi-Fi entra nesse preço?", a: `Sim, R$ 99,99 (até 30 min) para configurar Wi-Fi, contas Netflix/YouTube/Prime e reset de firmware em qualquer Smart TV (Samsung Tizen, LG webOS, Android TV, Roku).` },
+  { q: "Configuração de Smart TV no Wi-Fi entra nesse preço?", a: `Sim, R$ 99,99 (até 20 min) para configurar Wi-Fi, contas Netflix/YouTube/Prime e reset de firmware em qualquer Smart TV (Samsung Tizen, LG webOS, Android TV, Roku).` },
   { q: `Vocês configuram impressora em rede em ${CITY}?`, a: `Sim, quando a impressora já está funcional: instalamos o driver oficial, colocamos o equipamento na rede Wi-Fi ou cabeada, definimos IP fixo, liberamos o compartilhamento entre os computadores e destravamos a fila de impressão. Também reconfiguramos tudo depois de troca de roteador ou de provedor.` },
   { q: "Vocês consertam a impressora nessa visita de rede?", a: "Não. Nesta página o atendimento de impressoras e periféricos se limita à configuração, comunicação e compartilhamento em rede. Defeitos mecânicos ou eletrônicos (roletes, fusor, cabeçote, placa lógica) dependem de assistência específica para o equipamento." },
 ];

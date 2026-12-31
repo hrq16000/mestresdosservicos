@@ -38,10 +38,10 @@ const naoIncluso = [
 ];
 
 const precoTabela = [
-  { item: "Avaliação de compatibilidade da lista de peças (remota ou presencial)", price: "R$ 99,99", duration: "até 30 min" },
-  { item: "Montagem completa de desktop / PC Gamer com testes finais", price: "Sob orçamento", duration: "3h a 5h" },
-  { item: "Migração de peças de um gabinete para outro", price: "Sob orçamento", duration: "2h a 4h" },
-  { item: "Instalação de sistema, drivers oficiais e testes (sem montagem)", price: "Sob orçamento", duration: "1h30 a 3h" },
+  { item: "Avaliação de compatibilidade da lista de peças (remota ou presencial)", price: "R$ 99,99", duration: "até 20 min" },
+  { item: "Montagem completa de desktop / PC Gamer com testes finais", price: "Avaliação técnica", duration: "3h a 5h" },
+  { item: "Migração de peças de um gabinete para outro", price: "Avaliação técnica", duration: "2h a 4h" },
+  { item: "Instalação de sistema, drivers oficiais e testes (sem montagem)", price: "Avaliação técnica", duration: "1h30 a 3h" },
 ];
 
 const checklistEntrega = [
@@ -86,7 +86,7 @@ const serviceSchema = {
       "@type": "PriceSpecification",
       priceCurrency: "BRL",
       minPrice: "99.99",
-      description: "Avaliação de compatibilidade a partir de R$ 99,99. Montagem completa sob orçamento, pois varia conforme o conjunto de peças.",
+      description: "Avaliação de compatibilidade a partir de R$ 99,99. Montagem completa sob avaliação técnica, pois varia conforme o conjunto de peças.",
     },
   },
 };
@@ -130,7 +130,7 @@ const faqs = [
   },
   {
     q: "Quanto custa a montagem?",
-    a: "A avaliação de compatibilidade da lista de peças parte de R$ 99,99 (até 20 minutos). O valor da montagem completa é sob orçamento, pois varia conforme o conjunto de peças, o tipo de refrigeração e o gabinete. Envie fotos e a lista pelo WhatsApp para receber o valor.",
+    a: "A avaliação de compatibilidade da lista de peças parte de R$ 99,99 (até 20 minutos). O valor da montagem completa depende de avaliação técnica, pois varia conforme o conjunto de peças, o tipo de refrigeração e o gabinete. Envie fotos e a lista pelo WhatsApp para receber o valor.",
   },
 ];
 
@@ -437,7 +437,7 @@ const MontagemDePc = () => (
               </table>
             </div>
             <p className="text-xs text-muted-foreground mt-3">
-              O valor da montagem é sob orçamento e varia conforme o conjunto de peças, o tipo de refrigeração e o
+              O valor da montagem depende de avaliação técnica e varia conforme o conjunto de peças, o tipo de refrigeração e o
               gabinete. Peças não estão inclusas. Enviar fotos e a lista de componentes pelo WhatsApp é obrigatório para
               orçamento.
             </p>

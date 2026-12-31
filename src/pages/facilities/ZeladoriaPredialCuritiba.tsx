@@ -20,7 +20,7 @@ const FAQS = [
   { q: "O que é zeladoria predial?", a: "Zeladoria é a rotina de cuidados operacionais do prédio: inspeção das áreas comuns, pequenos reparos, troca de lâmpadas, acompanhamento de prestadores e relatório ao síndico. É o braço operacional do facility management." },
   { q: "Zeladoria substitui manutenção predial?", a: "Não. A zeladoria executa a rotina diária e identifica problemas; a manutenção predial entra para reparos técnicos (elétrica, hidráulica, AC). As duas frentes se complementam e podem ser contratadas no mesmo pacote." },
   { q: "Vocês oferecem zelador residente?", a: "Trabalhamos com modelo de zeladoria sob demanda (visitas semanais ou diárias) e zelador parceiro alocado para condomínios maiores. Sob proposta personalizada." },
-  { q: "Qual o valor mensal?", a: "Depende do porte do condomínio e frequência. Pacotes a partir de 4 visitas/mês com relatório, ou diário para condomínios alto padrão. Atendimentos avulsos a partir de R$ 99,99 (até 30 min)." },
+  { q: "Qual o valor mensal?", a: "Depende do porte do condomínio e frequência. Pacotes a partir de 4 visitas/mês com relatório, ou diário para condomínios alto padrão. Atendimentos avulsos a partir de R$ 99,99 (até 20 min)." },
 ];
 
 const BREADCRUMB = {

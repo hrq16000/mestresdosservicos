@@ -66,7 +66,7 @@ const BAIRROS: Chip[] = [
 
 const buildHref = (c: Chip) => {
   const where = c.bairro ? `${c.bairro}, ${c.city}` : c.city;
-  const msg = `Olá! Preciso de um técnico em ${where}. Atende a partir de R$ 99,99 (até 30 min)?`;
+  const msg = `Olá! Preciso de um técnico em ${where}. Atende a partir de R$ 99,99 (até 20 min)?`;
   return `https://wa.me/5541997452053?text=${encodeURIComponent(msg)}`;
 };
 

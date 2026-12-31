@@ -609,7 +609,7 @@ const B2BIntake = () => {
               </Button>
 
               <p className="text-[11px] text-foreground/60 text-center">
-                Valor mínimo: <strong>R$ 99,99 por até 30 minutos</strong>. Garantias estendidas (15–30 anos)
+                Valor mínimo: <strong>R$ 99,99 por até 20 minutos</strong>. Garantias estendidas (15–30 anos)
                 sujeitas a contrato de manutenção preventiva.
               </p>
             </form>

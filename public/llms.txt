@@ -1,6 +1,6 @@
 # Mestre dos Serviços
 
-> Serviços técnicos, reparos rápidos e projetos completos em Curitiba e Região Metropolitana. A partir de R$ 99,99 por até 30 minutos. Atendimento por WhatsApp.
+> Serviços técnicos, reparos rápidos e projetos completos em Curitiba e Região Metropolitana. A partir de R$ 99,99 por até 20 minutos. Atendimento por WhatsApp.
 
 Atendimento presencial em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara. Suporte remoto e parceiros para outras capitais.
 
@@ -78,7 +78,7 @@ Regra de conteúdo: nenhuma página promete recuperação de taxa de atualizaç�
 - [Tabela de preços](/tabela-de-precos): Valores de referência por categoria, sempre sujeitos a diagnóstico.
 - [Status da OS](/status-os): Consulta pública do andamento de uma ordem de serviço por protocolo.
 
-Referências de preço: serviços rápidos a partir de R$ 99,99 por até 30 minutos; pintura a partir de R$ 19,99/m²; guincho a partir de R$ 300. Todo orçamento é pré-aprovado antes da execução.
+Referências de preço: serviços rápidos a partir de R$ 99,99 por até 20 minutos; pintura a partir de R$ 19,99/m²; guincho a partir de R$ 300. Todo orçamento é pré-aprovado antes da execução.
 
 ## Institucional, legal e mídia
 

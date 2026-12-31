@@ -104,7 +104,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>Pequenos reparos de pintura e gesso.</li>
       </ul>
       <h2>Quanto custa em Curitiba?</h2>
-      <p>O modelo do <strong>Mestre dos Serviços</strong> parte de R$ 99,99 para serviços de até 30 minutos. Acima disso, orçamento por hora ou por escopo.</p>
+      <p>O modelo do <strong>Mestre dos Serviços</strong> parte de R$ 99,99 para serviços de até 20 minutos. Acima disso, orçamento por hora ou por escopo.</p>
       <h2>Quando vale a pena chamar?</h2>
       <p>Sempre que você juntar 3+ pequenos reparos. Uma única visita resolve o que tomaria três fins de semana e custaria mais em material errado comprado.</p>
     `,
@@ -182,7 +182,7 @@ export const ARTICLES: BlogArticle[] = [
     contentHtml: `
       <p>O modelo de <strong>orçamento pré-aprovado</strong> evita surpresas para o cliente e protege o tempo do técnico. Funciona assim:</p>
       <h2>1. Diagnóstico por R$ 99,99 — janela de 24h</h2>
-      <p>A coleta, a entrega, a visita técnica presencial até 30 minutos e o diagnóstico em bancada (equipamento levado a um parceiro) custam <strong>R$ 99,99</strong> cada. Se o cliente decidir cancelar em até <strong>24 horas após a coleta</strong>, esse é o único valor devido. Após 24h da coleta o valor mínimo passa a ser <strong>R$ 299,99</strong>, cobrindo diagnóstico + coleta + tentativa de reparo compatível + entrega (peças à parte).</p>
+      <p>A coleta, a entrega, a visita técnica presencial até 20 minutos e o diagnóstico em bancada (equipamento levado a um parceiro) custam <strong>R$ 99,99</strong> cada. Se o cliente decidir cancelar em até <strong>24 horas após a coleta</strong>, esse é o único valor devido. Após 24h da coleta o valor mínimo passa a ser <strong>R$ 299,99</strong>, cobrindo diagnóstico + coleta + tentativa de reparo compatível + entrega (peças à parte).</p>
       <h2>2. Orçamento detalhado em até 24h</h2>
       <p>Após a análise, o técnico envia o orçamento por escrito (peças, mão de obra, prazo, garantia).</p>
       <h2>3. Cliente aprova ou desiste</h2>
@@ -594,7 +594,7 @@ export const ARTICLES: BlogArticle[] = [
       <p>O suporte da operadora (Vivo, Claro, Sercomtel, Copel Telecom) é gratuito, mas se limita a: testar o link de fibra na rua, reiniciar o modem remotamente e trocar o aparelho. Eles <strong>não fazem</strong> análise do layout da sua casa, posicionamento, configuração de canais 5 GHz/6 GHz, segregação de redes IoT, configuração de QoS para games e streaming.</p>
       <h2>Nossa consultoria de redes domésticas</h2>
       <p>O Mestre dos Serviços faz a consultoria técnica de redes que a operadora não faz: medição de sinal por cômodo, sugestão do ponto ideal do roteador, instalação de mesh, configuração de canais e QoS, segregação SSID 2.4/5 GHz e separação de IoT (câmera, TV box).</p>
-      <p><strong>Política de cobrança transparente:</strong> o suporte oficial da sua operadora é gratuito — sempre tente eles primeiro. Se você quiser que entremos em contato com a operadora <em>em seu nome</em> para resolver o problema (apresentar protocolos, exigir troca de equipamento, escalar para o jurídico), o serviço é cobrado a <strong>R$ 100,00 por minuto de chamada com a operadora</strong>, conforme o tempo real de ligação. Esse modelo evita surpresa na sua conta e é informado por escrito antes da ligação. Visitas técnicas e configurações na sua casa são orçadas separadamente, a partir de R$ 99,99 (até 30 min) — conforme nossos <a href="/termos-orcamento-pre-aprovado">Termos de Orçamento</a>.</p>
+      <p><strong>Política de cobrança transparente:</strong> o suporte oficial da sua operadora é gratuito — sempre tente eles primeiro. Se você quiser que entremos em contato com a operadora <em>em seu nome</em> para resolver o problema (apresentar protocolos, exigir troca de equipamento, escalar para o jurídico), o serviço é cobrado a <strong>R$ 100,00 por minuto de chamada com a operadora</strong>, conforme o tempo real de ligação. Esse modelo evita surpresa na sua conta e é informado por escrito antes da ligação. Visitas técnicas e configurações na sua casa são orçadas separadamente, a partir de R$ 99,99 (até 20 min) — conforme nossos <a href="/termos-orcamento-pre-aprovado">Termos de Orçamento</a>.</p>
     `,
     faq: [
       { q: "Qual é a altura ideal do modem para melhorar o Wi-Fi?", a: "Entre 1,5 m e 2 m do chão, em prateleira aberta ou fixado na parede, no centro geométrico da casa, longe de espelhos, geladeira e micro-ondas." },
@@ -637,7 +637,7 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Como saber se o problema é do meu roteador ou da operadora?", a: "Faça o teste cabeado conectando um notebook direto no modem. Se vier menos de 70% da velocidade contratada, o problema é da operadora. Se vier 70% ou mais, o problema é no seu Wi-Fi (posição, banda, alcance)." },
       { q: "Qual potência óptica de fibra é considerada boa?", a: "Entre -8 dBm e -25 dBm é saudável. Acima de -27 dBm já causa quedas — solicite à operadora a verificação de conector e caixa hermética." },
       { q: "Vocês cobram para falar com a operadora pra mim?", a: "Sim. O suporte da operadora é gratuito e sempre deve ser tentado primeiro. Se você preferir delegar, cobramos R$ 100,00 por minuto efetivo de chamada (cronometrado), com plano de ação por escrito antes de iniciar. Você só aceita se quiser." },
-      { q: "Quanto custa a visita técnica de redes do Mestre dos Serviços?", a: "A visita técnica para diagnóstico, configuração do roteador e medição de sinal começa em R$ 99,99 (até 30 min). Instalação de mesh ou repetidor é orçada após visita, conforme o número de pontos." },
+      { q: "Quanto custa a visita técnica de redes do Mestre dos Serviços?", a: "A visita técnica para diagnóstico, configuração do roteador e medição de sinal começa em R$ 99,99 (até 20 min). Instalação de mesh ou repetidor é orçada após visita, conforme o número de pontos." },
     ],
   },
   {
@@ -1524,7 +1524,7 @@ export const ARTICLES: BlogArticle[] = [
       </ul>
       <h2>Modelos de contrato</h2>
       <ul>
-        <li><strong>Avulso</strong>: visita técnica a partir de R$ 99,99 (até 30 min) + execução pré-aprovada.</li>
+        <li><strong>Avulso</strong>: visita técnica a partir de R$ 99,99 (até 20 min) + execução pré-aprovada.</li>
         <li><strong>Pacote mensal</strong>: horas + plantão + manutenção preventiva, renovação automática mensal sem fidelidade.</li>
         <li><strong>Full BPO</strong>: terceirização completa com técnico residente, para condomínios alto padrão.</li>
       </ul>
@@ -1534,7 +1534,7 @@ export const ARTICLES: BlogArticle[] = [
         <li>NR-10 para elétrica, NR-35 para altura e NBR 5410/5626/15575 documentadas.</li>
         <li>Garantia escrita por categoria (1 a 30 anos) — veja a nossa <a href="/garantias">tabela de garantias</a>.</li>
         <li>SLA por gravidade (crítica/alta/média/baixa) com indicadores mensais.</li>
-        <li>Cláusula clara de orçamento pré-aprovado, conforme <a href="/termos-orcamento">CDC</a>.</li>
+        <li>Cláusula clara de orçamento pré-aprovado, conforme <a href="/termos-orcamento-pre-aprovado">CDC</a>.</li>
       </ol>
       <h2>Próximos passos</h2>
       <p>Explore nosso hub <a href="/facilities">Facilities B2B</a>, conheça os pacotes para <a href="/facilities/condominios">condomínios</a>, <a href="/facilities/imobiliarias">imobiliárias</a> e <a href="/facilities/alto-padrao">alto padrão</a>, ou abra um <a href="/facilities/abrir-chamado">chamado estruturado</a> agora.</p>
@@ -1701,7 +1701,7 @@ export const ARTICLES: BlogArticle[] = [
     faq: [
       { q: "Quanto tempo demora para receber a proposta?", a: "Após o briefing via WhatsApp B2B ou formulário, enviamos proposta detalhada em até 2 dias úteis." },
       { q: "Vocês atendem fora de Curitiba?", a: "Atendemos toda a RMC (São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara). Outras capitais via parceiros homologados." },
-      { q: "É possível contratar serviços avulsos sem contrato mensal?", a: "Sim, atendimentos avulsos a partir de R$ 99,99 (até 30 min) com mesma qualidade técnica e garantia." },
+      { q: "É possível contratar serviços avulsos sem contrato mensal?", a: "Sim, atendimentos avulsos a partir de R$ 99,99 (até 20 min) com mesma qualidade técnica e garantia." },
       { q: "Vocês emitem NFS-e?", a: "Sim, NFS-e de Curitiba para todos os serviços executados na capital, e NFS-e do município de origem para serviços executados na RMC." },
     ],
   },
@@ -1807,7 +1807,7 @@ export const ARTICLES: BlogArticle[] = [
       { q: "Notebook liga e desliga em poucos segundos. O que costuma ser?", a: "Os casos mais comuns são bateria em proteção, memória com mau contato e superaquecimento por pasta térmica ressecada. Curto em circuito de energia da placa também produz esse sintoma e exige bancada." },
       { q: "A tela fica preta mas o cooler gira. Preciso trocar a tela?", a: "Conecte um monitor externo. Se a imagem aparecer nele, o problema está no painel, no cabo flat ou no backlight, e a placa está funcionando. Sem imagem em nenhum dos dois, a investigação vai para memória e vídeo." },
       { q: "Perco meus arquivos no conserto?", a: "Não trabalhamos com formatação sem autorização. Sempre que o disco ainda responde, fazemos a cópia dos dados antes de qualquer intervenção no sistema, e isso fica registrado na ordem de serviço." },
-      { q: "Quanto custa o diagnóstico em Curitiba?", a: "Serviços rápidos partem de R$ 99,99 por 30 minutos em domicílio. Casos que exigem bancada seguem a política de coleta e diagnóstico, sempre com orçamento pré-aprovado antes da execução." },
+      { q: "Quanto custa o diagnóstico em Curitiba?", a: "Serviços rápidos partem de R$ 99,99 por 20 minutos em domicílio. Casos que exigem bancada seguem a política de coleta e diagnóstico, sempre com orçamento pré-aprovado antes da execução." },
       { q: "Vale a pena consertar um notebook antigo?", a: "Depende da relação entre o valor do reparo e o de um equipamento equivalente. Quando o orçamento passa de cerca de 50% do valor de mercado da máquina, indicamos comparar com a compra e dizemos isso abertamente." },
     ],
   },
@@ -1847,7 +1847,7 @@ export const ARTICLES: BlogArticle[] = [
       <p>Formatação faz sentido quando o sistema acumulou anos de instalações, tem erro de atualização recorrente ou passou por infecção séria. Feita corretamente, inclui backup verificado antes, instalação limpa, drivers oficiais e restauração dos dados — e não substitui um disco defeituoso, que precisa ser trocado de qualquer forma.</p>
       <h2>Quanto custa cada caminho</h2>
       <ul>
-        <li>Serviços rápidos de otimização e limpeza de inicialização: a partir de R$ 99,99 por 30 minutos.</li>
+        <li>Serviços rápidos de otimização e limpeza de inicialização: a partir de R$ 99,99 por 20 minutos.</li>
         <li>Limpeza interna com troca de pasta térmica: orçada após triagem, conforme o modelo.</li>
         <li><a href="/upgrade-hardware">Upgrade de SSD ou memória</a>: mão de obra mais a peça escolhida por você, com nota.</li>
         <li><a href="/formatacao-computador">Formatação com backup</a>: escopo definido antes, com lista do que será preservado.</li>

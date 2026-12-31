@@ -194,7 +194,7 @@ const BairrosAtendidos = () => {
           <div className="container max-w-3xl text-center">
             <h2 className="font-display text-xl md:text-2xl font-bold mb-3">Atendimento em todo seu bairro</h2>
             <p className="text-foreground/75 text-sm md:text-base mb-4">
-              Eletricista, encanador, marido de aluguel, pintor, suporte de TI e CFTV em mais de {allBairros.length} bairros de Curitiba e Região. Orçamento grátis pelo WhatsApp, visita técnica R$ 99,99 (até 30 min) abatida 100% se o serviço for aprovado.
+              Eletricista, encanador, marido de aluguel, pintor, suporte de TI e CFTV em mais de {allBairros.length} bairros de Curitiba e Região. Orçamento grátis pelo WhatsApp, visita técnica R$ 99,99 (até 20 min) abatida 100% se o serviço for aprovado.
             </p>
             <Button size="lg" onClick={() => openQuiz("final_cta")} className="bg-primary hover:bg-primary/90 text-primary-foreground min-h-11">
               <MessageCircle className="w-5 h-5 mr-2" aria-hidden="true" />

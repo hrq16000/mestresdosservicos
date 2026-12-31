@@ -33,7 +33,7 @@ const ConstrucaoCategoriaBairro = () => {
         },
         {
           q: `Quanto custa o serviço de ${cat.serviceName.toLowerCase()} no ${b.bairro}?`,
-          a: `O orçamento é gratuito. Trabalhos curtos começam em R$ 99,99 (até 30 min). Para obras maiores, fechamos o valor após visita técnica no ${b.bairro}.`,
+          a: `O orçamento é gratuito. Trabalhos curtos começam em R$ 99,99 (até 20 min). Para obras maiores, fechamos o valor após visita técnica no ${b.bairro}.`,
         },
         ...cat.faqs,
       ]}

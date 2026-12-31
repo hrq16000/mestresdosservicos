@@ -148,7 +148,7 @@ const Garantia30Anos = () => (
           Quer avaliar sua obra com um engenheiro parceiro?
         </h2>
         <p className="text-secondary-foreground/85 mb-5">
-          Visita técnica inicial a partir de R$ 99,99 + laudo estrutural sob orçamento.
+          Visita técnica inicial a partir de R$ 99,99 + laudo estrutural com valor a confirmar.
         </p>
         <div className="flex justify-center">
           <B2BWhatsAppCTA segment="garantia" noticeClassName="text-secondary-foreground/80" />

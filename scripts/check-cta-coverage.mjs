@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verifies the WhatsApp CTA block (R$ 99,99 + "30 min" + WhatsApp link/button)
+// Verifies the WhatsApp CTA block (R$ 99,99 + "20 min" + WhatsApp link/button)
 // is present on the home and every city/bairro service page.
 //
 // A page passes if EITHER:
@@ -7,7 +7,7 @@
 //       standard CTA block (NeighborhoodPageTemplate, ServiceLocationPageTemplate,
 //       BairroServicoPage, ServicePageTemplate, LocationPageTemplate,
 //       ConstructionPageTemplate), OR
-//   (b) the file itself contains "99,99" AND ("30 min" OR "até 30") AND a
+//   (b) the file itself contains "99,99" AND ("20 min" OR "até 20") AND a
 //       WhatsApp reference (wa.me / WhatsAppCTAButton / WhatsAppFloat).
 
 import { readFileSync, readdirSync, statSync } from "node:fs";
@@ -30,9 +30,9 @@ function walk(dir) {
 
 function hasInlineCta(src) {
   const hasPrice = /99,99/.test(src);
-  const has30 = /30\s*min|até\s*30/i.test(src);
+  const has20 = /20\s*min|até\s*20/i.test(src);
   const hasWa = /wa\.me|WhatsAppCTAButton|WhatsAppFloat|WhatsAppCTA/.test(src);
-  return hasPrice && has30 && hasWa;
+  return hasPrice && has20 && hasWa;
 }
 
 const targets = [];

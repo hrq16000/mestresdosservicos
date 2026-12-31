@@ -74,7 +74,7 @@ const GARANTIA_NAO_COBRE = [
 const FAQ: { q: string; a: string }[] = [
   {
     q: "Quanto custa o reparo de placa em Curitiba?",
-    a: "O diagnóstico técnico parte de R$ 99,99 (até 30 minutos de bancada) e é abatido quando o reparo é aprovado. Reparos eletrônicos em nível de componente têm valor mínimo pré-aprovado de R$ 299,99. Componentes são orçados à parte, sempre com autorização por escrito no WhatsApp.",
+    a: "O diagnóstico de bancada custa R$ 99,99 para item simples (até R$ 300 novo, sem abrir e sem tentativa de reparo, em até 24h após a coleta) e R$ 299,99 quando o equipamento é aberto, já teve tentativa de reparo ou vale mais de R$ 300. O valor é abatido quando o reparo é aprovado. Reparos eletrônicos em nível de componente têm valor mínimo pré-aprovado de R$ 299,99. Componentes são orçados à parte, sempre com autorização por escrito no WhatsApp.",
   },
   {
     q: "Como funciona o aceite e a recusa do orçamento?",
@@ -116,7 +116,7 @@ const ReparoPlacaDeVideo = () => {
       sintoma ? `*Sintoma:* ${sintoma}` : "",
       detalhes.trim() ? `*Detalhes:* ${detalhes.trim().slice(0, 200)}` : "",
       locationLine(loc?.city || "", loc?.neighborhood),
-      "*Valor inicial:* diagnóstico a partir de R$ 99,99 (até 30 min), abatido no reparo aprovado. Mínimo pré-aprovado de reparo: R$ 299,99.",
+      "*Valor inicial:* diagnóstico de bancada R$ 99,99 (item simples) ou R$ 299,99 (aberto, com tentativa de reparo ou acima de R$ 300), abatido no reparo aprovado. Mínimo pré-aprovado de reparo: R$ 299,99.",
       "Vou enviar fotos do modelo/etiqueta e um vídeo curto do defeito agora.",
     ].filter(Boolean);
     return appendUtms(`https://wa.me/${WPP}?text=${encodeURIComponent(linhas.join("\n"))}`);
@@ -153,7 +153,7 @@ const ReparoPlacaDeVideo = () => {
         priceCurrency: "BRL",
         valueAddedTaxIncluded: true,
         description:
-          "Diagnóstico técnico de até 30 minutos, abatido no reparo aprovado. Reparo com mínimo pré-aprovado de R$ 299,99.",
+          "Diagnóstico de bancada para item simples; R$ 299,99 quando aberto, com tentativa de reparo ou acima de R$ 300. Abatido no reparo aprovado. Reparo com mínimo pré-aprovado de R$ 299,99.",
       },
     },
   };
@@ -225,7 +225,7 @@ const ReparoPlacaDeVideo = () => {
                 <div className="rounded-xl border border-border/60 bg-muted/40 p-4">
                   <p className="text-sm text-muted-foreground">Tempo estimado</p>
                   <p className="font-display text-2xl font-bold inline-flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-primary" /> até 30 min
+                    <Clock className="h-5 w-5 text-primary" /> até 24h
                   </p>
                   <p className="text-sm text-muted-foreground">
                     Diagnóstico em bancada. Aceite ou recusa em até 24 horas úteis após a coleta.

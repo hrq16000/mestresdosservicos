@@ -20,7 +20,7 @@ const FAQS = [
   { q: "Vocês fazem manutenção predial em Curitiba e RMC?", a: "Sim. Atendemos Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária, Campo Largo e Piraquara, com equipe técnica multidisciplinar e plantão 24h sob contrato." },
   { q: "Diferença entre manutenção corretiva, preventiva e preditiva?", a: "Corretiva é reparo após falha; preventiva é cronograma de checagens para evitar falha; preditiva usa medições (termografia, vibração, análise de óleo) para prever falha antes que aconteça. Trabalhamos os três modelos." },
   { q: "Manutenção preventiva é obrigatória para garantia estendida?", a: "Sim. Garantias de 5, 10, 15 e 30 anos só são válidas com contrato de manutenção preventiva ativo, conforme termo entregue ao cliente." },
-  { q: "Quanto custa manutenção predial mensal?", a: "Depende do tamanho do ativo e do escopo. Visitas pontuais a partir de R$ 99,99 (até 30 min); contratos mensais sob proposta, com pacote de horas + plantão + relatório mensal." },
+  { q: "Quanto custa manutenção predial mensal?", a: "Depende do tamanho do ativo e do escopo. Visitas pontuais a partir de R$ 99,99 (até 20 min); contratos mensais sob proposta, com pacote de horas + plantão + relatório mensal." },
   { q: "Vocês emitem NFS-e?", a: "Sim. NFS-e mensal consolidada para administradoras, imobiliárias e empresas." },
 ];
 
@@ -106,7 +106,7 @@ const ManutencaoPredialCuritiba = () => (
     <section className="py-12 bg-muted/30">
       <div className="container max-w-5xl grid lg:grid-cols-3 gap-4">
         {[
-          { t: "Manutenção corretiva", d: "Atendimento sob demanda para falhas (curto, vazamento, AC parado). Visita técnica a partir de R$ 99,99 + execução sob orçamento pré-aprovado." },
+          { t: "Manutenção corretiva", d: "Atendimento sob demanda para falhas (curto, vazamento, AC parado). Visita técnica a partir de R$ 99,99 + execução com valor pré-aprovado." },
           { t: "Manutenção preventiva", d: "Cronograma mensal/trimestral de checagens, lubrificação, reaperto e troca de itens de desgaste. Reduz custo total e ativa as garantias estendidas." },
           { t: "Manutenção preditiva", d: "Termografia em quadros, análise de vibração em bombas e medição de isolação. Antecipa falhas antes que parem o ativo." },
         ].map((m) => (

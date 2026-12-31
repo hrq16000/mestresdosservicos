@@ -29,7 +29,7 @@ const PRECOS = [
   { servico: "Reparo mínimo pré-aprovado", preco: "A partir de R$ 299,99", obs: "Cobre mão de obra básica + revisão. Peças orçadas separadamente." },
   { servico: "Troca de backlight (LEDs)", preco: "R$ 450 – R$ 900", obs: "Varia por polegada (32\" a 75\") e marca." },
   { servico: "Troca de placa T-CON / fonte", preco: "R$ 350 – R$ 700", obs: "Placa nova ou recondicionada testada." },
-  { servico: "Troca de tela (painel completo)", preco: "Sob orçamento", obs: "Em geral só compensa em TVs acima de 55\" ou modelos premium. Avaliamos custo-benefício honestamente." },
+  { servico: "Troca de tela (painel completo)", preco: "Avaliação técnica", obs: "Em geral só compensa em TVs acima de 55\" ou modelos premium. Avaliamos custo-benefício honestamente." },
 ];
 
 const FAQ = [

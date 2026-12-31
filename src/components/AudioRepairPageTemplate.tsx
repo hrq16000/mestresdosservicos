@@ -52,7 +52,7 @@ const AudioRepairPageTemplate = ({ topic }: Props) => {
           "@type": "PriceSpecification",
           priceCurrency: "BRL",
           minPrice: "99.99",
-          description: "Mão de obra a partir de R$ 99,99 (até 30 min de bancada). Peças orçadas à parte.",
+          description: "Diagnóstico de bancada: R$ 99,99 para item simples; R$ 299,99 para equipamento aberto, com tentativa de reparo ou acima de R$ 300. Peças à parte.",
         },
         availability: "https://schema.org/InStock",
         url,

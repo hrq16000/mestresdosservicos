@@ -12,11 +12,11 @@ const URL = `${SITE}/conserto-tv-smart-curitiba`;
 const CITY = "Curitiba";
 
 const priceTable = [
-  { item: "Diagnóstico em domicílio (TV Smart)", price: "R$ 99,99", duration: "até 30 min" },
+  { item: "Diagnóstico em domicílio (TV Smart)", price: "R$ 99,99", duration: "até 20 min" },
   { item: "Conserto de TV Smart (mão de obra)", price: "A partir de R$ 299,99", duration: "1h a 3h" },
   { item: "TV Smart sem imagem (backlight/fonte/T-CON)", price: "A partir de R$ 249,99", duration: "1h a 2h" },
-  { item: "Reset de firmware / apps travando", price: "R$ 99,99", duration: "até 30 min" },
-  { item: "Placa principal / substituição de componentes", price: "Sob orçamento", duration: "2h a 5h" },
+  { item: "Reset de firmware / apps travando", price: "R$ 99,99", duration: "até 20 min" },
+  { item: "Placa principal / substituição de componentes", price: "Avaliação técnica", duration: "2h a 5h" },
 ];
 
 const provider = {
@@ -65,7 +65,7 @@ const ConsertoTVSmartCuritiba = () => (
   <>
     <Helmet>
       <title>Conserto de TV Smart em Curitiba | Domicílio | A partir de R$ 99,99</title>
-      <meta name="description" content="Conserto de TV Smart em Curitiba em domicílio. Samsung, LG, Sony, TCL. Diagnóstico R$ 99,99 (até 30 min). Mão de obra a partir de R$ 299,99. Garantia 90 dias. WhatsApp." />
+      <meta name="description" content="Conserto de TV Smart em Curitiba em domicílio. Samsung, LG, Sony, TCL. Diagnóstico R$ 99,99 (até 20 min). Mão de obra a partir de R$ 299,99. Garantia 90 dias. WhatsApp." />
       <link rel="canonical" href={URL} />
       <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
       <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

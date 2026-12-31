@@ -165,7 +165,7 @@ const CidadesAtendidas = () => {
                       </div>
                       <div className="rounded-md bg-muted/60 p-2 text-center">
                         <Clock className="w-4 h-4 mx-auto text-primary" aria-hidden="true" />
-                        <span className="block mt-1">Até 30 min</span>
+                        <span className="block mt-1">Até 20 min</span>
                       </div>
                     </div>
 

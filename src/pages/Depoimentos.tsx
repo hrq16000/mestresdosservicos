@@ -67,8 +67,6 @@ const Depoimentos = () => {
     (r) => (bairro === "all" || r.bairro === bairro) && (servico === "all" || r.servico === servico)
   );
 
-  const avg = rows.length ? rows.reduce((a, r) => a + r.rating, 0) / rows.length : 0;
-
   const jsonLd = rows.length
     ? {
         "@context": "https://schema.org",
@@ -82,14 +80,6 @@ const Depoimentos = () => {
           addressRegion: "PR",
           addressCountry: "BR",
         },
-        review: rows.slice(0, 30).map((r) => ({
-          "@type": "Review",
-          author: { "@type": "Person", name: r.author_name },
-          datePublished: r.created_at.slice(0, 10),
-          reviewBody: r.testimonial_text,
-          reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-          itemReviewed: { "@type": "Service", name: r.servico },
-        })),
       }
     : null;
 

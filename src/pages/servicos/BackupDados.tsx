@@ -63,7 +63,7 @@ const BackupDados = () => {
     },
     {
       q: "Quanto custa o diagnóstico?",
-      a: "O diagnóstico padrão é R$ 99,99 por até 30 minutos. Serviços com deslocamento e execução seguem o valor mínimo de R$ 300,00, sempre informado antes de qualquer execução.",
+      a: "O diagnóstico padrão é R$ 99,99 por até 20 minutos. Serviços com deslocamento e execução seguem o valor mínimo de R$ 300,00, sempre informado antes de qualquer execução.",
     },
     {
       q: "Preciso enviar fotos ou vídeos antes?",

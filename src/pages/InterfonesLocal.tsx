@@ -77,7 +77,7 @@ const InterfonesLocal = () => {
   const faqs = [
     {
       q: `Quanto custa consertar um interfone em ${where}?`,
-      a: `O atendimento começa em R$ 99,99 (visita + até 30 min de mão de obra). Reparos simples como troca de monofone ou ajuste de central ficam entre R$ 150 e R$ 280. Instalação completa de videoporteiro varia de R$ 320 a R$ 690 dependendo do modelo (Intelbras, HDL, Amelco) e do estado da fiação. Orçamento por escrito antes da execução, conforme o CDC.`,
+      a: `O atendimento começa em R$ 99,99 (visita + até 20 min de mão de obra). Reparos simples como troca de monofone ou ajuste de central ficam entre R$ 150 e R$ 280. Instalação completa de videoporteiro varia de R$ 320 a R$ 690 dependendo do modelo (Intelbras, HDL, Amelco) e do estado da fiação. Orçamento por escrito antes da execução, conforme o CDC.`,
     },
     {
       q: `Atendem interfone de prédio/condomínio em ${where}?`,

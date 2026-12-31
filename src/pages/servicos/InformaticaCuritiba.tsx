@@ -9,7 +9,7 @@ import { locations, services } from "@/data/locations";
 const FAQS_CURITIBA = [
   {
     q: "Quanto custa um atendimento de informática em Curitiba?",
-    a: "Serviços rápidos em domicílio partem de R$ 99,99 por até 30 minutos. Formatação com backup, upgrades de SSD/RAM e reparos de bancada são orçados após triagem por fotos e vídeos, sempre com autorização antes da execução.",
+    a: "Serviços rápidos em domicílio partem de R$ 99,99 por até 20 minutos. Formatação com backup, upgrades de SSD/RAM e reparos de bancada são orçados após triagem por fotos e vídeos, sempre com autorização antes da execução.",
   },
   {
     q: "Vocês atendem em domicílio em todos os bairros de Curitiba?",

@@ -1488,7 +1488,7 @@ PRERENDER_ROUTES.push({
           price: "99.99",
           priceCurrency: "BRL",
           valueAddedTaxIncluded: true,
-          description: "Diagnóstico técnico de até 30 minutos, abatido no reparo aprovado.",
+          description: "Diagnóstico de bancada para item simples; R$ 299,99 quando aberto, com tentativa de reparo ou acima de R$ 300. Abatido no reparo aprovado.",
         },
       },
     },

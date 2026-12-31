@@ -21,7 +21,7 @@ const HUB_FAQ = [
   },
   {
     q: "Como funciona o valor de R$ 99,99 no conserto de som?",
-    a: "R$ 99,99 é o valor inicial da mão de obra e cobre os primeiros 30 minutos de bancada, incluindo diagnóstico e reparos simples. Peças, componentes e serviços mais longos são orçados à parte e enviados por WhatsApp com foto do equipamento aberto, para aprovação antes de qualquer execução.",
+    a: "R$ 99,99 é o diagnóstico de bancada para item simples (até R$ 300 novo, sem abrir e sem tentativa de reparo, em até 24h após a coleta). O diagnóstico passa a R$ 299,99 quando o equipamento é aberto, já teve tentativa de reparo ou vale mais de R$ 300. Peças, componentes e serviços mais longos são orçados à parte e enviados por WhatsApp com foto do equipamento aberto, para aprovação antes de qualquer execução.",
   },
   {
     q: "Preciso levar o equipamento ou vocês retiram?",
