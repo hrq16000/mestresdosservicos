@@ -83,3 +83,7 @@
 - [x] Unificar intenção e quatro prazos nos funis modal, quiz, OS, videogame e B2B.
 - [x] Preservar cidade guardada, reaproveitar bairro e corrigir tom/repetições.
 - [x] Testes e prévia 390/768/1440 sem envio; registrar resultados, sem publicar.
+
+## Linguagem de valores — 31/12/2026
+- [x] Trocar “sob orçamento” por avaliação técnica nas calculadoras e alinhar revisão, mensagens e estimadores compartilhados.
+- [x] Validar mínimo inicial, modalidades, edição e estimativas no modal e quiz em 390/768/1440, sem envio.

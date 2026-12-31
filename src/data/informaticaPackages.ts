@@ -8,9 +8,9 @@ import { BENCH_DIAGNOSIS_NOTE } from "@/config/serviceMinimums";
 export const INFORMATICA_PACKAGES = [
   {
     id: "orcamento-wpp",
-    label: "Orçamento + agendamento pelo WhatsApp (grátis)",
+    label: "Estimativa + agendamento pelo WhatsApp (grátis)",
     body:
-      "Atendimento direto com o técnico pelo WhatsApp: você descreve o que precisa com fotos/vídeo, recebe a faixa de preço e já combina dia e horário no mesmo chat. O orçamento é 100% gratuito e sem compromisso — só fecha se concordar.",
+      "Atendimento direto com o técnico pelo WhatsApp: você descreve o que precisa com fotos/vídeo, recebe a faixa de preço e já combina dia e horário no mesmo chat. A estimativa por escrito é gratuita — a contratação só acontece com sua aprovação.",
   },
   {
     id: "avulso",

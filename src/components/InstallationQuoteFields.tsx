@@ -7,7 +7,7 @@ export function InstallationQuoteReview({ value }: { value: InstallationDraft })
   if (value.mode === "none" || !validInstallationScope(value)) return null;
   return (
     <section className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm" aria-label="Revisão da estimativa">
-      <p className="font-semibold">Sua prévia de orçamento</p>
+      <p className="font-semibold">Sua estimativa de mão de obra</p>
       <p className="mt-1 break-words text-xs leading-relaxed">{installationSummary(value)}</p>
     </section>
   );
@@ -23,15 +23,16 @@ export default function InstallationQuoteFields({ value, onChange }: Props) {
   };
   return (
     <fieldset className="space-y-3 rounded-lg border border-border bg-card p-3">
-      <legend className="px-1 text-sm font-semibold">Simular mão de obra (opcional)</legend>
-      <p className="text-xs text-muted-foreground">Escolha uma modalidade. O preço é uma estimativa, não uma contratação.</p>
+      <legend className="px-1 text-sm font-semibold">Calcular valor estimado da mão de obra</legend>
+      <p className="text-xs text-muted-foreground">Calcule por quantidade ou tempo. Se ainda não souber os detalhes, escolha avaliação técnica. O valor final será confirmado antes de contratar.</p>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        {([{ key: "holes", label: "Por furo" }, { key: "time", label: "Por tempo" }, { key: "none", label: "Sob orçamento" }] as const).map((mode) => (
+        {([{ key: "holes", label: "Por furo" }, { key: "time", label: "Por tempo" }, { key: "none", label: "Avaliação técnica" }] as const).map((mode) => (
           <button key={mode.key} type="button" aria-pressed={value.mode === mode.key}
             className={`min-h-11 rounded-md border px-2 py-2 text-xs font-semibold focus-visible:ring-2 focus-visible:ring-ring ${value.mode === mode.key ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background"}`}
             onClick={() => update({ mode: mode.key })}>{mode.label}</button>
         ))}
       </div>
+      {value.mode === "none" && <p className="text-xs text-muted-foreground">Referência inicial: mínimo de {formatInstallationCents(INSTALLATION_PRICING.minimumVisitCents)} até {INSTALLATION_PRICING.timeBlockMinutes} min, com visita incluída. Não é o valor fechado do serviço. Cidade, horário, materiais e condições de execução podem alterar o mínimo aplicável e o valor final.</p>}
       {value.mode === "holes" && (
         <>
           <div className="space-y-1">
@@ -78,7 +79,7 @@ export default function InstallationQuoteFields({ value, onChange }: Props) {
       )}
       {value.mode !== "none" && (
         <div aria-live="polite" role="status" className="rounded-md border border-primary/30 bg-primary/5 p-3">
-          {!scopeOk ? <p className="text-xs">Informe uma quantidade válida para calcular ou escolha sob orçamento.</p> :
+          {!scopeOk ? <p className="text-xs">Informe uma quantidade válida para calcular ou escolha avaliação técnica.</p> :
             quote?.status === "estimate" ? <>
               <p className="text-xs text-muted-foreground">Subtotal estimado de mão de obra</p>
               <p className="text-xl font-bold tabular-nums">{formatInstallationCents(quote.cents)}</p>

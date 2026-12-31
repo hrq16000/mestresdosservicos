@@ -73,7 +73,7 @@ const ServicePriceEstimator = ({
     return { c, d, min, max };
   }, [cat, dur]);
 
-  const message = `Olá! Quero um orçamento de *${result.c.label}* em *${city}*.%0A%0AEstimativa de tempo: *${result.d.label}*.%0AFaixa estimada no site: *${fmt(result.min)} – ${fmt(result.max)}*.%0A%0AConfirmo a política de diagnóstico: R$ 99,99 cobrado apenas se eu cancelar ou não aprovar o orçamento.`;
+  const message = `Olá! Quero confirmar o valor do serviço de *${result.c.label}* em *${city}*.%0A%0AEstimativa de tempo: *${result.d.label}*.%0AFaixa estimada no site: *${fmt(result.min)} – ${fmt(result.max)}*.%0A%0AConfirmo a política de diagnóstico: R$ 99,99 cobrado apenas se eu cancelar ou não aprovar o serviço.`;
   const wppUrl = `https://wa.me/${PHONE}?text=${message}`;
 
   return (
@@ -84,7 +84,7 @@ const ServicePriceEstimator = ({
         </span>
         <div>
           <h2 className="font-display text-lg md:text-xl font-bold text-primary">Estimador de preço</h2>
-          <p className="text-xs text-muted-foreground">{installationActive ? INSTALLATION_PRICE_COPY : "A partir de R$ 99,99 (até 20 min) — orçamento final só após diagnóstico."}</p>
+          <p className="text-xs text-muted-foreground">{installationActive ? INSTALLATION_PRICE_COPY : "A partir de R$ 99,99 (até 20 min) — valor final confirmado após diagnóstico."}</p>
         </div>
       </header>
 
@@ -135,16 +135,16 @@ const ServicePriceEstimator = ({
         </div>
         <p className="text-[11px] text-muted-foreground mt-2 flex items-start gap-1.5">
           <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
-          Valor de referência. Materiais, peças e deslocamentos especiais (acima de 4º andar sem elevador, distância acima de 30 km, fim de semana e feriados) podem alterar o preço final, sempre apresentado em orçamento escrito antes da execução.
+          Valor de referência. Materiais, peças e deslocamentos especiais (acima de 4º andar sem elevador, distância acima de 30 km, fim de semana e feriados) podem alterar o preço final, sempre confirmado por escrito antes da execução.
         </p>
       </div>}
 
       <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 mb-4">
-        <strong>Diagnóstico R$ 99,99:</strong> cobrado <em>apenas</em> se o serviço for cancelado pelo cliente ou se o orçamento não for aprovado. Se aprovado, o valor é abatido do total.
+        <strong>Diagnóstico R$ 99,99:</strong> cobrado <em>apenas</em> se o serviço for cancelado pelo cliente ou se o serviço não for aprovado. Se aprovado, o valor é abatido do total.
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {installationActive ? <WhatsAppCTAButton defaultService="Marido de Aluguel" defaultCity={city} label="Calcular orçamento de fixações" placement="mid" surface="service_estimator" showPriceHint={false} /> : <Button
+        {installationActive ? <WhatsAppCTAButton defaultService="Marido de Aluguel" defaultCity={city} label="Calcular valor das fixações" placement="mid" surface="service_estimator" showPriceHint={false} /> : <Button
           asChild
           variant="hero"
           size="lg"
@@ -154,7 +154,7 @@ const ServicePriceEstimator = ({
           }}
         >
           <a href={wppUrl} target="_blank" rel="noopener">
-            <MessageCircle className="h-4 w-4 mr-2" /> Pedir orçamento no WhatsApp
+            <MessageCircle className="h-4 w-4 mr-2" /> Confirmar valor no WhatsApp
           </a>
         </Button>}
         <Button asChild variant="outline" size="lg">

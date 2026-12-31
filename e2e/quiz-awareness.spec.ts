@@ -49,7 +49,7 @@ test.describe("Funil de fixações — valores, etapas obrigatórias e revisão"
       await page.getByTestId("whatsapp-cta-button").first().click();
       const dialog = page.getByRole("dialog").last();
       await dialog.getByRole("button", { name: /Entendi, começar/i }).click();
-      const group = dialog.getByRole("group", { name: /Simular mão de obra/i });
+      const group = dialog.getByRole("group", { name: /Calcular valor estimado da mão de obra/i });
       const next = dialog.getByRole("button", { name: /^Continuar$/i });
       await next.click();
       await expect(group).toBeVisible(); // pedido vazio não permite avançar
@@ -93,7 +93,7 @@ test.describe("Funil de fixações — valores, etapas obrigatórias e revisão"
       await page.getByRole("button", { name: /Marido de Aluguel/i }).click();
       const next = page.getByRole("button", { name: /Avançar/i });
       await next.click();
-      const group = page.getByRole("group", { name: /Simular mão de obra/i });
+      const group = page.getByRole("group", { name: /Calcular valor estimado da mão de obra/i });
       await simulate(group);
       await next.click();
       await next.click();

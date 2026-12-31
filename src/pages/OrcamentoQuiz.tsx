@@ -302,7 +302,7 @@ const OrcamentoQuiz = () => {
       : floorCents === cityMin
         ? `Em ${city} o mínimo é ${fmt(cityMin / 100)} para qualquer serviço, inclusive diagnóstico.${cityHasNoEmergency(city) ? ` Não atendemos emergência em ${city}: somente com agendamento.` : ""}`
         : `Serviço elétrico que não é chuveiro, tomada, interruptor ou lâmpada tem mínimo de ${fmt(floorCents / 100)} fora de emergência.`;
-    const extraLine = svc.slug === "montagem" ? kitchenKind === "planejada" ? "Cozinha planejada: orçamento por projeto; tabela de módulos não se aplica." : kitchenKind === "modulada" ? kitchenSummary(kitchen) : "" : svc.slug === "informatica" ? tiMode === "pack2h" ? INFORMATICA_PACKAGE_COPY : INFORMATICA_LOOSE_COPY : svc.slug === "marido" ? tvMountSummary(extras) : svc.slug === "eletronicos" ? benchSummary(extras) : svc.slug === "eletrica" ? electricalSummary(extras) : "";
+    const extraLine = svc.slug === "montagem" ? kitchenKind === "planejada" ? "Cozinha planejada: valor definido após avaliação do projeto; tabela de módulos não se aplica." : kitchenKind === "modulada" ? kitchenSummary(kitchen) : "" : svc.slug === "informatica" ? tiMode === "pack2h" ? INFORMATICA_PACKAGE_COPY : INFORMATICA_LOOSE_COPY : svc.slug === "marido" ? tvMountSummary(extras) : svc.slug === "eletronicos" ? benchSummary(extras) : svc.slug === "eletrica" ? electricalSummary(extras) : "";
     return { svc, dur, urg, min, max, minimumNotice, extraLine };
   }, [serviceSlug, duration, urgency, city, extras, kitchenKind, kitchen, tiMode]);
 
@@ -311,7 +311,7 @@ const OrcamentoQuiz = () => {
     if (step === 3 && !urgency) { toast.error("Selecione o prazo."); return; }
     if (step === 2 && kitchenKind === "modulada" && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { toast.error("Revise a cozinha: até 2 portas por módulo térreo."); return; }
     if (step === 2 && serviceSlug === "informatica" && estimateInformatica(Number(duration), tiMode) === null) { toast.error("A sessão de informática é limitada a 2 horas."); return; }
-    if (step === 2 && installationActive && !installationReady) { toast.error("Informe o escopo e quantidades/tempo válidos, ou escolha sob orçamento."); return; }
+    if (step === 2 && installationActive && !installationReady) { toast.error("Informe o escopo e quantidades/tempo válidos, ou escolha avaliação técnica."); return; }
     setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
   };
   const prev = () => { if (step === 0) setIntentSeen(false); else setStep(s => Math.max(s - 1, 0)); };
@@ -324,13 +324,13 @@ const OrcamentoQuiz = () => {
     endereco.trim() ? `*Endereço:* ${endereco.trim()}` : "",
     complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}` : "",
     installationActive ? `*Pedido:* ${installDescription}` : `*Tamanho estimado:* ${result.dur.label}`,
-    installationActive ? (installSummary || "Valor sob orçamento, a confirmar antes da execução.") : `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}`,
+    installationActive ? (installSummary || "Valor do serviço a definir após avaliação técnica, antes da execução.") : `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}`,
     result.extraLine ? `*Detalhe do pedido:* ${result.extraLine}` : "",
     result.minimumNotice ? `*Mínimo aplicável:* ${result.minimumNotice}` : "",
     `*Prazo para resolver:* ${result.urg.label}`,
     nome ? `*Nome:* ${nome}` : "",
     telefone ? `*WhatsApp:* ${telefone}` : "",
-    campaignMode ? "Cadastro pela campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 20 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
+    campaignMode ? "Cadastro pela campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Estimativa gratuita somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "A estimativa por WhatsApp é gratuita. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: A estimativa por WhatsApp é gratuita. Visita técnica presencial = R$ 99,99 (até 20 min), abatidos integralmente do valor final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o serviço.",
     typeof window !== "undefined" ? `*Página de origem:* ${window.location.origin}${window.location.pathname}` : "",
   ].filter(Boolean).join("\n\n");
 
@@ -364,7 +364,7 @@ const OrcamentoQuiz = () => {
     }
     setLoading(true);
     const baseDesc = requestIntentLine(intent) + " | " + (installationActive
-      ? `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${installDescription} | ${installSummary || "Sob orçamento"} | Prazo para resolver: ${result.urg.label}`
+      ? `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${installDescription} | ${installSummary || "Valor a definir após avaliação técnica"} | Prazo para resolver: ${result.urg.label}`
       : `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Prazo para resolver: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`);
     // UTMs: `quiz_submissions` não tem colunas próprias de UTM (migrations
     // conferidas em 28/12/2026). Interim sem quebrar o insert: anexar as
@@ -440,13 +440,13 @@ const OrcamentoQuiz = () => {
   return (
     <>
       <Helmet>
-        <title>Orçamento rápido em 1 minuto | Mestre dos Serviços — Curitiba e SJP</title>
+        <title>Calcular valor estimado | Mestre dos Serviços — Curitiba e SJP</title>
         <meta
           name="description"
-          content="Responda as perguntas e receba uma estimativa de elétrica, hidráulica, marido de aluguel, informática e mais em Curitiba e Região Metropolitana. Orçamento por escrito após triagem; condições confirmadas antes da contratação."
+          content="Responda as perguntas e receba uma estimativa de elétrica, hidráulica, marido de aluguel, informática e mais em Curitiba e Região Metropolitana. Valor confirmado por escrito após triagem; condições confirmadas antes da contratação."
         />
         <link rel="canonical" href={canonical} />
-        <meta property="og:title" content="Orçamento rápido em 1 minuto — Mestre dos Serviços" />
+        <meta property="og:title" content="Calcular valor estimado — Mestre dos Serviços" />
         <meta property="og:description" content="Estimativa imediata por categoria, bairro e urgência. Curitiba e SJP." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
@@ -457,14 +457,14 @@ const OrcamentoQuiz = () => {
         <main id="main-content" className="flex-1 container py-10">
           <header className="max-w-2xl mx-auto text-center mb-6">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3">
-              <Calculator className="h-3.5 w-3.5" /> Orçamento em 1 minuto
+              <Calculator className="h-3.5 w-3.5" /> Calculadora de serviços
             </span>
             <h1 className="font-display text-3xl md:text-4xl font-bold text-primary">
               Quanto deve custar o seu serviço?
             </h1>
             <p className="text-muted-foreground mt-2 text-sm md:text-base">
               {campaignMode
-                ? "Campanha com foco em São José dos Pinhais e nos bairros Boqueirão e Hauer (Curitiba). Cadastre o serviço com fotos e detalhes: o orçamento é grátis somente por escrito, após a triagem. Mínimo/visita R$ 99,99 até 20 minutos, material à parte."
+                ? "Campanha com foco em São José dos Pinhais e nos bairros Boqueirão e Hauer (Curitiba). Cadastre o serviço com fotos e detalhes: a estimativa é gratuita somente por escrito, após a triagem. Mínimo/visita R$ 99,99 até 20 minutos, material à parte."
                 : "Conte o que precisa e confira uma estimativa antes de falar com o atendimento."}
             </p>
           </header>
@@ -562,7 +562,7 @@ const OrcamentoQuiz = () => {
                   {geoLoading ? "Detectando..." : "Usar minha localização"}
                 </Button>
                 <p className="text-[11px] text-muted-foreground -mt-2">
-                  Sem GPS? Sem problema — escolha a cidade e o bairro manualmente que o orçamento segue normal.
+                  Sem GPS? Sem problema — escolha a cidade e o bairro manualmente que a estimativa segue normal.
                 </p>
                 <div aria-live="polite" className="sr-only">{geoNotice}</div>
                 {geoNotice && (
@@ -692,7 +692,7 @@ const OrcamentoQuiz = () => {
                   <textarea id="installation-notes" value={installationNotes} onChange={(e) => setInstallationNotes(e.target.value)} rows={3} maxLength={1000} className="w-full rounded-md border border-input bg-background p-2 text-sm" />
                   <QuizPricingExtras service={serviceSlug} value={extras} onChange={setExtras} />
                 </> : <>
-                {serviceSlug === "montagem" && <><Label htmlFor="quiz-kitchen-kind">Tipo de montagem</Label><select id="quiz-kitchen-kind" value={kitchenKind} onChange={e => setKitchenKind(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="">Outro móvel (por tempo)</option><option value="modulada">Cozinha modulada</option><option value="planejada">Cozinha planejada (por projeto)</option></select>{kitchenKind === "modulada" && <KitchenQuoteFields value={kitchen} onChange={setKitchen} />}{kitchenKind === "planejada" && <p>Orçamento por projeto após análise das fotos e do projeto.</p>}</>}
+                {serviceSlug === "montagem" && <><Label htmlFor="quiz-kitchen-kind">Tipo de montagem</Label><select id="quiz-kitchen-kind" value={kitchenKind} onChange={e => setKitchenKind(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="">Outro móvel (por tempo)</option><option value="modulada">Cozinha modulada</option><option value="planejada">Cozinha planejada (por projeto)</option></select>{kitchenKind === "modulada" && <KitchenQuoteFields value={kitchen} onChange={setKitchen} />}{kitchenKind === "planejada" && <p>Valor definido após análise das fotos e do projeto.</p>}</>}
                 {serviceSlug === "informatica" && <><Label htmlFor="ti-mode">Modalidade de informática</Label><select id="ti-mode" value={tiMode} onChange={e => setTiMode(e.target.value === "pack2h" ? "pack2h" : "avulso")} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="avulso">Avulso por fração de 20 min</option><option value="pack2h">Pacote previamente combinado até 2h</option></select><p className="text-sm">{tiMode === "pack2h" ? INFORMATICA_PACKAGE_COPY : INFORMATICA_LOOSE_COPY}</p></>}
                 <QuizPricingExtras service={serviceSlug} value={extras} onChange={setExtras} />
                 <p className="text-xs text-muted-foreground">Estimativa baseada na duração média de atendimento.</p>
@@ -739,14 +739,14 @@ const OrcamentoQuiz = () => {
                 {installationActive ? <>
                   <InstallationQuoteReview value={installationDraft} />
                   <p className="text-sm break-words"><strong>Pedido:</strong> {installDescription}</p>
-                  {!installSummary && <p className="text-sm">Valor sob orçamento, a confirmar antes da contratação.</p>}
+                  {!installSummary && <p className="text-sm">Valor do serviço a definir após avaliação técnica, antes da contratação.</p>}
                   {result.extraLine && <p className="text-sm break-words">{result.extraLine}</p>}
                   {result.minimumNotice && <p className="text-sm font-medium text-amber-800 dark:text-amber-200">{result.minimumNotice}</p>}
                   <Button variant="outline" onClick={() => setStep(2)}>Editar pedido e estimativa</Button>
                 </> : <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 text-center">
                   <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
                   <div className="font-display text-3xl font-bold text-primary tabular-nums mt-1">
-                    {kitchenKind === "planejada" && serviceSlug === "montagem" ? "Sob orçamento por projeto" : <>{fmt(result.min).split(",")[0]}<span className="text-base">,{fmt(result.min).split(",")[1]}</span>{result.max !== result.min && <> <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max).split(",")[0]}<span className="text-base">,{fmt(result.max).split(",")[1]}</span></>}</>}
+                    {kitchenKind === "planejada" && serviceSlug === "montagem" ? "Valor definido após avaliação do projeto" : <>{fmt(result.min).split(",")[0]}<span className="text-base">,{fmt(result.min).split(",")[1]}</span>{result.max !== result.min && <> <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max).split(",")[0]}<span className="text-base">,{fmt(result.max).split(",")[1]}</span></>}</>}
                   </div>
                   <div className="text-[11px] text-muted-foreground mt-1.5">
                     {result.svc.label} · {city}{bairro ? " — " + bairro : ""} · {result.dur.label} · {result.urg.label}
@@ -760,9 +760,9 @@ const OrcamentoQuiz = () => {
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-3 text-[12px] text-amber-900 dark:text-amber-200 flex gap-2">
                   <ShieldCheck className="h-4 w-4 mt-0.5 flex-shrink-0" />
                   {campaignMode ? (
-                    <span><strong>Mínimo/visita R$ 99,99 até 20 min:</strong> visita abatida/incluída no serviço — total é o maior entre R$ 99,99 e o cálculo (1 furo só = R$ 99,99 total). Orçamento grátis somente por escrito após este cadastro e triagem; valor final fechado por escrito antes da execução.</span>
+                    <span><strong>Mínimo/visita R$ 99,99 até 20 min:</strong> visita abatida/incluída no serviço — total é o maior entre R$ 99,99 e o cálculo (1 furo só = R$ 99,99 total). Estimativa gratuita somente por escrito após este cadastro e triagem; valor final fechado por escrito antes da execução.</span>
                   ) : (
-                    <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o orçamento. Aprovou? Abatido do total.</span>
+                    <span><strong>Diagnóstico R$ 99,99:</strong> cobrado apenas se você cancelar a visita ou não aprovar o serviço. Aprovou? Abatido do total.</span>
                   )}
                 </div>
 
@@ -787,7 +787,7 @@ const OrcamentoQuiz = () => {
                   {campaignMode ? (
                     <Button variant="hero" size="lg" disabled={loading} onClick={() => sendQuiz("agendar")} className="flex-1">
                       {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <CalendarCheck className="h-4 w-4 mr-2" />}
-                      Enviar cadastro e pedir orçamento
+                      Enviar pedido para avaliação
                     </Button>
                   ) : (
                     <>

@@ -121,7 +121,7 @@ const ServicePageTemplate = ({
     "Atendimento rápido",
     "Preço justo",
     "Equipamentos profissionais",
-    "Orçamento sem compromisso",
+    "Valor confirmado antes de contratar",
   ];
 
   /**
@@ -139,7 +139,7 @@ const ServicePageTemplate = ({
   const schemaMinPrice =
     offerMinPrice ?? (parsedTablePrices.length > 0 ? Math.min(...parsedTablePrices) : 99.99);
   const isInstallationService = /marido de aluguel/i.test(title);
-  const schemaMinPriceLabel = isInstallationService ? `${INSTALLATION_PRICE_COPY}. Valor final sob orçamento; visita de diagnóstico quando aplicável.` : `Valor inicial a partir de R$ ${schemaMinPrice
+  const schemaMinPriceLabel = isInstallationService ? `${INSTALLATION_PRICE_COPY}. Valor final confirmado após avaliação; visita de diagnóstico quando aplicável.` : `Valor inicial a partir de R$ ${schemaMinPrice
     .toFixed(2)
     .replace(".", ",")}${
     schemaMinPrice === 99.99 ? " por até 20 minutos" : ""

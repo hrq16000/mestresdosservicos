@@ -190,7 +190,7 @@ const getTermsCopy = (
   pkg?: InformaticaPackageId | "",
 ): { title: string; body: string } => {
   const s = (service || "").toLowerCase();
-  if (s === "marido de aluguel") return { title: "Condições a confirmar antes da execução", body: "A prévia de mão de obra não é orçamento fechado. A modalidade, o escopo e os materiais serão confirmados antes da contratação." };
+  if (s === "marido de aluguel") return { title: "Condições a confirmar antes da execução", body: "A prévia de mão de obra é uma estimativa, não um valor fechado. A modalidade, o escopo e os materiais serão confirmados antes da contratação." };
   if (s.includes("reparo") || s.includes("macbook") || s.includes("iphone") || s.includes("placa de vídeo") || s.includes("placa de video") || s.includes("gpu")) {
     return {
       title: "Antes de prosseguir",
@@ -223,7 +223,7 @@ const getTermsCopy = (
     return {
       title: "Antes de prosseguir",
       body:
-        "CFTV/câmeras: visita técnica para levantamento e orçamento a partir de R$ 99,99, abatida do total se o projeto for aprovado.",
+        "CFTV/câmeras: visita técnica para levantamento técnico a partir de R$ 99,99, abatida do total se o projeto for aprovado.",
     };
   }
   if (s.includes("elétric") || s.includes("eletric")) {
@@ -235,16 +235,16 @@ const getTermsCopy = (
   }
   if (s.includes("pintura") || s.includes("pintor")) {
     return {
-      title: "Como funciona o orçamento de Pintura",
+      title: "Como funciona o atendimento de Pintura",
       body:
-        "Pintura lisa simples a partir de R$ 19,99/m² por demão (paredes em bom estado, látex econômico). Pintura interna premium e fachadas com orçamento por m² após medição. Visita e orçamento detalhado grátis em Curitiba e RM — você só aprova o que for fechado.",
+        "Pintura lisa simples a partir de R$ 19,99/m² por demão (paredes em bom estado, látex econômico). Pintura interna premium e fachadas com valor por m² definido após medição. Visita e estimativa detalhada grátis em Curitiba e RM — você só aprova o que for fechado.",
     };
   }
   // Hidráulica, Marido de Aluguel, Montagem etc.
   return {
     title: "Antes de prosseguir",
     body:
-      "Serviços a partir de R$ 99,99 por até 20 minutos. Visita técnica/orçamento conforme combinado por WhatsApp antes do deslocamento. Sem surpresas: você só aprova o que for fechado.",
+      "Serviços a partir de R$ 99,99 por até 20 minutos. Visita técnica e valor conforme combinado por WhatsApp antes do deslocamento. Sem surpresas: você só aprova o que for fechado.",
   };
 };
 
@@ -902,7 +902,7 @@ const WhatsAppQuizDialog = ({
         if (equipmentStage < 3) { setEquipmentStage(equipmentStage + 1); return; }
         setEquipmentStage(null); setStep(2); emitStep(2); return;
       }
-      if (installationActive && !validInstallationScope(installationDraft)) { toast.error("Informe quantidades/tempo válidos ou escolha sob orçamento."); return; }
+      if (installationActive && !validInstallationScope(installationDraft)) { toast.error("Informe quantidades/tempo válidos ou escolha avaliação técnica."); return; }
       if (kitchenActive && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { toast.error("Revise as quantidades: a tabela térrea vale para até 2 portas por módulo."); return; }
       if (focusFirstInvalid(["service", "problem"])) return;
       if (equipmentActive) { setEquipmentStage(0); return; }
@@ -1053,9 +1053,9 @@ const WhatsAppQuizDialog = ({
     // Não reproduz condições de orçamento, preço genérico ou textos do aceite.
     // Mantém a escolha explícita; a modalidade final depende da avaliação local.
     const mode = pkgChosen
-      ? ({ "orcamento-wpp": "Orçamento pelo WhatsApp", avulso: "Avulso", pack2h: "Pacote até 2h", coleta: "Diagnóstico com coleta e entrega" } as const)[pkgChosen.id]
+      ? ({ "orcamento-wpp": "Estimativa pelo WhatsApp", avulso: "Avulso", pack2h: "Pacote até 2h", coleta: "Diagnóstico com coleta e entrega" } as const)[pkgChosen.id]
       : showWarranty
-        ? intent === "Quero resolver" ? "Conserto solicitado (confirmar orçamento)" : "Diagnóstico / orçamento"
+        ? intent === "Quero resolver" ? "Conserto solicitado (confirmar valor)" : "Diagnóstico / estimativa"
         : "";
     return joinRequestSections([
       ["*Nova solicitação via site — Mestre dos Serviços*"],
@@ -1080,7 +1080,7 @@ const WhatsAppQuizDialog = ({
     if (equipmentActive && (!equipment.type.trim() || !equipment.size.trim() || !equipment.weight.trim() || !equipment.age.trim() || !equipment.insuredValue.trim())) { setStep(1); setEquipmentStage(0); toast.error("Revise o equipamento antes de enviar."); return; }
     if (kitchenActive && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { setStep(1); toast.error("Revise a cozinha antes de enviar."); return; }
     if (installationActive && !validInstallationScope(installationDraft)) {
-      setStep(1); toast.error("Revise a estimativa ou escolha sob orçamento."); return;
+      setStep(1); toast.error("Revise a estimativa ou escolha avaliação técnica."); return;
     }
     const missing = firstMissingQuizField(valid);
     if (missing) {
@@ -1432,7 +1432,7 @@ const WhatsAppQuizDialog = ({
             )}
 
             {installationActive && <InstallationQuoteFields value={installationDraft} onChange={setInstallationDraft} />}
-            {/montagem|montador/i.test(service) && <div className="space-y-2"><Label htmlFor="kitchen-kind">Tipo de móvel</Label><select id="kitchen-kind" value={subService} onChange={e => setSubService(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="">Outro móvel</option><option value="Cozinha modulada">Cozinha modulada (calcular módulos)</option><option value="Cozinha planejada">Cozinha planejada (orçamento por projeto)</option></select></div>}
+            {/montagem|montador/i.test(service) && <div className="space-y-2"><Label htmlFor="kitchen-kind">Tipo de móvel</Label><select id="kitchen-kind" value={subService} onChange={e => setSubService(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="">Outro móvel</option><option value="Cozinha modulada">Cozinha modulada (calcular módulos)</option><option value="Cozinha planejada">Cozinha planejada (avaliação do projeto)</option></select></div>}
             {kitchenActive && <KitchenQuoteFields value={kitchen} onChange={setKitchen} />}
             {installationActive && <Label htmlFor="modal-tv-mount" className="flex min-h-11 items-center gap-3"><Checkbox id="modal-tv-mount" checked={pricingExtras.tvMount} onCheckedChange={v => setPricingExtras({ ...pricingExtras, tvMount: v === true })} />Quero também colocar a TV no suporte</Label>}
             {/* Detalhes estruturados podem preencher a descrição sem redigitação. */}
@@ -1914,7 +1914,7 @@ const WhatsAppQuizDialog = ({
                 )}
               </div>
               <p className="text-xs text-muted-foreground">
-                Acelera o orçamento. As fotos viram links na mensagem do WhatsApp.
+                Acelera a avaliação do serviço. As fotos viram links na mensagem do WhatsApp.
               </p>
               {failedUploads.length > 0 && (
                 <div className="mt-2 rounded-lg border border-red-500/50 bg-red-500/5 p-3 space-y-2">
@@ -2061,7 +2061,7 @@ const WhatsAppQuizDialog = ({
                   Garantia & condições do conserto
                 </Label>
                 <p className="text-[10px] text-muted-foreground leading-tight mb-1.5">
-                  Conserto realizado tem <strong>90 dias de garantia</strong> no serviço; peças trocadas seguem garantia do fabricante. Diagnóstico conforme a faixa de R$ 99,99 / R$ 299,99, abatido se o reparo for aprovado. Orçamento por escrito após triagem.
+                  Conserto realizado tem <strong>90 dias de garantia</strong> no serviço; peças trocadas seguem garantia do fabricante. Diagnóstico conforme a faixa de R$ 99,99 / R$ 299,99, abatido se o reparo for aprovado. Valor confirmado por escrito após triagem.
                 </p>
 
               </div>

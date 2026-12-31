@@ -8,6 +8,12 @@ function Harness() {
   return <><InstallationQuoteFields value={draft} onChange={setDraft} /><InstallationQuoteReview value={draft} /></>;
 }
 describe("calculadora de fixações no funil", () => {
+  it("apresenta o mínimo inicial sem inventar uma estimativa quando faltam dados", () => {
+    render(<Harness />);
+    expect(screen.getByRole("group").textContent).toContain("99,99");
+    expect(screen.queryByLabelText("Revisão da estimativa")).toBeNull();
+    expect(screen.queryByRole("status")).toBeNull();
+  });
   it("calcula 24 furos, permite editar, encaminha parede não tabelada e muda modalidade sem somar", () => {
     render(<Harness />);
     fireEvent.click(screen.getByRole("button", { name: "Por furo" }));
@@ -25,7 +31,7 @@ describe("calculadora de fixações no funil", () => {
     fireEvent.click(screen.getByRole("button", { name: "Por tempo" }));
     fireEvent.change(screen.getByRole("spinbutton", { name: "Tempo estimado em minutos" }), { target: { value: 21 } });
     expect(screen.getByRole("status").textContent).toContain("149,99");
-    fireEvent.click(screen.getByRole("button", { name: "Sob orçamento" }));
+    fireEvent.click(screen.getByRole("button", { name: "Avaliação técnica" }));
     expect(screen.queryByRole("status")).toBeNull();
     expect(screen.queryByLabelText("Revisão da estimativa")).toBeNull();
   });

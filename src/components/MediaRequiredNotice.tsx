@@ -16,9 +16,9 @@ interface Props {
 
 const STEP_LABEL: Record<NonNullable<Props["step"]>, string> = {
   contato: "antes de iniciarmos o atendimento",
-  quiz: "para acelerar o orçamento e confirmar o atendimento",
+  quiz: "para avaliar o serviço, confirmar o valor e o atendimento",
   agendamento: "para confirmar o agendamento da visita técnica",
-  orcamento: "para gerar o orçamento pré-aprovado",
+  orcamento: "para validar a estimativa e as condições do serviço",
 };
 
 export const MEDIA_REQUIRED_HEADLINE =

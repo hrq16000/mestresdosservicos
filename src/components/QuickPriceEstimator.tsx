@@ -79,7 +79,7 @@ const buildResult = (servico: string, escopo: string, urgencia: string): Result 
   if (escopo === "medio") {
     return {
       title: "Serviço Estendido",
-      price: "sob orçamento aprovado antes de iniciar",
+      price: "valor definido após avaliação do serviço",
       window: "acima de 20 minutos",
       detail: `Escopo, prazo e valor enviados por escrito antes do deslocamento. ${urgencyNote}`,
       link: "/tabela-de-precos",
@@ -121,7 +121,7 @@ const QuickPriceEstimator = () => {
             Estimativa rápida em 3 perguntas
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Referência inicial de valor e prazo. O orçamento final é confirmado por escrito
+            Referência inicial de valor e prazo. O valor final é confirmado por escrito
             após a triagem obrigatória com fotos ou vídeos pelo WhatsApp.
           </p>
 
