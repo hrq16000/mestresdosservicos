@@ -23,6 +23,7 @@ export const portedFunctions: Record<string, () => Promise<{ default: PortedHand
   "lighthouse-run": () => import("./fns/lighthouse-run.server"),
   "sitemap-status": () => import("./fns/sitemap-status.server"),
   "staff-admin": () => import("./fns/staff-admin.server"),
+  "weekly-summary": () => import("./fns/weekly-summary.server"),
 };
 
 export const portedFunctionNames = Object.keys(portedFunctions);

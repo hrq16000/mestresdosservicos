@@ -14,6 +14,7 @@ import type { Session } from "@supabase/supabase-js";
 import ReviewsAdmin from "@/components/admin/ReviewsAdmin";
 import TermsStats from "@/components/admin/TermsStats";
 import FrontendErrorsPanel from "@/components/admin/FrontendErrorsPanel";
+import WeeklyRequestsSummary from "@/components/admin/WeeklyRequestsSummary";
 import SpecPreviewDialog from "@/components/admin/SpecPreviewDialog";
 import { Star } from "lucide-react";
 
@@ -363,6 +364,9 @@ const AdminPanel = () => {
               )}
               {/* Resumo com gráficos */}
               <TermsStats />
+
+              {/* Resumo operacional da semana, gerado sob demanda com IA */}
+              <WeeklyRequestsSummary />
 
               {/* Monitoramento de erros do frontend */}
               <FrontendErrorsPanel />

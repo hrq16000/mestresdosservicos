@@ -43,6 +43,13 @@
       "when": 1798516098267,
       "tag": "0005_validate_visitor_telemetry_bot_filters",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798741765528,
+      "tag": "0006_create_weekly_request_summary_view",
+      "breakpoints": true
     }
   ]
 }

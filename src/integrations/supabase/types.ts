@@ -1491,7 +1491,17 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      quiz_submissions_current_week_summary: {
+        Row: {
+          categoria: string | null
+          cidade: string | null
+          total: number | null
+          urgencia: string | null
+          week_start: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       confirm_pmoc_optin: {

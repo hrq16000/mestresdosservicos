@@ -87,3 +87,9 @@
 ## Linguagem de valores — 31/12/2026
 - [x] Trocar “sob orçamento” por avaliação técnica nas calculadoras e alinhar revisão, mensagens e estimadores compartilhados.
 - [x] Validar mínimo inicial, modalidades, edição e estimativas no modal e quiz em 390/768/1440, sem envio.
+
+## Build e resumo semanal — 31/12/2026
+- [x] Corrigir a compilação de validação em `vite.config.ts` sem remover o servidor Nitro da publicação.
+- [x] Adicionar resumo semanal sob demanda no `/admin`, com categoria, urgência e cidade, usando AI Gateway e somente dados agregados.
+- [x] Proteger a consulta por papel de administrador e testar acesso, totais e visual em desktop/mobile.
+- [ ] Publicar somente quando o proprietário pedir e após confirmação real do ambiente publicado.
