@@ -1,3 +1,4 @@
+import { INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
 import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 /**
  * Microcopy padronizado de "valor inicial" + janela de atendimento por serviço.
@@ -24,7 +25,7 @@ const entry = (from: string, window: string): ServiceStartingCopy => ({
 /** Chaves normalizadas (sem acento, minúsculas) → copy. */
 const COPY: Record<string, ServiceStartingCopy> = {
   pintura: entry(
-    "R$ 19,99/m² (retoque rápido a partir de R$ 99,99 por até 30 min)",
+    "R$ 19,99/m² (retoque rápido a partir de R$ 99,99 por até 20 min)",
     "janelas de 2h para reparos pontuais e 24h para ambientes completos",
   ),
   eletrica: entry(
@@ -32,13 +33,13 @@ const COPY: Record<string, ServiceStartingCopy> = {
     "demais serviços elétricos a partir de R$ 300; emergência a partir de R$ 500",
   ),
   hidraulica: entry(
-    "R$ 99,99 por até 30 min",
+    "R$ 99,99 por até 20 min",
     "vazamento ativo com janela de 2h; demais serviços em até 24h",
   ),
   "montagem de moveis": entry("R$ 99,99 por até 20 min", "agendamento em até 24h"),
-  "assistencia tecnica": entry("R$ 99,99 (diagnóstico simples; R$ 299,99 para TV, PC e itens acima de R$ 300)", "retorno do laudo em até 24h"),
+  "assistencia tecnica": entry("R$ 99,99 (diagnóstico simples; R$ 299,99 para TV, PC e itens acima de R$ 300)", "diagnóstico simples até 24h após a coleta"),
   "ar condicionado": entry("R$ 179,99 por equipamento", "agendamento em até 24h"),
-  informatica: entry("R$ 99,99 (diagnóstico até 30 min)", "laudo de bancada em até 24h"),
+  informatica: entry(INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY),
   "interfone e cftv": entry("R$ 149,99 por ponto", "agendamento em até 24h"),
   "redes e wi-fi": entry("R$ 129,99", "agendamento em até 24h"),
   "marido de aluguel": entry(INSTALLATION_PRICE_COPY, "agendamento a confirmar"),

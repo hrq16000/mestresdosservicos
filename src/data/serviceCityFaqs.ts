@@ -58,7 +58,7 @@ export function getServiceCityFaqs({
   faqs.push({
     q: fmt(`Quanto custa ${service.toLowerCase()} ${brand ? brand + " " : ""}em ${city}?`),
     a: fmt(
-      `O atendimento começa em R$ 99,99 (visita + até 30 minutos de mão de obra). Peças e tempo extra são orçados antes da execução, com aceite por escrito conforme o Código de Defesa do Consumidor.`
+      `O atendimento começa em R$ 99,99 (visita + até 20 minutos de mão de obra). Peças e tempo extra são orçados antes da execução, com aceite por escrito conforme o Código de Defesa do Consumidor.`
     ),
   });
 

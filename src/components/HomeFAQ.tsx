@@ -9,11 +9,11 @@ import { Helmet } from "@/lib/helmet-compat";
 const faqs = [
   {
     q: "Quanto custa o serviço a partir de R$ 99,99?",
-    a: "R$ 99,99 cobre a visita + até 30 minutos de mão de obra em Curitiba e Região Metropolitana. Peças e tempo extra são orçados antes, com aprovação por escrito (CDC). Em outras cidades do Brasil, atendemos via parceiros locais — valores podem variar conforme a região.",
+    a: "R$ 99,99 cobre a visita + até 20 minutos de mão de obra em Curitiba e Região Metropolitana. Peças e tempo extra são orçados antes, com aprovação por escrito (CDC). Em outras cidades do Brasil, atendemos via parceiros locais — valores podem variar conforme a região.",
   },
   {
-    q: "O que cabe nos 30 minutos?",
-    a: "Tomada/interruptor, torneira pingando, prateleira, montagem simples ou diagnóstico rápido. Se passar dos 30 min, paramos e enviamos orçamento antes de continuar.",
+    q: "O que cabe nos 20 minutos?",
+    a: "Fixação, montagem simples ou diagnóstico rápido. Elétrica rápida: R$ 149,99 por ponto; demais mínimo R$ 300. Se passar dos 20 min, paramos e enviamos orçamento antes de continuar.",
   },
   {
     q: "Atendem meu bairro?",
@@ -50,7 +50,7 @@ const HomeFAQ = () => {
             Perguntas Comuns sobre Preços e Atendimento
           </h2>
           <p className="text-muted-foreground text-sm md:text-base">
-            Tudo o que você precisa saber sobre os R$ 99,99 e o atendimento de até 30 minutos.
+            Tudo o que você precisa saber sobre os R$ 99,99 e o atendimento de até 20 minutos.
           </p>
         </div>
         <Accordion type="single" collapsible className="bg-card rounded-2xl border border-border/50 px-4 md:px-6">

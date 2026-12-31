@@ -131,7 +131,7 @@ const LocalBusinessSchema = ({ name, description, city, neighborhood, url, servi
                   priceCurrency: "BRL",
                   description: hidePublicContact
                     ? "Mínimo/visita R$ 99,99 até 20 minutos, visita incluída no serviço"
-                    : "A partir de R$ 99,99 por até 30 minutos",
+                    : "A partir de R$ 99,99 por até 20 minutos",
                 },
               },
             },

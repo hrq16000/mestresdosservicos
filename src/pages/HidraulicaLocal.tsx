@@ -82,7 +82,7 @@ const HidraulicaLocal = () => {
   const faqs = [
     {
       q: `Quanto custa um encanador em ${where}?`,
-      a: `O atendimento começa em R$ 99,99 (visita + até 30 min de mão de obra). Reparos rápidos como troca de vedação, torneira ou registro ficam entre R$ 130 e R$ 280. Desentupimento simples de pia/ralo entre R$ 180 e R$ 350; com máquina elétrica ou esgoto, R$ 350 a R$ 690. Instalação de aquecedor a gás varia de R$ 480 a R$ 1.200 conforme o modelo (Bosch, Rinnai, Komeco). Orçamento por escrito antes da execução, conforme o CDC.`,
+      a: `O atendimento começa em R$ 99,99 (visita + até 20 min de mão de obra). Troca de torneira ou sifão a partir de R$ 99,99 por peça; materiais à parte. Outros reparos dependem do escopo. Desentupimento simples de pia/ralo entre R$ 180 e R$ 350; com máquina elétrica ou esgoto, R$ 350 a R$ 690. Instalação de aquecedor a gás varia de R$ 480 a R$ 1.200 conforme o modelo (Bosch, Rinnai, Komeco). Orçamento por escrito antes da execução, conforme o CDC.`,
     },
     {
       q: `Atendem emergência de vazamento ou entupimento em ${where}?`,

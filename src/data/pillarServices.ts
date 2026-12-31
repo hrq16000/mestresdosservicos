@@ -1,3 +1,6 @@
+import { KITCHEN_PRICE_COPY } from "@/lib/kitchenQuote";
+import { INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
+import { BENCH_DIAGNOSIS_NOTE } from "@/config/serviceMinimums";
 import { INSTALLATION_PRICE_COPY, INSTALLATION_PRICING, formatInstallationCents } from "@/lib/installationQuote";
 // Rich SEO content for pillar service pages.
 // Each entry feeds ServicePageTemplate's longIntro / howToSteps / included /
@@ -224,12 +227,12 @@ export const pillarContent: Record<string, PillarContent> = {
       ...COMMON_NOT_INCLUDED.slice(1),
     ],
     priceTable: [
-      { item: "Visita técnica + 30 min", price: "R$ 99,99" },
+      { item: "Visita técnica + 20 min", price: "R$ 99,99" },
       { item: "Desentupimento de pia / lavatório", price: "R$ 130", note: "Sem máquina, com cabo flexível" },
       { item: "Desentupimento de vaso sanitário", price: "R$ 220", note: "Com bomba ou cabo" },
       { item: "Desentupimento de coluna com máquina rotativa", price: "R$ 480", note: "Por ponto" },
       { item: "Localização de vazamento com geofone", price: "R$ 380" },
-      { item: "Troca de torneira / sifão", price: "R$ 90", note: "Por peça" },
+      { item: "Troca de torneira / sifão", price: "R$ 99,99", note: "Por peça" },
       { item: "Troca de válvula de descarga", price: "R$ 180" },
       { item: "Troca de caixa acoplada", price: "R$ 220" },
       { item: "Instalação de máquina de lavar", price: "R$ 140", note: "Mão de obra" },
@@ -366,7 +369,7 @@ export const pillarContent: Record<string, PillarContent> = {
       ...COMMON_NOT_INCLUDED.slice(1),
     ],
     priceTable: [
-      { item: "Visita + 30 min montagem", price: "R$ 99,99" },
+      { item: "Visita + 20 min montagem", price: "R$ 99,99" },
       { item: "Cama box solteiro / casal", price: "R$ 90 / R$ 120" },
       { item: "Cama queen / king", price: "R$ 140 / R$ 160" },
       { item: "Guarda-roupa 4 portas", price: "R$ 280" },
@@ -375,7 +378,8 @@ export const pillarContent: Record<string, PillarContent> = {
       { item: "Cômoda / criado-mudo", price: "R$ 110 / R$ 60" },
       { item: "Mesa de jantar 6 lugares", price: "R$ 140" },
       { item: "Estante / rack para TV", price: "R$ 160" },
-      { item: "Cozinha planejada (módulo)", price: "R$ 120/módulo" },
+      { item: "Cozinha planejada", price: "Sob orçamento por projeto" },
+      { item: "Cozinha modulada", price: "A partir de R$ 250 por módulo térreo", note: KITCHEN_PRICE_COPY },
       { item: "Hora avulsa", price: "R$ 95/h", note: "Mínimo 2 horas" },
       { item: "Pacote diária (8h)", price: "R$ 680", note: "Para mudanças completas" },
     ],
@@ -393,7 +397,7 @@ export const pillarContent: Record<string, PillarContent> = {
       {
         question: "Montam cozinha planejada (Todeschini, Dell Anno, etc.)?",
         answer:
-          "Sim. Trabalhamos com qualquer planejada. O ideal é a marca enviar o projeto e a lista de módulos; cobramos R$ 120 por módulo ou pacote fechado. Para Dell Anno, Todeschini e Florense temos equipe específica com ferramenta calibrada.",
+          "Sim. Trabalhamos com qualquer planejada. O ideal é a marca enviar o projeto e a lista de módulos; o orçamento é por projeto, não pela tabela da cozinha modulada. Para Dell Anno, Todeschini e Florense temos equipe específica com ferramenta calibrada.",
       },
       {
         question: "Fazem desmontagem para mudança?",
@@ -873,7 +877,7 @@ export const pillarContent: Record<string, PillarContent> = {
     longIntro: [
       "Atendimento de TI presencial e remoto em Curitiba e RM com técnicos próprios: formatação, otimização, upgrade de SSD/RAM, recuperação de dados, configuração de Wi-Fi mesh, suporte para Windows, macOS e Linux, instalação de impressoras em rede, backup automatizado e atendimento corporativo recorrente.",
       "Trabalhamos com componentes de marcas referência (SSD Kingston/Crucial/Samsung, memória Corsair/Kingston Fury, roteadores TP-Link/Asus/Intelbras) e suporte para notebooks Dell, Lenovo, HP, Acer, Asus, Samsung e Apple. Para empresas em Batel, Centro, Ecoville e Cabral atendemos contratos de manutenção mensal com SLA definido.",
-      "Para atendimento avulso o preço começa em R$ 99,99 por até 30 minutos no local. Para serviços mais longos oferecemos o pacote fechado de 2 horas por R$ 299,00 (cobre formatação, upgrade simples ou configuração de rede) e o diagnóstico com coleta a partir de R$ 360,00 para casos que exigem bancada.",
+      INFORMATICA_LOOSE_COPY + " " + INFORMATICA_PACKAGE_COPY,
     ],
     howToSteps: STANDARD_HOWTO,
     included: [
@@ -889,9 +893,9 @@ export const pillarContent: Record<string, PillarContent> = {
       ...COMMON_NOT_INCLUDED.slice(1),
     ],
     priceTable: [
-      { item: "Avulso — até 30 min no local", price: "R$ 99,99", note: "Visita técnica + serviço rápido" },
-      { item: "Pacote fechado — até 2 horas", price: "R$ 299", note: "Formatação completa, upgrade simples ou rede" },
-      { item: "Diagnóstico com coleta em bancada", price: "A partir de R$ 360", note: "Equipamento recolhido e devolvido" },
+      { item: "Avulso — por fração de 20 min", price: "R$ 99,99", note: INFORMATICA_LOOSE_COPY },
+      { item: "Pacote previamente combinado — até 2 horas", price: "R$ 299,99", note: INFORMATICA_PACKAGE_COPY },
+      { item: "Diagnóstico com coleta em bancada", price: "R$ 99,99 / R$ 299,99", note: BENCH_DIAGNOSIS_NOTE },
       { item: "Formatação com backup e instalação de programas", price: "R$ 280" },
       { item: "Upgrade de SSD ou memória RAM", price: "R$ 180", note: "Mão de obra; peça à parte" },
       { item: "Configuração de Wi-Fi mesh (até 3 pontos)", price: "R$ 320" },
@@ -907,7 +911,7 @@ export const pillarContent: Record<string, PillarContent> = {
       {
         question: "Vocês fazem suporte remoto?",
         answer:
-          "Sim, via AnyDesk ou TeamViewer. Para tarefas rápidas (instalar programa, configurar e-mail, resolver erro de Office) o suporte remoto custa R$ 99,99 por até 30 minutos e dispensa deslocamento.",
+          "Sim, via AnyDesk ou TeamViewer. Para tarefas rápidas (instalar programa, configurar e-mail, resolver erro de Office) o suporte remoto segue a sessão avulsa de R$ 99,99 por fração de 20 min, até 2h e teto R$ 599,99; dispensa deslocamento.",
       },
       {
         question: "Recuperam dados de HD que parou de funcionar?",

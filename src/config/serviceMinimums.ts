@@ -102,13 +102,13 @@ export type BenchDiagnosisInput = {
   alwaysFull?: boolean;
   opened?: boolean;
   repairAttempted?: boolean;
-  /** Passou de 24 h. */
+  /** Passou de 24h após a coleta. */
   over24h?: boolean;
 };
 
 /**
  * R$ 99,99: item de até R$ 300 (novo), não aberto, sem tentativa de reparo,
- * em até 24 h. Qualquer outra situação: R$ 299,99.
+ * em até 24h após a coleta. Qualquer outra situação: R$ 299,99.
  */
 export function benchDiagnosisCents(input: BenchDiagnosisInput): number {
   const simple =
@@ -122,4 +122,4 @@ export function benchDiagnosisCents(input: BenchDiagnosisInput): number {
 }
 
 export const BENCH_DIAGNOSIS_NOTE =
-  "Diagnóstico de bancada: R$ 99,99 para item de até R$ 300 (valor de novo), sem abrir e sem tentativa de reparo, em até 24 h. R$ 299,99 quando o equipamento é aberto, há tentativa de reparo, vale mais de R$ 300 novo ou passa de 24 h — TV de qualquer tamanho, monitor, PC e notebook entram nesta faixa. Aprovando o orçamento, você paga somente o reparo. Entregar em mãos não isenta o diagnóstico.";
+  "Diagnóstico de bancada: R$ 99,99 para item de até R$ 300 (valor de novo), sem abrir e sem tentativa de reparo, em até 24h após a coleta. R$ 299,99 quando o equipamento é aberto, há tentativa de reparo, vale mais de R$ 300 novo ou passa de 24h após a coleta — TV de qualquer tamanho, monitor, PC e notebook entram nesta faixa. Aprovando o orçamento, você paga somente o reparo. Entregar em mãos não isenta o diagnóstico.";

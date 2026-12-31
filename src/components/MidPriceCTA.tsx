@@ -15,7 +15,7 @@ interface MidPriceCTAProps {
 
 /**
  * Reusable mid-page CTA card that standardizes the
- * "R$ 99,99 + 30 minutos + WhatsApp" pattern across every template.
+ * "R$ 99,99 + 20 minutos + WhatsApp" pattern across every template.
  * Visually mirrors PriceSection (the home anchor block) so users see the
  * exact same offer on every page.
  *
@@ -62,10 +62,10 @@ const MidPriceCTA = ({
 
           {installationActive ? <div className="mb-6 text-2xl md:text-4xl font-semibold text-primary-foreground">{INSTALLATION_PRICE_COPY}</div> : <div className="mb-6">
             <span className="font-display text-6xl md:text-8xl font-bold text-secondary">
-              R$ 99,99
+              R$ 99<span className="text-3xl md:text-4xl">,99</span>
             </span>
             <p className="text-primary-foreground/80 text-lg mt-2">
-              até 30 minutos de serviço
+              até 20 minutos de serviço
             </p>
           </div>}
 

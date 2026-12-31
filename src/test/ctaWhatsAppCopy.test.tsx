@@ -39,7 +39,7 @@ describe("CTA de WhatsApp — valor inicial e janela por serviço", () => {
     const line = whatsappPriceLine("Hidráulica", "Batel");
     expect(line).toContain("R$ 99,99");
     expect(line).toContain("bairro Batel");
-    expect(line).toContain("30 min");
+    expect(line).toContain("20 min");
     expect(line).toContain("valor final varia");
   });
 

@@ -3,14 +3,16 @@
 ## Briefing comercial completo (31/12/2026) — retomado em 31/12/2026
 - [x] Frações: meia fração de 1 a 10 min, fração inteira de 11 a 19 min (30 min = R$ 149,99).
 - [x] Arredondamento das frações: totais com final ,99 (confirmado pelo proprietário em 31/12/2026).
-- [x] Cozinha: exatamente 2 módulos de chão = R$ 250 cada (confirmado de novo em 31/12/2026); 3 ou mais = R$ 200 cada.
+- [x] Cozinha: exatamente 2 módulos de chão = R$ 250 cada (confirmado de novo em 31/12/2026); a partir do terceiro = R$ 200 cada (regra final da Rodada 2).
 - [x] TV no suporte: piso R$ 100, até 43" = 10%, acima de 43" = 30%; funil pergunta polegadas e valor.
 - [x] Elétrica: chuveiro/tomada/interruptor/lâmpada R$ 149,99 por ponto; demais mínimo R$ 300; emergência R$ 500.
 - [x] Diagnóstico de bancada em 2 faixas (R$ 99,99 / R$ 299,99) e correção dos "R$ 90".
 - [x] Aviso de fora do horário comercial visível no funil e nos termos.
 - [x] Registrar em docs/STATUS_EXECUCAO.md, doc de operação e AGENTS.md.
-- [ ] Levar as perguntas de TV (polegadas/valor) e de equipamento também para o modal de WhatsApp — hoje só no /orcamento-quiz.
-- [ ] Aguardam o proprietário: tabelas de hidráulica e TI (sem valores novos ditados) e marco das 24 h do diagnóstico (solicitação × coleta).
+- [x] Levar as perguntas de TV (polegadas/valor) e de equipamento também para o modal de WhatsApp — agora no modal e no /orcamento-quiz.
+- [x] Rodada 2: corrigir catálogo, TI e diagnóstico após coleta; calculadora de cozinha; perguntas progressivas no modal; testar e registrar.
+- [x] Confirmado: tetos R$ 299,99 / R$ 599,99; planejadas por projeto; calculadora no modal e quiz.
+- [ ] Follow-up separado: revisão da OS (não executar nesta rodada).
 
 - [x] Trocar o acesso administrativo para Google e direcionar corretamente após o login.
 - [x] Criar login separado para atendentes, restrito ao painel de ordens.

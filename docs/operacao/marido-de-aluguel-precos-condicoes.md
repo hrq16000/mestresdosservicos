@@ -78,7 +78,7 @@ final depende do item concreto e é fechado por escrito antes da execução.
 | --- | --- |
 | Guarda-roupa | **R$ 200 a cada 2 portas** |
 | Gaveta | **R$ 50** |
-| Módulo de kit de cozinha básico | **R$ 200** (ex.: 2 balcões + 1 armário = 3 módulos; não é linha luxo) |
+| Kit de cozinha básico | **1º/2º módulos R$ 250 cada; 3º+ R$ 200 cada** (3 módulos = R$ 700; não é linha luxo) |
 
 - **Cadeira e mesa variam muito** conforme tipo, material, tempo e adaptação:
   - Cadeira comum: ~20 minutos. Cadeira de luxo / madeira fina: **1h+ cada**.
@@ -316,14 +316,13 @@ automático; rota mantida por SEO, sem renomear):
 
 ### 9.3 Módulos de cozinha
 
-- **Módulo individual: mínimo R$ 250** por módulo, térreo ou aéreo.
-- **Mais de 2 módulos de chão (3 ou mais): R$ 200 cada.**
-- **Suspenso/aéreo: mínimo R$ 250 a cada 2 portas.**
-- **Gaveta ou nicho: R$ 100 por espaço/vão.**
-- **Exatamente 2 módulos: R$ 250 por módulo, total R$ 500 pelos dois.**
-  Confirmado pelo proprietário em 30/12/2026 e reconfirmado em 31/12/2026
-  (prevalece sobre o "2 ou mais = R$ 200" do briefing completo).
-- Exemplo: suspenso com vão = 250 + 100 = **R$ 350**; suspenso só 2 portas = **R$ 250**.
+- **Térreo (até 2 portas por módulo): 1º e 2º R$ 250 cada; do 3º em diante R$ 200 cada.**
+- Totais: 1 = 250; 2 = 500; 3 = 700; 4 = 900; 5 = 1.100. Substitui a regra antiga de aplicar R$ 200 a todos em conjuntos de 3+.
+- **Suspenso/aéreo: R$ 250 por par de portas**, inclusive par incompleto.
+- **Vão (gaveta/nicho): +R$ 100.** Gavetas por corrediça, adicionais separados: telescópica R$ 100; trilho ou sem telescópica R$ 50.
+- Exemplo: aéreo com 2 portas e vão = R$ 350; só 2 portas = R$ 250.
+- **Cozinha planejada de marca/projeto: orçamento por projeto**, confirmado pelo proprietário em 31/12/2026; a tabela modular não se aplica.
+- Fonte única: `src/lib/kitchenQuote.ts`; calculadora opcional no modal e `/orcamento-quiz`, ambos confirmados pelo proprietário. Escopo fora de até 2 portas térreas segue sob avaliação.
 
 ### 9.0 Briefing completo (Parte 2) — o que prevalece sobre os itens abaixo
 
@@ -335,7 +334,7 @@ automático; rota mantida por SEO, sem renomear):
 - **Piso efetivo:** o maior entre rápido 99,99, elétrica não-rápida 300, Colombo 500,
   Piraquara 300, fora do horário 500 e emergência 500. Fonte: `src/config/serviceMinimums.ts`.
 - **Diagnóstico de bancada:** R$ 99,99 (item até R$ 300 novo, fechado, sem tentativa,
-  até 24 h) ou R$ 299,99 (aberto, tentativa, acima de R$ 300, após 24 h; TV de qualquer
+  até 24h após a coleta) ou R$ 299,99 (aberto, tentativa, acima de R$ 300, após 24h da coleta; TV de qualquer
   tamanho). Entrega em mãos não isenta; aprovado, paga-se só o reparo.
 - **Nicho fixado na parede:** R$ 20 por furo.
 
@@ -409,3 +408,14 @@ automático; rota mantida por SEO, sem renomear):
   como regra; exceção CNPJ: metade antecipado.
 - Garantia: **fiação de cobre com terminais de qualidade > 20 anos**; demais
   serviços **90 dias**. "5 anos" é referência de informática, não geral.
+
+## 10. Correção Rodada 2 — 31/12/2026
+
+- Informática somente: avulso R$ 99,99 por fração de 20 min, inteira iniciada, até 120 min. Totais ,99: 60 min R$ 299,99; 120 min R$ 599,99. Não usa meia fração das fixações.
+- Pacote por objetivo **previamente combinado e aceito**: R$ 299,99 fixos por até 2h, inclusive se levar 20 min ou 1h45. Teto/display R$ 299,99 (pacote) e R$ 599,99 (avulso), confirmados pelo proprietário; peças à parte. Fonte `src/config/informaticaPricing.ts`.
+- Visita/inspeção distinta: R$ 99,99 até 20 min. Condições adicionais são combinadas por escrito, não somadas automaticamente pela sessão.
+- Diagnóstico simples: **até 24h após a coleta**, não após a solicitação. Faixas canônicas R$ 99,99 / R$ 299,99 em `serviceMinimums.ts`.
+- Modal pergunta tipo/tamanho, peso/idade, seguro/valor de novo e histórico/revisão em microetapas de até duas perguntas. Valor de seguro é neutro e separado do valor de novo; idade é contexto da avaliação/1⁄3, não fórmula de depreciação inventada.
+- Mensagem e descrição já existentes citam a URL de origem (sem query ou dados privados). Nada é enviado automaticamente.
+- Troca de torneira/sifão: a partir de R$ 99,99 por peça, material à parte. Elétrica emergencial permanece mínimo R$ 500 com restrições locais.
+- Sem backend/banco/migrations/segredos/infra/dependências novas; sem publicação. Revisão da OS é follow-up separado, não executado nesta rodada.

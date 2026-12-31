@@ -1,3 +1,4 @@
+import { KITCHEN_PRICE_COPY } from "@/lib/kitchenQuote";
 import { Helmet } from "@/lib/helmet-compat";
 import { Armchair, MessageCircle, Check, Phone, Clock, Shield, Award, Truck, Wrench, Package, Home, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -173,6 +174,7 @@ const MontagemMoveis = () => {
             </div>
           </section>
 
+          <section className="border-b border-border bg-card py-8"><div className="container max-w-3xl"><h2 className="font-display text-2xl font-bold">Cozinha: módulos ou projeto?</h2><p className="mt-3 text-base leading-relaxed">{KITCHEN_PRICE_COPY}</p><p className="mt-3 text-sm text-muted-foreground">Valor inicial de mão de obra. Envie fotos e o projeto no atendimento para confirmar materiais, acesso, deslocamento e valor por escrito.</p></div></section>
           {/* Main Services */}
           <section className="py-20 bg-background">
             <div className="container">

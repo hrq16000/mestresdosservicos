@@ -160,7 +160,7 @@ const BrandCityPageTemplate = ({
               Precisa de atendimento {brand} em {city}?
             </h2>
             <p className="text-secondary-foreground/80 mb-5">
-              A partir de <strong>R$ 99,99</strong> · até 30 minutos · orçamento sem compromisso.
+              A partir de <strong>R$ 99,99</strong> · até 20 minutos · orçamento sem compromisso.
             </p>
             <div className="flex justify-center">
               <WhatsAppCTAButton

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Zap, Wrench, Shield, BadgeDollarSign, Clock, Star } from "lucide-react";
+import { Zap, Wrench, Shield, BadgeDollarSign, Clock } from "lucide-react";
 import WhatsAppCTAButton from "./WhatsAppCTAButton";
 import HeroLocationConfirm from "./HeroLocationConfirm";
 import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
@@ -112,25 +112,6 @@ const Hero = () => {
             <HeroLocationConfirm />
           </div>
 
-          {/* Prova social — micro-linha logo abaixo do botão */}
-          <div
-            className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs md:text-sm text-primary-foreground/80 animate-fade-in"
-            style={{ animationDelay: "0.42s" }}
-            aria-label="Prova social"
-          >
-            <span className="inline-flex items-center gap-1 font-semibold">
-              <span className="text-secondary">+500</span> atendimentos
-            </span>
-            <span className="opacity-50">•</span>
-            <span className="inline-flex items-center gap-1 font-semibold">
-              <Star className="h-3.5 w-3.5 fill-secondary text-secondary" />
-              <span className="text-secondary">4.9</span>
-              <span className="text-primary-foreground/70">/5 avaliações</span>
-            </span>
-            <span className="opacity-50 hidden sm:inline">•</span>
-            <span className="hidden sm:inline">Profissionais verificados</span>
-          </div>
-
           {/* Destaque de preço — substitui o segundo botão */}
           <div
             className="mt-4 md:mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 animate-fade-in"
@@ -142,7 +123,7 @@ const Hero = () => {
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs md:text-sm text-primary-foreground/70">
               <Clock className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              até 30 minutos de serviço
+              até 20 minutos de serviço
             </span>
           </div>
 

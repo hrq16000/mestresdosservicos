@@ -68,7 +68,7 @@ const SobreMaridoAluguel = () => {
       title="Marido de Aluguel"
       subtitle="Pequenos Reparos e Serviços Domésticos"
       description="Serviço de marido de aluguel em Curitiba e região. Montagem de móveis, instalações, pequenos reparos e serviços gerais."
-      longDescription="A Mestre dos Serviços oferece o serviço de marido de aluguel em Curitiba e região metropolitana. Nosso profissional resolve aqueles problemas do dia a dia que você não tem tempo ou ferramentas para fazer. Montamos móveis de qualquer loja, instalamos TV na parede, penduramos quadros e prateleiras, trocamos fechaduras, ajustamos portas que raspam e muito mais. O serviço é cobrado por tempo (a partir de R$ 99,99 por até 30 minutos), então você pode aproveitar para resolver várias pendências em uma única visita. Atendemos apartamentos, casas e escritórios. Entre em contato para agendar!"
+      longDescription="A Mestre dos Serviços oferece o serviço de marido de aluguel em Curitiba e região metropolitana. Nosso profissional resolve aqueles problemas do dia a dia que você não tem tempo ou ferramentas para fazer. Montamos móveis de qualquer loja, instalamos TV na parede, penduramos quadros e prateleiras, trocamos fechaduras, ajustamos portas que raspam e muito mais. O serviço é cobrado por tempo (a partir de R$ 99,99 por até 20 minutos), então você pode aproveitar para resolver várias pendências em uma única visita. Atendemos apartamentos, casas e escritórios. Entre em contato para agendar!"
       icon={Wrench}
       features={features}
       benefits={benefits}

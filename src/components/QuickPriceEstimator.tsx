@@ -30,7 +30,7 @@ const STEPS: Step[] = [
     question: "2. Qual o tamanho do serviço?",
     hint: "Estimativa inicial — o valor final só é fechado após a triagem com fotos ou vídeos.",
     options: [
-      { id: "rapido", label: "Ajuste rápido (até 30 min)" },
+      { id: "rapido", label: "Ajuste rápido (até 20 min)" },
       { id: "medio", label: "Serviço de algumas horas" },
       { id: "complexo", label: "Projeto ou reparo técnico avançado" },
     ],
@@ -71,7 +71,7 @@ const buildResult = (servico: string, escopo: string, urgencia: string): Result 
     return {
       title: "Serviço Rápido",
       price: "a partir de R$ 99,99",
-      window: "até 30 minutos",
+      window: "até 20 minutos",
       detail: `Melhor opção para ajustes pontuais. ${urgencyNote}`,
       link: "/precos#modalidades",
     };
@@ -80,7 +80,7 @@ const buildResult = (servico: string, escopo: string, urgencia: string): Result 
     return {
       title: "Serviço Estendido",
       price: "sob orçamento aprovado antes de iniciar",
-      window: "acima de 30 minutos",
+      window: "acima de 20 minutos",
       detail: `Escopo, prazo e valor enviados por escrito antes do deslocamento. ${urgencyNote}`,
       link: "/tabela-de-precos",
     };

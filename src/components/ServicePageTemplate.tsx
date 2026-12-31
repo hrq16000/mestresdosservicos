@@ -127,7 +127,7 @@ const ServicePageTemplate = ({
   /**
    * Preço do Offer alinhado aos cards visíveis: usa `offerMinPrice` quando
    * informado, senão o menor valor da tabela de preços exibida na página.
-   * Fallback: R$ 99,99 (mínimo de acionamento por até 30 minutos).
+   * Fallback: R$ 99,99 (mínimo de acionamento por até 20 minutos).
    */
   const parsedTablePrices = (priceTable ?? [])
     .map((r) => {
@@ -142,7 +142,7 @@ const ServicePageTemplate = ({
   const schemaMinPriceLabel = isInstallationService ? `${INSTALLATION_PRICE_COPY}. Valor final sob orçamento; visita de diagnóstico quando aplicável.` : `Valor inicial a partir de R$ ${schemaMinPrice
     .toFixed(2)
     .replace(".", ",")}${
-    schemaMinPrice === 99.99 ? " por até 30 minutos" : ""
+    schemaMinPrice === 99.99 ? " por até 20 minutos" : ""
   }. O valor final varia conforme complexidade, deslocamento e materiais.`;
 
   const serviceSchema = schemaData ? {
@@ -440,7 +440,7 @@ const ServicePageTemplate = ({
                     Valores iniciais de referência
                   </h2>
                   <p className="text-center text-foreground/60 mb-8 text-sm">
-                    {isInstallationService ? `${INSTALLATION_PRICE_COPY}.` : "Valor inicial a partir de R$ 99,99 (até 30 min)."} O valor final varia conforme complexidade, deslocamento e materiais — confirmado por escrito antes de iniciar.
+                    {isInstallationService ? `${INSTALLATION_PRICE_COPY}.` : "Valor inicial a partir de R$ 99,99 (até 20 min)."} O valor final varia conforme complexidade, deslocamento e materiais — confirmado por escrito antes de iniciar.
                   </p>
                   <div className="overflow-hidden rounded-xl border border-border/50 bg-card">
                     <table className="w-full text-left">

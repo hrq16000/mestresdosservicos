@@ -9,8 +9,8 @@ interface QuickService {
 }
 
 const SERVICES: QuickService[] = [
-  { label: "Eletricista", icon: Zap, page: "/eletrica", message: "Olá! Preciso de um eletricista. Atende a partir de R$ 99,99 (até 30 min)?" },
-  { label: "Encanador", icon: Droplets, page: "/hidraulica", message: "Olá! Preciso de um encanador. Atende a partir de R$ 99,99 (até 30 min)?" },
+  { label: "Eletricista", icon: Zap, page: "/eletrica", message: "Olá! Preciso de um eletricista. Chuveiro, tomada, interruptor ou lâmpada: a partir de R$ 149,99 por ponto; demais mínimo R$ 300?" },
+  { label: "Encanador", icon: Droplets, page: "/hidraulica", message: "Olá! Preciso de um encanador. Atende a partir de R$ 99,99 (até 20 min)?" },
   { label: "Pintor", icon: PaintBucket, page: "/pintura", message: "Olá! Preciso de pintura. Quanto fica a partir de R$ 99,99?" },
   { label: "Marido de Aluguel", icon: Wrench, page: "/marido-de-aluguel", message: "Olá! Preciso de marido de aluguel a partir de R$ 99,99 (até 20 min)." },
   { label: "Informática / TI", icon: Monitor, page: "/informatica", message: "Olá! Preciso de suporte de informática. Atende a partir de R$ 99,99?" },
@@ -32,7 +32,7 @@ const HomeServicesQuickCTA = () => {
             Qual serviço você precisa <span className="text-primary">agora</span>?
           </h2>
           <p className="text-muted-foreground text-xs md:text-base">
-            Toque e fale direto no WhatsApp — atendimento em até 30 min
+            Toque e fale direto no WhatsApp — atendimento em até 20 min
           </p>
         </div>
 

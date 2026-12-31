@@ -1,3 +1,5 @@
+import { estimateInstallation } from "@/lib/installationQuote";
+import { estimateInformatica, INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
 import WhatsAppCTAButton from "@/components/WhatsAppCTAButton";
 import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
 import { useMemo, useState } from "react";
@@ -10,36 +12,36 @@ import { trackEstimator, trackWhatsApp } from "@/lib/track";
 
 /**
  * Estimador genérico de preço por categoria + tempo.
- * Política base: visita técnica/serviço inicial a partir de R$ 99,99 (até 30 min).
+ * Política base: visita técnica/serviço inicial a partir de R$ 99,99 (até 20 min).
  * Diagnóstico de R$ 99,99 abatido se o serviço for aprovado.
  */
 
 type Category = {
   slug: string;
   label: string;
-  /** Faixa em R$ por 30 min (mínimo a média) — para dar transparência. */
-  per30min: [number, number];
+  /** Faixa em R$ por 20 min (mínimo a média) — para dar transparência. */
+  per20min: [number, number];
   /** Custo deslocamento padrão em Curitiba/SJP. */
   baseTrip: number;
 };
 
 const CATEGORIES: Category[] = [
-  { slug: "eletrica", label: "Elétrica", per30min: [99.9, 160], baseTrip: 0 },
-  { slug: "hidraulica", label: "Hidráulica", per30min: [99.9, 180], baseTrip: 0 },
-  { slug: "marido", label: "Marido de Aluguel", per30min: [99.9, 140], baseTrip: 0 },
-  { slug: "montagem", label: "Montagem de Móveis", per30min: [99.9, 150], baseTrip: 0 },
-  { slug: "informatica", label: "Informática / Redes", per30min: [99.9, 170], baseTrip: 0 },
-  { slug: "eletronicos", label: "Conserto de Eletrônicos", per30min: [120, 220], baseTrip: 0 },
-  { slug: "cftv", label: "CFTV (Câmeras)", per30min: [120, 200], baseTrip: 0 },
-  { slug: "pintura", label: "Pintura (pequenos reparos)", per30min: [99.9, 140], baseTrip: 0 },
-  { slug: "ar", label: "Ar-condicionado (manutenção)", per30min: [180, 260], baseTrip: 0 },
+  { slug: "eletrica", label: "Elétrica", per20min: [99.9, 160], baseTrip: 0 },
+  { slug: "hidraulica", label: "Hidráulica", per20min: [99.9, 180], baseTrip: 0 },
+  { slug: "marido", label: "Marido de Aluguel", per20min: [99.9, 140], baseTrip: 0 },
+  { slug: "montagem", label: "Montagem de Móveis", per20min: [99.9, 150], baseTrip: 0 },
+  { slug: "informatica", label: "Informática / Redes", per20min: [99.9, 170], baseTrip: 0 },
+  { slug: "eletronicos", label: "Conserto de Eletrônicos", per20min: [120, 220], baseTrip: 0 },
+  { slug: "cftv", label: "CFTV (Câmeras)", per20min: [120, 200], baseTrip: 0 },
+  { slug: "pintura", label: "Pintura (pequenos reparos)", per20min: [99.9, 140], baseTrip: 0 },
+  { slug: "ar", label: "Ar-condicionado (manutenção)", per20min: [180, 260], baseTrip: 0 },
 ];
 
 const DURATIONS = [
-  { value: "30", label: "Até 30 min", units: 1 },
-  { value: "60", label: "Até 1 hora", units: 2 },
-  { value: "120", label: "Até 2 horas", units: 4 },
-  { value: "240", label: "Meio período (4 h)", units: 8 },
+  { value: "20", label: "Até 20 min", units: 1 },
+  { value: "60", label: "Até 1 hora", units: 3 },
+  { value: "120", label: "Até 2 horas", units: 6 },
+  { value: "240", label: "Meio período (4 h)", units: 12 },
 ];
 
 const fmt = (n: number) =>
@@ -57,15 +59,17 @@ const ServicePriceEstimator = ({
   className?: string;
 }) => {
   const [cat, setCat] = useState(defaultCategory === "marido-de-aluguel" ? "marido" : defaultCategory || CATEGORIES[0].slug);
-  const [dur, setDur] = useState("30");
+  const [dur, setDur] = useState("20");
   const [city, setCity] = useState(defaultCity);
   const installationActive = cat === "marido" || defaultCategory === "marido-de-aluguel" && cat === defaultCategory;
 
   const result = useMemo(() => {
     const c = CATEGORIES.find((x) => x.slug === cat) ?? CATEGORIES[0];
     const d = DURATIONS.find((x) => x.value === dur) ?? DURATIONS[0];
-    const min = c.per30min[0] * d.units + c.baseTrip;
-    const max = c.per30min[1] * d.units + c.baseTrip;
+    let min = c.per20min[0] * d.units + c.baseTrip;
+    let max = c.per20min[1] * d.units + c.baseTrip;
+    if (cat === "informatica") min = max = (estimateInformatica(Number(dur), "avulso") ?? 0) / 100;
+    if (cat === "montagem") { const est = estimateInstallation({ mode: "time", minutes: Number(dur) }); min = max = est.status === "estimate" ? est.cents / 100 : 0; }
     return { c, d, min, max };
   }, [cat, dur]);
 
@@ -80,14 +84,15 @@ const ServicePriceEstimator = ({
         </span>
         <div>
           <h2 className="font-display text-lg md:text-xl font-bold text-primary">Estimador de preço</h2>
-          <p className="text-xs text-muted-foreground">{installationActive ? INSTALLATION_PRICE_COPY : "A partir de R$ 99,99 (até 30 min) — orçamento final só após diagnóstico."}</p>
+          <p className="text-xs text-muted-foreground">{installationActive ? INSTALLATION_PRICE_COPY : "A partir de R$ 99,99 (até 20 min) — orçamento final só após diagnóstico."}</p>
         </div>
       </header>
 
+      {cat === "informatica" && <p className="mb-3 text-sm">{INFORMATICA_LOOSE_COPY} {INFORMATICA_PACKAGE_COPY}</p>}
       <div className="grid sm:grid-cols-3 gap-3 mb-4">
         <div className="space-y-1">
           <Label className="text-xs">Serviço</Label>
-          <Select value={cat} onValueChange={setCat}>
+          <Select value={cat} onValueChange={next => { setCat(next); if (next === "informatica" && Number(dur) > 120) setDur("20"); }}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent className="bg-background z-50">
               {CATEGORIES.map((c) => (
@@ -101,7 +106,7 @@ const ServicePriceEstimator = ({
           <Select value={dur} onValueChange={setDur}>
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent className="bg-background z-50">
-              {DURATIONS.map((d) => (
+              {DURATIONS.filter(d => cat !== "informatica" || Number(d.value) <= 120).map((d) => (
                 <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>
               ))}
             </SelectContent>

@@ -1,3 +1,5 @@
+import { KITCHEN_PRICE_COPY } from "@/lib/kitchenQuote";
+import { INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link } from "@/lib/router-compat";
 import { FileText, Truck, Clock, Wrench, XCircle, CheckCircle, AlertTriangle, Shield, MessageCircle, Car, FlaskConical, Search, Globe2, FileSignature } from "lucide-react";
@@ -101,8 +103,8 @@ const TermosOrcamento = () => {
                       </tr>
                       <tr className="border-t border-border/50">
                         <td className="p-3 text-foreground font-medium">Atendimento avulso de informática</td>
-                        <td className="p-3">R$ 100,00 / 30 min</td>
-                        <td className="p-3">Até 2 horas: R$ 299,00 (peças não inclusas)</td>
+                        <td className="p-3">R$ 99,99 / fração de 20 min (até 2h; teto R$ 599,99)</td>
+                        <td className="p-3">Pacote previamente combinado: R$ 299,99 fixos por até 2 horas (peças não inclusas)</td>
                       </tr>
                       <tr className="border-t border-border/50 bg-muted/30">
                         <td className="p-3 text-foreground font-medium">Logística + reparo em laboratório</td>
@@ -178,8 +180,8 @@ const TermosOrcamento = () => {
 
                 <h3 className="font-semibold text-foreground mt-4">Atendimento avulso (em domicílio)</h3>
                 <ul className="list-disc list-inside space-y-1 ml-2">
-                  <li><strong className="text-foreground">R$ 100,00</strong> a cada <strong className="text-foreground">30 minutos</strong> (ou fração).</li>
-                  <li>Até <strong className="text-foreground">2 horas</strong>: pacote fechado de <strong className="text-foreground">R$ 299,00</strong>.</li>
+                  <li>{INFORMATICA_LOOSE_COPY}</li>
+                  <li>{INFORMATICA_PACKAGE_COPY}</li>
                   <li><strong className="text-foreground">Peças não inclusas</strong> – orçadas separadamente, com aprovação prévia.</li>
                 </ul>
 
@@ -316,6 +318,7 @@ const TermosOrcamento = () => {
                 </p>
               </Section>
 
+              <Section icon={Wrench} number="9.0" title="Cozinha: cálculo simples"><p>{KITCHEN_PRICE_COPY}</p><p>Valor inicial de mão de obra; escopo, materiais e deslocamento confirmados por escrito antes de contratar.</p></Section>
               {/* Mínimos por modalidade, cidade e horário — fonte: src/config */}
               <Section icon={AlertTriangle} number="9.1" title="Mínimos por serviço, cidade e horário">
                 <p>O mínimo de um atendimento é sempre o <strong className="text-foreground">maior</strong> entre os mínimos aplicáveis abaixo. A visita é incluída no valor — nunca somada por cima.</p>

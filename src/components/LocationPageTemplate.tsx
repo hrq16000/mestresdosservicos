@@ -368,10 +368,6 @@ const LocationPageTemplate = ({
               <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
                 O que dizem nossos clientes em {city}
               </h2>
-              <div className="flex items-center justify-center gap-1 mb-8 text-secondary">
-                {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-current" />)}
-                <span className="text-xs text-muted-foreground ml-2">Avaliação média 4,9/5</span>
-              </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {profile.testimonials.map((t, i) => (
                   <figure key={i} className="rounded-xl border border-border bg-card p-5">

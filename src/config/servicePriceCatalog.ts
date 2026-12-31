@@ -1,3 +1,5 @@
+import { KITCHEN_PRICING } from "@/lib/kitchenQuote";
+import { INFORMATICA_PRICING, INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
 import { INSTALLATION_PRICING, formatInstallationCents } from "../lib/installationQuote.ts";
 // Catálogo canônico de preços e durações por serviço.
 // Fonte única de verdade — as enrichments (`servicoEnrichment.ts`) e o
@@ -71,20 +73,21 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("montagem-moveis", "guarda-roupa-2-portas"), category: "montagem-moveis", item: "Guarda-roupa / armário — a cada 2 portas por vão", price: "R$ 200,00", duration: "sob escopo", note: "Porta de correr: R$ 200,00 por porta. Portas de espelho não entram na conta — caso à parte." },
   { key: k("montagem-moveis", "porta-correr"), category: "montagem-moveis", item: "Armário — porta de correr (por porta)", price: "R$ 200,00", duration: "sob escopo", note: "Espelho não incluso — caso à parte." },
   { key: k("montagem-moveis", "gaveta-sem-corredica"), category: "montagem-moveis", item: "Gaveta de só colocar (sem corrediça)", price: "R$ 50,00/unidade", duration: "pontual", note: "Adicional por gaveta; não é serviço isolado." },
-  { key: k("montagem-moveis", "gaveta-com-corredica"), category: "montagem-moveis", item: "Gaveta com corrediça (por gaveta)", price: "R$ 100,00/unidade", duration: "pontual", note: "Adicional por gaveta." },
+  { key: k("montagem-moveis", "gaveta-com-corredica"), category: "montagem-moveis", item: "Gaveta com corrediça telescópica (por gaveta)", price: "R$ 100,00/unidade", duration: "pontual", note: "Adicional por gaveta." },
+  { key: k("montagem-moveis", "gaveta-trilho"), category: "montagem-moveis", item: "Gaveta com corrediça de trilho", price: `${formatInstallationCents(KITCHEN_PRICING.simpleDrawerCents).replace(/\u00a0/g, " ")}/unidade`, duration: "pontual", note: "Adicional por gaveta." },
   // Módulos de cozinha — regras do proprietário em 31/12/2026.
-  { key: k("montagem-moveis", "cozinha-modulo-individual"), category: "montagem-moveis", item: "Módulo de cozinha individual (térreo ou aéreo)", price: "R$ 250,00", duration: "sob escopo", note: "Mínimo por módulo. Para exatamente 2 módulos: R$ 250,00 por módulo (R$ 500,00 pelos dois)." },
-  { key: k("montagem-moveis", "cozinha-modulo-terreo"), category: "montagem-moveis", item: "Módulo de cozinha térreo (mais de 2 módulos)", price: "R$ 200,00", duration: "sob escopo", note: "Aplicável a conjuntos com mais de 2 módulos térreos. Para exatamente 2 módulos: R$ 250,00 por módulo." },
-  { key: k("montagem-moveis", "cozinha-aereo-2-portas"), category: "montagem-moveis", item: "Módulo suspenso / aéreo — a cada 2 portas", price: "R$ 250,00", duration: "sob escopo", note: "Mínimo por par de portas." },
-  { key: k("montagem-moveis", "cozinha-gaveta-nicho"), category: "montagem-moveis", item: "Gaveta ou nicho de cozinha (por espaço / vão)", price: "R$ 100,00/unidade", duration: "pontual", note: "Equivalente a gaveta." },
+  { key: k("montagem-moveis", "cozinha-modulo-individual"), category: "montagem-moveis", item: "Cozinha modulada — 1º e 2º módulos térreos", price: formatInstallationCents(KITCHEN_PRICING.firstGroundCents).replace(/\u00a0/g, " "), duration: "sob escopo", note: "Até 2 portas por módulo. 1 = 250; 2 = 500. Planejada: orçamento por projeto." },
+  { key: k("montagem-moveis", "cozinha-modulo-terreo"), category: "montagem-moveis", item: "Cozinha modulada — do 3º módulo térreo em diante", price: formatInstallationCents(KITCHEN_PRICING.laterGroundCents).replace(/\u00a0/g, " "), duration: "sob escopo", note: "Primeiro e segundo continuam R$ 250 cada; terceiro em diante R$ 200 cada. Até 2 portas por módulo. 3 = 700; 4 = 900; 5 = 1.100." },
+  { key: k("montagem-moveis", "cozinha-aereo-2-portas"), category: "montagem-moveis", item: "Módulo suspenso / aéreo — a cada 2 portas", price: formatInstallationCents(KITCHEN_PRICING.aerialPairCents).replace(/\u00a0/g, " "), duration: "sob escopo", note: "Mínimo por par de portas." },
+  { key: k("montagem-moveis", "cozinha-gaveta-nicho"), category: "montagem-moveis", item: "Espaço de gaveta ou nicho de cozinha (por vão)", price: `${formatInstallationCents(KITCHEN_PRICING.gapCents).replace(/\u00a0/g, " ")}/unidade`, duration: "pontual", note: "Adicional pelo vão; gavetas por tipo de corrediça são calculadas separadamente." },
   { key: k("montagem-moveis", "cama-box"), category: "montagem-moveis", item: "Cama box / cama de casal", price: "R$ 129,99", duration: "até 60 min", note: "Montagem no local" },
   { key: k("montagem-moveis", "beliche"), category: "montagem-moveis", item: "Beliche / cama infantil", price: "R$ 179,99", duration: "1h a 2h", note: "Com verificação de segurança" },
   { key: k("montagem-moveis", "rack"), category: "montagem-moveis", item: "Rack ou estante para sala", price: "R$ 149,99", duration: "1h a 1h30" },
   { key: k("montagem-moveis", "painel-tv"), category: "montagem-moveis", item: "Painel de TV com fixação", price: "R$ 199,99", duration: "até 60 min", note: "Inclui suporte e nivelamento" },
   { key: k("montagem-moveis", "escrivaninha"), category: "montagem-moveis", item: "Escrivaninha / mesa de escritório", price: "R$ 129,99", duration: "até 60 min" },
-  { key: k("montagem-moveis", "comoda"), category: "montagem-moveis", item: "Cômoda / criado-mudo", price: "R$ 99,99", duration: "até 30 min", note: "Montagem básica" },
+  { key: k("montagem-moveis", "comoda"), category: "montagem-moveis", item: "Cômoda / criado-mudo", price: "R$ 99,99", duration: "até 20 min", note: "Montagem básica" },
   { key: k("montagem-moveis", "berco"), category: "montagem-moveis", item: "Berço / trocador", price: "R$ 149,99", duration: "1h a 1h30", note: "Checagem de encaixes e travas" },
-  { key: k("montagem-moveis", "desmontagem"), category: "montagem-moveis", item: "Desmontagem para mudança (por peça)", price: "R$ 99,99", duration: "até 30 min", note: "Etiquetagem incluída" },
+  { key: k("montagem-moveis", "desmontagem"), category: "montagem-moveis", item: "Desmontagem para mudança (por peça)", price: "R$ 99,99", duration: "até 20 min", note: "Etiquetagem incluída" },
   { key: k("montagem-moveis", "planejados-m2"), category: "montagem-moveis", item: "Móveis planejados por m²", price: "R$ 89,99/m²", duration: "sob projeto", note: "Cozinha, dormitório, home office" },
 
   // ---------------- ELÉTRICA ----------------
@@ -101,7 +104,7 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("eletrica", "emergencia"), category: "eletrica", item: "Atendimento emergencial (queda, curto)", price: "R$ 500,00", duration: "conforme agenda", note: "Mínimo. Sem emergência em Colombo e Piraquara; fora do horário só com insumos" },
 
   // ---------------- HIDRÁULICA ----------------
-  { key: k("hidraulica", "diagnostico"), category: "hidraulica", item: "Visita técnica / diagnóstico hidráulico", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("hidraulica", "diagnostico"), category: "hidraulica", item: "Visita técnica / diagnóstico hidráulico", price: "R$ 99,99", duration: "até 20 min" },
   { key: k("hidraulica", "desentupimento-pia"), category: "hidraulica", item: "Desentupimento de pia ou tanque", price: "R$ 149,99", duration: "até 60 min", note: "Sem quebra-quebra" },
   { key: k("hidraulica", "desentupimento-vaso"), category: "hidraulica", item: "Desentupimento de vaso sanitário", price: "R$ 199,99", duration: "45 min a 1h30" },
   { key: k("hidraulica", "torneira"), category: "hidraulica", item: "Troca de torneira / registro", price: "R$ 99,99", duration: "até 30 min", note: "Material à parte" },
@@ -115,7 +118,7 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("hidraulica", "emergencia"), category: "hidraulica", item: "Emergência hidráulica (vazamento ativo)", price: "R$ 249,99", duration: "em até 2h", note: "Janela 2h conforme agenda" },
 
   // ---------------- ASSISTÊNCIA TÉCNICA ----------------
-  { key: k("assistencia-tecnica", "diagnostico"), category: "assistencia-tecnica", item: "Diagnóstico em domicílio", price: "R$ 99,99", duration: "até 30 min", note: "Abatido no conserto aprovado" },
+  { key: k("assistencia-tecnica", "diagnostico"), category: "assistencia-tecnica", item: "Diagnóstico em domicílio", price: "R$ 99,99", duration: "até 20 min", note: "Abatido no conserto aprovado" },
   { key: k("assistencia-tecnica", "tv-placa"), category: "assistencia-tecnica", item: "Reparo de placa de TV (fonte/main)", price: "R$ 299,99", duration: "2 a 5 dias úteis", note: "Peças à parte" },
   { key: k("assistencia-tecnica", "tv-backlight"), category: "assistencia-tecnica", item: "Troca de backlight de TV LED", price: "R$ 399,99", duration: "1 a 3 dias úteis" },
   { key: k("assistencia-tecnica", "tv-tela"), category: "assistencia-tecnica", item: "Troca de tela / display", price: "R$ 899,99", duration: "3 a 7 dias úteis", note: "Sob disponibilidade da peça" },
@@ -160,7 +163,9 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("ar-condicionado", "pmoc"), category: "ar-condicionado", item: "Manutenção preventiva PMOC (por equipamento)", price: "R$ 179,99", duration: "1h a 2h", note: "Contrato B2B" },
 
   // ---------------- INFORMÁTICA ----------------
-  { key: k("informatica", "diagnostico"), category: "informatica", item: "Diagnóstico de notebook / desktop", price: "R$ 99,99", duration: "até 30 min" },
+  { key: k("informatica", "avulso"), category: "informatica", item: "Sessão avulsa por fração de 20 min", price: "R$ 99,99", duration: "até 2h", note: INFORMATICA_LOOSE_COPY },
+  { key: k("informatica", "pacote-2h"), category: "informatica", item: "Pacote por objetivo previamente combinado", price: formatInstallationCents(INFORMATICA_PRICING.packageCents).replace(/\u00a0/g, " "), duration: "até 2h", note: INFORMATICA_PACKAGE_COPY },
+  { key: k("informatica", "diagnostico"), category: "informatica", item: "Diagnóstico de notebook / desktop", price: "R$ 99,99", duration: "até 20 min" },
   { key: k("informatica", "formatacao"), category: "informatica", item: "Formatação com backup e drivers", price: "R$ 199,99", duration: "1 a 2 dias úteis" },
   { key: k("informatica", "limpeza"), category: "informatica", item: "Limpeza interna + pasta térmica", price: "R$ 149,99", duration: "1 a 2 dias úteis" },
   { key: k("informatica", "upgrade"), category: "informatica", item: "Upgrade de SSD / memória (mão de obra)", price: "R$ 129,99", duration: "até 60 min", note: "Peças à parte" },

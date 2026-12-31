@@ -36,10 +36,10 @@ const PriceSection = () => {
           
           <div className="mb-6">
             <span className="font-display text-6xl md:text-8xl font-bold text-secondary">
-              R$ 99,99
+              R$ 99<span className="text-3xl md:text-4xl">,99</span>
             </span>
             <p className="text-primary-foreground/80 text-lg mt-2">
-              até 30 minutos de serviço
+              até 20 minutos de serviço
             </p>
           </div>
 

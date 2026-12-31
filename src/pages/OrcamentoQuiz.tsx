@@ -1,3 +1,7 @@
+import KitchenQuoteFields, { KitchenQuoteReview } from "@/components/KitchenQuoteFields";
+import { newKitchenDraft, estimateKitchen, kitchenSummary } from "@/lib/kitchenQuote";
+import { estimateInformatica, INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
+import { estimateInstallation } from "@/lib/installationQuote";
 import InstallationQuoteFields, { InstallationQuoteReview } from "@/components/InstallationQuoteFields";
 import { newInstallationDraft, validInstallationScope, draftEstimate, installationRequestDescription, installationSummary } from "@/lib/installationQuoteDraft";
 import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
@@ -65,27 +69,27 @@ const PHONE = "5541997452053";
 type Service = {
   slug: string;
   label: string;
-  per30min: [number, number];
+  per20min: [number, number];
   durations: { value: string; label: string; units: number }[];
 };
 
 const SERVICES: Service[] = [
-  { slug: "eletrica", label: "Elétrica", per30min: [149.99, 160], durations: defaultDurations() },
-  { slug: "hidraulica", label: "Hidráulica", per30min: [99.99, 180], durations: defaultDurations() },
-  { slug: "marido", label: "Marido de Aluguel", per30min: [99.99, 140], durations: defaultDurations() },
-  { slug: "montagem", label: "Montagem de Móveis", per30min: [99.99, 150], durations: defaultDurations() },
-  { slug: "informatica", label: "Informática / Redes", per30min: [99.99, 170], durations: defaultDurations() },
-  { slug: "eletronicos", label: "Conserto de Eletrônicos", per30min: [120, 220], durations: defaultDurations() },
-  { slug: "cftv", label: "CFTV (Câmeras)", per30min: [120, 200], durations: defaultDurations() },
-  { slug: "ar", label: "Ar-condicionado", per30min: [180, 260], durations: defaultDurations() },
+  { slug: "eletrica", label: "Elétrica", per20min: [149.99, 160], durations: defaultDurations() },
+  { slug: "hidraulica", label: "Hidráulica", per20min: [99.99, 180], durations: defaultDurations() },
+  { slug: "marido", label: "Marido de Aluguel", per20min: [99.99, 140], durations: defaultDurations() },
+  { slug: "montagem", label: "Montagem de Móveis", per20min: [99.99, 150], durations: defaultDurations() },
+  { slug: "informatica", label: "Informática / Redes", per20min: [99.99, 170], durations: defaultDurations() },
+  { slug: "eletronicos", label: "Conserto de Eletrônicos", per20min: [120, 220], durations: defaultDurations() },
+  { slug: "cftv", label: "CFTV (Câmeras)", per20min: [120, 200], durations: defaultDurations() },
+  { slug: "ar", label: "Ar-condicionado", per20min: [180, 260], durations: defaultDurations() },
 ];
 
 function defaultDurations() {
   return [
-    { value: "30", label: "Pequeno reparo (até 30 min)", units: 1 },
-    { value: "60", label: "Serviço médio (até 1 h)", units: 2 },
-    { value: "120", label: "Mais complexo (até 2 h)", units: 4 },
-    { value: "240", label: "Meio período (4 h)", units: 8 },
+    { value: "20", label: "Pequeno reparo (até 20 min)", units: 1 },
+    { value: "60", label: "Serviço médio (até 1 h)", units: 3 },
+    { value: "120", label: "Mais complexo (até 2 h)", units: 6 },
+    { value: "240", label: "Meio período (4 h)", units: 12 },
   ];
 }
 
@@ -113,7 +117,10 @@ const OrcamentoQuiz = () => {
   const [serviceSlug, setServiceSlug] = useState(campaignMode ? "marido" : SERVICES[0].slug);
   const [city, setCity] = useState(campaignMode ? "São José dos Pinhais" : "Curitiba");
   const [bairro, setBairro] = useState("");
-  const [duration, setDuration] = useState("30");
+  const [duration, setDuration] = useState("20");
+  const [kitchenKind, setKitchenKind] = useState("");
+  const [kitchen, setKitchen] = useState(newKitchenDraft);
+  const [tiMode, setTiMode] = useState<"avulso" | "pack2h">("avulso");
   const [installationDraft, setInstallationDraft] = useState(newInstallationDraft);
   const [installationNotes, setInstallationNotes] = useState("");
   const installationActive = serviceSlug === "marido";
@@ -285,19 +292,30 @@ const OrcamentoQuiz = () => {
     const floorCtx = { city, electricalNonQuick: svc.slug === "eletrica" && extras.electricalKind === "other" };
     const floorCents = effectiveMinimumCents(floorCtx);
     const withFloor = (reais: number) => applyEffectiveMinimum(Math.round(reais * 100), floorCtx) / 100;
-    const min = withFloor(svc.per30min[0] * dur.units * urg.multiplier);
-    const max = withFloor(svc.per30min[1] * dur.units * urg.multiplier);
+    let min = withFloor(svc.per20min[0] * dur.units * urg.multiplier);
+    let max = withFloor(svc.per20min[1] * dur.units * urg.multiplier);
+    if (svc.slug === "informatica") {
+      const cents = estimateInformatica(Number(duration), tiMode);
+      min = max = cents === null ? 0 : cents / 100;
+    }
+    if (svc.slug === "montagem") {
+      const kitchenQuote = kitchenKind === "modulada" ? estimateKitchen(kitchen) : null;
+      const timeQuote = estimateInstallation({ mode: "time", minutes: Number(duration) });
+      min = max = kitchenQuote?.status === "estimate" ? withFloor(kitchenQuote.cents / 100) : timeQuote.status === "estimate" ? withFloor(timeQuote.cents / 100) : 0;
+    }
     const cityMin = cityMinimumCents(city);
     const minimumNotice = floorCents <= QUICK_SERVICE_MINIMUM_CENTS
       ? null
       : floorCents === cityMin
         ? `Em ${city} o mínimo é ${fmt(cityMin / 100)} para qualquer serviço, inclusive diagnóstico.${cityHasNoEmergency(city) ? ` Não atendemos emergência em ${city}: somente com agendamento.` : ""}`
         : `Serviço elétrico que não é chuveiro, tomada, interruptor ou lâmpada tem mínimo de ${fmt(floorCents / 100)} fora de emergência.`;
-    const extraLine = svc.slug === "marido" ? tvMountSummary(extras) : svc.slug === "eletronicos" ? benchSummary(extras) : svc.slug === "eletrica" ? electricalSummary(extras) : "";
+    const extraLine = svc.slug === "montagem" ? kitchenKind === "planejada" ? "Cozinha planejada: orçamento por projeto; tabela de módulos não se aplica." : kitchenKind === "modulada" ? kitchenSummary(kitchen) : "" : svc.slug === "informatica" ? tiMode === "pack2h" ? INFORMATICA_PACKAGE_COPY : INFORMATICA_LOOSE_COPY : svc.slug === "marido" ? tvMountSummary(extras) : svc.slug === "eletronicos" ? benchSummary(extras) : svc.slug === "eletrica" ? electricalSummary(extras) : "";
     return { svc, dur, urg, min, max, minimumNotice, extraLine };
-  }, [serviceSlug, duration, urgency, city, extras]);
+  }, [serviceSlug, duration, urgency, city, extras, kitchenKind, kitchen, tiMode]);
 
   const next = () => {
+    if (step === 2 && kitchenKind === "modulada" && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { toast.error("Revise a cozinha: até 2 portas por módulo térreo."); return; }
+    if (step === 2 && serviceSlug === "informatica" && estimateInformatica(Number(duration), tiMode) === null) { toast.error("A sessão de informática é limitada a 2 horas."); return; }
     if (step === 2 && installationActive && !installationReady) { toast.error("Informe o escopo e quantidades/tempo válidos, ou escolha sob orçamento."); return; }
     setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
   };
@@ -321,6 +339,8 @@ const OrcamentoQuiz = () => {
   ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
+    if (serviceSlug === "informatica" && estimateInformatica(Number(duration), tiMode) === null) { setStep(2); toast.error("A sessão de informática é limitada a 2 horas."); return; }
+    if (serviceSlug === "montagem" && kitchenKind === "modulada" && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { setStep(2); toast.error("Revise a cozinha."); return; }
     if (installationActive && !installationReady) { setStep(2); toast.error("Revise o pedido e a estimativa."); return; }
     if (nome.trim().length < 2 || telefone.replace(/\D/g, "").length < 10) {
       toast.error("Preencha nome e WhatsApp para continuar.");
@@ -364,7 +384,7 @@ const OrcamentoQuiz = () => {
         return "";
       }
     })();
-    const desc = `${baseDesc}${utmSuffix}`.slice(0, 2000);
+    const desc = `Página de origem: ${window.location.origin}${window.location.pathname} | ${baseDesc} | ${result.extraLine}${utmSuffix}`.slice(0, 2000);
     const { error } = await supabase.from("quiz_submissions").insert({
       nome,
       telefone,
@@ -460,7 +480,7 @@ const OrcamentoQuiz = () => {
           </div>
 
           <Card className="max-w-2xl mx-auto p-5 md:p-7">
-            <MediaRequiredNotice step="orcamento" className="mb-5" />
+            <MediaRequiredNotice step="orcamento" compact className="mb-5" />
             {step === 0 && (
               <section>
                 <h2 className="font-display text-xl font-bold mb-3">Que tipo de serviço você precisa?</h2>
@@ -473,7 +493,7 @@ const OrcamentoQuiz = () => {
                       className={`text-left rounded-lg border p-3 transition hover:border-primary hover:bg-primary/5 ${serviceSlug === s.slug ? "border-primary bg-primary/5" : "border-border"}`}
                     >
                       <div className="font-semibold text-sm">{s.label}</div>
-                      <div className="text-[11px] text-muted-foreground">{s.slug === "marido" ? INSTALLATION_PRICE_COPY : `a partir de ${fmt(s.per30min[0])}`}</div>
+                      <div className="text-[11px] text-muted-foreground">{s.slug === "marido" ? INSTALLATION_PRICE_COPY : `a partir de ${fmt(s.per20min[0])}`}</div>
                     </button>
                   ))}
                 </div>
@@ -671,10 +691,12 @@ const OrcamentoQuiz = () => {
                   <textarea id="installation-notes" value={installationNotes} onChange={(e) => setInstallationNotes(e.target.value)} rows={3} maxLength={1000} className="w-full rounded-md border border-input bg-background p-2 text-sm" />
                   <QuizPricingExtras service={serviceSlug} value={extras} onChange={setExtras} />
                 </> : <>
+                {serviceSlug === "montagem" && <><Label htmlFor="quiz-kitchen-kind">Tipo de montagem</Label><select id="quiz-kitchen-kind" value={kitchenKind} onChange={e => setKitchenKind(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="">Outro móvel (por tempo)</option><option value="modulada">Cozinha modulada</option><option value="planejada">Cozinha planejada (por projeto)</option></select>{kitchenKind === "modulada" && <KitchenQuoteFields value={kitchen} onChange={setKitchen} />}{kitchenKind === "planejada" && <p>Orçamento por projeto após análise das fotos e do projeto.</p>}</>}
+                {serviceSlug === "informatica" && <><Label htmlFor="ti-mode">Modalidade de informática</Label><select id="ti-mode" value={tiMode} onChange={e => setTiMode(e.target.value === "pack2h" ? "pack2h" : "avulso")} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="avulso">Avulso por fração de 20 min</option><option value="pack2h">Pacote previamente combinado até 2h</option></select><p className="text-sm">{tiMode === "pack2h" ? INFORMATICA_PACKAGE_COPY : INFORMATICA_LOOSE_COPY}</p></>}
                 <QuizPricingExtras service={serviceSlug} value={extras} onChange={setExtras} />
                 <p className="text-xs text-muted-foreground">Estimativa baseada na duração média de atendimento.</p>
                 <RadioGroup value={duration} onValueChange={setDuration} className="space-y-2">
-                  {result.svc.durations.map((d) => (
+                  {result.svc.durations.filter(d => serviceSlug !== "informatica" || Number(d.value) <= 120).map((d) => (
                     <Label
                       key={d.value}
                       htmlFor={`dur-${d.value}`}
@@ -722,7 +744,7 @@ const OrcamentoQuiz = () => {
                 </> : <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 text-center">
                   <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
                   <div className="font-display text-3xl font-bold text-primary tabular-nums mt-1">
-                    {fmt(result.min)} <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max)}
+                    {kitchenKind === "planejada" && serviceSlug === "montagem" ? "Sob orçamento por projeto" : <>{fmt(result.min).split(",")[0]}<span className="text-base">,{fmt(result.min).split(",")[1]}</span>{result.max !== result.min && <> <span className="text-muted-foreground text-base font-normal">a</span> {fmt(result.max).split(",")[0]}<span className="text-base">,{fmt(result.max).split(",")[1]}</span></>}</>}
                   </div>
                   <div className="text-[11px] text-muted-foreground mt-1.5">
                     {result.svc.label} · {city}{bairro ? " — " + bairro : ""} · {result.dur.label} · {result.urg.label}

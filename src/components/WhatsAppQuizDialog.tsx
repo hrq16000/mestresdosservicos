@@ -1,3 +1,9 @@
+import KitchenQuoteFields, { KitchenQuoteReview } from "./KitchenQuoteFields";
+import { newKitchenDraft, estimateKitchen, kitchenSummary } from "@/lib/kitchenQuote";
+import EquipmentClassificationFields, { newEquipmentContext, equipmentContextSummary } from "./EquipmentClassificationFields";
+import { newQuizExtras, benchSummary, tvMountSummary } from "./QuizPricingExtras";
+import { BENCH_DIAGNOSIS_NOTE } from "@/config/serviceMinimums";
+import { INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
 import InstallationQuoteFields, { InstallationQuoteReview } from "./InstallationQuoteFields";
 import { newInstallationDraft, restoreInstallationDraft, validInstallationScope, installationRequestDescription, installationSummary } from "@/lib/installationQuoteDraft";
 import { invokeFunction } from "@/lib/invokeFunction";
@@ -129,7 +135,7 @@ const PROBLEM_PLACEHOLDERS_BY_SUB: Record<string, string> = {
   "Quadros e suportes (TV, ar)": "Ex: suporte fixo TV 55' parede de tijolo, suporte do split 12.000 BTUs com nivelamento...",
   // Montagem de Móveis
   "Guarda-roupa": "Ex: guarda-roupa Madesa 6 portas (3 gavetas), nivelar, prender na parede para crianças...",
-  "Cozinha planejada": "Ex: cozinha modulada Itatiaia 8 módulos, cuba inox e cooktop já comprados...",
+  "Cozinha planejada": "Ex: cozinha planejada Itatiaia 8 módulos, cuba inox e cooktop já comprados...",
   "Estante / Rack": "Ex: rack TV até 65', painel suspenso 1,80m, estante de canto com 5 prateleiras...",
   "Cama / Berço": "Ex: cama box queen com baú, berço 3 em 1 conversível, beliche infantil com escada...",
   "Mesa / Cadeira": "Ex: mesa de jantar 6 lugares, escrivaninha em L, cadeira gamer com pistão a gás...",
@@ -186,14 +192,14 @@ const getTermsCopy = (
     return {
       title: "Antes de prosseguir",
       body:
-        "Reparo eletrônico avançado (MacBook, iPhone, GPU): diagnóstico em bancada por R$ 99,99 sem compromisso. Cliente decide em até 24h após a coleta. Depois de 24h o valor mínimo passa a R$ 299,99 (diagnóstico + coleta + tentativa de reparo compatível + entrega; peças à parte). Nossa rede é nacional, o equipamento pode ir a qualquer parceiro no Brasil.",
+        BENCH_DIAGNOSIS_NOTE,
     };
   }
   if (s.includes("assistência") || s.includes("assistencia") || s.includes("eletrodom") || s.includes("tv") || s.includes("som")) {
     return {
       title: "Antes de prosseguir",
       body:
-        "Para assistência técnica de TV, som e eletrodomésticos: visita técnica/diagnóstico a partir de R$ 99,99, abatido do total se o serviço for aprovado. Em caso de desistência após orçamento, é cobrada apenas a visita.",
+        BENCH_DIAGNOSIS_NOTE,
     };
   }
   if (isInformaticaService(service)) {
@@ -201,13 +207,13 @@ const getTermsCopy = (
     if (chosen) {
       return {
         title: `Pacote escolhido: ${chosen.label}`,
-        body: chosen.body + " Você confirma esta opção com o técnico antes do início — sem alterações sem seu aceite.",
+        body: chosen.body + (chosen.id === "orcamento-wpp" ? " " + INFORMATICA_LOOSE_COPY + " " + INFORMATICA_PACKAGE_COPY : "") + " Você confirma esta opção com o técnico antes do início — sem alterações sem seu aceite.",
       };
     }
     return {
       title: "Como funciona o atendimento de Informática",
       body:
-        "Você pode pedir orçamento via WhatsApp sem compromisso, ou escolher um pacote: avulso (R$ 100,00 a cada 30 min), pacote fechado até 2 horas por R$ 299,00 ou diagnóstico com coleta a partir de R$ 360,00. O técnico confirma tudo com você antes de iniciar.",
+        INFORMATICA_LOOSE_COPY + " " + INFORMATICA_PACKAGE_COPY,
     };
   }
   if (s.includes("cftv") || s.includes("câmera") || s.includes("camera")) {
@@ -221,7 +227,7 @@ const getTermsCopy = (
     return {
       title: "Como funciona o atendimento de Elétrica",
       body:
-        "Serviço rápido (até 30 min) a partir de R$ 149,99. Visita técnica eletrônica com diagnóstico completo (até 2h) a partir de R$ 299. Emergência 24h (sem luz, curto, cheiro de queimado) a partir de R$ 400. Tudo combinado no WhatsApp antes do deslocamento — você só aprova o que for fechado.",
+        "Chuveiro, tomada, interruptor ou lâmpada: R$ 149,99 por ponto. Demais serviços: mínimo R$ 300. Emergência: mínimo R$ 500, conforme cidade, disponibilidade e insumos. Tudo confirmado por escrito antes de contratar.",
     };
   }
   if (s.includes("pintura") || s.includes("pintor")) {
@@ -235,7 +241,7 @@ const getTermsCopy = (
   return {
     title: "Antes de prosseguir",
     body:
-      "Serviços a partir de R$ 99,99 por até 30 minutos. Visita técnica/orçamento conforme combinado por WhatsApp antes do deslocamento. Sem surpresas: você só aprova o que for fechado.",
+      "Serviços a partir de R$ 99,99 por até 20 minutos. Visita técnica/orçamento conforme combinado por WhatsApp antes do deslocamento. Sem surpresas: você só aprova o que for fechado.",
   };
 };
 
@@ -314,7 +320,7 @@ export const SUBSERVICES_BY_SERVICE: Record<string, string[]> = {
   ],
   "Montagem de Móveis": [
     "Guarda-roupa",
-    "Cozinha planejada",
+    "Cozinha planejada", "Cozinha modulada",
     "Estante / Rack",
     "Cama / Berço",
     "Mesa / Cadeira",
@@ -464,6 +470,10 @@ const WhatsAppQuizDialog = ({
   // Microetapas dentro de cada macroetapa para o padrão "1 pergunta por tela".
   // step2Sub: 0 = urgência, 1 = tipo de imóvel + cidade/bairro, 2 = endereço + complemento + fotos.
   const [step2Sub, setStep2Sub] = useState(0);
+  const [equipmentStage, setEquipmentStage] = useState<number | null>(null);
+  const [equipment, setEquipment] = useState(newEquipmentContext);
+  const [pricingExtras, setPricingExtras] = useState(newQuizExtras);
+  const [kitchen, setKitchen] = useState(newKitchenDraft);
   // Etapa 0: card explicando que o orçamento WhatsApp já é o agendamento.
   // Mostrado uma vez por abertura — voltar leva de volta a esta tela.
   const [introSeen, setIntroSeen] = useState(false);
@@ -474,6 +484,12 @@ const WhatsAppQuizDialog = ({
   const requestProblem = installationActive ? installationRequestDescription(installationDraft, problem) : problem;
   const quoteSummary = installationActive ? installationSummary(installationDraft) : "";
   const [subService, setSubService] = useState<string>("");
+  const kitchenActive = /montagem|montador/i.test(service) && subService === "Cozinha modulada";
+  const kitchenLine = kitchenActive ? kitchenSummary(kitchen) : "";
+  const equipmentActive = pricingExtras.tvMount || /assist[eê]ncia|reparo|eletr[oô]nico|inform[aá]tica/i.test(service);
+  const equipmentLine = equipmentActive ? [equipmentContextSummary(equipment), pricingExtras.tvMount ? tvMountSummary(pricingExtras) : benchSummary(pricingExtras)].filter(Boolean).join(". ") : "";
+  const originRef = useRef("");
+  useEffect(() => { if (open) originRef.current = `${window.location.origin}${window.location.pathname}`; }, [open]);
   const [urgency, setUrgency] = useState("");
   const [propertyType, setPropertyType] = useState("");
   const [city, setCity] = useState(inferredCity || "");
@@ -911,8 +927,17 @@ const WhatsAppQuizDialog = ({
         neighborhood,
       });
     if (step === 1) {
+      if (equipmentStage !== null) {
+        if (equipmentStage === 0 && (!equipment.type.trim() || !equipment.size.trim())) { toast.error("Informe o tipo e tamanho, ou diga que não sabe."); return; }
+        if (equipmentStage === 1 && (!equipment.weight.trim() || !equipment.age.trim())) { toast.error("Informe peso e tempo com o equipamento, ou diga que não sabe."); return; }
+        if (equipmentStage === 2 && (!equipment.insuredValue.trim() || (!pricingExtras.tvMount && !pricingExtras.equipValue.trim()))) { toast.error("Informe os valores aproximados, ou diga que não sabe."); return; }
+        if (equipmentStage < 3) { setEquipmentStage(equipmentStage + 1); return; }
+        setEquipmentStage(null); setStep(2); emitStep(2); return;
+      }
       if (installationActive && !validInstallationScope(installationDraft)) { toast.error("Informe quantidades/tempo válidos ou escolha sob orçamento."); return; }
+      if (kitchenActive && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { toast.error("Revise as quantidades: a tabela térrea vale para até 2 portas por módulo."); return; }
       if (focusFirstInvalid(["service", "problem"])) return;
+      if (equipmentActive) { setEquipmentStage(0); return; }
 
     } else if (step === 2) {
       // Microetapas: 0 urgência → 1 imóvel+cidade+bairro → 2 endereço+fotos → step 3
@@ -939,6 +964,10 @@ const WhatsAppQuizDialog = ({
     setStep(1);
     setStep2Sub(0);
     setIntroSeen(false);
+    setEquipmentStage(null);
+    setEquipment(newEquipmentContext());
+    setPricingExtras(newQuizExtras());
+    setKitchen(newKitchenDraft());
     setService(defaultService || "");
     setProblem("");
     setInstallationDraft(newInstallationDraft());
@@ -1063,7 +1092,9 @@ const WhatsAppQuizDialog = ({
     return joinRequestSections([
       ["*Nova solicitação via site — Mestre dos Serviços*"],
       ["*Pedido*", `Serviço: ${service}`, subInfo ? `Tipo / equipamento: ${subInfo}` : "", problem.trim() ? `Descrição: ${problem.trim()}` : quoteSummary ? "" : `Descrição: ${requestProblem.trim()}`, mode ? `Opção selecionada: ${mode}` : "", `Urgência: ${urgency}`],
-      [quoteSummary ? "*Prévia de mão de obra*" : "", quoteSummary],
+      [quoteSummary || kitchenLine ? "*Prévia de mão de obra*" : "", quoteSummary, kitchenLine],
+      [equipmentLine ? "*Equipamento*" : "", equipmentLine],
+      [`*Página de origem:* ${originRef.current}`],
       ["*Local*", `Tipo de imóvel: ${propertyType}`, `${neighborhood}, ${finalCity}`, address ? `Endereço: ${address}` : "", complemento.trim() ? `Complemento/referência: ${complemento.trim()}` : ""],
       ["*Cliente*", `Nome: ${name}`, `Telefone: ${phone}`],
       [photos.length ? `*Fotos anexadas (${photos.length}):*` : "", ...photos.map((p, i) => `${i + 1}. ${p.url}`)],
@@ -1077,6 +1108,8 @@ const WhatsAppQuizDialog = ({
       toast.error("Resolva os uploads de foto antes de enviar (tente novamente ou remova).");
       return;
     }
+    if (equipmentActive && (!equipment.type.trim() || !equipment.size.trim() || !equipment.weight.trim() || !equipment.age.trim() || !equipment.insuredValue.trim())) { setStep(1); setEquipmentStage(0); toast.error("Revise o equipamento antes de enviar."); return; }
+    if (kitchenActive && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { setStep(1); toast.error("Revise a cozinha antes de enviar."); return; }
     if (installationActive && !validInstallationScope(installationDraft)) {
       setStep(1); toast.error("Revise a estimativa ou escolha sob orçamento."); return;
     }
@@ -1168,7 +1201,7 @@ const WhatsAppQuizDialog = ({
         telefone: phone,
         servico: service,
         urgencia: urgency,
-        descricao: [requestProblem, quoteSummary].filter(Boolean).join("\n"),
+        descricao: [`Página de origem: ${originRef.current}`, equipmentLine, kitchenLine, quoteSummary, requestProblem].filter(Boolean).join("\n").slice(0, 2000),
         cidade: finalCity,
         bairro: neighborhood,
         endereco: address,
@@ -1184,7 +1217,7 @@ const WhatsAppQuizDialog = ({
           type: "quiz",
           data: {
             nome: name, telefone: phone, servico: service,
-            urgencia: urgency, descricao: [requestProblem, quoteSummary].filter(Boolean).join("\n"),
+            urgencia: urgency, descricao: [`Página de origem: ${originRef.current}`, equipmentLine, kitchenLine, quoteSummary, requestProblem].filter(Boolean).join("\n").slice(0, 2000),
             cidade: finalCity, bairro: neighborhood,
           },
         },
@@ -1265,7 +1298,7 @@ const WhatsAppQuizDialog = ({
               ? "Responda 30s para o técnico já chegar com o contexto certo."
               : "Leia em 10 segundos antes de começar."}
           </DialogDescription>
-          {introSeen && <MediaRequiredNotice step="quiz" className="mt-1" />}
+          {introSeen && <MediaRequiredNotice step="quiz" compact className="mt-1" />}
           {introSeen && (
             <div className="mt-1 inline-flex items-center gap-1.5 self-start text-[11px] font-medium bg-primary/10 text-primary border border-primary/20 rounded-full px-2.5 py-1">
               <CheckCircle2 className="h-3 w-3" />
@@ -1386,7 +1419,7 @@ const WhatsAppQuizDialog = ({
           </div>
         )}
 
-        {step === 1 && (
+        {step === 1 && equipmentStage === null && (
           <div className="space-y-2.5">
             {/* Modo UNIVERSAL (apenas /): usuário escolhe categoria livremente */}
             {!isContextual && (
@@ -1454,6 +1487,9 @@ const WhatsAppQuizDialog = ({
             )}
 
             {installationActive && <InstallationQuoteFields value={installationDraft} onChange={setInstallationDraft} />}
+            {/montagem|montador/i.test(service) && <div className="space-y-2"><Label htmlFor="kitchen-kind">Tipo de móvel</Label><select id="kitchen-kind" value={subService} onChange={e => setSubService(e.target.value)} className="min-h-11 w-full rounded-md border border-input bg-background px-3 text-base"><option value="">Outro móvel</option><option value="Cozinha modulada">Cozinha modulada (calcular módulos)</option><option value="Cozinha planejada">Cozinha planejada (orçamento por projeto)</option></select></div>}
+            {kitchenActive && <KitchenQuoteFields value={kitchen} onChange={setKitchen} />}
+            {installationActive && <Label htmlFor="modal-tv-mount" className="flex min-h-11 items-center gap-3"><Checkbox id="modal-tv-mount" checked={pricingExtras.tvMount} onCheckedChange={v => setPricingExtras({ ...pricingExtras, tvMount: v === true })} />Quero também colocar a TV no suporte</Label>}
             {/* Detalhes estruturados podem preencher a descrição sem redigitação. */}
             <div>
                 <Label htmlFor="problem" className="text-xs">
@@ -1483,6 +1519,7 @@ const WhatsAppQuizDialog = ({
           </div>
         )}
 
+        {step === 1 && equipmentStage !== null && <EquipmentClassificationFields stage={equipmentStage} value={equipment} onChange={setEquipment} extras={pricingExtras} onExtrasChange={setPricingExtras} />}
         {step === 2 && (
           <div className="space-y-2.5">
             {step2Sub === 0 && (
@@ -1529,7 +1566,7 @@ const WhatsAppQuizDialog = ({
                 </div>
               )}
               <div>
-                <Label className="mb-1 block text-xs flex items-center justify-between gap-1">
+                <Label htmlFor="modal-city" className="mb-1 block text-xs flex items-center justify-between gap-1">
                   <span>Cidade</span>
                   {locationSource && locationSource !== "manual" && (city || customCity) && (
                     <button
@@ -1550,6 +1587,8 @@ const WhatsAppQuizDialog = ({
                   )}
                 </Label>
                 <Input
+                  id="modal-city"
+                  aria-label="Cidade"
                   list="mds-cidades-sugestoes"
                   value={city === "Outra" ? customCity : city}
                   onChange={(e) => {
@@ -1879,7 +1918,7 @@ const WhatsAppQuizDialog = ({
               )}
               {isWarrantyEligible(service, subService) && (
                 <div className="mt-3 rounded-md border border-border bg-muted/30 p-2.5 text-[11px] text-muted-foreground">
-                  <strong className="text-foreground">Coleta/Entrega:</strong> sem custo extra — está incluída na taxa de diagnóstico de <strong>R$ 99,99</strong>, cobrada apenas em caso de desistência ou orçamento não aprovado. Aprovando o reparo (a partir de <strong>R$ 299,99</strong>), a taxa é abatida do total. Detalhes finalizados pelo WhatsApp.
+                  <strong className="text-foreground">Coleta/Entrega:</strong> {BENCH_DIAGNOSIS_NOTE}
                 </div>
               )}
             </div>
@@ -2080,6 +2119,8 @@ const WhatsAppQuizDialog = ({
               </div>
             </div>
 
+            <details className="rounded-lg border border-border p-3 text-sm"><summary className="cursor-pointer font-medium">Ver condições deste serviço</summary><p className="mt-2 leading-relaxed">{getTermsCopy(service, informaticaPkg).body}</p></details>
+            {isInformaticaService(service) && <p className="text-sm">{INFORMATICA_LOOSE_COPY} {INFORMATICA_PACKAGE_COPY}</p>}
             <p className="text-[11px] text-muted-foreground leading-relaxed">
               Na próxima etapa você confirma seu contato e nós retornamos pelo
               WhatsApp para combinar a modalidade e o orçamento adequados ao serviço.
@@ -2090,6 +2131,8 @@ const WhatsAppQuizDialog = ({
         {step === 4 && (
           <div className="space-y-2.5">
             {installationActive && <InstallationQuoteReview value={installationDraft} />}
+            {kitchenActive && <KitchenQuoteReview value={kitchen} />}
+            {equipmentLine && <p className="rounded-md border border-border p-3 text-sm">{equipmentLine}</p>}
             {/* Garantia & Condições — somente para placa de vídeo, TV e som.
                 Define a modalidade ("orçamento sem compromisso" vs "conserto
                 a partir de R$ 300 com garantia de 90 dias") incluída no texto
@@ -2100,7 +2143,7 @@ const WhatsAppQuizDialog = ({
                   Garantia & condições do conserto
                 </Label>
                 <p className="text-[10px] text-muted-foreground leading-tight mb-1.5">
-                  Conserto realizado tem <strong>90 dias de garantia</strong> no serviço; peças trocadas seguem garantia do fabricante. Diagnóstico em bancada e orçamento sem custo se você não autorizar o conserto.
+                  Conserto realizado tem <strong>90 dias de garantia</strong> no serviço; peças trocadas seguem garantia do fabricante. Diagnóstico conforme a faixa de R$ 99,99 / R$ 299,99, abatido se o reparo for aprovado. Orçamento por escrito após triagem.
                 </p>
                 <RadioGroup
                   value={warrantyMode}
@@ -2114,7 +2157,7 @@ const WhatsAppQuizDialog = ({
                         Orçamento sem compromisso
                       </div>
                       <div className="text-[10px] text-muted-foreground leading-tight">
-                        Avaliação técnica primeiro. Você só paga se autorizar o conserto.
+                        Avaliação técnica primeiro. Taxa de diagnóstico conforme faixa; orçamento confirmado por escrito.
                       </div>
                     </div>
                   </Label>
@@ -2221,10 +2264,11 @@ const WhatsAppQuizDialog = ({
             </Button>
           ) : (
             <>
-          {(step > 1 || (step === 2 && step2Sub > 0)) && (
+          {(step > 1 || equipmentStage !== null || (step === 2 && step2Sub > 0)) && (
             <Button
               variant="outline"
               onClick={() => {
+                if (equipmentStage !== null) { setEquipmentStage(equipmentStage > 0 ? equipmentStage - 1 : null); return; }
                 if (step === 2 && step2Sub > 0) {
                   setStep2Sub(step2Sub - 1);
                   return;

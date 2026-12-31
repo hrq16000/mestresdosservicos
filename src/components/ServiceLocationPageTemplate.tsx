@@ -103,7 +103,7 @@ const ServiceLocationPageTemplate = ({
       q: `Quanto custa ${service.toLowerCase()} em ${city}?`,
       a: campaignFunnel
         ? `O mínimo/visita de ${service.toLowerCase()} em ${city} é R$ 99,99 para até 20 minutos (tempo contado de estacionar a finalizar). A visita é abatida/incluída no serviço: o total é o maior valor entre R$ 99,99 e o cálculo do serviço (1 furo só = R$ 99,99 total). O orçamento é grátis somente por escrito, após o cadastro com fotos e detalhes.`
-        : `Os serviços de ${service.toLowerCase()} em ${city} começam a partir de R$ 99,99 para atendimentos de até 30 minutos. Para serviços mais complexos, fazemos um orçamento prévio sem compromisso pelo WhatsApp.`,
+        : `Os serviços de ${service.toLowerCase()} em ${city} começam a partir de R$ 99,99 para atendimentos de até 20 minutos. Para serviços mais complexos, fazemos um orçamento prévio sem compromisso pelo WhatsApp.`,
     },
     {
       q: campaignFunnel
@@ -318,7 +318,7 @@ const ServiceLocationPageTemplate = ({
                 <p className="text-xs text-muted-foreground">
                   {campaignFunnel
                     ? "Até 20 minutos (de estacionar a finalizar) — visita incluída no serviço, sem somar por cima; material à parte"
-                    : "Até 30 minutos de serviço — valor final conforme complexidade, deslocamento e materiais"}
+                    : "Até 20 minutos de serviço — valor final conforme complexidade, deslocamento e materiais"}
                 </p>
               </div>
             </div>
@@ -429,7 +429,7 @@ const ServiceLocationPageTemplate = ({
                 Valores conforme <Link to="/termos-orcamento" className="underline">Termos de Orçamento</Link>.{" "}
                 {campaignFunnel
                   ? "Mínimo/visita: R$ 99,99 (até 20 min), abatida/incluída no serviço — total é o maior entre R$ 99,99 e o cálculo."
-                  : "Diagnóstico/visita técnica: R$ 99,99 (até 30 min)."}
+                  : "Diagnóstico/visita técnica: R$ 99,99 (até 20 min)."}
               </p>
               <p className="text-center mt-2">
                 <Link
@@ -447,7 +447,7 @@ const ServiceLocationPageTemplate = ({
         {/* Diferenciais competitivos (opcional) */}
         <ServiceStandardBlocks
           valorInicial="R$ 99,99"
-          tempoEstimado={campaignFunnel ? "até 20 min" : "até 30 min"}
+          tempoEstimado="até 20 min"
           incluso={[
             `Diagnóstico técnico de ${service.toLowerCase()} no local ou em bancada`,
             "Teste funcional e checagem de segurança antes da entrega",
@@ -471,7 +471,7 @@ const ServiceLocationPageTemplate = ({
             "Fotos e/ou vídeo do problema são obrigatórios para confirmar o escopo e o valor.",
             campaignFunnel
               ? "O mínimo/visita cobre até 20 minutos, de estacionar a finalizar; tempo adicional é combinado antes de continuar."
-              : "O valor inicial cobre até 30 minutos; tempo adicional é informado antes de continuar.",
+              : "O valor inicial cobre até 20 minutos; tempo adicional é informado antes de continuar.",
             campaignFunnel
               ? "Agenda sujeita a disponibilidade do dia — confirmamos horário por escrito após a triagem do cadastro."
               : "Agenda sujeita a disponibilidade do dia — confirmamos horário por WhatsApp.",

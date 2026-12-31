@@ -117,7 +117,7 @@ function serviceSchema(name: string, path: string, description: string, cityName
         "@type": "PriceSpecification",
         minPrice: 99.99,
         priceCurrency: "BRL",
-        description: "A partir de R$ 99,99 por até 30 minutos",
+        description: "A partir de R$ 99,99 por até 20 minutos",
       },
     },
   };
@@ -1080,7 +1080,7 @@ PRERENDER_ROUTES.push({
         "@type": "AggregateOffer",
         priceCurrency: "BRL",
         lowPrice: "99.99",
-        description: "A partir de R$ 99,99 por até 30 minutos. Atendimento via prestadores parceiros credenciados; valor varia conforme serviço, deslocamento, cidade, prestador e atividade.",
+        description: "A partir de R$ 99,99 por até 20 minutos. Atendimento via prestadores parceiros credenciados; valor varia conforme serviço, deslocamento, cidade, prestador e atividade.",
       },
       disambiguatingDescription: "Atendimento via prestadores parceiros credenciados em todo o Brasil. Pessoa física ou empresa, com ou sem NF, à vista ou faturado.",
     },
@@ -1101,7 +1101,7 @@ for (const r of CAPITAIS_POR_REGIAO) {
     if (c.slug === "curitiba") continue; // já tem /curitiba próprio
     const path = `/capital/${c.slug}`;
     const url = `${SITE}${path}`;
-    const description = `Eletricista, encanador, pintor, informática, montagem e CFTV em ${c.nome}/${c.uf} via prestadores parceiros credenciados. A partir de R$ 99,99 por até 30 minutos — valor varia por serviço, deslocamento, prestador e atividade.`;
+    const description = `Eletricista, encanador, pintor, informática, montagem e CFTV em ${c.nome}/${c.uf} via prestadores parceiros credenciados. A partir de R$ 99,99 por até 20 minutos — valor varia por serviço, deslocamento, prestador e atividade.`;
     PRERENDER_ROUTES.push({
       path,
       title: `Serviços em ${c.nome} (${c.uf}) — Prestadores Parceiros | Mestre dos Serviços`,
@@ -1127,7 +1127,7 @@ for (const r of CAPITAIS_POR_REGIAO) {
             "@type": "AggregateOffer",
             priceCurrency: "BRL",
             lowPrice: "99.99",
-            description: "A partir de R$ 99,99 por até 30 minutos. Atendimento via prestadores parceiros credenciados; valor final depende de serviço, deslocamento, prestador e atividade.",
+            description: "A partir de R$ 99,99 por até 20 minutos. Atendimento via prestadores parceiros credenciados; valor final depende de serviço, deslocamento, prestador e atividade.",
           },
           disambiguatingDescription: "Atendimento via prestadores parceiros credenciados. Valores podem variar conforme o parceiro local e a atividade.",
         },

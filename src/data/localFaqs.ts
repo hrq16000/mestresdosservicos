@@ -43,7 +43,7 @@ export function getLocalFaqs({
     },
     {
       q: `Quanto custa um ${svcTitle.toLowerCase()} em ${where}?`,
-      a: `O atendimento começa em R$ 99,99, cobrindo a visita e até 30 minutos de mão de obra. Peças e tempo adicional são orçados antes da execução, conforme o Código de Defesa do Consumidor.${
+      a: `O atendimento começa em R$ 99,99, cobrindo a visita e até 20 minutos de mão de obra. Peças e tempo adicional são orçados antes da execução, conforme o Código de Defesa do Consumidor.${
         partnerNetwork ? " O valor final varia conforme o parceiro local, o deslocamento e a atividade." : ""
       }`,
     },

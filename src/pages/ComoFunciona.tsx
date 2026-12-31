@@ -36,7 +36,7 @@ const STEPS = [
 const FAQ = [
   {
     q: "Como vocês definem o preço do meu atendimento?",
-    a: "Partimos do valor de referência da modalidade (serviço rápido de até 30 minutos a partir de R$ 99,99) e ajustamos conforme escopo, materiais e distância. Qualquer variação é informada por escrito antes do agendamento.",
+    a: "Partimos do valor de referência da modalidade (serviço rápido de até 20 minutos a partir de R$ 99,99) e ajustamos conforme escopo, materiais e distância. Qualquer variação é informada por escrito antes do agendamento.",
   },
   {
     q: "Preciso mesmo enviar fotos ou vídeos antes?",
@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: "Como escolho entre serviço rápido e orçamento sob medida?",
-    a: "Ajustes pontuais costumam caber na janela de até 30 minutos. Serviços mais longos, projetos e reparos técnicos avançados entram como orçamento aprovado previamente.",
+    a: "Ajustes pontuais costumam caber na janela de até 20 minutos. Serviços mais longos, projetos e reparos técnicos avançados entram como orçamento aprovado previamente.",
   },
   {
     q: "Vocês atendem empresas e condomínios?",

@@ -157,8 +157,8 @@ export const eletricistaEnrichment = (city: string): ServicoEnrichment => ({
 
 export const hidraulicaEnrichment = (city: string): ServicoEnrichment => ({
   priceTable: [
-    { item: "Visita técnica / diagnóstico (até 30 min)", price: "R$ 99,99" },
-    { item: "Conserto de vazamento em torneira / registro", price: "R$ 129,99" },
+    { item: "Visita técnica / diagnóstico (até 20 min)", price: "R$ 99,99" },
+    { item: "Troca de torneira / sifão", price: "R$ 99,99", note: "Por peça; materiais à parte" },
     { item: "Desentupimento de pia / ralo (cabo elétrico)", price: "R$ 199,99" },
     { item: "Desentupimento de vaso sanitário", price: "R$ 229,99" },
     { item: "Desentupimento de esgoto (máquina)", price: "R$ 399,99", note: "Diâmetro até 100mm" },
@@ -189,7 +189,7 @@ export const hidraulicaEnrichment = (city: string): ServicoEnrichment => ({
     { name: "Priscila A.", rating: 5, text: "Instalação de aquecedor a gás com regularização. Trabalho limpo, laudo assinado e garantia de 90 dias." },
   ],
   extraFaqs: [
-    { q: "Quanto custa um encanador em Curitiba?", a: `Em ${city} a visita técnica de encanador custa R$ 99,99 (até 30 min). Conserto de vazamento parte de R$ 129,99 e desentupimento parte de R$ 199,99. Orçamento por WhatsApp após foto — sem taxa.` },
+    { q: "Quanto custa um encanador em Curitiba?", a: `Em ${city} a visita técnica de encanador custa R$ 99,99 (até 20 min). Troca de torneira/sifão parte de R$ 99,99 e desentupimento parte de R$ 199,99. Orçamento por WhatsApp após foto — sem taxa.` },
     { q: "Atendem emergência hidráulica 24h?", a: `Sim. Vazamentos, entupimentos e problemas em caixa d'água em ${city} têm atendimento prioritário em até 90 minutos, 7 dias por semana.` },
     { q: "Como funciona a detecção de vazamento com geofone?", a: "Usamos equipamento eletrônico que capta o som do vazamento pressurizado dentro da tubulação. Localizamos o ponto exato antes de quebrar, evitando prejuízo desnecessário. Custa R$ 349,99 com laudo." },
     { q: "Instalam aquecedor a gás e regularizam?", a: "Sim. Instalamos aquecedores Bosch, Rinnai, Komeco e Inova, com teste de estanqueidade, chaminé conforme NBR 13103 e laudo de instalação." },

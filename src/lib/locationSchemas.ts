@@ -118,7 +118,7 @@ export const buildBairrosBreadcrumb = () => ({
 export const BAIRROS_FAQS = [
   {
     q: "Vocês cobram taxa de deslocamento por bairro?",
-    a: "Não. Para bairros de Curitiba, Pinhais, Colombo, São José dos Pinhais, Araucária e Campo Largo já incluímos o deslocamento. A visita técnica é R$ 99,99 (até 30 min) e é 100% abatida do valor final se o serviço for aprovado.",
+    a: "Não. Para bairros de Curitiba, Pinhais, Colombo, São José dos Pinhais, Araucária e Campo Largo já incluímos o deslocamento. A visita técnica é R$ 99,99 (até 20 min) e é 100% abatida do valor final se o serviço for aprovado.",
   },
   {
     q: "Como faço para confirmar se atendem meu bairro?",

@@ -77,3 +77,71 @@
   (`WhatsAppQuizDialog`) ainda não pergunta polegadas/valor — só o `/orcamento-quiz`.
 - **Bloqueado:** nenhum. Nenhuma alteração de backend, migrations,
   `supabase/functions`, segredos ou infraestrutura foi feita.
+
+## 2026-12-31 — Correção / Rodada 2
+
+- **Feito / prévia:** base local `999fc17c7`, árvore inicial limpa. Cozinha térrea progressiva (1/2/3/4/5 = 250/500/700/900/1100), aéreo, vãos e corrediças em fonte única. Planejadas por projeto. Calculadora no modal e quiz. TI: tetos confirmados pelo proprietário R$ 299,99 / R$ 599,99; sessão avulsa até 2h e pacote fixo previamente combinado, sem meia fração de fixações. Diagnóstico simples até 24h após a coleta. Torneira/sifão 99,99; elétrica emergencial 500 preservada.
+- **Feito / funil:** perguntas progressivas de tipo/tamanho, peso/idade, seguro/valor de novo; classificação de diagnóstico e TV com revisão. Idade não cria depreciação automática. Origem da abertura incluída na mensagem e descrição existentes, sem parâmetros privados. Aviso obrigatório de mídia preservado em explicação recolhível. Sem novo mecanismo de persistência ou mudança de backend.
+- **Feito / consistência:** referências de preço genérico de 30 para 20 min alinhadas em fontes e templates (não tempos de chegada/resposta). Notas agregadas restantes removidas de Hero e LocationPageTemplate. Busca de `aggregateRating` em produção de `src`: nenhuma ocorrência. Depoimentos individuais preservados.
+- **Validado / testes:** 710/710 Vitest em 43 arquivos no último run (`/tmp/exec-logs/bgexec_6vk3v9hbtb89hbk72exfg2v30n.log`), incluindo 20 cenários novos de regras + calculadora de cozinha. A expectativa antiga de 30 min foi atualizada para a regra expressa de 20 min, sem afrouxar gates.
+- **Validado / gates:** etapas de prebuild executadas em ordem com `--maxWorkers=2` nos Vitest. O `tsc` legado inicial não foi executado: compilação verificada automaticamente pela prévia (`build OK`, registro 17:13:52 UTC). Passaram cálculo Node 14/14, manifesto 1/1, módulos de rota 357/357, catálogo (92 itens), conteúdo, guardrail de bancada oficial 99,99, telefone/e-mail, NAP, schemas (1241 rotas / 2836 schemas, zero erros/avisos), metadata única, FAQ 1:1, imagens, sitemaps, indexabilidade e demais etapas. Log: `/tmp/exec-logs/bgexec_3zsrqa5ycs88g8dgtsvxdzhdxm.log`. Scripts/limites não alterados; relatórios alterados somente por timestamp restaurados.
+- **Validado / navegador:** Chromium/Playwright em 390/768/1440, reduced-motion e sem overflow horizontal nos diálogos verificados. Cozinha modal 3 térreos=700 e com aéreo/vão=1050; quiz 3 térreos=700 na revisão; equipamento novo até300=99,99; pacote TI com20min=299,99; TV44 polegadas/1000=30%=300. Origem confirmada em mensagem e registro **simulados**, com todas as escritas externas interceptadas e abertura externa substituída no teste. Nenhuma solicitação real, upload, e-mail ou WhatsApp enviado. QA e imagens em `/tmp/browser/round2/`. Escape, volta e revisão exercitados. Não é homologação de entrega real.
+- **Skills:** stack-tanstack-start, 0web-skill-router/discovery/design-system/ui-quality-gates, browser-testing e lead-capture-forms. Catálogo local suficiente; sem skills externas ou dependências novas. Marca, contratos e fontes locais preservados.
+- **Registro local:** SHA é o commit que introduz esta seção (consultar histórico por este checkpoint). PR/integração remota não confirmadas; não presumir atualização da PR #11.
+- **Pendente / separado:** revisão da OS prevista na seção F, não executada por instrução do proprietário. CI/Lighthouse remotos, conciliação com PR/HEAD oficial e publicação aguardam rodada/autorizações correspondentes. Não há resposta pendente sobre os três pontos da seção G.
+- **Bloqueado para publicação:** proprietário não autorizou publicar. Nenhuma mudança de banco, migrations, funções de servidor, segredos, infraestrutura ou dependências. Sem auditoria do banco/RLS real. Rollback focal: restaurar arquivos desta rodada a partir da base `999fc17c7` após conciliação, sem mexer em frentes paralelas.
+
+### Rotas e arquivos desta rodada
+
+Rotas principais: `/`, `/orcamento-quiz`, `/montagem-moveis`, `/termos-orcamento`, `/tabela-de-precos`, `/servicos`, `/como-funciona`, hidráulica local e páginas de serviço/localidade que consomem templates compartilhados. Rotas/canonicals/NAP mantidos; `/ordem-de-servico` não alterada.
+
+- `docs/STATUS_EXECUCAO.md`
+- `docs/operacao/marido-de-aluguel-precos-condicoes.md`
+- `roadmap.md`
+- `src/components/AboutServiceTemplate.tsx`
+- `src/components/BairroServicoPage.tsx`
+- `src/components/BrandCityPageTemplate.tsx`
+- `src/components/CategoryPricingBlock.tsx`
+- `src/components/EquipmentClassificationFields.tsx`
+- `src/components/Hero.tsx`
+- `src/components/HomeFAQ.tsx`
+- `src/components/HomeServicesQuickCTA.tsx`
+- `src/components/KitchenQuoteFields.tsx`
+- `src/components/LocalBusinessSchema.tsx`
+- `src/components/LocationPageTemplate.tsx`
+- `src/components/MediaRequiredNotice.tsx`
+- `src/components/MidPriceCTA.tsx`
+- `src/components/PriceSection.tsx`
+- `src/components/PriceWhatsAppCTA.tsx`
+- `src/components/QuickPriceEstimator.tsx`
+- `src/components/ServiceLocationPageTemplate.tsx`
+- `src/components/ServicePageTemplate.tsx`
+- `src/components/ServicePriceEstimator.tsx`
+- `src/components/SiloLocalTemplate.tsx`
+- `src/components/WhatsAppQuizDialog.tsx`
+- `src/config/informaticaPricing.ts`
+- `src/config/serviceMinimums.ts`
+- `src/config/servicePriceCatalog.ts`
+- `src/config/serviceStartingCopy.ts`
+- `src/data/informaticaPackages.ts`
+- `src/data/localFaqs.ts`
+- `src/data/pillarServices.ts`
+- `src/data/serviceCityFaqs.ts`
+- `src/data/servicoEnrichment.ts`
+- `src/lib/kitchenQuote.ts`
+- `src/lib/locationSchemas.ts`
+- `src/lib/projectSpec.ts`
+- `src/lib/triagemMessage.ts`
+- `src/pages/ComoFunciona.tsx`
+- `src/pages/HidraulicaLocal.tsx`
+- `src/pages/Index.tsx`
+- `src/pages/OrcamentoQuiz.tsx`
+- `src/pages/Servicos.tsx`
+- `src/pages/TabelaPrecos.tsx`
+- `src/pages/TermosOrcamento.tsx`
+- `src/pages/servicos/MontagemMoveis.tsx`
+- `src/seo/routesManifest.ts`
+- `src/test/ctaWhatsAppCopy.test.tsx`
+- `src/test/kitchenQuoteFields.test.tsx`
+- `src/test/round2Pricing.test.ts`
+- `src/pages/sobre/SobreMaridoAluguel.tsx`

@@ -56,7 +56,7 @@ const GROUP_META: Record<
     href: "/pintura",
     ctaService: "Pintura",
     intro:
-      "Valor inicial de R$ 19,99/m² em pintura interna (duas demãos, mão de obra). Medição confirmada no local; tinta e material à parte. Retoques rápidos a partir de R$ 99,99 por até 30 minutos.",
+      "Valor inicial de R$ 19,99/m² em pintura interna (duas demãos, mão de obra). Medição confirmada no local; tinta e material à parte. Retoques rápidos a partir de R$ 99,99 por até 20 minutos.",
   },
   "interfone-cftv": {
     href: "/interfones",
@@ -86,7 +86,7 @@ const GROUP_META: Record<
     href: "/marido-de-aluguel",
     ctaService: "Marido de aluguel",
     intro:
-      "Pequenos reparos e serviços gerais. Acionamento mínimo de R$ 99,99 por até 30 minutos, com hora técnica adicional quando o serviço se estende.",
+      "Pequenos reparos e serviços gerais. Acionamento mínimo de R$ 99,99 por até 20 minutos, com hora técnica adicional quando o serviço se estende.",
   },
 };
 
@@ -134,7 +134,7 @@ const TabelaPrecos = () => {
         acceptedAnswer: {
           "@type": "Answer",
           text:
-            "Cancelamento em até 24 horas após a coleta/agendamento mantém o valor de R$ 99,99 (diagnóstico). Após 24h, o valor mínimo passa para R$ 299,99 conforme os Termos de Orçamento.",
+            "Cancelamento em até 24 horas após a coleta mantém o valor de R$ 99,99 (diagnóstico). Após 24h, o valor mínimo passa para R$ 299,99 conforme os Termos de Orçamento.",
         },
       },
     ],
@@ -256,7 +256,7 @@ const TabelaPrecos = () => {
           <div className="container max-w-4xl text-sm text-muted-foreground leading-relaxed space-y-2">
             <p>
               <strong className="text-foreground">Política de valores:</strong>{" "}
-              Diagnóstico/visita técnica: R$ 99,99 (até 30 min). Valor mínimo por
+              Diagnóstico/visita técnica: R$ 99,99 (até 20 min). Valor mínimo por
               atendimento: R$ 99,99. Cancelamento em até 24h após a coleta: R$ 99,99.
               Após 24h: R$ 299,99.
             </p>

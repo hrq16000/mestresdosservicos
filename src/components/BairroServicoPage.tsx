@@ -25,7 +25,7 @@ const SERVICO_CONTEUDO: Record<string, { intro: string; itens: string[]; faq: { 
     intro: "Atendimento elétrico residencial e comercial com profissional NR-10. Diagnóstico, instalação de tomadas, troca de disjuntor, fiação e quadro de luz.",
     itens: ["Troca de disjuntor e DR", "Instalação de tomadas e interruptores", "Diagnóstico de curto-circuito", "Quadro de distribuição", "Aterramento e SPDA"],
     faq: [
-      { q: "Quanto custa um eletricista?", a: "A partir de R$ 99,99 para serviços de até 30 minutos. Visita técnica e orçamento gratuitos." },
+      { q: "Quanto custa um eletricista?", a: "A partir de R$ 99,99 para serviços de até 20 minutos. Visita técnica e orçamento gratuitos." },
       { q: "Atendem urgência elétrica?", a: "Sim, atendimento rápido em até 90 minutos no bairro pelo WhatsApp." },
     ],
   },
@@ -119,7 +119,7 @@ const serviceSchema = (data: BairroServicoEntry) => ({
     "@type": "Offer",
     price: "99.99",
     priceCurrency: "BRL",
-    description: "A partir de R$ 99,99 por até 30 minutos",
+    description: "A partir de R$ 99,99 por até 20 minutos",
   },
 });
 
@@ -291,7 +291,7 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
           </div>
         </nav>
 
-        {/* CTA direto: preço fixo R$ 99,99 + até 30 min — logo abaixo do hero */}
+        {/* CTA direto: preço fixo R$ 99,99 + até 20 min — logo abaixo do hero */}
         <PriceWhatsAppCTA
           service={data.servicoLabel}
           city={data.cidade}

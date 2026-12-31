@@ -39,7 +39,7 @@ const SiloLocalTemplate = ({ silo, city, citySlug }: Props) => {
     },
     {
       q: `Qual o valor mínimo do serviço?`,
-      a: `O atendimento começa em R$ 99,99 cobrindo visita + até 30 minutos de mão de obra. Peças e tempo extra são orçados antes da execução (CDC).`,
+      a: `O atendimento começa em R$ 99,99 cobrindo visita + até 20 minutos de mão de obra. Peças e tempo extra são orçados antes da execução (CDC).`,
     },
     {
       q: `Vocês emitem nota e dão garantia?`,
@@ -185,7 +185,7 @@ const SiloLocalTemplate = ({ silo, city, citySlug }: Props) => {
               Solicite um orçamento de {silo.title.toLowerCase()}
             </h2>
             <p className="text-secondary-foreground/80 mb-5">
-              A partir de <strong>R$ 99,99</strong> · até 30 minutos · resposta rápida.
+              A partir de <strong>R$ 99,99</strong> · até 20 minutos · resposta rápida.
             </p>
             <div className="flex justify-center">
               <WhatsAppCTAButton

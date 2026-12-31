@@ -10,6 +10,8 @@ interface Props {
   /** Etapa visível ao cliente (usado para variar a microcopy). */
   step?: "contato" | "quiz" | "agendamento" | "orcamento";
   className?: string;
+  /** Resumo com explicação disponível, para telas pequenas do funil. */
+  compact?: boolean;
 }
 
 const STEP_LABEL: Record<NonNullable<Props["step"]>, string> = {
@@ -22,8 +24,11 @@ const STEP_LABEL: Record<NonNullable<Props["step"]>, string> = {
 export const MEDIA_REQUIRED_HEADLINE =
   "Envio obrigatório de fotos e vídeos pelo WhatsApp";
 
-const MediaRequiredNotice = ({ step = "contato", className = "" }: Props) => {
+const MediaRequiredNotice = ({ step = "contato", className = "", compact = false }: Props) => {
   const label = STEP_LABEL[step];
+  const explanation = <p className="mt-0.5">
+    Para todos os serviços (residencial, B2B, Facilities, eletrônicos e premium), o envio de <strong>fotos e/ou vídeos curtos</strong> pelo WhatsApp é <strong>obrigatório</strong> {label}. Sem as imagens não conseguimos validar o escopo, garantir o preço, nem despachar o técnico.
+  </p>;
   return (
     <aside
       role="note"
@@ -37,12 +42,7 @@ const MediaRequiredNotice = ({ step = "contato", className = "" }: Props) => {
       </div>
       <div className="text-xs md:text-sm leading-snug">
         <p className="font-semibold">📸🎥 {MEDIA_REQUIRED_HEADLINE}</p>
-        <p className="mt-0.5">
-          Para todos os serviços (residencial, B2B, Facilities, eletrônicos e premium), o
-          envio de <strong>fotos e/ou vídeos curtos</strong> pelo WhatsApp é{" "}
-          <strong>obrigatório</strong> {label}. Sem as imagens não conseguimos validar o
-          escopo, garantir o preço, nem despachar o técnico.
-        </p>
+        {compact ? <details className="mt-1"><summary className="cursor-pointer">Por que enviar?</summary>{explanation}</details> : explanation}
       </div>
     </aside>
   );

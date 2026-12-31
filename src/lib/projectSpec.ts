@@ -43,7 +43,7 @@ export function buildProjectSpecMarkdown(): string {
   // 3. Valores por categoria
   lines.push(`## 3. Valores por serviço`);
   lines.push(`### 3.1 Padrão (Elétrica, Hidráulica, Pintura, Marido de Aluguel, Montagem)`);
-  lines.push(`- A partir de **R$ 99,99 por até 30 minutos**.`);
+  lines.push(`- A partir de **R$ 99,99 por até 20 minutos**.`);
   lines.push(`- Visita técnica/orçamento combinada por WhatsApp antes do deslocamento.`);
   lines.push("");
   lines.push(`### 3.2 Assistência Técnica (TV, som, eletrodomésticos)`);
@@ -57,7 +57,7 @@ export function buildProjectSpecMarkdown(): string {
   lines.push("");
   lines.push(`### 3.4 Reparo Eletrônico Avançado (MacBook, iPhone, GPU)`);
   lines.push(`- Diagnóstico em bancada (equipamento levado a um parceiro): **R$ 99,99**, sem compromisso.`);
-  lines.push(`- Coleta, entrega e visita técnica presencial até 30 min: **R$ 99,99** cada item.`);
+  lines.push(`- Coleta, entrega e visita técnica presencial até 20 min: **R$ 99,99** cada item.`);
   lines.push(`- Após 24h da coleta o valor mínimo passa a ser **R$ 299,99** (diagnóstico + coleta + tentativa de reparo compatível + entrega inclusos; peças à parte).`);
   lines.push(`- Rede nacional: o equipamento pode ser encaminhado para qualquer parceiro no Brasil.`);
   lines.push("");
@@ -182,7 +182,7 @@ export function buildCapitalSpecMarkdown(slug: string): string {
     `- \`name: "Mestre dos Serviços — ${cap.nome}/${cap.uf} (Parceiros)"\``,
     "- `address.addressLocality / addressRegion / addressCountry: BR`",
     "- `telephone: +5541997452053`",
-    "- `offers.lowPrice: 99.99` (BRL) — \"a partir de R$ 99,99 por até 30 minutos\"",
+    "- `offers.lowPrice: 99.99` (BRL) — \"a partir de R$ 99,99 por até 20 minutos\"",
     "- `disambiguatingDescription`: atribuição via prestadores parceiros credenciados",
     "",
     `## Regras-chave`,

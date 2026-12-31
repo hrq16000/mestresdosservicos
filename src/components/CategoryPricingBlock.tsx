@@ -5,7 +5,7 @@ import { trackClick } from "@/lib/track";
 
 /**
  * Bloco padronizado de pricing + conscientização de custos para landings de categoria.
- * - Faixa "a partir de R$ 99,99 / até 30 min"
+ * - Faixa "a partir de R$ 99,99 / até 20 min"
  * - Comparativo: orçamento WhatsApp grátis × visita técnica R$ 99,99 (abatida 100%)
  * - CTA "Agendar via WhatsApp" → abre o quiz global via evento `mds-open-quiz`
  */
@@ -40,7 +40,7 @@ const CategoryPricingBlock = ({ category }: CategoryPricingBlockProps) => {
               id="pricing-block-title"
               className="font-display text-2xl md:text-3xl font-bold mb-2"
             >
-              {category}: {installationActive ? INSTALLATION_PRICE_COPY : "a partir de R$ 99,99 · até 30 min"}
+              {category}: {installationActive ? INSTALLATION_PRICE_COPY : "a partir de R$ 99,99 · até 20 min"}
             </h2>
             <p className="text-foreground/70 text-base md:text-lg">
               Atendimento rápido em Curitiba e Região Metropolitana — orçamento sem compromisso pelo WhatsApp.
@@ -68,7 +68,7 @@ const CategoryPricingBlock = ({ category }: CategoryPricingBlockProps) => {
               </div>
               <p className="text-3xl font-bold mb-2">
                 R$ 99,99
-                <span className="text-sm font-medium text-foreground/60"> · até 30 min</span>
+                <span className="text-sm font-medium text-foreground/60"> · até 20 min</span>
               </p>
               <ul className="space-y-2 text-sm text-foreground/80">
                 <li className="flex gap-2"><Check className="w-4 h-4 text-primary mt-0.5 shrink-0" aria-hidden="true" />Diagnóstico técnico no local</li>

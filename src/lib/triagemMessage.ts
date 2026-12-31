@@ -28,7 +28,7 @@ export const buildTriagemMessage = (input: TriagemMessageInput): TriagemMessageB
     "*Solicitação de Triagem Premium — Mestre dos Serviços*",
     "",
     "💬 *Orçamento via WhatsApp: 100% grátis*",
-    "🛠️ *Visita técnica presencial: R$ 99,99 (até 30 min) — abatidos 100% se você aprovar o serviço.*",
+    "🛠️ *Visita técnica presencial: R$ 99,99 (até 20 min) — abatidos 100% se você aprovar o serviço.*",
     "",
     `*Cliente:* ${input.nome || "—"}`,
     `*Telefone:* ${input.telefone || "—"}`,
@@ -43,7 +43,7 @@ export const buildTriagemMessage = (input: TriagemMessageInput): TriagemMessageB
     "✅ Termos e Condições de Serviço e Garantia",
     "✅ Orçamento WhatsApp grátis · Visita R$ 99,99 (abatida 100% se fechar)",
     "",
-    "*Política comercial:* Orçamento por WhatsApp é 100% gratuito. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final caso o serviço seja aprovado.",
+    "*Política comercial:* Orçamento por WhatsApp é 100% gratuito. Visita técnica presencial = R$ 99,99 (até 20 min), abatidos integralmente do orçamento final caso o serviço seja aprovado.",
     "",
     "Aguardo orientação para coleta e início do diagnóstico.",
   ].join("\n");

@@ -102,7 +102,7 @@ const Servicos = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-foreground">Visita técnica presencial</h3>
-                      <p className="text-xs text-amber-700 font-semibold uppercase tracking-wide">R$ 99,99 · até 30 min</p>
+                      <p className="text-xs text-amber-700 font-semibold uppercase tracking-wide">R$ 99,99 · até 20 min</p>
                     </div>
                   </div>
                   <ul className="space-y-2 text-sm text-foreground">
@@ -136,7 +136,7 @@ const Servicos = () => {
                 <ol className="grid md:grid-cols-3 gap-4 text-sm">
                   {[
                     { n: 1, t: "Visita abatida", d: "R$ 99,99 da visita são descontados integralmente do valor final." },
-                    { n: 2, t: "Execução com garantia", d: "Serviços a partir de R$ 99,99 por até 30 min. Reparos: 90 dias de garantia." },
+                    { n: 2, t: "Execução com garantia", d: "Serviços a partir de R$ 99,99 por até 20 min. Reparos: 90 dias de garantia." },
                     { n: 3, t: "Pagamento ao final", d: "Pix, cartão ou dinheiro. Você só paga quando o serviço está concluído." },
                   ].map((s) => (
                     <li key={s.n} className="rounded-xl bg-muted/40 p-4 border border-border/60">

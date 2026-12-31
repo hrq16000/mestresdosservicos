@@ -18,7 +18,7 @@ interface Props {
 
 /**
  * Reusable CTA bloc displayed on the home and every service / city / bairro page.
- * Standardizes the "R$ 99,99 · até 30 minutos · WhatsApp" pattern so the offer
+ * Standardizes the "R$ 99,99 · até 20 minutos · WhatsApp" pattern so the offer
  * is presented identically across the entire site (CDC compliant).
  */
 const PriceWhatsAppCTA = ({
@@ -34,7 +34,7 @@ const PriceWhatsAppCTA = ({
     message ??
     `Olá! Quero um orçamento de ${service ?? "serviço"}${
       neighborhood ? ` no ${neighborhood}` : city ? ` em ${city}` : ""
-    }. Atende a partir de R$ 99,99 (até 30 min)?`;
+    }. Atende a partir de R$ 99,99 (até 20 min)?`;
   const href = `https://wa.me/5541997452053?text=${encodeURIComponent(text)}`;
 
   const inner = (
@@ -49,7 +49,7 @@ const PriceWhatsAppCTA = ({
             <BadgeDollarSign className="h-4 w-4" /> Preço fixo
           </span>
           <span className="inline-flex items-center gap-1">
-            <Clock className="h-4 w-4" /> até 30 minutos de serviço
+            <Clock className="h-4 w-4" /> até 20 minutos de serviço
           </span>
         </div>
       </div>
@@ -75,7 +75,7 @@ const PriceWhatsAppCTA = ({
   return (
     <section
       data-cta="price-whatsapp"
-      aria-label="Orçamento por WhatsApp a partir de R$ 99,99 em até 30 minutos"
+      aria-label="Orçamento por WhatsApp a partir de R$ 99,99 em até 20 minutos"
       className="bg-muted/40 py-10"
     >
       <div className="container">{inner}</div>

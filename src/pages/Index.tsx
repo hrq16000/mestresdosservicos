@@ -130,7 +130,7 @@ const Index = () => {
             "@type": "Offer",
             "price": "99.99",
             "priceCurrency": "BRL",
-            "description": "A partir de R$ 99,99 por até 30 minutos"
+            "description": "A partir de R$ 99,99 por até 20 minutos"
           }
         }
       },

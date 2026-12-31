@@ -3,6 +3,8 @@
  * Mantido em arquivo de dados para permitir lazy-load do quiz sem puxar todo
  * o componente quando apenas as labels/textos forem necessários.
  */
+import { INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
+import { BENCH_DIAGNOSIS_NOTE } from "@/config/serviceMinimums";
 export const INFORMATICA_PACKAGES = [
   {
     id: "orcamento-wpp",
@@ -14,19 +16,19 @@ export const INFORMATICA_PACKAGES = [
     id: "avulso",
     label: "Avulso — a partir de R$ 99,99 (até 20 minutos)",
     body:
-      "Atendimento avulso: visita técnica a partir de R$ 99,99 por até 30 minutos. Tempo adicional cobrado proporcionalmente. Ideal para tarefas pontuais (instalação de programa, configuração rápida, ajuste de rede).",
+      INFORMATICA_LOOSE_COPY,
   },
   {
     id: "pack2h",
-    label: "Pacote fechado até 2 horas — R$ 299,00",
+    label: "Pacote previamente combinado até 2 horas — R$ 299,99",
     body:
-      "Pacote fechado de até 2 horas por R$ 299,00 (peças não inclusas). Ideal para formatação, configuração de rede, limpeza e manutenção preventiva.",
+      INFORMATICA_PACKAGE_COPY,
   },
   {
     id: "coleta",
-    label: "Diagnóstico com coleta e entrega — a partir de R$ 360,00",
+    label: "Diagnóstico com coleta — R$ 99,99 / R$ 299,99",
     body:
-      "Coleta do equipamento, diagnóstico em bancada e devolução a partir de R$ 360,00. Inclui laudo técnico; orçamento de reparo é informado antes de qualquer execução.",
+      BENCH_DIAGNOSIS_NOTE,
   },
 ] as const;
 
