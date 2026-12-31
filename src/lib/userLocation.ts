@@ -153,7 +153,16 @@ const IP_PROVIDERS: IPProvider[] = [
   },
 ];
 
+let ipDetection: Promise<UserLocation | null> | null = null;
 export const detectByIP = async (): Promise<UserLocation | null> => {
+  const saved = getUserLocation();
+  if (saved?.city?.trim()) return saved;
+  if (ipDetection) return ipDetection;
+  ipDetection = detectMissingCityByIP();
+  try { return await ipDetection; } finally { ipDetection = null; }
+};
+
+const detectMissingCityByIP = async (): Promise<UserLocation | null> => {
   for (const p of IP_PROVIDERS) {
     try {
       const ctrl = new AbortController();
@@ -164,6 +173,8 @@ export const detectByIP = async (): Promise<UserLocation | null> => {
       const data = await res.json();
       const parsed = p.parse(data);
       if (!parsed?.city) continue;
+      const current = getUserLocation();
+      if (current?.city?.trim()) return current;
       return setUserLocation({
         city: String(parsed.city),
         neighborhood: undefined,

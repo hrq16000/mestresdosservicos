@@ -1,3 +1,8 @@
+import RequestIntentFields from "@/components/RequestIntentFields";
+import NeighborhoodSuggestions from "@/components/NeighborhoodSuggestions";
+import { RESOLUTION_DEADLINES, FAST_DIAGNOSIS_NOTICE, normalizeIntent, requestIntentLine } from "@/lib/requestTiming";
+import { getUserLocation, detectByIP } from "@/lib/userLocation";
+import { cityHasNoEmergency } from "@/config/cityMinimums";
 import { invokeFunction } from "@/lib/invokeFunction";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "@/lib/router-compat";
@@ -73,12 +78,7 @@ const ESCOPOS = [
   "Plantão 24h emergencial",
 ] as const;
 
-const URGENCIAS = [
-  { value: "emergencia", label: "Emergência (24h)", sla: "Resposta em até 30 min · visita em até 24h" },
-  { value: "esta_semana", label: "Esta semana", sla: "Resposta em até 2h · visita em 48–72h" },
-  { value: "ate_30_dias", label: "Até 30 dias", sla: "Resposta no mesmo dia útil · agenda no calendário" },
-  { value: "planejamento", label: "Planejamento / contrato", sla: "Resposta em até 1 dia útil · reunião com gestor" },
-] as const;
+const URGENCIAS = RESOLUTION_DEADLINES.map(label => ({ value: label, label, sla: label === RESOLUTION_DEADLINES[0] ? FAST_DIAGNOSIS_NOTICE : "Data do atendimento confirmada após avaliação." }));
 
 const FUNNEL_STEPS = [
   { n: 1, t: "Análise do escopo", d: "Engenheiro de plantão revisa categorias e urgência." },
@@ -95,7 +95,7 @@ const Schema = z.object({
   telefone: z.string().trim().min(10, "Telefone inválido").max(20),
   cidade: z.string().trim().max(80).optional().or(z.literal("")),
   unidades: z.coerce.number().int().min(1).max(5000).optional(),
-  urgencia: z.enum(["emergencia", "esta_semana", "ate_30_dias", "planejamento"]),
+  urgencia: z.enum(RESOLUTION_DEADLINES),
   escopos: z.array(z.string()).min(1, "Selecione pelo menos uma categoria"),
   mensagem: z.string().trim().min(10, "Descreva o escopo (mínimo 10 caracteres)").max(2000),
   has_preventive_contract: z.enum(["sim", "nao", "nao_sei"]),
@@ -147,7 +147,13 @@ const B2BIntake = () => {
       ? initialSegment
       : "condominio",
   );
-  const [urgencia, setUrgencia] = useState<string>("esta_semana");
+  const [urgencia, setUrgencia] = useState<string>("");
+  const [intent, setIntent] = useState("");
+  const [city, setCity] = useState(initialCity);
+  const [neighborhood, setNeighborhood] = useState("");
+  useEffect(() => { let cancelled = false; void detectByIP().then(loc => { if (!cancelled && loc) { setCity(c => c || loc.city); if (!initialCity || initialCity === loc.city) setNeighborhood(n => n || loc.neighborhood || ""); } }); return () => { cancelled = true; }; }, [initialCity]);
+  const noEmergency = cityHasNoEmergency(city);
+  useEffect(() => { if (noEmergency) setEscopos(xs => xs.filter(x => x !== "Plantão 24h emergencial")); }, [noEmergency]);
   const [escopos, setEscopos] = useState<string[]>([]);
   const [preventivo, setPreventivo] = useState<"sim" | "nao" | "nao_sei">("nao_sei");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -175,6 +181,7 @@ const B2BIntake = () => {
 
   const onSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
+    if (!normalizeIntent(intent) || !urgencia || !city.trim() || !neighborhood.trim()) { toast({ title: "Confira objetivo, prazo, cidade e bairro.", variant: "destructive" }); return; }
     const fd = new FormData(ev.currentTarget);
     const raw = {
       segmento,
@@ -207,14 +214,16 @@ const B2BIntake = () => {
 
     const urgenciaObj = URGENCIAS.find((u) => u.value === parsed.data.urgencia);
     const urgenciaLabel = urgenciaObj?.label ?? parsed.data.urgencia;
-    const slaLabel = urgenciaObj?.sla ?? "";
+    const slaLabel = noEmergency ? "Somente com agendamento; não atendemos emergência." : urgenciaObj?.sla ?? "";
     const hasPreventiveBool = parsed.data.has_preventive_contract === "sim";
     const showWarrantyRecommendation = parsed.data.has_preventive_contract !== "sim";
     const escoposLine = parsed.data.escopos.join(", ");
     const mensagemCompleta = [
       `Protocolo: ${protocol}`,
       `Segmento: ${SEGMENT_LABEL[segmento]}`,
-      `Urgência: ${urgenciaLabel}`,
+      requestIntentLine(intent),
+      `Prazo para resolver: ${urgenciaLabel}`,
+      `Local: ${neighborhood}, ${city}`,
       slaLabel ? `SLA estimado: ${slaLabel}` : null,
       `Categorias: ${escoposLine}`,
       parsed.data.unidades ? `Unidades/itens: ${parsed.data.unidades}` : null,
@@ -255,7 +264,7 @@ const B2BIntake = () => {
         segment: segmento,
         city: parsed.data.cidade,
         organization: parsed.data.organizacao,
-        extra: `Protocolo ${protocol} — ${urgenciaLabel}. Categorias: ${escoposLine}.\n\n${parsed.data.mensagem}`,
+        extra: `Protocolo ${protocol}. ${requestIntentLine(intent)}. Prazo para resolver: ${urgenciaLabel}. Bairro: ${neighborhood}. Categorias: ${escoposLine}.\n\n${parsed.data.mensagem}`,
       });
 
       // Tracking + notificação ao admin (best-effort, não bloqueia UI).
@@ -284,7 +293,7 @@ const B2BIntake = () => {
           urgencia: urgenciaLabel,
           sla_label: slaLabel,
           escopos: parsed.data.escopos,
-          mensagem: parsed.data.mensagem,
+          mensagem: mensagemCompleta,
           has_preventive_contract:
             parsed.data.has_preventive_contract === "nao_sei" ? null : hasPreventiveBool,
           origem: `intake:${segmento}`,
@@ -423,6 +432,7 @@ const B2BIntake = () => {
             </div>
           ) : (
             <form onSubmit={onSubmit} className="space-y-6 rounded-xl border border-border bg-card p-6 shadow-card" noValidate>
+              <RequestIntentFields id="b2b-intent" value={intent} onChange={setIntent} />
               {/* Segmento */}
               <div>
                 <Label className="text-base font-semibold">1. Qual é o seu perfil?</Label>
@@ -454,7 +464,7 @@ const B2BIntake = () => {
                 <Label className="text-base font-semibold">2. Categorias do escopo *</Label>
                 <p className="text-xs text-foreground/80 mb-2">Selecione tudo que se aplica.</p>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                  {ESCOPOS.map((e) => {
+                  {ESCOPOS.filter(e => !noEmergency || e !== "Plantão 24h emergencial").map((e) => {
                     const active = escopos.includes(e);
                     return (
                       <button
@@ -477,25 +487,16 @@ const B2BIntake = () => {
 
               {/* Urgência */}
               <div>
-                <Label className="text-base font-semibold">3. Urgência / SLA *</Label>
+                <Label htmlFor="b2b-deadline" className="text-base font-semibold">Em quanto tempo quer resolver?</Label>
                 <Select value={urgencia} onValueChange={setUrgencia}>
-                  <SelectTrigger className="mt-2"><SelectValue placeholder="Selecione a urgência" /></SelectTrigger>
+                  <SelectTrigger id="b2b-deadline" className="mt-2"><SelectValue placeholder="Selecione o prazo" /></SelectTrigger>
                   <SelectContent>
                     {URGENCIAS.map((u) => (
                       <SelectItem key={u.value} value={u.value}>{u.label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
-                <div className="mt-2 text-xs text-foreground/70 rounded-md border border-border/60 bg-muted/30 p-2">
-                  <strong>SLA estimado:</strong>{" "}
-                  {URGENCIAS.find((u) => u.value === urgencia)?.sla}
-                </div>
-                {urgencia === "emergencia" && (
-                  <div className="flex items-center gap-2 mt-2 text-xs text-destructive">
-                    <AlertTriangle className="h-3.5 w-3.5" />
-                    Atendimento emergencial: confirmaremos disponibilidade imediata por WhatsApp.
-                  </div>
-                )}
+                {urgencia === RESOLUTION_DEADLINES[0] && <p className="mt-2 text-xs text-muted-foreground">{noEmergency ? `Em ${city}, somente com agendamento. Não atendemos emergência.` : FAST_DIAGNOSIS_NOTICE}</p>}
               </div>
 
               {/* Contrato preventivo */}
@@ -570,9 +571,10 @@ const B2BIntake = () => {
                     <Input id="organizacao" name="organizacao" maxLength={160} defaultValue={initialOrg} />
                   </div>
                   <div>
-                    <Label htmlFor="cidade" className="text-xs">Cidade / bairro</Label>
-                    <Input id="cidade" name="cidade" maxLength={80} defaultValue={initialCity} placeholder="Curitiba — Batel" />
+                    <Label htmlFor="cidade" className="text-xs">Cidade</Label>
+                    <Input id="cidade" name="cidade" maxLength={80} value={city} onChange={e => { setCity(e.target.value); setNeighborhood(""); }} placeholder="Cidade do atendimento" />
                   </div>
+                  <div><Label htmlFor="b2b-neighborhood">Bairro</Label><Input id="b2b-neighborhood" name="bairro" value={neighborhood} onChange={e => setNeighborhood(e.target.value)} maxLength={120} /><NeighborhoodSuggestions city={city} value={neighborhood} onChange={setNeighborhood} /></div>
                   <div>
                     <Label htmlFor="email" className="text-xs">E-mail *</Label>
                     <Input id="email" name="email" type="email" required maxLength={160} aria-invalid={!!errors.email} />

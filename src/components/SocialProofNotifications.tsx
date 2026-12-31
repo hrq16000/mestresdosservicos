@@ -1,3 +1,4 @@
+import { detectByIP } from "@/lib/userLocation";
 import { useState, useEffect, useCallback } from "react";
 import { X, MapPin, Clock, Users, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -68,9 +69,8 @@ const SocialProofNotifications = () => {
   useEffect(() => {
     const detectCity = async () => {
       try {
-        const response = await fetch("https://ipapi.co/json/");
-        const data = await response.json();
-        if (data.city) {
+        const data = await detectByIP();
+        if (data?.city) {
           const detectedCity = data.city;
           const matchedCity = DEFAULT_CITIES.find(city => 
             detectedCity.toLowerCase().includes(city.toLowerCase()) ||
@@ -79,7 +79,7 @@ const SocialProofNotifications = () => {
           setUserCity(matchedCity || detectedCity);
         }
       } catch (error) {
-        setUserCity(DEFAULT_CITIES[Math.floor(Math.random() * DEFAULT_CITIES.length)]);
+        setUserCity("sua região");
       }
     };
     detectCity();
@@ -97,7 +97,7 @@ const SocialProofNotifications = () => {
   const generateNotification = useCallback((): Notification => {
     const types: Array<"activity" | "demand" | "availability"> = ["activity", "demand", "availability"];
     const type = types[Math.floor(Math.random() * types.length)];
-    const city = Math.random() > 0.3 ? userCity : DEFAULT_CITIES[Math.floor(Math.random() * DEFAULT_CITIES.length)];
+    const city = userCity;
 
     let message = "";
     let icon: "location" | "clock" | "users" = "location";

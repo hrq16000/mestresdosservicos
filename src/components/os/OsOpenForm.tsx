@@ -1,4 +1,9 @@
-import { useMemo, useState } from "react";
+import RequestIntentFields from "@/components/RequestIntentFields";
+import NeighborhoodSuggestions from "@/components/NeighborhoodSuggestions";
+import { RESOLUTION_DEADLINES, FAST_DIAGNOSIS_NOTICE, normalizeIntent, requestIntentLine } from "@/lib/requestTiming";
+import { getUserLocation, detectByIP } from "@/lib/userLocation";
+import { cityHasNoEmergency } from "@/config/cityMinimums";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,7 +31,7 @@ import { invokeFunction } from "@/lib/invokeFunction";
 
 const PHONE = "5541997452053";
 
-const URGENCIES = ["Hoje / emergência", "Nas próximas 24h", "Esta semana", "Sem pressa — só orçamento"];
+const URGENCIES = RESOLUTION_DEADLINES;
 
 const MAX_FILES = 6;
 const MAX_IMAGE_MB = 10;
@@ -43,10 +48,17 @@ type OsMedia = { url: string; path?: string; name: string; type: string };
 const OsOpenForm = () => {
   const [categoryId, setCategoryId] = useState<OsCategoryId>("informatica");
   const [item, setItem] = useState("");
-  const [urgency, setUrgency] = useState(URGENCIES[1] as string);
+  const [urgency, setUrgency] = useState("");
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
+  const [intent, setIntent] = useState("");
   const [city, setCity] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
+  useEffect(() => {
+    let cancelled = false;
+    void detectByIP().then(loc => { if (!cancelled && loc) { setCity(c => c || loc.city); setNeighborhood(n => n || loc.neighborhood || ""); } });
+    return () => { cancelled = true; };
+  }, []);
   const [address, setAddress] = useState("");
   const [description, setDescription] = useState("");
   const [acceptRules, setAcceptRules] = useState(false);
@@ -61,6 +73,7 @@ const OsOpenForm = () => {
   const modality = useMemo(() => resolveModality(categoryId, item), [categoryId, item]);
 
   const valid =
+    !!normalizeIntent(intent) && !!urgency && city.trim().length >= 2 && neighborhood.trim().length >= 2 &&
     item.trim().length > 0 &&
     name.trim().length >= 3 &&
     whatsapp.replace(/\D/g, "").length >= 10 &&
@@ -103,8 +116,8 @@ const OsOpenForm = () => {
       const { protocol } = await submitServiceOrder({
         name,
         whatsapp,
-        address: [address, city].filter(Boolean).join(" — "),
-        description: `[${category.label} · ${item} · ${MODALITY_LABEL[modality]} · ${urgency}] ${description}`,
+        address: [address, neighborhood, city].filter(Boolean).join(" — "),
+        description: `[${category.label} · ${item} · ${MODALITY_LABEL[modality]} · ${urgency}] ${requestIntentLine(intent)} | Bairro: ${neighborhood} | ${description}`,
         mediaRefs: media.map((m) => ({ url: m.url, path: m.path, name: m.name, type: m.type })),
         acceptedTerms: true,
         acceptedNoRefund: true,
@@ -115,8 +128,8 @@ const OsOpenForm = () => {
         categoryId,
         item,
         modality,
-        description,
-        city,
+        description: [requestIntentLine(intent), description].join("\n"),
+        city: `${neighborhood}, ${city}`,
         address,
         urgency,
         mediaUrls: media.map((m) => m.url),
@@ -134,8 +147,8 @@ const OsOpenForm = () => {
             modalidade: MODALITY_LABEL[modality],
             urgencia: urgency,
             cidade: city,
-            bairro: "",
-            descricao: description.slice(0, 300),
+            bairro: neighborhood,
+            descricao: [requestIntentLine(intent), `Bairro: ${neighborhood}`, description].join("\n").slice(0, 300),
             midias: media.length,
           },
         },
@@ -200,6 +213,7 @@ const OsOpenForm = () => {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" aria-label="Abertura de Ordem de Serviço">
+      <RequestIntentFields id="os-intent" value={intent} onChange={setIntent} />
       <fieldset className="space-y-3">
         <legend className="font-display text-lg font-bold text-foreground">1. Qual serviço você precisa?</legend>
         <div className="flex flex-wrap gap-2">
@@ -240,10 +254,10 @@ const OsOpenForm = () => {
             </Select>
           </div>
           <div>
-            <Label htmlFor="os-urgency">Urgência</Label>
+            <Label htmlFor="os-urgency">Em quanto tempo quer resolver?</Label>
             <Select value={urgency} onValueChange={setUrgency}>
               <SelectTrigger id="os-urgency">
-                <SelectValue />
+                <SelectValue placeholder="Selecione o prazo" />
               </SelectTrigger>
               <SelectContent>
                 {URGENCIES.map((u) => (
@@ -255,6 +269,7 @@ const OsOpenForm = () => {
             </Select>
           </div>
         </div>
+        {urgency === RESOLUTION_DEADLINES[0] && <p className="text-xs text-muted-foreground">{cityHasNoEmergency(city) ? `Em ${city}, somente com agendamento. Não atendemos emergência.` : FAST_DIAGNOSIS_NOTICE}</p>}
         {item && (
           <p className="rounded-lg border border-primary/20 bg-primary/5 p-3 text-sm text-foreground">
             Modalidade definida: <strong>{MODALITY_LABEL[modality]}</strong>{" "}
@@ -285,9 +300,10 @@ const OsOpenForm = () => {
             />
           </div>
           <div>
-            <Label htmlFor="os-city">Cidade / bairro</Label>
-            <Input id="os-city" value={city} onChange={(e) => setCity(e.target.value)} maxLength={120} placeholder="Curitiba — Batel" />
+            <Label htmlFor="os-city">Cidade</Label>
+            <Input id="os-city" value={city} onChange={(e) => { setCity(e.target.value); setNeighborhood(""); }} maxLength={120} placeholder="Cidade do atendimento" />
           </div>
+          <div><Label htmlFor="os-neighborhood">Bairro</Label><Input id="os-neighborhood" value={neighborhood} onChange={e => setNeighborhood(e.target.value)} maxLength={120} /><NeighborhoodSuggestions city={city} value={neighborhood} onChange={setNeighborhood} /></div>
           <div>
             <Label htmlFor="os-address">Endereço (coleta ou visita)</Label>
             <Input id="os-address" value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200} placeholder="Rua, número, complemento" />

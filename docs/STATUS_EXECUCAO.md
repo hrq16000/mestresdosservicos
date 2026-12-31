@@ -145,3 +145,18 @@ Rotas principais: `/`, `/orcamento-quiz`, `/montagem-moveis`, `/termos-orcamento
 - `src/test/kitchenQuoteFields.test.tsx`
 - `src/test/round2Pricing.test.ts`
 - `src/pages/sobre/SobreMaridoAluguel.tsx`
+
+## Triagem — 31/12/2026 (plano aprovado)
+- Em andamento: base local `11facad9e`; intenção/prazo compartilhados, localização consistente e texto neutro nos funis existentes. Skills: stack-tanstack-start, ssr-boundaries, browser-testing, 0web-skill-router/discovery/design-system/ui-quality-gates. Catálogo local suficiente; nenhuma skill/dependência externa adicionada.
+- Reprodução controlada inicial: resposta IP Curitiba substituiu localização manual SJP no site durante abertura; teste interrompido por locator cujo título mudou. Corrigir guarda central e repetir com locator estável.
+- Escopo: somente frontend e testes; sem banco/infra/segredos/publicação. Bairro: quiz possui coluna própria; OS/B2B não possuem, preservar no endereço/descrição/mensagem existentes, sem migration.
+- Publicação e preços da produção: aguardar pedido explícito; commit não comprova deploy. Sem confirmação remota de main/PR/CI neste ambiente.
+
+### Triagem — fechamento da rodada (31/12/2026)
+- Implementado: intenção explícita no início; quatro prazos; aviso diagnóstico ≠ reparo; remoção do framing de seguro, contadores duplicados e repetição comercial. Cidade guardada preservada na consulta central, inclusive chamada concorrente e edição durante consulta. Prompt global deixa de pedir GPS quando já existe cidade. Avisos do site reutilizam a mesma cidade.
+- Funis: modal, quiz online e alias `/orcamento`, OS, videogame, intake B2B e formulário B2B compacto. Bairro vai para `quiz_submissions.bairro`; OS e B2B não têm coluna bairro no contrato versionado: endereço/descrição/mensagem existentes conservam o bairro, sem inventar coluna/migration.
+- Acesso empresarial: `/facilities` não renderizava Outlet e ocultava os filhos. Página inicial movida para index e parent passa a Outlet; `/facilities/abrir-chamado` exercitado no navegador. Sem reescrever as páginas irmãs. Novas escolhas ficam em `requestTiming.ts`; sem dependências novas.
+- Validado: suíte completa 725/725 em 46 arquivos (`bun run test --maxWorkers=1`); build-errors mais recente `build OK` (18:01:05 UTC). Primeira suíte com 2 workers teve timeout de importação; serial passou sem relaxar limite. Teste B2B usa mock de ResizeObserver e chamadas de serviço, sem envio.
+- Navegador: modal até revisão em 390/768/1440; São José dos Pinhais/Centro preservados, zero consultas IP com cidade guardada. Quiz e `/orcamento`, OS, B2B e videogame exercitados; Colombo/Piraquara sem emergência; Escape/teclado, reduced-motion e texto neutro do equipamento verificados. Evidências locais `/tmp/browser/triagem-after` e `/tmp/browser/triagem-details`; nenhuma solicitação real enviada, nenhum banco consultado/alterado. Não comprova entrega de produção.
+- Produção consultada, não publicada nesta rodada: `https://www.mestredosservicos.com.br/tabela-de-precos`, navegador mostrou elétrica R$149,99/ponto e fechadura eletrônica R$300. Existe texto antigo "Serviços rápidos em até 30 minutos". Mantido fora do escopo de preços desta rodada; revisar antes de qualquer publicação solicitada. Nenhuma nova publicação, PR/main/CI remota ou atualização do Cloud atribuída a este commit.
+- Prévia: usar `/#agendamento`, `/orcamento-quiz`, `/ordem-de-servico`, `/facilities/abrir-chamado` e `/conserto-video-game`. Rollback: restaurar somente os arquivos desta rodada a partir da base `11facad9e`, preservando trabalhos paralelos. Publicação aguarda pedido explícito e confirmação real no domínio.

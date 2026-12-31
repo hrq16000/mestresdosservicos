@@ -370,7 +370,7 @@ const ConsertoVideoGame = () => {
                 onClick={() => setQuizOpen(true)}
                 className="cta-shine gap-2 bg-secondary text-secondary-foreground hover:bg-secondary/90"
               >
-                <Gamepad2 className="h-5 w-5" /> Quiz rápido (3 passos)
+                <Gamepad2 className="h-5 w-5" /> Iniciar atendimento
               </Button>
             </div>
           </div>

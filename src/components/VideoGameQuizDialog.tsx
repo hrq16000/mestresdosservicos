@@ -1,4 +1,9 @@
-import { useState } from "react";
+import RequestIntentFields from "@/components/RequestIntentFields";
+import NeighborhoodSuggestions from "@/components/NeighborhoodSuggestions";
+import { RESOLUTION_DEADLINES, FAST_DIAGNOSIS_NOTICE, normalizeIntent, requestIntentLine } from "@/lib/requestTiming";
+import { getUserLocation, detectByIP } from "@/lib/userLocation";
+import { cityHasNoEmergency } from "@/config/cityMinimums";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -40,14 +45,15 @@ const DEFEITOS = [
   "Outro defeito",
 ];
 
-const PRAZOS = [
-  "Hoje (urgente)",
-  "Esta semana",
-  "Sem pressa, só orçamento",
-];
+const PRAZOS = RESOLUTION_DEADLINES;
 
 const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
   const [step, setStep] = useState(0);
+  const [intent, setIntent] = useState("");
+  const [intentSeen, setIntentSeen] = useState(false);
+  const [city, setCity] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
+  useEffect(() => { if (!open) return; let cancelled = false; void detectByIP().then(loc => { if (!cancelled && loc) { setCity(c => c || loc.city); setNeighborhood(n => n || loc.neighborhood || ""); } }); return () => { cancelled = true; }; }, [open]);
   const [console, setConsole] = useState("");
   const [defeito, setDefeito] = useState("");
   const [prazo, setPrazo] = useState("");
@@ -55,6 +61,7 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
 
   const reset = () => {
     setStep(0);
+    setIntent(""); setIntentSeen(false);
     setConsole("");
     setDefeito("");
     setPrazo("");
@@ -68,7 +75,9 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
 
   const send = () => {
     const lines = [
-      "Olá! Quero orçamento para conserto de videogame.",
+      "Olá! Preciso de atendimento para meu videogame.",
+      requestIntentLine(intent),
+      `Local: ${neighborhood}, ${city}`,
       contextLabel ? `Página de origem: ${contextLabel}` : null,
       nome ? `Meu nome: ${nome}` : null,
       `Console: ${console}`,
@@ -87,14 +96,14 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
 
   return (
     <Dialog open={open} onOpenChange={(o) => (o ? onOpenChange(o) : close())}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90dvh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Gamepad2 className="h-5 w-5 text-secondary" />
-            Quiz rápido — Conserto de Videogame
+            Conserto de Videogame — {intentSeen ? step + 2 : 1}/4
           </DialogTitle>
           <DialogDescription>
-            3 passos para já enviar a mensagem certa no WhatsApp. Diagnóstico R$ 90, reparo a partir de R$ 300.
+            Conte o problema e confira o pedido antes de enviar.
           </DialogDescription>
         </DialogHeader>
 
@@ -110,7 +119,8 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
           ))}
         </div>
 
-        {step === 0 && (
+        {!intentSeen && <RequestIntentFields id="vg-intent" value={intent} onChange={setIntent} />}
+        {intentSeen && step === 0 && (
           <div className="space-y-2">
             <Label className="text-sm">Qual é o seu console?</Label>
             <div className="grid gap-2">
@@ -132,7 +142,7 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
           </div>
         )}
 
-        {step === 1 && (
+        {intentSeen && step === 1 && (
           <div className="space-y-2">
             <Label className="text-sm">Qual é o defeito principal?</Label>
             <div className="grid gap-2">
@@ -154,10 +164,10 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
           </div>
         )}
 
-        {step === 2 && (
+        {intentSeen && step === 2 && (
           <div className="space-y-3">
             <div>
-              <Label className="text-sm">Qual o prazo desejado?</Label>
+              <Label className="text-sm">Em quanto tempo quer resolver?</Label>
               <div className="grid gap-2 mt-2">
                 {PRAZOS.map((p) => (
                   <button
@@ -175,6 +185,9 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
                 ))}
               </div>
             </div>
+            {prazo === RESOLUTION_DEADLINES[0] && <p className="text-xs text-muted-foreground">{cityHasNoEmergency(city) ? `Em ${city}, somente com agendamento. Não atendemos emergência.` : FAST_DIAGNOSIS_NOTICE}</p>}
+            <div><Label htmlFor="vg-city">Cidade</Label><Input id="vg-city" value={city} onChange={e => { setCity(e.target.value); setNeighborhood(""); }} maxLength={120} /></div>
+            <div><Label htmlFor="vg-neighborhood">Bairro</Label><Input id="vg-neighborhood" value={neighborhood} onChange={e => setNeighborhood(e.target.value)} maxLength={120} /><NeighborhoodSuggestions city={city} value={neighborhood} onChange={setNeighborhood} /></div>
             <div>
               <Label htmlFor="vg-nome" className="text-sm">
                 Seu nome (opcional)
@@ -191,11 +204,11 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
         )}
 
         <DialogFooter className="flex-row justify-between gap-2 mt-2">
-          {step > 0 ? (
+          {intentSeen ? (
             <Button
               variant="outline"
               size="sm"
-              onClick={() => setStep((s) => s - 1)}
+              onClick={() => { if (step === 0) setIntentSeen(false); else setStep(s => s - 1); }}
               className="gap-1"
             >
               <ArrowLeft className="h-4 w-4" /> Voltar
@@ -203,17 +216,17 @@ const VideoGameQuizDialog = ({ open, onOpenChange, contextLabel }: Props) => {
           ) : (
             <span />
           )}
-          {step < 2 ? (
+          {!intentSeen || step < 2 ? (
             <Button
               size="sm"
-              disabled={!canNext}
-              onClick={() => setStep((s) => s + 1)}
+              disabled={intentSeen ? !canNext : !normalizeIntent(intent)}
+              onClick={() => { if (!intentSeen) setIntentSeen(true); else setStep(s => s + 1); }}
               className="gap-1"
             >
               Próximo <ArrowRight className="h-4 w-4" />
             </Button>
           ) : (
-            <Button size="sm" disabled={!prazo} onClick={send} className="gap-2">
+            <Button size="sm" disabled={!prazo || !city.trim() || !neighborhood.trim()} onClick={send} className="gap-2">
               <MessageCircle className="h-4 w-4" /> Enviar no WhatsApp
             </Button>
           )}

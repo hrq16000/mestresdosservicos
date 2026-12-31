@@ -1,0 +1,33 @@
+import { describe, expect, it, vi } from "vitest";
+import { render, screen, fireEvent, waitFor, cleanup } from "@testing-library/react";
+import B2BQuickForm from "@/components/facilities/B2BQuickForm";
+const { invoke, navigate } = vi.hoisted(() => ({ invoke: vi.fn(), navigate: vi.fn() }));
+vi.mock("@/lib/invokeFunction", () => ({ invokeFunction: invoke }));
+vi.mock("@/lib/router-compat", () => ({ useNavigate: () => navigate }));
+vi.mock("@/lib/trackB2B", () => ({ trackB2B: vi.fn() }));
+vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
+vi.mock("@/lib/userLocation", () => ({ detectByIP: async () => ({ city: "São José dos Pinhais", neighborhood: "Centro", source: "manual" }) }));
+describe("registro B2B no mecanismo existente", () => {
+  it("envia objetivo, prazo e bairro sem usar Curitiba como cidade fixa", async () => {
+    vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
+    invoke.mockResolvedValue({ data: { ok: true, protocol: "TESTE-B2B", waUrl: "https://example.invalid" }, error: null });
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    render(<B2BQuickForm />);
+    await waitFor(() => expect(screen.getByLabelText("Cidade")).toHaveValue("São José dos Pinhais"));
+    expect(screen.getByLabelText("Bairro")).toHaveValue("Centro");
+    fireEvent.click(screen.getByRole("radio", { name: "Estou pesquisando valores" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Nas próximas 72 horas" }));
+    fireEvent.change(screen.getByLabelText("Nome do responsável"), { target: { value: "Cliente Teste" } });
+    fireEvent.change(screen.getByLabelText("Empresa / Condomínio"), { target: { value: "Empresa Teste" } });
+    fireEvent.change(screen.getByLabelText("E-mail corporativo"), { target: { value: "teste@example.invalid" } });
+    fireEvent.change(screen.getByLabelText("WhatsApp / telefone"), { target: { value: "41999990000" } });
+    fireEvent.click(screen.getByRole("checkbox"));
+    fireEvent.submit(screen.getByRole("form", { name: "Formulário de orçamento B2B" }));
+    await waitFor(() => expect(invoke).toHaveBeenCalled());
+    expect(invoke).toHaveBeenCalledWith("b2b-intake", expect.objectContaining({ body: expect.objectContaining({ cidade: "São José dos Pinhais", mensagem: expect.stringContaining("Bairro: Centro") }) }));
+    const payload = invoke.mock.calls[0]?.[1]?.body;
+    expect(payload.mensagem).toContain("Objetivo: Estou pesquisando valores");
+    expect(payload.mensagem).toContain("Prazo para resolver: Nas próximas 72 horas");
+    open.mockRestore(); cleanup(); vi.unstubAllGlobals();
+  });
+});

@@ -78,3 +78,8 @@
 - **CI de 144676e:** 662/662 unitários, TypeScript, build, 27/27 rotas SSR e Facilities E2E/A11y nos dois Nodes PASS; Media PASS. Lighthouse iniciou corretamente (Nitro 2026-12-04) e encontrou métricas reais fora do budget: home TBT/LCP, rotas assistência/informática TBT, local/eletricista-batel-curitiba CLS e duas PDPs CLS; relatórios 47602573838 e 47602573888. Não alterar limites para maquiar resultado. E2E geral em execução na inspeção.
 - **Decisão do proprietário:** Lovable Cloud gerenciado, sem Supabase dedicado/acessível. Somente GitHub. Publicação via main expressamente autorizada. Substituição do gate remoto impossível por controle local fail-closed de integridade do backend (baseline `839b016cd414122262a5dd8f8a620b3a9b8ae733`) e indicadores de credenciais em diff, com testes e relatório. Não equivale à auditoria do banco em execução; nenhuma credencial, conexão, migração, alteração de backend ou intervenção Lovable. Baseline remoto histórico intacto; nenhuma atualização automática de baseline.
 - **Evidência:** árvore da PR comparada à main; nenhuma alteração nos arquivos existentes de backend/integrations/configuração. CI nova obrigatória para provar gate local. README confirma sync GitHub → Lovable; publicação efetiva não é garantida pelo merge sozinho.
+
+## Triagem — plano aprovado 31/12/2026
+- [x] Unificar intenção e quatro prazos nos funis modal, quiz, OS, videogame e B2B.
+- [x] Preservar cidade guardada, reaproveitar bairro e corrigir tom/repetições.
+- [x] Testes e prévia 390/768/1440 sem envio; registrar resultados, sem publicar.

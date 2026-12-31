@@ -1,5 +1,12 @@
+import RequestIntentFields from "@/components/RequestIntentFields";
+import NeighborhoodSuggestions from "@/components/NeighborhoodSuggestions";
+import { RESOLUTION_DEADLINES, FAST_DIAGNOSIS_NOTICE, normalizeIntent, requestIntentLine } from "@/lib/requestTiming";
+import { detectByIP } from "@/lib/userLocation";
+import { cityHasNoEmergency } from "@/config/cityMinimums";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { invokeFunction } from "@/lib/invokeFunction";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { z } from "zod";
 import { Building2, Loader2, MessageCircle } from "lucide-react";
@@ -46,10 +53,16 @@ const B2BQuickForm = ({
   const { toast } = useToast();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [intent, setIntent] = useState("");
+  const [deadline, setDeadline] = useState("");
+  const [city, setCity] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
+  useEffect(() => { let cancelled = false; void detectByIP().then(loc => { if (!cancelled && loc) { setCity(c => c || loc.city); setNeighborhood(n => n || loc.neighborhood || ""); } }); return () => { cancelled = true; }; }, []);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleSubmit = async (ev: React.FormEvent<HTMLFormElement>) => {
     ev.preventDefault();
+    if (!normalizeIntent(intent) || !deadline || !city.trim() || !neighborhood.trim()) { toast({ title: "Confira objetivo, prazo, cidade e bairro." }); return; }
     const fd = new FormData(ev.currentTarget);
     const raw = {
       nome: String(fd.get("nome") || ""),
@@ -78,9 +91,9 @@ const B2BQuickForm = ({
           organizacao: data.organizacao,
           email: data.email,
           telefone: data.telefone,
-          mensagem: data.mensagem || null,
+          mensagem: [requestIntentLine(intent), `Prazo para resolver: ${deadline}`, `Bairro: ${neighborhood}`, data.mensagem].filter(Boolean).join("\n").slice(0, 800),
           segmento: segment,
-          cidade: "Curitiba",
+          cidade: city,
           origem: surface,
         },
       });
@@ -91,7 +104,8 @@ const B2BQuickForm = ({
       const waUrl: string = resp.waUrl ?? buildB2BWhatsAppLink({
         segment,
         organization: data.organizacao,
-        extra: `Protocolo: ${protocol}.`,
+        city,
+        extra: `Protocolo: ${protocol}. ${requestIntentLine(intent)}. Prazo para resolver: ${deadline}. Bairro: ${neighborhood}.`,
       });
 
       trackB2B({
@@ -149,18 +163,24 @@ const B2BQuickForm = ({
       className={`rounded-2xl border border-border bg-card p-6 shadow-sm ${className}`}
       aria-label="Formulário de orçamento B2B"
     >
+      <RequestIntentFields id={`quick-${surface}`} value={intent} onChange={setIntent} />
+      <fieldset className="my-4 space-y-2"><legend className="text-sm font-medium">Em quanto tempo quer resolver?</legend><RadioGroup value={deadline} onValueChange={setDeadline} aria-label="Em quanto tempo quer resolver?">{RESOLUTION_DEADLINES.map((value, i) => <Label key={value} htmlFor={`${surface}-deadline-${i}`} className="flex min-h-11 items-center gap-2 rounded-lg border border-border p-3 text-sm"><RadioGroupItem id={`${surface}-deadline-${i}`} value={value} />{value}</Label>)}</RadioGroup>
+      {deadline === RESOLUTION_DEADLINES[0] && <p className="text-xs text-muted-foreground">{cityHasNoEmergency(city) ? `Em ${city}, somente com agendamento. Não atendemos emergência.` : FAST_DIAGNOSIS_NOTICE}</p>}</fieldset>
       <MediaRequiredNotice step="contato" className="mb-4" />
       <div className="flex items-center gap-2 mb-4">
         <div className="w-9 h-9 rounded-lg bg-secondary/15 text-primary flex items-center justify-center">
           <Building2 className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="font-display font-bold text-foreground">Orçamento B2B</h3>
-          <p className="text-xs text-foreground/80">Resposta humana em minutos via WhatsApp</p>
+          <h3 className="font-display font-bold text-foreground">Pedido B2B</h3>
+          <p className="text-xs text-foreground/80">Atendimento pelo WhatsApp</p>
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-3">
+        {field(`${surface}-city`, "Cidade", { value: city, onChange: e => { setCity(e.target.value); setNeighborhood(""); }, maxLength: 120 })}
+        {field(`${surface}-neighborhood`, "Bairro", { value: neighborhood, onChange: e => setNeighborhood(e.target.value), maxLength: 120 })}
+        <NeighborhoodSuggestions city={city} value={neighborhood} onChange={setNeighborhood} />
         {field("nome", "Nome do responsável", { type: "text", required: true, autoComplete: "name", maxLength: 120 })}
         {field("organizacao", "Empresa / Condomínio", { type: "text", required: true, maxLength: 160 })}
         {field("email", "E-mail corporativo", { type: "email", required: true, autoComplete: "email", maxLength: 180 })}

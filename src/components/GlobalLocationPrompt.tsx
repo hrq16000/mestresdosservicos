@@ -19,11 +19,12 @@ const GlobalLocationPrompt = () => {
       if (localStorage.getItem(ASK_KEY)) return;
       // Já temos uma localização salva (manual/IP/GPS)? Não pergunta de novo.
       const existing = getUserLocation();
-      if (existing && existing.source === "gps") return;
+      if (existing?.city) return;
     } catch {}
 
     let triggered = false;
     const onScroll = () => {
+      if (getUserLocation()?.city) { cleanup(); return; }
       if (triggered) return;
       triggered = true;
       cleanup();
@@ -65,6 +66,7 @@ const GlobalLocationPrompt = () => {
             const a = data?.address || {};
             const city = a.city || a.town || a.village || a.municipality || a.county || "";
             const neighborhood = a.suburb || a.neighbourhood || a.quarter || a.city_district || "";
+            if (getUserLocation()?.city) return;
             if (city || neighborhood) {
               setUserLocation({
                 city: city || "",

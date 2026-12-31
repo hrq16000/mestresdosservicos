@@ -1,3 +1,5 @@
+import RequestIntentFields from "@/components/RequestIntentFields";
+import { RESOLUTION_DEADLINES, FAST_DIAGNOSIS_NOTICE, normalizeIntent, requestIntentLine } from "@/lib/requestTiming";
 import KitchenQuoteFields, { KitchenQuoteReview } from "@/components/KitchenQuoteFields";
 import { newKitchenDraft, estimateKitchen, kitchenSummary } from "@/lib/kitchenQuote";
 import { estimateInformatica, INFORMATICA_LOOSE_COPY, INFORMATICA_PACKAGE_COPY } from "@/config/informaticaPricing";
@@ -49,7 +51,6 @@ function readCampaignParams() {
     return { campaign: false, source: "" };
   }
 }
-import { isHojeAvailableBrasilia } from "@/lib/urgencyWindow";
 import { detectByGPSDetailed, detectByIP, setUserLocation, getUserLocation, getGeoPermissionState } from "@/lib/userLocation";
 import { BAIRROS_TOP } from "@/data/bairroServicos";
 import { findCanonicalBairro } from "@/lib/bairroMatch";
@@ -93,29 +94,23 @@ function defaultDurations() {
   ];
 }
 
-const URGENCIES_ALL = [
-  { value: "agora", label: "Hoje / agora", multiplier: 1.15 },
-  { value: "24h", label: "Nas próximas 24 h", multiplier: 1.05 },
-  { value: "semana", label: "Esta semana", multiplier: 1.0 },
-  { value: "agendar", label: "Quero apenas agendar", multiplier: 1.0 },
-];
-const URGENCIES = isHojeAvailableBrasilia()
-  ? URGENCIES_ALL
-  : URGENCIES_ALL.filter((u) => u.value !== "agora");
+const URGENCIES = RESOLUTION_DEADLINES.map((label, i) => ({ value: label, label, multiplier: [1.15, 1.05, 1, 1][i] ?? 1 }));
 
 const CITIES = ["Curitiba", "São José dos Pinhais", "Pinhais", "Colombo", "Piraquara", "Araucária", "Campo Largo"];
 
 const fmt = (n: number) =>
   n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 2 });
 
-const STEP_LABELS = ["Serviço", "Local", "Tamanho", "Urgência", "Contato"];
+const STEP_LABELS = ["Serviço", "Local", "Tamanho", "Prazo", "Contato"];
 
 const OrcamentoQuiz = () => {
   const [{ campaign: campaignMode, source: campaignSource }] = useState(readCampaignParams);
   const [submitted, setSubmitted] = useState(false);
   const [step, setStep] = useState(0);
+  const [intent, setIntent] = useState("");
+  const [intentSeen, setIntentSeen] = useState(false);
   const [serviceSlug, setServiceSlug] = useState(campaignMode ? "marido" : SERVICES[0].slug);
-  const [city, setCity] = useState(campaignMode ? "São José dos Pinhais" : "Curitiba");
+  const [city, setCity] = useState("");
   const [bairro, setBairro] = useState("");
   const [duration, setDuration] = useState("20");
   const [kitchenKind, setKitchenKind] = useState("");
@@ -128,14 +123,10 @@ const OrcamentoQuiz = () => {
   const installSummary = installationSummary(installationDraft);
   const installQuote = draftEstimate(installationDraft);
   const installationReady = validInstallationScope(installationDraft) && installDescription.trim().length >= 5;
-  const [urgency, setUrgency] = useState("semana");
+  const [urgency, setUrgency] = useState("");
   const [extras, setExtras] = useState(newQuizExtras);
-  // Colombo e Piraquara não têm emergência: a opção "Hoje / agora" some.
   const noEmergency = cityHasNoEmergency(city);
-  const urgencies = noEmergency ? URGENCIES.filter((u) => u.value !== "agora") : URGENCIES;
-  useEffect(() => {
-    if (noEmergency && urgency === "agora") setUrgency("semana");
-  }, [noEmergency, urgency]);
+  const urgencies = URGENCIES.map(u => noEmergency && u.value === RESOLUTION_DEADLINES[0] ? { ...u, multiplier: 1 } : u);
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
@@ -178,10 +169,10 @@ const OrcamentoQuiz = () => {
   useEffect(() => {
     const last = getLastConfirmedAddress();
     const saved = getUserLocation();
-    const cityCandidate = last?.city || saved?.city || "";
+    const cityCandidate = saved?.city || last?.city || "";
     const matched = CITIES.find((c) => c.toLowerCase() === cityCandidate.toLowerCase());
     if (matched) setCity(matched);
-    const nb = last?.neighborhood || saved?.neighborhood;
+    const nb = saved?.neighborhood || (last?.city === cityCandidate ? last.neighborhood : undefined);
     if (nb) setBairro((b) => b || nb);
     if (matched) {
       setBairroSuggestions(
@@ -202,6 +193,8 @@ const OrcamentoQuiz = () => {
     let cancelled = false;
 
     (async () => {
+      const saved = getUserLocation();
+      if (saved?.city) return;
       const perm = await getGeoPermissionState();
       if (cancelled) return;
 
@@ -287,7 +280,7 @@ const OrcamentoQuiz = () => {
   const result = useMemo(() => {
     const svc = SERVICES.find((s) => s.slug === serviceSlug) ?? SERVICES[0];
     const dur = svc.durations.find((d) => d.value === duration) ?? svc.durations[0];
-    const urg = URGENCIES.find((u) => u.value === urgency) ?? URGENCIES[0];
+    const urg = urgencies.find((u) => u.value === urgency) ?? urgencies[0];
     // Piso efetivo = o maior entre os pisos aplicáveis (cidade, elétrica não-rápida).
     const floorCtx = { city, electricalNonQuick: svc.slug === "eletrica" && extras.electricalKind === "other" };
     const floorCents = effectiveMinimumCents(floorCtx);
@@ -314,15 +307,18 @@ const OrcamentoQuiz = () => {
   }, [serviceSlug, duration, urgency, city, extras, kitchenKind, kitchen, tiMode]);
 
   const next = () => {
+    if (!intentSeen) { if (!normalizeIntent(intent)) { toast.error("Escolha o objetivo do pedido."); return; } setIntentSeen(true); return; }
+    if (step === 3 && !urgency) { toast.error("Selecione o prazo."); return; }
     if (step === 2 && kitchenKind === "modulada" && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { toast.error("Revise a cozinha: até 2 portas por módulo térreo."); return; }
     if (step === 2 && serviceSlug === "informatica" && estimateInformatica(Number(duration), tiMode) === null) { toast.error("A sessão de informática é limitada a 2 horas."); return; }
     if (step === 2 && installationActive && !installationReady) { toast.error("Informe o escopo e quantidades/tempo válidos, ou escolha sob orçamento."); return; }
     setStep((s) => Math.min(s + 1, STEP_LABELS.length - 1));
   };
-  const prev = () => setStep((s) => Math.max(s - 1, 0));
+  const prev = () => { if (step === 0) setIntentSeen(false); else setStep(s => Math.max(s - 1, 0)); };
 
   const buildMessage = () => [
-    "Olá! Acabei de fazer um *orçamento rápido* no site.",
+    requestIntentLine(intent),
+    "Olá! Fiz uma solicitação pelo site.",
     `*Serviço:* ${result.svc.label}`,
     `*Cidade:* ${city}${bairro ? " — " + bairro : ""}`,
     endereco.trim() ? `*Endereço:* ${endereco.trim()}` : "",
@@ -331,7 +327,7 @@ const OrcamentoQuiz = () => {
     installationActive ? (installSummary || "Valor sob orçamento, a confirmar antes da execução.") : `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}`,
     result.extraLine ? `*Detalhe do pedido:* ${result.extraLine}` : "",
     result.minimumNotice ? `*Mínimo aplicável:* ${result.minimumNotice}` : "",
-    `*Urgência:* ${result.urg.label}`,
+    `*Prazo para resolver:* ${result.urg.label}`,
     nome ? `*Nome:* ${nome}` : "",
     telefone ? `*WhatsApp:* ${telefone}` : "",
     campaignMode ? "Cadastro pela campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 20 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
@@ -339,6 +335,8 @@ const OrcamentoQuiz = () => {
   ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
+    if (!urgency) { setStep(3); toast.error("Selecione o prazo."); return; }
+    if (!normalizeIntent(intent)) { setStep(0); setIntentSeen(false); toast.error("Escolha o objetivo do pedido."); return; }
     if (serviceSlug === "informatica" && estimateInformatica(Number(duration), tiMode) === null) { setStep(2); toast.error("A sessão de informática é limitada a 2 horas."); return; }
     if (serviceSlug === "montagem" && kitchenKind === "modulada" && ["invalid", "manual"].includes(estimateKitchen(kitchen).status)) { setStep(2); toast.error("Revise a cozinha."); return; }
     if (installationActive && !installationReady) { setStep(2); toast.error("Revise o pedido e a estimativa."); return; }
@@ -365,9 +363,9 @@ const OrcamentoQuiz = () => {
       }
     }
     setLoading(true);
-    const baseDesc = installationActive
-      ? `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${installDescription} | ${installSummary || "Sob orçamento"} | Urgência: ${result.urg.label}`
-      : `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Urgência: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`;
+    const baseDesc = requestIntentLine(intent) + " | " + (installationActive
+      ? `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${installDescription} | ${installSummary || "Sob orçamento"} | Prazo para resolver: ${result.urg.label}`
+      : `Quiz: ${result.svc.label} | ${city}${bairro ? " - " + bairro : ""} | ${result.dur.label} | Prazo para resolver: ${result.urg.label} | Faixa: ${fmt(result.min)}–${fmt(result.max)}`);
     // UTMs: `quiz_submissions` não tem colunas próprias de UTM (migrations
     // conferidas em 28/12/2026). Interim sem quebrar o insert: anexar as
     // UTMs capturadas (URL atual + persistidas) à descrição, respeitando o
@@ -467,21 +465,22 @@ const OrcamentoQuiz = () => {
             <p className="text-muted-foreground mt-2 text-sm md:text-base">
               {campaignMode
                 ? "Campanha com foco em São José dos Pinhais e nos bairros Boqueirão e Hauer (Curitiba). Cadastre o serviço com fotos e detalhes: o orçamento é grátis somente por escrito, após a triagem. Mínimo/visita R$ 99,99 até 20 minutos, material à parte."
-                : "4 perguntas rápidas e você recebe uma faixa de preço com base em centenas de serviços já realizados em Curitiba e Região Metropolitana."}
+                : "Conte o que precisa e confira uma estimativa antes de falar com o atendimento."}
             </p>
           </header>
 
           <div className="max-w-2xl mx-auto mb-3">
             <div className="flex items-center justify-between text-xs text-muted-foreground mb-1.5">
-              <span>Etapa {step + 1} de {STEP_LABELS.length} — {STEP_LABELS[step]}</span>
-              <span>{Math.round(((step + 1) / STEP_LABELS.length) * 100)}%</span>
+              <span>Etapa {intentSeen ? step + 2 : 1} de {STEP_LABELS.length + 1} — {intentSeen ? STEP_LABELS[step] : "Objetivo"}</span>
+              <span>{Math.round(((intentSeen ? step + 2 : 1) / (STEP_LABELS.length + 1)) * 100)}%</span>
             </div>
-            <Progress value={((step + 1) / STEP_LABELS.length) * 100} className="h-2" />
+            <Progress value={((intentSeen ? step + 2 : 1) / (STEP_LABELS.length + 1)) * 100} className="h-2" />
           </div>
 
           <Card className="max-w-2xl mx-auto p-5 md:p-7">
             <MediaRequiredNotice step="orcamento" compact className="mb-5" />
-            {step === 0 && (
+            {!intentSeen && <RequestIntentFields id="online-intent" value={intent} onChange={setIntent} />}
+            {intentSeen && step === 0 && (
               <section>
                 <h2 className="font-display text-xl font-bold mb-3">Que tipo de serviço você precisa?</h2>
                 <div className="grid sm:grid-cols-2 gap-2">
@@ -500,7 +499,7 @@ const OrcamentoQuiz = () => {
               </section>
             )}
 
-            {step === 1 && (
+            {intentSeen && step === 1 && (
               <section className="space-y-4">
                 <h2 className="font-display text-xl font-bold">Onde será o atendimento?</h2>
                 <Button
@@ -570,17 +569,18 @@ const OrcamentoQuiz = () => {
                   <p className="text-[11px] text-muted-foreground -mt-3">{geoNotice}</p>
                 )}
                 <div className="space-y-1">
-                  <Label>Cidade</Label>
-                  <Select value={city} onValueChange={(v) => { setCity(v); setCityTouched(true); setAddressConfirmed(false); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
+                  <Label htmlFor="online-city">Cidade</Label>
+                  <Select value={city} onValueChange={(v) => { setCity(v); setBairro(""); setCityTouched(true); setAddressConfirmed(false); setBairroSuggestions(BAIRROS_TOP.filter((b) => b.cidade === v).slice(0, 6).map((b) => b.bairro)); }}>
+                    <SelectTrigger id="online-city"><SelectValue /></SelectTrigger>
                     <SelectContent className="bg-background z-50">
                       {CITIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label>Bairro (opcional)</Label>
+                  <Label htmlFor="online-neighborhood">Bairro</Label>
                   <Input
+                    id="online-neighborhood"
                     ref={bairroInputRef}
                     list="orc-bairros-history"
                     value={bairro}
@@ -634,8 +634,9 @@ const OrcamentoQuiz = () => {
                   )}
                 </div>
                 <div className="space-y-1">
-                  <Label>Endereço (opcional)</Label>
+                  <Label htmlFor="online-address">Endereço</Label>
                   <Input
+                    id="online-address"
                     list="orc-enderecos-history"
                     value={endereco}
                     onChange={(e) => { setEndereco(e.target.value); setAddressConfirmed(false); }}
@@ -682,7 +683,7 @@ const OrcamentoQuiz = () => {
               </section>
             )}
 
-            {step === 2 && (
+            {intentSeen && step === 2 && (
               <section className="space-y-3">
                 <h2 className="font-display text-xl font-bold">Qual o tamanho do serviço?</h2>
                 {installationActive ? <>
@@ -711,13 +712,13 @@ const OrcamentoQuiz = () => {
               </section>
             )}
 
-            {step === 3 && (
+            {intentSeen && step === 3 && (
               <section className="space-y-3">
-                <h2 className="font-display text-xl font-bold">Qual a urgência?</h2>
+                <h2 className="font-display text-xl font-bold">Em quanto tempo quer resolver?</h2>
                 <RadioGroup value={urgency} onValueChange={setUrgency} className="space-y-2">
                   {urgencies.map((u) => (
                     <Label key={u.value} htmlFor={`urg-${u.value}`} className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-muted/40">
-                      <RadioGroupItem id={`urg-${u.value}`} value={u.value} />
+                      <RadioGroupItem id={`urg-${u.value}`} value={u.value} aria-label={u.label} />
                       <div>
                         <div className="text-sm font-medium">{u.label}</div>
                         {!installationActive && u.multiplier > 1 && (
@@ -727,12 +728,13 @@ const OrcamentoQuiz = () => {
                     </Label>
                   ))}
                 </RadioGroup>
+                {urgency === RESOLUTION_DEADLINES[0] && !noEmergency && <p className="text-xs text-muted-foreground">{FAST_DIAGNOSIS_NOTICE}</p>}
                 {noEmergency && <p className="text-xs font-medium text-amber-800 dark:text-amber-200">Não atendemos emergência em {city}: somente com agendamento, conforme disponibilidade.</p>}
                 <p className="text-xs text-muted-foreground">{OUT_OF_HOURS_NOTICE} Domingos e feriados contam como fora do horário.</p>
               </section>
             )}
 
-            {step === 4 && (
+            {intentSeen && step === 4 && (
               <section className="space-y-4">
                 {installationActive ? <>
                   <InstallationQuoteReview value={installationDraft} />
@@ -809,7 +811,7 @@ const OrcamentoQuiz = () => {
 
             {step < 4 && (
               <div className="flex items-center justify-between mt-6 pt-4 border-t">
-                <Button variant="ghost" onClick={prev} disabled={step === 0}>
+                <Button variant="ghost" onClick={prev} disabled={step === 0 && !intentSeen}>
                   <ChevronLeft className="h-4 w-4 mr-1" /> Voltar
                 </Button>
                 <Button onClick={next} variant="default">

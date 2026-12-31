@@ -237,6 +237,7 @@ import { Route as MontagemMoveisVargemGrandePinhaisRouteImport } from './routes/
 import { Route as MontagemMoveisVilaTarumaPinhaisRouteImport } from './routes/montagem-moveis-vila-taruma-pinhais'
 import { Route as MontagemMoveisWeissopolisPinhaisRouteImport } from './routes/montagem-moveis-weissopolis-pinhais'
 import { Route as MontagemMoveisXaximCuritibaRouteImport } from './routes/montagem-moveis-xaxim-curitiba'
+import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as OrcamentoQuizRouteImport } from './routes/orcamento-quiz'
 import { Route as OrdemDeServicoRouteImport } from './routes/ordem-de-servico'
 import { Route as OutraCidadeRouteImport } from './routes/outra-cidade'
@@ -365,6 +366,7 @@ import { Route as ClienteEntrarRouteImport } from './routes/cliente.entrar'
 import { Route as ConsertoVideoGameBairroSlugRouteImport } from './routes/conserto-video-game/$bairroSlug'
 import { Route as ConstrucaoSlugRouteImport } from './routes/construcao/$slug'
 import { Route as EletronicosSlugRouteImport } from './routes/eletronicos/$slug'
+import { Route as FacilitiesIndexRouteImport } from './routes/facilities/index'
 import { Route as FacilitiesAbrirChamadoRouteImport } from './routes/facilities/abrir-chamado'
 import { Route as FacilitiesAltoPadraoRouteImport } from './routes/facilities/alto-padrao'
 import { Route as FacilitiesCasesRouteImport } from './routes/facilities/cases'
@@ -1643,6 +1645,11 @@ const MontagemMoveisXaximCuritibaRoute =
     path: '/montagem-moveis-xaxim-curitiba',
     getParentRoute: () => rootRouteImport,
   } as any)
+const OrcamentoRoute = OrcamentoRouteImport.update({
+  id: '/orcamento',
+  path: '/orcamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrcamentoQuizRoute = OrcamentoQuizRouteImport.update({
   id: '/orcamento-quiz',
   path: '/orcamento-quiz',
@@ -2297,6 +2304,11 @@ const EletronicosSlugRoute = EletronicosSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => EletronicosRoute,
 } as any)
+const FacilitiesIndexRoute = FacilitiesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => FacilitiesRoute,
+} as any)
 const FacilitiesAbrirChamadoRoute = FacilitiesAbrirChamadoRouteImport.update({
   id: '/abrir-chamado',
   path: '/abrir-chamado',
@@ -2768,6 +2780,7 @@ export interface FileRoutesByFullPath {
   '/montagem-moveis-vila-taruma-pinhais': typeof MontagemMoveisVilaTarumaPinhaisRoute
   '/montagem-moveis-weissopolis-pinhais': typeof MontagemMoveisWeissopolisPinhaisRoute
   '/montagem-moveis-xaxim-curitiba': typeof MontagemMoveisXaximCuritibaRoute
+  '/orcamento': typeof OrcamentoRoute
   '/orcamento-quiz': typeof OrcamentoQuizRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/outra-cidade': typeof OutraCidadeRoute
@@ -2928,6 +2941,7 @@ export interface FileRoutesByFullPath {
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
   '/cliente/': typeof ClienteIndexRoute
+  '/facilities/': typeof FacilitiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -3062,7 +3076,6 @@ export interface FileRoutesByTo {
   '/entrar-atendente': typeof EntrarAtendenteRoute
   '/excluir-meus-dados': typeof ExcluirMeusDadosRoute
   '/exclusao-de-dados': typeof ExclusaoDeDadosRoute
-  '/facilities': typeof FacilitiesRouteWithChildren
   '/faq-assistencia-tecnica': typeof FaqAssistenciaTecnicaRoute
   '/faq-cftv': typeof FaqCftvRoute
   '/faq-eletrica': typeof FaqEletricaRoute
@@ -3170,6 +3183,7 @@ export interface FileRoutesByTo {
   '/montagem-moveis-vila-taruma-pinhais': typeof MontagemMoveisVilaTarumaPinhaisRoute
   '/montagem-moveis-weissopolis-pinhais': typeof MontagemMoveisWeissopolisPinhaisRoute
   '/montagem-moveis-xaxim-curitiba': typeof MontagemMoveisXaximCuritibaRoute
+  '/orcamento': typeof OrcamentoRoute
   '/orcamento-quiz': typeof OrcamentoQuizRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/outra-cidade': typeof OutraCidadeRoute
@@ -3330,6 +3344,7 @@ export interface FileRoutesByTo {
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
   '/cliente': typeof ClienteIndexRoute
+  '/facilities': typeof FacilitiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -3573,6 +3588,7 @@ export interface FileRoutesById {
   '/montagem-moveis-vila-taruma-pinhais': typeof MontagemMoveisVilaTarumaPinhaisRoute
   '/montagem-moveis-weissopolis-pinhais': typeof MontagemMoveisWeissopolisPinhaisRoute
   '/montagem-moveis-xaxim-curitiba': typeof MontagemMoveisXaximCuritibaRoute
+  '/orcamento': typeof OrcamentoRoute
   '/orcamento-quiz': typeof OrcamentoQuizRoute
   '/ordem-de-servico': typeof OrdemDeServicoRoute
   '/outra-cidade': typeof OutraCidadeRoute
@@ -3733,6 +3749,7 @@ export interface FileRoutesById {
   '/servicos/upgrade-ssd-ram': typeof ServicosUpgradeSsdRamRoute
   '/tecnicos/$slug': typeof TecnicosSlugRoute
   '/cliente/': typeof ClienteIndexRoute
+  '/facilities/': typeof FacilitiesIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/api/fn/$name': typeof ApiFnNameRoute
   '/blog/categoria/$categorySlug': typeof BlogCategoriaCategorySlugRouteWithChildren
@@ -3977,6 +3994,7 @@ export interface FileRouteTypes {
     | '/montagem-moveis-vila-taruma-pinhais'
     | '/montagem-moveis-weissopolis-pinhais'
     | '/montagem-moveis-xaxim-curitiba'
+    | '/orcamento'
     | '/orcamento-quiz'
     | '/ordem-de-servico'
     | '/outra-cidade'
@@ -4137,6 +4155,7 @@ export interface FileRouteTypes {
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
     | '/cliente/'
+    | '/facilities/'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -4271,7 +4290,6 @@ export interface FileRouteTypes {
     | '/entrar-atendente'
     | '/excluir-meus-dados'
     | '/exclusao-de-dados'
-    | '/facilities'
     | '/faq-assistencia-tecnica'
     | '/faq-cftv'
     | '/faq-eletrica'
@@ -4379,6 +4397,7 @@ export interface FileRouteTypes {
     | '/montagem-moveis-vila-taruma-pinhais'
     | '/montagem-moveis-weissopolis-pinhais'
     | '/montagem-moveis-xaxim-curitiba'
+    | '/orcamento'
     | '/orcamento-quiz'
     | '/ordem-de-servico'
     | '/outra-cidade'
@@ -4539,6 +4558,7 @@ export interface FileRouteTypes {
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
     | '/cliente'
+    | '/facilities'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -4781,6 +4801,7 @@ export interface FileRouteTypes {
     | '/montagem-moveis-vila-taruma-pinhais'
     | '/montagem-moveis-weissopolis-pinhais'
     | '/montagem-moveis-xaxim-curitiba'
+    | '/orcamento'
     | '/orcamento-quiz'
     | '/ordem-de-servico'
     | '/outra-cidade'
@@ -4941,6 +4962,7 @@ export interface FileRouteTypes {
     | '/servicos/upgrade-ssd-ram'
     | '/tecnicos/$slug'
     | '/cliente/'
+    | '/facilities/'
     | '/.lovable/oauth/consent'
     | '/api/fn/$name'
     | '/blog/categoria/$categorySlug'
@@ -5184,6 +5206,7 @@ export interface RootRouteChildren {
   MontagemMoveisVilaTarumaPinhaisRoute: typeof MontagemMoveisVilaTarumaPinhaisRoute
   MontagemMoveisWeissopolisPinhaisRoute: typeof MontagemMoveisWeissopolisPinhaisRoute
   MontagemMoveisXaximCuritibaRoute: typeof MontagemMoveisXaximCuritibaRoute
+  OrcamentoRoute: typeof OrcamentoRoute
   OrcamentoQuizRoute: typeof OrcamentoQuizRoute
   OrdemDeServicoRoute: typeof OrdemDeServicoRoute
   OutraCidadeRoute: typeof OutraCidadeRoute
@@ -6888,6 +6911,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MontagemMoveisXaximCuritibaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/orcamento': {
+      id: '/orcamento'
+      path: '/orcamento'
+      fullPath: '/orcamento'
+      preLoaderRoute: typeof OrcamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orcamento-quiz': {
       id: '/orcamento-quiz'
       path: '/orcamento-quiz'
@@ -7784,6 +7814,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EletronicosSlugRouteImport
       parentRoute: typeof EletronicosRoute
     }
+    '/facilities/': {
+      id: '/facilities/'
+      path: '/'
+      fullPath: '/facilities/'
+      preLoaderRoute: typeof FacilitiesIndexRouteImport
+      parentRoute: typeof FacilitiesRoute
+    }
     '/facilities/abrir-chamado': {
       id: '/facilities/abrir-chamado'
       path: '/abrir-chamado'
@@ -8274,6 +8311,7 @@ interface FacilitiesRouteChildren {
   FacilitiesManutencaoPredialCuritibaRoute: typeof FacilitiesManutencaoPredialCuritibaRoute
   FacilitiesOQueEFacilitiesRoute: typeof FacilitiesOQueEFacilitiesRoute
   FacilitiesZeladoriaPredialCuritibaRoute: typeof FacilitiesZeladoriaPredialCuritibaRoute
+  FacilitiesIndexRoute: typeof FacilitiesIndexRoute
 }
 
 const FacilitiesRouteChildren: FacilitiesRouteChildren = {
@@ -8291,6 +8329,7 @@ const FacilitiesRouteChildren: FacilitiesRouteChildren = {
   FacilitiesOQueEFacilitiesRoute: FacilitiesOQueEFacilitiesRoute,
   FacilitiesZeladoriaPredialCuritibaRoute:
     FacilitiesZeladoriaPredialCuritibaRoute,
+  FacilitiesIndexRoute: FacilitiesIndexRoute,
 }
 
 const FacilitiesRouteWithChildren = FacilitiesRoute._addFileChildren(
@@ -8649,6 +8688,7 @@ const rootRouteChildren: RootRouteChildren = {
   MontagemMoveisVilaTarumaPinhaisRoute: MontagemMoveisVilaTarumaPinhaisRoute,
   MontagemMoveisWeissopolisPinhaisRoute: MontagemMoveisWeissopolisPinhaisRoute,
   MontagemMoveisXaximCuritibaRoute: MontagemMoveisXaximCuritibaRoute,
+  OrcamentoRoute: OrcamentoRoute,
   OrcamentoQuizRoute: OrcamentoQuizRoute,
   OrdemDeServicoRoute: OrdemDeServicoRoute,
   OutraCidadeRoute: OutraCidadeRoute,
