@@ -102,7 +102,7 @@ const TVCostEstimator = ({ context = "TV", onResult }: TVCostEstimatorProps) => 
   const wpp = useMemo(() => {
     if (!result) return "https://wa.me/5541997452053";
     const msg = encodeURIComponent(
-      `Olá! Usei o estimador no site para minha ${context}.\n\n• Sintoma: ${result.label}\n• Tamanho: ${result.sizeLabel}\n• Faixa estimada: ${formatBRL(result.min)} a ${formatBRL(result.max)}\n\nPreciso de orçamento real (coleta + diagnóstico R$ 90).`,
+      `Olá! Usei o estimador no site para minha ${context}.\n\n• Sintoma: ${result.label}\n• Tamanho: ${result.sizeLabel}\n• Faixa estimada: ${formatBRL(result.min)} a ${formatBRL(result.max)}\n\nPreciso de orçamento real (coleta + diagnóstico R$ 99,99).`,
     );
     return `https://wa.me/5541997452053?text=${msg}`;
   }, [result, context]);
@@ -167,7 +167,7 @@ const TVCostEstimator = ({ context = "TV", onResult }: TVCostEstimatorProps) => 
           <p className="text-sm text-foreground/80 mb-3">{result.tip}</p>
           <p className="text-xs text-muted-foreground mb-3 flex items-start gap-1.5">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-            Estimativa apenas. O valor final é fechado após diagnóstico em bancada (R$ 90 com coleta) e
+            Estimativa apenas. O valor final é fechado após diagnóstico em bancada (R$ 99,99 com coleta) e
             sempre aprovado por escrito por você antes da execução, conforme o CDC.
           </p>
           <a

@@ -205,7 +205,7 @@ const ConsertoVideoGameBairro = () => {
               {b.vibe}
             </p>
             <p className="text-primary-foreground/80 text-base mb-6 max-w-2xl mx-auto">
-              Coleta em domicílio, diagnóstico transparente por <strong className="text-secondary">R$ 90</strong> e reparo
+              Coleta em domicílio, diagnóstico transparente por <strong className="text-secondary">R$ 99,99</strong> e reparo
               a partir de <strong className="text-secondary">R$ 300</strong>. PS5, PS4, PS3, Xbox Series, Xbox One, Xbox 360 e Nintendo Switch.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">

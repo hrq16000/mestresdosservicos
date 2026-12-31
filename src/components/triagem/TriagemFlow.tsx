@@ -439,7 +439,7 @@ export const TriagemFlow = () => {
                   <p className="text-muted-foreground">
                     A <strong className="text-foreground">visita técnica presencial</strong>{" "}
                     tem taxa fixa de <strong className="text-foreground">R$ 99,99</strong> (até
-                    30 min). Esse valor é{" "}
+                    20 min). Esse valor é{" "}
                     <strong className="text-foreground">100% abatido</strong> do orçamento final
                     se você aprovar o serviço — ou seja, fechando conosco a visita sai de graça.
                   </p>
@@ -767,8 +767,8 @@ export const TriagemFlow = () => {
                       text: (
                         <>
                           Estou ciente de que o <strong>atendimento presencial sem compromisso</strong>{" "}
-                          possui uma taxa de <strong>R$ 90 (bancada)</strong> ou{" "}
-                          <strong>R$ 99,99 (visita técnica com laudo em até 30 min)</strong>.
+                          possui uma taxa de <strong>R$ 99,99 (bancada)</strong> ou{" "}
+                          <strong>R$ 99,99 (visita técnica com laudo em até 20 min)</strong>.
                         </>
                       ),
                     },

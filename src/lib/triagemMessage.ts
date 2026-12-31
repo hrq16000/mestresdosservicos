@@ -38,7 +38,7 @@ export const buildTriagemMessage = (input: TriagemMessageInput): TriagemMessageB
     ...mediaBlock,
     "",
     `*Termos aceitos (v${TERMS_VERSION}):*`,
-    "✅ Taxa R$ 90 (bancada) ou R$ 99,99 (visita técnica em até 30 min)",
+    "✅ Taxa R$ 99,99 (bancada) ou R$ 99,99 (visita técnica em até 20 min)",
     "✅ Prazos: 1–3 dias úteis (celular) / 15–60 dias úteis (TV, som, placas)",
     "✅ Termos e Condições de Serviço e Garantia",
     "✅ Orçamento WhatsApp grátis · Visita R$ 99,99 (abatida 100% se fechar)",

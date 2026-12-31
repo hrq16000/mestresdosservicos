@@ -2,7 +2,7 @@
  * Regras e síntese da Ordem de Serviço (OS).
  *
  * Módulo PURO (sem React/DOM) para permitir teste unitário da mensagem final
- * enviada ao WhatsApp e da lógica que decide entre VISITA TÉCNICA (até 30 min)
+ * enviada ao WhatsApp e da lógica que decide entre VISITA TÉCNICA (até 20 min)
  * e COLETA / LABORATÓRIO (eletrônicos e informática).
  */
 
@@ -30,7 +30,7 @@ export type OsCategory = {
 };
 
 /**
- * Itens complexos: NUNCA cabem em visita técnica de 30 min.
+ * Itens complexos: NUNCA cabem em visita técnica de 20 min.
  * Qualquer seleção destes força o fluxo de coleta/laboratório.
  */
 export const LAB_ONLY_ITEMS = [
@@ -122,7 +122,7 @@ export const getCategory = (id: OsCategoryId): OsCategory =>
 
 /**
  * Decide a modalidade final combinando categoria + item escolhido.
- * Item da lista de bancada sempre vence (não existe reparo de TV/PC em 30 min).
+ * Item da lista de bancada sempre vence (não existe reparo de TV/PC em 20 min).
  */
 export function resolveModality(categoryId: OsCategoryId, item: string): OsModality {
   if ((LAB_ONLY_ITEMS as readonly string[]).includes(item)) return "coleta";
@@ -130,7 +130,7 @@ export function resolveModality(categoryId: OsCategoryId, item: string): OsModal
 }
 
 export const MODALITY_LABEL: Record<OsModality, string> = {
-  visita: "Visita técnica (até 30 min)",
+  visita: "Visita técnica (até 20 min)",
   coleta: "Coleta + laboratório",
   obra: "Vistoria de obra / reforma",
 };
@@ -142,7 +142,7 @@ export const LAB_MIN_VALUE = "R$ 299,99";
 export const VISIT_RULES: string[] = [
   "Escopo: válida somente para serviços rápidos com itens FUNCIONANDO (upgrades, atualizações, montagem, ajustes). Não fazemos mágica.",
   "Objetivo: inspeção visual e tátil presencial de problemas que não podem ser avaliados por WhatsApp, para depois montar o orçamento. Sem garantia prévia de solução no ato.",
-  `Valor: ${VISIT_FEE} pela visita de até 30 minutos.`,
+  `Valor: ${VISIT_FEE} pela visita de até 20 minutos.`,
   "Estacionamento: o solicitante fornece local para estacionar ou reembolsa a despesa de estacionamento do profissional.",
   "Sem conversa durante o atendimento: dúvidas devem ser tiradas ANTES do agendamento.",
   "Distância segura: cães, outros animais e crianças mantidos afastados da área de trabalho.",
@@ -223,7 +223,7 @@ export function buildOsWhatsAppMessage(input: OsMessageInput): string {
 
   if (input.modality === "visita") {
     lines.push(
-      `💰 Visita técnica: ${VISIT_FEE} (até 30 min), abatida do serviço se eu fechar.`,
+      `💰 Visita técnica: ${VISIT_FEE} (até 20 min), abatida do serviço se eu fechar.`,
       "✅ Li e aceito as regras da visita técnica:",
       ...VISIT_RULES.map((r) => `• ${r}`),
       "",

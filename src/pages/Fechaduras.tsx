@@ -63,14 +63,6 @@ const Fechaduras = () => {
       text: "Troquei a fechadura comum por uma digital biométrica Yale. Configuraram o app, ensinaram a família toda. Recomendo demais.",
     },
     {
-      author: "Síndico — Edifício Solar",
-      neighborhood: "Cabral",
-      city: "Curitiba",
-      rating: 5,
-      date: "2026-02-14",
-      text: "Atenderam emergência de portaria às 23h. Troca de segredo no mesmo dia e relatório por escrito para a assembleia. Profissionalismo total.",
-    },
-    {
       author: "Patrícia S.",
       neighborhood: "Pinhais",
       city: "Pinhais",

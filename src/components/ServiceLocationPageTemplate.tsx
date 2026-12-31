@@ -528,10 +528,7 @@ const ServiceLocationPageTemplate = ({
               <h2 id="depoimentos-heading" className="font-display text-2xl md:text-3xl font-bold text-center mb-2">
                 Clientes em {city} recomendam
               </h2>
-              <p className="text-center text-muted-foreground mb-8 flex items-center justify-center gap-1">
-                <Star className="h-4 w-4 fill-secondary text-secondary" />
-                <strong className="text-foreground">4,9/5</strong> em avaliações verificadas
-              </p>
+              <p className="text-center text-muted-foreground mb-8">Depoimentos de clientes atendidos na região</p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {testimonials.map((t, i) => (
                   <figure key={i} className="rounded-2xl border border-border/60 bg-card p-5">
@@ -630,7 +627,7 @@ const ServiceLocationPageTemplate = ({
                 </>
               ) : (
                 <>
-                  Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+                  Serviços a partir de <strong>R$ 99,99</strong> (até 20 minutos)
                 </>
               )}
             </p>

@@ -51,7 +51,7 @@ export const ARTICLES: BlogArticle[] = [
       <p>No <strong>Mestre dos Serviços</strong> seguimos NBR 5410, fornecemos relatório fotográfico e garantia escrita em todos os serviços de elétrica em Curitiba e região.</p>
     `,
     faq: [
-      { q: "Quanto custa um eletricista em Curitiba?", a: "Visita técnica e pequenos reparos partem de R$ 99,99 (até 30 minutos). Instalações maiores são orçadas após diagnóstico, com orçamento pré-aprovado." },
+      { q: "Quanto custa um eletricista em Curitiba?", a: "Visita técnica e pequenos reparos partem de R$ 99,99 (até 20 minutos). Instalações maiores são orçadas após diagnóstico, com orçamento pré-aprovado." },
       { q: "Eletricista atende emergência 24h?", a: "Sim, atendemos emergências como falta total de energia, curto e cheiro de queimado em horário estendido em Curitiba e região metropolitana." },
       { q: "Preciso desligar o disjuntor antes do eletricista chegar?", a: "Em caso de cheiro de queimado, fumaça ou faíscas, sim — desligue o disjuntor geral e aguarde o profissional." },
     ],
@@ -1142,10 +1142,10 @@ export const ARTICLES: BlogArticle[] = [
         <li>Quando o gabinete está corroído por vazamento crônico.</li>
       </ul>
       <h2>Atendimento em São José dos Pinhais</h2>
-      <p>Atendemos todos os bairros de SJP — Centro, Afonso Pena, Cidade Jardim, Águas Belas, Cruzeiro, Iná, Boneca do Iguaçu, Borda do Campo, Costeira e mais. Visita técnica a partir de R$ 99,99 (até 30 minutos), com diagnóstico e orçamento pré-aprovado antes de qualquer reparo. WhatsApp.</p>
+      <p>Atendemos todos os bairros de SJP — Centro, Afonso Pena, Cidade Jardim, Águas Belas, Cruzeiro, Iná, Boneca do Iguaçu, Borda do Campo, Costeira e mais. Visita técnica a partir de R$ 99,99 (até 20 minutos), com diagnóstico e orçamento pré-aprovado antes de qualquer reparo. WhatsApp.</p>
     `,
     faq: [
-      { q: "Quanto cobra a visita técnica em São José dos Pinhais?", a: "A visita com diagnóstico parte de R$ 99,99 (até 30 minutos). Se o conserto for aprovado, esse valor é abatido do total do serviço." },
+      { q: "Quanto cobra a visita técnica em São José dos Pinhais?", a: "A visita com diagnóstico parte de R$ 99,99 (até 20 minutos). Se o conserto for aprovado, esse valor é abatido do total do serviço." },
       { q: "Qual marca tem mais defeito em SJP?", a: "Não há marca 'pior' — Brastemp, Consul, LG, Samsung e Electrolux têm taxas semelhantes. O que mais influencia é uso (sobrecarga e nivelamento) e qualidade da água." },
       { q: "Vocês dão garantia no conserto?", a: "Sim. 90 dias de garantia escrita sobre o serviço executado e sobre a peça trocada, conforme o Código de Defesa do Consumidor." },
     ],
@@ -1280,7 +1280,7 @@ export const ARTICLES: BlogArticle[] = [
     faq: [
       { q: "Com que frequência preciso fazer manutenção no PC gamer?", a: "A cada 6 meses para limpeza e a cada 18-24 meses para troca de pasta térmica e thermal pads. Notebook gamer pede manutenção a cada 8 meses." },
       { q: "Vocês fazem manutenção em water cooling custom?", a: "Sim. Drenagem, limpeza dos blocos, troca do líquido refrigerante e biocida, sangria do sistema. Garantia de 90 dias." },
-      { q: "Atendem em domicílio em Curitiba?", a: "Sim, em Curitiba, SJP, Pinhais, Colombo, Araucária e Campo Largo. Visita a partir de R$ 99,99 (até 30 minutos)." },
+      { q: "Atendem em domicílio em Curitiba?", a: "Sim, em Curitiba, SJP, Pinhais, Colombo, Araucária e Campo Largo. Visita a partir de R$ 99,99 (até 20 minutos)." },
     ],
   },
   {

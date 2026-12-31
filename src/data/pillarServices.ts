@@ -76,10 +76,10 @@ export const pillarContent: Record<string, PillarContent> = {
       { item: "Fixação de quadro ou varão em alvenaria (por furo)", price: formatInstallationCents(INSTALLATION_PRICING.masonryHoleCents).replace(/\u00a0/g, " ") + "/furo", note: "Mão de obra; outras superfícies sob avaliação" },
       { item: "Mão de obra por tempo (20 min)", price: formatInstallationCents(INSTALLATION_PRICING.timeBlockCents).replace(/\u00a0/g, " "), note: "Modalidade alternativa ao preço por furo" },
       { item: "Instalação do suporte de TV na parede", price: "R$ 149", note: "Serviço de fixação. Não inclui colocar a TV no suporte" },
-      { item: "Colocar a TV no suporte", price: "A partir de 10% do valor da TV", note: "Ex.: TV de R$ 1.000 → R$ 100; TV de R$ 3.000 → R$ 300. Você pode colocar a TV por conta própria: deixamos o suporte instalado e a fiação passada" },
+      { item: "Colocar a TV no suporte", price: "A partir de R$ 100", note: "Até 43\": 10% do valor da TV; acima de 43\": 30% do valor da TV (exige 2 pessoas e inclui a responsabilidade pelo aparelho). Ex.: TV 32\" de R$ 800 → R$ 100; TV 50\" de R$ 3.000 → R$ 900. Você pode colocar a TV por conta própria: deixamos o suporte instalado e a fiação passada" },
       { item: "Montagem de guarda-roupa / armário — a cada 2 portas por vão", price: "R$ 200", note: "Porta de correr: R$ 200 por porta. Gaveta sem corrediça R$ 50; com corrediça R$ 100. Portas de espelho à parte" },
       { item: "Montagem de cama box / queen", price: "R$ 120", note: "Inclui ajuste de pés e nivelamento" },
-      { item: "Troca de fechadura simples", price: "R$ 130", note: "Mão de obra; fechadura à parte" },
+      { item: "Troca de fechadura simples", price: "A partir de R$ 150", note: "Mão de obra; fechadura à parte. Não fazemos chave" },
       { item: "Pacote 4 horas de marido de aluguel", price: "R$ 380", note: "Lista aberta de pequenos serviços" },
       { item: "Diária completa (8 horas)", price: "R$ 680", note: "Reformas leves, várias pendências de uma vez" },
     ],
@@ -149,18 +149,14 @@ export const pillarContent: Record<string, PillarContent> = {
       ...COMMON_NOT_INCLUDED.slice(1),
     ],
     priceTable: [
-      { item: "Visita técnica + 30 min", price: "R$ 99,99" },
-      { item: "Serviço rápido elétrico (até 30 min)", price: "R$ 149,99", note: "Tomada, interruptor, troca de disjuntor simples" },
-      { item: "Visita técnica eletrônica (até 2h)", price: "R$ 299", note: "Diagnóstico completo com multímetro e termografia" },
-      { item: "Emergência 24h (sem luz / curto / cheiro de queimado)", price: "R$ 400", note: "Plantão noturno, fim de semana e feriado" },
-      { item: "Troca de tomada / interruptor", price: "R$ 80", note: "Por ponto, mão de obra" },
-      { item: "Instalação de chuveiro / torneira elétrica", price: "R$ 140", note: "Inclui teste de aterramento" },
-      { item: "Instalação de ventilador de teto", price: "R$ 180" },
-      { item: "Troca de disjuntor no quadro", price: "R$ 90", note: "Por disjuntor" },
+      { item: "Troca de chuveiro, tomada, interruptor ou lâmpada", price: "R$ 149,99", note: "Por ponto, mão de obra. Tomada de 20 A exige fiação de no mínimo 4 mm² (6 mm² é o ideal)" },
+      { item: "Demais serviços elétricos — mínimo fora de emergência", price: "R$ 300", note: "Piso da visita técnica quando não é chuveiro, tomada, interruptor ou lâmpada. Varia com deslocamento, situação e testes" },
+      { item: "Troca de disjuntor no quadro", price: "R$ 300", note: "Mínimo; inclui identificação do disjuntor e testes" },
+      { item: "Instalação de ventilador de teto", price: "R$ 300", note: "Mínimo" },
+      { item: "Emergência elétrica (sem luz / curto / cheiro de queimado)", price: "R$ 500", note: "Mínimo. Não atendemos emergência em Colombo e Piraquara; fora do horário comercial só com insumos no local" },
       { item: "Instalação de DR + DPS", price: "R$ 350", note: "Mão de obra; equipamentos à parte" },
       { item: "Quadro elétrico novo (até 12 disjuntores)", price: "R$ 980", note: "Mão de obra; quadro/disjuntores à parte" },
       { item: "Laudo elétrico residencial com ART", price: "R$ 850", note: "Inclui ART CREA-PR" },
-      { item: "Plantão 24h emergência", price: "R$ 250", note: "+ valor do serviço executado" },
     ],
     faqs: [
       {
@@ -191,7 +187,7 @@ export const pillarContent: Record<string, PillarContent> = {
       {
         question: "Atendem chamado de emergência à noite?",
         answer:
-          "Sim, plantão 24h em Curitiba e RM com tarifa premium (visita R$ 250 + serviço). Cobrimos sem-energia, curto, cheiro de queimado, choque em torneira/chuveiro e quadro queimado.",
+          "Atendemos emergência elétrica com mínimo de R$ 500 (sem energia, curto, cheiro de queimado, choque em torneira/chuveiro e quadro queimado). Fora do horário comercial (segunda a sábado, das 08h às 20h) só é possível atender se houver insumos para resolver o problema no momento. Não atendemos emergência em Colombo e Piraquara — nessas cidades, somente com agendamento.",
       },
       {
         question: "Fazem instalação para carregador de carro elétrico?",
@@ -439,7 +435,7 @@ export const pillarContent: Record<string, PillarContent> = {
     ],
     priceTable: [
       { item: "Instalação de fechadura eletrônica (mão de obra)", price: "R$ 300", note: "Equipamento à parte; sem atendimento emergencial" },
-      { item: "Troca de fechadura simples (mão de obra)", price: "R$ 130", note: "Peça à parte" },
+      { item: "Troca de fechadura simples (mão de obra)", price: "A partir de R$ 150", note: "Peça à parte" },
       { item: "Troca de fechadura tetra alta segurança (mão de obra)", price: "R$ 220", note: "Peça à parte" },
       { item: "Reparo em fechadura emperrada", price: "R$ 99,99", note: "Horário comercial" },
       { item: "Chave, cópia ou abertura de porta — via parceiro chaveiro", price: "R$ 500", note: "Valor de referência; não fazemos chave e não temos plantão 24h" },

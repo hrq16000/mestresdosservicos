@@ -139,7 +139,7 @@ const FAQ = [
   },
   {
     q: "Vocês fazem em domicílio?",
-    a: "Em alguns casos sim, em Curitiba. O ideal é a coleta em casa (R$ 90 com diagnóstico) e devolução com tudo testado em bancada — fica mais seguro e mais rápido.",
+    a: "Em alguns casos sim, em Curitiba. O ideal é a coleta em casa (R$ 99,99 com diagnóstico) e devolução com tudo testado em bancada — fica mais seguro e mais rápido.",
   },
   {
     q: "E se o SSD apresentar defeito depois?",

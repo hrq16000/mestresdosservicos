@@ -188,7 +188,7 @@ const ReparoPlacaDeVideo = () => {
                 </h1>
                 <p className="text-primary-foreground/85 mb-5">
                   Placa sem vídeo, com artefatos, superaquecendo ou que não é reconhecida.
-                  Diagnóstico técnico <strong>a partir de R$ 99,99</strong> (até 30 minutos), abatido
+                  Diagnóstico técnico <strong>a partir de R$ 99,99</strong> (até 20 minutos), abatido
                   quando o reparo é aprovado.
                 </p>
                 <a

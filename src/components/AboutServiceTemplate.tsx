@@ -280,7 +280,7 @@ const AboutServiceTemplate = ({
                 Precisa deste serviço?
               </h2>
               <p className="text-secondary-foreground/80 mb-6">
-                Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+                Serviços a partir de <strong>R$ 99,99</strong> (até 20 minutos)
               </p>
               <div className="flex justify-center">
                 <WhatsAppCTAButton

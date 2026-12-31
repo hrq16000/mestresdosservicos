@@ -108,7 +108,7 @@ const Footer = ({ hideWhatsAppCtas = false, funnelHref = "/orcamento-quiz" }: Fo
               </>
             ) : (
               <>
-                Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+                Serviços a partir de <strong>R$ 99,99</strong> (até 20 minutos)
               </>
             )}
           </p>

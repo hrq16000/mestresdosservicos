@@ -182,7 +182,7 @@ const ConsertoMonitor = () => {
                 </h1>
                 <p className="text-primary-foreground/85 mb-6">
                   Monitor que não liga, liga sem imagem, pisca ou apresenta manchas. Diagnóstico
-                  técnico <strong>a partir de R$ 99,99</strong> (até 30 minutos), abatido quando o
+                  técnico <strong>a partir de R$ 99,99</strong> (até 20 minutos), abatido quando o
                   reparo é aprovado.
                 </p>
                 <a

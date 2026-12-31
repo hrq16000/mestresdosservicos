@@ -73,7 +73,7 @@ export default function InstallationQuoteFields({ value, onChange }: Props) {
           <input aria-label="Tempo estimado em minutos" type="number" min={1} max={1440} step={1} inputMode="numeric"
             value={value.minutes || ""} placeholder="20" onChange={(e) => update({ minutes: number(e.target.value, 1440) })}
             className="mt-1 min-h-11 w-full rounded-md border border-input bg-background px-2 text-sm" />
-          <span className="mt-1 block text-muted-foreground">{formatInstallationCents(INSTALLATION_PRICING.timeBlockCents)} por bloco de {INSTALLATION_PRICING.timeBlockMinutes} min. Excedente de 1 a 9 min = meia fração ({formatInstallationCents(INSTALLATION_PRICING.halfBlockCents)}); de 10 a 19 min = bloco cheio. Não somado ao preço por furo.</span>
+          <span className="mt-1 block text-muted-foreground">{formatInstallationCents(INSTALLATION_PRICING.timeBlockCents)} por bloco de {INSTALLATION_PRICING.timeBlockMinutes} min. Excedente de 1 a 10 min = meia fração ({formatInstallationCents(INSTALLATION_PRICING.halfBlockCents)}); de 11 a 19 min = bloco cheio. Não somado ao preço por furo.</span>
         </label>
       )}
       {value.mode !== "none" && (

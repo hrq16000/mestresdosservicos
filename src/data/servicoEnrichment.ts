@@ -144,7 +144,7 @@ export const eletricistaEnrichment = (city: string): ServicoEnrichment => ({
     { name: "Marcela P.", rating: 5, text: "Curto-circuito à noite. Atendimento emergencial em 1h, identificaram o problema e resolveram. Salvaram nossa noite." },
   ],
   extraFaqs: [
-    { q: "Quanto custa um eletricista em Curitiba?", a: `Em ${city} a visita técnica/diagnóstico de eletricista custa R$ 99,99 (até 30 minutos). Serviços por ponto (tomada, interruptor) partem de R$ 99,99. Orçamento por WhatsApp após envio de foto — sem taxa.` },
+    { q: "Quanto custa um eletricista em Curitiba?", a: `Em ${city} a visita técnica/diagnóstico de eletricista custa R$ 99,99 (até 20 minutos). Serviços por ponto (tomada, interruptor) partem de R$ 99,99. Orçamento por WhatsApp após envio de foto — sem taxa.` },
     { q: "Vocês têm eletricista certificado NR-10?", a: "Sim. Todos os nossos eletricistas têm curso NR-10 vigente e seguem a NBR 5410. Emitimos laudo e ART quando o serviço exigir (troca de padrão, regularização Copel, projetos)." },
     { q: "Atendem emergência elétrica 24h?", a: `Sim. Emergências em ${city} (queda geral, curto, cheiro de queimado) têm prioridade e atendimento em até 90 minutos, sujeito à disponibilidade.` },
     { q: "Instalam padrão de entrada e regularizam junto à Copel?", a: "Sim. Fazemos padrão de entrada, aumento de carga, troca de poste de padrão e regularização junto à Copel com projeto e ART." },

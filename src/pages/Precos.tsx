@@ -34,7 +34,7 @@ const FAQ = [
   },
   {
     q: "Como funciona o valor a partir de R$ 99,99?",
-    a: "Esse é o valor de referência da janela de Serviço Rápido, de até 30 minutos, com diagnóstico inicial incluso. Serviços que exigem mais tempo entram na modalidade estendida, com orçamento por escrito antes de começar.",
+    a: "Esse é o valor de referência da janela de Serviço Rápido, de até 20 minutos, com diagnóstico inicial incluso. Serviços que exigem mais tempo entram na modalidade estendida, com orçamento por escrito antes de começar.",
   },
   {
     q: "Peças e materiais estão inclusos?",
@@ -102,7 +102,7 @@ const tiers = [
   {
     name: "Serviço Rápido",
     price: "R$ 99,99",
-    window: "até 30 minutos",
+    window: "até 20 minutos",
     desc: "Ideal para pequenos reparos, ajustes e instalações simples já com diagnóstico inicial incluso.",
     features: [
       "Diagnóstico inicial incluso",
@@ -114,7 +114,7 @@ const tiers = [
   {
     name: "Serviço Estendido",
     price: "Sob orçamento",
-    window: "acima de 30 minutos",
+    window: "acima de 20 minutos",
     desc: "Para serviços mais demorados, projetos ou reparos técnicos. Orçamento transparente antes de iniciar.",
     features: [
       "Orçamento detalhado por escrito",
@@ -145,13 +145,13 @@ const Precos = () => {
         <title>Tabela de Preços a partir de R$ 99,99 | Mestre dos Serviços</title>
         <meta
           name="description"
-          content="Tabela de preços de serviços em Curitiba e região: a partir de R$ 99,99 para janelas de até 30 minutos. Orçamento transparente pelo WhatsApp."
+          content="Tabela de preços de serviços em Curitiba e região: a partir de R$ 99,99 para janelas de até 20 minutos. Orçamento transparente pelo WhatsApp."
         />
         <link rel="canonical" href="https://www.mestredosservicos.com.br/precos" />
         <meta property="og:title" content="Tabela de Preços | Mestre dos Serviços" />
         <meta
           property="og:description"
-          content="Serviços a partir de R$ 99,99 com até 30 minutos. Orçamento sem compromisso pelo WhatsApp."
+          content="Serviços a partir de R$ 99,99 com até 20 minutos. Orçamento sem compromisso pelo WhatsApp."
         />
         <meta property="og:url" content="https://www.mestredosservicos.com.br/precos" />
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
@@ -173,7 +173,7 @@ const Precos = () => {
                 Tabela de preços a partir de <span className="text-primary">R$ 99,99</span>
               </h1>
               <p className="text-muted-foreground text-lg">
-                Janelas de até 30 minutos para pequenos reparos. Para serviços maiores,
+                Janelas de até 20 minutos para pequenos reparos. Para serviços maiores,
                 orçamento sob medida com aprovação prévia. Tudo em conformidade com o CDC.
               </p>
               <div className="mt-6 flex justify-center">

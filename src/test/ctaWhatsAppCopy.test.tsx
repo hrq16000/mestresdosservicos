@@ -7,7 +7,7 @@ import { startingCopyFor, whatsappPriceLine } from "@/config/serviceStartingCopy
 
 const CASES: Array<[string, RegExp]> = [
   ["Pintura", /19,99\/m²/],
-  ["Elétrica", /R\$ 99,99/],
+  ["Elétrica", /R\$ 149,99 por ponto/],
   ["Hidráulica", /2h/],
   ["Montagem de móveis", /24h/],
   ["Ar-condicionado", /179,99/],
@@ -36,7 +36,7 @@ describe("CTA de WhatsApp — valor inicial e janela por serviço", () => {
   });
 
   it("mensagem pré-preenchida inclui valor inicial, janela e bairro", () => {
-    const line = whatsappPriceLine("Elétrica", "Batel");
+    const line = whatsappPriceLine("Hidráulica", "Batel");
     expect(line).toContain("R$ 99,99");
     expect(line).toContain("bairro Batel");
     expect(line).toContain("30 min");

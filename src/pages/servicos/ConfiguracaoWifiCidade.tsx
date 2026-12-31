@@ -34,7 +34,6 @@ export default function ConfiguracaoWifiCidade() {
       waMessage={waMessageFor("configuração de Wi-Fi", info.name)}
       gallery={WIFI_GALLERY}
       showNetworkPeripherals
-      aggregate={{ rating: "4.9", count: "96" }}
       finalCtaTitle={`Atendimento no mesmo dia em ${info.name}`}
     />
   );

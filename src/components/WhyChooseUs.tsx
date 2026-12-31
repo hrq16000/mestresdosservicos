@@ -68,15 +68,7 @@ const WhyChooseUs = () => {
           ))}
         </ul>
 
-        {/* Rating compacto */}
-        <div className="flex items-center justify-center gap-2 mt-4 text-xs md:text-sm text-muted-foreground">
-          <div className="flex">
-            {[...Array(5)].map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-secondary text-secondary" />
-            ))}
-          </div>
-          <span><strong className="text-foreground">4.9</strong> · 500+ avaliações verificadas</span>
-        </div>
+        <p className="mt-4 text-center text-xs md:text-sm text-muted-foreground">Milhares de atendimentos desde 1998</p>
 
         {/* CTA para avaliações */}
         <div className="mt-3 flex justify-center">

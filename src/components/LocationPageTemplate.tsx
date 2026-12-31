@@ -252,8 +252,8 @@ const LocationPageTemplate = ({
                 </div>
                 <div className="rounded-xl border border-border bg-muted/40 p-4">
                   <Clock className="h-5 w-5 text-primary mb-2" />
-                  <p className="text-sm font-semibold">Mesmo dia ou 24h</p>
-                  <p className="text-xs text-muted-foreground">Conforme demanda e localização.</p>
+                  <p className="text-sm font-semibold">{cityHasNoEmergency(city) ? "Com agendamento" : "Mesmo dia ou 24h"}</p>
+                  <p className="text-xs text-muted-foreground">{cityHasNoEmergency(city) ? "Conforme disponibilidade; sem emergência." : "Conforme demanda e localização."}</p>
                 </div>
                 <div className="rounded-xl border border-border bg-muted/40 p-4">
                   <BadgeCheck className="h-5 w-5 text-primary mb-2" />
@@ -311,7 +311,9 @@ const LocationPageTemplate = ({
             <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
                 { n: 1, t: "Conte pelo WhatsApp", d: "Descreva o problema com fotos. Respondemos em minutos com a faixa de preço." },
-                { n: 2, t: "Agende ou peça emergência", d: "Para o mesmo dia ou data combinada. Visita técnica R$ 90 (abatido se aprovado)." },
+                cityHasNoEmergency(city)
+                  ? { n: 2, t: "Agende o atendimento", d: `Data combinada conforme disponibilidade. Mínimo de ${formatInstallationCents(cityMinimumCents(city))} em ${city}; sem atendimento de emergência.` }
+                  : { n: 2, t: "Agende ou peça emergência", d: "Para o mesmo dia ou data combinada. Visita técnica R$ 99,99 (abatido se aprovado)." },
                 { n: 3, t: "Orçamento aprovado", d: "Diagnóstico no local, escopo e preço fechado. Você aprova antes de começar." },
                 { n: 4, t: "Execução e garantia", d: "Serviço concluído, recibo/NF, 90 dias de garantia em mão-de-obra." },
               ].map((s) => (
@@ -481,7 +483,7 @@ const LocationPageTemplate = ({
               Precisa de um serviço em {city}?
             </h2>
             <p className="text-secondary-foreground/80 mb-6">
-              Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)
+              Serviços a partir de <strong>R$ 99,99</strong> (até 20 minutos)
             </p>
             <div className="flex justify-center">
               <WhatsAppCTAButton

@@ -33,7 +33,6 @@ export default function TrocaTelaTVCidade() {
       breadcrumbParentUrl="/assistencia-tecnica-curitiba"
       waMessage={waMessageFor("troca de tela de TV", info.name)}
       gallery={TROCA_TELA_GALLERY}
-      aggregate={{ rating: "4.9", count: "84" }}
       finalCtaTitle="Cotação da peça em até 24h"
       finalCtaSubtitle="Envie modelo + foto do defeito pelo WhatsApp."
     />

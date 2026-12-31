@@ -301,7 +301,7 @@ const ConsertoVideoGame = () => {
     <>
       <Helmet>
         <title>
-          Conserto de Videogame Curitiba | PS5, PS4, Xbox, Switch — R$ 90 diagnóstico
+          Conserto de Videogame Curitiba | PS5, PS4, Xbox, Switch — R$ 99,99 diagnóstico
         </title>
         <meta
           name="description"
@@ -361,7 +361,7 @@ const ConsertoVideoGame = () => {
             <p className="text-primary-foreground/90 text-lg mb-6 max-w-2xl mx-auto">
               YLOD, RROD, BLOD, leitor que não puxa disco, joy-con drift, HDMI sem imagem,
               troca de HD por SSD. Diagnóstico honesto, orçamento{" "}
-              <strong className="text-secondary">sem compromisso (R$ 90)</strong> e reparo a partir
+              <strong className="text-secondary">sem compromisso (R$ 99,99)</strong> e reparo a partir
               de <strong className="text-secondary">R$ 300</strong>.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
@@ -561,7 +561,7 @@ const ConsertoVideoGame = () => {
               <p className="text-foreground/80">
                 <strong>Política transparente:</strong> nenhuma peça é trocada sem sua aprovação por
                 escrito (WhatsApp). Se desistir do conserto após o diagnóstico, você paga apenas os
-                R$ 90 da coleta. Veja os{" "}
+                R$ 99,99 da coleta. Veja os{" "}
                 <Link to="/termos-orcamento-pre-aprovado" className="underline font-medium">
                   Termos completos
                 </Link>

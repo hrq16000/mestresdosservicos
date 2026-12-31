@@ -130,7 +130,7 @@ const faqs = [
   },
   {
     q: "Quanto custa a montagem?",
-    a: "A avaliação de compatibilidade da lista de peças parte de R$ 99,99 (até 30 minutos). O valor da montagem completa é sob orçamento, pois varia conforme o conjunto de peças, o tipo de refrigeração e o gabinete. Envie fotos e a lista pelo WhatsApp para receber o valor.",
+    a: "A avaliação de compatibilidade da lista de peças parte de R$ 99,99 (até 20 minutos). O valor da montagem completa é sob orçamento, pois varia conforme o conjunto de peças, o tipo de refrigeração e o gabinete. Envie fotos e a lista pelo WhatsApp para receber o valor.",
   },
 ];
 

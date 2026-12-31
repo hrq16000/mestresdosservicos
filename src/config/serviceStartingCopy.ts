@@ -28,15 +28,15 @@ const COPY: Record<string, ServiceStartingCopy> = {
     "janelas de 2h para reparos pontuais e 24h para ambientes completos",
   ),
   eletrica: entry(
-    "R$ 99,99 por até 30 min",
-    "serviços rápidos em até 30 min, emergências com janela de 2h e plantão 24h",
+    "R$ 149,99 por ponto (chuveiro, tomada, interruptor ou lâmpada)",
+    "demais serviços elétricos a partir de R$ 300; emergência a partir de R$ 500",
   ),
   hidraulica: entry(
     "R$ 99,99 por até 30 min",
     "vazamento ativo com janela de 2h; demais serviços em até 24h",
   ),
   "montagem de moveis": entry("R$ 99,99 por até 20 min", "agendamento em até 24h"),
-  "assistencia tecnica": entry("R$ 99,99 (diagnóstico até 30 min)", "retorno do laudo em até 24h"),
+  "assistencia tecnica": entry("R$ 99,99 (diagnóstico simples; R$ 299,99 para TV, PC e itens acima de R$ 300)", "retorno do laudo em até 24h"),
   "ar condicionado": entry("R$ 179,99 por equipamento", "agendamento em até 24h"),
   informatica: entry("R$ 99,99 (diagnóstico até 30 min)", "laudo de bancada em até 24h"),
   "interfone e cftv": entry("R$ 149,99 por ponto", "agendamento em até 24h"),

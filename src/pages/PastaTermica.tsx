@@ -41,7 +41,7 @@ const FAQ = [
   },
   {
     q: "Atendem em domicílio em Curitiba e SJP?",
-    a: "Sim, em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. Visita técnica a partir de R$ 99,99 (até 30 minutos) ou retira/entrega.",
+    a: "Sim, em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo. Visita técnica a partir de R$ 99,99 (até 20 minutos) ou retira/entrega.",
   },
   {
     q: "Vocês dão garantia?",
@@ -151,7 +151,7 @@ const PastaTermica = () => {
                       to="/agendar-diagnostico"
                       className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md border border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 transition-colors text-sm font-semibold"
                     >
-                      Agendar diagnóstico (R$ 90)
+                      Agendar diagnóstico (R$ 99,99)
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>

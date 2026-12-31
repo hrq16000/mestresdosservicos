@@ -50,7 +50,7 @@ const statusBadge = (s: string) => {
   return map[s] ?? "bg-muted text-foreground";
 };
 
-/** Política: cobrar R$ 90 quando o cliente cancela, não comparece OU recusa o orçamento. */
+/** Política: cobrar R$ 99,99 quando o cliente cancela, não comparece OU recusa o orçamento. */
 const shouldChargeFee = (a: Appt) =>
   a.status === "canceled" || a.status === "no_show" || a.quote_decision === "declined";
 
@@ -141,7 +141,7 @@ const DiagnosticosPanel = () => {
           <div>
             <h1 className="font-display text-3xl font-bold text-primary">Diagnósticos agendados</h1>
             <p className="text-sm text-muted-foreground mt-1">
-              Confirme visitas, registre aprovação/recusa do orçamento e marque a cobrança de R$ 90 quando aplicável (cancelamento, no-show ou orçamento recusado).
+              Confirme visitas, registre aprovação/recusa do orçamento e marque a cobrança de R$ 99,99 quando aplicável (cancelamento, no-show ou orçamento recusado).
             </p>
           </div>
           <Button variant="outline" size="sm" onClick={load} disabled={loading}>
@@ -154,7 +154,7 @@ const DiagnosticosPanel = () => {
           <Card className="p-3"><div className="text-[10px] uppercase text-muted-foreground">Pendentes</div><div className="text-2xl font-bold text-amber-600">{stats.pendentes}</div></Card>
           <Card className="p-3"><div className="text-[10px] uppercase text-muted-foreground">Confirmados</div><div className="text-2xl font-bold text-sky-600">{stats.confirmados}</div></Card>
           <Card className="p-3"><div className="text-[10px] uppercase text-muted-foreground">Concluídos</div><div className="text-2xl font-bold text-emerald-600">{stats.concluidos}</div></Card>
-          <Card className="p-3 border-amber-500/40"><div className="text-[10px] uppercase text-muted-foreground">Cobrar R$ 90</div><div className="text-2xl font-bold text-amber-700">{stats.cobrarPend}</div></Card>
+          <Card className="p-3 border-amber-500/40"><div className="text-[10px] uppercase text-muted-foreground">Cobrar R$ 99,99</div><div className="text-2xl font-bold text-amber-700">{stats.cobrarPend}</div></Card>
           <Card className="p-3 border-emerald-500/40"><div className="text-[10px] uppercase text-muted-foreground">Já cobrado</div><div className="text-xl font-bold text-emerald-700">R$ {stats.cobrado.toFixed(2)}</div></Card>
         </div>
 
@@ -183,7 +183,7 @@ const DiagnosticosPanel = () => {
                   <TableHead>Data</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Orçamento</TableHead>
-                  <TableHead>Cobrança R$ 90</TableHead>
+                  <TableHead>Cobrança R$ 99,99</TableHead>
                   <TableHead>Ações</TableHead>
                 </TableRow>
               </TableHeader>
@@ -264,7 +264,7 @@ const DiagnosticosPanel = () => {
         <Card className="p-4 mt-6 text-xs text-muted-foreground flex gap-2">
           <AlertTriangle className="h-4 w-4 mt-0.5 flex-shrink-0 text-amber-600" />
           <div>
-            <strong>Política aplicada:</strong> os R$ 90 do diagnóstico só são cobrados quando o status for <em>cancelado</em>, <em>não compareceu</em> ou quando o orçamento for marcado como <em>recusado</em>. Em todos os outros casos a cobrança fica como N/A. Se aprovado, o valor é abatido do total final.
+            <strong>Política aplicada:</strong> os R$ 99,99 do diagnóstico só são cobrados quando o status for <em>cancelado</em>, <em>não compareceu</em> ou quando o orçamento for marcado como <em>recusado</em>. Em todos os outros casos a cobrança fica como N/A. Se aprovado, o valor é abatido do total final.
           </div>
         </Card>
       </div>

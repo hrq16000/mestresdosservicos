@@ -49,7 +49,6 @@ export interface TVServicePageProps {
   waMessage: string;
   gallery?: TVGalleryImage[];
   relatedLinks?: { label: string; to: string }[];
-  aggregate?: { rating: string; count: string };
   finalCtaTitle?: string;
   finalCtaSubtitle?: string;
   /** Renderiza o bloco de impressoras/periféricos tratados como dispositivos de rede. */
@@ -69,9 +68,6 @@ function buildSchemas(props: TVServicePageProps) {
       addressRegion: "PR",
       addressCountry: "BR",
     },
-    // Review snippets só valem em tipos suportados como LocalBusiness.
-    ...(props.aggregate && {
-    }),
   };
   const service = {
     "@context": "https://schema.org",

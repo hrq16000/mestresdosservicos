@@ -24,7 +24,7 @@ describe("calculadora de fixações no funil", () => {
     expect(screen.getByRole("status").textContent).not.toContain("600,00");
     fireEvent.click(screen.getByRole("button", { name: "Por tempo" }));
     fireEvent.change(screen.getByRole("spinbutton", { name: "Tempo estimado em minutos" }), { target: { value: 21 } });
-    expect(screen.getByRole("status").textContent).toContain("200,00");
+    expect(screen.getByRole("status").textContent).toContain("149,99");
     fireEvent.click(screen.getByRole("button", { name: "Sob orçamento" }));
     expect(screen.queryByRole("status")).toBeNull();
     expect(screen.queryByLabelText("Revisão da estimativa")).toBeNull();

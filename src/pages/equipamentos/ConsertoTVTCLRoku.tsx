@@ -118,7 +118,7 @@ const FAQ = [
   },
   {
     q: "Atendem em domicílio?",
-    a: "A coleta é em domicílio em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo (R$ 90 com diagnóstico). O reparo eletrônico é feito em bancada com microscópio, estação BGA e fonte ajustável — equipamentos que não cabem na sua casa.",
+    a: "A coleta é em domicílio em Curitiba, São José dos Pinhais, Pinhais, Colombo, Araucária e Campo Largo (R$ 99,99 com diagnóstico). O reparo eletrônico é feito em bancada com microscópio, estação BGA e fonte ajustável — equipamentos que não cabem na sua casa.",
   },
   {
     q: "Posso processar a TCL ou Roku pela TV bricada?",
@@ -626,7 +626,7 @@ const ConsertoTVTCLRoku = () => {
               Sua TCL ou Roku parou? A gente busca, conserta e devolve.
             </h2>
             <p className="text-secondary-foreground/80 mb-5">
-              Coleta em Curitiba e região por R$ 90 (com diagnóstico). Garantia de 90 dias por escrito.
+              Coleta em Curitiba e região por R$ 99,99 (com diagnóstico). Garantia de 90 dias por escrito.
             </p>
             <a href={wpp} target="_blank" rel="noopener noreferrer">
               <Button variant="default" size="xl" className="cta-shine gap-2">

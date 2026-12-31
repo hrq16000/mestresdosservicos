@@ -11,7 +11,7 @@ import { trackEstimator, trackWhatsApp } from "@/lib/track";
 /**
  * Estimador genérico de preço por categoria + tempo.
  * Política base: visita técnica/serviço inicial a partir de R$ 99,99 (até 30 min).
- * Diagnóstico de R$ 90 abatido se o serviço for aprovado.
+ * Diagnóstico de R$ 99,99 abatido se o serviço for aprovado.
  */
 
 type Category = {

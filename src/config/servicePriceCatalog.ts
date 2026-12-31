@@ -88,17 +88,17 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("montagem-moveis", "planejados-m2"), category: "montagem-moveis", item: "Móveis planejados por m²", price: "R$ 89,99/m²", duration: "sob projeto", note: "Cozinha, dormitório, home office" },
 
   // ---------------- ELÉTRICA ----------------
-  { key: k("eletrica", "diagnostico"), category: "eletrica", item: "Visita técnica / diagnóstico", price: "R$ 99,99", duration: "até 30 min" },
-  { key: k("eletrica", "tomada"), category: "eletrica", item: "Instalação de tomada / interruptor", price: "R$ 99,99", duration: "até 30 min", note: "Por ponto, material sob orçamento" },
-  { key: k("eletrica", "disjuntor"), category: "eletrica", item: "Troca de disjuntor / DR", price: "R$ 149,99", duration: "até 45 min" },
-  { key: k("eletrica", "chuveiro"), category: "eletrica", item: "Instalação de chuveiro elétrico", price: "R$ 149,99", duration: "45 min a 1h", note: "Inclui verificação de fiação" },
-  { key: k("eletrica", "luminaria"), category: "eletrica", item: "Instalação de luminária / lustre", price: "R$ 129,99", duration: "até 45 min", note: "Por ponto, altura padrão" },
-  { key: k("eletrica", "ventilador"), category: "eletrica", item: "Instalação de ventilador de teto", price: "R$ 179,99", duration: "1h a 1h30" },
+  { key: k("eletrica", "diagnostico"), category: "eletrica", item: "Visita técnica / demais serviços elétricos (mínimo)", price: "R$ 300,00", duration: "sob escopo", note: "Piso fora de emergência quando não é chuveiro, tomada, interruptor ou lâmpada" },
+  { key: k("eletrica", "tomada"), category: "eletrica", item: "Troca de tomada / interruptor", price: "R$ 149,99", duration: "até 30 min", note: "Por ponto, material sob orçamento. Tomada de 20 A exige fiação de no mínimo 4 mm² (6 mm² ideal)" },
+  { key: k("eletrica", "disjuntor"), category: "eletrica", item: "Troca de disjuntor / DR", price: "R$ 300,00", duration: "até 45 min", note: "Mínimo; inclui identificação e testes" },
+  { key: k("eletrica", "chuveiro"), category: "eletrica", item: "Troca de chuveiro elétrico", price: "R$ 149,99", duration: "45 min a 1h", note: "Por ponto. Inclui verificação de fiação" },
+  { key: k("eletrica", "luminaria"), category: "eletrica", item: "Troca de lâmpada / luminária", price: "R$ 149,99", duration: "até 45 min", note: "Por ponto, altura padrão" },
+  { key: k("eletrica", "ventilador"), category: "eletrica", item: "Instalação de ventilador de teto", price: "R$ 300,00", duration: "1h a 1h30", note: "Mínimo" },
   { key: k("eletrica", "quadro"), category: "eletrica", item: "Quadro de distribuição residencial", price: "R$ 499,99", duration: "3h a 5h", note: "Até 12 disjuntores" },
   { key: k("eletrica", "fiacao-m"), category: "eletrica", item: "Fiação nova por metro (embutida)", price: "R$ 39,99/m", duration: "sob projeto", note: "Excluindo material" },
   { key: k("eletrica", "aterramento"), category: "eletrica", item: "Aterramento residencial", price: "R$ 399,99", duration: "2h a 4h" },
   { key: k("eletrica", "laudo"), category: "eletrica", item: "Laudo elétrico NBR 5410 / NR-10", price: "R$ 599,99", duration: "1 a 3 dias úteis", note: "Emissão de ART sob orçamento" },
-  { key: k("eletrica", "emergencia"), category: "eletrica", item: "Atendimento emergencial (queda, curto)", price: "R$ 199,99", duration: "em até 90 min", note: "Conforme agenda" },
+  { key: k("eletrica", "emergencia"), category: "eletrica", item: "Atendimento emergencial (queda, curto)", price: "R$ 500,00", duration: "conforme agenda", note: "Mínimo. Sem emergência em Colombo e Piraquara; fora do horário só com insumos" },
 
   // ---------------- HIDRÁULICA ----------------
   { key: k("hidraulica", "diagnostico"), category: "hidraulica", item: "Visita técnica / diagnóstico hidráulico", price: "R$ 99,99", duration: "até 30 min" },
@@ -119,7 +119,7 @@ export const SERVICE_PRICE_CATALOG: CatalogPriceItem[] = [
   { key: k("assistencia-tecnica", "tv-placa"), category: "assistencia-tecnica", item: "Reparo de placa de TV (fonte/main)", price: "R$ 299,99", duration: "2 a 5 dias úteis", note: "Peças à parte" },
   { key: k("assistencia-tecnica", "tv-backlight"), category: "assistencia-tecnica", item: "Troca de backlight de TV LED", price: "R$ 399,99", duration: "1 a 3 dias úteis" },
   { key: k("assistencia-tecnica", "tv-tela"), category: "assistencia-tecnica", item: "Troca de tela / display", price: "R$ 899,99", duration: "3 a 7 dias úteis", note: "Sob disponibilidade da peça" },
-  { key: k("assistencia-tecnica", "suporte-tv"), category: "assistencia-tecnica", item: "Instalação de TV em suporte", price: "R$ 149,99", duration: "até 60 min" },
+  { key: k("assistencia-tecnica", "suporte-tv"), category: "assistencia-tecnica", item: "Instalação do suporte de TV na parede", price: "R$ 149,99", duration: "até 60 min", note: "Colocar a TV no suporte é item separado e opcional: piso R$ 100; até 43 pol. = 10% do valor da TV; acima de 43 pol. = 30%" },
   { key: k("assistencia-tecnica", "eletrodomestico"), category: "assistencia-tecnica", item: "Reparo de eletrodoméstico (máquina, geladeira)", price: "R$ 249,99", duration: "1h a 3h", note: "Peças à parte" },
   { key: k("assistencia-tecnica", "microondas"), category: "assistencia-tecnica", item: "Reparo de micro-ondas / forno elétrico", price: "R$ 199,99", duration: "1 a 3 dias úteis" },
 

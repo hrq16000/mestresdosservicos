@@ -87,10 +87,10 @@ const ConsertoTelaTV = () => {
   return (
     <>
       <Helmet>
-        <title>Conserto de Tela de TV Curitiba | LED, LCD, Smart TV — R$ 90 diagnóstico</title>
+        <title>Conserto de Tela de TV Curitiba | LED, LCD, Smart TV — R$ 99,99 diagnóstico</title>
         <meta name="description" content="Conserto de tela e display de TV em Curitiba e região. Diagnóstico R$ 90, reparo a partir de R$ 300. Prazo 15 a 60 dias úteis. LED, LCD, OLED, Smart TV." />
         <link rel="canonical" href={URL} />
-        <meta property="og:title" content="Conserto de Tela de TV Curitiba | Diagnóstico R$ 90" />
+        <meta property="og:title" content="Conserto de Tela de TV Curitiba | Diagnóstico R$ 99,99" />
         <meta property="og:description" content="Tela trincada, manchas, linhas, backlight, T-CON. Orçamento sem compromisso e garantia escrita." />
         <meta property="og:url" content={URL} />
         <script type="application/ld+json">{JSON.stringify(service)}</script>
@@ -113,7 +113,7 @@ const ConsertoTelaTV = () => {
             </h1>
             <p className="text-primary-foreground/90 text-lg mb-6 max-w-2xl mx-auto">
               Tela trincada, manchas escuras, linhas, backlight queimado, T-CON ou fonte com defeito.
-              Diagnóstico honesto, orçamento <strong className="text-secondary">sem compromisso (R$ 90)</strong> e
+              Diagnóstico honesto, orçamento <strong className="text-secondary">sem compromisso (R$ 99,99)</strong> e
               reparo a partir de <strong className="text-secondary">R$ 300</strong>.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
@@ -200,7 +200,7 @@ const ConsertoTelaTV = () => {
               <DollarSign className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
               <p className="text-foreground/80">
                 <strong>Política transparente:</strong> nenhuma peça é trocada sem sua aprovação por escrito (WhatsApp).
-                Se desistir do conserto após o diagnóstico, você paga apenas os R$ 90 da coleta. Veja os{" "}
+                Se desistir do conserto após o diagnóstico, você paga apenas os R$ 99,99 da coleta. Veja os{" "}
                 <Link to="/termos-orcamento-pre-aprovado" className="underline font-medium">Termos completos</Link>.
               </p>
             </div>

@@ -22,7 +22,7 @@ test("concreto, drywall, outros ou parede desconhecida exigem avaliação", () =
   for (const surface of ["concrete", "drywall", "other", "unknown"])
     assert.equal(estimateInstallation({ ...original, surface }).reason, "unpriced-surface");
 });
-test("tempo: frações de 20 min com meia fração de 1–9 min (regra do proprietário 31/12/2026)", () => {
+test("tempo: frações de 20 min com meia fração de 1–10 min (regra do proprietário 31/12/2026)", () => {
   // [minutos, blocos de 20 min, meia fração?, centavos]
   const cases = [
     [1, 1, false, 9999],    // dentro do mínimo/visita
@@ -30,13 +30,14 @@ test("tempo: frações de 20 min com meia fração de 1–9 min (regra do propri
     [20, 1, false, 9999],
     [21, 1, true, 14999],   // 99,99 + meia fração 50
     [29, 1, true, 14999],
-    [30, 2, false, 19999],  // excedente de 10 min fecha a fração inteira
+    [30, 1, true, 14999],   // 30 min = 1 fração e meia (exemplo do proprietário)
+    [31, 2, false, 19999],  // excedente de 11 min fecha a fração inteira
     [40, 2, false, 19999],
     [41, 2, true, 24999],
-    [49, 2, true, 24999],
-    [50, 3, false, 29999],
+    [50, 2, true, 24999],
+    [51, 3, false, 29999],
     [60, 3, false, 29999],
-    [90, 5, false, 49999],
+    [90, 4, true, 44999],   // 4 frações + meia (excedente de 10 min)
   ];
   for (const [minutes, blocks, half, cents] of cases) {
     const r = estimateInstallation({ mode: "time", minutes });
@@ -46,8 +47,8 @@ test("tempo: frações de 20 min com meia fração de 1–9 min (regra do propri
   }
 });
 test("meia fração nunca ultrapassa a fração inteira seguinte", () => {
-  const half = estimateInstallation({ mode: "time", minutes: 29 });
-  const full = estimateInstallation({ mode: "time", minutes: 30 });
+  const half = estimateInstallation({ mode: "time", minutes: 30 });
+  const full = estimateInstallation({ mode: "time", minutes: 31 });
   assert.ok(half.cents < full.cents);
 });
 test("escopo vazio nunca gera orçamento zero", () => {

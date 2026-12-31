@@ -158,8 +158,6 @@ const ConstructionPageTemplate = ({
     toast.success("Denúncia enviada. Nossa equipe vai analisar.");
   };
 
-  const ratingValue = (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1);
-  const ratingCount = reviews.length;
 
   // Related categories (internal linking)
   const related = hubCfg.related.filter((c) => c.slug !== currentSlug).slice(0, 6);
@@ -342,9 +340,6 @@ const ConstructionPageTemplate = ({
                 </span>
                 <span className="flex items-center gap-1"><Clock className="h-4 w-4" /> Atendimento rápido</span>
                 <span className="flex items-center gap-1"><ShieldCheck className="h-4 w-4" /> Serviço com garantia</span>
-                <span className="flex items-center gap-1">
-                  <Star className="h-4 w-4 fill-current text-secondary" /> {ratingValue}/5 ({ratingCount} avaliações)
-                </span>
               </div>
             </div>
           </section>
@@ -427,23 +422,8 @@ const ConstructionPageTemplate = ({
             <div className="container max-w-5xl">
               <div className="text-center mb-8">
                 <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
-                  Avaliações de clientes
+                  Depoimentos de clientes
                 </h2>
-                <div className="flex items-center justify-center gap-2 text-muted-foreground">
-                  <div className="flex">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <Star
-                        key={n}
-                        className={`h-5 w-5 ${
-                          n <= Math.round(parseFloat(ratingValue)) ? "fill-secondary text-secondary" : "text-muted"
-                        }`}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-sm">
-                    <strong>{ratingValue}</strong> de 5 • {ratingCount} avaliações
-                  </span>
-                </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {reviews.map((r, i) => (

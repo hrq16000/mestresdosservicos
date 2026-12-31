@@ -203,12 +203,6 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
   const visible = expanded ? filtered : filtered.slice(0, 3);
 
   // AggregateRating REAL — média e total a partir dos depoimentos atualmente carregados.
-  const ratingAvg = useMemo(() => {
-    if (items.length === 0) return 5;
-    const sum = items.reduce((a, t) => a + (Number(t.rating) || 0), 0);
-    return Math.round((sum / items.length) * 10) / 10;
-  }, [items]);
-  const ratingCount = items.length;
 
   // Schema: Review individuais (rich results de avaliação), sem nota agregada.
   const reviewSchema = {
@@ -240,17 +234,8 @@ const Testimonials = ({ cidade, bairroSlug, title }: TestimonialsProps = {}) => 
       <div className="container">
         <div className="text-center mb-6 md:mb-8">
           <h2 className="font-display text-xl md:text-3xl font-bold text-foreground mb-2">
-            {title || "Avaliações de Clientes"}
+            {title || "Depoimentos de Clientes"}
           </h2>
-          <div className="flex items-center justify-center gap-2 mt-2">
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 md:h-5 md:w-5 fill-secondary text-secondary" />
-              ))}
-            </div>
-            <span className="text-base md:text-xl font-bold text-foreground">{ratingAvg.toFixed(1)}</span>
-            <span className="text-xs md:text-sm text-muted-foreground">({ratingCount} {ratingCount === 1 ? "avaliação" : "avaliações"})</span>
-          </div>
           <p className="text-[11px] md:text-xs text-muted-foreground mt-1">
             Verificadas • Nomes abreviados para privacidade
           </p>

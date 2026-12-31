@@ -49,7 +49,7 @@ const SERVICO_CONTEUDO: Record<string, { intro: string; itens: string[]; faq: { 
     intro: "Pequenos reparos, fixações, montagem de móveis simples e manutenções rápidas a partir de R$ 99,99 (até 20 minutos).",
     itens: ["Fixação de prateleiras e quadros", "Instalação de varal e suporte de TV", "Troca de fechadura e maçaneta", "Montagem de móveis simples", "Pequenos reparos hidráulicos e elétricos"],
     faq: [
-      { q: "Quanto custa o marido de aluguel?", a: "R$ 99,99 nos primeiros 20 minutos, com a visita incluída. Cada fração inteira de 20 min depois custa R$ 100; excedente de 1 a 9 min é meia fração (R$ 50)." },
+      { q: "Quanto custa o marido de aluguel?", a: "R$ 99,99 nos primeiros 20 minutos, com a visita incluída. Cada fração inteira de 20 min depois custa R$ 100; excedente de 1 a 10 min é meia fração (R$ 50)." },
       { q: "Vocês trazem ferramentas?", a: "Sim, trazemos parafusadeira, furadeira, bucha, parafuso e nível." },
     ],
   },
@@ -358,8 +358,8 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
               </div>
               <div className="bg-card p-5 rounded-xl border text-center card-lift">
                 <Star className="h-8 w-8 text-secondary mx-auto mb-2" />
-                <h3 className="font-semibold">4,9/5 estrelas</h3>
-                <p className="text-sm text-muted-foreground">+500 avaliações em Curitiba e região</p>
+                <h3 className="font-semibold">Desde 1998</h3>
+                <p className="text-sm text-muted-foreground">Milhares de atendimentos em Curitiba e região</p>
               </div>
             </div>
           </div>
@@ -502,7 +502,7 @@ const BairroServicoPage = ({ data: dataProp }: BairroServicoPageProps = {}) => {
             <h2 className="font-display text-2xl md:text-3xl font-bold text-secondary-foreground mb-3">
               Precisa de {data.servicoLabel.toLowerCase()} no {data.bairro} agora?
             </h2>
-            <p className="text-secondary-foreground/80 mb-5">A partir de R$ 99,99 (até 30 minutos)</p>
+            <p className="text-secondary-foreground/80 mb-5">A partir de R$ 99,99 (até 20 minutos)</p>
             <div className="flex justify-center">
               <WhatsAppCTAButton
                 defaultService={data.servicoLabel}

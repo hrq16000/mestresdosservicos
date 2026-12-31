@@ -13,17 +13,6 @@ const TrustBadges = () => {
             <span className="text-sm font-semibold text-foreground">Profissionais Verificados</span>
           </div>
 
-          {/* Avaliação */}
-          <div className="flex flex-col items-center text-center p-4">
-            <div className="flex items-center gap-0.5 mb-2">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-secondary text-secondary" />
-              ))}
-            </div>
-            <span className="text-lg font-bold text-foreground">4.9</span>
-            <span className="text-xs text-muted-foreground">+500 avaliações</span>
-          </div>
-
           {/* Experiência */}
           <div className="flex flex-col items-center text-center p-4">
             <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-2">

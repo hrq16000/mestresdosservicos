@@ -9,7 +9,7 @@ const FAQMaridoAluguel = () => {
     },
     {
       question: "Quanto custa o serviço de marido de aluguel em Curitiba?",
-      answer: "O serviço custa a partir de R$ 99,99 por até 20 minutos, com a visita incluída. Cada fração inteira de 20 min depois custa R$ 100; excedente de 1 a 9 min é meia fração (R$ 50). Oferecemos orçamento gratuito antes de iniciar o trabalho.",
+      answer: "O serviço custa a partir de R$ 99,99 por até 20 minutos, com a visita incluída. Cada fração inteira de 20 min depois custa R$ 100; excedente de 1 a 10 min é meia fração (R$ 50). Oferecemos orçamento gratuito antes de iniciar o trabalho.",
     },
     {
       question: "Quais serviços o marido de aluguel faz?",

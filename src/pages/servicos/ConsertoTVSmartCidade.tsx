@@ -36,7 +36,6 @@ export default function ConsertoTVSmartCidade() {
       breadcrumbParentUrl="/assistencia-tecnica-curitiba"
       waMessage={waMessageFor("conserto de TV Smart", info.name)}
       gallery={TV_SMART_GALLERY}
-      aggregate={{ rating: "4.9", count: "128" }}
       relatedLinks={bairros.slice(0, 8).map((b) => ({
         label: `TV Smart em ${bairroLabel(b)}`,
         to: `/conserto-tv-smart-bairro/${info.slug}/${b}`,

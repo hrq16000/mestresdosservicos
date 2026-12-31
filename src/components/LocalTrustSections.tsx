@@ -12,7 +12,7 @@ interface Props {
 
 const STEPS = [
   { icon: MessageCircle, title: "1. Você chama no WhatsApp", text: "Envie a foto/descrição. Em poucos minutos respondemos com primeiras orientações e dúvidas para diagnóstico." },
-  { icon: ClipboardCheck, title: "2. Diagnóstico e orçamento", text: "Visita técnica (R$ 69,99 / 15 min) ou diagnóstico em bancada (R$ 90). Orçamento escrito e pré-aprovado antes de iniciar." },
+  { icon: ClipboardCheck, title: "2. Diagnóstico e orçamento", text: "Visita técnica (R$ 99,99 até 20 min) ou diagnóstico em bancada (R$ 99,99). Orçamento escrito e pré-aprovado antes de iniciar." },
   { icon: Wrench, title: "3. Execução do serviço", text: "Técnico identificado, ferramenta profissional, peças com nota fiscal. Atendimento em domicílio ou retirada/entrega." },
   { icon: ShieldCheck, title: "4. Garantia escrita de 90 dias", text: "Conforme CDC, garantia mínima de 90 dias em peça e mão de obra. Tudo registrado por escrito no WhatsApp." },
 ];

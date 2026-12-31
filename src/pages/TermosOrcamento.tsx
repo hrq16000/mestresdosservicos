@@ -6,6 +6,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import ServiceOrderForm from "@/components/ServiceOrderForm";
+import { CITY_MINIMUMS_CENTS, COMMERCIAL_HOURS_COPY, OUT_OF_HOURS_NOTICE } from "@/config/cityMinimums";
+import { BENCH_DIAGNOSIS_NOTE, ELECTRICAL_OTHER_MINIMUM_CENTS, ELECTRICAL_QUICK_POINT_CENTS, EMERGENCY_MINIMUM_CENTS, QUICK_SERVICE_MINIMUM_CENTS, TV_MOUNT_OPTIONAL_NOTE } from "@/config/serviceMinimums";
+import { formatInstallationCents as money } from "@/lib/installationQuote";
 
 const Section = ({ icon: Icon, number, title, children }: { icon: React.ElementType; number: string; title: string; children: React.ReactNode }) => (
   <div className="bg-card rounded-2xl p-6 md:p-8 shadow-card border border-border/50">
@@ -313,6 +316,20 @@ const TermosOrcamento = () => {
                 </p>
               </Section>
 
+              {/* Mínimos por modalidade, cidade e horário — fonte: src/config */}
+              <Section icon={AlertTriangle} number="9.1" title="Mínimos por serviço, cidade e horário">
+                <p>O mínimo de um atendimento é sempre o <strong className="text-foreground">maior</strong> entre os mínimos aplicáveis abaixo. A visita é incluída no valor — nunca somada por cima.</p>
+                <ul className="list-disc list-inside space-y-1 ml-2">
+                  <li>Serviços rápidos (marido de aluguel, fixações, montagem): <strong className="text-foreground">{money(QUICK_SERVICE_MINIMUM_CENTS)}</strong> até 20 minutos. O tempo conta desde que o prestador estaciona; conversa durante a visita conta como tempo.</li>
+                  <li>Elétrica — troca de chuveiro, tomada, interruptor ou lâmpada: <strong className="text-foreground">{money(ELECTRICAL_QUICK_POINT_CENTS)}</strong> por ponto. Demais serviços elétricos: mínimo de <strong className="text-foreground">{money(ELECTRICAL_OTHER_MINIMUM_CENTS)}</strong> fora de emergência.</li>
+                  <li>Emergência: mínimo de <strong className="text-foreground">{money(EMERGENCY_MINIMUM_CENTS)}</strong>.</li>
+                  <li>Colombo: mínimo de <strong className="text-foreground">{money(CITY_MINIMUMS_CENTS["colombo"] ?? 0)}</strong> para qualquer serviço. Piraquara: mínimo de <strong className="text-foreground">{money(CITY_MINIMUMS_CENTS["piraquara"] ?? 0)}</strong>. Não atendemos emergência nessas duas cidades — somente com agendamento.</li>
+                  <li>{OUT_OF_HOURS_NOTICE} Horário comercial: {COMMERCIAL_HOURS_COPY}; domingos e feriados contam como fora do horário.</li>
+                  <li>Colocar a TV no suporte: piso de R$ 100,00; até 43": 10% do valor da TV; acima de 43": 30%. {TV_MOUNT_OPTIONAL_NOTE}</li>
+                </ul>
+                <p>{BENCH_DIAGNOSIS_NOTE}</p>
+              </Section>
+
               {/* Rede nacional + janela 24h */}
               <Section icon={Globe2} number="10" title="Rede nacional de parceiros e janela de 24h">
                 <p>
@@ -320,7 +337,7 @@ const TermosOrcamento = () => {
                   Após a coleta, dependendo do defeito e da disponibilidade técnica, o equipamento pode ser <strong className="text-foreground">enviado para outra cidade ou estado</strong> do parceiro responsável pelo diagnóstico e reparo. O rastreio é informado por WhatsApp.
                 </p>
                 <div className="rounded-lg border border-amber-500/40 bg-amber-50 dark:bg-amber-950/30 p-4 text-sm text-amber-900 dark:text-amber-100">
-                  <p className="mb-2"><strong>R$ 99,99</strong> — cobre isoladamente <em>coleta</em>, <em>entrega</em>, <em>visita técnica até 30 min</em> ou <em>diagnóstico em bancada</em> num parceiro. Cliente pode cancelar em até <strong>24h após a coleta</strong> e paga apenas esta taxa.</p>
+                  <p className="mb-2"><strong>R$ 99,99</strong> — cobre isoladamente <em>coleta</em>, <em>entrega</em>, <em>visita técnica até 20 min</em> ou <em>diagnóstico em bancada</em> num parceiro. Cliente pode cancelar em até <strong>24h após a coleta</strong> e paga apenas esta taxa.</p>
                   <p className="mb-2"><strong>R$ 299,99</strong> — valor mínimo após 24h da coleta. Inclui diagnóstico + coleta + tentativa de reparo compatível (sem substituição de peça) + entrega. Peças <strong>não</strong> inclusas.</p>
                   <p>Conversar e pedir orçamento pelo <strong>WhatsApp é 100% gratuito</strong> — nenhum valor é cobrado só para tirar dúvidas.</p>
                 </div>

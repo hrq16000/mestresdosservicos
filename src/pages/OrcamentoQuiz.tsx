@@ -1,7 +1,9 @@
 import InstallationQuoteFields, { InstallationQuoteReview } from "@/components/InstallationQuoteFields";
 import { newInstallationDraft, validInstallationScope, draftEstimate, installationRequestDescription, installationSummary } from "@/lib/installationQuoteDraft";
 import { INSTALLATION_PRICE_COPY } from "@/lib/installationQuote";
-import { applyCityMinimum, cityMinimumCents, cityMinimumNotice } from "@/config/cityMinimums";
+import { cityHasNoEmergency, cityMinimumCents, OUT_OF_HOURS_NOTICE } from "@/config/cityMinimums";
+import { applyEffectiveMinimum, effectiveMinimumCents, QUICK_SERVICE_MINIMUM_CENTS } from "@/config/serviceMinimums";
+import QuizPricingExtras, { newQuizExtras, tvMountSummary, benchSummary, electricalSummary } from "@/components/QuizPricingExtras";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { Link, useNavigate } from "@/lib/router-compat";
@@ -68,11 +70,11 @@ type Service = {
 };
 
 const SERVICES: Service[] = [
-  { slug: "eletrica", label: "Elétrica", per30min: [99.9, 160], durations: defaultDurations() },
-  { slug: "hidraulica", label: "Hidráulica", per30min: [99.9, 180], durations: defaultDurations() },
-  { slug: "marido", label: "Marido de Aluguel", per30min: [99.9, 140], durations: defaultDurations() },
-  { slug: "montagem", label: "Montagem de Móveis", per30min: [99.9, 150], durations: defaultDurations() },
-  { slug: "informatica", label: "Informática / Redes", per30min: [99.9, 170], durations: defaultDurations() },
+  { slug: "eletrica", label: "Elétrica", per30min: [149.99, 160], durations: defaultDurations() },
+  { slug: "hidraulica", label: "Hidráulica", per30min: [99.99, 180], durations: defaultDurations() },
+  { slug: "marido", label: "Marido de Aluguel", per30min: [99.99, 140], durations: defaultDurations() },
+  { slug: "montagem", label: "Montagem de Móveis", per30min: [99.99, 150], durations: defaultDurations() },
+  { slug: "informatica", label: "Informática / Redes", per30min: [99.99, 170], durations: defaultDurations() },
   { slug: "eletronicos", label: "Conserto de Eletrônicos", per30min: [120, 220], durations: defaultDurations() },
   { slug: "cftv", label: "CFTV (Câmeras)", per30min: [120, 200], durations: defaultDurations() },
   { slug: "ar", label: "Ar-condicionado", per30min: [180, 260], durations: defaultDurations() },
@@ -120,6 +122,13 @@ const OrcamentoQuiz = () => {
   const installQuote = draftEstimate(installationDraft);
   const installationReady = validInstallationScope(installationDraft) && installDescription.trim().length >= 5;
   const [urgency, setUrgency] = useState("semana");
+  const [extras, setExtras] = useState(newQuizExtras);
+  // Colombo e Piraquara não têm emergência: a opção "Hoje / agora" some.
+  const noEmergency = cityHasNoEmergency(city);
+  const urgencies = noEmergency ? URGENCIES.filter((u) => u.value !== "agora") : URGENCIES;
+  useEffect(() => {
+    if (noEmergency && urgency === "agora") setUrgency("semana");
+  }, [noEmergency, urgency]);
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
@@ -272,10 +281,21 @@ const OrcamentoQuiz = () => {
     const svc = SERVICES.find((s) => s.slug === serviceSlug) ?? SERVICES[0];
     const dur = svc.durations.find((d) => d.value === duration) ?? svc.durations[0];
     const urg = URGENCIES.find((u) => u.value === urgency) ?? URGENCIES[0];
-    const min = applyCityMinimum(svc.per30min[0] * dur.units * urg.multiplier, city);
-    const max = applyCityMinimum(svc.per30min[1] * dur.units * urg.multiplier, city);
-    return { svc, dur, urg, min, max, cityMinimum: cityMinimumCents(city), minimumNotice: cityMinimumNotice(min, city, fmt) };
-  }, [serviceSlug, duration, urgency, city]);
+    // Piso efetivo = o maior entre os pisos aplicáveis (cidade, elétrica não-rápida).
+    const floorCtx = { city, electricalNonQuick: svc.slug === "eletrica" && extras.electricalKind === "other" };
+    const floorCents = effectiveMinimumCents(floorCtx);
+    const withFloor = (reais: number) => applyEffectiveMinimum(Math.round(reais * 100), floorCtx) / 100;
+    const min = withFloor(svc.per30min[0] * dur.units * urg.multiplier);
+    const max = withFloor(svc.per30min[1] * dur.units * urg.multiplier);
+    const cityMin = cityMinimumCents(city);
+    const minimumNotice = floorCents <= QUICK_SERVICE_MINIMUM_CENTS
+      ? null
+      : floorCents === cityMin
+        ? `Em ${city} o mínimo é ${fmt(cityMin / 100)} para qualquer serviço, inclusive diagnóstico.${cityHasNoEmergency(city) ? ` Não atendemos emergência em ${city}: somente com agendamento.` : ""}`
+        : `Serviço elétrico que não é chuveiro, tomada, interruptor ou lâmpada tem mínimo de ${fmt(floorCents / 100)} fora de emergência.`;
+    const extraLine = svc.slug === "marido" ? tvMountSummary(extras) : svc.slug === "eletronicos" ? benchSummary(extras) : svc.slug === "eletrica" ? electricalSummary(extras) : "";
+    return { svc, dur, urg, min, max, minimumNotice, extraLine };
+  }, [serviceSlug, duration, urgency, city, extras]);
 
   const next = () => {
     if (step === 2 && installationActive && !installationReady) { toast.error("Informe o escopo e quantidades/tempo válidos, ou escolha sob orçamento."); return; }
@@ -291,11 +311,13 @@ const OrcamentoQuiz = () => {
     complemento.trim() ? `*Complemento/Referência:* ${complemento.trim()}` : "",
     installationActive ? `*Pedido:* ${installDescription}` : `*Tamanho estimado:* ${result.dur.label}`,
     installationActive ? (installSummary || "Valor sob orçamento, a confirmar antes da execução.") : `*Faixa estimada no site:* ${fmt(result.min)} – ${fmt(result.max)}`,
-    result.minimumNotice ? `*Mínimo da cidade:* ${result.minimumNotice}` : "",
+    result.extraLine ? `*Detalhe do pedido:* ${result.extraLine}` : "",
+    result.minimumNotice ? `*Mínimo aplicável:* ${result.minimumNotice}` : "",
     `*Urgência:* ${result.urg.label}`,
     nome ? `*Nome:* ${nome}` : "",
     telefone ? `*WhatsApp:* ${telefone}` : "",
-    campaignMode ? "Cadastro pela campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 30 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
+    campaignMode ? "Cadastro pela campanha marido de aluguel (foco São José dos Pinhais, Boqueirão e Hauer). Orçamento grátis somente por escrito após triagem; visita abatida/incluída no serviço (mínimo R$ 99,99 até 20 min; total é o maior entre R$ 99,99 e o cálculo, sem somar visita por cima). Condições confirmadas por escrito antes da contratação." : installationActive ? "Orçamento por WhatsApp é grátis. Se for necessária visita de diagnóstico, a política vigente se aplica; condições confirmadas antes da contratação." : "Política comercial: Orçamento por WhatsApp é 100% grátis. Visita técnica presencial = R$ 99,99 (até 20 min), abatidos integralmente do orçamento final se o serviço for aprovado. Confirmo a política de diagnóstico: cobrado apenas se eu cancelar ou não aprovar o orçamento.",
+    typeof window !== "undefined" ? `*Página de origem:* ${window.location.origin}${window.location.pathname}` : "",
   ].filter(Boolean).join("\n\n");
 
   const sendQuiz = async (cta: "whatsapp" | "agendar") => {
@@ -647,7 +669,9 @@ const OrcamentoQuiz = () => {
                   <InstallationQuoteFields value={installationDraft} onChange={setInstallationDraft} />
                   <Label htmlFor="installation-notes">{installationDraft.mode === "holes" && installDescription ? "Detalhes adicionais (opcional)" : "O que precisa realizar?"}</Label>
                   <textarea id="installation-notes" value={installationNotes} onChange={(e) => setInstallationNotes(e.target.value)} rows={3} maxLength={1000} className="w-full rounded-md border border-input bg-background p-2 text-sm" />
+                  <QuizPricingExtras service={serviceSlug} value={extras} onChange={setExtras} />
                 </> : <>
+                <QuizPricingExtras service={serviceSlug} value={extras} onChange={setExtras} />
                 <p className="text-xs text-muted-foreground">Estimativa baseada na duração média de atendimento.</p>
                 <RadioGroup value={duration} onValueChange={setDuration} className="space-y-2">
                   {result.svc.durations.map((d) => (
@@ -669,7 +693,7 @@ const OrcamentoQuiz = () => {
               <section className="space-y-3">
                 <h2 className="font-display text-xl font-bold">Qual a urgência?</h2>
                 <RadioGroup value={urgency} onValueChange={setUrgency} className="space-y-2">
-                  {URGENCIES.map((u) => (
+                  {urgencies.map((u) => (
                     <Label key={u.value} htmlFor={`urg-${u.value}`} className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-muted/40">
                       <RadioGroupItem id={`urg-${u.value}`} value={u.value} />
                       <div>
@@ -681,6 +705,8 @@ const OrcamentoQuiz = () => {
                     </Label>
                   ))}
                 </RadioGroup>
+                {noEmergency && <p className="text-xs font-medium text-amber-800 dark:text-amber-200">Não atendemos emergência em {city}: somente com agendamento, conforme disponibilidade.</p>}
+                <p className="text-xs text-muted-foreground">{OUT_OF_HOURS_NOTICE} Domingos e feriados contam como fora do horário.</p>
               </section>
             )}
 
@@ -690,6 +716,8 @@ const OrcamentoQuiz = () => {
                   <InstallationQuoteReview value={installationDraft} />
                   <p className="text-sm break-words"><strong>Pedido:</strong> {installDescription}</p>
                   {!installSummary && <p className="text-sm">Valor sob orçamento, a confirmar antes da contratação.</p>}
+                  {result.extraLine && <p className="text-sm break-words">{result.extraLine}</p>}
+                  {result.minimumNotice && <p className="text-sm font-medium text-amber-800 dark:text-amber-200">{result.minimumNotice}</p>}
                   <Button variant="outline" onClick={() => setStep(2)}>Editar pedido e estimativa</Button>
                 </> : <div className="rounded-lg border border-primary/40 bg-primary/5 p-4 text-center">
                   <div className="text-xs text-muted-foreground uppercase font-semibold tracking-wide">Faixa estimada</div>
@@ -699,6 +727,7 @@ const OrcamentoQuiz = () => {
                   <div className="text-[11px] text-muted-foreground mt-1.5">
                     {result.svc.label} · {city}{bairro ? " — " + bairro : ""} · {result.dur.label} · {result.urg.label}
                   </div>
+                  {result.extraLine && <p className="text-[12px] text-foreground mt-2 break-words">{result.extraLine}</p>}
                   {result.minimumNotice && (
                     <p className="text-[11px] font-medium text-amber-800 dark:text-amber-200 mt-2">{result.minimumNotice}</p>
                   )}

@@ -151,7 +151,7 @@ export const generatePcOrderPdf = async (input: PcOrderInput) => {
   doc.setTextColor(...CINZA);
   [
     "O envio de fotos e vídeos das peças ou do equipamento é obrigatório para iniciar o atendimento.",
-    "Diagnóstico de R$ 99,99 (até 30 minutos). Valor mínimo de serviço de R$ 300,00.",
+    "Diagnóstico de R$ 99,99 (até 20 minutos). Valor mínimo de serviço de R$ 300,00.",
     "Sem promessa de FPS, benchmark ou desempenho em software específico. Overclock não é executado.",
     "Peça fornecida pelo cliente: garantia do fornecedor. Mão de obra de montagem e configuração é nossa.",
     "Valor declarado do equipamento é referência de mensuração; em sinistro a apuração técnica pode ser inferior a 1/3.",

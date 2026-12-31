@@ -12,7 +12,7 @@ export const INFORMATICA_PACKAGES = [
   },
   {
     id: "avulso",
-    label: "Avulso — a partir de R$ 99,99 (até 30 minutos)",
+    label: "Avulso — a partir de R$ 99,99 (até 20 minutos)",
     body:
       "Atendimento avulso: visita técnica a partir de R$ 99,99 por até 30 minutos. Tempo adicional cobrado proporcionalmente. Ideal para tarefas pontuais (instalação de programa, configuração rápida, ajuste de rede).",
   },

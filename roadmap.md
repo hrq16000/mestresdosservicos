@@ -1,6 +1,16 @@
 # Roadmap
 
-- [ ] **Pausado — briefing comercial:** aguardar a Parte 2 do proprietário e conciliar as duas partes antes de novas alterações no site. Parte 1 já registrada em `736b1b92c`; confirmação de dois módulos em `e7d1a9f93`. Nenhuma nova publicação autorizada nesta pausa.
+## Briefing comercial completo (31/12/2026) — retomado em 31/12/2026
+- [x] Frações: meia fração de 1 a 10 min, fração inteira de 11 a 19 min (30 min = R$ 149,99).
+- [x] Arredondamento das frações: totais com final ,99 (confirmado pelo proprietário em 31/12/2026).
+- [x] Cozinha: exatamente 2 módulos de chão = R$ 250 cada (confirmado de novo em 31/12/2026); 3 ou mais = R$ 200 cada.
+- [x] TV no suporte: piso R$ 100, até 43" = 10%, acima de 43" = 30%; funil pergunta polegadas e valor.
+- [x] Elétrica: chuveiro/tomada/interruptor/lâmpada R$ 149,99 por ponto; demais mínimo R$ 300; emergência R$ 500.
+- [x] Diagnóstico de bancada em 2 faixas (R$ 99,99 / R$ 299,99) e correção dos "R$ 90".
+- [x] Aviso de fora do horário comercial visível no funil e nos termos.
+- [x] Registrar em docs/STATUS_EXECUCAO.md, doc de operação e AGENTS.md.
+- [ ] Levar as perguntas de TV (polegadas/valor) e de equipamento também para o modal de WhatsApp — hoje só no /orcamento-quiz.
+- [ ] Aguardam o proprietário: tabelas de hidráulica e TI (sem valores novos ditados) e marco das 24 h do diagnóstico (solicitação × coleta).
 
 - [x] Trocar o acesso administrativo para Google e direcionar corretamente após o login.
 - [x] Criar login separado para atendentes, restrito ao painel de ordens.

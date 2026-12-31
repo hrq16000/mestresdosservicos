@@ -153,7 +153,7 @@ const AgendarDiagnostico = () => {
             <Card className="p-3 flex items-start gap-2 border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20">
               <ShieldCheck className="h-4 w-4 text-emerald-600 mt-0.5" />
               <div>
-                <strong>R$ 90 só se cancelar/não aprovar.</strong> Aprovou? Abatido do total.
+                <strong>R$ 99,99 só se cancelar/não aprovar.</strong> Aprovou? Abatido do total.
               </div>
             </Card>
             <Card className="p-3 flex items-start gap-2">

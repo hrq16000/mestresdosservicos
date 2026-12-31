@@ -27,7 +27,7 @@ const FAQ = [
   },
   {
     q: "Os valores são iguais em todas as cidades?",
-    a: "Não. Em Curitiba e RM os preços partem de R$ 99,99 (até 30 minutos). Fora dessa região, os valores variam conforme o parceiro local, custo de deslocamento e complexidade do serviço — você sempre recebe o orçamento antes de aprovar.",
+    a: "Não. Em Curitiba e RM os preços partem de R$ 99,99 (até 20 minutos). Fora dessa região, os valores variam conforme o parceiro local, custo de deslocamento e complexidade do serviço — você sempre recebe o orçamento antes de aprovar.",
   },
   {
     q: "Qual o prazo de atendimento?",

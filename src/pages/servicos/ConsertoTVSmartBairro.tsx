@@ -45,7 +45,6 @@ export default function ConsertoTVSmartBairro() {
       breadcrumbParentUrl={`/conserto-tv-smart-${info.slug}`}
       waMessage={waMessageFor("conserto de TV Smart", info.name, bairroName)}
       gallery={TV_SMART_GALLERY}
-      aggregate={{ rating: "4.9", count: "48" }}
       relatedLinks={nearby.map((b) => ({
         label: `TV Smart em ${bairroLabel(b)}`,
         to: `/conserto-tv-smart-bairro/${info.slug}/${b}`,

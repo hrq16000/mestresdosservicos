@@ -38,7 +38,7 @@ const GARANTIA = [
 
 const COBRANCA = [
   "Orçamento pelo WhatsApp: 100% gratuito, sem compromisso.",
-  "Visita técnica presencial: R$ 99,99 por até 30 minutos — abatida integralmente do valor final se o serviço for aprovado.",
+  "Visita técnica presencial: R$ 99,99 por até 20 minutos — abatida integralmente do valor final se o serviço for aprovado.",
   "Reparos de bancada: taxa de diagnóstico de R$ 99,99, também abatida na aprovação; conserto autorizado a partir de R$ 299,99.",
   "Nenhum valor adicional é cobrado sem nova autorização por escrito.",
 ];
@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: "O orçamento é cobrado?",
-    a: "Orçamento pelo WhatsApp é 100% gratuito. Só existe cobrança quando há deslocamento: a visita técnica custa R$ 99,99 por até 30 minutos e é abatida integralmente do valor final caso o serviço seja aprovado.",
+    a: "Orçamento pelo WhatsApp é 100% gratuito. Só existe cobrança quando há deslocamento: a visita técnica custa R$ 99,99 por até 20 minutos e é abatida integralmente do valor final caso o serviço seja aprovado.",
   },
   {
     q: "Qual é o prazo de garantia?",

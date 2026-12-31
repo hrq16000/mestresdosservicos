@@ -12,7 +12,7 @@ const FAQ: Array<{ q: string; a: string; msg: string }> = [
   },
   {
     q: "Apareceram listras ou linhas verticais/horizontais. Tem conserto?",
-    a: "Em muitos casos é o flat cable do painel descontatado ou o T-CON com solda fria — orçamento entre R$ 300 e R$ 500. Quando o defeito é no painel LCD/LED, raramente compensa em TVs até 50\". Diagnóstico R$ 90 sem compromisso e você decide.",
+    a: "Em muitos casos é o flat cable do painel descontatado ou o T-CON com solda fria — orçamento entre R$ 300 e R$ 500. Quando o defeito é no painel LCD/LED, raramente compensa em TVs até 50\". Diagnóstico R$ 99,99 sem compromisso e você decide.",
     msg: "Olá! Minha TV apareceu listras na tela. Quero um diagnóstico.",
   },
   {
@@ -27,7 +27,7 @@ const FAQ: Array<{ q: string; a: string; msg: string }> = [
   },
   {
     q: "Manchas escuras ou esverdeadas — tem reparo?",
-    a: "Não. Manchas indicam pressão interna no painel ou vazamento de cristal líquido — só troca de painel resolve. Avaliamos o custo-benefício honestamente: se não compensa, te dizemos antes de qualquer despesa além dos R$ 90 da coleta.",
+    a: "Não. Manchas indicam pressão interna no painel ou vazamento de cristal líquido — só troca de painel resolve. Avaliamos o custo-benefício honestamente: se não compensa, te dizemos antes de qualquer despesa além dos R$ 99,99 da coleta.",
     msg: "Olá! Minha TV está com mancha escura. Quero entender se compensa o conserto.",
   },
   {
@@ -105,7 +105,7 @@ const TVFAQ = () => {
         </div>
 
         <p className="mt-6 text-center text-xs text-muted-foreground">
-          Diagnóstico de R$ 90 abatido se aprovar o conserto. Veja os{" "}
+          Diagnóstico de R$ 99,99 abatido se aprovar o conserto. Veja os{" "}
           <Link to="/termos-orcamento-pre-aprovado" className="underline">Termos</Link> (CDC).
         </p>
       </div>

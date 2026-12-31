@@ -49,6 +49,31 @@
   vendidos sozinhos. A regra de mínimo para serviços isolados permanece.
 - **Feito — confirmação de cozinha (30/12/2026):** exatamente 2 módulos custam
   R$ 250 por módulo (R$ 500 pelos dois); catálogo e documento operacional atualizados.
-- **Pendente:** valor da TV não informada segue sem piso definido.
+- **Feito — briefing completo (Parte 2), 31/12/2026, retomada autorizada pelo proprietário:**
+  - Frações: meia fração para excedente de 1 a 10 min, fração inteira de 11 a 19 min
+    (30 min = R$ 149,99). Proprietário escolheu totais com final ,99.
+  - `src/config/serviceMinimums.ts` (novo): piso efetivo = maior piso aplicável
+    (rápido 99,99; elétrica não-rápida 300; emergência 500; cidade; fora do horário),
+    cálculo de TV no suporte (piso 100; ≤43" 10%; >43" 30%) e diagnóstico de bancada
+    em duas faixas (99,99 / 299,99). Testes em `src/test/serviceMinimums.test.ts`.
+  - `/orcamento-quiz`: pergunta polegadas e valor da TV, valor do equipamento de
+    bancada e tipo de serviço elétrico; mostra o mínimo aplicável e o aviso de fora
+    do horário; esconde "Hoje / agora" em Colombo e Piraquara; mensagem cita a página
+    de origem. **Corrigido defeito da Parte 1:** o piso da cidade era aplicado em
+    centavos sobre valores em reais.
+  - Elétrica no catálogo, em `pillarServices.ts` e em `serviceStartingCopy.ts`:
+    149,99 por ponto; demais mínimo 300 (disjuntor incluído); emergência 500.
+  - Diagnóstico "R$ 90" corrigido para R$ 99,99 em 16 arquivos; visita "até 30 min"
+    para "até 20 min" em `osFlow.ts`, `/precos`, `/precos-e-politicas` e triagem.
+  - `/termos-orcamento-pre-aprovado`: nova seção 9.1 com os mínimos, lida da fonte única.
+  - Avaliações: removidas as notas/contagens visíveis que restavam (`WhyChooseUs`,
+    `TrustBadges`, `Testimonials`, `ConstructionPageTemplate`, `BairroServicoPage`,
+    `ServiceLocationPageTemplate`, props `aggregate` das páginas de TV/Wi-Fi).
+  - Chaveiro: `tecnicosCategories.ts` sem abertura de porta/cópia/24h; depoimento de
+    emergência de fechadura retirado; troca de fechadura simples "a partir de R$ 150".
+- **Pendente (não inventado, aguarda o proprietário):** hidráulica e TI mantêm as
+  tabelas atuais (ex.: "torneira R$ 90", "R$ 100/30 min" de informática nos termos);
+  marco exato das 24 h do diagnóstico (solicitação × coleta); o modal de WhatsApp
+  (`WhatsAppQuizDialog`) ainda não pergunta polegadas/valor — só o `/orcamento-quiz`.
 - **Bloqueado:** nenhum. Nenhuma alteração de backend, migrations,
   `supabase/functions`, segredos ou infraestrutura foi feita.

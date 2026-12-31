@@ -45,7 +45,7 @@ export type { InformaticaPackageId };
 
 // Texto de termos/valores conforme o serviço selecionado.
 // Apenas Reparo Eletrônico Avançado (TVs, MacBook, GPU, etc.) usa
-// a autorização de R$ 300 para diagnóstico técnico + R$ 90 desistência.
+// a autorização de R$ 300 para diagnóstico técnico + R$ 99,99 desistência.
 // Demais serviços têm regras próprias (visita técnica, pacote fechado, coleta).
 
 /**

@@ -576,7 +576,7 @@ const ServicePageTemplate = ({
                 Precisa deste serviço?
               </h2>
               <p className="text-secondary-foreground/80 mb-6">
-                {isInstallationService ? INSTALLATION_PRICE_COPY : <>Serviços a partir de <strong>R$ 99,99</strong> (até 30 minutos)</>}
+                {isInstallationService ? INSTALLATION_PRICE_COPY : <>Serviços a partir de <strong>R$ 99,99</strong> (até 20 minutos)</>}
               </p>
               <div className="flex justify-center">
                 <WhatsAppCTAButton

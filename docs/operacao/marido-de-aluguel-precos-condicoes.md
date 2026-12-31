@@ -297,10 +297,13 @@ automático; rota mantida por SEO, sem renomear):
 
 - 1ª fração (até 20 min): **R$ 99,99** — mínimo/visita incluído.
 - Cada fração inteira adicional de 20 min: **R$ 100,00**.
-- **Excedente de 1 a 9 min** além de uma fração completa: **meia fração, R$ 50,00**.
-- **Excedente de 10 a 19 min**: fração inteira, **R$ 100,00**.
-- Faixas: 21–29 min = **R$ 149,99** · 30–40 min = **R$ 199,99** ·
-  41–49 min = **R$ 249,99** · 50–60 min = **R$ 299,99**.
+- **Excedente de 1 a 10 min** além de uma fração completa: **meia fração, R$ 50,00**.
+- **Excedente de 11 a 19 min**: fração inteira, **R$ 100,00**.
+- Faixas: 21–30 min = **R$ 149,99** (30 min = 1 fração e meia) · 31–40 min =
+  **R$ 199,99** · 41–50 min = **R$ 249,99** · 51–60 min = **R$ 299,99**.
+- **Arredondamento confirmado pelo proprietário em 31/12/2026:** cobrar e
+  exibir os totais com final ,99 (199,99 / 249,99 / 299,99), e não os exatos
+  199,98 / 249,98 / 299,97.
 - Motor: `src/lib/installationQuote.ts`, versão `mds-fixacoes-2026-12-31-v1`.
 
 ### 9.2 Guarda-roupas e armários (montagem)
@@ -314,11 +317,27 @@ automático; rota mantida por SEO, sem renomear):
 ### 9.3 Módulos de cozinha
 
 - **Módulo individual: mínimo R$ 250** por módulo, térreo ou aéreo.
-- **Mais de 2 módulos: R$ 200 por módulo térreo.**
+- **Mais de 2 módulos de chão (3 ou mais): R$ 200 cada.**
 - **Suspenso/aéreo: mínimo R$ 250 a cada 2 portas.**
 - **Gaveta ou nicho: R$ 100 por espaço/vão.**
 - **Exatamente 2 módulos: R$ 250 por módulo, total R$ 500 pelos dois.**
-  Confirmado pelo proprietário em 30/12/2026.
+  Confirmado pelo proprietário em 30/12/2026 e reconfirmado em 31/12/2026
+  (prevalece sobre o "2 ou mais = R$ 200" do briefing completo).
+- Exemplo: suspenso com vão = 250 + 100 = **R$ 350**; suspenso só 2 portas = **R$ 250**.
+
+### 9.0 Briefing completo (Parte 2) — o que prevalece sobre os itens abaixo
+
+- **TV no suporte:** piso R$ 100; até 43" = 10% do valor da TV; acima de 43" = 30%
+  (32"/R$ 800 → R$ 100; 50"/R$ 3.000 → R$ 900). O funil pergunta polegadas e valor.
+- **Elétrica:** chuveiro, tomada, interruptor e lâmpada = R$ 149,99 por ponto; demais
+  serviços (disjuntor incluído) = mínimo R$ 300 fora de emergência; emergência = mínimo
+  R$ 500. Tomada de 20 A: fiação mínima 4 mm², ideal 6 mm².
+- **Piso efetivo:** o maior entre rápido 99,99, elétrica não-rápida 300, Colombo 500,
+  Piraquara 300, fora do horário 500 e emergência 500. Fonte: `src/config/serviceMinimums.ts`.
+- **Diagnóstico de bancada:** R$ 99,99 (item até R$ 300 novo, fechado, sem tentativa,
+  até 24 h) ou R$ 299,99 (aberto, tentativa, acima de R$ 300, após 24 h; TV de qualquer
+  tamanho). Entrega em mãos não isenta; aprovado, paga-se só o reparo.
+- **Nicho fixado na parede:** R$ 20 por furo.
 
 ### 9.4 Tabela "a partir de" (escopo pequeno, ex. 2 a 4 furos)
 

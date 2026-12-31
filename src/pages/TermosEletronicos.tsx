@@ -47,7 +47,7 @@ const clausulas = [
 const faqs = [
   {
     q: "Se o equipamento não tiver conserto, eu pago alguma coisa?",
-    a: "É devido apenas o diagnóstico de R$ 99,99 (até 30 minutos). Se optar por não seguir com o reparo, o equipamento é remontado e devolvido no estado em que chegou, com laudo do que foi encontrado.",
+    a: "É devido apenas o diagnóstico de R$ 99,99 (até 20 minutos). Se optar por não seguir com o reparo, o equipamento é remontado e devolvido no estado em que chegou, com laudo do que foi encontrado.",
   },
   {
     q: "Como funciona a valoração do meu equipamento em caso de sinistro?",
